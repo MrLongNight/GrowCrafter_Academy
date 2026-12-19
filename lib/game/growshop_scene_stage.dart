@@ -718,6 +718,22 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                   if (_counterFrontOcclusion()
                       case final Widget counterOcclusion)
                     counterOcclusion,
+                  // Opaque powered-off display backing: the chroma-keyed
+                  // screen opening must never reveal the scene behind it.
+                  Positioned.fromRect(
+                    rect: SceneViewport.resolveNormalizedRect(
+                      rect,
+                      const Rect.fromLTWH(0.078, 0.286, 0.087, 0.134),
+                    ),
+                    child: const IgnorePointer(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: Color(0xFF10251C),
+                          borderRadius: BorderRadius.all(Radius.circular(5)),
+                        ),
+                      ),
+                    ),
+                  ),
                   if (_placeFile(
                         'terminal_wall_trans_OK.webp',
                         const Rect.fromLTWH(0.035, 0.205, 0.145, 0.355),

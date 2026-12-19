@@ -332,6 +332,9 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                   );
                 }
                 if (!snapshot.hasData) {
+                  if (widget.terminalMode) {
+                    return _buildTerminalLoadingDisplay(context);
+                  }
                   return const Center(child: CircularProgressIndicator());
                 }
                 final data = snapshot.data!;
@@ -359,6 +362,46 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
           onBack: () => Navigator.of(routeContext).pop(),
           onPlayAudio: widget.onPlayAudio,
           onGameplayInteraction: widget.onGameplayInteraction,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTerminalLoadingDisplay(BuildContext context) {
+    return ColoredBox(
+      color: const Color(0xFF07120E),
+      child: Center(
+        child: AspectRatio(
+          aspectRatio: 16 / 9,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              const ColoredBox(color: Color(0xFF10251C)),
+              Positioned(
+                left: 0.085,
+                top: 0.115,
+                right: 0.085,
+                bottom: 0.12,
+                child: const ColoredBox(color: Color(0xFF10251C)),
+              ),
+              Image.asset(
+                'game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_display_bezel_trans_OK.webp',
+                fit: BoxFit.fill,
+                errorBuilder: (_, _, _) =>
+                    const ColoredBox(color: Color(0xFF17251F)),
+              ),
+              Positioned(
+                top: 0.015,
+                right: 0.035,
+                child: IconButton(
+                  key: const Key('dmi-terminal-close'),
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                  onPressed: widget.onBack,
+                  icon: const Icon(Icons.close, color: Colors.white),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
