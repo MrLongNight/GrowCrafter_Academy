@@ -4,19 +4,23 @@
 **Geltungsbereich:** Alle zehn kanonischen Szenen, die belegten MVP-Spielaktionen, dokumentierten Szenenereignisse, Geräte-/Smart-Controller-Feedback und Szenenambiences.  
 **Zweck:** Eine einzige Soll-/Ist-Quelle. Gezählt werden konkrete Audiodateien, nicht bloß Kategorien oder Trigger. Gemeinsame Sounds werden szenenübergreifend wiederverwendet und nicht doppelt gezählt.
 
-## 1. Gesamtzahlen
+## 1. Zählstatus – visuelle Szenenprüfung läuft
 
-| Kennzahl | Soll | Ist als QA registriert | Fehlend |
-|---|---:|---:|---:|
-| One-Shot-Dateien | **39** | **14** | **25** |
-| Szenen-Ambiences (Loops) | **9** | **0** | **9** |
-| **Gesamter Datei-Sollbestand** | **48** | **14** | **34** |
+**Eine finale Soll-Gesamtzahl ist noch nicht freigegeben.** Die frühere 48-Dateien-Rechnung war vor der vollständigen Prüfung der Szenen-Bildsequenzen erstellt und ist nicht belastbar.
 
-**Wichtig:** 14 vorhandene Dateien sind technische QA-Kandidaten, keine Hör- oder Runtime-Freigaben. Runtime-Freigaben: **0**. Die 180 importierten WAVs sind ungeprüfte Rohkandidaten und zählen bis zur Einzelprüfung nicht als Ist-Bestand.
+| Kennzahl | Stand |
+|---|---:|
+| Registrierte QA-Dateien | **14** |
+| Runtime-freigegebene Dateien | **0** |
+| Geprüfte Animationsgruppen in vorhandenen Szenen | **76** |
+| Geprüfte Szenen mit Animationsgruppen | **7** |
+| Finale benötigte Audio-Dateien | **noch zu ermitteln** |
 
-Die 48 Dateien sind die konkrete, derzeit aus Spielumfang und vorhandenen Szenen-/Gameplay-Dokumenten abgeleitete Mindest-Soll-Liste. Musik/Radio und Voice/TTS werden als eigene Medienbestände geführt; sie sind nicht in den 49 SFX-/Ambience-Dateien versteckt. Die fünf Radio-Senderprofile sind keine fünf vorhandenen Tracks; die Track-Anzahl bleibt offen, bis Playlists und Track-IDs festgelegt sind.
+Die 76 Animationsgruppen sind keine 76 verschiedenen Sounds. Viele teilen sich Foley (Schritte, Fahrzeuge, Tierlaute, Geräte-Loops); andere sind stumm oder gehören zu Voice/TV-Medien. Die vollständige Zuordnung jeder Sequenz zu SFX, Loop, Voice/Media oder stumm steht in **[AUDIO_SCENE_SEQUENCE_AUDIT.md](AUDIO_SCENE_SEQUENCE_AUDIT.md)**.
 
-## 2. One-Shot-Soll-Liste (40 Dateien)
+Die 180 importierten WAV-Rohdateien bleiben ungeprüfte Quellenkandidaten und zählen nicht als vorhandene Spielsounds. Musik/Radio und Voice/TTS werden als getrennte Medienbestände geführt.
+
+## 2. Vorläufige Cue-Liste (nicht vollständig, Zählung ausgesetzt)
 
 Status-Legende: **VORHANDEN-QA** = Datei im zentralen Register; **FEHLT** = noch keine passende QA-Datei; **BEDARF BELEGT** = Szene-/Gameplay-Dokument nennt das Ereignis; **MATERIALBEDINGT** = erst bei bestätigtem Boden/Trigger einsetzen.
 
@@ -60,7 +64,7 @@ Status-Legende: **VORHANDEN-QA** = Datei im zentralen Register; **FEHLT** = noch
 
 **Zählhinweis:** Die Tabelle enthält 39 Dateien. Die gemeinsame Papiertüten-Datei deckt S06 und S08 ab; es wird kein zweites Tüten-Sample gezählt. Laminat und Kies sind zwei Takes je Material. Für die vier bereits vorhandenen Footsteps gilt weiterhin: keine weiteren Footstep-Varianten beschaffen, bevor der vorhandene Bestand konsolidiert und gehört wurde.
 
-## 3. Szenen-Ambience-Soll (9 Loops)
+## 3. Vorläufige Ambience-Liste (nicht vollständig, Zählung ausgesetzt)
 
 Je Szene wird ein wiederverwendbarer, sauber loopender Grundraumklang angesetzt. S08 hat zwei klar dokumentierte Tageszustände und deshalb zwei getrennte Loops. Die Übergangsszenen S05/S06 erhalten keinen eigenen Dauerloop: laut City-Map-Spezifikation sind sie kurze Durchlauf-/Übergangsbilder.
 
@@ -87,7 +91,7 @@ Je Szene wird ein wiederverwendbarer, sauber loopender Grundraumklang angesetzt.
 - Keine zusätzlichen Tür-, Auto-, Katzen-, Ventilator- oder Prop-Sounds nur aufgrund eines sichtbaren Bildobjekts. Sie werden erst aufgenommen, wenn eine konkrete, tatsächlich abgespielte Interaktion/Animation existiert.
 - S05/S06/S08-Guide-Cues werden als Spiel-Soll geführt, obwohl die Runtime-Callsites noch nicht vollständig verdrahtet sind. Das ist eine Integrationslücke, kein Grund, diese dokumentierten Ereignisse aus der Bedarfsliste zu löschen.
 
-## 5. Szenenabdeckung und offene Klärungen
+## 5. Vorläufige Szenenabdeckung und offene Klärungen
 
 | Szene | Audio-Soll aus belegten Aktionen/Dokumenten | Status |
 |---|---|---|
