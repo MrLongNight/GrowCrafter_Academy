@@ -12,7 +12,7 @@ on:
     paths:
       - ".github/workflows/sonniss-gdc-part-import.trigger"
 permissions:
-  contents: read
+  contents: write
   actions: write
 jobs:
   inspect-and-stage:
@@ -68,6 +68,19 @@ jobs:
           for item in manifest: print(item["archive_path"])
           if not manifest: raise SystemExit("No candidate files found in this ZIP part.")
           PY
+      - name: Commit extracted candidates into the repository for review
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "game_assets/audio/sfx/sonniss_gdc2024/part${PART}/"
+          if git diff --cached --quiet; then
+            echo "No new candidate files to commit."
+          else
+            git commit -m "audio: stage Sonniss GDC 2024 part ${PART} candidates for review"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - name: Upload sourced candidate files and manifest
         uses: actions/upload-artifact@v4
         with:
