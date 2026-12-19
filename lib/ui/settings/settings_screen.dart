@@ -410,17 +410,6 @@ class SettingsScreen extends StatelessWidget {
                           ),
                           trailing: Text(appVersion),
                         ),
-                        if (onOpenRigEditor != null) ...[
-                          const Divider(),
-                          ListTile(
-                            key: const Key('settings-c01-rig-editor'),
-                            leading: const Icon(Icons.accessibility_new),
-                            title: const Text('C01 Rig Notfall-Editor'),
-                            subtitle: const Text('Körperteile ausrichten und Rig exportieren'),
-                            trailing: const Icon(Icons.chevron_right),
-                            onTap: onOpenRigEditor,
-                          ),
-                        ],
                         if (debugMenuEnabled && onOpenDebugMenu != null) ...[
                           const Divider(),
                           ListTile(
