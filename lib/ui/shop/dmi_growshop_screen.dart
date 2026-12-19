@@ -265,49 +265,57 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     final l10n = AppLocalizations.of(context)!;
     final game = ref.watch(gameSessionProvider);
     return Scaffold(
-      appBar: widget.terminalMode ? null : AppBar(
-        leading: IconButton(
-          key: const Key('dmi-shop-back'),
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: widget.onBack,
-          icon: const Icon(Icons.arrow_back),
-        ),
-        title: Text(AppLocalizations.of(context)!.dmi_growshop_grow_shop_s01),
-        actions: [
-          if (widget.onOpenSeedshop != null)
-            TextButton.icon(
-              key: const Key('dmi-shop-open-seedshop'),
-              onPressed: widget.onOpenSeedshop,
-              icon: const Icon(Icons.spa_outlined),
-              label: Text(AppLocalizations.of(context)!.dmi_growshop_seed_shop),
-            ),
-          if (game != null)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Center(
-                child: Chip(
-                  avatar: const Icon(Icons.toll_outlined, size: 18),
-                  label: Text(l10n.academy_shell_coins(game.wallet.coins)),
-                ),
+      appBar: widget.terminalMode
+          ? null
+          : AppBar(
+              leading: IconButton(
+                key: const Key('dmi-shop-back'),
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                onPressed: widget.onBack,
+                icon: const Icon(Icons.arrow_back),
+              ),
+              title: Text(
+                AppLocalizations.of(context)!.dmi_growshop_grow_shop_s01,
+              ),
+              actions: [
+                if (widget.onOpenSeedshop != null)
+                  TextButton.icon(
+                    key: const Key('dmi-shop-open-seedshop'),
+                    onPressed: widget.onOpenSeedshop,
+                    icon: const Icon(Icons.spa_outlined),
+                    label: Text(
+                      AppLocalizations.of(context)!.dmi_growshop_seed_shop,
+                    ),
+                  ),
+                if (game != null)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Center(
+                      child: Chip(
+                        avatar: const Icon(Icons.toll_outlined, size: 18),
+                        label: Text(
+                          l10n.academy_shell_coins(game.wallet.coins),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+              bottom: TabBar(
+                controller: _tabs,
+                tabs: [
+                  Tab(
+                    key: const Key('dmi-shop-catalog-tab'),
+                    icon: const Icon(Icons.storefront_outlined),
+                    text: AppLocalizations.of(context)!.dmi_growshop_catalogue,
+                  ),
+                  Tab(
+                    key: const Key('dmi-shop-inventory-tab'),
+                    icon: const Icon(Icons.inventory_2_outlined),
+                    text: AppLocalizations.of(context)!.dmi_growshop_inventory,
+                  ),
+                ],
               ),
             ),
-        ],
-        bottom: TabBar(
-          controller: _tabs,
-          tabs: [
-            Tab(
-              key: const Key('dmi-shop-catalog-tab'),
-              icon: const Icon(Icons.storefront_outlined),
-              text: AppLocalizations.of(context)!.dmi_growshop_catalogue,
-            ),
-            Tab(
-              key: const Key('dmi-shop-inventory-tab'),
-              icon: const Icon(Icons.inventory_2_outlined),
-              text: AppLocalizations.of(context)!.dmi_growshop_inventory,
-            ),
-          ],
-        ),
-      ),
       body: game == null
           ? Center(
               child: Text(
@@ -369,7 +377,9 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     }.toList()..sort();
     final filtered = _selectedCategory == null
         ? products
-        : products.where((product) => product.category == _selectedCategory).toList();
+        : products
+              .where((product) => product.category == _selectedCategory)
+              .toList();
 
     return ColoredBox(
       color: const Color(0xFF07120E),
@@ -386,9 +396,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                   Image.asset(
                     'game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_display_bezel_trans_OK.webp',
                     fit: BoxFit.fill,
-                    errorBuilder: (_, _, _) => const ColoredBox(
-                      color: Color(0xFF17251F),
-                    ),
+                    errorBuilder: (_, _, _) =>
+                        const ColoredBox(color: Color(0xFF17251F)),
                   ),
                   Positioned(
                     left: width * 0.085,
@@ -434,9 +443,15 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                                 scrollDirection: Axis.horizontal,
                                 children: [
                                   ChoiceChip(
-                                    label: Text(l10n.dmi_growshop_all_mvp(products.length)),
+                                    label: Text(
+                                      l10n.dmi_growshop_all_mvp(
+                                        products.length,
+                                      ),
+                                    ),
                                     selected: _selectedCategory == null,
-                                    onSelected: (_) => setState(() => _selectedCategory = null),
+                                    onSelected: (_) => setState(
+                                      () => _selectedCategory = null,
+                                    ),
                                   ),
                                   for (final category in categories)
                                     Padding(
@@ -444,7 +459,9 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                                       child: ChoiceChip(
                                         label: Text(category),
                                         selected: _selectedCategory == category,
-                                        onSelected: (_) => setState(() => _selectedCategory = category),
+                                        onSelected: (_) => setState(
+                                          () => _selectedCategory = category,
+                                        ),
                                       ),
                                     ),
                                 ],
@@ -457,41 +474,67 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                                 itemCount: filtered.length,
                                 itemBuilder: (context, index) {
                                   final product = filtered[index];
-                                  final failure = data.service.canBuy(product.id, game);
-                                  final unlocked = AcademyProgressService.isProductUnlocked(
-                                    product,
-                                    game.academyProgress,
+                                  final failure = data.service.canBuy(
+                                    product.id,
+                                    game,
                                   );
+                                  final unlocked =
+                                      AcademyProgressService.isProductUnlocked(
+                                        product,
+                                        game.academyProgress,
+                                      );
                                   return Card(
                                     key: Key('dmi-growshop-item-${product.id}'),
                                     color: const Color(0xFF1B3A2D),
                                     margin: const EdgeInsets.only(bottom: 3),
                                     child: ListTile(
-                                      onTap: () => _showProductDetails(context, data, game, product),
+                                      onTap: () => _showProductDetails(
+                                        context,
+                                        data,
+                                        game,
+                                        product,
+                                      ),
                                       dense: true,
                                       visualDensity: VisualDensity.compact,
                                       title: Text(
                                         product.name,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(color: Colors.white),
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                        ),
                                       ),
                                       subtitle: Text(
                                         unlocked
                                             ? 'Tier ${product.tier} · ${product.category ?? ''}'
-                                            : l10n.dmi_growshop_locked_unlock(product.unlockAnyOf.join(', ')),
+                                            : l10n.dmi_growshop_locked_unlock(
+                                                product.unlockAnyOf.join(', '),
+                                              ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(color: Color(0xFFB8D0BF)),
+                                        style: const TextStyle(
+                                          color: Color(0xFFB8D0BF),
+                                        ),
                                       ),
                                       trailing: SizedBox(
                                         width: 82,
                                         child: FilledButton.tonal(
-                                          key: Key('dmi-growshop-buy-${product.id}'),
+                                          key: Key(
+                                            'dmi-growshop-buy-${product.id}',
+                                          ),
                                           onPressed: failure == null
-                                              ? () => _purchase(context, data.service, game, product)
+                                              ? () => _purchase(
+                                                  context,
+                                                  data.service,
+                                                  game,
+                                                  product,
+                                                )
                                               : null,
-                                          child: Text(l10n.academy_shell_coins(product.priceCoins)),
+                                          child: Text(
+                                            l10n.academy_shell_coins(
+                                              product.priceCoins,
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -509,7 +552,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                     right: width * 0.035,
                     child: IconButton(
                       key: const Key('dmi-terminal-close'),
-                      tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                      tooltip: MaterialLocalizations.of(context)
+                          .closeButtonTooltip,
                       onPressed: widget.onBack,
                       icon: const Icon(Icons.close, color: Colors.white),
                     ),
@@ -584,10 +628,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     );
   }
 
-  Widget _buildCatalogTab(
-    BuildContext context,
-    _DmiShopData data,
-  ) {
+  Widget _buildCatalogTab(BuildContext context, _DmiShopData data) {
     final l10n = AppLocalizations.of(context)!;
     final hourOfDay = ref.read(clockProvider).nowUtc().toLocal().hour;
     final catalogueLabel = l10n.dmi_growshop_counter_show_all_mvp_items;

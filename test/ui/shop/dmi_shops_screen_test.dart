@@ -115,9 +115,11 @@ void main() {
     await tester.pump();
     expect(seedshopOpened, isTrue);
 
-    await tester.tap(find.byKey(const ValueKey<String>(
-      'walker-hotspot-growshop-ordering-terminal',
-    )));
+    await tester.tap(
+      find.byKey(
+        const ValueKey<String>('walker-hotspot-growshop-ordering-terminal'),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.text('GROW EQUIPMENT'), findsOneWidget);
 
@@ -182,48 +184,52 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('S01 wall terminal opens fullscreen equipment and returns to same scene', (
-    tester,
-  ) async {
-    final interactions = <String>[];
-    final container = ProviderContainer(
-      overrides: [clockProvider.overrideWithValue(FakeClock(nowUtc))],
-    );
-    addTearDown(container.dispose);
-    container.read(gameSessionProvider.notifier).currentState = buildFundedState();
+  testWidgets(
+    'S01 wall terminal opens fullscreen equipment and returns to same scene',
+    (tester) async {
+      final interactions = <String>[];
+      final container = ProviderContainer(
+        overrides: [clockProvider.overrideWithValue(FakeClock(nowUtc))],
+      );
+      addTearDown(container.dispose);
+      container.read(gameSessionProvider.notifier).currentState =
+          buildFundedState();
 
-    await tester.pumpWidget(
-      wrapScreen(
-        container,
-        DmiGrowshopScreen(
-          onBack: () {},
-          animateScene: false,
-          onGameplayInteraction: (event) {
-            interactions.add(event.actionId);
-            return true;
-          },
+      await tester.pumpWidget(
+        wrapScreen(
+          container,
+          DmiGrowshopScreen(
+            onBack: () {},
+            animateScene: false,
+            onGameplayInteraction: (event) {
+              interactions.add(event.actionId);
+              return true;
+            },
+          ),
         ),
-      ),
-    );
-    await pumpAfterAssets(tester);
+      );
+      await pumpAfterAssets(tester);
 
-    expect(find.byKey(const Key('s01-l3-ordering-terminal')), findsOneWidget);
-    expect(find.byType(DraggableScrollableSheet), findsNothing);
-    await tester.tap(find.byKey(const ValueKey<String>(
-      'walker-hotspot-growshop-ordering-terminal',
-    )));
-    await tester.pumpAndSettle();
+      expect(find.byKey(const Key('s01-l3-ordering-terminal')), findsOneWidget);
+      expect(find.byType(DraggableScrollableSheet), findsNothing);
+      await tester.tap(
+        find.byKey(
+          const ValueKey<String>('walker-hotspot-growshop-ordering-terminal'),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(interactions, contains('shop.open_terminal'));
-    expect(find.text('GROW EQUIPMENT'), findsOneWidget);
-    expect(find.byKey(const Key('dmi-terminal-close')), findsOneWidget);
+      expect(interactions, contains('shop.open_terminal'));
+      expect(find.text('GROW EQUIPMENT'), findsOneWidget);
+      expect(find.byKey(const Key('dmi-terminal-close')), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('dmi-terminal-close')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('s01-growshop-stage')), findsOneWidget);
-    expect(find.byKey(const Key('dmi-terminal-close')), findsNothing);
-    expect(tester.takeException(), isNull);
-  });
+      await tester.tap(find.byKey(const Key('dmi-terminal-close')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('s01-growshop-stage')), findsOneWidget);
+      expect(find.byKey(const Key('dmi-terminal-close')), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('Growshop allows installing multiple pots from one soil bundle', (
     tester,
@@ -251,9 +257,11 @@ void main() {
     );
     await pumpAfterAssets(tester);
 
-    await tester.tap(find.byKey(const ValueKey<String>(
-      'walker-hotspot-growshop-ordering-terminal',
-    )));
+    await tester.tap(
+      find.byKey(
+        const ValueKey<String>('walker-hotspot-growshop-ordering-terminal'),
+      ),
+    );
     await tester.pumpAndSettle();
 
     final buySoil = find.byKey(const Key('dmi-growshop-buy-soil_t1_01'));
@@ -279,9 +287,7 @@ void main() {
 
     // A placed pot must not hide the action to add another pot from the same
     // purchased soil bundle; removal remains available independently.
-    final installAnotherPot = find.byKey(
-      const Key('dmi-equip-soil_t1_01'),
-    );
+    final installAnotherPot = find.byKey(const Key('dmi-equip-soil_t1_01'));
     final removePots = find.byKey(const Key('dmi-unequip-soil_t1_01'));
     expect(installAnotherPot, findsOneWidget);
     expect(removePots, findsOneWidget);
@@ -289,7 +295,10 @@ void main() {
     await tester.pumpAndSettle();
 
     final afterSecondPot = container.read(gameSessionProvider)!;
-    expect(afterSecondPot.room.equipment.items.keys, containsAll(['pot_1', 'pot_2']));
+    expect(
+      afterSecondPot.room.equipment.items.keys,
+      containsAll(['pot_1', 'pot_2']),
+    );
     expect(interactionEvents.where((id) => id == 'shop.equip'), hasLength(2));
     expect(tester.takeException(), isNull);
   });
