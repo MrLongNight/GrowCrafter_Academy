@@ -156,8 +156,17 @@ testWidgets('animates the C01 preview while character selection is open', (
     expect(find.byKey(const Key('c01-editor-run')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-animation-toggle')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-animation-toggle')), findsOneWidget);
-    expect(tester.getTopLeft(find.byKey(const Key('c01-editor-run'))).dx,
-      greaterThan(tester.getTopLeft(find.byKey(const Key('c01-editor-character-stage'))).dx));
+    final editorStage = find.byKey(const Key('c01-editor-character-stage'));
+    final controlPanel = find.byKey(const Key('c01-editor-control-panel'));
+    final runButton = find.byKey(const Key('c01-editor-run'));
+    expect(
+      tester.getTopRight(controlPanel).dx,
+      closeTo(tester.getTopRight(editorStage).dx, 0.1),
+    );
+    expect(
+      tester.getSize(runButton).width,
+      closeTo(tester.getSize(controlPanel).width - 16, 0.1),
+    );
     expect(tester.getSize(find.byKey(const Key('c01-editor-zoom'))).width,
       lessThanOrEqualTo(154));
     expect(find.byKey(const Key('c01-editor-idle')), findsOneWidget);
