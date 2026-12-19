@@ -39,7 +39,6 @@ import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/academy/academy_screen.dart';
 import 'package:growcrafter_academy/ui/debug/debug_menu_screen.dart';
-import 'package:growcrafter_academy/ui/debug/c01_rig_editor_screen.dart';
 import 'package:growcrafter_academy/ui/events/death_report_dialog.dart';
 import 'package:growcrafter_academy/ui/events/game_event_mapper.dart';
 import 'package:growcrafter_academy/ui/events/offline_summary_dialog.dart';
@@ -114,8 +113,6 @@ enum _AppRoute {
   harvest,
   academy,
   journal,
-  debugMenu,
-  c01RigEditor,
 }
 
 const _characterPresetIds = <String>{
@@ -723,7 +720,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       onOpenDebugMenu: kDebugMode
           ? () => _pushRoute(_AppRoute.debugMenu)
           : null,
-      onOpenRigEditor: () => _pushRoute(_AppRoute.c01RigEditor),
     ),
     _AppRoute.growRoom || _AppRoute.growLink => GrowRoomScreen(
       openGrowLinkOnEntry: route == _AppRoute.growLink,
@@ -776,7 +772,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       onUnlockMvpCore: _debugUnlockMvpCore,
       onAdvancePlantStage: _debugAdvancePlantStage,
     ),
-    _AppRoute.c01RigEditor => const C01RigEditorScreen(),
   };
 
   void _beginSceneTransition(SceneId target) {
@@ -1250,7 +1245,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                       _AppRoute.academy => '/academy',
                       _AppRoute.journal => '/journal',
                       _AppRoute.debugMenu => '/debug',
-                      _AppRoute.c01RigEditor => '/c01-rig-editor',
                     },
                     key: ValueKey<String>('${_routes[index].name}-$index'),
                     child: _buildRoute(_routes[index]),
