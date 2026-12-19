@@ -24,7 +24,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('city-map-destination-s03Wohnzimmer')));
+    await tester.tap(
+      find.byKey(const Key('city-map-destination-s03Wohnzimmer')),
+    );
     await tester.pump();
     expect(find.byKey(const Key('scene-transition-screen')), findsOneWidget);
     expect(
@@ -42,10 +44,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-
-  testWidgets('city map is the hub and settings return to it', (
-    tester,
-  ) async {
+  testWidgets('city map is the hub and settings return to it', (tester) async {
     tester.binding.platformDispatcher.localesTestValue = const [Locale('de')];
     addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
 

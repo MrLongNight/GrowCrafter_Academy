@@ -34,14 +34,15 @@ class _SceneTransitionScreenState extends State<SceneTransitionScreen>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1250),
-    )..addStatusListener((status) {
-        if (status == AnimationStatus.completed && mounted) {
-          widget.onComplete();
-        }
-      });
+    _controller =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 1250),
+        )..addStatusListener((status) {
+          if (status == AnimationStatus.completed && mounted) {
+            widget.onComplete();
+          }
+        });
     _controller.forward();
   }
 
