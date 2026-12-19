@@ -382,12 +382,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                 heightFactor: 0.765,
                 child: ColoredBox(color: Color(0xFF10251C)),
               ),
-              Image.asset(
-                'game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_display_bezel_trans_OK.webp',
-                fit: BoxFit.fill,
-                errorBuilder: (_, _, _) =>
-                    const ColoredBox(color: Color(0xFF17251F)),
-              ),
+                  const ColoredBox(color: Color(0xFF10251F)),
               Positioned(
                 top: 0.015,
                 right: 0.035,
@@ -434,12 +429,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
               return Stack(
                 fit: StackFit.expand,
                 children: [
-                  Image.asset(
-                    'game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_display_bezel_trans_OK.webp',
-                    fit: BoxFit.fill,
-                    errorBuilder: (_, _, _) =>
-                        const ColoredBox(color: Color(0xFF17251F)),
-                  ),
+                  const ColoredBox(color: Color(0xFF10251F)),
                   Positioned(
                     left: width * 0.085,
                     top: height * 0.115,
