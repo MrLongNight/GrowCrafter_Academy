@@ -60,6 +60,7 @@ void main() {
     var addedCoins = 0;
     var unlockedCore = 0;
     var advancedStage = 0;
+    var openedCharacterEditor = 0;
 
     await tester.pumpWidget(
       wrap(
@@ -69,6 +70,7 @@ void main() {
           onAddCoins: (v) => addedCoins += v,
           onUnlockMvpCore: () => unlockedCore++,
           onAdvancePlantStage: () => advancedStage++,
+          onOpenCharacterEditor: () => openedCharacterEditor++,
           readRecentLogs: () => const ['[INFO] test log entry'],
         ),
       ),
@@ -83,6 +85,7 @@ void main() {
     await tester.tap(find.byKey(const Key('debug-add-coins-500')));
     await tester.tap(find.byKey(const Key('debug-unlock-mvp-core')));
     await tester.tap(find.byKey(const Key('debug-advance-plant-stage')));
+    await tester.tap(find.byKey(const Key('debug-open-c01-editor')));
     await tester.pump();
 
     expect(advances, const [
@@ -93,6 +96,7 @@ void main() {
     expect(addedCoins, 500);
     expect(unlockedCore, 1);
     expect(advancedStage, 1);
+    expect(openedCharacterEditor, 1);
 
     await tester.ensureVisible(find.byKey(const Key('debug-recent-logs')));
     expect(find.text('[INFO] test log entry'), findsOneWidget);
