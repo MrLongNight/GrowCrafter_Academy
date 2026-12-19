@@ -15,7 +15,7 @@
 | Benötigte QA-Dateien laut aktuellem MVP-Soll | **18** |
 | Bereits als passende QA-Dateien registriert | **14** |
 | **Noch fehlende QA-Dateien** | **4** |
-| Davon fehlend: Laminat-Footsteps | **2**** |
+| Davon fehlend: Laminat-Footsteps | **2** |
 | Davon fehlend: Kies-Footsteps | **2** |
 | Davon bereits vorhanden: projekt-eigene SFX | **10** |
 | Davon bereits vorhanden: Holz-/Beton-Footsteps | **4** |
