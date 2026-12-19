@@ -139,7 +139,9 @@ void main() {
       ),
     );
     await _waitForRig(tester);
-    await tester.pumpAndSettle();
+    // Sprite assets include animated WebP layers. pumpAndSettle waits forever
+    // for their image streams; one bounded frame is enough for the still proof.
+    await tester.pump(const Duration(milliseconds: 100));
 
     const boneIds = [
       'pelvis',
