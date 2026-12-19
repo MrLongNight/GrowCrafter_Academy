@@ -488,7 +488,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     setState(() => _routes.add(route));
   }
 
-
   Future<String> _exportSaveJson() async {
     final current = ref.read(gameSessionProvider);
     if (current == null) {
@@ -794,8 +793,10 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   }
 
   void _completeSceneTransition() {
-    if (!mounted || _routes.isEmpty ||
-        _routes.last != _AppRoute.sceneTransition) return;
+    if (!mounted ||
+        _routes.isEmpty ||
+        _routes.last != _AppRoute.sceneTransition)
+      return;
     setState(() {
       final target = _transitionTarget;
       _routes.removeLast();
@@ -873,9 +874,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
             current.player.appearance['characterId'],
           );
       _showIntro =
-          !_showLegalNotice &&
-          !_showCharacterSelection &&
-          widget.enableIntro;
+          !_showLegalNotice && !_showCharacterSelection && widget.enableIntro;
     });
     if (!_showLegalNotice) _scheduleUiEventPresentation();
   }
