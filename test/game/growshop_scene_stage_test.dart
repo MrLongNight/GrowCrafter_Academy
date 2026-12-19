@@ -112,7 +112,7 @@ void main() {
       's01-l2-customer-tote',
       's01-l2-cat',
       's01-l2-animated-prop-dwc',
-      's01-l2-mug-coffee',
+      's01-l2-mug-01',
     ]) {
       expect(find.byKey(Key(key)), findsOneWidget, reason: 'Missing $key');
     }
@@ -209,13 +209,27 @@ void main() {
             child: SizedBox(
               width: size.width,
               height: size.height,
-              child: GrowshopSceneStage(
-                registry: registry,
-                hourOfDay: 20,
-                catalogueLabel: 'Katalog',
-                tentsLabel: 'Growzelte',
-                seedshopLabel: 'Seedshop',
-                animate: false,
+              child: WalkerCharacter(
+                characterSprite: const SizedBox.shrink(),
+                walkablePolygon: const [
+                  Offset(0.03, 0.78),
+                  Offset(0.97, 0.78),
+                  Offset(1, 0.98),
+                  Offset(0, 0.98),
+                ],
+                child: GrowshopSceneStage(
+                  registry: registry,
+                  hourOfDay: 20,
+                  catalogueLabel: 'Katalog',
+                  tentsLabel: 'Growzelte',
+                  seedshopLabel: 'Seedshop',
+                  animate: false,
+                ),
+                foreground: GrowshopSceneForeground(
+                  registry: registry,
+                  hourOfDay: 20,
+                  animate: false,
+                ),
               ),
             ),
           ),
@@ -464,6 +478,11 @@ void main() {
     expect(
       (drink.image as AssetImage).assetName,
       contains('mug_steam_trans_g03_f01'),
+    );
+    expect(
+      tester.getRect(find.byKey(const Key('s01-l2-cat'))).top,
+      greaterThan(0.8 * 720),
+      reason: 'The shop cat is placed on the floor, not over the counter.',
     );
     expect(tester.takeException(), isNull);
   });

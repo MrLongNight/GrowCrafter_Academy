@@ -512,12 +512,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
         : const Rect.fromLTWH(0.420, 0.850, 0.090, 0.080);
     return entry == null
         ? null
-        : _place(
-            entry,
-            bounds,
-            rect,
-            key: const Key('s01-l2-cat'),
-          );
+        : _place(entry, bounds, rect, key: const Key('s01-l2-cat'));
   }
 
   List<Widget> _animatedProps(Rect rect, bool reducedMotion) {
