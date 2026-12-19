@@ -3,10 +3,18 @@ on:
   workflow_dispatch:
     inputs:
       confirm_generation:
-        description: "Authorize public Q4 model download and CPU-only TTS generation (creates audio artifacts)"
+        description: "Authorize public Q4 model download and CPU-only TTS generation"
         required: true
         type: boolean
         default: false
+      benchmark_scope:
+        description: "Start with one representative speed test; choose all 13 clips only after reviewing its RTF"
+        required: true
+        type: choice
+        options:
+          - cpu_preflight
+          - full_benchmark
+        default: cpu_preflight
 permissions:
   contents: read
 env:
@@ -73,7 +81,7 @@ jobs:
           for name,expected_size in files.items():
               path=Path(hf_hub_download(repo_id=repo,filename=name,revision=revision,local_dir=".tts-models"))
               if not path.is_file() or path.stat().st_size != expected_size:
-                  raise SystemExit(f"Modelldatei fehlt oder Prüfsumme/Größe stimmt nicht: {path}")
+                  raise SystemExit(f"Modelldatei fehlt oder Größe stimmt nicht: {path}")
               print(f"Verified {path}: {path.stat().st_size:,} bytes")
           PY
       - name: Start persistent CPU-only Q4 inference server
@@ -95,35 +103,53 @@ jobs:
           cat tts-logs/qwentts-cpp-server.log
           echo "CPU server did not become ready in 10 minutes."
           exit 1
+      - name: Select preflight or full benchmark matrix
+        run: |
+          if [ "${{ inputs.benchmark_scope }}" = "cpu_preflight" ]; then
+            echo "TTS_MANIFEST=audio/voice_samples/tts_cpu_preflight.json" >> "$GITHUB_ENV"
+          else
+            echo "TTS_MANIFEST=audio/voice_samples/tts_benchmark_jobs.json" >> "$GITHUB_ENV"
+          fi
       - name: Restore successful per-job audio cache
         uses: actions/cache@v4
         with:
           path: .tts-cache
-          key: qwen3-tts-cpu-q4-v1-${{ hashFiles('audio/voice_samples/tts_benchmark_jobs.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: qwen3-tts-cpu-q4-v1-${{ inputs.benchmark_scope }}-${{ hashFiles('audio/voice_samples/tts_benchmark_jobs.json', 'audio/voice_samples/tts_cpu_preflight.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            qwen3-tts-cpu-q4-v1-${{ hashFiles('audio/voice_samples/tts_benchmark_jobs.json') }}-
-      - name: Generate benchmark through persistent CPU backend
+            qwen3-tts-cpu-q4-v1-${{ inputs.benchmark_scope }}-${{ hashFiles('audio/voice_samples/tts_benchmark_jobs.json', 'audio/voice_samples/tts_cpu_preflight.json') }}-
+      - name: Generate selected matrix through persistent CPU backend
         run: |
           python audio/voice_samples/tts_action_runner.py \
-            --manifest audio/voice_samples/tts_benchmark_jobs.json \
+            --manifest "$TTS_MANIFEST" \
             --backend python audio/voice_samples/qwentts_cpp_backend.py \
             --backend-persistent --output-dir tts-output --cache-dir .tts-cache --logs-dir tts-logs
+      - name: Print measured CPU generation speed
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest=json.loads(Path("tts-output/run_manifest.json").read_text(encoding="utf-8"))
+          for job in manifest["jobs"]:
+              print(f"{job['id']}: audio={job.get('duration_seconds')}s generation={job.get('generation_seconds')}s RTF={job.get('real_time_factor')}")
+          print(f"Summary: {manifest['completed_jobs']}/{manifest['total_jobs']} successful; failed={manifest['failed_jobs']}")
+          PY
       - name: Stop CPU inference server
         if: always()
         shell: bash
         run: |
           if [ -f tts-server.pid ]; then kill "$(cat tts-server.pid)" 2>/dev/null || true; fi
       - name: Build two compact listening files
+        if: ${{ inputs.benchmark_scope == 'full_benchmark' }}
         run: |
           python audio/voice_samples/tts_listening_packs.py \
             --run-manifest tts-output/run_manifest.json \
-            --jobs-manifest audio/voice_samples/tts_benchmark_jobs.json \
+            --jobs-manifest "$TTS_MANIFEST" \
             --output-dir tts-output/listening-packs --pause-seconds 1.2
       - name: Upload benchmark audio and CPU diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: qwen3-tts-german-cpu-q4-benchmark
+          name: qwen3-tts-german-cpu-q4-${{ inputs.benchmark_scope }}
           path: |
             tts-output/
             tts-logs/

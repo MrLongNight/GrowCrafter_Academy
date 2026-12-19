@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "description": "Single representative German CPU-only Qwen3-TTS 1.7B VoiceDesign preflight; one clip only.",
+  "jobs": [{
+    "id": "cpu_preflight_voice_a_long_sample",
+    "voiceId": "de_voice_a",
+    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "model_version": "1.7B-VoiceDesign",
+    "text": "Willkommen zurück. Wir prüfen gemeinsam die nächste Aufgabe. Die Temperatur liegt bei zweiundzwanzig Komma fünf Grad. Die Luftfeuchtigkeit beträgt fünfundfünfzig Prozent. Bitte kontrolliere die Anzeige und bestätige anschließend, dass alle Werte korrekt übernommen wurden.",
+    "emotion": "neutral",
+    "output_format": "wav",
+    "seed": 42,
+    "language": "German",
+    "voiceDescription": "Männliche deutsche Stimme, mittlere bis tiefe Tonlage, warm, ruhig, erwachsen, sonor und mit klarer hochdeutscher Aussprache.",
+    "emotionInstruction": "Sprich neutral, ruhig und sachlich, ohne zusätzliche emotionale Färbung."
+  }]
+}

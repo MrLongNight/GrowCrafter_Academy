@@ -53,9 +53,11 @@ https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md
 https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/AOCL.md
 https://huggingface.co/Serveurperso/Qwen3-TTS-GGUF
 
-## Hörbenchmark
+## Gestufter Hörbenchmark
 
-13 Jobs:
+Der manuelle Workflow startet standardmäßig mit genau einem repräsentativen, längeren Sprachclip (CPU preflight). Damit wird zuerst der reale RTF auf dem GitHub-Runner gemessen. Die 13 Clips werden erst über die explizite Auswahl full_benchmark gestartet.
+
+Vollständiger Benchmark mit 13 Jobs:
 - drei deutsche Stimmenprofile × drei identische Testtexte = 9 Jobs.
 - fünf Emotionsversionen einer Warnmeldung; der neutrale Clip ist bereits in den neun Basisjobs enthalten.
 
