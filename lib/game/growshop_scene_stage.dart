@@ -311,7 +311,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
               reducedMotion: reducedMotion,
               width: 0.075,
               height: 0.115,
-              bottom: 0.71,
+              bottom: 0.60,
               durationMs: 28000,
               phaseOffsetMs: item.$3,
               fallbackFps: 7,
