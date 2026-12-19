@@ -89,17 +89,19 @@ void main() {
     const viewportKey = Key('c01-rig-visual-proof');
     await tester.pumpWidget(
       MaterialApp(
-        home: RepaintBoundary(
-          key: viewportKey,
-          child: SizedBox(
-            width: 240,
-            height: 480,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                CustomPaint(painter: _C01PreviewGridPainter()),
-                const C01CharacterRigV3Widget(phase: 0, idle: true),
-              ],
+        home: Center(
+          child: RepaintBoundary(
+            key: viewportKey,
+            child: SizedBox(
+              width: 240,
+              height: 480,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  CustomPaint(painter: _C01PreviewGridPainter()),
+                  const C01CharacterRigV3Widget(phase: 0, idle: true),
+                ],
+              ),
             ),
           ),
         ),
@@ -152,10 +154,12 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: SizedBox(
-          width: 240,
-          height: 480,
-          child: const C01CharacterRigV3Widget(phase: 0, idle: true),
+        home: Center(
+          child: SizedBox(
+            width: 240,
+            height: 480,
+            child: const C01CharacterRigV3Widget(phase: 0, idle: true),
+          ),
         ),
       ),
     );
