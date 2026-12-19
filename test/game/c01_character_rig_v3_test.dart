@@ -163,10 +163,26 @@ void main() {
     final viewportRect = tester.getRect(find.byKey(viewportKey));
     for (final boneId in boneIds) {
       final rect = tester.getRect(find.byKey(Key('c01-bone-$boneId')));
-      expect(rect.left - viewportRect.left, greaterThanOrEqualTo(-0.5), reason: boneId);
-      expect(rect.top - viewportRect.top, greaterThanOrEqualTo(-0.5), reason: boneId);
-      expect(rect.right - viewportRect.left, lessThanOrEqualTo(240.5), reason: boneId);
-      expect(rect.bottom - viewportRect.top, lessThanOrEqualTo(480.5), reason: boneId);
+      expect(
+        rect.left - viewportRect.left,
+        greaterThanOrEqualTo(-0.5),
+        reason: boneId,
+      );
+      expect(
+        rect.top - viewportRect.top,
+        greaterThanOrEqualTo(-0.5),
+        reason: boneId,
+      );
+      expect(
+        rect.right - viewportRect.left,
+        lessThanOrEqualTo(240.5),
+        reason: boneId,
+      );
+      expect(
+        rect.bottom - viewportRect.top,
+        lessThanOrEqualTo(480.5),
+        reason: boneId,
+      );
     }
 
     final boundary = tester.renderObject<RenderRepaintBoundary>(
