@@ -1,4 +1,5 @@
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
+import 'package:growcrafter_academy/ui/debug/c01_rig_editor_screen.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -59,7 +60,7 @@ class CharacterSelectionScreen extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
-                      _buildHeader(wide),
+                      _buildHeader(context, wide),
                       const SizedBox(height: 8),
                       Expanded(
                         child: wide
@@ -111,7 +112,7 @@ class CharacterSelectionScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(bool wide) => Row(
+  Widget _buildHeader(BuildContext context, bool wide) => Row(
     children: [
       Container(
         width: wide ? 280 : 220,
@@ -149,6 +150,13 @@ class CharacterSelectionScreen extends StatelessWidget {
           ),
       ),
       const Spacer(),
+      TextButton(
+        key: const Key('open-c01-rig-editor'),
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const C01RigEditorScreen()),
+        ),
+        child: const Text('RIG NOTFALL-EDITOR'),
+      ),
       if (wide)
         // l10n-ignore: fixed game progression label in the HUD.
         const Text(
