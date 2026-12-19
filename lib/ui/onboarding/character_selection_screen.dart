@@ -59,6 +59,12 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
         futureCharacterLabel ?? l10n.character_selection_future_label;
     final continueText = continueLabel ?? l10n.character_selection_continue;
 
+    if (_editorActive) {
+      return C01RigEditorPanel(
+        onExit: () => setState(() => _editorActive = false),
+      );
+    }
+
     return Scaffold(
       backgroundColor: const Color(0xFF14221D),
       body: SafeArea(
