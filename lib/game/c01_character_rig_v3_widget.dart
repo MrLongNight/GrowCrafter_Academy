@@ -296,7 +296,9 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
     final offsetY = (height - boundsHeight * scale) / 2 - minY * scale;
 
     final layers = <Widget>[];
-    for (final transform in solved) {
+    final drawOrder = [...solved]
+      ..sort((a, b) => a.bone.zIndex.compareTo(b.bone.zIndex));
+    for (final transform in drawOrder) {
       final bone = transform.bone;
       if (boneVisibility[bone.id] == false) continue;
       final meta = sprites[bone.spriteId] as Map<String, dynamic>;
