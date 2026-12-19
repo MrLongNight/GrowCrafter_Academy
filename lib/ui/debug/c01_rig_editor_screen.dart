@@ -122,9 +122,18 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
     }
     try {
       final imported = jsonDecode(raw) as Map<String, dynamic>;
-      final importedBones = ((imported['skeleton'] as Map<String, dynamic>)['bones_topological_order'] as List<dynamic>);
-      final importedById = {for (final item in importedBones) (item as Map<String, dynamic>)['id'] as String: item};
-      final baseBones = ((baseRig['skeleton'] as Map<String, dynamic>)['bones_topological_order'] as List<dynamic>);
+      final importedBones =
+          ((imported['skeleton']
+                  as Map<String, dynamic>)['bones_topological_order']
+              as List<dynamic>);
+      final importedById = {
+        for (final item in importedBones)
+          (item as Map<String, dynamic>)['id'] as String: item,
+      };
+      final baseBones =
+          ((baseRig['skeleton']
+                  as Map<String, dynamic>)['bones_topological_order']
+              as List<dynamic>);
       final nextOffsets = <String, Offset>{};
       final nextAngles = <String, double>{};
       final nextLayers = <String, int>{};
@@ -133,22 +142,37 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         final id = base['id'] as String;
         final candidate = importedById[id];
         if (candidate is! Map<String, dynamic>) continue;
-        final baseOffset = base['base_offset_px'] as List<dynamic>? ?? const [0, 0];
-        final importedOffset = candidate['base_offset_px'] as List<dynamic>? ?? baseOffset;
-        final dx = (importedOffset[0] as num).toDouble() - (baseOffset[0] as num).toDouble();
-        final dy = (importedOffset[1] as num).toDouble() - (baseOffset[1] as num).toDouble();
+        final baseOffset =
+            base['base_offset_px'] as List<dynamic>? ?? const [0, 0];
+        final importedOffset =
+            candidate['base_offset_px'] as List<dynamic>? ?? baseOffset;
+        final dx =
+            (importedOffset[0] as num).toDouble() -
+            (baseOffset[0] as num).toDouble();
+        final dy =
+            (importedOffset[1] as num).toDouble() -
+            (baseOffset[1] as num).toDouble();
         if (dx != 0 || dy != 0) nextOffsets[id] = Offset(dx, dy);
         final baseAngle = (base['rotation_offset_deg'] as num? ?? 0).toDouble();
-        final importedAngle = (candidate['rotation_offset_deg'] as num? ?? baseAngle).toDouble();
-        if (importedAngle != baseAngle) nextAngles[id] = importedAngle - baseAngle;
+        final importedAngle =
+            (candidate['rotation_offset_deg'] as num? ?? baseAngle).toDouble();
+        if (importedAngle != baseAngle)
+          nextAngles[id] = importedAngle - baseAngle;
         final baseLayer = (base['z_index'] as num).toInt();
-        final importedLayer = (candidate['editor_z_index'] as num? ?? baseLayer).toInt();
+        final importedLayer = (candidate['editor_z_index'] as num? ?? baseLayer)
+            .toInt();
         if (importedLayer != baseLayer) nextLayers[id] = importedLayer;
       }
       setState(() {
-        _offsets..clear()..addAll(nextOffsets);
-        _angles..clear()..addAll(nextAngles);
-        _layers..clear()..addAll(nextLayers);
+        _offsets
+          ..clear()
+          ..addAll(nextOffsets);
+        _angles
+          ..clear()
+          ..addAll(nextAngles);
+        _layers
+          ..clear()
+          ..addAll(nextLayers);
         if (_selectedBone != null) _syncSelectedFields(_selectedBone!);
       });
       _showMessage('Rig-Korrekturen geladen.');
@@ -159,19 +183,28 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
 
   void _showMessage(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _export(Map<String, dynamic> rig) async {
     final output = jsonDecode(jsonEncode(rig)) as Map<String, dynamic>;
-    final bones = ((output['skeleton'] as Map<String, dynamic>)['bones_topological_order'] as List<dynamic>);
+    final bones =
+        ((output['skeleton'] as Map<String, dynamic>)['bones_topological_order']
+            as List<dynamic>);
     for (final item in bones) {
       final bone = item as Map<String, dynamic>;
       final id = bone['id'] as String;
-      final baseOffset = bone['base_offset_px'] as List<dynamic>? ?? const [0, 0];
+      final baseOffset =
+          bone['base_offset_px'] as List<dynamic>? ?? const [0, 0];
       final offset = _offsets[id] ?? Offset.zero;
-      bone['base_offset_px'] = [(baseOffset[0] as num).toDouble() + offset.dx, (baseOffset[1] as num).toDouble() + offset.dy];
-      bone['rotation_offset_deg'] = (bone['rotation_offset_deg'] as num? ?? 0).toDouble() + (_angles[id] ?? 0);
+      bone['base_offset_px'] = [
+        (baseOffset[0] as num).toDouble() + offset.dx,
+        (baseOffset[1] as num).toDouble() + offset.dy,
+      ];
+      bone['rotation_offset_deg'] =
+          (bone['rotation_offset_deg'] as num? ?? 0).toDouble() +
+          (_angles[id] ?? 0);
       if (_layers.containsKey(id)) bone['editor_z_index'] = _layers[id];
     }
     output.remove('editor_overrides');
@@ -200,8 +233,9 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
             ),
           );
         }
-        final bones = (rig['skeleton'] as Map<String, dynamic>)['bones_topological_order']
-            as List<dynamic>;
+        final bones =
+            (rig['skeleton'] as Map<String, dynamic>)['bones_topological_order']
+                as List<dynamic>;
         final ids = bones
             .map((bone) => (bone as Map<String, dynamic>)['id'] as String)
             .toList();
@@ -253,15 +287,17 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                           onEditorDrag: (id, delta) {
                             setState(() {
                               _selectedBone = id;
-                              _offsets[id] = (_offsets[id] ?? Offset.zero) + delta;
-                              _angleController.text =
-                                  (_angles[id] ?? 0).toStringAsFixed(1);
+                              _offsets[id] =
+                                  (_offsets[id] ?? Offset.zero) + delta;
+                              _angleController.text = (_angles[id] ?? 0)
+                                  .toStringAsFixed(1);
                               _layerController.text =
-                                  (_layers[id] ?? _baseLayers[id] ?? 0).toString();
-                              _offsetXController.text =
-                                  (_offsets[id]?.dx ?? 0).toStringAsFixed(1);
-                              _offsetYController.text =
-                                  (_offsets[id]?.dy ?? 0).toStringAsFixed(1);
+                                  (_layers[id] ?? _baseLayers[id] ?? 0)
+                                      .toString();
+                              _offsetXController.text = (_offsets[id]?.dx ?? 0)
+                                  .toStringAsFixed(1);
+                              _offsetYController.text = (_offsets[id]?.dy ?? 0)
+                                  .toStringAsFixed(1);
                             });
                           },
                         ),
@@ -291,7 +327,10 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                       width: 70,
                       child: TextField(
                         controller: _offsetXController,
-                        keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                          signed: true,
+                        ),
                         decoration: const InputDecoration(labelText: 'X px'),
                         onChanged: _setOffsetX,
                       ),
@@ -313,7 +352,9 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                           decimal: true,
                           signed: true,
                         ),
-                        decoration: const InputDecoration(labelText: 'Winkel °'),
+                        decoration: const InputDecoration(
+                          labelText: 'Winkel °',
+                        ),
                         onChanged: _setAngle,
                       ),
                     ),
