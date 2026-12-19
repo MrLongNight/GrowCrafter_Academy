@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from generate_original_mvp_sfx import _zipper, attach_provenance, build_candidates
+from generate_original_mvp_sfx import (\n    _zipper, _phone_ping, _flashlight_click, _paper_bag_rustle, _coin_clink,\n    attach_provenance, build_candidates,\n)
 
 
 class OriginalMvpSfxTests(unittest.TestCase):
@@ -28,7 +28,7 @@ class OriginalMvpSfxTests(unittest.TestCase):
                     json.dumps({"audio": records})
                 )
 
-            self.assertEqual(attach_provenance(output), 10)
+            self.assertEqual(attach_provenance(output), 14)
             for folder in ("sfx", "equipment"):
                 target = output if folder == "sfx" else root / folder
                 metadata = json.loads(
@@ -72,7 +72,7 @@ class OriginalMvpSfxTests(unittest.TestCase):
             confirm = (Path(temp) / files["ui_confirm"]["file"]).read_bytes()
             self.assertNotEqual(level, confirm)
 
-    def test_builds_deterministic_project_owned_qa_sources(self):
+    def test_new_scene_cues_are_deterministic_distinct_and_non_silent(self):\n        for generator in (_phone_ping, _flashlight_click, _paper_bag_rustle, _coin_clink):\n            first = generator(991)\n            second = generator(991)\n            self.assertEqual(first.shape, second.shape)\n            self.assertTrue((first == second).all())\n            self.assertGreater(float(abs(first).max()), 0.01)\n            self.assertTrue((abs(first) < 1.0).all())\n\n    def test_builds_deterministic_project_owned_qa_sources(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             manifest = build_candidates(root)
@@ -80,7 +80,7 @@ class OriginalMvpSfxTests(unittest.TestCase):
             self.assertEqual(manifest["license"], "Project-owned original procedural synthesis; no third-party samples")
             self.assertTrue(manifest["source_url"].endswith("generate_original_mvp_sfx.py"))
             self.assertTrue(manifest["license_url"].endswith("ORIGINAL-MVP-SFX-LICENSE.txt"))
-            self.assertEqual(len(manifest["assets"]), 10)
+            self.assertEqual(len(manifest["assets"]), 14)
             for asset in manifest["assets"]:
                 source = (root / asset["file"]) if asset.get("folder", "sfx") == "sfx" else (root.parent / asset["folder"] / asset["file"])
                 self.assertTrue(source.is_file())

@@ -203,8 +203,70 @@ def _write_wav(path: Path, data: np.ndarray) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+
+def _phone_ping(seed: int) -> np.ndarray:
+    """Two-part smartphone notification with a soft glassy attack."""
+    rng = np.random.default_rng(seed)
+    parts = []
+    for frequency, duration in ((1180.0, 0.105), (1560.0, 0.145)):
+        n = int(RATE * duration)
+        t = np.arange(n) / RATE
+        partial = np.sin(2 * np.pi * frequency * t) + 0.19 * np.sin(2 * np.pi * frequency * 2.73 * t + 0.2)
+        transient = _filtered_noise(n, int(rng.integers(0, 2**31 - 1)), 2400, 9000)
+        parts.append((partial * np.exp(-t * 18.0) + transient * np.exp(-t * 65.0) * 0.035) * _env(n, 0.002, 0.045))
+    return np.concatenate([parts[0], np.zeros(int(RATE * 0.035)), parts[1]])
+
+
+def _flashlight_click(seed: int) -> np.ndarray:
+    """Close mechanical flashlight switch: firm plastic snap and short body resonance."""
+    n = int(RATE * 0.19)
+    t = np.arange(n) / RATE
+    click = _filtered_noise(n, seed + 1, 650, 8200) * np.exp(-t * 145.0) * 0.42
+    body = _filtered_noise(n, seed + 2, 100, 900) * np.exp(-t * 38.0) * 0.11
+    pos, length = int(0.026 * RATE), int(0.012 * RATE)
+    x = np.arange(length) / RATE
+    click[pos:pos + length] += _filtered_noise(length, seed + 3, 1100, 6800) * np.exp(-x * 210) * 0.16
+    return (click + body) * _env(n, 0.0008, 0.075)
+
+
+def _paper_bag_rustle(seed: int) -> np.ndarray:
+    """Crumpled paper bag: irregular broad-band folds and dry crackling creases."""
+    duration = 0.82
+    n = int(RATE * duration)
+    rng = np.random.default_rng(seed)
+    signal = np.zeros(n)
+    bed = _filtered_noise(n, seed + 1, 700, 10500)
+    t = np.arange(n) / RATE
+    signal += bed * (0.025 + 0.018 * np.sin(2 * np.pi * 3.2 * t) ** 2)
+    for index in range(34):
+        pos = int(rng.uniform(0.015, duration - 0.035) * RATE)
+        length = int(rng.uniform(0.004, 0.026) * RATE)
+        end = min(n, pos + length)
+        x = np.arange(end - pos) / RATE
+        crackle = _filtered_noise(end - pos, seed + 10 + index, 1100, 11500)
+        signal[pos:end] += crackle * np.exp(-x * rng.uniform(65, 180)) * rng.uniform(0.035, 0.11)
+    return signal * _env(n, 0.006, 0.11)
+
+
+def _coin_clink(seed: int) -> np.ndarray:
+    """Small metal coin drop with a bright strike and inharmonic ringing decay."""
+    n = int(RATE * 0.58)
+    rng = np.random.default_rng(seed)
+    t = np.arange(n) / RATE
+    ring = np.zeros(n)
+    for frequency, amplitude, decay in ((2480, 0.18, 8.5), (3910, 0.12, 11.0), (5570, 0.075, 14.0), (7130, 0.035, 17.0)):
+        phase = rng.uniform(0, 2 * np.pi)
+        ring += amplitude * np.sin(2 * np.pi * frequency * t + phase) * np.exp(-t * decay)
+    impact = _filtered_noise(n, seed + 1, 900, 11000) * np.exp(-t * 95.0) * 0.24
+    secondary = np.zeros(n)
+    pos, length = int(0.115 * RATE), int(0.035 * RATE)
+    x = np.arange(length) / RATE
+    secondary[pos:pos + length] = _filtered_noise(length, seed + 2, 1500, 10500) * np.exp(-x * 95) * 0.10
+    return (ring + impact + secondary) * _env(n, 0.0005, 0.18)
+
+
 def build_candidates(output_dir: Path) -> dict:
-    """Generate only the ten SFX cues currently requested by MVP code."""
+    """Generate the existing MVP cues plus four scene-audit S08 interaction cues."""
     specs: list[tuple[str, np.ndarray]] = []
     for direction, reverse in (("open", False), ("close", True)):
         for length, duration in (("short", 0.48), ("long", 1.05)):
@@ -241,6 +303,10 @@ def build_candidates(output_dir: Path) -> dict:
         ("plant_seed", _plant_seed(701)),
         ("water_splash", _water_splash(702)),
         ("fan_switch", _fan_switch(703)),
+        ("phone_ping", _phone_ping(704)),
+        ("flashlight_click", _flashlight_click(705)),
+        ("paper_bag_rustle", _paper_bag_rustle(706)),
+        ("coin_clink", _coin_clink(707)),
     ])
 
     assets = []
