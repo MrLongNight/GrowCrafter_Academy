@@ -1,1 +1,1 @@
-Trigger official Google Drive mirror import for Sonniss GDC 2026 part 1 — retry 2.
+Start import from Sonniss GDC 2024 direct download endpoint, part 1 of 9.
