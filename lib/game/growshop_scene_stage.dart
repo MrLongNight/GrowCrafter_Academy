@@ -268,13 +268,9 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     final columns = leftRack ? 3 : 4;
     final row = local ~/ columns;
     final column = local % columns;
-    final left = leftRack
-        ? 0.185 + column * 0.055
-        : 0.352 + column * 0.041;
+    final left = leftRack ? 0.185 + column * 0.055 : 0.352 + column * 0.041;
     final width = leftRack ? 0.052 : 0.040;
-    final bottom = leftRack
-        ? _leftShelfBottoms[row]
-        : _rightShelfBottoms[row];
+    final bottom = leftRack ? _leftShelfBottoms[row] : _rightShelfBottoms[row];
     return Rect.fromLTWH(left, bottom - 0.06, width, 0.06);
   }
 
@@ -687,7 +683,11 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                       case final Widget baseLayer)
                     baseLayer,
                   if (_placeFile(
-                        'tent_demo_' + _twoDigits(widget.tentDemoVariant.clamp(1, 2).toInt()) + '_trans.webp',
+                        'tent_demo_' +
+                            _twoDigits(
+                              widget.tentDemoVariant.clamp(1, 2).toInt(),
+                            ) +
+                            '_trans.webp',
                         const Rect.fromLTWH(0.012, 0.475, 0.165, 0.375),
                         rect,
                         key: const Key('s01-l2-tent-demo'),
@@ -765,7 +765,6 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   }
 }
 
-
 /// Pixel-identical counter-front crop from the approved cleanplate.
 class _GrowshopCounterFrontClipper extends CustomClipper<Path> {
   const _GrowshopCounterFrontClipper();
@@ -779,8 +778,7 @@ class _GrowshopCounterFrontClipper extends CustomClipper<Path> {
     ..close();
 
   @override
-  bool shouldReclip(covariant _GrowshopCounterFrontClipper oldClipper) =>
-      false;
+  bool shouldReclip(covariant _GrowshopCounterFrontClipper oldClipper) => false;
 }
 
 /// L3 door/security foreground and L4 lighting/weather overlays for S01.
@@ -957,10 +955,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       ];
       windowFx = rainFiles[variant % rainFiles.length];
     } else if (widget.weather == GrowshopSceneWeather.snow) {
-      const snowFiles = [
-        'window_snow_a_full.webp',
-        'window_snow_b_full.webp',
-      ];
+      const snowFiles = ['window_snow_a_full.webp', 'window_snow_b_full.webp'];
       windowFx = snowFiles[variant % snowFiles.length];
     } else if (period == SceneDayPeriod.day) {
       const sunFiles = [
