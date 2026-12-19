@@ -30,7 +30,8 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
   final Map<String, int> _baseLayers = {};
   String? _selectedBone;
   bool _walking = false;
-  bool _idle = true;
+  bool _idle = false;
+  bool _animationsEnabled = false;
   double _zoom = 1;
 
   @override
@@ -59,6 +60,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
   }
 
   void _setAnimation(String animation) {
+    setState(() => _animationsEnabled = true);
     switch (animation) {
       case 'run':
         setState(() {
@@ -87,6 +89,18 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
         _spriteKey.currentState?.playAction('jump');
         break;
     }
+  }
+
+  void _disableAnimations() {
+    _runController
+      ..stop()
+      ..reset();
+    _spriteKey.currentState?.cancelAction(immediate: true);
+    setState(() {
+      _animationsEnabled = false;
+      _walking = false;
+      _idle = false;
+    });
   }
 
   Future<void> _export(Map<String, dynamic> rig) async {
@@ -207,39 +221,45 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                 );
 
                 final controls = SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _animationButton(
-                              key: const Key('c01-editor-run'),
-                              label: 'Laufen',
-                              selected: _walking,
-                              onPressed: () => _setAnimation('run'),
-                            ),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton(
+                          key: const Key('c01-editor-animation-toggle'),
+                          onPressed: _animationsEnabled
+                              ? _disableAnimations
+                              : () => _setAnimation('idle'),
+                          child: Text(
+                            _animationsEnabled
+                                ? 'Animationen AUS'
+                                : 'Animationen AN',
+                            maxLines: 1,
                           ),
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: _animationButton(
-                              key: const Key('c01-editor-idle'),
-                              label: 'Idle',
-                              selected: _idle,
-                              onPressed: () => _setAnimation('idle'),
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: _animationButton(
-                              key: const Key('c01-editor-jump'),
-                              label: 'Springen',
-                              selected: false,
-                              onPressed: () => _setAnimation('jump'),
-                            ),
-                          ),
-                        ],
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      _animationButton(
+                        key: const Key('c01-editor-run'),
+                        label: 'Laufen testen',
+                        selected: _walking,
+                        onPressed: () => _setAnimation('run'),
+                      ),
+                      const SizedBox(height: 4),
+                      _animationButton(
+                        key: const Key('c01-editor-idle'),
+                        label: 'Idle testen',
+                        selected: _idle,
+                        onPressed: () => _setAnimation('idle'),
+                      ),
+                      const SizedBox(height: 4),
+                      _animationButton(
+                        key: const Key('c01-editor-jump'),
+                        label: 'Springen testen',
+                        selected: false,
+                        onPressed: () => _setAnimation('jump'),
                       ),
                       const SizedBox(height: 4),
                       Row(
@@ -249,8 +269,8 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                             child: Slider(
                               key: const Key('c01-editor-zoom'),
                               min: 0.6,
-                              max: 2.2,
-                              divisions: 32,
+                              max: 3.5,
+                              divisions: 58,
                               value: _zoom,
                               label: '${(_zoom * 100).round()}%',
                               onChanged: (value) =>
@@ -259,7 +279,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                           ),
                           const Icon(Icons.zoom_in, size: 18),
                           SizedBox(
-                            width: 44,
+                            width: 38,
                             child: Text('${(_zoom * 100).round()}%'),
                           ),
                         ],
@@ -337,30 +357,19 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                   child: controls,
                 );
 
-                if (constraints.maxWidth >= 520) {
-                  return Row(
-                    children: [
-                      Expanded(child: stage),
-                      SizedBox(
-                        width: 300,
-                        height: constraints.maxHeight,
-                        child: controlPanel,
-                      ),
-                    ],
-                  );
-                }
-
-                return Column(
+                final panelWidth = constraints.maxWidth >= 700
+                    ? 300.0
+                    : constraints.maxWidth >= 520
+                    ? 220.0
+                    : 154.0;
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(child: stage),
-                    ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxHeight: constraints.maxHeight * 0.58,
-                      ),
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: controlPanel,
-                      ),
+                    SizedBox(
+                      width: panelWidth,
+                      height: constraints.maxHeight,
+                      child: controlPanel,
                     ),
                   ],
                 );
@@ -384,7 +393,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
         backgroundColor: selected
             ? Theme.of(context).colorScheme.secondaryContainer
             : null,
-        padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
       ),
       onPressed: onPressed,
       child: Text(label),
