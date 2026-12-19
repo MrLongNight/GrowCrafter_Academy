@@ -632,8 +632,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                 game.room.tent == entry.itemId);
         final canEquipMore =
             equipable &&
-            !isInstalled &&
-            (!isPot || installedPots < (mapping?.maxInstalled ?? 3));
+            (!isPot || installedPots < (mapping?.maxInstalled ?? 3)) &&
+            (!isInstalled || isPot);
         final subtitle = entry.remainingUnits != null
             ? AppLocalizations.of(context)!.dmi_growshop_qty_remaining(
                 entry.quantity,
@@ -650,8 +650,39 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                   ? '$subtitle · ${AppLocalizations.of(context)!.dmi_growshop_pots_installed_3(installedPots)}'
                   : subtitle,
             ),
-            trailing: equipable
-                ? FilledButton.tonal(
+            trailing: !equipable
+                ? null
+                : isPot
+                ? Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      FilledButton.tonal(
+                        key: Key('dmi-equip-${entry.itemId}'),
+                        onPressed: canEquipMore
+                            ? () => _equip(context, service, game, entry.itemId)
+                            : null,
+                        child: Text(
+                          AppLocalizations.of(context)!.dmi_growshop_install,
+                        ),
+                      ),
+                      if (isInstalled)
+                        TextButton(
+                          key: Key('dmi-unequip-${entry.itemId}'),
+                          onPressed: () => _unequip(
+                            context,
+                            service,
+                            game,
+                            entry.itemId,
+                          ),
+                          child: Text(
+                            AppLocalizations.of(context)!
+                                .dmi_growshop_remove_equipment,
+                          ),
+                        ),
+                    ],
+                  )
+                : FilledButton.tonal(
                     key: Key(
                       (isInstalled ? 'dmi-unequip-' : 'dmi-equip-') +
                           entry.itemId,
@@ -667,8 +698,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                               .dmi_growshop_remove_equipment
                           : AppLocalizations.of(context)!.dmi_growshop_install,
                     ),
-                  )
-                : null,
+                  ),
           ),
         );
       },
