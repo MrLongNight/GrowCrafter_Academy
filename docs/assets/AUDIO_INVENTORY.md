@@ -1,10 +1,10 @@
 # AUDIO_INVENTORY – GrowCrafter Academy (MVP)
 
-**Stand:** 18.12.2026 · AUDIO-02-A01 · Branch `main`  
+**Stand:** 19.12.2026 · AUDIO-02-A01 · Branch `main`  
 **Zweck:** Prüffähige Übersicht: Was braucht das MVP hörbar, was existiert bereits, wo fehlt ein Sound und was ist nur für spätere Szenen vorgemerkt.  
 **Scope:** Spieleraktions-SFX / One-Shots. Musik, Radio, Ambience-Loops und TTS sind laut Implementierungsplan v6 nicht Teil dieses Workstreams.
 
-> **Wichtig:** `QA` bedeutet technische Kandidatendatei – nicht angehört, nicht vom Nutzer freigegeben und nicht in Runtime. Es wurden bei dieser Inventur keine Sounds erzeugt, heruntergeladen, promotet oder integriert.
+ > **Wichtig:** `QA` bedeutet technische Kandidatendatei – nicht angehört, nicht vom Nutzer freigegeben und nicht in Runtime. Zusätzlich existiert seit 19.12.2026 ein separater Quellenbestand mit 180 importierten WAV-Dateien. Diese sind Roh-/Quellenkandidaten, nicht automatisch geprüft, nicht Teil des 14-Dateien-QA-Registers und nicht in Runtime.
 
 ## 1. Kurzüberblick
 
@@ -196,3 +196,56 @@ Bei der statischen Prüfung von `tool/assets/process_audio.py` gegen Abschnitt 3
 
 ---
 **Hinweis:** Diese Fassung trennt vorhandene Dateien, nachgewiesene Code-Events, konkrete Abdeckungslücken und spätere Szenen. Die in Abschnitt 4 markierten offenen Entscheidungen sind bewusst sichtbar, statt durch erfundene P0-Soundideen verdeckt zu werden.
+
+
+## 12. Quellenbestand und Importprotokoll (aktualisiert 19.12.2026)
+
+Dieser Abschnitt hält den tatsächlichen Repository-Bestand fest. Er trennt Rohquellen strikt von den 14 registrierten QA-Dateien.
+
+### Import 1 – CC0 Free SFX Library
+
+- Upstream: [Robj1925/free-sfx-library](https://github.com/Robj1925/free-sfx-library)
+- Import-Commit: [af13852acc92a99d6ffbf80e592175ea0c594842](https://github.com/MrLongNight/GrowCrafter_Academy/commit/af13852acc92a99d6ffbf80e592175ea0c594842)
+- Ziel: `game_assets/audio/sfx/source_candidates/free-sfx-library/`
+- Übernommen: **180 WAV-Dateien** plus `SOURCE_CATALOG.csv`, `SOURCE.txt` und Lizenzunterlagen.
+- Der Import war ein breit angelegter erster Batch. Er wurde nicht als vollständig gesichtete oder kuratierte Spielsound-Bibliothek freigegeben.
+- Die Dateinamen und Ordner spiegeln weitgehend die Upstream-Struktur. Sie sind bewusst noch nicht in Runtime-Namen umbenannt oder konvertiert.
+- Der Quellenbestand enthält verschiedene Kategorien und ist vor Nutzung anhand konkreter Spiel-Cues zu sichten. Dateiname allein ist kein Nachweis, dass ein Sound passend ist.
+- Status: **QUELLKANDIDAT / UNGEPRÜFT**. Nicht in den 14 QA-Datensätzen enthalten; keine Runtime-Freigabe.
+
+### Import 2 – gezielte PlinkFX-Auswahl
+
+- Workflow-Run: [50491846442](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/50491846442)
+- Ergebnis: **fehlgeschlagen**, 0 Dateien übernommen.
+- Ursache laut Runner-Log: Auswahlregex fand keine passenden Katalogeinträge. Der Fehler liegt im Workflow-Auswahlmuster; kein Download-/Commit-Schritt wurde ausgeführt.
+- Konsequenz: Es gibt aus diesem Lauf keine zusätzlichen Kandidaten und keinen neuen Import-Commit.
+
+### Aktueller Fußschritt-Bestand
+
+- Zentral registriert: 4 QA-Dateien aus Kenney Impact Sounds (CC0), genau 2 Takes Holz und 2 Takes Beton.
+- Zusätzliche Fußschrittdateien im neuen Quellenimport: keine anhand der aktuellen Dateinamen eindeutig als echte Fußschritte identifizierte Quelle. Die Treffer `tone-step-1.wav` bis `tone-step-5.wav` sind tonal und **keine** Foley-Fußschritte.
+- Es werden vorerst keine weiteren Fußschrittquellen importiert.
+- Sollbestand bleibt gemäß AUDIO_SPEC: 2 Holz, 2 Beton, 2 Laminat, 2 Kies. Laminat/Kies erst nach bestätigter Szene-/Boden-Zuordnung.
+- Keine der Quellen wird als zusätzlicher Take gezählt, bevor Inhalt und Lizenz geprüft wurden.
+
+### Verbindliche Bibliotheks- und Dateiregeln
+
+1. **Quellenarchiv:** Originaldateien bleiben unverändert unter `source_candidates/<quelle>/`; Originalname, Quelle, Lizenz und Hash bleiben nachvollziehbar.
+2. **Kuratiertes QA-Register:** Nur konkret zugeordnete und technisch geprüfte Sounds kommen in `game_assets/audio/sfx/` und `assets_meta.json`.
+3. **Runtime:** Nur ausdrücklich hörfreigegebene und separat promotete Dateien kommen nach `game_assets/runtime/audio/sfx/`.
+4. **Zielformat:** Für kuratierte One-Shots mono, 44,1 kHz, OGG/Vorbis gemäß AUDIO_SPEC. WAV-Quellen werden nicht pauschal massenkonvertiert.
+5. **Dateinamen:** `<cue>_<material>_take_<NN>_QA.ogg` für kuratierte Varianten; lowercase `snake_case`, stabile Cue-ID, keine zufälligen Quellnummern im Runtime-Namen.
+6. **Keine Dubletten durch Umbenennung:** Ein neuer Dateiname erzeugt keinen neuen Sound. Inhaltliche Dubletten und Varianten derselben Cue-Familie werden gemeinsam bewertet.
+7. **Dokumentationspflicht:** Jeder neue Kandidat erhält Quelle/URL, Urheber, Lizenz, Originalpfad, SHA-256, technisches Format, Cue-Zuordnung und Status. Jede Änderung des Bestands aktualisiert dieses Inventar und das dateigenaue Register im selben Commit.
+8. **Import-Gate:** Vor einem weiteren Batch zuerst aktuellen Bestand sichten und offene Cue-Lücken benennen. Keine weiteren Fußschritte ohne nachgewiesenen Bedarf.
+
+### Zentrale Statusübersicht
+
+| Bestand | Anzahl | Status |
+|---|---:|---|
+| Registrierte QA-SFX | 14 | Technische Kandidaten, Hörfreigabe 0 |
+| Importierte CC0-Quell-WAVs | 180 | Ungeprüfte Rohkandidaten |
+| Weitere Dateien aus fehlgeschlagenem Import 2 | 0 | Kein Import |
+| Runtime-SFX | 0 | Keine Freigabe |
+| Zusätzliche Fußschritte aus Quellenimport | 0 bestätigt | Keine weitere Beschaffung |
+
