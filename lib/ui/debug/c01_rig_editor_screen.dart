@@ -231,14 +231,12 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                   width: double.infinity,
                   color: const Color(0xFF777777),
                   child: InteractiveViewer(
-                    panEnabled: false,
+                    panEnabled: true,
                     scaleEnabled: true,
                     minScale: 0.5,
                     maxScale: 4,
                     boundaryMargin: const EdgeInsets.all(240),
-                    child: SizedBox(
-                      width: 360,
-                      height: 700,
+                    child: SizedBox.expand(
                       child: AnimatedBuilder(
                         animation: _walkController,
                         builder: (context, _) => C01CharacterSprite(
