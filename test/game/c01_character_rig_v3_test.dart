@@ -54,6 +54,37 @@ void main() {
     expect(C01RigAssembly.mouthHorizontalNudge, 0.04);
   });
 
+  test('C01 right/far arm stays on the far shoulder side', () async {
+    final raw = await rootBundle.loadString(
+      'game_assets/C01_character-male_import_package/'
+      'C01_character-male_rig_calibrated.json',
+    );
+    final config = jsonDecode(raw) as Map<String, dynamic>;
+    final bones =
+        (config['skeleton'] as Map<String, dynamic>)['bones_topological_order']
+            as List<dynamic>;
+    final byId = {
+      for (final item in bones)
+        (item as Map<String, dynamic>)['id'] as String: item,
+    };
+    final backUpper = byId['arm_back_upper'] as Map<String, dynamic>;
+    final backForearm = byId['arm_back_forearm'] as Map<String, dynamic>;
+    final frontUpper = byId['arm_front_upper'] as Map<String, dynamic>;
+
+    expect(backUpper['parent'], 'torso');
+    expect(backUpper['attach_on_parent'][0], greaterThan(0.5));
+    expect(backForearm['parent'], 'arm_back_upper');
+    expect(frontUpper['attach_on_parent'][0], lessThan(0.5));
+    expect(
+      C01RigAssembly.zIndexFor('arm_back_upper', 999),
+      lessThan(C01RigAssembly.zIndexFor('torso', -999)),
+    );
+    expect(
+      C01RigAssembly.zIndexFor('arm_back_forearm', 999),
+      lessThan(C01RigAssembly.zIndexFor('torso', -999)),
+    );
+  });
+
   testWidgets(
     'C01 renderer uses calibrated wrist pivots without mirroring one limb',
     (tester) async {
