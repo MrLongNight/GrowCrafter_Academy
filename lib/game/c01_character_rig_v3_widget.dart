@@ -17,6 +17,12 @@ class C01CharacterRigV3Widget extends StatefulWidget {
     required this.idle,
     this.walking = false,
     this.actionPose,
+    this.editorMode = false,
+    this.editorOffsets = const {},
+    this.editorAngles = const {},
+    this.editorLayers = const {},
+    this.onEditorSelect,
+    this.onEditorDrag,
     super.key,
   });
 
@@ -24,6 +30,12 @@ class C01CharacterRigV3Widget extends StatefulWidget {
   final bool idle;
   final bool walking;
   final C01Pose? actionPose;
+  final bool editorMode;
+  final Map<String, Offset> editorOffsets;
+  final Map<String, double> editorAngles;
+  final Map<String, int> editorLayers;
+  final ValueChanged<String>? onEditorSelect;
+  final void Function(String, Offset)? onEditorDrag;
 
   @override
   State<C01CharacterRigV3Widget> createState() =>
@@ -208,7 +220,7 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
           id: id,
           parentId: bone['parent'] as String?,
           spriteId: spriteId,
-          zIndex: C01RigAssembly.zIndexFor(
+          zIndex: widget.editorLayers[id] ?? C01RigAssembly.zIndexFor(
             id,
             (bone['z_index'] as num).toInt(),
           ),
@@ -216,7 +228,7 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
           attachOnParent: attach,
           tint: tint,
           flipXInLocal: flipX,
-          localAngleRad: angles[id] ?? 0,
+          localAngleRad: (angles[id] ?? 0) + _rad(widget.editorAngles[id] ?? 0),
           baseRotationRad: useWrist
               ? _rad(((meta['base_rotation_deg'] ?? 0) as num).toDouble())
               : 0,
@@ -227,8 +239,8 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
                 )
               : null,
           localOffset: C01Vector2(
-            (offsetJson[0] as num).toDouble(),
-            (offsetJson[1] as num).toDouble() -
+            (offsetJson[0] as num).toDouble() + (widget.editorOffsets[id]?.dx ?? 0),
+            (offsetJson[1] as num).toDouble() + (widget.editorOffsets[id]?.dy ?? 0) -
                 (id == 'pelvis' ? (pose?.bodyBob ?? 0) * 480 : 0) -
                 (id == 'arm_front_hand' ? (pose?.handReach ?? 0) * 12 : 0),
           ),
@@ -333,7 +345,17 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
           top: top,
           width: w,
           height: h,
-          child: image,
+          child: widget.editorMode
+              ? GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => widget.onEditorSelect?.call(bone.id),
+                  onPanUpdate: (details) => widget.onEditorDrag?.call(
+                    bone.id,
+                    Offset(details.delta.dx / scale, details.delta.dy / scale),
+                  ),
+                  child: image,
+                )
+              : image,
         ),
       );
     }
