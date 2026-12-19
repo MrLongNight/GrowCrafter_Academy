@@ -98,7 +98,7 @@ void main() {
         ),
       );
       await _waitForRig(tester);
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 100));
 
       expect(
         find.byKey(const Key('c01-bone-flip-arm_back_forearm')),
@@ -213,7 +213,7 @@ void main() {
       ),
     );
     await _waitForRig(tester);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
     expect(tester.takeException(), isNull);
