@@ -12,6 +12,10 @@ enum GrowshopSceneWeather { clear, rain, snow }
 /// Shopkeeper presentation states selected by the interaction layer.
 enum GrowshopShopkeeperMode { idle, talk, wave, clipboard, explain, react }
 
+/// Retained legacy asset whose pixels do not match its door/bell manifest.
+/// Excluded until a correctly matched approved source is supplied.
+const growshopS01ExcludedRetainedAssetIds = <String>{'door_states_bell'};
+
 /// Runtime composition for S01, driven by approved manifest files.
 class GrowshopSceneStage extends StatefulWidget {
   /// Creates the Growshop visual stage.
@@ -73,7 +77,8 @@ class GrowshopSceneStage extends StatefulWidget {
 
 class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   static const _sceneId = 'S01_growshop';
-  static const _shelfBottoms = <double>[0.45, 0.52, 0.59];
+  static const _leftShelfBottoms = <double>[0.52, 0.61, 0.70];
+  static const _rightShelfBottoms = <double>[0.52, 0.61, 0.70, 0.78];
   Timer? _timer;
   int _elapsedMs = 0;
 
@@ -226,14 +231,19 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   }
 
   Rect _shelfSlot(int index) {
-    final leftRack = index < 15;
-    final local = leftRack ? index : index - 15;
-    final columns = leftRack ? 5 : 4;
+    final leftRack = index < 9;
+    final local = leftRack ? index : index - 9;
+    final columns = leftRack ? 3 : 4;
     final row = local ~/ columns;
     final column = local % columns;
-    final left = leftRack ? 0.18 + column * 0.033 : 0.35 + column * 0.041;
-    final width = leftRack ? 0.033 : 0.041;
-    return Rect.fromLTWH(left, _shelfBottoms[row] - 0.055, width, 0.055);
+    final left = leftRack
+        ? 0.185 + column * 0.055
+        : 0.352 + column * 0.041;
+    final width = leftRack ? 0.052 : 0.040;
+    final bottom = leftRack
+        ? _leftShelfBottoms[row]
+        : _rightShelfBottoms[row];
+    return Rect.fromLTWH(left, bottom - 0.06, width, 0.06);
   }
 
   List<Widget> _traffic(Rect rect, bool reducedMotion) {
@@ -258,7 +268,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
               reducedMotion: reducedMotion,
               width: 0.15,
               height: 0.105,
-              bottom: 0.625,
+              bottom: 0.70,
               durationMs: 24000,
               phaseOffsetMs: item.$3,
               fallbackFps: 8,
@@ -273,7 +283,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
               reducedMotion: reducedMotion,
               width: 0.075,
               height: 0.115,
-              bottom: 0.64,
+              bottom: 0.71,
               durationMs: 28000,
               phaseOffsetMs: item.$3,
               fallbackFps: 7,
@@ -311,7 +321,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     for (var index = 1; index <= 12; index++)
       if (_placeFile(
             'counter_props_s_' + _twoDigits(index) + '_trans.webp',
-            Rect.fromLTWH(0.245 + (index - 1) * 0.021, 0.535, 0.021, 0.055),
+            Rect.fromLTWH(0.245 + (index - 1) * 0.021, 0.61, 0.021, 0.055),
             rect,
             key: Key('s01-l2-counter-prop-' + _twoDigits(index)),
           )
@@ -325,7 +335,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
             'counter_small_props_' + _twoDigits(index) + '_trans.webp',
             Rect.fromLTWH(
               0.245 + ((index - 1) % 10) * 0.026,
-              index <= 10 ? 0.555 : 0.475,
+              index <= 10 ? 0.625 : 0.585,
               0.024,
               0.035,
             ),
@@ -355,13 +365,13 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     final rightIndex = rightVariants[(elapsed ~/ 6000) % rightVariants.length];
     final left = _placeFile(
       'wall_posters_chalk_' + _twoDigits(leftIndex) + '_trans.webp',
-      const Rect.fromLTWH(0.245, 0.205, 0.145, 0.125),
+      const Rect.fromLTWH(0.235, 0.235, 0.165, 0.155),
       rect,
       key: const Key('s01-l2-wall-poster-02'),
     );
     final right = _placeFile(
       'wall_posters_chalk_' + _twoDigits(rightIndex) + '_trans.webp',
-      const Rect.fromLTWH(0.405, 0.205, 0.075, 0.135),
+      const Rect.fromLTWH(0.415, 0.235, 0.075, 0.155),
       rect,
       key: const Key('s01-l2-wall-poster-01'),
     );
@@ -408,7 +418,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       final frame = value % 3 + 1;
       final image = _placeFile(
         'shopkeeper_states_' + bank + '_0' + frame.toString() + '_trans.webp',
-        const Rect.fromLTWH(0.54, 0.49, 0.12, 0.35),
+        const Rect.fromLTWH(0.33, 0.32, 0.13, 0.42),
         rect,
         key: const Key('s01-l2-shopkeeper-body'),
       );
@@ -455,7 +465,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
         ? null
         : _place(
             entry,
-            const Rect.fromLTWH(0.445, 0.49, 0.095, 0.105),
+            const Rect.fromLTWH(0.445, 0.575, 0.095, 0.085),
             rect,
             key: const Key('s01-l2-cat'),
           );
@@ -471,12 +481,12 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       (
         'animated_props_trans_g02_f',
         'fan',
-        Rect.fromLTWH(0.205, 0.405, 0.045, 0.07),
+        Rect.fromLTWH(0.205, 0.45, 0.045, 0.07),
       ),
       (
         'animated_props_trans_g03_f',
         'climate-controller',
-        Rect.fromLTWH(0.455, 0.405, 0.045, 0.07),
+        Rect.fromLTWH(0.455, 0.45, 0.045, 0.07),
       ),
       (
         'animated_props_trans_g04_f',
@@ -509,7 +519,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       for (final drink in drinks)
         if (_placeFrame(
               drink.$1,
-              Rect.fromLTWH(drink.$3, 0.515, 0.035, 0.055),
+              Rect.fromLTWH(drink.$3, 0.605, 0.035, 0.055),
               rect,
               key: Key('s01-l2-mug-' + drink.$2),
               reducedMotion: reducedMotion,
@@ -518,6 +528,30 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
             case final Widget sprite)
           sprite,
     ];
+  }
+
+  /// Reuses approved cleanplate pixels to occlude the shopkeeper behind the
+  /// counter. The player is painted later and remains in front of the counter.
+  Widget? _counterFrontOcclusion() {
+    final cleanplate = _file('cleanplate_full.webp');
+    if (cleanplate == null) return null;
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: ClipPath(
+          key: const Key('s01-l2-counter-front-occlusion'),
+          clipper: const _GrowshopCounterFrontClipper(),
+          child: ExcludeSemantics(
+            child: Image.asset(
+              cleanplate.file,
+              key: const Key('s01-l2-counter-front-occlusion-image'),
+              fit: BoxFit.fill,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _hotspot({
@@ -617,13 +651,11 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                     tent,
                   ..._shelfStock(rect),
                   ..._posters(rect, reducedMotion),
-                  ..._counterProps(rect),
-                  ..._smallProps(rect),
                   ..._floorProps(rect),
                   if (_customer(
                         'customer_hoodie_browse_trans_f',
                         'customers_a_',
-                        const Rect.fromLTWH(0.175, 0.49, 0.115, 0.34),
+                        const Rect.fromLTWH(0.53, 0.43, 0.115, 0.40),
                         rect,
                         key: const Key('s01-l2-customer-hoodie'),
                         reducedMotion: reducedMotion,
@@ -634,7 +666,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                   if (_customer(
                         'customer_tote_browse_trans_f',
                         'customers_b_',
-                        const Rect.fromLTWH(0.355, 0.49, 0.115, 0.34),
+                        const Rect.fromLTWH(0.68, 0.43, 0.115, 0.40),
                         rect,
                         key: const Key('s01-l2-customer-tote'),
                         reducedMotion: reducedMotion,
@@ -643,8 +675,13 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                       case final Widget customer)
                     customer,
                   ..._shopkeeper(rect, reducedMotion),
-                  if (_cat(rect, reducedMotion) case final Widget cat) cat,
                   ..._animatedProps(rect, reducedMotion),
+                  if (_counterFrontOcclusion()
+                      case final Widget counterOcclusion)
+                    counterOcclusion,
+                  ..._counterProps(rect),
+                  ..._smallProps(rect),
+                  if (_cat(rect, reducedMotion) case final Widget cat) cat,
                   ..._drinks(rect, reducedMotion),
                   if (widget.onTapTents != null)
                     _hotspot(
@@ -683,6 +720,24 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       ),
     );
   }
+}
+
+
+/// Pixel-identical counter-front crop from the approved cleanplate.
+class _GrowshopCounterFrontClipper extends CustomClipper<Path> {
+  const _GrowshopCounterFrontClipper();
+
+  @override
+  Path getClip(Size size) => Path()
+    ..moveTo(size.width * 0.238, size.height * 0.663)
+    ..lineTo(size.width * 0.497, size.height * 0.665)
+    ..lineTo(size.width * 0.486, size.height * 0.924)
+    ..lineTo(size.width * 0.246, size.height * 0.925)
+    ..close();
+
+  @override
+  bool shouldReclip(covariant _GrowshopCounterFrontClipper oldClipper) =>
+      false;
 }
 
 /// L3 door/security foreground and L4 lighting/weather overlays for S01.
@@ -832,9 +887,6 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       'door_security_trans_g03_f',
       reducedMotion: reducedMotion,
     );
-    final bellNumber = (_elapsedMs ~/ 900) % 2 + 1;
-    final bell = _file('door_states_0' + bellNumber.toString() + '_trans.webp');
-
     final ceiling = widget.discoMode
         ? ((_elapsedMs ~/ 900).isEven
               ? 'lights_ceiling_disco_a_full.webp'
@@ -875,7 +927,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
           children: [
             if (_place(
                   door,
-                  const Rect.fromLTWH(0.805, 0.30, 0.12, 0.39),
+                  const Rect.fromLTWH(0.82, 0.39, 0.11, 0.41),
                   rect,
                   key: const Key('s01-l3-door'),
                 )
@@ -883,7 +935,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
               doorLayer,
             if (_place(
                   camera,
-                  const Rect.fromLTWH(0.895, 0.255, 0.065, 0.09),
+                  const Rect.fromLTWH(0.905, 0.32, 0.06, 0.08),
                   rect,
                   key: const Key('s01-l3-security-camera'),
                 )
@@ -891,20 +943,12 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
               cameraLayer,
             if (_place(
                   sensor,
-                  const Rect.fromLTWH(0.815, 0.275, 0.12, 0.055),
+                  const Rect.fromLTWH(0.815, 0.365, 0.12, 0.05),
                   rect,
                   key: const Key('s01-l3-door-sensor'),
                 )
                 case final Widget sensorLayer)
               sensorLayer,
-            if (_place(
-                  bell,
-                  const Rect.fromLTWH(0.91, 0.40, 0.025, 0.045),
-                  rect,
-                  key: const Key('s01-l3-door-bell'),
-                )
-                case final Widget bellLayer)
-              bellLayer,
             if (_screenFx(ceiling, key: const Key('s01-l4-ceiling-light'))
                 case final Widget ceilingLayer)
               ceilingLayer,
