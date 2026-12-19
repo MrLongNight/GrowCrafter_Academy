@@ -271,7 +271,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                     final previewHeight = math.min(
                       constraints.maxHeight,
                       constraints.maxWidth * 760 / 260,
-                    );
+                    ).toDouble();
                     final previewWidth = previewHeight * 260 / 760;
                     return Container(
                       key: const Key('c01-rig-editor-stage'),
