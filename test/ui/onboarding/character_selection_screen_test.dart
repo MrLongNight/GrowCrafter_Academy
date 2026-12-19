@@ -126,4 +126,43 @@ testWidgets('animates the C01 preview while character selection is open', (
 
   expect(after, isNot(equals(before)));
 });
+
+  testWidgets('opens the rig editor inline with the requested controls', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('de'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: CharacterSelectionScreen(
+          initialAppearance: const {},
+          onComplete: (_) {},
+        ),
+      ),
+    );
+
+    expect(find.byKey(const Key('c01-editor-mode-toggle')), findsNothing);
+    await tester.tap(find.byKey(const Key('open-c01-rig-editor')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('character-selection-game-screen')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-run')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-idle')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-jump')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-zoom')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-layer-selection')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-selected-part')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-export')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('open-c01-rig-editor')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('c01-editor-run')), findsNothing);
+    expect(find.byKey(const Key('character-selection-continue')), findsOneWidget);
+  });
 }
