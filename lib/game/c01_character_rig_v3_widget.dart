@@ -220,15 +220,16 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
           id: id,
           parentId: bone['parent'] as String?,
           spriteId: spriteId,
-          zIndex: widget.editorLayers[id] ?? C01RigAssembly.zIndexFor(
-            id,
-            (bone['z_index'] as num).toInt(),
-          ),
+          zIndex: widget.editorLayers[id] ??
+              (bone['editor_z_index'] as num?)?.toInt() ??
+              C01RigAssembly.zIndexFor(id, (bone['z_index'] as num).toInt()),
           pivot: pivot,
           attachOnParent: attach,
           tint: tint,
           flipXInLocal: flipX,
-          localAngleRad: (angles[id] ?? 0) + _rad(widget.editorAngles[id] ?? 0),
+          localAngleRad: (angles[id] ?? 0) +
+              _rad(widget.editorAngles[id] ?? 0) +
+              _rad((bone['rotation_offset_deg'] as num? ?? 0).toDouble()),
           baseRotationRad: useWrist
               ? _rad(((meta['base_rotation_deg'] ?? 0) as num).toDouble())
               : 0,
