@@ -105,27 +105,27 @@ void main() {
     expect(find.text('Your character'), findsOneWidget);
   });
 
-testWidgets('animates the C01 preview while character selection is open', (
-  tester,
-) async {
-  await tester.pumpWidget(
-    const MaterialApp(
-      home: Scaffold(
-        body: Center(child: C01CharacterSprite(idleAnimation: true)),
+  testWidgets('animates the C01 preview while character selection is open', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Center(child: C01CharacterSprite(idleAnimation: true)),
+        ),
       ),
-    ),
-  );
+    );
 
-  await tester.pump();
-  final animation = find.byKey(const Key('c01-character-idle-animation'));
-  expect(animation, findsOneWidget);
-  final before = tester.widget<Transform>(animation).transform;
+    await tester.pump();
+    final animation = find.byKey(const Key('c01-character-idle-animation'));
+    expect(animation, findsOneWidget);
+    final before = tester.widget<Transform>(animation).transform;
 
-  await tester.pump(const Duration(milliseconds: 500));
-  final after = tester.widget<Transform>(animation).transform;
+    await tester.pump(const Duration(milliseconds: 500));
+    final after = tester.widget<Transform>(animation).transform;
 
-  expect(after, isNot(equals(before)));
-});
+    expect(after, isNot(equals(before)));
+  });
 
   testWidgets('opens the rig editor inline with the requested controls', (
     tester,
@@ -152,14 +152,20 @@ testWidgets('animates the C01 preview while character selection is open', (
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.byKey(const Key('character-selection-game-screen')), findsNothing);
+    expect(
+      find.byKey(const Key('character-selection-game-screen')),
+      findsNothing,
+    );
     expect(find.byKey(const Key('open-c01-rig-editor')), findsNothing);
     expect(find.text('GROWCRAFTER  /  ACADEMY'), findsNothing);
     expect(find.text('GROWCRAFTER ACADEMY'), findsNothing);
     expect(find.text('GROW. LEARN. BUILD YOUR LEGACY.'), findsNothing);
     expect(find.byKey(const Key('c01-editor-exit')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-run')), findsOneWidget);
-    expect(find.byKey(const Key('c01-editor-animation-toggle')), findsOneWidget);
+    expect(
+      find.byKey(const Key('c01-editor-animation-toggle')),
+      findsOneWidget,
+    );
     final editorStage = find.byKey(const Key('c01-editor-character-stage'));
     expect(tester.getSize(editorStage), const Size(390, 844));
     final controlPanel = find.byKey(const Key('c01-editor-control-panel'));
@@ -172,35 +178,45 @@ testWidgets('animates the C01 preview while character selection is open', (
       tester.getSize(runButton).width,
       lessThanOrEqualTo(120),
     );
-    expect(tester.getSize(find.byKey(const Key('c01-editor-zoom'))).width,
-      lessThanOrEqualTo(110));
+    expect(
+      tester.getSize(find.byKey(const Key('c01-editor-zoom'))).width,
+      lessThanOrEqualTo(110),
+    );
     expect(find.byKey(const Key('c01-editor-idle')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-jump')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-zoom')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-layer-selection')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-selected-part')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-export')), findsOneWidget);
-    expect(find.byKey(const Key('c01-editor-calibration-grid')), findsOneWidget);
+    expect(
+      find.byKey(const Key('c01-editor-calibration-grid')),
+      findsOneWidget,
+    );
     expect(find.byKey(const Key('c01-editor-nudge-up')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-nudge-down')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-nudge-left')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-nudge-right')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-offset-readout')), findsOneWidget);
-    final offsetBefore = tester.widget<Text>(
-      find.byKey(const Key('c01-editor-offset-readout')),
-    ).data;
+    final offsetBefore = tester
+        .widget<Text>(find.byKey(const Key('c01-editor-offset-readout')))
+        .data;
     await tester.tap(find.byKey(const Key('c01-editor-nudge-right')));
     await tester.pump();
     expect(
-      tester.widget<Text>(
-        find.byKey(const Key('c01-editor-offset-readout')),
-      ).data,
+      tester
+          .widget<Text>(find.byKey(const Key('c01-editor-offset-readout')))
+          .data,
       isNot(offsetBefore),
     );
-    expect(tester.widget<Slider>(find.byKey(const Key('c01-editor-zoom'))).max, 3.5);
+    expect(
+      tester.widget<Slider>(find.byKey(const Key('c01-editor-zoom'))).max,
+      3.5,
+    );
     expect(tester.getSize(runButton).height, lessThanOrEqualTo(30));
-    expect(tester.getSize(find.byKey(const Key('c01-editor-nudge-up'))).width,
-      lessThanOrEqualTo(26));
+    expect(
+      tester.getSize(find.byKey(const Key('c01-editor-nudge-up'))).width,
+      lessThanOrEqualTo(26),
+    );
     await tester.tap(find.byKey(const Key('c01-editor-animation-toggle')));
     await tester.pump();
     expect(find.text('Animation AN'), findsOneWidget);
@@ -215,6 +231,9 @@ testWidgets('animates the C01 preview while character selection is open', (
     await tester.tap(find.byKey(const Key('c01-editor-exit')));
     await tester.pump();
     expect(find.byKey(const Key('c01-editor-run')), findsNothing);
-    expect(find.byKey(const Key('character-selection-continue')), findsOneWidget);
+    expect(
+      find.byKey(const Key('character-selection-continue')),
+      findsOneWidget,
+    );
   });
 }
