@@ -66059,6 +66059,23 @@
       "supersedesOk": null
     },
     {
+      "id": "display_bezel",
+      "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_display_bezel_trans_OK.webp",
+      "status": "approved",
+      "managedBy": "terminal_asset_integration",
+      "source": "game_assets",
+      "sourceFile": "game_assets/scenes/S01_growshop/l3_occlusion/terminal_display_bezel_trans_OK.webp",
+      "role": "scene",
+      "sha256": "fd27d0ac746dd9c85d217088a772522744276929aca812032e1d3d52c4de315b",
+      "layer": "l3_occlusion",
+      "anchor": "bottom_center",
+      "anchorSource": "bottom_center",
+      "anchorApplied": "bottom_center",
+      "blendMode": "normal",
+      "background": "transparent",
+      "licenseVerified": false
+    },
+    {
       "id": "wall_terminal",
       "file": "game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_wall_trans_OK.webp",
       "status": "approved",
