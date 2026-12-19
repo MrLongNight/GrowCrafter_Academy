@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/ui/debug/c01_rig_editor_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Prevents regressions to an empty canvas or placeholder-only rig.
 void main() {
   testWidgets('emergency editor renders the complete character-selection rig', (
     tester,
