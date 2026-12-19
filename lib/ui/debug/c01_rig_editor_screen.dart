@@ -163,11 +163,10 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
           appBar: AppBar(
             title: const Text('C01 Character Editor'),
             actions: [
-              IconButton(
+              TextButton(
                 key: const Key('c01-editor-export'),
-                tooltip: 'Rig-JSON exportieren',
                 onPressed: () => _export(rig),
-                icon: const Icon(Icons.data_object),
+                child: const Text('JSON EXPORT'),
               ),
             ],
           ),
@@ -241,11 +240,6 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                             ),
                           ),
                           const SizedBox(width: 8),
-                          IconButton(
-                            tooltip: 'Rig-JSON exportieren',
-                            onPressed: () => _export(rig),
-                            icon: const Icon(Icons.file_upload_outlined),
-                          ),
                         ],
                       ),
                       const SizedBox(height: 8),
