@@ -379,6 +379,7 @@ void main() {
             posterLeftIndex: 8,
             posterRightIndex: 12,
             tentDemoVariant: 1,
+            drinkVariant: 2,
             shopkeeperStaticState: 5,
           ),
         ),
@@ -398,6 +399,9 @@ void main() {
     );
     final shopkeeper = tester.widget<Image>(
       find.byKey(const Key('s01-l2-shopkeeper-body')),
+    );
+    final drink = tester.widget<Image>(
+      find.byKey(const Key('s01-l2-mug-03')),
     );
 
     expect(
@@ -419,6 +423,10 @@ void main() {
     expect(
       (shopkeeper.image as AssetImage).assetName,
       contains('shopkeeper_states_b_03'),
+    );
+    expect(
+      (drink.image as AssetImage).assetName,
+      contains('mug_steam_trans_g03_f01'),
     );
     expect(tester.takeException(), isNull);
   });

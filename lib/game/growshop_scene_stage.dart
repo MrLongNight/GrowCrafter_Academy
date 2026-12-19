@@ -42,6 +42,7 @@ class GrowshopSceneStage extends StatefulWidget {
     this.posterLeftIndex = 5,
     this.posterRightIndex = 1,
     this.tentDemoVariant = 2,
+    this.drinkVariant = 0,
     super.key,
   });
 
@@ -98,6 +99,9 @@ class GrowshopSceneStage extends StatefulWidget {
 
   /// Selected tent state, 1 = closed and 2 = open.
   final int tentDemoVariant;
+
+  /// Selected drink sequence 0–3; only one drink occupies the counter edge.
+  final int drinkVariant;
 
   @override
   State<GrowshopSceneStage> createState() => _GrowshopSceneStageState();
@@ -511,7 +515,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
         ? null
         : _place(
             entry,
-            const Rect.fromLTWH(0.405, 0.575, 0.085, 0.085),
+            const Rect.fromLTWH(0.420, 0.850, 0.090, 0.080),
             rect,
             key: const Key('s01-l2-cat'),
           );
@@ -555,25 +559,17 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   }
 
   List<Widget> _drinks(Rect rect, bool reducedMotion) {
-    const drinks = <(String, String, double)>[
-      ('mug_steam_trans_g01_f', 'coffee', 0.275),
-      ('mug_steam_trans_g02_f', 'cola', 0.335),
-      ('mug_steam_trans_g03_f', 'sparkling-water', 0.395),
-      ('mug_steam_trans_g04_f', 'orange-soda', 0.455),
-    ];
-    return [
-      for (final drink in drinks)
-        if (_placeFrame(
-              drink.$1,
-              Rect.fromLTWH(drink.$3, 0.605, 0.035, 0.055),
-              rect,
-              key: Key('s01-l2-mug-' + drink.$2),
-              reducedMotion: reducedMotion,
-              fallbackFps: 5,
-            )
-            case final Widget sprite)
-          sprite,
-    ];
+    final variant = widget.drinkVariant.clamp(0, 3).toInt() + 1;
+    final prefix = 'mug_steam_trans_g' + _twoDigits(variant) + '_f';
+    final drink = _placeFrame(
+      prefix,
+      const Rect.fromLTWH(0.500, 0.600, 0.035, 0.060),
+      rect,
+      key: Key('s01-l2-mug-' + _twoDigits(variant)),
+      reducedMotion: reducedMotion,
+      fallbackFps: 5,
+    );
+    return [if (drink != null) drink];
   }
 
   /// Reuses approved cleanplate pixels to occlude the shopkeeper behind the
