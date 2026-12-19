@@ -8,27 +8,26 @@
 
 ## 0. Die zwei entscheidenden Zahlen
 
-**Vollständiger Spiel-Audio-Mindestbedarf: 48 Dateien. 14 vorhanden, 34 fehlen.**
+**14 QA-Dateien registriert · 0 Runtime-Freigaben · finale Soll-Zahl noch in Ermittlung.**
 
-| Kennzahl | Soll | Ist als QA registriert | Fehlend |
-|---|---:|---:|---:|
-| One-Shot-Dateien | **39** | **14** | **25** |
-| Szenen-Ambiences (Loops) | **9** | **0** | **9** |
-| **Gesamter Datei-Sollbestand** | **48** | **14** | **34** |
+| Kennzahl | Stand |
+|---|---:|
+| Registrierte QA-Dateien | **14** |
+| Runtime-freigegebene Dateien | **0** |
+| Geprüfte Animationsgruppen in Szenenassets | **76** |
+| Finale benötigte Audio-Dateien | **noch nicht abschließend gezählt** |
 
-Die vollständige, szenenübergreifende Liste mit IDs, Auslösern, Varianten, Ist-/Fehlbestand und Belegen steht in **[AUDIO_REQUIREMENTS_MASTER.md](AUDIO_REQUIREMENTS_MASTER.md)**. Diese Datei ist ab jetzt die führende Soll-Liste; diese Inventardatei bleibt das Bestands-/QA-Protokoll.
-
-**Wichtig:** Die 14 vorhandenen Dateien sind QA-Kandidaten, nicht hör- oder runtime-freigegeben. Runtime-Freigaben: **0**. Die 180 importierten WAV-Rohdateien sind ungeprüfte Quellenkandidaten und zählen bis zur Einzelprüfung nicht als erfüllter Sollbestand. Musik/Radio und Voice/TTS bleiben als separate Medienbestände mit eigener Track-/Dialogliste geführt.
+Die vollständige Zuordnung der Bildsequenzen zu Sounds steht in [AUDIO_SCENE_SEQUENCE_AUDIT.md](AUDIO_SCENE_SEQUENCE_AUDIT.md). Die frühere 48-Dateien-Schätzung ist ausdrücklich vorläufig und darf nicht als vollständiger Projektbedarf verwendet werden. Die 180 importierten WAV-Rohkandidaten sind noch nicht geprüft und zählen nicht als vorhandene Spielsounds.
 
 ## 1. Kurzüberblick
 
 | Kennzahl | Stand |
 |---|---:|
-| QA-Dateien im zentralen SFX-Register | **14 von 48 Soll-Dateien** |
+| QA-Dateien im zentralen SFX-Register | **14 registriert; Sollbestand in Ermittlung** |
 | Davon projekt-eigene Synthese-SFX | 10 |
 | Davon Footsteps aus Kenney Impact Sounds (CC0-1.0) | 4 |
 | Nutzer-Hörfreigaben | **0** |
-| Noch fehlende Dateien laut vollständiger Spiel-Soll-Liste | **34** |
+| Noch fehlende Dateien | **noch nicht abschließend gezählt** |
 | Freigegebene SFX in Runtime | **0** |
 | Im AudioService definierte Cue-Familien | 10 |
 | Zusätzliche Runtime-Feedback-Lücken mit vorhandenen Cue-Familien | siehe Abschnitt 4 |
