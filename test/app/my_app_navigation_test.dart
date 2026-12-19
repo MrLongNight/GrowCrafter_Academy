@@ -27,7 +27,10 @@ void main() {
     await tester.tap(find.byKey(const Key('city-map-destination-s03Wohnzimmer')));
     await tester.pump();
     expect(find.byKey(const Key('scene-transition-screen')), findsOneWidget);
-    expect(find.byKey(const Key('world-stage-S05_stadtstrasse_01')), findsOneWidget);
+    expect(
+      find.byKey(const Key('world-stage-S05_stadtstrasse_01')),
+      findsOneWidget,
+    );
     expect(find.byKey(const Key('scene-transition-walker')), findsOneWidget);
     expect(find.byKey(const Key('world-hud-map')), findsNothing);
     expect(find.byKey(const Key('world-hud-inventory')), findsNothing);
