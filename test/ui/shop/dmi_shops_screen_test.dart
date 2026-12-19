@@ -173,6 +173,48 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('S01 wall terminal opens fullscreen equipment and returns to same scene', (
+    tester,
+  ) async {
+    final interactions = <String>[];
+    final container = ProviderContainer(
+      overrides: [clockProvider.overrideWithValue(FakeClock(nowUtc))],
+    );
+    addTearDown(container.dispose);
+    container.read(gameSessionProvider.notifier).currentState = buildFundedState();
+
+    await tester.pumpWidget(
+      wrapScreen(
+        container,
+        DmiGrowshopScreen(
+          onBack: () {},
+          animateScene: false,
+          onGameplayInteraction: (event) {
+            interactions.add(event.actionId);
+            return true;
+          },
+        ),
+      ),
+    );
+    await pumpAfterAssets(tester);
+
+    expect(find.byKey(const Key('s01-l3-ordering-terminal')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey<String>(
+      'walker-hotspot-growshop-ordering-terminal',
+    )));
+    await tester.pumpAndSettle();
+
+    expect(interactions, contains('shop.open_terminal'));
+    expect(find.text('GROW EQUIPMENT'), findsOneWidget);
+    expect(find.byKey(const Key('dmi-terminal-close')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('dmi-terminal-close')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('s01-growshop-stage')), findsOneWidget);
+    expect(find.byKey(const Key('dmi-terminal-close')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Growshop allows installing multiple pots from one soil bundle', (
     tester,
   ) async {
