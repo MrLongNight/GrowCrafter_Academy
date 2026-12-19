@@ -66,7 +66,9 @@ void main() {
           ),
         ),
       );
-      await tester.pumpAndSettle();
+      await _waitForRig(tester);
+      await _waitForRig(tester);
+    await tester.pumpAndSettle();
 
       expect(
         find.byKey(const Key('c01-bone-flip-arm_back_forearm')),
@@ -104,6 +106,7 @@ void main() {
         ),
       ),
     );
+    await _waitForRig(tester);
     await tester.pumpAndSettle();
 
     const boneIds = [
@@ -156,11 +159,23 @@ void main() {
         ),
       ),
     );
+    await _waitForRig(tester);
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+}
+
+Future<void> _waitForRig(WidgetTester tester) async {
+  const rigKey = Key('c01-character-modular-rig');
+  for (var attempt = 0; attempt < 20; attempt++) {
+    if (find.byKey(rigKey).evaluate().isNotEmpty) return;
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 25));
+    });
+    await tester.pump();
+  }
 }
 
 class _C01PreviewGridPainter extends CustomPainter {
