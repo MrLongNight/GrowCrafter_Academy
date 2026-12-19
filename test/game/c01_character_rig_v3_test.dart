@@ -144,9 +144,9 @@ void main() {
     rendered.dispose();
   });
 
-  testWidgets(
-  'C01 v3 renderer loads the calibrated sprite layers',
-  (tester) async {
+  testWidgets('C01 v3 renderer loads the calibrated sprite layers', (
+    tester,
+  ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: SizedBox(
@@ -183,9 +183,7 @@ class _C01PreviewGridPainter extends CustomPainter {
     for (var y = 0.0; y <= size.height; y += 20) {
       final major = y % 100 == 0;
       final paint = Paint()
-        ..color = major
-            ? const Color(0xFFB8C2CC)
-            : const Color(0xFFE0E5EA)
+        ..color = major ? const Color(0xFFB8C2CC) : const Color(0xFFE0E5EA)
         ..strokeWidth = major ? 1.2 : 0.6;
       canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
     }
