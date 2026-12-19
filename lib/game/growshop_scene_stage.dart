@@ -105,8 +105,8 @@ class GrowshopSceneStage extends StatefulWidget {
 
 class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   static const _sceneId = 'S01_growshop';
-  static const _leftShelfBottoms = <double>[0.52, 0.61, 0.70];
-  static const _rightShelfBottoms = <double>[0.52, 0.61, 0.70, 0.78];
+  static const _leftShelfBottoms = <double>[0.50, 0.56, 0.62];
+  static const _rightShelfBottoms = <double>[0.45, 0.51, 0.57, 0.63];
   Timer? _timer;
   int _elapsedMs = 0;
 
@@ -484,7 +484,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
         ? null
         : _place(
             entry,
-            const Rect.fromLTWH(0.445, 0.575, 0.095, 0.085),
+            const Rect.fromLTWH(0.405, 0.575, 0.085, 0.085),
             rect,
             key: const Key('s01-l2-cat'),
           );
@@ -716,7 +716,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                   if (widget.onTapCatalogue != null)
                     _hotspot(
                       stageRect: rect,
-                      normalized: const Rect.fromLTWH(0.24, 0.52, 0.27, 0.25),
+                      normalized: const Rect.fromLTWH(0.24, 0.66, 0.26, 0.26),
                       key: const Key('s01-hotspot-counter'),
                       label: widget.catalogueLabel,
                       onTap: widget.onTapCatalogue!,
@@ -724,7 +724,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                   if (widget.onTapSeedshop != null)
                     _hotspot(
                       stageRect: rect,
-                      normalized: const Rect.fromLTWH(0.80, 0.28, 0.15, 0.48),
+                      normalized: const Rect.fromLTWH(0.82, 0.39, 0.11, 0.41),
                       key: const Key('s01-hotspot-seedshop'),
                       label: widget.seedshopLabel,
                       onTap: widget.onTapSeedshop!,
