@@ -1,0 +1,110 @@
+name: "AUDIO · Import CC0 game SFX candidates"
+on:
+  push:
+    paths:
+      - ".github/workflows/cc0-sfx-import.trigger"
+permissions:
+  contents: write
+jobs:
+  import-cc0-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout game repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download catalog and select game-relevant CC0 sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/free-sfx game_assets/audio/sfx/source_candidates/free-sfx-library
+          git clone --filter=blob:none --no-checkout https://github.com/Robj1925/free-sfx-library.git /tmp/free-sfx/library
+          curl -fsSL https://raw.githubusercontent.com/Robj1925/free-sfx-library/main/CATALOG.csv -o /tmp/free-sfx/CATALOG.csv
+          python - <<'PY'
+          import csv,re
+          from pathlib import Path
+          rows=list(csv.DictReader(open('/tmp/free-sfx/CATALOG.csv',newline='',encoding='utf-8')))
+          # Keep practical foley, UI, object interactions, water, mechanisms and outdoor ambience.
+          rx=re.compile(r'foot|step|walk|shoe|zipper|zip\b|water|splash|pour|plant|soil|dirt|spray|hose|fan|motor|machine|switch|button|click|confirm|error|alert|ui|coin|paper|bag|book|page|glass|bottle|metal|bin|trash|dog|bark|bird|pigeon|cricket|park|forest|wind|rain|ambient|ambience|cloth|fabric|door|lock|key|pickup|rustle|leaf|gravel|wood|concrete|laminate|phone|notification|ping|whistle|comedy|impact',re.I)
+          exclude=re.compile(r'gun|weapon|shoot|rifle|pistol|sword|explosion|combat|music|song|loop.*beat',re.I)
+          chosen=[]
+          for r in rows:
+              p=r['path']
+              if not p.startswith('sounds/') or not rx.search(p) or exclude.search(p):
+                  continue
+              # Keep reasonable one-shots and loops; avoid huge recordings.
+              try: dur=float(r.get('duration_s') or 0)
+              except: dur=0
+              if dur>45: continue
+              chosen.append(r)
+          # Bound first import to a manageable but useful batch.
+          chosen=chosen[:180]
+          if not chosen: raise SystemExit('No matching catalog entries.')
+          Path('/tmp/free-sfx/selected_paths.txt').write_text('\n'.join(r['path'] for r in chosen)+'\n')
+          Path('/tmp/free-sfx/selected_sources.txt').write_text('\n'.join(sorted({r['source'] for r in chosen}))+'\n')
+          print(f"Catalog entries: {len(rows)}; selected: {len(chosen)}; sources: {', '.join(sorted({r['source'] for r in chosen}))}")
+          for r in chosen: print(f"{r['path']} | {r['duration_s']}s | {r['sample_rate']}Hz")
+          PY
+      - name: Fetch only selected source files and their license notices
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/free-sfx/library
+          git sparse-checkout init --no-cone
+          {
+            cat /tmp/free-sfx/selected_paths.txt
+            while IFS= read -r source; do
+              find "licenses/$source" -type f 2>/dev/null || true
+            done < /tmp/free-sfx/selected_sources.txt
+          } > /tmp/free-sfx/sparse-paths.txt
+          git sparse-checkout set --no-cone --stdin < /tmp/free-sfx/sparse-paths.txt
+          git checkout main
+          cd "$GITHUB_WORKSPACE"
+          python - <<'PY'
+          import csv,shutil
+          from pathlib import Path
+          source=Path('/tmp/free-sfx/library')
+          target=Path('game_assets/audio/sfx/source_candidates/free-sfx-library')
+          rows=list(csv.DictReader(open('/tmp/free-sfx/CATALOG.csv',newline='',encoding='utf-8')))
+          selected=set(Path('/tmp/free-sfx/selected_paths.txt').read_text().splitlines())
+          copied=[]
+          for r in rows:
+              rel=r['path']
+              if rel not in selected: continue
+              src=source/rel
+              if not src.is_file(): raise SystemExit(f'Missing selected source file: {rel}')
+              dst=target/Path(rel).relative_to('sounds')
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(src,dst)
+              copied.append((rel,str(dst),src.stat().st_size))
+          for line in Path('/tmp/free-sfx/selected_sources.txt').read_text().splitlines():
+              lic=source/'licenses'/line
+              if lic.exists():
+                  dest=target/'licenses'/line
+                  shutil.copytree(lic,dest,dirs_exist_ok=True)
+          shutil.copy2('/tmp/free-sfx/CATALOG.csv',target/'SOURCE_CATALOG.csv')
+          (target/'SOURCE.txt').write_text(
+            'Source: https://github.com/Robj1925/free-sfx-library\n'
+            'Catalog: https://github.com/Robj1925/free-sfx-library/blob/main/CATALOG.csv\n'
+            'License notes: https://github.com/Robj1925/free-sfx-library/blob/main/LICENSE-NOTES.md\n'
+            'Every imported source is identified in SOURCE_CATALOG.csv; original source license notices are in licenses/.\n'
+            'Upstream states all audio files are CC0 1.0, public domain, or Unlicense and permits commercial use and redistribution.\n'
+          )
+          print(f'Copied {len(copied)} audio files; total bytes: {sum(x[2] for x in copied)}')
+          for rel,dst,size in copied: print(f'{size}\t{dst}\t{rel}')
+          if not copied: raise SystemExit('No audio files copied.')
+          PY
+      - name: Commit imported CC0 audio into the game repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add game_assets/audio/sfx/source_candidates/free-sfx-library/
+          if git diff --cached --quiet; then
+            echo "No new candidate files to commit."
+          else
+            git commit -m "audio: import CC0 game SFX source candidates"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
