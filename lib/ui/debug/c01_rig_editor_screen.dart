@@ -21,10 +21,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
   final _spriteKey = GlobalKey<C01CharacterSpriteState>();
   final _angleController = TextEditingController(text: '0');
   final _layerController = TextEditingController(text: '0');
-  final _walkController = AnimationController(
-    vsync: const _NoTickerProvider(),
-    duration: const Duration(seconds: 2),
-  );
+  late final AnimationController _walkController;
   late final Future<Map<String, dynamic>> _rigFuture = rootBundle
       .loadString(_rigPath)
       .then((raw) => jsonDecode(raw) as Map<String, dynamic>);
@@ -34,6 +31,15 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
   final Map<String, int> _layers = {};
   String? _selectedBone;
   bool _walking = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _walkController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 2),
+    );
+  }
 
   @override
   void dispose() {
@@ -100,10 +106,15 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         }
         final bones = (rig['skeleton'] as Map<String, dynamic>)['bones_topological_order']
             as List<dynamic>;
-        final ids = bones.map((bone) => (bone as Map<String, dynamic>)['id'] as String).toList();
+        final ids = bones
+            .map((bone) => (bone as Map<String, dynamic>)['id'] as String)
+            .toList();
         if (_selectedBone == null && ids.isNotEmpty) {
           _selectedBone = ids.first;
-          _layerController.text = ((bones.first as Map<String, dynamic>)['z_index'] as num).toInt().toString();
+          _layerController.text =
+              ((bones.first as Map<String, dynamic>)['z_index'] as num)
+                  .toInt()
+                  .toString();
         }
         return Scaffold(
           appBar: AppBar(
@@ -121,21 +132,28 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                 child: Container(
                   width: double.infinity,
                   color: const Color(0xFF777777),
-                  child: C01CharacterSprite(
-                    key: _spriteKey,
-                    walking: _walking,
-                    walkPhase: _walkController.value * 6.28318,
-                    editorMode: true,
-                    editorOffsets: _offsets,
-                    editorAngles: _angles,
-                    editorLayers: _layers,
-                    onEditorSelect: _selectBone,
-                    onEditorDrag: (id, delta) {
-                      setState(() {
-                        _offsets[id] = (_offsets[id] ?? Offset.zero) + delta;
-                        _selectBone(id);
-                      });
-                    },
+                  child: AnimatedBuilder(
+                    animation: _walkController,
+                    builder: (context, _) => C01CharacterSprite(
+                      key: _spriteKey,
+                      walking: _walking,
+                      walkPhase: _walkController.value * 6.28318,
+                      editorMode: true,
+                      editorOffsets: _offsets,
+                      editorAngles: _angles,
+                      editorLayers: _layers,
+                      onEditorSelect: _selectBone,
+                      onEditorDrag: (id, delta) {
+                        setState(() {
+                          _selectedBone = id;
+                          _offsets[id] = (_offsets[id] ?? Offset.zero) + delta;
+                          _angleController.text =
+                              (_angles[id] ?? 0).toStringAsFixed(1);
+                          _layerController.text =
+                              (_layers[id] ?? 0).toString();
+                        });
+                      },
+                    ),
                   ),
                 ),
               ),
@@ -160,7 +178,10 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                       width: 90,
                       child: TextField(
                         controller: _angleController,
-                        keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                          signed: true,
+                        ),
                         decoration: const InputDecoration(labelText: 'Winkel °'),
                         onChanged: _setAngle,
                       ),
@@ -208,7 +229,9 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(
-                    'Ausgewählt: $_selectedBone  |  Offset: ${(_offsets[_selectedBone] ?? Offset.zero).dx.toStringAsFixed(1)}, ${(_offsets[_selectedBone] ?? Offset.zero).dy.toStringAsFixed(1)}',
+                    'Ausgewählt: $_selectedBone | Offset: '
+                    '${(_offsets[_selectedBone] ?? Offset.zero).dx.toStringAsFixed(1)}, '
+                    '${(_offsets[_selectedBone] ?? Offset.zero).dy.toStringAsFixed(1)}',
                   ),
                 ),
             ],
