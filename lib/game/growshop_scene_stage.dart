@@ -723,7 +723,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                   Positioned.fromRect(
                     rect: SceneViewport.resolveNormalizedRect(
                       rect,
-                      const Rect.fromLTWH(0.078, 0.286, 0.087, 0.134),
+                      const Rect.fromLTWH(0.365, 0.524, 0.065, 0.063),
                     ),
                     child: const IgnorePointer(
                       child: DecoratedBox(
@@ -736,7 +736,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                   ),
                   if (_placeFile(
                         'terminal_wall_trans_OK.webp',
-                        const Rect.fromLTWH(0.035, 0.205, 0.145, 0.355),
+                        const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
                         rect,
                         key: const Key('s01-l3-ordering-terminal'),
                       )
@@ -762,8 +762,8 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                   if (widget.onTapCatalogue != null)
                     _hotspot(
                       stageRect: rect,
-                      normalized: const Rect.fromLTWH(0.24, 0.66, 0.26, 0.26),
-                      key: const Key('s01-hotspot-counter'),
+                      normalized: const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
+                      key: const Key('s01-hotspot-terminal'),
                       label: widget.catalogueLabel,
                       onTap: widget.onTapCatalogue!,
                     ),

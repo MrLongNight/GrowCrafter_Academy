@@ -29,6 +29,7 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
     this.onPlayAudio,
     this.onGameplayInteraction,
     this.terminalMode = false,
+    this.initialCategory,
     super.key,
   });
 
@@ -54,6 +55,9 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
   /// Opens the equipment catalogue as the full-screen ordering-terminal display.
   final bool terminalMode;
 
+  /// Optional category selected when the ordering terminal opens.
+  final String? initialCategory;
+
   @override
   ConsumerState<DmiGrowshopScreen> createState() => _DmiGrowshopScreenState();
 }
@@ -67,6 +71,12 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     initialIndex: widget.initialTab.clamp(0, 1).toInt(),
   );
   String? _selectedCategory;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedCategory = widget.initialCategory;
+  }
 
   @override
   void dispose() {
@@ -353,12 +363,13 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     );
   }
 
-  void _openOrderingTerminal() {
+  void _openOrderingTerminal({String? category}) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         fullscreenDialog: true,
         builder: (routeContext) => DmiGrowshopScreen(
           terminalMode: true,
+          initialCategory: category,
           onBack: () => Navigator.of(routeContext).pop(),
           onPlayAudio: widget.onPlayAudio,
           onGameplayInteraction: widget.onGameplayInteraction,
@@ -696,13 +707,13 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
           resultId: 'terminal.open',
           characterAnimationActionId: 'inspect',
         ),
-        onArrive: _openOrderingTerminal,
+        onArrive: () => _openOrderingTerminal(category: 'tents_structures'),
       ),
       WalkerHotspot(
         id: 'growshop-ordering-terminal',
-        bounds: const Rect.fromLTWH(0.025, 0.18, 0.15, 0.28),
-        destination: const Offset(0.12, 0.87),
-        label: 'Growshop ordering terminal',
+        bounds: const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
+        destination: const Offset(0.40, 0.70),
+        label: 'Growshop Bestellterminal',
         interaction: GameplayInteraction(
           actionId: 'shop.open_terminal',
           targetId: 'growshop-ordering-terminal',

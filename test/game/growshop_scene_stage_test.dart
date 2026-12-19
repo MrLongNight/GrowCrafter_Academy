@@ -529,8 +529,8 @@ void main() {
     final tent = tester.getRect(find.byKey(const Key('s01-hotspot-tents')));
     final door = tester.getRect(find.byKey(const Key('s01-hotspot-seedshop')));
 
-    expect(counter.left, closeTo(0.24 * 1280, 0.5));
-    expect(counter.top, closeTo(0.66 * 720, 0.5));
+    expect(counter.left, closeTo(0.340 * 1280, 0.5));
+    expect(counter.top, closeTo(0.480 * 720, 0.5));
     expect(tent.left, closeTo(0.012 * 1280, 0.5));
     expect(door.left, closeTo(0.82 * 1280, 0.5));
     expect(door.top, closeTo(0.39 * 720, 0.5));

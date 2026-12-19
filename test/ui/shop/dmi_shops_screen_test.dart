@@ -185,7 +185,7 @@ void main() {
   });
 
   testWidgets(
-    'S01 wall terminal opens fullscreen equipment and returns to same scene',
+    'S01 counter terminal opens fullscreen equipment and returns to same scene',
     (tester) async {
       final interactions = <String>[];
       final container = ProviderContainer(
