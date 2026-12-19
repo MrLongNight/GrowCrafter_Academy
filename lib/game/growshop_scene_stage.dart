@@ -387,7 +387,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   ];
 
   List<Widget> _posters(Rect rect) {
-    final leftIndex = widget.posterLeftIndex.clamp(5, 8);
+    final leftIndex = widget.posterLeftIndex.clamp(5, 8).toInt();
     const rightVariants = <int>[1, 2, 3, 4, 9, 10, 11, 12];
     final rightIndex = rightVariants.contains(widget.posterRightIndex)
         ? widget.posterRightIndex
@@ -421,7 +421,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
           ? null
           : _place(entry, normalized, stageRect, key: key);
     }
-    final index = widget.customerVariant.clamp(0, 2) + 1;
+    final index = widget.customerVariant.clamp(0, 2).toInt() + 1;
     return _placeFile(
       staticPrefix + _twoDigits(index) + '_trans.webp',
       normalized,
@@ -661,7 +661,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                       case final Widget baseLayer)
                     baseLayer,
                   if (_placeFile(
-                        'tent_demo_' + _twoDigits(widget.tentDemoVariant.clamp(1, 2)) + '_trans.webp',
+                        'tent_demo_' + _twoDigits(widget.tentDemoVariant.clamp(1, 2).toInt()) + '_trans.webp',
                         const Rect.fromLTWH(0.012, 0.475, 0.165, 0.375),
                         rect,
                         key: const Key('s01-l2-tent-demo'),
@@ -908,7 +908,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       'door_security_trans_g03_f',
       reducedMotion: reducedMotion,
     );
-    final variant = widget.fxVariant.clamp(0, 2);
+    final variant = widget.fxVariant.clamp(0, 2).toInt();
     final ceiling = widget.discoMode
         ? [
             'lights_ceiling_disco_a_full.webp',
