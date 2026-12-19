@@ -37,7 +37,7 @@ Jeder Fachchat muss **vor jeder Statusmeldung oder Ausführung** zuerst sein Ges
 | Audio Assets, Soundeffekte, SFX | **AUDIO-02** | Abschnitt 6 – AUDIO-02 |
 | World, Szenen, S08, City-Map | **WORLD-03** | Abschnitt 6 – WORLD-03 |
 | Gameplay, Integration, Save/Load, Quality/APK | **GAME-04** | Abschnitt 6 – GAME-04 |
-| TTS, Voice, Kartoffelbox, Chatterbox | **TTS-05** | Abschnitt 6 – TTS-05 |
+| TTS, Voice, Qwen3-TTS | **TTS-05** | Abschnitt 6 – TTS-05 |
 
 **Erkennungsregeln:**
 - Die Zuordnung erfolgt anhand des tatsächlichen Chat-Themas und Verlaufs, nicht anhand einer vom Nutzer zu wiederholenden Auswahl.
@@ -68,7 +68,7 @@ Diese Tabelle ist die einzige aktive Statusübersicht. Fach-Chats berichten an d
 | AUDIO-02 | Audio Assets/SFX | P0 | Vollständige, priorisierte Sound-Bedarfsmatrix erstellen und abstimmen; erst danach Beschaffung/Produktion in geprüfter Qualität. | IN_ARBEIT | AUDIO_INVENTORY.md enthält 14 QA-Datensätze; Matrix muss Szenen/Interaktionen vollständig abdecken. Frühere Anbieter-/Runner-Probleme dokumentieren. |
 | WORLD-03 | World & Scenes | P0 | P1 City-Map-Navigation; P1B Game-First-Comic-Startoberfläche; P2 Runtime-Verdrahtung aller Szenen mit vorhandenen freigegebenen Assets. | IN_ARBEIT | CityMapScreen/Artwork/15 Import-Assets vorhanden; Hotspot-Kalibrierung offen. HomeScreen ist noch Statistik-Dashboard. S01–S04 Runtime-freigegeben; S08 `_OK`, noch kein Runtime-Sync. |
 | GAME-04 | Gameplay & Integration | P0 | Interaktionssystem und Shop-UI/-Logik datengetrieben vervollständigen; Growshop-/Seedshop-Produkte im Growzelt praktisch nutzbar machen. | IN_ARBEIT | ProductCatalog und Shop-Screens/Services existieren bereits; Produktkataloge sind Source of Truth. UI-/Interaktionslücken und Equipment-Mapping müssen geschlossen werden. |
-| TTS-05 | TTS/Voice | P1 | 2–3 hochwertige, unterscheidbare Stimmen mit validierten Emotionen und reproduzierbarem, effizientem Batch-Action-Runner bereitstellen. | WARTET_AUF_NUTZER | Kartoffelbox-v0.1-Zugriff scheiterte mit HF 403; vorhandene v0.2-Emotionstags sind experimentell und müssen per Hörprobe validiert werden. |
+| TTS-05 | TTS/Voice | P1 | 2–3 hochwertige, unterscheidbare Stimmen mit validierten Emotionen und reproduzierbarem, effizientem Batch-Action-Runner bereitstellen. | IN_ARBEIT | Kartoffelbox verworfen; Qwen3-TTS ist als öffentliches, nicht-gated Apache-2.0-Modell eingebunden. Der 13-Job-Hörbenchmark ist vorbereitet; Qualität und Emotionswirkung werden per Hörprobe validiert. |
 
 ### Priorität & Abhängigkeiten
 - CHAR-01, AUDIO-02 und GAME-04 arbeiten parallel an ihren Grundlagen: Rig-/Clip-System, Sound-Bedarfsmatrix sowie Interaktions-/Shop-Logik.
