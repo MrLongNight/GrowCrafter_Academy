@@ -1,0 +1,95 @@
+name: "AUDIO · Sonniss GDC 2026 Part Import"
+on:
+  workflow_dispatch:
+    inputs:
+      part:
+        description: "ZIP part to process"
+        required: true
+        type: choice
+        options: ["1","2","3","4","5"]
+        default: "1"
+  push:
+    paths:
+      - ".github/workflows/sonniss-gdc-part-import.trigger"
+permissions:
+  contents: read
+  actions: write
+jobs:
+  inspect-and-stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PART: ${{ github.event_name == 'workflow_dispatch' && inputs.part || '1' }}
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Download and verify Sonniss ZIP part
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sonniss game_assets/audio/sfx/sonniss_gdc2026/part${PART}
+          archive="/tmp/sonniss/Sonniss.com-GDC2026-GameAudioBundle${PART}of5.zip"
+          curl --fail --location --retry 5 --retry-all-errors --connect-timeout 30 \
+            "https://downloads.sonniss.com/Sonniss.com-GDC2026-GameAudioBundle${PART}of5.zip" \
+            --output "$archive"
+          echo "Downloaded bytes: $(stat -c%s "$archive")"
+          unzip -tq "$archive"
+          echo "ARCHIVE=$archive" >> "$GITHUB_ENV"
+      - name: Extract only sound candidates matching game inventory gaps
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, re, zipfile, shutil, json
+          from pathlib import Path
+          archive=Path(os.environ["ARCHIVE"])
+          out=Path(f"game_assets/audio/sfx/sonniss_gdc2026/part{os.environ['PART']}")
+          # Candidate matching only; final acceptance requires listening and technical QA.
+          rx=re.compile(r"foot|step|zip|water|plant|soil|fan|motor|cricket|bird|dog|paper|coin|metal|switch|spray|ambient|ambience|bag|glass|trash|bin|phone|ping|ui|click|clink|rustle|splash|liquid|wind|electric|hum|book|page|luggage|sprink|hose|pump|soil|gravel|wood|concrete|laminate", re.I)
+          manifest=[]
+          with zipfile.ZipFile(archive) as z:
+              for info in z.infolist():
+                  if info.is_dir() or not rx.search(Path(info.filename).name):
+                      continue
+                  suffix=Path(info.filename).suffix.lower()
+                  if suffix not in {".wav",".wave",".aif",".aiff",".flac",".ogg",".mp3"}:
+                      continue
+                  name=Path(info.filename).name
+                  dest=out/name
+                  if dest.exists():
+                      dest=out/(Path(name).stem+"_"+str(len(manifest))+suffix)
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  with z.open(info) as src, open(dest,"wb") as dst:
+                      shutil.copyfileobj(src,dst)
+                  manifest.append({"archive_path":info.filename,"staged_path":str(dest),"bytes":dest.stat().st_size})
+          (out/"candidate_manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
+          print(f"Staged {len(manifest)} candidate files into {out}")
+          for item in manifest: print(item["archive_path"])
+          if not manifest: raise SystemExit("No candidate files found in this ZIP part.")
+          PY
+      - name: Build one combined listening file
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="game_assets/audio/sfx/sonniss_gdc2026/part${PART}"
+          mkdir -p "$out/_review"
+          : > /tmp/concat.txt
+          while IFS= read -r -d '' f; do
+            case "$f" in *_review/*) continue;; esac
+            [ "${f##*.}" = "json" ] && continue
+            ffmpeg -hide_banner -loglevel error -y -i "$f" -ac 1 -ar 44100 "/tmp/$(basename "$f").wav"
+            printf "file '/tmp/%s.wav'\n" "$(basename "$f")" >> /tmp/concat.txt
+          done < <(find "$out" -maxdepth 1 -type f \( -iname '*.wav' -o -iname '*.aif' -o -iname '*.aiff' -o -iname '*.flac' -o -iname '*.ogg' -o -iname '*.mp3' \) -print0)
+          if [ -s /tmp/concat.txt ]; then
+            ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i /tmp/concat.txt -af "apad=pad_dur=0.8" -b:a 160k "$out/_review/SONNISS_PART${PART}_ALL_CANDIDATES_REVIEW.mp3"
+          fi
+      - name: Upload private review package
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonniss-gdc-2026-part${{ env.PART }}-candidate-review
+          path: game_assets/audio/sfx/sonniss_gdc2026/part${{ env.PART }}/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove temporary archive and extracted runner files
+        if: always()
+        run: rm -rf /tmp/sonniss /tmp/*.wav
