@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -261,49 +262,110 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
           body: Column(
             children: [
               Expanded(
-                child: Container(
-                  width: double.infinity,
-                  color: const Color(0xFF777777),
-                  child: InteractiveViewer(
-                    panEnabled: true,
-                    scaleEnabled: true,
-                    minScale: 0.5,
-                    maxScale: 4,
-                    boundaryMargin: const EdgeInsets.all(240),
-                    child: SizedBox.expand(
-                      child: AnimatedBuilder(
-                        animation: _walkController,
-                        builder: (context, _) => C01CharacterSprite(
-                          key: _spriteKey,
-                          walking: _walking,
-                          idleAnimation: !_walking,
-                          walkPhase: _walkController.value * 6.28318,
-                          editorMode: true,
-                          editorOffsets: _offsets,
-                          editorAngles: _angles,
-                          editorLayers: _layers,
-                          editorSelectedBone: _selectedBone,
-                          onEditorSelect: _selectBone,
-                          onEditorDrag: (id, delta) {
-                            setState(() {
-                              _selectedBone = id;
-                              _offsets[id] =
-                                  (_offsets[id] ?? Offset.zero) + delta;
-                              _angleController.text = (_angles[id] ?? 0)
-                                  .toStringAsFixed(1);
-                              _layerController.text =
-                                  (_layers[id] ?? _baseLayers[id] ?? 0)
-                                      .toString();
-                              _offsetXController.text = (_offsets[id]?.dx ?? 0)
-                                  .toStringAsFixed(1);
-                              _offsetYController.text = (_offsets[id]?.dy ?? 0)
-                                  .toStringAsFixed(1);
-                            });
-                          },
-                        ),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    // Match the exact portrait viewport used by character
+                    // selection (260:760). The editor must show that same
+                    // complete character, not stretch the rig across a wide
+                    // canvas where the body becomes visually unreadable.
+                    final previewHeight = math.min(
+                      constraints.maxHeight,
+                      constraints.maxWidth * 760 / 260,
+                    );
+                    final previewWidth = previewHeight * 260 / 760;
+                    return Container(
+                      key: const Key('c01-rig-editor-stage'),
+                      width: double.infinity,
+                      color: const Color(0xFF14221D),
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          const DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: RadialGradient(
+                                center: Alignment(0, 0.28),
+                                radius: 0.82,
+                                colors: [
+                                  Color(0xFF354D3C),
+                                  Color(0xFF14221D),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Align(
+                            alignment: Alignment.bottomCenter,
+                            child: Padding(
+                              padding: const EdgeInsets.only(bottom: 22),
+                              child: Container(
+                                width: previewWidth * 0.9,
+                                height: 22,
+                                decoration: BoxDecoration(
+                                  color: const Color(0x99070E0B),
+                                  borderRadius: const BorderRadius.all(
+                                    Radius.elliptical(180, 22),
+                                  ),
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      color: Color(0x66000000),
+                                      blurRadius: 28,
+                                      spreadRadius: 8,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          Center(
+                            child: InteractiveViewer(
+                              panEnabled: true,
+                              scaleEnabled: true,
+                              minScale: 0.5,
+                              maxScale: 4,
+                              boundaryMargin: const EdgeInsets.all(240),
+                              child: SizedBox(
+                                key: const Key('c01-rig-editor-preview'),
+                                width: previewWidth,
+                                height: previewHeight,
+                                child: AnimatedBuilder(
+                                  animation: _walkController,
+                                  builder: (context, _) => C01CharacterSprite(
+                                    key: _spriteKey,
+                                    walking: _walking,
+                                    idleAnimation: !_walking,
+                                    walkPhase: _walkController.value * 6.28318,
+                                    editorMode: true,
+                                    editorOffsets: _offsets,
+                                    editorAngles: _angles,
+                                    editorLayers: _layers,
+                                    editorSelectedBone: _selectedBone,
+                                    onEditorSelect: _selectBone,
+                                    onEditorDrag: (id, delta) {
+                                      setState(() {
+                                        _selectedBone = id;
+                                        _offsets[id] =
+                                            (_offsets[id] ?? Offset.zero) + delta;
+                                        _angleController.text = (_angles[id] ?? 0)
+                                            .toStringAsFixed(1);
+                                        _layerController.text =
+                                            (_layers[id] ?? _baseLayers[id] ?? 0)
+                                                .toString();
+                                        _offsetXController.text =
+                                            (_offsets[id]?.dx ?? 0)
+                                                .toStringAsFixed(1);
+                                        _offsetYController.text =
+                                            (_offsets[id]?.dy ?? 0)
+                                                .toStringAsFixed(1);
+                                      });
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                  ),
+                    );
+                  },
                 ),
               ),
               Padding(
