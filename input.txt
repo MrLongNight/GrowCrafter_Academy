@@ -1,4 +1,4 @@
-Guten Abend und willkommen bei GrowCrafter Academy. Heute testen wir die deutsche Sprachausgabe der Kartoffelbox. Bitte achte auf klare Aussprache, natürliche Betonung und ein gleichmäßiges Sprechtempo.
+Guten Abend und willkommen bei GrowCrafter Academy. Heute testen wir die deutsche Sprachausgabe der Qwen3-TTS. Bitte achte auf klare Aussprache, natürliche Betonung und ein gleichmäßiges Sprechtempo.
 
 Im zweiten Abschnitt prüfen wir schwierige Wörter: Frühbeet, Luftfeuchtigkeit, Nährstoffversorgung und Qualitätskontrolle. Die Messwerte liegen bei 22,5 Grad Celsius und 55 Prozent relativer Luftfeuchte. Funktioniert die Aussprache auch bei Zahlen, Abkürzungen und längeren Sätzen?
 

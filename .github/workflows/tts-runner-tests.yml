@@ -8,7 +8,8 @@ on:
       - "audio/voice_samples/test_tts_action_runner.py"
       - "audio/voice_samples/tts_listening_packs.py"
       - "audio/voice_samples/test_tts_listening_packs.py"
-      - "audio/voice_samples/kartoffelbox_backend.py"
+      - "audio/voice_samples/qwen3_tts_backend.py"
+      - "audio/voice_samples/test_qwen3_tts_backend.py"
       - "audio/voice_samples/tts_benchmark_jobs.json"
       - ".github/workflows/tts-runner-tests.yml"
   workflow_dispatch:
@@ -28,13 +29,13 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Compile runner, backend adapter and listening pack builder
-        run: python -m py_compile audio/voice_samples/tts_action_runner.py audio/voice_samples/kartoffelbox_backend.py audio/voice_samples/tts_listening_packs.py
+      - name: Compile runner, Qwen3 backend and listening pack builder
+        run: python -m py_compile audio/voice_samples/tts_action_runner.py audio/voice_samples/qwen3_tts_backend.py audio/voice_samples/tts_listening_packs.py
       - name: Validate full benchmark manifest without model access
         run: |
           python audio/voice_samples/tts_action_runner.py \
             --manifest audio/voice_samples/tts_benchmark_jobs.json \
-            --backend python audio/voice_samples/kartoffelbox_backend.py \
+            --backend python audio/voice_samples/qwen3_tts_backend.py \
             --backend-persistent --dry-run --output-dir tts-plan
       - name: Assert all benchmark jobs were planned without audio
         run: |
@@ -42,12 +43,12 @@ jobs:
           import json
           from pathlib import Path
           manifest = json.loads(Path("tts-plan/run_manifest.json").read_text(encoding="utf-8"))
-          assert manifest["total_jobs"] == 20, manifest
-          assert manifest["completed_jobs"] == 20, manifest
+          assert manifest["total_jobs"] == 13, manifest
+          assert manifest["completed_jobs"] == 13, manifest
           assert manifest["failed_jobs"] == 0, manifest
           assert all(job["status"] == "planned" for job in manifest["jobs"]), manifest
           assert not list(Path("tts-plan").glob("*.wav")), "dry-run unexpectedly produced audio"
-          print("Validated 20 planned jobs; no audio generated.")
+          print("Validated 13 planned jobs; no audio generated.")
           PY
       - name: Run isolated runner and listening-pack tests
-        run: python -m unittest audio/voice_samples/test_tts_action_runner.py audio/voice_samples/test_tts_listening_packs.py -v
+        run: python -m unittest audio/voice_samples/test_tts_action_runner.py audio/voice_samples/test_tts_listening_packs.py audio/voice_samples/test_qwen3_tts_backend.py -v

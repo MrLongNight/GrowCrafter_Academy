@@ -21,13 +21,6 @@ EMOTION_ORDER = (
     "warning_curious_surprised",
     "warning_concerned_serious",
     "warning_firm_angry",
-    "tag_haha",
-    "tag_chuckle",
-    "tag_wow",
-    "tag_hmm_neugierig",
-    "tag_hmph",
-    "tag_huh",
-    "tag_ohhh",
 )
 
 

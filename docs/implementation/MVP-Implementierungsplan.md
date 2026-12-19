@@ -187,21 +187,22 @@ Jeder Fach-Chat liefert nach einem sinnvollen Arbeitspaket einen kopierbaren Rep
 ### TTS-05 — TTS/Voice (P1, isoliert, nicht release-blockierend)
 **Task-IDs: TTS-05-A01 (Zugang/Lizenz/Modellvergleich), TTS-05-A02 (Stimmen-/Emotionsbenchmark), TTS-05-A03 (Action-Runner und gezielte Produktion)**
 
-**Ziel:** Eine kleine, aber hörbar hochwertige Auswahl unterschiedlicher Stimmen liefern, die Emotionen sinnvoll ausdrücken können und über einen Action-Runner in akzeptabler Zeit reproduzierbar generiert werden. Qualität hat Vorrang vor möglichst vielen Stimmen/Clips: so viel wie möglich, so wenig wie nötig.
+**Ziel:** Eine kleine, hörbar hochwertige Auswahl unterschiedlicher deutscher Stimmen mit überprüfbaren Emotionsprofilen und reproduzierbarer Batch-Generierung bereitstellen.
 
-**A01 — Zugang und rechtliche/technische Eignung:** Kartoffelbox/Chatterbox-Zugang, Modellversion, Lizenz, Gewichtszugriff, zulässige Nutzung, Hardwarebedarf und Runner-/CI-Tauglichkeit prüfen. Bisheriger HF-403-Zugriff auf SebastianBodza/Kartoffelbox-v0.1 bleibt ein nachgewiesener Blocker; keine Wiederholung mit unverändertem Token. Bereits vorhandene Emotion-Sample-Skripte/Tags für Kartoffelbox v0.2 prüfen; experimentelle Tags nicht als garantiert unterstützt behandeln. Höchstens 2–3 geeignete Modell-/Runner-Kandidaten vergleichen, keine endlose Alternativsuche.
+**A01 — Modellentscheidung:** Kartoffelbox v0.1/v0.2 und Turbo sind aus dem aktiven Pfad entfernt. Es gibt keine Abhängigkeit von einem manuell freizugebenden HF-Repository und kein HF_TOKEN-Secret. Aktiver Benchmark-Kandidat ist `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign`: öffentlich, nicht gated, Apache-2.0, Deutsch-Unterstützung sowie VoiceDesign- und Emotionsinstruktionen. Offizielle Model Card und Laufzeitdokumentation sind in `docs/tts/TTS-05-BENCHMARK.md` festgehalten. Kein kostenpflichtiger Generierungslauf ohne ausdrückliche Nutzerfreigabe.
 
-**A02 — kompakter Qualitätsbenchmark:** Nach bestätigtem Zugang und Lizenz ein identisches, kurzes Testsatz-Set mit 2–3 deutlich unterscheidbaren Stimmen erzeugen. Für jede Stimme neutrale Sprache plus wenige praxisrelevante Emotionsprofile testen (z. B. freundlich/ermutigend, neugierig/überrascht, besorgt/ernst, bestimmt/ärgerlich), soweit das Modell diese zuverlässig unterstützt. Bewertung: Natürlichkeit, Verständlichkeit, Stimmkonsistenz, Emotionserkennbarkeit, Artefakte, Aussprache, DE-Sprachqualität und Generierungszeit. Nicht unterstützte Tags aussortieren; keine Tags nur aufgrund von Prompt-Beispielen als funktionierend einstufen. Nutzer hört die vergleichbaren Clips und wählt die Stimmen/Emotionen.
+**A02 — Qualitätsbenchmark:** Drei definierte deutsche Stimmen × drei identische Texte (9 Jobs), plus vier Emotionsvarianten derselben Warnmeldung (4 zusätzliche Jobs). Bewertung: Natürlichkeit, Verständlichkeit, Stimmkonsistenz, Emotionserkennbarkeit, Artefakte, Aussprache, DE-Sprachqualität und Generierungszeit. Die Modellunterstützung wird nicht mit tatsächlicher Hörqualität gleichgesetzt; Nutzer-Hörfreigabe bleibt Abnahmekriterium.
 
-**A03 — Action-Runner:** Einen schlanken Batch-Runner mit Eingabematrix (voiceId, text, emotion/profile, output format), Wiederaufnahme fehlgeschlagener Einzeljobs, Caching identischer Inputs, klaren Logs und Download/Artefakt-Ausgabe bauen. Ein Fehler bei einer Stimme darf nicht den gesamten Batch verwerfen. Wall-Clock-Zeit, erzeugte Audiolänge, Echtzeitfaktor, Fehlerrate und Kosten (falls relevant) messen. Erst nach Benchmark einen realistischen Zeit-Zielwert festlegen und optimieren, ohne hörbare Qualität zu reduzieren. Keine unkontrollierten Paralleljobs oder riesige Sammelgenerierung.
+**A03 — Action-Runner:** Der vorhandene backend-neutrale Batch-Runner bleibt bestehen. Qwen3-TTS wird in einem persistenten JSONL-Backend einmal geladen. Resume, Cache, isolierte Jobs, Logs, SHA-256, Artefakt-Download und Dry-run bleiben erhalten. CI testet ausschließlich Syntax, Unit-Tests und Dry-run; echte Audioerzeugung bleibt manuell geschützt.
 
-**Erlaubt:** TTS-Tools, Voice-Samples, zugewiesene TTS-Runner-/Workflow-Dokumentation und isolierte Tests.
+**Erlaubt:** TTS-Modelle, Voice-Samples, zugewiesene TTS-Runner-/Workflow-Dokumentation und isolierte Tests.
 
 **Verboten:** Runtime-Integration in v1.0, Änderungen an allgemeinen Asset-/Game-Workflows, ungeprüfte Alternativmodelle, kostenpflichtige Generierung ohne ausdrückliche Nutzerfreigabe.
 
-**Abnahme:** Lizenz/Zugang bestätigt; 2–3 klar unterscheidbare Stimmen qualitativ bewertet; Emotionstags anhand tatsächlicher Hörproben bestätigt; reproduzierbarer Runner mit Resume/Cache/Artefakt-Download; gemessene Generierungszeit; Nutzer-Hörfreigabe. Wenn Kartoffelbox/Chatterbox ungeeignet oder unzugänglich ist, dokumentiertes No-Go statt weiterer erfolgloser Retries.
+**Abnahme:** Öffentlich zugängliches Modell ohne manuelle Modellautor-Freischaltung; Lizenzstatus dokumentiert; drei klar unterscheidbare Stimmen qualitativ bewertet; Emotionsprofile anhand tatsächlicher Hörproben bestätigt; reproduzierbarer Runner mit Resume/Cache/Artefakt-Download; gemessene Generierungszeit; Nutzer-Hörfreigabe.
 
 **Report:** Modell/Version, Lizenzstatus, Zugangsstatus, Runner-Run-ID, Stimmen-/Emotionsmatrix, Beispielclips, gemessene Latenz, Fehlerrate und Nutzerentscheidung.
+
 ## 7. Zentrale Koordination — Arbeitsrhythmus
 1. Fach-Chat prüft aktuellen Stand und Spezifikation im eigenen Scope.
 2. Fach-Chat arbeitet nur innerhalb seiner Ownership und führt gezielte lokale Prüfungen aus.

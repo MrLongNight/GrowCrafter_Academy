@@ -40,12 +40,12 @@ class ListeningPackTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def test_builds_two_ordered_listening_files_from_all_twenty_clips(self):
+    def test_builds_two_ordered_listening_files_from_thirteen_clips(self):
         index = MODULE.build_packs(self.run_path, self.jobs_path, self.output, pause_seconds=0.1)
-        self.assertEqual(index["source_clip_count"], 20)
+        self.assertEqual(index["source_clip_count"], 13)
         self.assertEqual(index["listening_file_count"], 2)
         self.assertEqual(len(index["packs"][0]["clips"]), 9)
-        self.assertEqual(len(index["packs"][1]["clips"]), 12)
+        self.assertEqual(len(index["packs"][1]["clips"]), 5)
         self.assertTrue((self.output / "01_stimmenvergleich.wav").is_file())
         self.assertTrue((self.output / "02_emotionen_und_vokaltags.wav").is_file())
         self.assertTrue((self.output / "listening_packs.json").is_file())
