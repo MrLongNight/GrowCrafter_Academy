@@ -154,12 +154,29 @@ testWidgets('animates the C01 preview while character selection is open', (
 
     expect(find.byKey(const Key('character-selection-game-screen')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-run')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-animation-toggle')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-animation-toggle')), findsOneWidget);
+    expect(tester.getTopLeft(find.byKey(const Key('c01-editor-run'))).dx,
+      greaterThan(tester.getTopLeft(find.byKey(const Key('c01-editor-character-stage'))).dx));
+    expect(tester.getSize(find.byKey(const Key('c01-editor-zoom'))).width,
+      lessThanOrEqualTo(154));
     expect(find.byKey(const Key('c01-editor-idle')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-jump')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-zoom')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-layer-selection')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-selected-part')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-export')), findsOneWidget);
+    expect(tester.widget<Slider>(find.byKey(const Key('c01-editor-zoom'))).max, 3.5);
+    await tester.tap(find.byKey(const Key('c01-editor-animation-toggle')));
+    await tester.pump();
+    expect(find.text('Animationen AN'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('c01-editor-run')));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Animationen AUS'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('c01-editor-animation-toggle')));
+    await tester.pump();
+    expect(find.text('Animationen AN'), findsOneWidget);
+    expect(find.byKey(const Key('c01-character-idle-animation')), findsNothing);
 
     await tester.tap(find.byKey(const Key('open-c01-rig-editor')));
     await tester.pump();
