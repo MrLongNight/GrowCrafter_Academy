@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "stadtpark",
+  "status": "assessment_required",
+  "background": {
+    "strategy": "undecided",
+    "base": "background/base.png",
+    "designNotes": "Einzelne Vogelbilder sind keine Animation. Falls Vögel später benötigt werden: ein konsistentes Mehrfach-Spritesheet mit mehreren Vögeln, Grid, einheitlichem Maßstab und kontinuierlichen Frames generieren. Einzelblatt und Einzelwolke nicht verwenden.",
+    "cutouts": [],
+    "behindLayers": []
+  },
+  "animations": {
+    "ambient": [],
+    "triggered": []
+  },
+  "sourceCandidates": [
+    "park_bg_01",
+    "park_bg_02",
+    "park_bg_03",
+    "bird_flight_01",
+    "bird_flight_02",
+    "bird_flight_03",
+    "bird_flight_04",
+    "butterfly_wing_01",
+    "butterfly_wing_02",
+    "butterfly_wing_03",
+    "butterfly_wing_04",
+    "cloud_ambient_overlay",
+    "leaves_ambient_overlay",
+    "windblown_leaves_overlay"
+  ],
+  "sourceArchive": "source/",
+  "qaDirectory": "qa/"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "sceneId": "einkaufsstrasse",
+  "status": "assessment_required",
+  "background": {
+    "strategy": "undecided",
+    "base": "background/base.png",
+    "designNotes": "Das einzelne Auto-Overlay ist verworfen: kein sinnvoller Einsatz ohne Insassen und vollständige Bewegungssequenz.",
+    "cutouts": [],
+    "behindLayers": []
+  },
+  "animations": {
+    "ambient": [],
+    "triggered": []
+  },
+  "sourceCandidates": [
+    "shopping_street_bg_01",
+    "shopping_street_bg_02",
+    "shopping_street_bg_03",
+    "car_ambient_overlay"
+  ],
+  "sourceArchive": "source/",
+  "qaDirectory": "qa/"
+}
