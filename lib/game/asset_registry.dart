@@ -73,7 +73,7 @@ final class AssetManifestEntry {
   final String? anchorApplied;
 
   /// Runtime alignment derived from the source manifest, not processor default.
-  /// [anchorApplied] remains processor provenance and is never silently rewritten.
+  /// Processor provenance remains available through [anchorApplied].
   Alignment get placementAlignment => switch (anchorSource ?? anchor) {
     'top_left' => Alignment.topLeft,
     'center' => Alignment.center,

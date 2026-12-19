@@ -181,7 +181,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       rect: rect,
       child: Align(
         alignment: entry.placementAlignment,
-        child: ExcludeSemantics,
+        child: ExcludeSemantics(
           child: Image.asset(
             entry.file,
             key: key,
@@ -274,6 +274,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     return Rect.fromLTWH(left, bottom - 0.06, width, 0.06);
   }
 
+  // Traffic sprites use separate sidewalk and roadway depth lanes.
   List<Widget> _traffic(Rect rect, bool reducedMotion) {
     const vehicles = <(String, String, int)>[
       ('vehicle_car_mint_trans_f', 'car-mint', 0),
@@ -856,7 +857,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       rect: bounds,
       child: Align(
         alignment: entry.placementAlignment,
-        child: ExcludeSemantics,
+        child: ExcludeSemantics(
           child: Image.asset(
             entry.file,
             key: key,

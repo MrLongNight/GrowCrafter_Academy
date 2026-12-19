@@ -228,6 +228,7 @@ void main() {
 
     for (final key in [
       's01-l2-counter-front-occlusion',
+      's01-l2-counter-front-occlusion-image',
       's01-l3-door',
       's01-l3-security-camera',
       's01-l3-door-sensor',
