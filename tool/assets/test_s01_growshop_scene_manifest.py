@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -120,11 +121,22 @@ class S01GrowshopSceneManifestTests(unittest.TestCase):
                 len(sequence["order"]),
                 f"S01/{frame['integration']['id']}/{sequence_id}: incomplete sequence.",
             )
-            orders = sorted(candidate["sequence"]["order"][0] for candidate in group)
+            frame_numbers = []
+            for candidate in group:
+                number = candidate.get("loop_frame")
+                if number is None:
+                    match = re.search(r"_f(\\d+)_OK\\.webp$", candidate["file"])
+                    self.assertIsNotNone(
+                        match,
+                        f"S01/{frame['integration']['id']}/{sequence_id}: "
+                        f"frame number missing for {candidate['file']}.",
+                    )
+                    number = int(match.group(1))
+                frame_numbers.append(number)
             self.assertEqual(
-                orders,
-                [sequence["order"][0]] * len(group),
-                f"S01/{frame['integration']['id']}/{sequence_id}: sequence metadata inconsistent.",
+                sorted(frame_numbers),
+                sequence["order"],
+                f"S01/{frame['integration']['id']}/{sequence_id}: frame order incomplete.",
             )
 
     def test_source_anchor_is_used_without_rewriting_processor_history(self):
