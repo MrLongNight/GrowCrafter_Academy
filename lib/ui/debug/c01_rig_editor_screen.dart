@@ -128,7 +128,9 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
             appBar: AppBar(title: const Text('C01 Character Editor')),
             body: Center(
               child: snapshot.hasError
-                  ? Text('Character-Rig konnte nicht geladen werden: ${snapshot.error}')
+                  ? Text(
+                      'Character-Rig konnte nicht geladen werden: ${snapshot.error}',
+                    )
                   : const CircularProgressIndicator(),
             ),
           );
@@ -226,9 +228,8 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                           Expanded(
                             child: FilledButton.tonalIcon(
                               key: const Key('c01-editor-mode-toggle'),
-                              onPressed: () => setState(
-                                () => _editorMode = !_editorMode,
-                              ),
+                              onPressed: () =>
+                                  setState(() => _editorMode = !_editorMode),
                               icon: Icon(
                                 _editorMode ? Icons.edit_off : Icons.edit,
                               ),
@@ -310,10 +311,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                               ),
                               items: [
                                 for (final id in ids)
-                                  DropdownMenuItem(
-                                    value: id,
-                                    child: Text(id),
-                                  ),
+                                  DropdownMenuItem(value: id, child: Text(id)),
                               ],
                               onChanged: (id) {
                                 if (id != null) _selectBone(id);
