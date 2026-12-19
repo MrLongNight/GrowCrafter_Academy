@@ -640,7 +640,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       ),
       WalkerHotspot(
         id: 'growshop-demo-tent',
-        bounds: const Rect.fromLTWH(0.04, 0.26, 0.23, 0.60),
+        bounds: const Rect.fromLTWH(0.012, 0.475, 0.165, 0.375),
         destination: const Offset(0.18, 0.88),
         label: tentsLabel,
         interaction: GameplayInteraction(
@@ -657,7 +657,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       ),
       WalkerHotspot(
         id: 'growshop-ordering-terminal',
-        bounds: const Rect.fromLTWH(0.025, 0.17, 0.15, 0.34),
+        bounds: const Rect.fromLTWH(0.025, 0.18, 0.15, 0.28),
         destination: const Offset(0.12, 0.87),
         label: 'Growshop ordering terminal',
         interaction: GameplayInteraction(
