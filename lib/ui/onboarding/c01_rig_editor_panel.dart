@@ -7,7 +7,9 @@ import 'package:growcrafter_academy/game/c01_rig_geometry.dart';
 
 /// Compact editor for the exact C01 character shown in character selection.
 class C01RigEditorPanel extends StatefulWidget {
-  const C01RigEditorPanel({super.key});
+  const C01RigEditorPanel({required this.onExit, super.key});
+
+  final VoidCallback onExit;
 
   @override
   State<C01RigEditorPanel> createState() => _C01RigEditorPanelState();
@@ -183,29 +185,28 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
             : (_layers[selectedId] ?? baseLayer);
 
         return Scaffold(
-          body: SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final stage = Container(
-                  key: const Key('c01-editor-character-stage'),
-                  width: double.infinity,
-                  decoration: const BoxDecoration(
-                    gradient: RadialGradient(
-                      center: Alignment(0, 0.28),
-                      radius: 0.82,
-                      colors: [Color(0xFF354D3C), Color(0xFF14221D)],
-                    ),
+          backgroundColor: const Color(0xFF14221D),
+          body: Stack(
+            fit: StackFit.expand,
+            children: [
+              Container(
+                key: const Key('c01-editor-character-stage'),
+                decoration: const BoxDecoration(
+                  gradient: RadialGradient(
+                    center: Alignment(0, 0.28),
+                    radius: 0.82,
+                    colors: [Color(0xFF354D3C), Color(0xFF14221D)],
                   ),
-                  child: ClipRect(
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        const CustomPaint(
-                          key: Key('c01-editor-calibration-grid'),
-                          painter: _C01EditorCalibrationGridPainter(),
-                        ),
-                        Center(
-                          child: AnimatedBuilder(
+                ),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    const CustomPaint(
+                      key: Key('c01-editor-calibration-grid'),
+                      painter: _C01EditorCalibrationGridPainter(),
+                    ),
+                    Center(
+                      child: AnimatedBuilder(
                         animation: _runController,
                         builder: (context, _) => Transform.scale(
                           scale: _zoom,
@@ -230,204 +231,214 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                             ),
                           ),
                         ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-
-                final controls = SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SizedBox(
-                        width: double.infinity,
-                        child: OutlinedButton(
-                          key: const Key('c01-editor-animation-toggle'),
-                          onPressed: _animationsEnabled
-                              ? _disableAnimations
-                              : () => _setAnimation('idle'),
-                          child: Text(
-                            _animationsEnabled
-                                ? 'Animationen AUS'
-                                : 'Animationen AN',
-                            maxLines: 1,
-                          ),
-                        ),
                       ),
-                      const SizedBox(height: 4),
-                      _animationButton(
-                        key: const Key('c01-editor-run'),
-                        label: 'Laufen testen',
-                        selected: _walking,
-                        onPressed: () => _setAnimation('run'),
-                      ),
-                      const SizedBox(height: 4),
-                      _animationButton(
-                        key: const Key('c01-editor-idle'),
-                        label: 'Idle testen',
-                        selected: _idle,
-                        onPressed: () => _setAnimation('idle'),
-                      ),
-                      const SizedBox(height: 4),
-                      _animationButton(
-                        key: const Key('c01-editor-jump'),
-                        label: 'Springen testen',
-                        selected: false,
-                        onPressed: () => _setAnimation('jump'),
-                      ),
-                      const SizedBox(height: 4),
-                      const SizedBox(height: 8),
-                      const Text(
-                        'KÖRPERTEIL PIXELGENAU',
-                        style: TextStyle(
-                          color: Color(0xFFF2E8D0),
-                          fontSize: 10,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 0.6,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        'Δ ${(_offsets[selectedId]?.dx ?? 0).toStringAsFixed(0)} px / ${(_offsets[selectedId]?.dy ?? 0).toStringAsFixed(0)} px',
-                        key: const Key('c01-editor-offset-readout'),
-                        style: const TextStyle(
-                          color: Color(0xFFB9D18D),
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      _nudgeRow(
-                        up: () => _nudgeSelected(0, -1),
-                        left: () => _nudgeSelected(-1, 0),
-                        down: () => _nudgeSelected(0, 1),
-                        right: () => _nudgeSelected(1, 0),
-                      ),
-                      const Text(
-                        'Jeder Tastendruck = 1 Pixel',
-                        style: TextStyle(
-                          color: Color(0xFFD8E1D1),
-                          fontSize: 9,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          const Icon(Icons.zoom_out, size: 18),
-                          Expanded(
-                            child: Slider(
-                              key: const Key('c01-editor-zoom'),
-                              min: 0.6,
-                              max: 3.5,
-                              divisions: 58,
-                              value: _zoom,
-                              label: '${(_zoom * 100).round()}%',
-                              onChanged: (value) =>
-                                  setState(() => _zoom = value),
-                            ),
-                          ),
-                          const Icon(Icons.zoom_in, size: 18),
-                          SizedBox(
-                            width: 38,
-                            child: Text('${(_zoom * 100).round()}%'),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: DropdownButtonFormField<String>(
-                              key: const Key('c01-editor-layer-selection'),
-                              value: selectedId,
-                              isExpanded: true,
-                              decoration: const InputDecoration(
-                                labelText: 'Körperteil / Bildebene',
-                                isDense: true,
-                                border: OutlineInputBorder(),
-                              ),
-                              items: [
-                                for (final id in ids)
-                                  DropdownMenuItem(value: id, child: Text(id)),
-                              ],
-                              onChanged: (id) {
-                                if (id != null) _selectBone(id);
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              const Text('Ebene'),
-                              Text(
-                                '$currentLayer',
-                                key: const Key('c01-editor-current-layer'),
-                                style: Theme.of(context).textTheme.titleMedium,
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                      Slider(
-                        key: const Key('c01-editor-layer-correction'),
-                        min: -20,
-                        max: 100,
-                        divisions: 120,
-                        value: currentLayer.clamp(-20, 100).toDouble(),
-                        label: 'Ebene $currentLayer',
-                        onChanged: selectedId == null ? null : _setLayer,
-                      ),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          'Ausgewähltes Körperteil: ${selectedId ?? '—'}',
-                          key: const Key('c01-editor-selected-part'),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.labelMedium,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      SizedBox(
-                        width: double.infinity,
-                        child: FilledButton.icon(
-                          key: const Key('c01-editor-export'),
-                          onPressed: () => _export(rig),
-                          icon: const Icon(Icons.data_object),
-                          label: const Text('JSON EXPORT'),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-
-                final controlPanel = Material(
-                  color: const Color(0xFF182720),
-                  child: controls,
-                );
-
-                final panelWidth = constraints.maxWidth >= 700
-                    ? 300.0
-                    : constraints.maxWidth >= 520
-                    ? 220.0
-                    : 154.0;
-                return Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(child: stage),
-                    SizedBox(
-                      key: const Key('c01-editor-control-panel'),
-                      width: panelWidth,
-                      height: constraints.maxHeight,
-                      child: controlPanel,
                     ),
                   ],
-                );
-              },
-            ),
+                ),
+              ),
+              Positioned(
+                top: 6,
+                right: 6,
+                bottom: 6,
+                child: SizedBox(
+                  key: const Key('c01-editor-control-panel'),
+                  width: 126,
+                  child: Material(
+                    color: const Color(0xE6182720),
+                    borderRadius: BorderRadius.circular(8),
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(5),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: IconButton(
+                              key: const Key('c01-editor-exit'),
+                              onPressed: widget.onExit,
+                              tooltip: 'Editor schließen',
+                              constraints: const BoxConstraints.tightFor(
+                                width: 26,
+                                height: 26,
+                              ),
+                              padding: EdgeInsets.zero,
+                              visualDensity: VisualDensity.compact,
+                              icon: const Icon(Icons.close, size: 17),
+                              color: const Color(0xFFF2E8D0),
+                            ),
+                          ),
+                          _animationButton(
+                            key: const Key('c01-editor-animation-toggle'),
+                            label: _animationsEnabled
+                                ? 'Animation AUS'
+                                : 'Animation AN',
+                            selected: _animationsEnabled,
+                            onPressed: _animationsEnabled
+                                ? _disableAnimations
+                                : () => _setAnimation('idle'),
+                          ),
+                          const SizedBox(height: 3),
+                          _animationButton(
+                            key: const Key('c01-editor-run'),
+                            label: 'Laufen',
+                            selected: _walking,
+                            onPressed: () => _setAnimation('run'),
+                          ),
+                          const SizedBox(height: 3),
+                          _animationButton(
+                            key: const Key('c01-editor-idle'),
+                            label: 'Idle',
+                            selected: _idle,
+                            onPressed: () => _setAnimation('idle'),
+                          ),
+                          const SizedBox(height: 3),
+                          _animationButton(
+                            key: const Key('c01-editor-jump'),
+                            label: 'Springen',
+                            selected: false,
+                            onPressed: () => _setAnimation('jump'),
+                          ),
+                          const SizedBox(height: 6),
+                          const Text(
+                            'KÖRPERTEIL · PIXEL',
+                            style: TextStyle(
+                              color: Color(0xFFF2E8D0),
+                              fontSize: 8,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Δ ${(_offsets[selectedId]?.dx ?? 0).toStringAsFixed(0)} / ${(_offsets[selectedId]?.dy ?? 0).toStringAsFixed(0)} px',
+                            key: const Key('c01-editor-offset-readout'),
+                            style: const TextStyle(
+                              color: Color(0xFFB9D18D),
+                              fontSize: 9,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          _nudgeRow(
+                            up: () => _nudgeSelected(0, -1),
+                            left: () => _nudgeSelected(-1, 0),
+                            down: () => _nudgeSelected(0, 1),
+                            right: () => _nudgeSelected(1, 0),
+                          ),
+                          const Text(
+                            '1 Druck = 1 px',
+                            style: TextStyle(
+                              color: Color(0xFFD8E1D1),
+                              fontSize: 8,
+                            ),
+                          ),
+                          Row(
+                            children: [
+                              const Icon(Icons.zoom_out, size: 14,
+                                  color: Color(0xFFF2E8D0)),
+                              Expanded(
+                                child: Slider(
+                                  key: const Key('c01-editor-zoom'),
+                                  min: 0.6,
+                                  max: 3.5,
+                                  divisions: 58,
+                                  value: _zoom,
+                                  label: '${(_zoom * 100).round()}%',
+                                  onChanged: (value) =>
+                                      setState(() => _zoom = value),
+                                ),
+                              ),
+                              const Icon(Icons.zoom_in, size: 14,
+                                  color: Color(0xFFF2E8D0)),
+                            ],
+                          ),
+                          Text(
+                            '${(_zoom * 100).round()}%',
+                            textAlign: TextAlign.right,
+                            style: const TextStyle(
+                              color: Color(0xFFF2E8D0),
+                              fontSize: 9,
+                            ),
+                          ),
+                          DropdownButtonFormField<String>(
+                            key: const Key('c01-editor-layer-selection'),
+                            value: selectedId,
+                            isExpanded: true,
+                            isDense: true,
+                            decoration: const InputDecoration(
+                              labelText: 'Körperteil',
+                              labelStyle: TextStyle(fontSize: 9),
+                              isDense: true,
+                              contentPadding: EdgeInsets.symmetric(
+                                horizontal: 5,
+                                vertical: 5,
+                              ),
+                              border: OutlineInputBorder(),
+                            ),
+                            style: const TextStyle(
+                              color: Color(0xFFF2E8D0),
+                              fontSize: 9,
+                            ),
+                            items: [
+                              for (final id in ids)
+                                DropdownMenuItem(
+                                  value: id,
+                                  child: Text(id, overflow: TextOverflow.ellipsis),
+                                ),
+                            ],
+                            onChanged: (id) {
+                              if (id != null) _selectBone(id);
+                            },
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            'Ebene: $currentLayer',
+                            key: const Key('c01-editor-current-layer'),
+                            style: const TextStyle(
+                              color: Color(0xFFF2E8D0),
+                              fontSize: 9,
+                            ),
+                          ),
+                          Slider(
+                            key: const Key('c01-editor-layer-correction'),
+                            min: -20,
+                            max: 100,
+                            divisions: 120,
+                            value: currentLayer.clamp(-20, 100).toDouble(),
+                            onChanged: selectedId == null ? null : _setLayer,
+                          ),
+                          Text(
+                            'Aktiv: ${selectedId ?? '—'}',
+                            key: const Key('c01-editor-selected-part'),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Color(0xFFF2E8D0),
+                              fontSize: 8,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          SizedBox(
+                            height: 28,
+                            child: FilledButton(
+                              key: const Key('c01-editor-export'),
+                              style: FilledButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 4,
+                                ),
+                                textStyle: const TextStyle(fontSize: 9),
+                                visualDensity: VisualDensity.compact,
+                              ),
+                              onPressed: () => _export(rig),
+                              child: const Text('JSON EXPORT'),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         );
       },
@@ -443,8 +454,8 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
   }) {
     Widget control(String key, IconData icon, VoidCallback action) =>
         SizedBox(
-          width: 34,
-          height: 32,
+          width: 25,
+          height: 24,
           child: IconButton(
             key: Key(key),
             onPressed: action,
@@ -458,7 +469,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                 side: const BorderSide(color: Color(0xFFB9D18D)),
               ),
             ),
-            icon: Icon(icon, size: 19),
+            icon: Icon(icon, size: 15),
           ),
         );
     return Row(
@@ -496,10 +507,14 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
         backgroundColor: selected
             ? Theme.of(context).colorScheme.secondaryContainer
             : null,
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+        padding: const EdgeInsets.symmetric(vertical: 1, horizontal: 2),
+        minimumSize: const Size(0, 25),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        visualDensity: VisualDensity.compact,
+        textStyle: const TextStyle(fontSize: 9, fontWeight: FontWeight.w700),
       ),
       onPressed: onPressed,
-      child: Text(label, textAlign: TextAlign.center),
+      child: Text(label, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
     );
   }
