@@ -1,4 +1,4 @@
-name: TTS action runner tests
+name: "TTS · Runner and Backend Tests"
 on:
   push:
     branches: [main]
@@ -19,7 +19,7 @@ permissions:
   contents: read
 jobs:
   runner-tests:
-    name: Python runner and CPU backend adapter tests
+    name: TTS · Validate Runner and CPU Backend Adapters
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
