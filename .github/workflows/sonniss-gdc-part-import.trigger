@@ -1,1 +1,1 @@
-Retry Sonniss GDC 2024 part 1 with browser headers; no listening previews; source files only.
+Run Sonniss GDC 2024 part 1 again: download, verify, extract candidate audio on runner, commit candidate files into game_assets/audio/sfx/sonniss_gdc2024/part1 for temporary review. No previews.\n
