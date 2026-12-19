@@ -1,11 +1,10 @@
 import 'dart:convert';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 
-/// Temporary emergency tool for correcting the C01 cut-out rig.
+/// Compact editor for the exact C01 character shown in character selection.
 class C01RigEditorScreen extends StatefulWidget {
   const C01RigEditorScreen({super.key});
 
@@ -20,179 +19,77 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
       'C01_character-male_rig_calibrated.json';
 
   final _spriteKey = GlobalKey<C01CharacterSpriteState>();
-  final _angleController = TextEditingController(text: '0');
-  final _layerController = TextEditingController(text: '0');
-  final _offsetXController = TextEditingController(text: '0');
-  final _offsetYController = TextEditingController(text: '0');
-  late final AnimationController _walkController;
+  late final AnimationController _runController;
   late final Future<Map<String, dynamic>> _rigFuture = rootBundle
       .loadString(_rigPath)
       .then((raw) => jsonDecode(raw) as Map<String, dynamic>);
 
   final Map<String, Offset> _offsets = {};
-  final Map<String, double> _angles = {};
   final Map<String, int> _layers = {};
   final Map<String, int> _baseLayers = {};
   String? _selectedBone;
+  bool _editorMode = false;
   bool _walking = false;
+  bool _idle = true;
+  double _zoom = 1;
 
   @override
   void initState() {
     super.initState();
-    _walkController = AnimationController(
+    _runController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 2),
+      duration: const Duration(milliseconds: 750),
     );
   }
 
   @override
   void dispose() {
-    _angleController.dispose();
-    _layerController.dispose();
-    _offsetXController.dispose();
-    _offsetYController.dispose();
-    _walkController.dispose();
+    _runController.dispose();
     super.dispose();
   }
 
-  void _syncSelectedFields(String id) {
-    _selectedBone = id;
-    _angleController.text = (_angles[id] ?? 0).toStringAsFixed(1);
-    _layerController.text = (_layers[id] ?? _baseLayers[id] ?? 0).toString();
-    final offset = _offsets[id] ?? Offset.zero;
-    _offsetXController.text = offset.dx.toStringAsFixed(1);
-    _offsetYController.text = offset.dy.toStringAsFixed(1);
-  }
-
   void _selectBone(String id) {
-    setState(() => _syncSelectedFields(id));
+    setState(() => _selectedBone = id);
   }
 
-  void _setAngle(String value) {
-    final angle = double.tryParse(value);
-    if (_selectedBone == null || angle == null) return;
-    setState(() => _angles[_selectedBone!] = angle);
-  }
-
-  void _setLayer(String value) {
-    final layer = int.tryParse(value);
-    if (_selectedBone == null || layer == null) return;
-    setState(() => _layers[_selectedBone!] = layer);
-  }
-
-  void _setOffsetX(String value) {
-    final x = double.tryParse(value);
-    if (_selectedBone == null || x == null) return;
-    final current = _offsets[_selectedBone!] ?? Offset.zero;
-    setState(() => _offsets[_selectedBone!] = Offset(x, current.dy));
-  }
-
-  void _setOffsetY(String value) {
-    final y = double.tryParse(value);
-    if (_selectedBone == null || y == null) return;
-    final current = _offsets[_selectedBone!] ?? Offset.zero;
-    setState(() => _offsets[_selectedBone!] = Offset(current.dx, y));
-  }
-
-  void _resetSelected() {
+  void _setLayer(double value) {
     final id = _selectedBone;
     if (id == null) return;
-    setState(() {
-      _offsets.remove(id);
-      _angles.remove(id);
-      _layers.remove(id);
-      _syncSelectedFields(id);
-    });
+    setState(() => _layers[id] = value.round());
   }
 
-  void _resetAll() {
-    setState(() {
-      _offsets.clear();
-      _angles.clear();
-      _layers.clear();
-      if (_selectedBone != null) _syncSelectedFields(_selectedBone!);
-    });
-  }
-
-  Future<void> _importFromClipboard(Map<String, dynamic> baseRig) async {
-    final data = await Clipboard.getData(Clipboard.kTextPlain);
-    final raw = data?.text;
-    if (raw == null || raw.trim().isEmpty) {
-      _showMessage('Zwischenablage enthält kein Rig-JSON.');
-      return;
+  void _setAnimation(String animation) {
+    switch (animation) {
+      case 'run':
+        setState(() {
+          _walking = true;
+          _idle = false;
+        });
+        _spriteKey.currentState?.cancelAction(immediate: true);
+        _runController.repeat();
+      case 'idle':
+        setState(() {
+          _walking = false;
+          _idle = true;
+        });
+        _runController.stop();
+        _runController.reset();
+        _spriteKey.currentState?.cancelAction(immediate: true);
+      case 'jump':
+        setState(() {
+          _walking = false;
+          _idle = false;
+        });
+        _runController.stop();
+        _runController.reset();
+        _spriteKey.currentState?.playAction('jump');
     }
-    try {
-      final imported = jsonDecode(raw) as Map<String, dynamic>;
-      final importedBones =
-          ((imported['skeleton']
-                  as Map<String, dynamic>)['bones_topological_order']
-              as List<dynamic>);
-      final importedById = {
-        for (final item in importedBones)
-          (item as Map<String, dynamic>)['id'] as String: item,
-      };
-      final baseBones =
-          ((baseRig['skeleton']
-                  as Map<String, dynamic>)['bones_topological_order']
-              as List<dynamic>);
-      final nextOffsets = <String, Offset>{};
-      final nextAngles = <String, double>{};
-      final nextLayers = <String, int>{};
-      for (final item in baseBones) {
-        final base = item as Map<String, dynamic>;
-        final id = base['id'] as String;
-        final candidate = importedById[id];
-        if (candidate is! Map<String, dynamic>) continue;
-        final baseOffset =
-            base['base_offset_px'] as List<dynamic>? ?? const [0, 0];
-        final importedOffset =
-            candidate['base_offset_px'] as List<dynamic>? ?? baseOffset;
-        final dx =
-            (importedOffset[0] as num).toDouble() -
-            (baseOffset[0] as num).toDouble();
-        final dy =
-            (importedOffset[1] as num).toDouble() -
-            (baseOffset[1] as num).toDouble();
-        if (dx != 0 || dy != 0) nextOffsets[id] = Offset(dx, dy);
-        final baseAngle = (base['rotation_offset_deg'] as num? ?? 0).toDouble();
-        final importedAngle =
-            (candidate['rotation_offset_deg'] as num? ?? baseAngle).toDouble();
-        if (importedAngle != baseAngle)
-          nextAngles[id] = importedAngle - baseAngle;
-        final baseLayer = (base['z_index'] as num).toInt();
-        final importedLayer = (candidate['editor_z_index'] as num? ?? baseLayer)
-            .toInt();
-        if (importedLayer != baseLayer) nextLayers[id] = importedLayer;
-      }
-      setState(() {
-        _offsets
-          ..clear()
-          ..addAll(nextOffsets);
-        _angles
-          ..clear()
-          ..addAll(nextAngles);
-        _layers
-          ..clear()
-          ..addAll(nextLayers);
-        if (_selectedBone != null) _syncSelectedFields(_selectedBone!);
-      });
-      _showMessage('Rig-Korrekturen geladen.');
-    } on Object catch (error) {
-      _showMessage('Rig-JSON konnte nicht gelesen werden: $error');
-    }
-  }
-
-  void _showMessage(String message) {
-    if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _export(Map<String, dynamic> rig) async {
     final output = jsonDecode(jsonEncode(rig)) as Map<String, dynamic>;
-    final bones =
-        ((output['skeleton'] as Map<String, dynamic>)['bones_topological_order']
-            as List<dynamic>);
+    final skeleton = output['skeleton'] as Map<String, dynamic>;
+    final bones = skeleton['bones_topological_order'] as List<dynamic>;
     for (final item in bones) {
       final bone = item as Map<String, dynamic>;
       final id = bone['id'] as String;
@@ -203,18 +100,17 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         (baseOffset[0] as num).toDouble() + offset.dx,
         (baseOffset[1] as num).toDouble() + offset.dy,
       ];
-      bone['rotation_offset_deg'] =
-          (bone['rotation_offset_deg'] as num? ?? 0).toDouble() +
-          (_angles[id] ?? 0);
-      if (_layers.containsKey(id)) bone['editor_z_index'] = _layers[id];
+      if (_layers.containsKey(id)) {
+        bone['z_index'] = _layers[id];
+      }
+      bone.remove('editor_z_index');
     }
-    output.remove('editor_overrides');
     await Clipboard.setData(
       ClipboardData(text: const JsonEncoder.withIndent('  ').convert(output)),
     );
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Rig-JSON in die Zwischenablage kopiert.')),
+      const SnackBar(content: Text('Rig-JSON wurde kopiert.')),
     );
   }
 
@@ -226,14 +122,15 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         final rig = snapshot.data;
         if (rig == null) {
           return Scaffold(
-            appBar: AppBar(title: const Text('C01 Rig Notfall-Editor')),
+            appBar: AppBar(title: const Text('C01 Character Editor')),
             body: Center(
               child: snapshot.hasError
-                  ? Text('Rig konnte nicht geladen werden: ${snapshot.error}')
+                  ? Text('Character-Rig konnte nicht geladen werden: ${snapshot.error}')
                   : const CircularProgressIndicator(),
             ),
           );
         }
+
         final bones =
             (rig['skeleton'] as Map<String, dynamic>)['bones_topological_order']
                 as List<dynamic>;
@@ -247,250 +144,237 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         }
         if (_selectedBone == null && ids.isNotEmpty) {
           _selectedBone = ids.first;
-          _layerController.text = _baseLayers[_selectedBone]!.toString();
         }
+        final selectedId = _selectedBone;
+        final baseLayer = selectedId == null
+            ? 0
+            : (_baseLayers[selectedId] ?? 0);
+        final currentLayer = selectedId == null
+            ? 0
+            : (_layers[selectedId] ?? baseLayer);
+
         return Scaffold(
           appBar: AppBar(
-            title: const Text('C01 Rig Notfall-Editor'),
+            title: const Text('C01 Character Editor'),
             actions: [
-              TextButton(
+              IconButton(
+                key: const Key('c01-editor-export'),
+                tooltip: 'Rig-JSON exportieren',
                 onPressed: () => _export(rig),
-                child: const Text('JSON KOPIEREN'),
+                icon: const Icon(Icons.data_object),
               ),
             ],
           ),
-          body: Column(
-            children: [
-              Expanded(
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    // Match the exact portrait viewport used by character
-                    // selection (260:760). The editor must show that same
-                    // complete character, not stretch the rig across a wide
-                    // canvas where the body becomes visually unreadable.
-                    final previewHeight = math
-                        .min(
-                          constraints.maxHeight,
-                          constraints.maxWidth * 760 / 260,
-                        )
-                        .toDouble();
-                    final previewWidth = previewHeight * 260 / 760;
-                    return Container(
-                      key: const Key('c01-rig-editor-stage'),
-                      width: double.infinity,
-                      color: const Color(0xFF14221D),
-                      child: Stack(
-                        fit: StackFit.expand,
+          body: SafeArea(
+            child: Column(
+              children: [
+                Expanded(
+                  child: Container(
+                    key: const Key('c01-editor-character-stage'),
+                    width: double.infinity,
+                    decoration: const BoxDecoration(
+                      gradient: RadialGradient(
+                        center: Alignment(0, 0.28),
+                        radius: 0.82,
+                        colors: [Color(0xFF354D3C), Color(0xFF14221D)],
+                      ),
+                    ),
+                    child: Center(
+                      child: Transform.scale(
+                        scale: _zoom,
+                        child: AspectRatio(
+                          aspectRatio: 260 / 760,
+                          child: C01CharacterSprite(
+                            key: _spriteKey,
+                            walking: _walking,
+                            idleAnimation: _idle,
+                            walkPhase: _runController.value * 6.28318,
+                            editorMode: _editorMode,
+                            editorOffsets: _offsets,
+                            editorLayers: _layers,
+                            onEditorSelect: _selectBone,
+                            onEditorDrag: (id, delta) {
+                              setState(() {
+                                _selectedBone = id;
+                                _offsets[id] =
+                                    (_offsets[id] ?? Offset.zero) + delta;
+                              });
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Row(
                         children: [
-                          const DecoratedBox(
-                            decoration: BoxDecoration(
-                              gradient: RadialGradient(
-                                center: Alignment(0, 0.28),
-                                radius: 0.82,
-                                colors: [Color(0xFF354D3C), Color(0xFF14221D)],
+                          Expanded(
+                            child: FilledButton.tonalIcon(
+                              key: const Key('c01-editor-mode-toggle'),
+                              onPressed: () => setState(
+                                () => _editorMode = !_editorMode,
+                              ),
+                              icon: Icon(
+                                _editorMode ? Icons.edit_off : Icons.edit,
+                              ),
+                              label: Text(
+                                _editorMode
+                                    ? 'Editor-Modus aktiv'
+                                    : 'Editor-Modus aktivieren',
                               ),
                             ),
                           ),
-                          Align(
-                            alignment: Alignment.bottomCenter,
-                            child: Padding(
-                              padding: const EdgeInsets.only(bottom: 22),
-                              child: Container(
-                                width: previewWidth * 0.9,
-                                height: 22,
-                                decoration: BoxDecoration(
-                                  color: const Color(0x99070E0B),
-                                  borderRadius: const BorderRadius.all(
-                                    Radius.elliptical(180, 22),
-                                  ),
-                                  boxShadow: const [
-                                    BoxShadow(
-                                      color: Color(0x66000000),
-                                      blurRadius: 28,
-                                      spreadRadius: 8,
-                                    ),
-                                  ],
-                                ),
-                              ),
+                          const SizedBox(width: 8),
+                          IconButton(
+                            tooltip: 'Rig-JSON exportieren',
+                            onPressed: () => _export(rig),
+                            icon: const Icon(Icons.file_upload_outlined),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _animationButton(
+                              key: const Key('c01-editor-run'),
+                              label: 'Laufen',
+                              selected: _walking,
+                              onPressed: () => _setAnimation('run'),
                             ),
                           ),
-                          Center(
-                            child: InteractiveViewer(
-                              panEnabled: true,
-                              scaleEnabled: true,
-                              minScale: 0.5,
-                              maxScale: 4,
-                              boundaryMargin: const EdgeInsets.all(240),
-                              child: SizedBox(
-                                key: const Key('c01-rig-editor-preview'),
-                                width: previewWidth,
-                                height: previewHeight,
-                                child: AnimatedBuilder(
-                                  animation: _walkController,
-                                  builder: (context, _) => C01CharacterSprite(
-                                    key: _spriteKey,
-                                    walking: _walking,
-                                    idleAnimation: !_walking,
-                                    walkPhase: _walkController.value * 6.28318,
-                                    editorMode: true,
-                                    editorOffsets: _offsets,
-                                    editorAngles: _angles,
-                                    editorLayers: _layers,
-                                    editorSelectedBone: _selectedBone,
-                                    onEditorSelect: _selectBone,
-                                    onEditorDrag: (id, delta) {
-                                      setState(() {
-                                        _selectedBone = id;
-                                        _offsets[id] =
-                                            (_offsets[id] ?? Offset.zero) +
-                                            delta;
-                                        _angleController.text =
-                                            (_angles[id] ?? 0).toStringAsFixed(
-                                              1,
-                                            );
-                                        _layerController.text =
-                                            (_layers[id] ??
-                                                    _baseLayers[id] ??
-                                                    0)
-                                                .toString();
-                                        _offsetXController.text =
-                                            (_offsets[id]?.dx ?? 0)
-                                                .toStringAsFixed(1);
-                                        _offsetYController.text =
-                                            (_offsets[id]?.dy ?? 0)
-                                                .toStringAsFixed(1);
-                                      });
-                                    },
-                                  ),
-                                ),
-                              ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: _animationButton(
+                              key: const Key('c01-editor-idle'),
+                              label: 'Idle',
+                              selected: _idle,
+                              onPressed: () => _setAnimation('idle'),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: _animationButton(
+                              key: const Key('c01-editor-jump'),
+                              label: 'Springen',
+                              selected: false,
+                              onPressed: () => _setAnimation('jump'),
                             ),
                           ),
                         ],
                       ),
-                    );
-                  },
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    DropdownButton<String>(
-                      value: _selectedBone,
-                      items: [
-                        for (final id in ids)
-                          DropdownMenuItem(value: id, child: Text(id)),
-                      ],
-                      onChanged: (id) {
-                        if (id != null) _selectBone(id);
-                      },
-                    ),
-                    SizedBox(
-                      width: 70,
-                      child: TextField(
-                        controller: _offsetXController,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                          signed: true,
-                        ),
-                        decoration: const InputDecoration(labelText: 'X px'),
-                        onChanged: _setOffsetX,
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          const Icon(Icons.zoom_out, size: 18),
+                          Expanded(
+                            child: Slider(
+                              key: const Key('c01-editor-zoom'),
+                              min: 0.6,
+                              max: 2.2,
+                              divisions: 32,
+                              value: _zoom,
+                              label: '${(_zoom * 100).round()}%',
+                              onChanged: (value) =>
+                                  setState(() => _zoom = value),
+                            ),
+                          ),
+                          const Icon(Icons.zoom_in, size: 18),
+                          SizedBox(
+                            width: 44,
+                            child: Text('${(_zoom * 100).round()}%'),
+                          ),
+                        ],
                       ),
-                    ),
-                    SizedBox(
-                      width: 70,
-                      child: TextField(
-                        controller: _offsetYController,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                          signed: true,
-                        ),
-                        decoration: const InputDecoration(labelText: 'Y px'),
-                        onChanged: _setOffsetY,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: DropdownButtonFormField<String>(
+                              key: const Key('c01-editor-layer-selection'),
+                              value: selectedId,
+                              isExpanded: true,
+                              decoration: const InputDecoration(
+                                labelText: 'Körperteil / Bildebene',
+                                isDense: true,
+                                border: OutlineInputBorder(),
+                              ),
+                              items: [
+                                for (final id in ids)
+                                  DropdownMenuItem(
+                                    value: id,
+                                    child: Text(id),
+                                  ),
+                              ],
+                              onChanged: (id) {
+                                if (id != null) _selectBone(id);
+                              },
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              const Text('Ebene'),
+                              Text(
+                                '$currentLayer',
+                                key: const Key('c01-editor-current-layer'),
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
-                    ),
-                    SizedBox(
-                      width: 90,
-                      child: TextField(
-                        controller: _angleController,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                          signed: true,
-                        ),
-                        decoration: const InputDecoration(
-                          labelText: 'Winkel °',
-                        ),
-                        onChanged: _setAngle,
+                      Slider(
+                        key: const Key('c01-editor-layer-correction'),
+                        min: -10,
+                        max: 30,
+                        divisions: 40,
+                        value: currentLayer.clamp(-10, 30).toDouble(),
+                        label: 'Ebene $currentLayer',
+                        onChanged: selectedId == null ? null : _setLayer,
                       ),
-                    ),
-                    SizedBox(
-                      width: 85,
-                      child: TextField(
-                        controller: _layerController,
-                        keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(labelText: 'Layer'),
-                        onChanged: _setLayer,
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'Ausgewähltes Körperteil: ${selectedId ?? '—'}',
+                          key: const Key('c01-editor-selected-part'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.labelMedium,
+                        ),
                       ),
-                    ),
-                    ElevatedButton(
-                      onPressed: () => _importFromClipboard(rig),
-                      child: const Text('JSON EINFÜGEN'),
-                    ),
-                    ElevatedButton(
-                      onPressed: _resetSelected,
-                      child: const Text('TEIL ZURÜCKSETZEN'),
-                    ),
-                    ElevatedButton(
-                      onPressed: _resetAll,
-                      child: const Text('ALLES ZURÜCKSETZEN'),
-                    ),
-                    ElevatedButton(
-                      onPressed: () {
-                        setState(() => _walking = false);
-                        _walkController.stop();
-                        _spriteKey.currentState?.cancelAction(immediate: true);
-                      },
-                      child: const Text('Idle'),
-                    ),
-                    ElevatedButton(
-                      onPressed: () {
-                        setState(() => _walking = true);
-                        _walkController.repeat();
-                      },
-                      child: const Text('Walk'),
-                    ),
-                    ElevatedButton(
-                      onPressed: () {
-                        setState(() => _walking = false);
-                        _walkController.stop();
-                        _spriteKey.currentState?.playAction('interact_reach');
-                      },
-                      child: const Text('Greifen'),
-                    ),
-                    ElevatedButton(
-                      onPressed: () => _export(rig),
-                      child: const Text('Export'),
-                    ),
-                  ],
-                ),
-              ),
-              if (_selectedBone != null)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Text(
-                    'Ausgewählt: $_selectedBone | Offset: '
-                    '${(_offsets[_selectedBone] ?? Offset.zero).dx.toStringAsFixed(1)}, '
-                    '${(_offsets[_selectedBone] ?? Offset.zero).dy.toStringAsFixed(1)}',
+                    ],
                   ),
                 ),
-            ],
+              ],
+            ),
           ),
         );
       },
+    );
+  }
+
+  Widget _animationButton({
+    required Key key,
+    required String label,
+    required bool selected,
+    required VoidCallback onPressed,
+  }) {
+    return OutlinedButton(
+      key: key,
+      style: OutlinedButton.styleFrom(
+        backgroundColor: selected
+            ? Theme.of(context).colorScheme.secondaryContainer
+            : null,
+        padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
+      ),
+      onPressed: onPressed,
+      child: Text(label),
     );
   }
 }
