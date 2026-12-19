@@ -21,6 +21,8 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
   final _spriteKey = GlobalKey<C01CharacterSpriteState>();
   final _angleController = TextEditingController(text: '0');
   final _layerController = TextEditingController(text: '0');
+  final _offsetXController = TextEditingController(text: '0');
+  final _offsetYController = TextEditingController(text: '0');
   late final AnimationController _walkController;
   late final Future<Map<String, dynamic>> _rigFuture = rootBundle
       .loadString(_rigPath)
@@ -30,6 +32,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
   final Map<String, double> _angles = {};
   final Map<String, int> _layers = {};
   final Map<String, int> _baseLayers = {};
+  final Map<String, Offset> _baseOffsets = {};
   String? _selectedBone;
   bool _walking = false;
 
@@ -46,6 +49,8 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
   void dispose() {
     _angleController.dispose();
     _layerController.dispose();
+    _offsetXController.dispose();
+    _offsetYController.dispose();
     _walkController.dispose();
     super.dispose();
   }
@@ -55,6 +60,9 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
       _selectedBone = id;
       _angleController.text = (_angles[id] ?? 0).toStringAsFixed(1);
       _layerController.text = (_layers[id] ?? _baseLayers[id] ?? 0).toString();
+      final offset = _offsets[id] ?? Offset.zero;
+      _offsetXController.text = offset.dx.toStringAsFixed(1);
+      _offsetYController.text = offset.dy.toStringAsFixed(1);
     });
   }
 
@@ -70,16 +78,101 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
     setState(() => _layers[_selectedBone!] = layer);
   }
 
+  void _setOffsetX(String value) {
+    final x = double.tryParse(value);
+    if (_selectedBone == null || x == null) return;
+    final current = _offsets[_selectedBone!] ?? Offset.zero;
+    setState(() => _offsets[_selectedBone!] = Offset(x, current.dy));
+  }
+
+  void _setOffsetY(String value) {
+    final y = double.tryParse(value);
+    if (_selectedBone == null || y == null) return;
+    final current = _offsets[_selectedBone!] ?? Offset.zero;
+    setState(() => _offsets[_selectedBone!] = Offset(current.dx, y));
+  }
+
+  void _resetSelected() {
+    final id = _selectedBone;
+    if (id == null) return;
+    setState(() {
+      _offsets.remove(id);
+      _angles.remove(id);
+      _layers.remove(id);
+      _selectBone(id);
+    });
+  }
+
+  void _resetAll() {
+    setState(() {
+      _offsets.clear();
+      _angles.clear();
+      _layers.clear();
+      if (_selectedBone != null) _selectBone(_selectedBone!);
+    });
+  }
+
+  Future<void> _importFromClipboard(Map<String, dynamic> baseRig) async {
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    final raw = data?.text;
+    if (raw == null || raw.trim().isEmpty) {
+      _showMessage('Zwischenablage enthält kein Rig-JSON.');
+      return;
+    }
+    try {
+      final imported = jsonDecode(raw) as Map<String, dynamic>;
+      final importedBones = ((imported['skeleton'] as Map<String, dynamic>)['bones_topological_order'] as List<dynamic>);
+      final importedById = {for (final item in importedBones) (item as Map<String, dynamic>)['id'] as String: item};
+      final baseBones = ((baseRig['skeleton'] as Map<String, dynamic>)['bones_topological_order'] as List<dynamic>);
+      final nextOffsets = <String, Offset>{};
+      final nextAngles = <String, double>{};
+      final nextLayers = <String, int>{};
+      for (final item in baseBones) {
+        final base = item as Map<String, dynamic>;
+        final id = base['id'] as String;
+        final candidate = importedById[id];
+        if (candidate is! Map<String, dynamic>) continue;
+        final baseOffset = base['base_offset_px'] as List<dynamic>? ?? const [0, 0];
+        final importedOffset = candidate['base_offset_px'] as List<dynamic>? ?? baseOffset;
+        final dx = (importedOffset[0] as num).toDouble() - (baseOffset[0] as num).toDouble();
+        final dy = (importedOffset[1] as num).toDouble() - (baseOffset[1] as num).toDouble();
+        if (dx != 0 || dy != 0) nextOffsets[id] = Offset(dx, dy);
+        final importedAngle = (candidate['rotation_offset_deg'] as num? ?? 0).toDouble();
+        if (importedAngle != 0) nextAngles[id] = importedAngle;
+        final baseLayer = (base['z_index'] as num).toInt();
+        final importedLayer = (candidate['z_index'] as num? ?? baseLayer).toInt();
+        if (importedLayer != baseLayer) nextLayers[id] = importedLayer;
+      }
+      setState(() {
+        _offsets..clear()..addAll(nextOffsets);
+        _angles..clear()..addAll(nextAngles);
+        _layers..clear()..addAll(nextLayers);
+        if (_selectedBone != null) _selectBone(_selectedBone!);
+      });
+      _showMessage('Rig-Korrekturen geladen.');
+    } on Object catch (error) {
+      _showMessage('Rig-JSON konnte nicht gelesen werden: $error');
+    }
+  }
+
+  void _showMessage(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+  }
+
   Future<void> _export(Map<String, dynamic> rig) async {
-    final output = Map<String, dynamic>.from(rig);
-    output['editor_overrides'] = {
-      'offsets_px': {
-        for (final entry in _offsets.entries)
-          entry.key: [entry.value.dx, entry.value.dy],
-      },
-      'rotation_degrees': _angles,
-      'z_index': _layers,
-    };
+    final output = jsonDecode(jsonEncode(rig)) as Map<String, dynamic>;
+    final bones = ((output['skeleton'] as Map<String, dynamic>)['bones_topological_order'] as List<dynamic>);
+    for (final item in bones) {
+      final bone = item as Map<String, dynamic>;
+      final id = bone['id'] as String;
+      final baseOffset = bone['base_offset_px'] as List<dynamic>? ?? const [0, 0];
+      final offset = _offsets[id] ?? Offset.zero;
+      bone['base_offset_px'] = [(baseOffset[0] as num).toDouble() + offset.dx, (baseOffset[1] as num).toDouble() + offset.dy];
+      bone['rotation_offset_deg'] = (bone['rotation_offset_deg'] as num? ?? 0).toDouble() + (_angles[id] ?? 0);
+      bone['z_index'] = _layers[id] ?? (bone['z_index'] as num).toInt();
+    }
+    output.remove('editor_overrides');
     await Clipboard.setData(
       ClipboardData(text: const JsonEncoder.withIndent('  ').convert(output)),
     );
@@ -112,7 +205,10 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
             .toList();
         for (final item in bones) {
           final bone = item as Map<String, dynamic>;
-          _baseLayers[bone['id'] as String] = (bone['z_index'] as num).toInt();
+          final id = bone['id'] as String;
+          _baseLayers[id] = (bone['z_index'] as num).toInt();
+          final baseOffset = bone['base_offset_px'] as List<dynamic>? ?? const [0, 0];
+          _baseOffsets[id] = Offset((baseOffset[0] as num).toDouble(), (baseOffset[1] as num).toDouble());
         }
         if (_selectedBone == null && ids.isNotEmpty) {
           _selectedBone = ids.first;
@@ -163,6 +259,10 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                                   (_angles[id] ?? 0).toStringAsFixed(1);
                               _layerController.text =
                                   (_layers[id] ?? _baseLayers[id] ?? 0).toString();
+                              _offsetXController.text =
+                                  (_offsets[id]?.dx ?? 0).toStringAsFixed(1);
+                              _offsetYController.text =
+                                  (_offsets[id]?.dy ?? 0).toStringAsFixed(1);
                             });
                           },
                         ),
@@ -189,6 +289,24 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                       },
                     ),
                     SizedBox(
+                      width: 70,
+                      child: TextField(
+                        controller: _offsetXController,
+                        keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+                        decoration: const InputDecoration(labelText: 'X px'),
+                        onChanged: _setOffsetX,
+                      ),
+                    ),
+                    SizedBox(
+                      width: 70,
+                      child: TextField(
+                        controller: _offsetYController,
+                        keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+                        decoration: const InputDecoration(labelText: 'Y px'),
+                        onChanged: _setOffsetY,
+                      ),
+                    ),
+                    SizedBox(
                       width: 90,
                       child: TextField(
                         controller: _angleController,
@@ -208,6 +326,18 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                         decoration: const InputDecoration(labelText: 'Layer'),
                         onChanged: _setLayer,
                       ),
+                    ),
+                    ElevatedButton(
+                      onPressed: () => _importFromClipboard(rig),
+                      child: const Text('JSON EINFÜGEN'),
+                    ),
+                    ElevatedButton(
+                      onPressed: _resetSelected,
+                      child: const Text('TEIL ZURÜCKSETZEN'),
+                    ),
+                    ElevatedButton(
+                      onPressed: _resetAll,
+                      child: const Text('ALLES ZURÜCKSETZEN'),
                     ),
                     ElevatedButton(
                       onPressed: () {
