@@ -268,10 +268,12 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                     // selection (260:760). The editor must show that same
                     // complete character, not stretch the rig across a wide
                     // canvas where the body becomes visually unreadable.
-                    final previewHeight = math.min(
-                      constraints.maxHeight,
-                      constraints.maxWidth * 760 / 260,
-                    ).toDouble();
+                    final previewHeight = math
+                        .min(
+                          constraints.maxHeight,
+                          constraints.maxWidth * 760 / 260,
+                        )
+                        .toDouble();
                     final previewWidth = previewHeight * 260 / 760;
                     return Container(
                       key: const Key('c01-rig-editor-stage'),
@@ -285,10 +287,7 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                               gradient: RadialGradient(
                                 center: Alignment(0, 0.28),
                                 radius: 0.82,
-                                colors: [
-                                  Color(0xFF354D3C),
-                                  Color(0xFF14221D),
-                                ],
+                                colors: [Color(0xFF354D3C), Color(0xFF14221D)],
                               ),
                             ),
                           ),
@@ -343,11 +342,16 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                                       setState(() {
                                         _selectedBone = id;
                                         _offsets[id] =
-                                            (_offsets[id] ?? Offset.zero) + delta;
-                                        _angleController.text = (_angles[id] ?? 0)
-                                            .toStringAsFixed(1);
+                                            (_offsets[id] ?? Offset.zero) +
+                                            delta;
+                                        _angleController.text =
+                                            (_angles[id] ?? 0).toStringAsFixed(
+                                              1,
+                                            );
                                         _layerController.text =
-                                            (_layers[id] ?? _baseLayers[id] ?? 0)
+                                            (_layers[id] ??
+                                                    _baseLayers[id] ??
+                                                    0)
                                                 .toString();
                                         _offsetXController.text =
                                             (_offsets[id]?.dx ?? 0)
