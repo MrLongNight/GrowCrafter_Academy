@@ -1,0 +1,54 @@
+name: Qwen3-TTS native CPU engine build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/tts-benchmark-manual.yml"
+      - ".github/workflows/tts-cpu-engine-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-engine-build:
+    name: Compile qwentts.cpp for native CPU inference
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout pinned qwentts.cpp source
+        uses: actions/checkout@v4
+        with:
+          repository: ServeurpersoCom/qwentts.cpp
+          ref: f7e9ad57e01b2fb6a3f55785d683e09a19cc0153
+          path: qwentts.cpp
+          submodules: recursive
+          persist-credentials: false
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential cmake git
+      - name: Configure optimized CPU-only build
+        working-directory: qwentts.cpp
+        run: |
+          cmake -S . -B build \
+            -DGGML_BLAS=OFF \
+            -DGGML_NATIVE=ON \
+            -DGGML_CPU_REPACK=ON \
+            -DCMAKE_BUILD_TYPE=Release
+      - name: Compile all native engine tools
+        working-directory: qwentts.cpp
+        run: |
+          cmake --build build --config Release -j "$(nproc)"
+          test -x build/qwen-tts
+          test -x build/tts-server
+          test -x build/qwen-codec
+      - name: Verify CPU server executable
+        working-directory: qwentts.cpp
+        run: |
+          set +e
+          ./build/tts-server --help > server-help.txt 2>&1
+          set -e
+          grep -q "Usage:" server-help.txt
+          echo "Native CPU build completed. No model weights downloaded and no audio generated."
