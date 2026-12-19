@@ -109,6 +109,13 @@ void main() {
       },
     );
 
+    test('marks residential and shopping streets as transition-only', () {
+      expect(SceneId.s05Stadtstrasse01.isTransitionOnly, isTrue);
+      expect(SceneId.s06Stadtstrasse02.isTransitionOnly, isTrue);
+      expect(SceneId.s01Growshop.isTransitionOnly, isFalse);
+      expect(SceneId.s03Wohnzimmer.isTransitionOnly, isFalse);
+    });
+
     test('tracks scene transitions and day periods deterministically', () {
       final manager = SceneManager();
       expect(manager.activeScene, SceneId.s03Wohnzimmer);

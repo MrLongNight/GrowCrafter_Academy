@@ -35,6 +35,10 @@ enum SceneId {
   /// Creates a scene identifier from its canonical asset-folder name.
   const SceneId(this.folderName);
 
+  /// Whether this scene is only shown as a brief travel cutaway.
+  bool get isTransitionOnly =>
+      this == SceneId.s05Stadtstrasse01 || this == SceneId.s06Stadtstrasse02;
+
   /// Exact folder and runtime-manifest identifier.
   final String folderName;
 }

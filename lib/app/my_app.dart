@@ -777,6 +777,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   };
 
   void _beginSceneTransition(SceneId target) {
+    // Street scenes are visual cutaways, never selectable destinations.
+    if (target.isTransitionOnly) return;
     final transitionScene =
         target == SceneId.s01Growshop || target == SceneId.s02Seedshop
         ? SceneId.s06Stadtstrasse02
