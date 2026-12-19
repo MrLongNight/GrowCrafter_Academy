@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// The screen uses the game's dark comic palette and presents C01 as a
 /// full-body character reveal rather than a settings card.
-class CharacterSelectionScreen extends StatelessWidget {
+class CharacterSelectionScreen extends StatefulWidget {
   const CharacterSelectionScreen({
     required this.initialAppearance,
     required this.onComplete,
@@ -28,6 +28,23 @@ class CharacterSelectionScreen extends StatelessWidget {
   final String? characterDescription;
   final String? futureCharacterLabel;
   final String? continueLabel;
+
+  @override
+  State<CharacterSelectionScreen> createState() =>
+      _CharacterSelectionScreenState();
+}
+
+class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
+  bool _editorActive = false;
+
+  Map<String, Object?> get initialAppearance => widget.initialAppearance;
+  ValueChanged<Map<String, Object?>> get onComplete => widget.onComplete;
+  String? get screenTitle => widget.screenTitle;
+  String? get screenDescription => widget.screenDescription;
+  String? get characterName => widget.characterName;
+  String? get characterDescription => widget.characterDescription;
+  String? get futureCharacterLabel => widget.futureCharacterLabel;
+  String? get continueLabel => widget.continueLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -153,10 +170,8 @@ class CharacterSelectionScreen extends StatelessWidget {
       if (wide)
         TextButton(
           key: const Key('open-c01-rig-editor'),
-          onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (_) => const C01RigEditorScreen()),
-          ),
-          child: const Text('RIG NOTFALL-EDITOR'),
+          onPressed: () => setState(() => _editorActive = !_editorActive),
+          child: Text(_editorActive ? 'EDITOR SCHLIESSEN' : 'EDITOR-MODUS'),
         ),
       if (wide)
         // l10n-ignore: fixed game progression label in the HUD.
@@ -172,16 +187,22 @@ class CharacterSelectionScreen extends StatelessWidget {
       if (!wide)
         IconButton(
           key: const Key('open-c01-rig-editor'),
-          tooltip: 'Rig Notfall-Editor',
-          onPressed: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (_) => const C01RigEditorScreen()),
-          ),
+          tooltip: _editorActive ? 'Editor schließen' : 'Editor-Modus aktivieren',
+          onPressed: () => setState(() => _editorActive = !_editorActive),
           icon: const Icon(Icons.tune, color: Color(0xFFB7C4B5)),
         ),
     ],
   );
 
   Widget _buildStage(String name, {required bool wide}) {
+    if (_editorActive) {
+      return SizedBox(
+        key: const Key('c01-character-preview'),
+        width: double.infinity,
+        height: wide ? 500 : 330,
+        child: const C01RigEditorScreen(),
+      );
+    }
     // The source is a tall 260:760 sprite. Keep its display size below the
     // source's effective resolution so it stays crisp and clears the HUD.
     final spriteHeight = wide ? 280.0 : 190.0;
