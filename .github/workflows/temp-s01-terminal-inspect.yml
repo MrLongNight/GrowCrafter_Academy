@@ -64,7 +64,7 @@ jobs:
               for y in range(h):
                   for x in range(w):
                       r,g,b,a=px[x,y]
-                      if r>65 and b>65 and g<170 and abs(r-b)<130:
+                      if r>25 and b>25 and r>g*1.45 and b>g*1.45 and abs(r-b)<130:
                           if a:
                               keyed+=1
                           px[x,y]=(r,g,b,0)
