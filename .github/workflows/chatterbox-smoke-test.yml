@@ -1,4 +1,4 @@
-name: Chatterbox workflow smoke test
+name: "AUDIO · Chatterbox Workflow Smoke Test"
 
 on:
   push:
@@ -12,5 +12,5 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     steps:
-      - name: Confirm workflow scheduling
+      - name: AUDIO · Confirm Chatterbox Workflow Scheduling
         run: echo "GitHub Actions scheduled this job successfully."
