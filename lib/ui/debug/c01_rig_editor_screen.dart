@@ -134,28 +134,39 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
                 child: Container(
                   width: double.infinity,
                   color: const Color(0xFF777777),
-                  child: AnimatedBuilder(
-                    animation: _walkController,
-                    builder: (context, _) => C01CharacterSprite(
-                      key: _spriteKey,
-                      walking: _walking,
-                      idleAnimation: !_walking,
-                      walkPhase: _walkController.value * 6.28318,
-                      editorMode: true,
-                      editorOffsets: _offsets,
-                      editorAngles: _angles,
-                      editorLayers: _layers,
-                      onEditorSelect: _selectBone,
-                      onEditorDrag: (id, delta) {
-                        setState(() {
-                          _selectedBone = id;
-                          _offsets[id] = (_offsets[id] ?? Offset.zero) + delta;
-                          _angleController.text =
-                              (_angles[id] ?? 0).toStringAsFixed(1);
-                          _layerController.text =
-                              (_layers[id] ?? _baseLayers[id] ?? 0).toString();
-                        });
-                      },
+                  child: InteractiveViewer(
+                    panEnabled: false,
+                    scaleEnabled: true,
+                    minScale: 0.5,
+                    maxScale: 4,
+                    boundaryMargin: const EdgeInsets.all(240),
+                    child: SizedBox(
+                      width: 360,
+                      height: 700,
+                      child: AnimatedBuilder(
+                        animation: _walkController,
+                        builder: (context, _) => C01CharacterSprite(
+                          key: _spriteKey,
+                          walking: _walking,
+                          idleAnimation: !_walking,
+                          walkPhase: _walkController.value * 6.28318,
+                          editorMode: true,
+                          editorOffsets: _offsets,
+                          editorAngles: _angles,
+                          editorLayers: _layers,
+                          onEditorSelect: _selectBone,
+                          onEditorDrag: (id, delta) {
+                            setState(() {
+                              _selectedBone = id;
+                              _offsets[id] = (_offsets[id] ?? Offset.zero) + delta;
+                              _angleController.text =
+                                  (_angles[id] ?? 0).toStringAsFixed(1);
+                              _layerController.text =
+                                  (_layers[id] ?? _baseLayers[id] ?? 0).toString();
+                            });
+                          },
+                        ),
+                      ),
                     ),
                   ),
                 ),
