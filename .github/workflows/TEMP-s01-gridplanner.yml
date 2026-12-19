@@ -76,7 +76,7 @@ jobs:
       - name: Build and enforce S01-only processing plan
         run: |
           set -Eeuo pipefail
-          mapfile -t SELECTORS < <(python -c 'import json; print("\\n".join(json.load(open("build/scene_selection.json"))["selectors"]))')
+          mapfile -t SELECTORS < <(python -c 'import json; print("\n".join(json.load(open("build/scene_selection.json"))["selectors"]))')
           if [[ "${#SELECTORS[@]}" -eq 0 ]]; then
             echo "::error::S01 has no declared image sources."
             exit 1
