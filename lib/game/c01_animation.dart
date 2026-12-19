@@ -243,6 +243,41 @@ class C01AnimationLibrary {
       ),
       const C01Keyframe(1, C01Pose.neutral),
     ]),
+    'jump': _clip('jump', 780, [
+      const C01Keyframe(0, C01Pose.neutral),
+      const C01Keyframe(
+        0.28,
+        C01Pose(
+          leftLeg: -0.22,
+          rightLeg: -0.22,
+          leftArm: 0.55,
+          rightArm: -0.55,
+          torsoLean: -0.06,
+        ),
+      ),
+      const C01Keyframe(
+        0.58,
+        C01Pose(
+          leftLeg: 0.18,
+          rightLeg: 0.18,
+          leftArm: 0.7,
+          rightArm: -0.7,
+          torsoLean: -0.04,
+          bodyBob: 0.28,
+        ),
+      ),
+      const C01Keyframe(
+        0.82,
+        C01Pose(
+          leftLeg: 0.08,
+          rightLeg: 0.08,
+          leftArm: 0.28,
+          rightArm: -0.28,
+          bodyBob: 0.12,
+        ),
+      ),
+      const C01Keyframe(1, C01Pose.neutral),
+    ]),
     'celebrate': _clip('celebrate', 900, [
       const C01Keyframe(0, C01Pose.neutral),
       const C01Keyframe(
