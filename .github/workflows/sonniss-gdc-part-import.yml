@@ -67,21 +67,24 @@ jobs:
           for item in manifest: print(item["archive_path"])
           if not manifest: raise SystemExit("No candidate files found in this ZIP part.")
           PY
-      - name: Build one combined listening file
+      - name: Build one combined listening file with short pauses
         shell: bash
         run: |
           set -euo pipefail
           out="game_assets/audio/sfx/sonniss_gdc2026/part${PART}"
           mkdir -p "$out/_review"
+          ffmpeg -hide_banner -loglevel error -y -f lavfi -i anullsrc=r=44100:cl=mono -t 0.8 /tmp/sonniss_pause.wav
           : > /tmp/concat.txt
+          i=0
           while IFS= read -r -d '' f; do
-            case "$f" in *_review/*) continue;; esac
-            [ "${f##*.}" = "json" ] && continue
-            ffmpeg -hide_banner -loglevel error -y -i "$f" -ac 1 -ar 44100 "/tmp/$(basename "$f").wav"
-            printf "file '/tmp/%s.wav'\n" "$(basename "$f")" >> /tmp/concat.txt
-          done < <(find "$out" -maxdepth 1 -type f \( -iname '*.wav' -o -iname '*.aif' -o -iname '*.aiff' -o -iname '*.flac' -o -iname '*.ogg' -o -iname '*.mp3' \) -print0)
-          if [ -s /tmp/concat.txt ]; then
-            ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i /tmp/concat.txt -af "apad=pad_dur=0.8" -b:a 160k "$out/_review/SONNISS_PART${PART}_ALL_CANDIDATES_REVIEW.mp3"
+            i=$((i+1))
+            converted="/tmp/sonniss_candidate_${i}.wav"
+            ffmpeg -hide_banner -loglevel error -y -i "$f" -ac 1 -ar 44100 "$converted"
+            printf "file '%s'\n" "$converted" >> /tmp/concat.txt
+            printf "file '/tmp/sonniss_pause.wav'\n" >> /tmp/concat.txt
+          done < <(find "$out" -maxdepth 1 -type f \( -iname '*.wav' -o -iname '*.aif' -o -iname '*.aiff' -o -iname '*.flac' -o -iname '*.ogg' -o -iname '*.mp3' \) -print0 | sort -z)
+          if [ "$i" -gt 0 ]; then
+            ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i /tmp/concat.txt -c:a libmp3lame -b:a 160k "$out/_review/SONNISS_PART${PART}_ALL_CANDIDATES_REVIEW.mp3"
           fi
       - name: Upload private review package
         uses: actions/upload-artifact@v4
