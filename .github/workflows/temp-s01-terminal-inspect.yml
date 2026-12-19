@@ -1,5 +1,4 @@
-name: TEMP · Inspect S01 terminal source images
-# Triggered once the temporary workflow is present on main.
+name: TEMP · Prepare S01 terminal assets
 on:
   push:
     branches: [main]
@@ -8,7 +7,7 @@ on:
 permissions:
   contents: write
 jobs:
-  inspect:
+  prepare:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,39 +17,113 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build contact sheet from the three supplied terminal images
+      - name: Key supplied terminal images and convert to transparent WebP
         run: |
           python -m pip install --disable-pip-version-check pillow
           python - <<'PY'
-          from PIL import Image, ImageOps, ImageDraw
+          from PIL import Image, ImageDraw, ImageOps
+          from collections import deque
           from pathlib import Path
-          files = [
-              Path("game_assets/scenes/S01_growshop/l3_occlusion/1797671225206.jpg"),
-              Path("game_assets/scenes/S01_growshop/l3_occlusion/edited-photo.png"),
-              Path("game_assets/scenes/S01_growshop/l3_occlusion/edited-photo (1).png"),
+          import hashlib, json, shutil
+          root=Path("game_assets/scenes/S01_growshop/l3_occlusion")
+          runtime=Path("game_assets/runtime/scenes/S01_growshop/l3_occlusion")
+          runtime.mkdir(parents=True,exist_ok=True)
+          jobs=[
+            ("1797671225206.jpg","terminal_display_bezel_trans_OK.webp","display_bezel"),
+            ("edited-photo.png","terminal_wall_trans_OK.webp","wall_terminal"),
+            ("edited-photo (1).png","terminal_pov_trans_OK.webp","pov_terminal"),
           ]
+          outputs=[]
+          for source,name,asset_id in jobs:
+              im=Image.open(root/source).convert("RGBA")
+              px=im.load(); w,h=im.size
+              # For the JPEG bezel, remove only the connected green backdrop
+              # touching the canvas edges; enclosed green housing stays intact.
+              if source.endswith(".jpg"):
+                  rgb=im.convert("RGB"); rp=rgb.load()
+                  bg=rp[0,0]
+                  seen=bytearray(w*h); q=deque()
+                  def near_bg(x,y):
+                      p=rp[x,y]
+                      return sum((p[i]-bg[i])**2 for i in range(3)) <= 34**2
+                  for x in range(w):
+                      for y in (0,h-1):
+                          if near_bg(x,y):
+                              q.append((x,y)); seen[y*w+x]=1
+                  for y in range(h):
+                      for x in (0,w-1):
+                          if near_bg(x,y) and not seen[y*w+x]:
+                              q.append((x,y)); seen[y*w+x]=1
+                  while q:
+                      x,y=q.popleft()
+                      px[x,y]=(px[x,y][0],px[x,y][1],px[x,y][2],0)
+                      for nx,ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+                          if 0<=nx<w and 0<=ny<h and not seen[ny*w+nx] and near_bg(nx,ny):
+                              seen[ny*w+nx]=1; q.append((nx,ny))
+              # Remove magenta key and soften anti-aliased key edges.
+              for y in range(h):
+                  for x in range(w):
+                      r,g,b,a=px[x,y]
+                      d=((r-255)**2+(g-0)**2+(b-255)**2)**0.5
+                      if d<=35:
+                          a=0
+                      elif d<125:
+                          a=round(a*(d-35)/90)
+                      if a != px[x,y][3]:
+                          px[x,y]=(r,g,b,a)
+              # Keep source canvas geometry so scene/POV placement remains stable.
+              out=root/name
+              im.save(out,"WEBP",lossless=True,method=6)
+              shutil.copy2(out,runtime/name)
+              digest=hashlib.sha256(out.read_bytes()).hexdigest()
+              outputs.append({
+                "id":asset_id,"file":f"game_assets/runtime/scenes/S01_growshop/l3_occlusion/{name}",
+                "status":"approved","managedBy":"terminal_asset_integration","source":"game_assets",
+                "sourceFile":f"game_assets/scenes/S01_growshop/l3_occlusion/{name}",
+                "role":"scene","sha256":digest,"layer":"l3_occlusion",
+                "anchor":"bottom_center","anchorSource":"bottom_center","anchorApplied":"bottom_center",
+                "blendMode":"normal","background":"transparent","licenseVerified":False
+              })
+              print(f"{source} -> {name}; {w}x{h}; alpha extrema={im.getchannel('A').getextrema()}; sha256={digest}")
+          manifest_path=Path("game_assets/runtime/manifest.json")
+          manifest=json.loads(manifest_path.read_text())
+          known={item.get("file") for item in manifest["assets"]}
+          manifest["assets"].extend(item for item in outputs if item["file"] not in known)
+          manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
+          # Generate a checkerboard review sheet of the actual transparent outputs.
           tiles=[]
-          for path in files:
-              im=Image.open(path).convert("RGBA")
-              print(f"{path.name}: {im.size}, mode={Image.open(path).mode}")
-              bg=Image.new("RGBA", im.size, (54,54,54,255))
+          for _,name,_ in jobs:
+              im=Image.open(root/name).convert("RGBA")
+              bg=Image.new("RGBA",im.size,(205,205,205,255))
+              d=ImageDraw.Draw(bg)
+              step=24
+              for yy in range(0,im.height,step):
+                  for xx in range(0,im.width,step):
+                      if (xx//step+yy//step)%2: d.rectangle((xx,yy,xx+step,yy+step),fill=(242,242,242,255))
               bg.alpha_composite(im)
-              thumb=ImageOps.contain(bg.convert("RGB"), (900,650))
-              tile=Image.new("RGB",(940,720),"white")
-              tile.paste(thumb,((940-thumb.width)//2,50+(650-thumb.height)//2))
-              ImageDraw.Draw(tile).text((18,18),f"{path.name} · {im.width}×{im.height}",fill="black")
+              thumb=ImageOps.contain(bg.convert("RGB"),(900,600))
+              tile=Image.new("RGB",(940,660),"white")
+              tile.paste(thumb,((940-thumb.width)//2,40+(600-thumb.height)//2))
+              ImageDraw.Draw(tile).text((12,12),name,fill="black")
               tiles.append(tile)
-          sheet=Image.new("RGB",(1880,1440),(225,225,225))
-          for i,tile in enumerate(tiles):
-              sheet.paste(tile,((i%2)*940,(i//2)*720))
-          out=Path("game_assets/scenes/S01_growshop/l3_occlusion/terminal_contact_sheet.jpg")
-          sheet.save(out,quality=88,optimize=True)
-          print(f"CONTACT_SHEET={out} bytes={out.stat().st_size}")
+          sheet=Image.new("RGB",(1880,1320),(225,225,225))
+          for i,tile in enumerate(tiles): sheet.paste(tile,((i%2)*940,(i//2)*660))
+          sheet.save(root/"terminal_processed_review.jpg",quality=90,optimize=True)
           PY
-      - name: Commit temporary inspection image
+      - name: Publish generated terminal assets safely to main
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add game_assets/scenes/S01_growshop/l3_occlusion/terminal_contact_sheet.jpg
-          git commit -m "TEMP: inspect S01 terminal source images [skip ci]"
-          git push origin HEAD:main
+          git add game_assets/scenes/S01_growshop/l3_occlusion/terminal_*_OK.webp game_assets/scenes/S01_growshop/l3_occlusion/terminal_processed_review.jpg game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_*_OK.webp game_assets/runtime/manifest.json
+          git commit -m "Integrate S01 growshop ordering terminal assets [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            git rebase --abort || true
+            git reset --hard origin/main
+            git cherry-pick $(git rev-parse --verify HEAD@{1}) || true
+          done
+          echo "Unable to publish terminal assets after concurrent main updates."
+          exit 1
