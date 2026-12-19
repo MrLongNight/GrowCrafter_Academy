@@ -152,8 +152,8 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     return Positioned.fromRect(
       rect: rect,
       child: Align(
-        alignment: Alignment.bottomCenter,
-        child: ExcludeSemantics(
+        alignment: entry.placementAlignment,
+        child: ExcludeSemantics,
           child: Image.asset(
             entry.file,
             key: key,
@@ -444,7 +444,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     final upper = upperPrefix == null
         ? null
         : _frame(upperPrefix, reducedMotion: reducedMotion);
-    const bounds = Rect.fromLTWH(0.54, 0.49, 0.12, 0.35);
+    const bounds = Rect.fromLTWH(0.33, 0.32, 0.13, 0.42);
     return [
       if (body != null)
         _place(body, bounds, rect, key: const Key('s01-l2-shopkeeper-body')),
@@ -834,8 +834,8 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
     return Positioned.fromRect(
       rect: bounds,
       child: Align(
-        alignment: Alignment.bottomCenter,
-        child: ExcludeSemantics(
+        alignment: entry.placementAlignment,
+        child: ExcludeSemantics,
           child: Image.asset(
             entry.file,
             key: key,

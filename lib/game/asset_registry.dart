@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 
 /// One approved runtime asset entry from `game_assets/runtime/manifest.json` (schema v3).
@@ -14,6 +15,8 @@ final class AssetManifestEntry {
     this.layer,
     this.blendMode,
     this.anchor,
+    this.anchorSource,
+    this.anchorApplied,
     this.background,
     this.fps,
     this.playback,
@@ -31,6 +34,8 @@ final class AssetManifestEntry {
         layer: json['layer'] as String?,
         blendMode: json['blendMode'] as String?,
         anchor: json['anchor'] as String?,
+        anchorSource: json['anchorSource'] as String?,
+        anchorApplied: json['anchorApplied'] as String?,
         background: json['background'] as String?,
         fps: (json['fps'] as num?)?.toDouble(),
         playback: json['playback'] as String?,
@@ -60,6 +65,20 @@ final class AssetManifestEntry {
 
   /// Anchor declared for placement (`top_left`, `center`, `bottom_center`).
   final String? anchor;
+
+  /// Anchor requested by the source scene manifest.
+  final String? anchorSource;
+
+  /// Anchor recorded by the asset processor.
+  final String? anchorApplied;
+
+  /// Runtime alignment derived from the source manifest, not processor default.
+  Alignment get placementAlignment => switch (anchorSource ?? anchor) {
+    'top_left' => Alignment.topLeft,
+    'center' => Alignment.center,
+    'bottom_center' => Alignment.bottomCenter,
+    _ => Alignment.bottomCenter,
+  };
 
   /// Background mode (`opaque`, `transparent`, `black_screen`).
   final String? background;
