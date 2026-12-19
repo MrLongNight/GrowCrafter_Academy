@@ -115,7 +115,13 @@ void main() {
     await tester.pump();
     expect(seedshopOpened, isTrue);
 
-    // Product cards open catalogue-backed details before a purchase.
+    await tester.tap(find.byKey(const ValueKey<String>(
+      'walker-hotspot-growshop-ordering-terminal',
+    )));
+    await tester.pumpAndSettle();
+    expect(find.text('GROW EQUIPMENT'), findsOneWidget);
+
+    // Product cards open catalogue-backed details inside the terminal display.
     final tentCard = find.byKey(const Key('dmi-growshop-item-tent_t1_01'));
     await tester.scrollUntilVisible(
       tentCard,
@@ -147,6 +153,9 @@ void main() {
       parseInventory(afterBuy.inventory).any((e) => e.itemId == 'tent_t1_01'),
       isTrue,
     );
+
+    await tester.tap(find.byKey(const Key('dmi-terminal-close')));
+    await tester.pumpAndSettle();
 
     // Switch to Inventory tab and equip the purchased tent.
     await tester.tap(find.byKey(const Key('dmi-shop-inventory-tab')));
@@ -241,6 +250,11 @@ void main() {
     );
     await pumpAfterAssets(tester);
 
+    await tester.tap(find.byKey(const ValueKey<String>(
+      'walker-hotspot-growshop-ordering-terminal',
+    )));
+    await tester.pumpAndSettle();
+
     final buySoil = find.byKey(const Key('dmi-growshop-buy-soil_t1_01'));
     await tester.scrollUntilVisible(
       buySoil,
@@ -250,6 +264,8 @@ void main() {
     await tester.tap(buySoil);
     await tester.pumpAndSettle();
 
+    await tester.tap(find.byKey(const Key('dmi-terminal-close')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('dmi-shop-inventory-tab')));
     await tester.pumpAndSettle();
     final installSoil = find.byKey(const Key('dmi-equip-soil_t1_01'));

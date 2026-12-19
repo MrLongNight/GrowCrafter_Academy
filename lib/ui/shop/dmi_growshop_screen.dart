@@ -67,13 +67,10 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     initialIndex: widget.initialTab.clamp(0, 1).toInt(),
   );
   String? _selectedCategory;
-  final DraggableScrollableController _catalogSheetController =
-      DraggableScrollableController();
 
   @override
   void dispose() {
     _tabs.dispose();
-    _catalogSheetController.dispose();
     super.dispose();
   }
 
@@ -466,9 +463,11 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                                     game.academyProgress,
                                   );
                                   return Card(
+                                    key: Key('dmi-growshop-item-${product.id}'),
                                     color: const Color(0xFF1B3A2D),
                                     margin: const EdgeInsets.only(bottom: 3),
                                     child: ListTile(
+                                      onTap: () => _showProductDetails(context, data, game, product),
                                       dense: true,
                                       visualDensity: VisualDensity.compact,
                                       title: Text(
@@ -488,6 +487,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                                       trailing: SizedBox(
                                         width: 82,
                                         child: FilledButton.tonal(
+                                          key: Key('dmi-growshop-buy-${product.id}'),
                                           onPressed: failure == null
                                               ? () => _purchase(context, data.service, game, product)
                                               : null,
@@ -521,16 +521,6 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         ),
       ),
     );
-  }
-
-  void _expandCatalog() {
-    if (_catalogSheetController.isAttached) {
-      _catalogSheetController.animateTo(
-        0.82,
-        duration: const Duration(milliseconds: 260),
-        curve: Curves.easeOutCubic,
-      );
-    }
   }
 
   void _showProductDetails(
@@ -600,14 +590,6 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     GameState game,
   ) {
     final l10n = AppLocalizations.of(context)!;
-    final products = data.service.mvpProducts;
-    final categories = {
-      for (final p in products)
-        if (p.category != null) p.category!,
-    }.toList()..sort();
-    final filtered = _selectedCategory == null
-        ? products
-        : products.where((p) => p.category == _selectedCategory).toList();
     final hourOfDay = ref.read(clockProvider).nowUtc().toLocal().hour;
     final catalogueLabel = l10n.dmi_growshop_counter_show_all_mvp_items;
     final tentsLabel = l10n.dmi_growshop_demo_tent_filter_tents_structures;
@@ -622,38 +604,18 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     );
     final hotspots = <WalkerHotspot>[
       WalkerHotspot(
-        id: 'growshop-counter',
-        bounds: const Rect.fromLTWH(0.30, 0.36, 0.24, 0.46),
-        destination: const Offset(0.42, 0.88),
-        label: catalogueLabel,
-        interaction: GameplayInteraction(
-          actionId: 'shop.open_catalog',
-          targetId: 'growshop-counter',
-          sceneId: 'S01_growshop',
-          resultId: 'catalog.open',
-          characterAnimationActionId: 'inspect',
-        ),
-        onArrive: () {
-          setState(() => _selectedCategory = null);
-          _expandCatalog();
-        },
-      ),
-      WalkerHotspot(
         id: 'growshop-demo-tent',
         bounds: const Rect.fromLTWH(0.012, 0.475, 0.165, 0.375),
-        destination: const Offset(0.18, 0.88),
+        destination: const Offset(0.12, 0.87),
         label: tentsLabel,
         interaction: GameplayInteraction(
-          actionId: 'shop.filter_tents',
+          actionId: 'shop.open_terminal',
           targetId: 'growshop-demo-tent',
           sceneId: 'S01_growshop',
-          resultId: 'catalog.filtered',
+          resultId: 'terminal.open',
           characterAnimationActionId: 'inspect',
         ),
-        onArrive: () {
-          setState(() => _selectedCategory = 'tents_structures');
-          _expandCatalog();
-        },
+        onArrive: _openOrderingTerminal,
       ),
       WalkerHotspot(
         id: 'growshop-ordering-terminal',
@@ -685,126 +647,29 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         ),
     ];
 
-    Widget buildProductCard(BuildContext context, int index) {
-      final product = filtered[index];
-      final isStarter = data.starterIds.contains(product.id);
-      final unlocked = AcademyProgressService.isProductUnlocked(
-        product,
-        game.academyProgress,
-      );
-      final canBuyFailure = data.service.canBuy(product.id, game);
-      return Card(
-        key: Key('dmi-growshop-item-${product.id}'),
-        margin: const EdgeInsets.only(bottom: 8),
-        child: ListTile(
-          onTap: () => _showProductDetails(context, data, game, product),
-          title: Text(isStarter ? '${product.name} · Starter' : product.name),
-          subtitle: Text(
-            unlocked
-                ? 'Tier ${product.tier} · ${product.category ?? ''}'
-                : l10n.dmi_growshop_locked_unlock(
-                    product.unlockAnyOf.join(', '),
-                  ),
-          ),
-          trailing: FilledButton(
-            key: Key('dmi-growshop-buy-${product.id}'),
-            onPressed: canBuyFailure == null
-                ? () => _purchase(context, data.service, game, product)
-                : null,
-            child: Text(l10n.academy_shell_coins(product.priceCoins)),
-          ),
-        ),
-      );
-    }
-
-    final chips = SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-      child: Row(
-        children: [
-          ChoiceChip(
-            label: Text(l10n.dmi_growshop_all_mvp(products.length)),
-            selected: _selectedCategory == null,
-            onSelected: (_) => setState(() => _selectedCategory = null),
-          ),
-          for (final category in categories) ...[
-            const SizedBox(width: 8),
-            ChoiceChip(
-              label: Text(category),
-              selected: _selectedCategory == category,
-              onSelected: (_) => setState(() => _selectedCategory = category),
-            ),
+    return Center(
+      child: AspectRatio(
+        aspectRatio: 16 / 9,
+        child: WalkerCharacter(
+          key: const Key('dmi-growshop-walker'),
+          characterLabel: l10n.menu_subtitle,
+          child: stage,
+          walkablePolygon: const [
+            Offset(0.03, 0.78),
+            Offset(0.97, 0.78),
+            Offset(1, 0.98),
+            Offset(0, 0.98),
           ],
-        ],
+          foreground: GrowshopSceneForeground(
+            registry: data.registry,
+            hourOfDay: hourOfDay,
+            animate: widget.animateScene,
+          ),
+          onInteraction: (interaction) =>
+              widget.onGameplayInteraction?.call(interaction) ?? true,
+          hotspots: hotspots,
+        ),
       ),
-    );
-
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        Center(
-          child: AspectRatio(
-            aspectRatio: 16 / 9,
-            child: WalkerCharacter(
-              key: const Key('dmi-growshop-walker'),
-              characterLabel: l10n.menu_subtitle,
-              child: stage,
-              // Keep the player on the foreground floor, in front of counter occlusion.
-              walkablePolygon: const [
-                Offset(0.03, 0.78),
-                Offset(0.97, 0.78),
-                Offset(1, 0.98),
-                Offset(0, 0.98),
-              ],
-              foreground: GrowshopSceneForeground(
-                registry: data.registry,
-                hourOfDay: hourOfDay,
-                animate: widget.animateScene,
-              ),
-              onInteraction: (interaction) =>
-                  widget.onGameplayInteraction?.call(interaction) ?? true,
-              hotspots: hotspots,
-            ),
-          ),
-        ),
-        DraggableScrollableSheet(
-          controller: _catalogSheetController,
-          initialChildSize: 0.38,
-          minChildSize: 0.22,
-          maxChildSize: 0.84,
-          builder: (context, scrollController) => Material(
-            elevation: 10,
-            color: Theme.of(context).colorScheme.surface,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-            clipBehavior: Clip.antiAlias,
-            child: SafeArea(
-              top: false,
-              child: Column(
-                children: [
-                  const SizedBox(height: 8),
-                  Container(
-                    width: 42,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.outlineVariant,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                  chips,
-                  Expanded(
-                    child: ListView.builder(
-                      controller: scrollController,
-                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 20),
-                      itemCount: filtered.length,
-                      itemBuilder: buildProductCard,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 
