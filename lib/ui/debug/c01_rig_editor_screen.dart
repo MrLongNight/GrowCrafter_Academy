@@ -104,7 +104,8 @@ class _C01RigEditorScreenState extends State<C01RigEditorScreen>
         (baseOffset[1] as num).toDouble() + offset.dy,
       ];
       if (_layers.containsKey(id)) {
-        bone['editor_z_index'] = _layers[id];
+        bone['z_index'] = _layers[id];
+        bone.remove('editor_z_index');
       }
     }
     await Clipboard.setData(
