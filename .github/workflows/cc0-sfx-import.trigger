@@ -1,1 +1,1 @@
-Run CC0 game SFX import from verified CC0/public-domain/Unlicense catalog; commit selected source audio and licenses directly into game_assets/audio/sfx/source_candidates/free-sfx-library. No preview files.
+Second CC0 import: targeted plinkfx WAV candidates for footsteps, planting, watering, coins and park wildlife. Direct repository commit; no previews.
