@@ -236,7 +236,9 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
               : 0,
           attachmentPivot: useWrist && wristJson != null
               ? C01Vector2(
-                  (wristJson[0] as num).toDouble(),
+                  flipX
+                      ? 1 - (wristJson[0] as num).toDouble()
+                      : (wristJson[0] as num).toDouble(),
                   (wristJson[1] as num).toDouble(),
                 )
               : null,
