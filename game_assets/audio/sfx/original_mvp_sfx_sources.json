@@ -78,7 +78,35 @@
       "folder": "sfx",
       "file": "fan_switch__oneshot_NEW.wav",
       "sha256": "79ea0fb86be238d5489b35cea3cd910739581dd65048d52f44aaaca8205a9609"
+    },
+    {
+      "name": "phone_ping",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "phone_ping__oneshot_NEW.wav",
+      "sha256": "9c32e4c5fe1accd6aab2f72ee45351d4a9cb02b631952e163e7bc30d517afa2b"
+    },
+    {
+      "name": "flashlight_click",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "flashlight_click__oneshot_NEW.wav",
+      "sha256": "8ac949ad427a348463a80ea7a8fd7af9c7fa404c15bf86c6d8b9b4567680ca16"
+    },
+    {
+      "name": "paper_bag_rustle",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "paper_bag_rustle__oneshot_NEW.wav",
+      "sha256": "be421a68d054fbd2e510f14820ee9d1f357efb037165aea130edf5cd7dba76d9"
+    },
+    {
+      "name": "coin_clink",
+      "kind": "oneshot",
+      "folder": "sfx",
+      "file": "coin_clink__oneshot_NEW.wav",
+      "sha256": "d930c2f33cd0d36d833299c17f8a78a8507b2cd4e4ce0388536e01b17685f7c6"
     }
   ],
-  "manifest_sha256": "9940c5603de4859d35d1655a7274970a914d83b26c36a7a35a42354c6357b997"
+  "manifest_sha256": "e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f"
 }

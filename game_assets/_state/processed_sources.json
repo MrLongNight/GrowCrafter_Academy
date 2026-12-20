@@ -3915,6 +3915,50 @@
         "scenes/S05_stadtstrasse_01/l4_fx_light/sunbeams_morning_full"
       ],
       "processed_at": "2026-12-18T19:03:01+00:00"
+    },
+    "audio/sfx/coin_clink__oneshot_NEW.wav": {
+      "sha256": "d930c2f33cd0d36d833299c17f8a78a8507b2cd4e4ce0388536e01b17685f7c6",
+      "processor_version": "audio-1.2.0",
+      "params_hash": "f9d6b39c284f10e093581465732f164b25354ed63cf78caf3fcc2c1d77ef22a2",
+      "outputs": [
+        "audio/sfx/coin_clink_oneshot_QA.ogg"
+      ],
+      "output_sha256": "7e7c6c9df17c2268d0a91c917b3e0c76af2ee66003de016ba050ec86ab4456c1",
+      "processed_at": "2026-12-20T18:27:29.539661+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/flashlight_click__oneshot_NEW.wav": {
+      "sha256": "8ac949ad427a348463a80ea7a8fd7af9c7fa404c15bf86c6d8b9b4567680ca16",
+      "processor_version": "audio-1.2.0",
+      "params_hash": "f9d6b39c284f10e093581465732f164b25354ed63cf78caf3fcc2c1d77ef22a2",
+      "outputs": [
+        "audio/sfx/flashlight_click_oneshot_QA.ogg"
+      ],
+      "output_sha256": "8b85face5751629481cf7f0ee1ff8096748457c7b8f64a0c7361a726a3de94fe",
+      "processed_at": "2026-12-20T18:27:29.722251+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/paper_bag_rustle__oneshot_NEW.wav": {
+      "sha256": "be421a68d054fbd2e510f14820ee9d1f357efb037165aea130edf5cd7dba76d9",
+      "processor_version": "audio-1.2.0",
+      "params_hash": "f9d6b39c284f10e093581465732f164b25354ed63cf78caf3fcc2c1d77ef22a2",
+      "outputs": [
+        "audio/sfx/paper_bag_rustle_oneshot_QA.ogg"
+      ],
+      "output_sha256": "f885cab644df5498d9a270c76e2695a4556220ee96193a092c784bd438a41432",
+      "processed_at": "2026-12-20T18:27:29.920104+00:00",
+      "status": "QA"
+    },
+    "audio/sfx/phone_ping__oneshot_NEW.wav": {
+      "sha256": "9c32e4c5fe1accd6aab2f72ee45351d4a9cb02b631952e163e7bc30d517afa2b",
+      "processor_version": "audio-1.2.0",
+      "params_hash": "f9d6b39c284f10e093581465732f164b25354ed63cf78caf3fcc2c1d77ef22a2",
+      "outputs": [
+        "audio/sfx/phone_ping_oneshot_QA.ogg"
+      ],
+      "output_sha256": "9c9a24e5ec940cf6e3b0f8417a27191dbd7a14ed2bd8acb5a41669a7b7c8ca53",
+      "processed_at": "2026-12-20T18:27:30.101257+00:00",
+      "status": "QA"
     }
   }
 }
