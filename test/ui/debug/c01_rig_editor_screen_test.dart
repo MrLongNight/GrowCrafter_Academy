@@ -4,7 +4,9 @@ import 'package:growcrafter_academy/ui/onboarding/character_selection_screen.dar
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('C01 editor takes the full screen and keeps controls on the right', (
+  testWidgets(
+    'C01 editor takes the full screen and keeps controls on the right',
+    (
     tester,
   ) async {
     tester.view.physicalSize = const Size(900, 700);
@@ -29,7 +31,10 @@ void main() {
 
     for (var attempt = 0; attempt < 40; attempt++) {
       await tester.pump(const Duration(milliseconds: 50));
-      if (find.byKey(const Key('c01-character-modular-rig')).evaluate().isNotEmpty) {
+      if (find
+          .byKey(const Key('c01-character-modular-rig'))
+          .evaluate()
+          .isNotEmpty) {
         break;
       }
     }
@@ -83,8 +88,12 @@ void main() {
     expect(find.byKey(const Key('c01-editor-nudge-left')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-nudge-right')), findsOneWidget);
 
-    final stageRect = tester.getRect(find.byKey(const Key('c01-editor-character-stage')));
-    final panelRect = tester.getRect(find.byKey(const Key('c01-editor-control-panel')));
+    final stageRect = tester.getRect(
+      find.byKey(const Key('c01-editor-character-stage')),
+    );
+    final panelRect = tester.getRect(
+      find.byKey(const Key('c01-editor-control-panel')),
+    );
     expect(stageRect.width, 900);
     expect(stageRect.height, 700);
     expect(panelRect.left, greaterThan(stageRect.center.dx));
