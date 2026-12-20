@@ -111,6 +111,47 @@ void main() {
     },
   );
 
+  testWidgets('C01 renderer uses the selected front, side and back views', (
+    tester,
+  ) async {
+    Future<String> renderHead(String viewMode) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SizedBox(
+            width: 240,
+            height: 480,
+            child: C01CharacterRigV3Widget(
+              phase: 0,
+              idle: true,
+              viewMode: viewMode,
+            ),
+          ),
+        ),
+      );
+      await _waitForRig(tester);
+      final headImage = tester.widget<Image>(
+        find.descendant(
+          of: find.byKey(const Key('c01-bone-head')),
+          matching: find.byType(Image),
+        ),
+      );
+      return (headImage.image as AssetImage).assetName;
+    }
+
+    expect(
+      await renderHead('front_portrait'),
+      endsWith('/head_front_blank.png'),
+    );
+    expect(
+      await renderHead('side_profile'),
+      endsWith('/head_side_blank.png'),
+    );
+    expect(await renderHead('back'), endsWith('/head_back.png'));
+    expect(find.byKey(const Key('c01-bone-face_eyes')), findsNothing);
+    expect(find.byKey(const Key('c01-bone-face_mouth')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('C01 v3 renderer loads the calibrated sprite layers', (
     tester,
   ) async {
