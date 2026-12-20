@@ -50,7 +50,9 @@ void main() {
     );
 
     expect(
-      tester.getSize(find.byKey(const Key('c01-character-preview-viewport'))).height,
+      tester
+          .getSize(find.byKey(const Key('c01-character-preview-viewport')))
+          .height,
       190,
     );
     final continueButton = find.byKey(
@@ -67,10 +69,7 @@ void main() {
       find.byKey(const Key('c01-character-idle-animation')),
       findsOneWidget,
     );
-    expect(
-      find.byKey(const Key('c01-character-modular-rig')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
     expect(find.byKey(const Key('c01-torso')), findsOneWidget);
     expect(find.byKey(const Key('c01-head')), findsOneWidget);
   });
@@ -174,10 +173,7 @@ void main() {
       tester.getTopRight(controlPanel).dx,
       closeTo(tester.view.physicalSize.width - 6, 0.1),
     );
-    expect(
-      tester.getSize(runButton).width,
-      lessThanOrEqualTo(120),
-    );
+    expect(tester.getSize(runButton).width, lessThanOrEqualTo(120));
     expect(
       tester.getSize(find.byKey(const Key('c01-editor-zoom'))).width,
       lessThanOrEqualTo(110),
