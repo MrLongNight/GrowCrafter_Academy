@@ -152,6 +152,39 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('editor bone nudges do not rescale the character', (
+    tester,
+  ) async {
+    Future<double> torsoWidth(Map<String, Offset> offsets) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SizedBox(
+            width: 240,
+            height: 480,
+            child: C01CharacterRigV3Widget(
+              phase: 0,
+              idle: false,
+              editorMode: true,
+              viewMode: 'front_portrait',
+              editorOffsets: offsets,
+            ),
+          ),
+        ),
+      );
+      await _waitForRig(tester);
+      return tester
+          .widget<Positioned>(find.byKey(const Key('c01-bone-torso')))
+          .width!;
+    }
+
+    final baseWidth = await torsoWidth(const {});
+    final movedWidth = await torsoWidth(const {
+      'arm_front_hand': Offset(180, 0),
+    });
+    expect(movedWidth, closeTo(baseWidth, 0.001));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('C01 v3 renderer loads the calibrated sprite layers', (
     tester,
   ) async {
