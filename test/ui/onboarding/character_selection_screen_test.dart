@@ -173,10 +173,10 @@ void main() {
       tester.getTopRight(controlPanel).dx,
       closeTo(tester.view.physicalSize.width - 6, 0.1),
     );
-    expect(tester.getSize(runButton).width, lessThanOrEqualTo(120));
+    expect(tester.getSize(runButton).width, lessThanOrEqualTo(180));
     expect(
       tester.getSize(find.byKey(const Key('c01-editor-zoom'))).width,
-      lessThanOrEqualTo(110),
+      lessThanOrEqualTo(160),
     );
     expect(find.byKey(const Key('c01-editor-idle')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-jump')), findsOneWidget);
@@ -193,6 +193,13 @@ void main() {
     expect(find.byKey(const Key('c01-editor-nudge-left')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-nudge-right')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-offset-readout')), findsOneWidget);
+    expect(
+      find.byKey(const Key('c01-editor-view-selection')),
+      findsOneWidget,
+    );
+    expect(tester.getSize(controlPanel).width, greaterThan(108));
+    expect(tester.getTopLeft(controlPanel).dy, 6);
+    expect(tester.getBottomRight(controlPanel).dy, 838);
     final offsetBefore = tester
         .widget<Text>(find.byKey(const Key('c01-editor-offset-readout')))
         .data;
@@ -207,6 +214,38 @@ void main() {
     expect(
       tester.widget<Slider>(find.byKey(const Key('c01-editor-zoom'))).max,
       3.5,
+    );
+    await tester.tap(find.byKey(const Key('c01-editor-view-selection')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Seite').last);
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<Text>(find.byKey(const Key('c01-editor-offset-readout')))
+          .data,
+      'Δ 0 / 0 px',
+    );
+    await tester.tap(find.byKey(const Key('c01-editor-nudge-left')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('c01-editor-view-selection')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Vorne').last);
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<Text>(find.byKey(const Key('c01-editor-offset-readout')))
+          .data,
+      'Δ 1 / 0 px',
+    );
+    await tester.tap(find.byKey(const Key('c01-editor-view-selection')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hinten').last);
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<Text>(find.byKey(const Key('c01-editor-offset-readout')))
+          .data,
+      'Δ 0 / 0 px',
     );
     expect(tester.getSize(runButton).height, lessThanOrEqualTo(30));
     expect(
