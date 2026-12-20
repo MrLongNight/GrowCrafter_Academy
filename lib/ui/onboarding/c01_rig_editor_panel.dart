@@ -242,7 +242,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                 bottom: 6,
                 child: SizedBox(
                   key: const Key('c01-editor-control-panel'),
-                  width: 126,
+                  width: 108,
                   child: Material(
                     color: const Color(0xE6182720),
                     borderRadius: BorderRadius.circular(8),
@@ -259,8 +259,8 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                               onPressed: widget.onExit,
                               tooltip: 'Editor schließen',
                               constraints: const BoxConstraints.tightFor(
-                                width: 26,
-                                height: 26,
+                                width: 24,
+                                height: 24,
                               ),
                               padding: EdgeInsets.zero,
                               visualDensity: VisualDensity.compact,
@@ -418,7 +418,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                           ),
                           const SizedBox(height: 4),
                           SizedBox(
-                            height: 28,
+                            height: 24,
                             child: FilledButton(
                               key: const Key('c01-editor-export'),
                               style: FilledButton.styleFrom(
@@ -454,8 +454,8 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
   }) {
     Widget control(String key, IconData icon, VoidCallback action) =>
         SizedBox(
-          width: 25,
-          height: 24,
+          width: 22,
+          height: 21,
           child: IconButton(
             key: Key(key),
             onPressed: action,
@@ -469,7 +469,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                 side: const BorderSide(color: Color(0xFFB9D18D)),
               ),
             ),
-            icon: Icon(icon, size: 15),
+            icon: Icon(icon, size: 14),
           ),
         );
     return Row(
@@ -508,7 +508,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
             ? Theme.of(context).colorScheme.secondaryContainer
             : null,
         padding: const EdgeInsets.symmetric(vertical: 1, horizontal: 2),
-        minimumSize: const Size(0, 25),
+        minimumSize: const Size(0, 22),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         visualDensity: VisualDensity.compact,
         textStyle: const TextStyle(fontSize: 9, fontWeight: FontWeight.w700),
