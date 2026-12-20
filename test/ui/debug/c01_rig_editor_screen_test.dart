@@ -6,9 +6,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   testWidgets(
     'C01 editor takes the full screen and keeps controls on the right',
-    (
-    tester,
-  ) async {
+    (tester) async {
     tester.view.physicalSize = const Size(900, 700);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
