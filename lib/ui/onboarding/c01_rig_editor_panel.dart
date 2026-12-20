@@ -238,30 +238,35 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                       key: Key('c01-editor-calibration-grid'),
                       painter: _C01EditorCalibrationGridPainter(),
                     ),
-                    Center(
-                      child: AnimatedBuilder(
-                        animation: _runController,
-                        builder: (context, _) => Transform.scale(
-                          scale: _zoom,
-                          child: AspectRatio(
-                            aspectRatio: 260 / 760,
-                            child: C01CharacterSprite(
-                              key: _spriteKey,
-                              walking: _walking,
-                              idleAnimation: _idle,
-                              walkPhase: _runController.value * 6.28318,
-                              editorMode: true,
-                              viewMode: _viewMode,
-                              editorOffsets: _offsets,
-                              editorLayers: _layers,
-                              onEditorSelect: _selectBone,
-                              onEditorDrag: (id, delta) {
-                                setState(() {
-                                  _selectedBone = id;
-                                  _offsets[id] =
-                                      (_offsets[id] ?? Offset.zero) + delta;
-                                });
-                              },
+                    LayoutBuilder(
+                      builder: (context, constraints) => Align(
+                        alignment: constraints.maxWidth < 520
+                            ? const Alignment(-0.4, 0)
+                            : Alignment.center,
+                        child: AnimatedBuilder(
+                          animation: _runController,
+                          builder: (context, _) => Transform.scale(
+                            scale: _zoom,
+                            child: AspectRatio(
+                              aspectRatio: 260 / 760,
+                              child: C01CharacterSprite(
+                                key: _spriteKey,
+                                walking: _walking,
+                                idleAnimation: _idle,
+                                walkPhase: _runController.value * 6.28318,
+                                editorMode: true,
+                                viewMode: _viewMode,
+                                editorOffsets: _offsets,
+                                editorLayers: _layers,
+                                onEditorSelect: _selectBone,
+                                onEditorDrag: (id, delta) {
+                                  setState(() {
+                                    _selectedBone = id;
+                                    _offsets[id] =
+                                        (_offsets[id] ?? Offset.zero) + delta;
+                                  });
+                                },
+                              ),
                             ),
                           ),
                         ),
