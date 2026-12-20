@@ -4,6 +4,33 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/c01_rig_geometry.dart';
 
 void main() {
+  group('C01RigAssembly', () {
+    test('mirrors the far-side arm and leg chains, including hands and shoes', () {
+      for (final id in [
+        'arm_back_upper',
+        'arm_back_forearm',
+        'arm_back_hand',
+        'leg_back_thigh',
+        'leg_back_shin',
+        'leg_back_shoe',
+      ]) {
+        expect(C01RigAssembly.flipXFor(id), isTrue, reason: id);
+      }
+      for (final id in [
+        'arm_front_upper',
+        'arm_front_forearm',
+        'arm_front_hand',
+        'leg_front_thigh',
+        'leg_front_shin',
+        'leg_front_shoe',
+        'torso',
+        'head',
+      ]) {
+        expect(C01RigAssembly.flipXFor(id), isFalse, reason: id);
+      }
+    });
+  });
+
   group('C01RigSolver', () {
     test('solves child attachment in parent world rotation', () {
       const root = C01RigBone(id: 'root', spriteId: 'root', zIndex: 30,
