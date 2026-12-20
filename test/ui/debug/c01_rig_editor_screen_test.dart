@@ -90,6 +90,10 @@ void main() {
     expect(panelRect.left, greaterThan(stageRect.center.dx));
     expect(panelRect.right, lessThanOrEqualTo(stageRect.right));
     expect(panelRect.height, 688);
+    expect(panelRect.width, 108);
+    final runRect = tester.getRect(find.byKey(const Key('c01-editor-run')));
+    expect(runRect.height, lessThanOrEqualTo(22));
+    expect(runRect.center.dx, greaterThan(stageRect.center.dx));
 
     await tester.tap(find.byKey(const Key('c01-editor-nudge-right')));
     await tester.pump();
