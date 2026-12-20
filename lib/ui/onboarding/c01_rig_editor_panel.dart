@@ -27,10 +27,17 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
       .loadString(_rigPath)
       .then((raw) => jsonDecode(raw) as Map<String, dynamic>);
 
-  final Map<String, Offset> _offsets = {};
-  final Map<String, int> _layers = {};
+  final Map<String, Map<String, Offset>> _viewOffsets = {};
+  final Map<String, Map<String, int>> _viewLayers = {};
   final Map<String, int> _baseLayers = {};
+  String _viewMode = 'front_portrait';
   String? _selectedBone;
+
+  Map<String, Offset> get _offsets =>
+      _viewOffsets.putIfAbsent(_viewMode, () => <String, Offset>{});
+
+  Map<String, int> get _layers =>
+      _viewLayers.putIfAbsent(_viewMode, () => <String, int>{});
   bool _walking = false;
   bool _idle = false;
   bool _animationsEnabled = false;
@@ -53,6 +60,10 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
 
   void _selectBone(String id) {
     setState(() => _selectedBone = id);
+  }
+
+  void _selectView(String id) {
+    setState(() => _viewMode = id);
   }
 
   void _nudgeSelected(double dx, double dy) {
@@ -117,27 +128,41 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
     final output = jsonDecode(jsonEncode(rig)) as Map<String, dynamic>;
     final skeleton = output['skeleton'] as Map<String, dynamic>;
     final bones = skeleton['bones_topological_order'] as List<dynamic>;
-    for (final item in bones) {
-      final bone = item as Map<String, dynamic>;
-      final id = bone['id'] as String;
-      final baseOffset =
-          bone['base_offset_px'] as List<dynamic>? ?? const [0, 0];
-      final offset = _offsets[id] ?? Offset.zero;
-      bone['base_offset_px'] = [
-        (baseOffset[0] as num).toDouble() + offset.dx,
-        (baseOffset[1] as num).toDouble() + offset.dy,
-      ];
-      if (_layers.containsKey(id)) {
-        bone['z_index'] = _layers[id];
-        bone.remove('editor_z_index');
+    final viewModes = output['view_modes'] as Map<String, dynamic>;
+    for (final viewEntry in viewModes.entries) {
+      final viewId = viewEntry.key;
+      final view = viewEntry.value as Map<String, dynamic>;
+      final overrides = Map<String, dynamic>.from(
+        (view['bone_overrides'] as Map<String, dynamic>?) ?? const {},
+      );
+      for (final item in bones) {
+        final bone = item as Map<String, dynamic>;
+        final id = bone['id'] as String;
+        final offset = _viewOffsets[viewId]?[id] ?? Offset.zero;
+        final layer = _viewLayers[viewId]?[id];
+        final existing = Map<String, dynamic>.from(
+          (overrides[id] as Map<String, dynamic>?) ?? const {},
+        );
+        if (offset != Offset.zero || existing.containsKey('base_offset_px')) {
+          final baseOffset =
+              (existing['base_offset_px'] as List<dynamic>?) ??
+              (bone['base_offset_px'] as List<dynamic>? ?? const [0, 0]);
+          existing['base_offset_px'] = [
+            (baseOffset[0] as num).toDouble() + offset.dx,
+            (baseOffset[1] as num).toDouble() + offset.dy,
+          ];
+        }
+        if (layer != null) existing['z_index'] = layer;
+        if (existing.isNotEmpty) overrides[id] = existing;
       }
+      view['bone_overrides'] = overrides;
     }
     await Clipboard.setData(
       ClipboardData(text: const JsonEncoder.withIndent('  ').convert(output)),
     );
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Rig-JSON wurde kopiert.')),
+      const SnackBar(content: Text('Rig-JSON mit drei Ansichten wurde kopiert.')),
     );
   }
 
@@ -165,12 +190,20 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
         final ids = bones
             .map((bone) => (bone as Map<String, dynamic>)['id'] as String)
             .toList();
+        final viewModes = rig['view_modes'] as Map<String, dynamic>;
+        final activeView = viewModes[_viewMode] as Map<String, dynamic>;
+        final viewBoneOverrides =
+            (activeView['bone_overrides'] as Map<String, dynamic>?) ??
+            const <String, dynamic>{};
         for (final item in bones) {
           final bone = item as Map<String, dynamic>;
           final id = bone['id'] as String;
+          final override =
+              (viewBoneOverrides[id] as Map<String, dynamic>?) ??
+              const <String, dynamic>{};
           _baseLayers[id] = C01RigAssembly.zIndexFor(
             id,
-            (bone['z_index'] as num).toInt(),
+            ((override['z_index'] ?? bone['z_index']) as num).toInt(),
           );
         }
         if (_selectedBone == null && ids.isNotEmpty) {
@@ -218,6 +251,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                               idleAnimation: _idle,
                               walkPhase: _runController.value * 6.28318,
                               editorMode: true,
+                              viewMode: _viewMode,
                               editorOffsets: _offsets,
                               editorLayers: _layers,
                               onEditorSelect: _selectBone,
@@ -242,7 +276,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                 bottom: 6,
                 child: SizedBox(
                   key: const Key('c01-editor-control-panel'),
-                  width: 108,
+                  width: 176,
                   child: Material(
                     color: const Color(0xE6182720),
                     borderRadius: BorderRadius.circular(8),
@@ -300,13 +334,42 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                             onPressed: () => _setAnimation('jump'),
                           ),
                           const SizedBox(height: 6),
-                          const Text(
-                            'KÖRPERTEIL · PIXEL',
-                            style: TextStyle(
-                              color: Color(0xFFF2E8D0),
-                              fontSize: 8,
-                              fontWeight: FontWeight.w900,
+                          DropdownButtonFormField<String>(
+                            key: const Key('c01-editor-view-selection'),
+                            value: _viewMode,
+                            isExpanded: true,
+                            isDense: true,
+                            decoration: const InputDecoration(
+                              labelText: 'Ansicht',
+                              labelStyle: TextStyle(fontSize: 9),
+                              isDense: true,
+                              contentPadding: EdgeInsets.symmetric(
+                                horizontal: 5,
+                                vertical: 5,
+                              ),
+                              border: OutlineInputBorder(),
                             ),
+                            style: const TextStyle(
+                              color: Color(0xFFF2E8D0),
+                              fontSize: 9,
+                            ),
+                            items: const [
+                              DropdownMenuItem(
+                                value: 'front_portrait',
+                                child: Text('Vorne'),
+                              ),
+                              DropdownMenuItem(
+                                value: 'side_profile',
+                                child: Text('Seite'),
+                              ),
+                              DropdownMenuItem(
+                                value: 'back',
+                                child: Text('Hinten'),
+                              ),
+                            ],
+                            onChanged: (id) {
+                              if (id != null) _selectView(id);
+                            },
                           ),
                           const SizedBox(height: 2),
                           Text(
