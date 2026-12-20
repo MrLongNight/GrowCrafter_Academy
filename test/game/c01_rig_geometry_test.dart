@@ -5,7 +5,9 @@ import 'package:growcrafter_academy/game/c01_rig_geometry.dart';
 
 void main() {
   group('C01RigAssembly', () {
-    test('mirrors the far-side arm and leg chains, including hands and shoes', () {
+    test(
+      'mirrors far-side arm and leg chains, including hands and shoes',
+      () {
       for (final id in [
         'arm_back_upper',
         'arm_back_forearm',
@@ -28,7 +30,8 @@ void main() {
       ]) {
         expect(C01RigAssembly.flipXFor(id), isFalse, reason: id);
       }
-    });
+      },
+    );
   });
 
   group('C01RigSolver', () {
