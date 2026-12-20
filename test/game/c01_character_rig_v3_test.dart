@@ -47,7 +47,7 @@ void main() {
     expect(C01RigAssembly.zIndexFor('leg_back_thigh', 12), 12);
     expect(C01RigAssembly.zIndexFor('leg_back_shin', 11), 11);
     expect(C01RigAssembly.zIndexFor('leg_back_shoe', 10), 10);
-    expect(C01RigAssembly.flipXFor('arm_back_forearm'), isFalse);
+    expect(C01RigAssembly.flipXFor('arm_back_forearm'), isTrue);
     expect(C01RigAssembly.mouthHorizontalNudge, 0.04);
   });
 
@@ -83,7 +83,7 @@ void main() {
   });
 
   testWidgets(
-    'C01 renderer uses calibrated wrist pivots without mirroring one limb',
+    'C01 renderer mirrors the calibrated far-side limb and wrist pivot',
     (tester) async {
       await tester.pumpWidget(
         MaterialApp(
@@ -99,13 +99,13 @@ void main() {
 
       expect(
         find.byKey(const Key('c01-bone-flip-arm_back_forearm')),
-        findsNothing,
+        findsOneWidget,
       );
       final handRotation = tester.widget<Transform>(
         find.byKey(const Key('c01-bone-rotation-arm_back_hand')),
       );
       final alignment = handRotation.alignment! as Alignment;
-      expect(alignment.x, closeTo(-0.68, 0.001));
+      expect(alignment.x, closeTo(0.68, 0.001));
       expect(alignment.y, closeTo(-0.8, 0.001));
       expect(tester.takeException(), isNull);
     },
