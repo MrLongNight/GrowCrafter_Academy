@@ -256,8 +256,9 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
               _rad(widget.editorAngles[id] ?? 0) +
               _rad(
                 ((boneOverride['rotation_offset_deg'] ??
-                        bone['rotation_offset_deg'] ??
-                        0) as num)
+                            bone['rotation_offset_deg'] ??
+                            0)
+                        as num)
                     .toDouble(),
               ),
           baseRotationRad: useWrist
@@ -296,8 +297,9 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
     final fitTransforms = widget.editorMode
         ? transforms.map((bone) {
             final editorOffset = widget.editorOffsets[bone.id] ?? Offset.zero;
-            final reachOffset =
-                bone.id == 'arm_front_hand' ? (pose?.handReach ?? 0) * 12 : 0;
+            final reachOffset = bone.id == 'arm_front_hand'
+                ? (pose?.handReach ?? 0) * 12
+                : 0;
             return C01RigBone(
               id: bone.id,
               parentId: bone.parentId,
@@ -322,10 +324,7 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
           }).toList()
         : transforms;
     final fitSolved = widget.editorMode
-        ? solver.solve(
-            bonesInParentOrder: fitTransforms,
-            targetSizes: sizes,
-          )
+        ? solver.solve(bonesInParentOrder: fitTransforms, targetSizes: sizes)
         : solved;
     // Apply jump/celebration body motion after foot grounding so the solver
     // does not cancel the vertical movement while keeping both feet planted.
