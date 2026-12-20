@@ -201,14 +201,6 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
   );
 
   Widget _buildStage(String name, {required bool wide}) {
-    if (_editorActive) {
-      return SizedBox(
-        key: const Key('c01-character-preview'),
-        width: double.infinity,
-        height: wide ? 500 : 330,
-        child: const C01RigEditorPanel(),
-      );
-    }
     // The source is a tall 260:760 sprite. Keep its display size below the
     // source's effective resolution so it stays crisp and clears the HUD.
     final spriteHeight = wide ? 280.0 : 190.0;
