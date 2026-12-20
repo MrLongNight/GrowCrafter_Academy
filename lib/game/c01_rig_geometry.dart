@@ -29,8 +29,20 @@ class C01RigAssembly {
   static int zIndexFor(String boneId, int calibratedZIndex) =>
       _zOrder[boneId] ?? calibratedZIndex;
 
-  // Facing changes mirror the complete rig, never an individual limb.
-  static bool flipXFor(String boneId) => false;
+  // The imported limb sheets are single-sided masters. Mirror the far-side
+  // chains to create their anatomical counterparts; keep near-side artwork
+  // unchanged. The root facing flip remains a separate whole-character rule.
+  static const _mirroredFarSideBones = <String>{
+    'arm_back_upper',
+    'arm_back_forearm',
+    'arm_back_hand',
+    'leg_back_thigh',
+    'leg_back_shin',
+    'leg_back_shoe',
+  };
+
+  static bool flipXFor(String boneId) =>
+      _mirroredFarSideBones.contains(boneId);
 }
 
 /// Small immutable vector used by the C01 rig solver (pixels in rig space).
