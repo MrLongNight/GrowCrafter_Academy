@@ -285,22 +285,60 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
           visibleFace || (id != 'face_eyes' && id != 'face_mouth');
     }
 
-    final solved = const C01RigSolver().solve(
+    final solver = const C01RigSolver();
+    final solved = solver.solve(
       bonesInParentOrder: transforms,
       targetSizes: sizes,
     );
+    // Editor nudges and preview animation must never change the character's
+    // fit scale. Rebuild the neutral calibration transforms for fitting only;
+    // draw transforms above still include all offsets and animation channels.
+    final fitTransforms = widget.editorMode
+        ? transforms.map((bone) {
+            final editorOffset = widget.editorOffsets[bone.id] ?? Offset.zero;
+            final reachOffset =
+                bone.id == 'arm_front_hand' ? (pose?.handReach ?? 0) * 12 : 0;
+            return C01RigBone(
+              id: bone.id,
+              parentId: bone.parentId,
+              spriteId: bone.spriteId,
+              zIndex: bone.zIndex,
+              pivot: bone.pivot,
+              attachOnParent: bone.attachOnParent,
+              tint: bone.tint,
+              flipXInLocal: bone.flipXInLocal,
+              localAngleRad:
+                  bone.localAngleRad -
+                  (angles[bone.id] ?? 0) -
+                  _rad(widget.editorAngles[bone.id] ?? 0),
+              baseRotationRad: bone.baseRotationRad,
+              attachmentPivot: bone.attachmentPivot,
+              localOffset: C01Vector2(
+                bone.localOffset.x - editorOffset.dx,
+                bone.localOffset.y - editorOffset.dy + reachOffset,
+              ),
+              localScale: C01Vector2.one,
+            );
+          }).toList()
+        : transforms;
+    final fitSolved = widget.editorMode
+        ? solver.solve(
+            bonesInParentOrder: fitTransforms,
+            targetSizes: sizes,
+          )
+        : solved;
     // Apply jump/celebration body motion after foot grounding so the solver
     // does not cancel the vertical movement while keeping both feet planted.
     final bodyLift = (pose?.bodyBob ?? 0) * 480;
 
-    // Fit the actual transformed sprite bounds into the supplied viewport.
+    // Fit the neutral calibrated sprite bounds into the supplied viewport.
     // The calibrated 480px standing height is a reference, not a guarantee
     // that every pivot/attachment remains inside a 480px widget.
     var minX = double.infinity;
     var minY = double.infinity;
     var maxX = double.negativeInfinity;
     var maxY = double.negativeInfinity;
-    for (final transform in solved) {
+    for (final transform in fitSolved) {
       final bone = transform.bone;
       final size = sizes[bone.spriteId]!;
       final spriteWidth = size.width * transform.worldScale.x;
