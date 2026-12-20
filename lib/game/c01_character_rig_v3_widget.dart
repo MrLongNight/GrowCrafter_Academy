@@ -17,6 +17,7 @@ class C01CharacterRigV3Widget extends StatefulWidget {
     required this.idle,
     this.walking = false,
     this.actionPose,
+    this.viewMode = 'three_quarter',
     this.editorMode = false,
     this.editorOffsets = const {},
     this.editorAngles = const {},
@@ -30,6 +31,7 @@ class C01CharacterRigV3Widget extends StatefulWidget {
   final bool idle;
   final bool walking;
   final C01Pose? actionPose;
+  final String viewMode;
   final bool editorMode;
   final Map<String, Offset> editorOffsets;
   final Map<String, double> editorAngles;
@@ -149,10 +151,18 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
     }
 
     final viewModes = config['view_modes'] as Map<String, dynamic>;
-    final view = viewModes['three_quarter'] as Map<String, dynamic>;
+    final view = viewModes[widget.viewMode] as Map<String, dynamic>;
     final visibleFace = view['show_face_parts'] as bool;
-    final eyesId = 'eyes_3q_neutral';
-    final mouthId = 'mouth_3q_smile_closed';
+    final facePerspective = view['face_perspective_key'] as String?;
+    final eyesId = facePerspective == null
+        ? null
+        : 'eyes_${facePerspective}_neutral';
+    final mouthId = facePerspective == null
+        ? null
+        : 'mouth_${facePerspective}_smile_closed';
+    final viewBoneOverrides =
+        (view['bone_overrides'] as Map<String, dynamic>?) ??
+        const <String, dynamic>{};
     final transforms = <C01RigBone>[];
     final sizes = <String, C01Size2>{};
     final boneVisibility = <String, bool>{};
@@ -169,30 +179,37 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
     for (final item in bonesJson) {
       final bone = item as Map<String, dynamic>;
       final id = bone['id'] as String;
-      var spriteId = bone['sprite'] as String;
+      final boneOverride =
+          (viewBoneOverrides[id] as Map<String, dynamic>?) ??
+          const <String, dynamic>{};
+      var spriteId = (boneOverride['sprite'] as String?) ?? bone['sprite'] as String;
       if (id == 'torso') spriteId = view['torso'] as String;
       if (id == 'pelvis') spriteId = view['pelvis'] as String;
       if (id == 'head') spriteId = view['head'] as String;
-      if (id == 'face_eyes') spriteId = eyesId;
-      if (id == 'face_mouth') spriteId = mouthId;
+      if (id == 'face_eyes' && eyesId != null) spriteId = eyesId;
+      if (id == 'face_mouth' && mouthId != null) spriteId = mouthId;
       final meta = sprites[spriteId] as Map<String, dynamic>;
       final useWrist = (bone['use_sprite_wrist_pivot'] ?? false) as bool;
       final wristJson = meta['wrist_pivot'] as List<dynamic>?;
-      final calibratedPivot = id == 'head'
-          ? view['head_pivot'] as List<dynamic>
-          : (bone['pivot'] as List<dynamic>?) ?? const [0.5, 0.5];
+      final calibratedPivot =
+          (boneOverride['pivot'] as List<dynamic>?) ??
+          (id == 'head'
+              ? view['head_pivot'] as List<dynamic>
+              : (bone['pivot'] as List<dynamic>?) ?? const [0.5, 0.5]);
       final pivotJson = useWrist && wristJson != null
           ? wristJson
           : calibratedPivot;
-      final attachJson = id == 'face_eyes'
-          ? view['face_eyes_attach'] as List<dynamic>
-          : id == 'face_mouth'
-          ? [
-              (view['face_mouth_attach'][0] as num).toDouble() +
-                  C01RigAssembly.mouthHorizontalNudge,
-              view['face_mouth_attach'][1],
-            ]
-          : bone['attach_on_parent'] as List<dynamic>;
+      final attachJson =
+          (boneOverride['attach_on_parent'] as List<dynamic>?) ??
+          (id == 'face_eyes'
+              ? view['face_eyes_attach'] as List<dynamic>
+              : id == 'face_mouth'
+              ? [
+                  (view['face_mouth_attach'][0] as num).toDouble() +
+                      C01RigAssembly.mouthHorizontalNudge,
+                  view['face_mouth_attach'][1],
+                ]
+              : bone['attach_on_parent'] as List<dynamic>);
       final flipX = C01RigAssembly.flipXFor(id);
       final pivotX = (pivotJson[0] as num).toDouble();
       final attachX = (attachJson[0] as num).toDouble();
@@ -205,7 +222,9 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
         (attachJson[1] as num).toDouble(),
       );
       final offsetJson =
-          (bone['base_offset_px'] as List<dynamic>?) ?? const [0, 0];
+          (boneOverride['base_offset_px'] as List<dynamic>?) ??
+          (bone['base_offset_px'] as List<dynamic>?) ??
+          const [0, 0];
       final tint = bone['tint'] as String?;
       final localScale = id == 'torso' && widget.idle
           ? C01Vector2(
@@ -222,7 +241,7 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
           spriteId: spriteId,
           zIndex:
               widget.editorLayers[id] ??
-              (bone['z_index'] as num).toInt(),
+              ((boneOverride['z_index'] ?? bone['z_index']) as num).toInt(),
           pivot: pivot,
           attachOnParent: attach,
           tint: tint,
@@ -230,7 +249,12 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
           localAngleRad:
               (angles[id] ?? 0) +
               _rad(widget.editorAngles[id] ?? 0) +
-              _rad((bone['rotation_offset_deg'] as num? ?? 0).toDouble()),
+              _rad(
+                ((boneOverride['rotation_offset_deg'] ??
+                        bone['rotation_offset_deg'] ??
+                        0) as num)
+                    .toDouble(),
+              ),
           baseRotationRad: useWrist
               ? _rad(((meta['base_rotation_deg'] ?? 0) as num).toDouble())
               : 0,
