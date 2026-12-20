@@ -4,7 +4,7 @@ import 'package:growcrafter_academy/ui/onboarding/character_selection_screen.dar
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('inline C01 editor renders all rig parts and requested controls', (
+  testWidgets('C01 editor takes the full screen and keeps controls on the right', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(900, 700);
@@ -34,8 +34,10 @@ void main() {
       }
     }
 
-    expect(find.byKey(const Key('character-selection-game-screen')), findsOneWidget);
+    expect(find.byKey(const Key('character-selection-game-screen')), findsNothing);
+    expect(find.text('GROWCRAFTER  /  ACADEMY'), findsNothing);
     expect(find.byKey(const Key('c01-editor-character-stage')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-calibration-grid')), findsOneWidget);
     expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
 
     const boneIds = [
@@ -62,10 +64,11 @@ void main() {
       expect(
         find.byKey(Key('c01-bone-$id')),
         findsOneWidget,
-        reason: 'Missing character-selection body part: $id',
+        reason: 'Missing character body part: $id',
       );
     }
 
+    expect(find.byKey(const Key('c01-editor-control-panel')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-run')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-idle')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-jump')), findsOneWidget);
@@ -75,6 +78,30 @@ void main() {
     expect(find.byKey(const Key('c01-editor-current-layer')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-selected-part')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-export')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-nudge-up')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-nudge-down')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-nudge-left')), findsOneWidget);
+    expect(find.byKey(const Key('c01-editor-nudge-right')), findsOneWidget);
+
+    final stageRect = tester.getRect(find.byKey(const Key('c01-editor-character-stage')));
+    final panelRect = tester.getRect(find.byKey(const Key('c01-editor-control-panel')));
+    expect(stageRect.width, 900);
+    expect(stageRect.height, 700);
+    expect(panelRect.left, greaterThan(stageRect.center.dx));
+    expect(panelRect.right, lessThanOrEqualTo(stageRect.right));
+    expect(panelRect.height, 688);
+
+    await tester.tap(find.byKey(const Key('c01-editor-nudge-right')));
+    await tester.pump();
+    expect(find.textContaining('Δ 1 / 0 px'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('c01-editor-run')));
+    await tester.pump(const Duration(milliseconds: 120));
+    await tester.tap(find.byKey(const Key('c01-editor-idle')));
+    await tester.pump(const Duration(milliseconds: 80));
+    await tester.tap(find.byKey(const Key('c01-editor-jump')));
+    await tester.pump(const Duration(milliseconds: 200));
+
     expect(tester.takeException(), isNull);
   });
 }
