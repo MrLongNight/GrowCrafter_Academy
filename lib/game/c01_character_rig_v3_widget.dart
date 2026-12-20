@@ -179,10 +179,15 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
     for (final item in bonesJson) {
       final bone = item as Map<String, dynamic>;
       final id = bone['id'] as String;
+      if (!visibleFace && (id == 'face_eyes' || id == 'face_mouth')) {
+        boneVisibility[id] = false;
+        continue;
+      }
       final boneOverride =
           (viewBoneOverrides[id] as Map<String, dynamic>?) ??
           const <String, dynamic>{};
-      var spriteId = (boneOverride['sprite'] as String?) ?? bone['sprite'] as String;
+      var spriteId =
+          (boneOverride['sprite'] as String?) ?? (bone['sprite'] as String);
       if (id == 'torso') spriteId = view['torso'] as String;
       if (id == 'pelvis') spriteId = view['pelvis'] as String;
       if (id == 'head') spriteId = view['head'] as String;
