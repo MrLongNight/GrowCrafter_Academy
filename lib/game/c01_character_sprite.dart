@@ -15,6 +15,7 @@ class C01CharacterSprite extends StatefulWidget {
     this.walkPhase = 0,
     this.walking = false,
     this.idleAnimation = false,
+    this.viewMode = 'three_quarter',
     this.editorMode = false,
     this.editorOffsets = const {},
     this.editorAngles = const {},
@@ -32,6 +33,7 @@ class C01CharacterSprite extends StatefulWidget {
 
   /// Runs the same modular rig with a subtle idle motion in character select.
   final bool idleAnimation;
+  final String viewMode;
   final bool editorMode;
   final Map<String, Offset> editorOffsets;
   final Map<String, double> editorAngles;
@@ -244,6 +246,7 @@ class C01CharacterSpriteState extends State<C01CharacterSprite>
       idle: idle,
       walking: widget.walking,
       actionPose: actionPose,
+      viewMode: widget.viewMode,
       editorMode: widget.editorMode,
       editorOffsets: widget.editorOffsets,
       editorAngles: widget.editorAngles,
