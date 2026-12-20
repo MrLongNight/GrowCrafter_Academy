@@ -162,7 +162,9 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
     );
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Rig-JSON mit drei Ansichten wurde kopiert.')),
+      const SnackBar(
+        content: Text('Rig-JSON mit drei Ansichten wurde kopiert.'),
+      ),
     );
   }
 
@@ -401,8 +403,11 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                           ),
                           Row(
                             children: [
-                              const Icon(Icons.zoom_out, size: 14,
-                                  color: Color(0xFFF2E8D0)),
+                              const Icon(
+                                Icons.zoom_out,
+                                size: 14,
+                                color: Color(0xFFF2E8D0),
+                              ),
                               Expanded(
                                 child: Slider(
                                   key: const Key('c01-editor-zoom'),
@@ -415,8 +420,11 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                                       setState(() => _zoom = value),
                                 ),
                               ),
-                              const Icon(Icons.zoom_in, size: 14,
-                                  color: Color(0xFFF2E8D0)),
+                              const Icon(
+                                Icons.zoom_in,
+                                size: 14,
+                                color: Color(0xFFF2E8D0),
+                              ),
                             ],
                           ),
                           Text(
@@ -450,7 +458,10 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                               for (final id in ids)
                                 DropdownMenuItem(
                                   value: id,
-                                  child: Text(id, overflow: TextOverflow.ellipsis),
+                                  child: Text(
+                                    id,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
                             ],
                             onChanged: (id) {
@@ -513,33 +524,31 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
     );
   }
 
-
   Widget _nudgeRow({
     required VoidCallback up,
     required VoidCallback left,
     required VoidCallback down,
     required VoidCallback right,
   }) {
-    Widget control(String key, IconData icon, VoidCallback action) =>
-        SizedBox(
-          width: 22,
-          height: 21,
-          child: IconButton(
-            key: Key(key),
-            onPressed: action,
-            padding: EdgeInsets.zero,
-            visualDensity: VisualDensity.compact,
-            style: IconButton.styleFrom(
-              foregroundColor: const Color(0xFFF2E8D0),
-              backgroundColor: const Color(0xFF354D3C),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(5),
-                side: const BorderSide(color: Color(0xFFB9D18D)),
-              ),
-            ),
-            icon: Icon(icon, size: 14),
+    Widget control(String key, IconData icon, VoidCallback action) => SizedBox(
+      width: 22,
+      height: 21,
+      child: IconButton(
+        key: Key(key),
+        onPressed: action,
+        padding: EdgeInsets.zero,
+        visualDensity: VisualDensity.compact,
+        style: IconButton.styleFrom(
+          foregroundColor: const Color(0xFFF2E8D0),
+          backgroundColor: const Color(0xFF354D3C),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(5),
+            side: const BorderSide(color: Color(0xFFB9D18D)),
           ),
-        );
+        ),
+        icon: Icon(icon, size: 14),
+      ),
+    );
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
@@ -568,26 +577,30 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
     return SizedBox(
       width: double.infinity,
       child: OutlinedButton(
-      key: key,
-      style: OutlinedButton.styleFrom(
-        foregroundColor: const Color(0xFFF2E8D0),
-        side: const BorderSide(color: Color(0xFFB9D18D)),
-        backgroundColor: selected
-            ? Theme.of(context).colorScheme.secondaryContainer
-            : null,
-        padding: const EdgeInsets.symmetric(vertical: 1, horizontal: 2),
-        minimumSize: const Size(0, 22),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        visualDensity: VisualDensity.compact,
-        textStyle: const TextStyle(fontSize: 9, fontWeight: FontWeight.w700),
-      ),
-      onPressed: onPressed,
-      child: Text(label, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
+        key: key,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: const Color(0xFFF2E8D0),
+          side: const BorderSide(color: Color(0xFFB9D18D)),
+          backgroundColor: selected
+              ? Theme.of(context).colorScheme.secondaryContainer
+              : null,
+          padding: const EdgeInsets.symmetric(vertical: 1, horizontal: 2),
+          minimumSize: const Size(0, 22),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          visualDensity: VisualDensity.compact,
+          textStyle: const TextStyle(fontSize: 9, fontWeight: FontWeight.w700),
+        ),
+        onPressed: onPressed,
+        child: Text(
+          label,
+          textAlign: TextAlign.center,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
       ),
     );
   }
 }
-
 
 class _C01EditorCalibrationGridPainter extends CustomPainter {
   const _C01EditorCalibrationGridPainter();
@@ -605,12 +618,18 @@ class _C01EditorCalibrationGridPainter extends CustomPainter {
       ..strokeWidth = 1.1;
 
     for (var x = 0.0; x <= size.width; x += 10) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height),
-          x % 50 == 0 ? major : minor);
+      canvas.drawLine(
+        Offset(x, 0),
+        Offset(x, size.height),
+        x % 50 == 0 ? major : minor,
+      );
     }
     for (var y = 0.0; y <= size.height; y += 10) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y),
-          y % 50 == 0 ? major : minor);
+      canvas.drawLine(
+        Offset(0, y),
+        Offset(size.width, y),
+        y % 50 == 0 ? major : minor,
+      );
     }
     final centerX = size.width / 2;
     canvas.drawLine(Offset(centerX, 0), Offset(centerX, size.height), axis);
