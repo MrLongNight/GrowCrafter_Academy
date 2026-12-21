@@ -75,7 +75,7 @@ jobs:
   quality:
     name: Format, Analyze, Test and Guardrails
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
