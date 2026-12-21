@@ -35,6 +35,32 @@ on:
   pull_request:
     branches:
       - main
+    paths:
+      - 'lib/**'
+      - 'assets/**'
+      - 'android/**'
+      - 'game_assets/**'
+      - '.github/workflows/dev-build-android-apk.yml'
+      - 'test/**'
+      - 'tool/**'
+      - 'game_assets/runtime/content/**'
+      - 'game_assets/runtime/data/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'analysis_options.yaml'
+      - '.github/workflows/dev-quality-checks.yml'
+      # Match push filtering: documentation-only PRs skip the app quality gate.
+      - '!docs/**'
+      - '!README.md'
+      - '!CHANGELOG.md'
+      - '!agents.md'
+      - '!game_assets/README.md'
+      - '!game_assets/**/README.md'
+      - '!game_assets/**/INTEGRATION_GUIDE.md'
+      - '!game_assets/**/QA_REPORT.md'
+      - '!game_assets/**/*_summary.md'
+      - '!game_assets/_transfer_logs/**'
+      - '!game_assets/_inbox_unmapped/**'
   workflow_dispatch:
 
 permissions:
