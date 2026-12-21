@@ -417,6 +417,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                     image: true,
                     label: widget.characterLabel,
                     child: Transform.scale(
+                      scale: 1,
                       child: widget.characterSprite ?? KeyedSubtree(
                         key: const Key('c01-walker-character'),
                         child: Stack(
