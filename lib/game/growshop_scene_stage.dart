@@ -1097,12 +1097,19 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                   if (widget.onTapCatalogue != null)
                     _hotspot(
                       stageRect: rect,
-                      normalized: const Rect.fromLTWH(
-                        0.340,
-                        0.480,
-                        0.100,
-                        0.190,
-                      ),
+                      normalized: _usesDataDrivenLayout
+                          ? const Rect.fromLTWH(
+                              0.505,
+                              0.535,
+                              0.065,
+                              0.145,
+                            )
+                          : const Rect.fromLTWH(
+                              0.340,
+                              0.480,
+                              0.100,
+                              0.190,
+                            ),
                       key: const Key('s01-hotspot-terminal'),
                       label: widget.catalogueLabel,
                       onTap: widget.onTapCatalogue!,

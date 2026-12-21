@@ -860,6 +860,7 @@ void main() {
                   animate: false,
                   layoutConfig: layout,
                   variationSeed: seed,
+                  onTapCatalogue: () {},
                 ),
               ),
             ),
@@ -867,8 +868,14 @@ void main() {
         );
         await tester.pump();
         expect(find.byKey(const Key('s01-l2-shopkeeper-body')), findsNothing);
+        final terminalRect = tester.getRect(
+          find.byKey(const Key('s01-l3-ordering-terminal')),
+        );
+        final terminalHotspotRect = tester.getRect(
+          find.byKey(const Key('s01-hotspot-terminal')),
+        );
+        expect(terminalHotspotRect.overlaps(terminalRect), isTrue);
         expect(find.byKey(const Key('s01-l2-shopkeeper-upper')), findsOneWidget);
-        expect(find.byKey(const Key('s01-l3-ordering-terminal')), findsOneWidget);
         expect(tester.takeException(), isNull);
         return tester
             .widgetList<Image>(find.byType(Image))
