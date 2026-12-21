@@ -650,9 +650,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   }
 
   bool get _usesDataDrivenLayout =>
-      widget.layoutConfig != null &&
-      widget.variationSeed != null &&
-      widget.layoutConfig!.slots.isNotEmpty;
+      widget.variationSeed != null && widget.layoutConfig != null;
 
   List<SceneLayoutPlacement> _selectedLayoutPlacements() {
     final layout = widget.layoutConfig!;
@@ -782,9 +780,12 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     required Key key,
   }) {
     final layout = widget.layoutConfig!;
+    final viewportScale =
+        stageRect.width / layout.canvasWidth * slot.scale;
+    final width = slot.maxSpriteWidth * viewportScale;
+    final height = slot.maxSpriteHeight * viewportScale;
     final left = stageRect.left + slot.x / layout.canvasWidth * stageRect.width;
     final top = stageRect.top + slot.y / layout.canvasHeight * stageRect.height;
-    final viewportScale = stageRect.width / layout.canvasWidth;
     final alignment = switch (slot.anchor) {
       'top_left' => const Offset(0, 0),
       'center' => const Offset(-0.5, -0.5),
@@ -795,16 +796,22 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       top: top,
       child: FractionalTranslation(
         translation: alignment,
-        child: Transform.scale(
-          scale: viewportScale * slot.scale,
-          alignment: Alignment.bottomCenter,
-          child: ExcludeSemantics(
-            child: Image.asset(
-              entry.file,
-              key: key,
-              fit: BoxFit.contain,
-              gaplessPlayback: true,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        child: SizedBox(
+          width: width,
+          height: height,
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: ExcludeSemantics(
+              child: Image.asset(
+                entry.file,
+                key: key,
+                width: width,
+                height: height,
+                fit: BoxFit.contain,
+                alignment: Alignment.bottomCenter,
+                gaplessPlayback: true,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
             ),
           ),
         ),
@@ -839,37 +846,11 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
         keyName += '-' + placement.slot.slotId;
         seenKeys.add(keyName);
       }
+      if (placement.slot.slotId == 'shopkeeper_floor_roam') {
+        continue;
+      }
       if (placement.slot.slotId == 'shopkeeper_behind_counter') {
-        final bodyClipId = switch (widget.shopkeeperMode) {
-          GrowshopShopkeeperMode.talk => 'shopkeeper_talk',
-          GrowshopShopkeeperMode.wave => 'shopkeeper_wave',
-          GrowshopShopkeeperMode.clipboard => 'shopkeeper_clipboard',
-          _ => 'shopkeeper_idle',
-        };
-        final bodyFrames = layout.resolveClipReference(
-          'clip:' + bodyClipId,
-          widget.registry,
-        );
-        if (bodyFrames.isNotEmpty) {
-          final bodyFps = layout.clips[bodyClipId]?.fps ?? 0;
-          final bodyIndex = reducedMotion || bodyFps <= 0
-              ? 0
-              : (_elapsedMs * bodyFps ~/ 1000) % bodyFrames.length;
-          result.add(
-            _placeLayoutEntry(
-              bodyFrames[bodyIndex],
-              placement.slot,
-              stageRect,
-              key: const Key('s01-l2-shopkeeper-body'),
-            ),
-          );
-        }
-        if (widget.shopkeeperMode == GrowshopShopkeeperMode.wave ||
-            widget.shopkeeperMode == GrowshopShopkeeperMode.clipboard) {
-          continue;
-        }
         keyName = 's01-l2-shopkeeper-upper';
-        seenKeys.add(keyName);
       }
       result.add(
         _placeLayoutEntry(entry, placement.slot, stageRect, key: Key(keyName)),
@@ -1066,22 +1047,6 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                   if (_counterFrontOcclusion()
                       case final Widget counterOcclusion)
                     counterOcclusion,
-                  // Opaque powered-off display backing: the chroma-keyed
-                  // screen opening must never reveal the scene behind it.
-                  Positioned.fromRect(
-                    rect: SceneViewport.resolveNormalizedRect(
-                      rect,
-                      const Rect.fromLTWH(0.365, 0.524, 0.065, 0.063),
-                    ),
-                    child: const IgnorePointer(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: Color(0xFF10251C),
-                          borderRadius: BorderRadius.all(Radius.circular(5)),
-                        ),
-                      ),
-                    ),
-                  ),
                   if (_usesDataDrivenLayout)
                     ..._layoutSlotWidgets(
                       rect,
@@ -1094,13 +1059,20 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                     ..._smallProps(rect),
                     if (_cat(rect, reducedMotion) case final Widget cat) cat,
                   ],
-                  if (_placeFile(
-                        'terminal_wall_trans_OK.webp',
-                        const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
-                        rect,
-                        key: const Key('s01-l3-ordering-terminal'),
-                      )
-                      case final Widget orderingTerminal)
+                  if (_usesDataDrivenLayout)
+                    if (_placeFile(
+                      'terminal_wall_trans_OK.webp',
+                      const Rect.fromLTWH(0.505, 0.535, 0.065, 0.145),
+                      rect,
+                      key: const Key('s01-l3-ordering-terminal'),
+                    ) case final Widget compactOrderingTerminal)
+                      compactOrderingTerminal
+                  else if (_placeFile(
+                    'terminal_wall_trans_OK.webp',
+                    const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
+                    rect,
+                    key: const Key('s01-l3-ordering-terminal'),
+                  ) case final Widget orderingTerminal)
                     orderingTerminal,
                   if (widget.onTapTents != null)
                     _hotspot(

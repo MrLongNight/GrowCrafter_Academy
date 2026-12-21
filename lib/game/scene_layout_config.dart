@@ -638,6 +638,40 @@ final class SceneLayoutSlot {
   /// Optional ordered state references.
   final List<String> stateChain;
 
+  /// Maximum authored reference-pixel width for this slot's sprite.
+  double get maxSpriteWidth {
+    if (slotId.startsWith('shelf_')) return 145;
+    if (slotId == 'corner_left_demo_tent') return 340;
+    if (slotId == 'shopkeeper_behind_counter') return 210;
+    if (slotId == 'shopkeeper_floor_roam' ||
+        slotId.startsWith('customer_browse_')) return 220;
+    if (slotId == 'cat_spot_window_floor') return 160;
+    if (slotId == 'shop_glass_door') return 280;
+    if (slotId == 'wall_security_camera') return 130;
+    if (slotId == 'door_frame_person_sensor') return 60;
+    if (slotId.contains('poster') || slotId == 'wall_chalkboard') return 190;
+    if (slotId.startsWith('counter_')) return 95;
+    if (slotId.startsWith('floor_')) return 250;
+    return 180;
+  }
+
+  /// Maximum authored reference-pixel height for this slot's sprite.
+  double get maxSpriteHeight {
+    if (slotId.startsWith('shelf_')) return 90;
+    if (slotId == 'corner_left_demo_tent') return 560;
+    if (slotId == 'shopkeeper_behind_counter') return 270;
+    if (slotId == 'shopkeeper_floor_roam' ||
+        slotId.startsWith('customer_browse_')) return 470;
+    if (slotId == 'cat_spot_window_floor') return 110;
+    if (slotId == 'shop_glass_door') return 520;
+    if (slotId == 'wall_security_camera') return 100;
+    if (slotId == 'door_frame_person_sensor') return 60;
+    if (slotId.contains('poster') || slotId == 'wall_chalkboard') return 170;
+    if (slotId.startsWith('counter_')) return 95;
+    if (slotId.startsWith('floor_')) return 210;
+    return 180;
+  }
+
   /// Parses an authored slot.
   factory SceneLayoutSlot.fromJson(Map<String, Object?> json) =>
       SceneLayoutSlot(

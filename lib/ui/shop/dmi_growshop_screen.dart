@@ -437,14 +437,6 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                   ),
                 _shopHudAction(
                   context,
-                  keyName: 'dmi-shop-catalog-tab',
-                  label: l10n.dmi_growshop_catalogue,
-                  icon: Icons.storefront_outlined,
-                  onPressed: () => _selectTab(0),
-                  selected: _tabs.index == 0,
-                ),
-                _shopHudAction(
-                  context,
                   keyName: 'dmi-shop-inventory-tab',
                   label: l10n.dmi_growshop_inventory,
                   icon: Icons.backpack_outlined,
