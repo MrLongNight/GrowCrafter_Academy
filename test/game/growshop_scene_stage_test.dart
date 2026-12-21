@@ -831,6 +831,15 @@ void main() {
       expect(firstSeed, isNotNull);
       final seedA = firstSeed!;
       final selectedFirstPlacements = firstPlacements!;
+      final shopkeeperPlacements = selectedFirstPlacements
+          .where(
+            (placement) => placement.slot.slotId.startsWith('shopkeeper_'),
+          )
+          .toList();
+      expect(
+        shopkeeperPlacements.map((placement) => placement.slot.slotId),
+        ['shopkeeper_behind_counter'],
+      );
       final firstSignature = selectedFirstPlacements
           .map((placement) => placement.slot.slotId + ':' + placement.reference)
           .toList();
@@ -935,7 +944,10 @@ void main() {
           find.byKey(const Key('s01-hotspot-terminal')),
         );
         expect(terminalHotspotRect.overlaps(terminalRect), isTrue);
-        expect(find.byKey(const Key('s01-l2-shopkeeper-upper')), findsOneWidget);
+        expect(
+          find.byKey(const Key('s01-l2-shopkeeper-upper')),
+          findsOneWidget,
+        );
         expect(tester.takeException(), isNull);
         return tester
             .widgetList<Image>(find.byType(Image))
