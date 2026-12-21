@@ -71,7 +71,13 @@ class _HumanoidPainter extends CustomPainter {
     final stride = action == 'walk' || action == 'run'
         ? math.sin(phase * math.pi * 2) * (action == 'run' ? 13 : 7)
         : 0.0;
-    final armLift = action == 'wave' ? -23.0 : 0.0;
+    final armLift = switch (action) {
+      'wave' => -23.0,
+      'celebrate' => -31.0,
+      'inspect' => 9.0,
+      'water_plant' => 19.0,
+      _ => 0.0,
+    };
     final torso = Path()
       ..moveTo(30, 70)
       ..quadraticBezierTo(50, 62, 70, 70)
