@@ -871,6 +871,7 @@ void main() {
         final terminalRect = tester.getRect(
           find.byKey(const Key('s01-l3-ordering-terminal')),
         );
+        expect(terminalRect.width, lessThan(100));
         final terminalHotspotRect = tester.getRect(
           find.byKey(const Key('s01-hotspot-terminal')),
         );

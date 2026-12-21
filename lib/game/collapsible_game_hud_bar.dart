@@ -5,7 +5,8 @@ import 'package:growcrafter_academy/app/game_hud_collapse_provider.dart';
 /// Compact, branded and collapsible shell shared by scene HUD bars.
 ///
 /// Its app-scoped state survives scene replacement; size transitions take
-/// 220 milliseconds and use the same easing in every scene.
+/// 220 milliseconds and use the same easing in every scene. The bottom
+/// collapsed state occupies a 36x36 control.
 class CollapsibleGameHudBar extends ConsumerWidget {
   /// Creates one collapsible status bar or action dock.
   const CollapsibleGameHudBar({

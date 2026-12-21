@@ -403,6 +403,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                 const SizedBox(width: 4),
                 Text(
                   'Growshop',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.labelMedium?.copyWith(
                     fontSize: 12,
                     fontWeight: FontWeight.w800,

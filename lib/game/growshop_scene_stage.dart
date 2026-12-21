@@ -1094,6 +1094,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                       label: widget.tentsLabel,
                       onTap: widget.onTapTents!,
                     ),
+                  // Keep the game-mode hit target on the compact counter terminal.
                   if (widget.onTapCatalogue != null)
                     _hotspot(
                       stageRect: rect,

@@ -640,6 +640,9 @@ final class SceneLayoutSlot {
 
   /// Returns a safe reference-pixel width for this slot and selected asset.
   ///
+  /// The caller multiplies this bound by the authored slot scale and viewport
+  /// scale before painting with BoxFit.contain.
+  ///
   /// Slot categories supply bounds when source frames exceed their intended
   /// 1920x1080 scene footprint.
   double maxSpriteWidthFor(String reference) {
