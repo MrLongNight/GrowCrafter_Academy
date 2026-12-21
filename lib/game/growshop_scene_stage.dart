@@ -1659,4 +1659,3 @@ class _RenderScreenBlendLayer extends RenderProxyBox {
     context.canvas.restore();
   }
 }
-Formatted 1 file (1 changed) in 0.03 seconds.

@@ -56,7 +56,10 @@ void main() {
     expect(
       entries
           .where((entry) => entry.layer == 'l3_occlusion')
-          .where((entry) => entry.id == 'display_bezel' || entry.id == 'wall_terminal'),
+          .where(
+            (entry) =>
+                entry.id == 'display_bezel' || entry.id == 'wall_terminal',
+          ),
       hasLength(2),
       reason: 'Both approved terminal overlays belong to runtime L3.',
     );
@@ -691,10 +694,7 @@ void main() {
         );
       }
       expect(
-        layout.resolveReference(
-          'cell:door_states_bell:r0_c0',
-          registry,
-        ),
+        layout.resolveReference('cell:door_states_bell:r0_c0', registry),
         isEmpty,
       );
       expect(
@@ -706,22 +706,16 @@ void main() {
         hasLength(2),
       );
 
-      List<SceneLayoutPlacement> placementsFor(int seed) =>
-          layout.selectPlacements(
-            registry: registry,
-            seed: seed,
-            demoTentOpen: true,
-          );
+      List<SceneLayoutPlacement> placementsFor(int seed) => layout
+          .selectPlacements(registry: registry, seed: seed, demoTentOpen: true);
 
       List<SceneLayoutPlacement> customersFor(
         List<SceneLayoutPlacement> placements,
-      ) =>
-          placements
-              .where(
-                (placement) =>
-                    placement.slot.slotId.startsWith('customer_browse_'),
-              )
-              .toList();
+      ) => placements
+          .where(
+            (placement) => placement.slot.slotId.startsWith('customer_browse_'),
+          )
+          .toList();
 
       int? firstSeed;
       List<SceneLayoutPlacement>? firstPlacements;
@@ -746,8 +740,7 @@ void main() {
         final candidate = placementsFor(seed);
         final signature = candidate
             .map(
-              (placement) =>
-                  placement.slot.slotId + ':' + placement.reference,
+              (placement) => placement.slot.slotId + ':' + placement.reference,
             )
             .toList();
         if (customersFor(candidate).length == 2 &&
@@ -863,3 +856,4 @@ final class _MissingAssetBundle extends CachingAssetBundle {
     throw FlutterError('Missing test asset: ' + key);
   }
 }
+Formatted 1 file (1 changed) in 0.03 seconds.
