@@ -2,15 +2,44 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 
-
 /// Player movement input strategy.\nenum PlayerControlMode { clickToActionOnly, hybridTap, floatingJoystick }\n\n/// Body silhouette used by the modular wardrobe.
-enum CharacterBodyType { male, female }
+enum CharacterBodyType {
+  /// Masculine base silhouette.
+  male,
+
+  /// Feminine base silhouette.
+  female,
+}
 
 /// Independently replaceable character equipment layers.
-enum WardrobeSlot { hair, top, bottom, shoes, accessory, chestBadge, shirtPrint }
+enum WardrobeSlot {
+  /// Hair mesh.
+  hair,
+  /// Upper-body clothing.
+  top,
+  /// Lower-body clothing.
+  bottom,
+  /// Footwear.
+  shoes,
+  /// Optional wearable accessory.
+  accessory,
+  /// Projected chest badge.
+  chestBadge,
+  /// Graphic applied to the shirt.
+  shirtPrint,
+}
 
 /// Source of an item's unlock.
-enum UnlockType { freeBasic, courseReward, skillMilestone, iapPack }
+enum UnlockType {
+  /// Included in the starter wardrobe.
+  freeBasic,
+  /// Granted by completing a course.
+  courseReward,
+  /// Granted by reaching a skill milestone.
+  skillMilestone,
+  /// Included in a paid content pack.
+  iapPack,
+}
 
 /// Requirement metadata attached to a wardrobe item.
 class UnlockRequirement {
@@ -21,11 +50,16 @@ class UnlockRequirement {
     this.displayPriceLabel,
   });
 
+  /// Unlock source category.
   final UnlockType type;
+  /// Course or skill-tree identifier required for this item.
   final String? requiredCourseOrSkillId;
+  /// Store pack identifier required for this item.
   final String? iapPackId;
+  /// Localized price label shown by the wardrobe UI.
   final String? displayPriceLabel;
 
+  /// Serializes the appearance to JSON-compatible values.
   Map<String, Object?> toJson() => {
     'type': type.name,
     'requiredCourseOrSkillId': requiredCourseOrSkillId,
@@ -56,16 +90,26 @@ class CharacterAppearanceProfile {
     this.chestBadgeId,
   });
 
+  /// Body silhouette variant.
   final CharacterBodyType bodyType;
+  /// Selected item ID per wardrobe slot.
   final Map<WardrobeSlot, String> selectedItemIds;
+  /// Skin palette color in ARGB.
   final int skinTone;
+  /// Hair palette color in ARGB.
   final int hairColor;
+  /// Top palette color in ARGB.
   final int topColor;
+  /// Bottom palette color in ARGB.
   final int bottomColor;
+  /// Shoe palette color in ARGB.
   final int shoeColor;
+  /// Accent palette color in ARGB.
   final int accentColor;
+  /// Optional chest badge asset ID.
   final String? chestBadgeId;
 
+  /// Returns a copy with selected fields replaced.
   CharacterAppearanceProfile copyWith({
     CharacterBodyType? bodyType,
     Map<WardrobeSlot, String>? selectedItemIds,
@@ -104,6 +148,7 @@ class CharacterAppearanceProfile {
     'chestBadgeId': chestBadgeId,
   };
 
+  /// Restores an appearance from JSON-compatible values.
   factory CharacterAppearanceProfile.fromJson(Map<String, Object?> json) {
     final rawSlots = json['selectedItemIds'];
     final slots = <WardrobeSlot, String>{};
@@ -140,6 +185,7 @@ final characterAppearanceProvider =
   CharacterAppearanceNotifier.new,
 );
 
+/// Riverpod owner for the active player's persisted appearance.
 class CharacterAppearanceNotifier extends Notifier<CharacterAppearanceProfile> {
   @override
   CharacterAppearanceProfile build() {
@@ -152,6 +198,7 @@ class CharacterAppearanceNotifier extends Notifier<CharacterAppearanceProfile> {
     return const CharacterAppearanceProfile();
   }
 
+  /// Updates the in-memory appearance and schedules the game save.
   void update(CharacterAppearanceProfile next) {
     state = next;
     final session = ref.read(gameSessionProvider.notifier);
@@ -181,6 +228,7 @@ final wardrobeEntitlementProvider = Provider<WardrobeEntitlement>((ref) {
   );
 });
 
+/// Evaluates wardrobe requirements against Academy progression.
 class WardrobeEntitlement {
   WardrobeEntitlement({
     required this.completedUnitIds,
@@ -188,11 +236,15 @@ class WardrobeEntitlement {
     required this.completedCourseIds,
   });
 
+  /// Completed Academy unit identifiers.
   final Set<String> completedUnitIds;
+  /// Completed Academy stage identifiers.
   final Set<String> completedStageIds;
+  /// Completed course identifiers.
   final Set<String> completedCourseIds;
   final Set<String> _devPreviewPacks = {};
 
+  /// Whether the player currently satisfies [requirement].
   bool isUnlocked(UnlockRequirement requirement) => switch (requirement.type) {
     UnlockType.freeBasic => true,
     UnlockType.courseReward =>
@@ -220,6 +272,7 @@ final playerControlModeProvider =
   PlayerControlModeNotifier.new,
 );
 
+/// Persists and exposes the selected player-control mode.
 class PlayerControlModeNotifier extends Notifier<PlayerControlMode> {
   @override
   PlayerControlMode build() {
@@ -232,6 +285,7 @@ class PlayerControlModeNotifier extends Notifier<PlayerControlMode> {
     );
   }
 
+  /// Changes the mode and schedules the game save.
   void update(PlayerControlMode mode) {
     state = mode;
     final session = ref.read(gameSessionProvider.notifier);
