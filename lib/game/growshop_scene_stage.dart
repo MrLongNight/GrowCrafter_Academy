@@ -780,8 +780,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     required Key key,
   }) {
     final layout = widget.layoutConfig!;
-    final viewportScale =
-        stageRect.width / layout.canvasWidth * slot.scale;
+    final viewportScale = stageRect.width / layout.canvasWidth * slot.scale;
     final width = slot.maxSpriteWidth * viewportScale;
     final height = slot.maxSpriteHeight * viewportScale;
     final left = stageRect.left + slot.x / layout.canvasWidth * stageRect.width;
@@ -1059,13 +1058,14 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                     if (_cat(rect, reducedMotion) case final Widget cat) cat,
                   ],
                   if (_placeFile(
-                    'terminal_wall_trans_OK.webp',
-                    _usesDataDrivenLayout
-                        ? const Rect.fromLTWH(0.505, 0.535, 0.065, 0.145)
-                        : const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
-                    rect,
-                    key: const Key('s01-l3-ordering-terminal'),
-                  ) case final Widget orderingTerminal)
+                        'terminal_wall_trans_OK.webp',
+                        _usesDataDrivenLayout
+                            ? const Rect.fromLTWH(0.505, 0.535, 0.065, 0.145)
+                            : const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
+                        rect,
+                        key: const Key('s01-l3-ordering-terminal'),
+                      )
+                      case final Widget orderingTerminal)
                     orderingTerminal,
                   if (widget.onTapTents != null)
                     _hotspot(
