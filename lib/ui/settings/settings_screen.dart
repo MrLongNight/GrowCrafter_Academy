@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
+import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart' show PlayerControlMode;
 import 'package:growcrafter_academy/core/state/game_state_models.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
@@ -33,6 +34,8 @@ class SettingsScreen extends StatelessWidget {
     this.onRemindersEnabledChanged,
     this.reminderIntervalHours,
     this.onReminderIntervalHoursChanged,
+    this.playerControlMode = PlayerControlMode.hybridTap,
+    this.onPlayerControlModeChanged,
     this.themePreference = AppThemePreference.system,
     this.onThemePreferenceChanged,
     super.key,
@@ -228,6 +231,42 @@ class SettingsScreen extends StatelessWidget {
                           locale == const Locale('en'),
                           () => onLocaleChanged(const Locale('en')),
                         ),
+                        if (onPlayerControlModeChanged != null) ...[
+                          const Divider(),
+                          ListTile(
+                            title: Text(
+                              locale?.languageCode == 'en'
+                                  ? 'Character controls'
+                                  : 'Charaktersteuerung',
+                            ),
+                            trailing: DropdownButton<PlayerControlMode>(
+                              key: const Key('settings-player-control-mode'),
+                              value: playerControlMode,
+                              onChanged: (value) {
+                                if (value != null) {
+                                  onPlayerControlModeChanged!(value);
+                                }
+                              },
+                              items: [
+                                DropdownMenuItem(
+                                  value: PlayerControlMode.clickToActionOnly,
+                                  child: Text(locale?.languageCode == 'en'
+                                      ? 'Hotspots only' : 'Nur Hotspots'),
+                                ),
+                                DropdownMenuItem(
+                                  value: PlayerControlMode.hybridTap,
+                                  child: Text(locale?.languageCode == 'en'
+                                      ? 'Hybrid tap' : 'Hybrid-Tippen'),
+                                ),
+                                DropdownMenuItem(
+                                  value: PlayerControlMode.floatingJoystick,
+                                  child: Text(locale?.languageCode == 'en'
+                                      ? 'Floating joystick' : 'Schwebender Joystick'),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                         if (onThemePreferenceChanged != null) ...[
                           const Divider(),
                           ListTile(
