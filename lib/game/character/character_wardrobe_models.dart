@@ -1,0 +1,213 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:growcrafter_academy/app/game_session.dart';
+import 'package:growcrafter_academy/core/state/game_state.dart';
+
+/// Body silhouette used by the modular wardrobe.
+enum CharacterBodyType { male, female }
+
+/// Independently replaceable character equipment layers.
+enum WardrobeSlot { hair, top, bottom, shoes, accessory, chestBadge, shirtPrint }
+
+/// Source of an item's unlock.
+enum UnlockType { freeBasic, courseReward, skillMilestone, iapPack }
+
+/// Requirement metadata attached to a wardrobe item.
+class UnlockRequirement {
+  const UnlockRequirement({
+    required this.type,
+    this.requiredCourseOrSkillId,
+    this.iapPackId,
+    this.displayPriceLabel,
+  });
+
+  final UnlockType type;
+  final String? requiredCourseOrSkillId;
+  final String? iapPackId;
+  final String? displayPriceLabel;
+
+  Map<String, Object?> toJson() => {
+    'type': type.name,
+    'requiredCourseOrSkillId': requiredCourseOrSkillId,
+    'iapPackId': iapPackId,
+    'displayPriceLabel': displayPriceLabel,
+  };
+
+  factory UnlockRequirement.fromJson(Map<String, Object?> json) =>
+      UnlockRequirement(
+        type: UnlockType.values.byName(json['type']! as String),
+        requiredCourseOrSkillId: json['requiredCourseOrSkillId'] as String?,
+        iapPackId: json['iapPackId'] as String?,
+        displayPriceLabel: json['displayPriceLabel'] as String?,
+      );
+}
+
+/// Immutable, serializable appearance selection.
+class CharacterAppearanceProfile {
+  const CharacterAppearanceProfile({
+    this.bodyType = CharacterBodyType.male,
+    this.selectedItemIds = const {},
+    this.skinTone = 0xFFE0AE8A,
+    this.hairColor = 0xFF493329,
+    this.topColor = 0xFF527A54,
+    this.bottomColor = 0xFF344A63,
+    this.shoeColor = 0xFF392F2B,
+    this.accentColor = 0xFFE1B95B,
+    this.chestBadgeId,
+  });
+
+  final CharacterBodyType bodyType;
+  final Map<WardrobeSlot, String> selectedItemIds;
+  final int skinTone;
+  final int hairColor;
+  final int topColor;
+  final int bottomColor;
+  final int shoeColor;
+  final int accentColor;
+  final String? chestBadgeId;
+
+  CharacterAppearanceProfile copyWith({
+    CharacterBodyType? bodyType,
+    Map<WardrobeSlot, String>? selectedItemIds,
+    int? skinTone,
+    int? hairColor,
+    int? topColor,
+    int? bottomColor,
+    int? shoeColor,
+    int? accentColor,
+    String? chestBadgeId,
+    bool clearChestBadge = false,
+  }) => CharacterAppearanceProfile(
+    bodyType: bodyType ?? this.bodyType,
+    selectedItemIds: Map.unmodifiable(selectedItemIds ?? this.selectedItemIds),
+    skinTone: skinTone ?? this.skinTone,
+    hairColor: hairColor ?? this.hairColor,
+    topColor: topColor ?? this.topColor,
+    bottomColor: bottomColor ?? this.bottomColor,
+    shoeColor: shoeColor ?? this.shoeColor,
+    accentColor: accentColor ?? this.accentColor,
+    chestBadgeId: clearChestBadge ? null : chestBadgeId ?? this.chestBadgeId,
+  );
+
+  Map<String, Object?> toJson() => {
+    'bodyType': bodyType.name,
+    'selectedItemIds': {
+      for (final entry in selectedItemIds.entries)
+        entry.key.name: entry.value,
+    },
+    'skinTone': skinTone,
+    'hairColor': hairColor,
+    'topColor': topColor,
+    'bottomColor': bottomColor,
+    'shoeColor': shoeColor,
+    'accentColor': accentColor,
+    'chestBadgeId': chestBadgeId,
+  };
+
+  factory CharacterAppearanceProfile.fromJson(Map<String, Object?> json) {
+    final rawSlots = json['selectedItemIds'];
+    final slots = <WardrobeSlot, String>{};
+    if (rawSlots is Map) {
+      for (final entry in rawSlots.entries) {
+        if (entry.key is String && entry.value is String) {
+          final slot = WardrobeSlot.values.where((e) => e.name == entry.key);
+          if (slot.isNotEmpty) slots[slot.first] = entry.value! as String;
+        }
+      }
+    }
+    int color(String key, int fallback) =>
+        json[key] is int ? json[key]! as int : fallback;
+    return CharacterAppearanceProfile(
+      bodyType: CharacterBodyType.values.firstWhere(
+        (e) => e.name == json['bodyType'],
+        orElse: () => CharacterBodyType.male,
+      ),
+      selectedItemIds: Map.unmodifiable(slots),
+      skinTone: color('skinTone', 0xFFE0AE8A),
+      hairColor: color('hairColor', 0xFF493329),
+      topColor: color('topColor', 0xFF527A54),
+      bottomColor: color('bottomColor', 0xFF344A63),
+      shoeColor: color('shoeColor', 0xFF392F2B),
+      accentColor: color('accentColor', 0xFFE1B95B),
+      chestBadgeId: json['chestBadgeId'] as String?,
+    );
+  }
+}
+
+/// Reads and persists the appearance inside the existing game save.
+final characterAppearanceProvider =
+    NotifierProvider<CharacterAppearanceNotifier, CharacterAppearanceProfile>(
+  CharacterAppearanceNotifier.new,
+);
+
+class CharacterAppearanceNotifier extends Notifier<CharacterAppearanceProfile> {
+  @override
+  CharacterAppearanceProfile build() {
+    final raw = ref.watch(gameSessionProvider)?.player.appearance['modular'];
+    if (raw is Map) {
+      return CharacterAppearanceProfile.fromJson(
+        Map<String, Object?>.from(raw),
+      );
+    }
+    return const CharacterAppearanceProfile();
+  }
+
+  void update(CharacterAppearanceProfile next) {
+    state = next;
+    final session = ref.read(gameSessionProvider.notifier);
+    final current = session.currentState;
+    if (current == null) return;
+    final appearance = <String, Object?>{
+      ...current.player.appearance,
+      'modular': next.toJson(),
+    };
+    session.currentState = current.copyWith(
+      player: current.player.copyWith(appearance: appearance),
+    );
+    session.scheduleSave();
+  }
+}
+
+/// Entitlement evaluator backed by the active Academy save progression.
+final wardrobeEntitlementProvider = Provider<WardrobeEntitlement>((ref) {
+  final game = ref.watch(gameSessionProvider);
+  return WardrobeEntitlement(
+    completedUnitIds: game?.academyProgress.completedUnitIds ?? const {},
+    completedStageIds: game?.academyProgress.completedStageIds ?? const {},
+    completedCourseIds: {
+      ...(game?.unlocks.courseProgress.keys ?? const <String>[]),
+      ...(game?.academyProgress.completedStageIds ?? const <String>[]),
+    },
+  );
+});
+
+class WardrobeEntitlement {
+  WardrobeEntitlement({
+    required this.completedUnitIds,
+    required this.completedStageIds,
+    required this.completedCourseIds,
+  });
+
+  final Set<String> completedUnitIds;
+  final Set<String> completedStageIds;
+  final Set<String> completedCourseIds;
+  final Set<String> _devPreviewPacks = {};
+
+  bool isUnlocked(UnlockRequirement requirement) => switch (requirement.type) {
+    UnlockType.freeBasic => true,
+    UnlockType.courseReward =>
+      requirement.requiredCourseOrSkillId != null &&
+          completedCourseIds.contains(requirement.requiredCourseOrSkillId),
+    UnlockType.skillMilestone =>
+      requirement.requiredCourseOrSkillId != null &&
+          (completedUnitIds.contains(requirement.requiredCourseOrSkillId) ||
+           completedStageIds.contains(requirement.requiredCourseOrSkillId)),
+    UnlockType.iapPack =>
+      requirement.iapPackId != null &&
+          _devPreviewPacks.contains(requirement.iapPackId),
+  };
+
+  /// Enables an IAP pack only for local development previews.
+  void unlockPackForDevPreview(String packId) {
+    _devPreviewPacks.add(packId);
+  }
+}
