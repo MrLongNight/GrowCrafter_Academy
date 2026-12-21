@@ -778,11 +778,12 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     SceneLayoutSlot slot,
     Rect stageRect, {
     required Key key,
+    required String reference,
   }) {
     final layout = widget.layoutConfig!;
     final viewportScale = stageRect.width / layout.canvasWidth * slot.scale;
-    final width = slot.maxSpriteWidth * viewportScale;
-    final height = slot.maxSpriteHeight * viewportScale;
+    final width = slot.maxSpriteWidthFor(reference) * viewportScale;
+    final height = slot.maxSpriteHeightFor(reference) * viewportScale;
     final left = stageRect.left + slot.x / layout.canvasWidth * stageRect.width;
     final top = stageRect.top + slot.y / layout.canvasHeight * stageRect.height;
     final alignment = switch (slot.anchor) {
@@ -851,7 +852,13 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
         keyName = 's01-l2-shopkeeper-upper';
       }
       result.add(
-        _placeLayoutEntry(entry, placement.slot, stageRect, key: Key(keyName)),
+        _placeLayoutEntry(
+          entry,
+          placement.slot,
+          stageRect,
+          key: Key(keyName),
+          reference: placement.reference,
+        ),
       );
     }
     return result;
@@ -1316,11 +1323,12 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
     SceneLayoutSlot slot,
     Rect stageRect, {
     required Key key,
+    required String reference,
   }) {
     final layout = widget.layoutConfig!;
     final scale = stageRect.width / layout.canvasWidth * slot.scale;
-    final width = slot.maxSpriteWidth * scale;
-    final height = slot.maxSpriteHeight * scale;
+    final width = slot.maxSpriteWidthFor(reference) * scale;
+    final height = slot.maxSpriteHeightFor(reference) * scale;
     final left = stageRect.left + slot.x / layout.canvasWidth * stageRect.width;
     final top = stageRect.top + slot.y / layout.canvasHeight * stageRect.height;
     final translation = switch (slot.anchor) {
@@ -1382,7 +1390,15 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
         'security_cam' => const Key('s01-l3-security-camera'),
         _ => const Key('s01-l3-door-sensor'),
       };
-      result.add(_placeLayoutEntry(frames[frameIndex], slot, rect, key: key));
+      result.add(
+        _placeLayoutEntry(
+          frames[frameIndex],
+          slot,
+          rect,
+          key: key,
+          reference: 'clip:' + clipId,
+        ),
+      );
     }
     return result;
   }
