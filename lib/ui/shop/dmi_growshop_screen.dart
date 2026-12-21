@@ -449,14 +449,6 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                     icon: Icons.phone_iphone_outlined,
                     onPressed: widget.onOpenGrowLink!,
                   ),
-                _shopHudAction(
-                  context,
-                  keyName: 'dmi-shop-inventory-tab',
-                  label: l10n.dmi_growshop_inventory,
-                  icon: Icons.backpack_outlined,
-                  onPressed: () => _selectTab(_tabs.index == 1 ? 0 : 1),
-                  selected: _tabs.index == 1,
-                ),
                 if (widget.onOpenSettings != null)
                   _shopHudAction(
                     context,
@@ -465,6 +457,14 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                     icon: Icons.settings_outlined,
                     onPressed: widget.onOpenSettings!,
                   ),
+                _shopHudAction(
+                  context,
+                  keyName: 'dmi-shop-inventory-tab',
+                  label: l10n.dmi_growshop_inventory,
+                  icon: Icons.backpack_outlined,
+                  onPressed: () => _selectTab(_tabs.index == 1 ? 0 : 1),
+                  selected: _tabs.index == 1,
+                ),
               ],
             ),
           ),

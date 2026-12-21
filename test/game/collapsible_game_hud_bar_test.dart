@@ -32,6 +32,8 @@ void main() {
 
     expect(find.text('Top expanded'), findsOneWidget);
     expect(find.text('Bottom expanded'), findsOneWidget);
+    expect(find.byKey(const Key('game-hud-top-toggle')), findsOneWidget);
+    expect(find.byKey(const Key('game-hud-bottom-toggle')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('game-hud-top-toggle')));
     await tester.pumpAndSettle();

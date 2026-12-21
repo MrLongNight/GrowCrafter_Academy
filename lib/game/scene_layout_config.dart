@@ -638,7 +638,10 @@ final class SceneLayoutSlot {
   /// Optional ordered state references.
   final List<String> stateChain;
 
-  /// Maximum authored reference-pixel width for this slot's sprite.
+  /// Returns a safe reference-pixel width for this slot and selected asset.
+  ///
+  /// Slot categories supply bounds when source frames exceed their intended
+  /// 1920x1080 scene footprint.
   double maxSpriteWidthFor(String reference) {
     if (reference == 'clip:dwc_bucket' ||
         reference == 'clip:clip_fan' ||

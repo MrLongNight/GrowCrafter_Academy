@@ -649,6 +649,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     );
   }
 
+  // A seeded visit must never fall back to legacy hard-coded placement.
   bool get _usesDataDrivenLayout =>
       widget.variationSeed != null && widget.layoutConfig != null;
 

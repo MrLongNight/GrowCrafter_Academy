@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Persistent collapse preferences shared by every scene HUD.
+///
+/// These presentation preferences live in the app ProviderScope, not in the
+/// player's serialized game save.
 final gameHudCollapseProvider =
     NotifierProvider<GameHudCollapseNotifier, GameHudCollapseState>(
       GameHudCollapseNotifier.new,
