@@ -126,6 +126,10 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   static const _rightShelfBottoms = <double>[0.45, 0.51, 0.57, 0.63];
   Timer? _timer;
   int _elapsedMs = 0;
+  List<SceneLayoutPlacement>? _cachedLayoutPlacements;
+  String? _layoutPlacementsCacheKey;
+  List<SceneLayoutTrackPlacement>? _cachedLayoutTracks;
+  String? _layoutTracksCacheKey;
 
   @override
   void initState() {
@@ -646,15 +650,59 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     );
   }
 
-
   bool get _usesDataDrivenLayout =>
       widget.layoutConfig != null &&
       widget.variationSeed != null &&
       widget.layoutConfig!.slots.isNotEmpty;
 
+  List<SceneLayoutPlacement> _selectedLayoutPlacements() {
+    final layout = widget.layoutConfig!;
+    final cacheKey = <Object>[
+      identityHashCode(layout),
+      identityHashCode(widget.registry),
+      widget.variationSeed!,
+      widget.discoMode,
+      widget.tentDemoVariant,
+      widget.shopkeeperMode,
+      widget.catMode,
+    ].join(':');
+    if (_layoutPlacementsCacheKey == cacheKey &&
+        _cachedLayoutPlacements != null) {
+      return _cachedLayoutPlacements!;
+    }
+    final placements = layout.selectPlacements(
+      registry: widget.registry,
+      seed: widget.variationSeed! + (widget.discoMode ? 104729 : 0),
+      demoTentOpen: widget.tentDemoVariant.clamp(1, 2).toInt() == 2,
+      stateOverrides: _layoutStateOverrides(),
+    );
+    _layoutPlacementsCacheKey = cacheKey;
+    _cachedLayoutPlacements = placements;
+    return placements;
+  }
+
+  List<SceneLayoutTrackPlacement> _selectedLayoutTracks() {
+    final layout = widget.layoutConfig!;
+    final cacheKey = <Object>[
+      identityHashCode(layout),
+      identityHashCode(widget.registry),
+      widget.variationSeed!,
+      widget.discoMode,
+    ].join(':');
+    if (_layoutTracksCacheKey == cacheKey && _cachedLayoutTracks != null) {
+      return _cachedLayoutTracks!;
+    }
+    final tracks = layout.selectMovingTracks(
+      registry: widget.registry,
+      seed: widget.variationSeed! + (widget.discoMode ? 130363 : 0),
+    );
+    _layoutTracksCacheKey = cacheKey;
+    _cachedLayoutTracks = tracks;
+    return tracks;
+  }
+
   Map<String, String> _layoutStateOverrides() {
-    final tentOpen =
-        widget.tentDemoVariant.clamp(1, 2).toInt() == 2;
+    final tentOpen = widget.tentDemoVariant.clamp(1, 2).toInt() == 2;
     final shopkeeperMode = switch (widget.shopkeeperMode) {
       GrowshopShopkeeperMode.talk => 'talk',
       GrowshopShopkeeperMode.explain => 'explain',
@@ -667,10 +715,8 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       GrowshopCatMode.groomSettle => 'groom_settle',
     };
     return <String, String>{
-      'corner_left_demo_tent':
-          'cell:tent_demo:r0_c' + (tentOpen ? '1' : '0'),
-      'shopkeeper_behind_counter':
-          'clip:shopkeeper_upper_' + shopkeeperMode,
+      'corner_left_demo_tent': 'cell:tent_demo:r0_c' + (tentOpen ? '1' : '0'),
+      'shopkeeper_behind_counter': 'clip:shopkeeper_upper_' + shopkeeperMode,
       'cat_spot_window_floor': 'clip:cat_' + catMode,
       if (tentOpen) 'floor_left_demo_prop': 'clip:dwc_bucket',
     };
@@ -679,8 +725,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   String _layoutPlacementKey(SceneLayoutPlacement placement) {
     final layer = placement.slot.layer == 'l3_occlusion' ? 'l3' : 'l2';
     final reference = placement.reference;
-    final cell = RegExp(r'^cell:([^:]+):r(\d+)_c(\d+)$')
-        .firstMatch(reference);
+    final cell = RegExp(r'^cell:([^:]+):r(\d+)_c(\d+)$').firstMatch(reference);
     if (cell != null) {
       final atlas = cell.group(1)!;
       final row = int.parse(cell.group(2)!);
@@ -695,15 +740,14 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
         'tent_demo' => 's01-l2-tent-demo',
         'floor_props' => 's01-l2-floor-prop-' + frame,
         'counter_props_s' => 's01-l2-counter-prop-' + frame,
-        'counter_small_props' =>
-          's01-l2-counter-small-prop-' + frame,
+        'counter_small_props' => 's01-l2-counter-small-prop-' + frame,
         'customers_a' || 'customers_b' =>
           's01-l2-customer-' +
               (placement.slot.slotId.endsWith('right')
                   ? 'browse-right'
                   : 'browse-left'),
-        'shopkeeper_states_a' || 'shopkeeper_states_b' =>
-          's01-l2-shopkeeper-body',
+        'shopkeeper_states_a' ||
+        'shopkeeper_states_b' => 's01-l2-shopkeeper-body',
         _ => 's01-' + layer + '-' + atlas + '-' + frame,
       };
     }
@@ -727,8 +771,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       'shopkeeper_upper_talk' ||
       'shopkeeper_upper_explain' ||
       'shopkeeper_upper_react' => 's01-l2-shopkeeper-upper',
-      'cat_sleep' || 'cat_wake_greet' || 'cat_groom_settle' =>
-        's01-l2-cat',
+      'cat_sleep' || 'cat_wake_greet' || 'cat_groom_settle' => 's01-l2-cat',
       _ => 's01-' + layer + '-' + clipId,
     };
   }
@@ -740,10 +783,8 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     required Key key,
   }) {
     final layout = widget.layoutConfig!;
-    final left = stageRect.left +
-        slot.x / layout.canvasWidth * stageRect.width;
-    final top = stageRect.top +
-        slot.y / layout.canvasHeight * stageRect.height;
+    final left = stageRect.left + slot.x / layout.canvasWidth * stageRect.width;
+    final top = stageRect.top + slot.y / layout.canvasHeight * stageRect.height;
     final viewportScale = stageRect.width / layout.canvasWidth;
     final alignment = switch (slot.anchor) {
       'top_left' => const Offset(0, 0),
@@ -778,13 +819,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     required String layer,
   }) {
     final layout = widget.layoutConfig!;
-    final seed = widget.variationSeed! + (widget.discoMode ? 104729 : 0);
-    final placements = layout.selectPlacements(
-      registry: widget.registry,
-      seed: seed,
-      demoTentOpen: widget.tentDemoVariant.clamp(1, 2).toInt() == 2,
-      stateOverrides: _layoutStateOverrides(),
-    );
+    final placements = _selectedLayoutPlacements();
     final seenKeys = <String>{};
     final result = <Widget>[];
     for (final placement in placements) {
@@ -838,26 +873,15 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
         seenKeys.add(keyName);
       }
       result.add(
-        _placeLayoutEntry(
-          entry,
-          placement.slot,
-          stageRect,
-          key: Key(keyName),
-        ),
+        _placeLayoutEntry(entry, placement.slot, stageRect, key: Key(keyName)),
       );
     }
     return result;
   }
 
-  List<Widget> _layoutTrafficWidgets(
-    Rect stageRect,
-    bool reducedMotion,
-  ) {
+  List<Widget> _layoutTrafficWidgets(Rect stageRect, bool reducedMotion) {
     final layout = widget.layoutConfig!;
-    final tracks = layout.selectMovingTracks(
-      registry: widget.registry,
-      seed: widget.variationSeed! + (widget.discoMode ? 130363 : 0),
-    );
+    final tracks = _selectedLayoutTracks();
     final result = <Widget>[];
     for (final selected in tracks) {
       final track = selected.track;
@@ -870,7 +894,8 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
         (value, codeUnit) => (value * 31 + codeUnit) & 0x7fffffff,
       );
       final trackRandom = math.Random(trackSeed);
-      final spawnInterval = track.spawnIntervalMin +
+      final spawnInterval =
+          track.spawnIntervalMin +
           trackRandom.nextDouble() *
               (track.spawnIntervalMax - track.spawnIntervalMin);
       final cycleDuration = travelDuration + spawnInterval;
@@ -880,7 +905,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       final phase = reducedMotion
           ? travelDuration / 2
           : (_elapsedMs / 1000 + spawnOffset) %
-              (cycleDuration <= 0 ? 1 : cycleDuration);
+                (cycleDuration <= 0 ? 1 : cycleDuration);
       if (!reducedMotion && phase > travelDuration) continue;
       final progress = travelDuration <= 0
           ? 1.0
@@ -888,13 +913,11 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       final x = track.startX + (track.endX - track.startX) * progress;
       final frameIndex = reducedMotion || selected.fps <= 0
           ? 0
-          : (_elapsedMs * selected.fps ~/ 1000) %
-              selected.frames.length;
+          : (_elapsedMs * selected.fps ~/ 1000) % selected.frames.length;
       final entry = selected.frames[frameIndex];
-      final left = stageRect.left +
-          x / layout.canvasWidth * stageRect.width;
-      final top = stageRect.top +
-          track.y / layout.canvasHeight * stageRect.height;
+      final left = stageRect.left + x / layout.canvasWidth * stageRect.width;
+      final top =
+          stageRect.top + track.y / layout.canvasHeight * stageRect.height;
       result.add(
         Positioned(
           left: left,
@@ -902,9 +925,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
           child: FractionalTranslation(
             translation: const Offset(-0.5, -1),
             child: Transform.scale(
-              scale: stageRect.width /
-                  layout.canvasWidth *
-                  track.scale,
+              scale: stageRect.width / layout.canvasWidth * track.scale,
               alignment: Alignment.bottomCenter,
               child: ExcludeSemantics(
                 child: Image.asset(
@@ -950,7 +971,6 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     return _fullLayer(fallbackFile, key: const Key('s01-l0-sky'));
   }
 
-
   @override
   Widget build(BuildContext context) {
     final reducedMotion =
@@ -988,8 +1008,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                         color: Colors.white54,
                       ),
                     ),
-                  if (_sceneSkyLayer(sky) case final Widget skyLayer)
-                    skyLayer,
+                  if (_sceneSkyLayer(sky) case final Widget skyLayer) skyLayer,
                   if (_usesDataDrivenLayout)
                     ..._layoutTrafficWidgets(rect, reducedMotion)
                   else
@@ -1074,8 +1093,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                     ..._counterProps(rect),
                     ..._drinks(rect, reducedMotion),
                     ..._smallProps(rect),
-                    if (_cat(rect, reducedMotion) case final Widget cat)
-                      cat,
+                    if (_cat(rect, reducedMotion) case final Widget cat) cat,
                   ],
                   if (_placeFile(
                         'terminal_wall_trans_OK.webp',
@@ -1101,7 +1119,12 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                   if (widget.onTapCatalogue != null)
                     _hotspot(
                       stageRect: rect,
-                      normalized: const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
+                      normalized: const Rect.fromLTWH(
+                        0.340,
+                        0.480,
+                        0.100,
+                        0.190,
+                      ),
                       key: const Key('s01-hotspot-terminal'),
                       label: widget.catalogueLabel,
                       onTap: widget.onTapCatalogue!,
@@ -1315,7 +1338,6 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
     );
   }
 
-
   bool get _usesDataDrivenLayout =>
       widget.layoutConfig != null && widget.variationSeed != null;
 
@@ -1326,10 +1348,8 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
     required Key key,
   }) {
     final layout = widget.layoutConfig!;
-    final left = stageRect.left +
-        slot.x / layout.canvasWidth * stageRect.width;
-    final top = stageRect.top +
-        slot.y / layout.canvasHeight * stageRect.height;
+    final left = stageRect.left + slot.x / layout.canvasWidth * stageRect.width;
+    final top = stageRect.top + slot.y / layout.canvasHeight * stageRect.height;
     final scale = stageRect.width / layout.canvasWidth * slot.scale;
     final translation = switch (slot.anchor) {
       'top_left' => const Offset(0, 0),
@@ -1358,18 +1378,15 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
     );
   }
 
-  List<Widget> _layoutForegroundWidgets(
-    Rect rect,
-    bool reducedMotion,
-  ) {
+  List<Widget> _layoutForegroundWidgets(Rect rect, bool reducedMotion) {
     final layout = widget.layoutConfig!;
-    final specs = <(String, String, bool)>[
-      ('shop_glass_door', 'glass_door', widget.doorOpen),
-      ('wall_security_camera', 'security_cam', false),
-      ('door_frame_person_sensor', 'door_sensor', false),
+    const specs = <(String, String)>[
+      ('shop_glass_door', 'glass_door'),
+      ('wall_security_camera', 'security_cam'),
+      ('door_frame_person_sensor', 'door_sensor'),
     ];
     final result = <Widget>[];
-    for (final (slotId, clipId, animated) in specs) {
+    for (final (slotId, clipId) in specs) {
       final slot = layout.slotById(slotId);
       if (slot == null) continue;
       final frames = layout.resolveClipReference(
@@ -1378,7 +1395,10 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       );
       if (frames.isEmpty) continue;
       final fps = layout.clips[clipId]?.fps ?? 0;
-      final frameIndex = !animated || reducedMotion || fps <= 0
+      final shouldAnimate = clipId == 'glass_door'
+          ? widget.doorOpen
+          : true;
+      final frameIndex = !shouldAnimate || reducedMotion || fps <= 0
           ? 0
           : (_elapsedMs * fps ~/ 1000) % frames.length;
       final key = switch (clipId) {
@@ -1386,14 +1406,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
         'security_cam' => const Key('s01-l3-security-camera'),
         _ => const Key('s01-l3-door-sensor'),
       };
-      result.add(
-        _placeLayoutEntry(
-          frames[frameIndex],
-          slot,
-          rect,
-          key: key,
-        ),
-      );
+      result.add(_placeLayoutEntry(frames[frameIndex], slot, rect, key: key));
     }
     return result;
   }
@@ -1431,10 +1444,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
         ? _ScreenBlendLayer(child: image)
         : image;
     return Positioned.fill(
-      child: Opacity(
-        opacity: preset.opacity,
-        child: blendedImage,
-      ),
+      child: Opacity(opacity: preset.opacity, child: blendedImage),
     );
   }
 
@@ -1447,11 +1457,8 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
         'weather_sunbeams',
       GrowshopSceneWeather.clear => null,
     };
-    final ceilingPreset = widget.discoMode
-        ? 'ceiling_disco'
-        : 'ceiling_normal';
-    final tentPreset =
-        !widget.tentLightsOn || widget.tentDemoVariant != 2
+    final ceilingPreset = widget.discoMode ? 'ceiling_disco' : 'ceiling_normal';
+    final tentPreset = !widget.tentLightsOn || widget.tentDemoVariant != 2
         ? null
         : widget.discoMode
         ? 'tent_open_flare'
@@ -1498,7 +1505,9 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
           child: ExcludeSemantics(
             child: Image.asset(
               cleanplate.file,
-              key: const Key('s01-l3-counter-front-occlusion-over-player-image'),
+              key: const Key(
+                's01-l3-counter-front-occlusion-over-player-image',
+              ),
               fit: BoxFit.fill,
               gaplessPlayback: true,
               errorBuilder: (_, _, _) => const SizedBox.shrink(),
@@ -1508,7 +1517,6 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       ),
     );
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -1538,8 +1546,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
             'lights_ceiling_disco_b_full.webp',
           ][variant % 2]
         : 'lights_ceiling_on_full.webp';
-    final String? tent =
-        !widget.tentLightsOn || widget.tentDemoVariant != 2
+    final String? tent = !widget.tentLightsOn || widget.tentDemoVariant != 2
         ? null
         : widget.discoMode
         ? [
@@ -1652,3 +1659,4 @@ class _RenderScreenBlendLayer extends RenderProxyBox {
     context.canvas.restore();
   }
 }
+Formatted 1 file (1 changed) in 0.03 seconds.

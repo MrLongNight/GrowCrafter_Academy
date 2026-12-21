@@ -643,8 +643,6 @@ void main() {
     }
     tester.view.resetPhysicalSize();
   });
-}
-
 
   testWidgets(
     'S01 data-driven layout changes with visit seed without customer clones',
