@@ -1,0 +1,922 @@
+{
+  "scene_id": "S01_growshop",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "counter_occlusion_crop": {
+    "x": 456,
+    "y": 708,
+    "width": 490,
+    "height": 280
+  },
+  "full_layers": {
+    "base": [
+      "cleanplate"
+    ],
+    "time_weather_variants": {
+      "layer": "l0_behind",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "anchor": "top_left",
+      "blend_mode": "normal",
+      "variants": {
+        "day": "sky_street_day",
+        "evening": "sky_street_evening",
+        "night": "sky_street_night",
+        "rain": "sky_street_rain"
+      }
+    },
+    "fx_presets": {
+      "layer": "l4_fx_light",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "anchor": "top_left",
+      "blend_mode": "screen",
+      "presets": {
+        "ceiling_normal": {
+          "frames": [
+            "lights_ceiling_on"
+          ],
+          "fps": 0,
+          "loop": false,
+          "opacity": 0.85,
+          "condition": "shop_lights_on && !disco_mode"
+        },
+        "ceiling_disco": {
+          "frames": [
+            "lights_ceiling_disco_a",
+            "lights_ceiling_disco_b"
+          ],
+          "fps": 2,
+          "loop": true,
+          "opacity": 0.75,
+          "condition": "disco_mode"
+        },
+        "tent_open_glow": {
+          "frames": [
+            "tent_magenta_glow"
+          ],
+          "fps": 0,
+          "loop": false,
+          "opacity": 0.8,
+          "condition": "demo_tent_open"
+        },
+        "tent_open_flare": {
+          "frames": [
+            "tent_magenta_flare_a",
+            "tent_magenta_flare_b"
+          ],
+          "fps": 2,
+          "loop": true,
+          "opacity": 0.45,
+          "condition": "demo_tent_open"
+        },
+        "weather_rain": {
+          "frames": [
+            "window_rain_streaks",
+            "window_rain_streaks_b",
+            "window_rain_streaks_c"
+          ],
+          "fps": 4,
+          "loop": true,
+          "opacity": 0.85,
+          "condition": "weather == 'rain'"
+        },
+        "weather_sunbeams": {
+          "frames": [
+            "window_sunbeams",
+            "window_sunbeams_b",
+            "window_sunbeams_c"
+          ],
+          "fps": 1,
+          "loop": true,
+          "opacity": 0.7,
+          "condition": "weather == 'sunny' && time_of_day == 'day'"
+        },
+        "weather_snow": {
+          "frames": [
+            "window_snow_a",
+            "window_snow_b"
+          ],
+          "fps": 3,
+          "loop": true,
+          "opacity": 0.9,
+          "condition": "weather == 'snow'"
+        }
+      }
+    }
+  },
+  "clips": {
+    "vehicle_car_mint_drive": {
+      "asset_id": "vehicle_car_mint",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "vehicle_van_white_drive": {
+      "asset_id": "vehicle_van_white",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "vehicle_cargobike_ride": {
+      "asset_id": "vehicle_cargobike",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "vehicle_scooter_ride": {
+      "asset_id": "vehicle_scooter",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "pedestrian_coffee_walk": {
+      "asset_id": "pedestrian_coffee",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 6,
+      "fps": 7,
+      "loop": true
+    },
+    "pedestrian_dogwalker_walk": {
+      "asset_id": "pedestrian_dogwalker",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 6,
+      "fps": 7,
+      "loop": true
+    },
+    "pedestrian_skater_ride": {
+      "asset_id": "pedestrian_skater",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 6,
+      "fps": 7,
+      "loop": true
+    },
+    "pedestrian_wagon3pots_walk": {
+      "asset_id": "pedestrian_wagon3pots",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 6,
+      "fps": 6,
+      "loop": true
+    },
+    "shopkeeper_idle": {
+      "asset_id": "shopkeeper_idle_loop",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "shopkeeper_talk": {
+      "asset_id": "shopkeeper_talk_loop",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "shopkeeper_wave": {
+      "asset_id": "shopkeeper_wave_loop",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": false
+    },
+    "shopkeeper_clipboard": {
+      "asset_id": "shopkeeper_clipboard_loop",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "shopkeeper_upper_idle": {
+      "asset_id": "shopkeeper_upper_idle_loop",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 8,
+      "fps": 4,
+      "loop": true
+    },
+    "shopkeeper_upper_talk": {
+      "asset_id": "shopkeeper_upper_talk_loop",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 8,
+      "fps": 6,
+      "loop": true
+    },
+    "shopkeeper_upper_explain": {
+      "asset_id": "shopkeeper_upper_explain_loop",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 8,
+      "fps": 6,
+      "loop": true
+    },
+    "shopkeeper_upper_react": {
+      "asset_id": "shopkeeper_upper_react_loop",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 8,
+      "fps": 6,
+      "loop": false
+    },
+    "customer_hoodie_browse": {
+      "asset_id": "customer_hoodie_browse_loop",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 3,
+      "loop": true
+    },
+    "customer_tote_browse": {
+      "asset_id": "customer_tote_browse_loop",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 3,
+      "loop": true
+    },
+    "cat_sleep": {
+      "asset_id": "cat_sleep_loop",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 16,
+      "fps": 6,
+      "loop": true
+    },
+    "cat_wake_greet": {
+      "asset_id": "cat_wake_greet_loop",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 16,
+      "fps": 6,
+      "loop": false
+    },
+    "cat_groom_settle": {
+      "asset_id": "cat_groom_settle_loop",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 12,
+      "fps": 6,
+      "loop": false
+    },
+    "dwc_bucket": {
+      "asset_id": "animated_props_4x4",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "clip_fan": {
+      "asset_id": "animated_props_4x4",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "climate_controller": {
+      "asset_id": "animated_props_4x4",
+      "row": 2,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 3,
+      "loop": true
+    },
+    "humidifier": {
+      "asset_id": "animated_props_4x4",
+      "row": 3,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "coffee": {
+      "asset_id": "mug_steam_drinks_loop",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 5,
+      "fps": 5,
+      "loop": true
+    },
+    "cola": {
+      "asset_id": "mug_steam_drinks_loop",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 5,
+      "fps": 5,
+      "loop": true
+    },
+    "water": {
+      "asset_id": "mug_steam_drinks_loop",
+      "row": 2,
+      "start_col": 0,
+      "frame_count": 5,
+      "fps": 5,
+      "loop": true
+    },
+    "orange_soda": {
+      "asset_id": "mug_steam_drinks_loop",
+      "row": 3,
+      "start_col": 0,
+      "frame_count": 5,
+      "fps": 5,
+      "loop": true
+    },
+    "glass_door": {
+      "asset_id": "door_security_4x3",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 7,
+      "loop": false
+    },
+    "security_cam": {
+      "asset_id": "door_security_4x3",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 2,
+      "loop": true
+    },
+    "door_sensor": {
+      "asset_id": "door_security_4x3",
+      "row": 2,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 5,
+      "loop": false
+    }
+  },
+  "moving_tracks": [
+    {
+      "track_id": "street_vehicles",
+      "layer": "l0_behind",
+      "start_x": 920,
+      "end_x": 1900,
+      "y": 738,
+      "speed_px_per_sec": 195,
+      "scale": 0.78,
+      "anchor": "bottom_center",
+      "spawn_interval_sec": {
+        "min": 9.0,
+        "max": 20.0
+      },
+      "max_active": 1,
+      "pool": [
+        "clip:vehicle_car_mint_drive",
+        "clip:vehicle_van_white_drive",
+        "clip:vehicle_cargobike_ride",
+        "clip:vehicle_scooter_ride"
+      ]
+    },
+    {
+      "track_id": "sidewalk_pedestrians",
+      "layer": "l0_behind",
+      "start_x": 950,
+      "end_x": 1870,
+      "y": 756,
+      "speed_px_per_sec": 68,
+      "scale": 0.74,
+      "anchor": "bottom_center",
+      "spawn_interval_sec": {
+        "min": 7.0,
+        "max": 16.0
+      },
+      "max_active": 1,
+      "pool": [
+        "clip:pedestrian_coffee_walk",
+        "clip:pedestrian_dogwalker_walk",
+        "clip:pedestrian_skater_ride",
+        "clip:pedestrian_wagon3pots_walk"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "wall_chalkboard",
+      "layer": "l2_dynamic",
+      "x": 596,
+      "y": 415,
+      "scale": 1.0,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_daily_tip",
+      "pool": [
+        "cell:wall_posters_chalk:r1_c0",
+        "cell:wall_posters_chalk:r1_c1",
+        "cell:wall_posters_chalk:r1_c2",
+        "cell:wall_posters_chalk:r1_c3"
+      ]
+    },
+    {
+      "slot_id": "wall_poster",
+      "layer": "l2_dynamic",
+      "x": 858,
+      "y": 417,
+      "scale": 1.0,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_poster",
+      "pool": [
+        "cell:wall_posters_chalk:r0_c0",
+        "cell:wall_posters_chalk:r0_c1",
+        "cell:wall_posters_chalk:r0_c2",
+        "cell:wall_posters_chalk:r0_c3",
+        "cell:wall_posters_chalk:r2_c0",
+        "cell:wall_posters_chalk:r2_c1",
+        "cell:wall_posters_chalk:r2_c2",
+        "cell:wall_posters_chalk:r2_c3"
+      ]
+    },
+    {
+      "slot_id": "shelf_left_bay_1",
+      "layer": "l2_dynamic",
+      "x": 506,
+      "y": 560,
+      "scale": 0.92,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.95,
+      "pick_mode": "random_one",
+      "interaction_id": "open_shop_nutrients_substrates",
+      "pool": [
+        "cell:shelf_set_a:r0_c0",
+        "cell:shelf_set_a:r0_c1",
+        "cell:shelf_set_a:r0_c2",
+        "cell:shelf_set_b:r1_c0",
+        "cell:shelf_set_b:r1_c2",
+        "cell:shelf_set_b:r1_c3",
+        "clip:clip_fan"
+      ]
+    },
+    {
+      "slot_id": "shelf_left_bay_2",
+      "layer": "l2_dynamic",
+      "x": 506,
+      "y": 652,
+      "scale": 0.92,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "random_one",
+      "interaction_id": "open_shop_nutrients_substrates",
+      "pool": [
+        "cell:shelf_set_a:r1_c0",
+        "cell:shelf_set_a:r1_c1",
+        "cell:shelf_set_a:r1_c2",
+        "cell:shelf_set_b:r0_c0",
+        "cell:shelf_set_b:r0_c1",
+        "cell:shelf_set_b:r0_c2",
+        "clip:climate_controller"
+      ]
+    },
+    {
+      "slot_id": "shelf_left_bay_3",
+      "layer": "l2_dynamic",
+      "x": 506,
+      "y": 744,
+      "scale": 0.92,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.9,
+      "pick_mode": "random_one",
+      "interaction_id": "open_shop_accessories",
+      "pool": [
+        "cell:shelf_set_a:r2_c0",
+        "cell:shelf_set_a:r2_c1",
+        "cell:shelf_set_a:r2_c2",
+        "cell:shelf_set_b:r2_c0",
+        "cell:shelf_set_b:r2_c1",
+        "cell:shelf_set_b:r2_c3"
+      ]
+    },
+    {
+      "slot_id": "shelf_left_bay_4",
+      "layer": "l2_dynamic",
+      "x": 506,
+      "y": 836,
+      "scale": 0.92,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.85,
+      "pick_mode": "random_one",
+      "interaction_id": "open_shop_accessories",
+      "pool": [
+        "cell:shelf_set_b:r0_c3",
+        "cell:shelf_set_b:r3_c0",
+        "cell:shelf_set_b:r3_c1",
+        "cell:shelf_set_b:r3_c2",
+        "cell:shelf_set_b:r3_c3"
+      ]
+    },
+    {
+      "slot_id": "shelf_right_bay_1",
+      "layer": "l2_dynamic",
+      "x": 828,
+      "y": 560,
+      "scale": 0.92,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.95,
+      "pick_mode": "random_one",
+      "interaction_id": "open_shop_lighting_climate",
+      "pool": [
+        "cell:shelf_set_a:r0_c2",
+        "cell:shelf_set_a:r1_c2",
+        "cell:shelf_set_b:r0_c0",
+        "cell:shelf_set_b:r0_c1",
+        "cell:shelf_set_b:r1_c1",
+        "cell:shelf_set_b:r2_c2",
+        "clip:humidifier"
+      ]
+    },
+    {
+      "slot_id": "shelf_right_bay_2",
+      "layer": "l2_dynamic",
+      "x": 828,
+      "y": 652,
+      "scale": 0.92,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "random_one",
+      "interaction_id": "open_shop_lighting_climate",
+      "pool": [
+        "cell:shelf_set_a:r0_c0",
+        "cell:shelf_set_a:r1_c0",
+        "cell:shelf_set_a:r1_c1",
+        "cell:shelf_set_b:r0_c2",
+        "cell:shelf_set_b:r1_c0",
+        "cell:shelf_set_b:r1_c2",
+        "clip:clip_fan"
+      ]
+    },
+    {
+      "slot_id": "shelf_right_bay_3",
+      "layer": "l2_dynamic",
+      "x": 828,
+      "y": 744,
+      "scale": 0.92,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.9,
+      "pick_mode": "random_one",
+      "interaction_id": "open_shop_accessories",
+      "pool": [
+        "cell:shelf_set_a:r0_c1",
+        "cell:shelf_set_a:r2_c0",
+        "cell:shelf_set_a:r2_c2",
+        "cell:shelf_set_b:r2_c0",
+        "cell:shelf_set_b:r2_c1",
+        "cell:shelf_set_b:r2_c3"
+      ]
+    },
+    {
+      "slot_id": "shelf_right_bay_4",
+      "layer": "l2_dynamic",
+      "x": 828,
+      "y": 836,
+      "scale": 0.92,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.85,
+      "pick_mode": "random_one",
+      "interaction_id": "open_shop_accessories",
+      "pool": [
+        "cell:shelf_set_a:r2_c1",
+        "cell:shelf_set_b:r0_c3",
+        "cell:shelf_set_b:r3_c0",
+        "cell:shelf_set_b:r3_c1",
+        "cell:shelf_set_b:r3_c2",
+        "cell:shelf_set_b:r3_c3"
+      ]
+    },
+    {
+      "slot_id": "corner_left_demo_tent",
+      "layer": "l2_dynamic",
+      "x": 185,
+      "y": 935,
+      "scale": 1.0,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "toggle_demo_tent_and_shop_tents",
+      "pool": [
+        "cell:tent_demo:r0_c0",
+        "cell:tent_demo:r0_c1"
+      ],
+      "fx_coupling": {
+        "cell:tent_demo:r0_c1": [
+          "tent_open_glow",
+          "tent_open_flare"
+        ]
+      }
+    },
+    {
+      "slot_id": "floor_left_demo_prop",
+      "layer": "l2_dynamic",
+      "x": 365,
+      "y": 910,
+      "scale": 0.85,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.65,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_demo_equipment",
+      "pool": [
+        "clip:dwc_bucket",
+        "clip:humidifier",
+        "cell:floor_props:r0_c2",
+        "cell:floor_props:r1_c1"
+      ]
+    },
+    {
+      "slot_id": "floor_window_center",
+      "layer": "l2_dynamic",
+      "x": 1220,
+      "y": 890,
+      "scale": 0.92,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.55,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_floor_delivery",
+      "pool": [
+        "cell:floor_props:r0_c0",
+        "cell:floor_props:r0_c1",
+        "cell:floor_props:r0_c2",
+        "cell:floor_props:r1_c1",
+        "cell:floor_props:r1_c2"
+      ]
+    },
+    {
+      "slot_id": "floor_door_umbrella_stand",
+      "layer": "l2_dynamic",
+      "x": 1505,
+      "y": 882,
+      "scale": 0.88,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "inspect_umbrella_stand",
+      "pool": [
+        "cell:floor_props:r1_c0"
+      ]
+    },
+    {
+      "slot_id": "shopkeeper_behind_counter",
+      "layer": "l2_dynamic",
+      "x": 695,
+      "y": 732,
+      "scale": 0.95,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "talk_to_shopkeeper",
+      "pool": [
+        "clip:shopkeeper_upper_idle",
+        "clip:shopkeeper_upper_talk",
+        "clip:shopkeeper_upper_explain",
+        "clip:shopkeeper_upper_react"
+      ]
+    },
+    {
+      "slot_id": "shopkeeper_floor_roam",
+      "layer": "l2_dynamic",
+      "x": 1075,
+      "y": 918,
+      "scale": 0.96,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "talk_to_shopkeeper",
+      "pool": [
+        "clip:shopkeeper_idle",
+        "clip:shopkeeper_talk",
+        "clip:shopkeeper_wave",
+        "clip:shopkeeper_clipboard",
+        "cell:shopkeeper_states_a:r0_c0",
+        "cell:shopkeeper_states_a:r0_c1",
+        "cell:shopkeeper_states_a:r0_c2",
+        "cell:shopkeeper_states_b:r0_c0",
+        "cell:shopkeeper_states_b:r0_c1",
+        "cell:shopkeeper_states_b:r0_c2"
+      ]
+    },
+    {
+      "slot_id": "customer_browse_left",
+      "layer": "l2_dynamic",
+      "x": 388,
+      "y": 942,
+      "scale": 0.96,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.35,
+      "pick_mode": "random_one",
+      "interaction_id": "overhear_customer",
+      "pool": [
+        "clip:customer_hoodie_browse",
+        "clip:customer_tote_browse",
+        "cell:customers_a:r0_c0",
+        "cell:customers_a:r0_c1",
+        "cell:customers_b:r0_c0"
+      ]
+    },
+    {
+      "slot_id": "customer_browse_right",
+      "layer": "l2_dynamic",
+      "x": 1025,
+      "y": 926,
+      "scale": 0.95,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.2,
+      "pick_mode": "random_one",
+      "interaction_id": "overhear_customer",
+      "pool": [
+        "clip:customer_tote_browse",
+        "clip:customer_hoodie_browse",
+        "cell:customers_a:r0_c2",
+        "cell:customers_b:r0_c1",
+        "cell:customers_b:r0_c2"
+      ]
+    },
+    {
+      "slot_id": "counter_pos_register",
+      "layer": "l3_occlusion",
+      "x": 545,
+      "y": 724,
+      "scale": 0.82,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "open_shop_catalog",
+      "pool": [
+        "cell:counter_props_s:r0_c0"
+      ]
+    },
+    {
+      "slot_id": "counter_display_right",
+      "layer": "l3_occlusion",
+      "x": 845,
+      "y": 724,
+      "scale": 0.78,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.9,
+      "pick_mode": "random_one",
+      "interaction_id": "open_shop_catalog",
+      "pool": [
+        "cell:counter_props_s:r0_c1",
+        "cell:counter_props_s:r0_c2",
+        "cell:counter_props_s:r0_c3",
+        "cell:counter_props_s:r1_c0",
+        "cell:counter_props_s:r1_c1",
+        "cell:counter_props_s:r1_c2",
+        "cell:counter_props_s:r1_c3",
+        "cell:counter_props_s:r2_c0",
+        "cell:counter_props_s:r2_c1",
+        "cell:counter_props_s:r2_c2"
+      ]
+    },
+    {
+      "slot_id": "counter_drink",
+      "layer": "l3_occlusion",
+      "x": 638,
+      "y": 724,
+      "scale": 0.72,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.85,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_counter_drink",
+      "pool": [
+        "clip:coffee",
+        "clip:cola",
+        "clip:water",
+        "clip:orange_soda"
+      ]
+    },
+    {
+      "slot_id": "counter_small_prop_left",
+      "layer": "l3_occlusion",
+      "x": 725,
+      "y": 724,
+      "scale": 0.74,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.9,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_counter_item",
+      "pool": [
+        "cell:counter_small_props:r0_c0",
+        "cell:counter_small_props:r0_c1",
+        "cell:counter_small_props:r0_c2",
+        "cell:counter_small_props:r0_c3",
+        "cell:counter_small_props:r0_c4",
+        "cell:counter_small_props:r1_c0",
+        "cell:counter_small_props:r1_c1",
+        "cell:counter_small_props:r1_c2",
+        "cell:counter_small_props:r1_c3",
+        "cell:counter_small_props:r1_c4"
+      ]
+    },
+    {
+      "slot_id": "counter_small_prop_right",
+      "layer": "l3_occlusion",
+      "x": 786,
+      "y": 724,
+      "scale": 0.74,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.75,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_counter_item",
+      "pool": [
+        "cell:counter_small_props:r2_c0",
+        "cell:counter_small_props:r2_c1",
+        "cell:counter_small_props:r2_c2",
+        "cell:counter_small_props:r2_c3",
+        "cell:counter_small_props:r2_c4",
+        "cell:counter_small_props:r3_c0",
+        "cell:counter_small_props:r3_c1",
+        "cell:counter_small_props:r3_c2",
+        "cell:counter_small_props:r3_c3",
+        "cell:counter_small_props:r3_c4"
+      ]
+    },
+    {
+      "slot_id": "cat_spot_window_floor",
+      "layer": "l2_dynamic",
+      "x": 1365,
+      "y": 896,
+      "scale": 0.85,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "pet_shop_cat",
+      "state_chain": [
+        "clip:cat_sleep",
+        "clip:cat_wake_greet",
+        "clip:cat_groom_settle"
+      ],
+      "pool": [
+        "clip:cat_sleep",
+        "clip:cat_wake_greet",
+        "clip:cat_groom_settle"
+      ]
+    },
+    {
+      "slot_id": "shop_glass_door",
+      "layer": "l3_occlusion",
+      "x": 1662,
+      "y": 856,
+      "scale": 1.0,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "exit_growshop_to_street",
+      "pool": [
+        "clip:glass_door",
+        "cell:door_states_bell:r0_c0",
+        "cell:door_states_bell:r0_c1"
+      ]
+    },
+    {
+      "slot_id": "door_frame_person_sensor",
+      "layer": "l3_occlusion",
+      "x": 1662,
+      "y": 408,
+      "scale": 0.72,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "trigger_door_sensor",
+      "pool": [
+        "clip:door_sensor"
+      ]
+    },
+    {
+      "slot_id": "wall_security_camera",
+      "layer": "l3_occlusion",
+      "x": 1795,
+      "y": 248,
+      "scale": 0.76,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "inspect_security_camera",
+      "pool": [
+        "clip:security_cam"
+      ]
+    }
+  ]
+}
