@@ -10,7 +10,6 @@ import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Player movement input strategy.
 /// A world interaction target that runs its callback only after arrival.
 final class WalkerHotspot {
   /// Creates an interactive world target.
@@ -128,7 +127,6 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
   VoidCallback? _pendingAction;
   GameplayInteraction? _pendingInteraction;
   Widget? _speechBubble;
-  bool _facingLeft = false;
   int _walkStepCount = 1;
   int _lastFootstepIndex = -1;
   String _currentAction = 'idle';
@@ -209,7 +207,6 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     } else {
       _currentAction = 'idle';
     }
-    }
     action?.call();
   }
 
@@ -233,7 +230,6 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     _yawDegrees = direction.distanceSquared == 0
         ? _yawDegrees
         : math.atan2(direction.dx, direction.dy) * 180 / math.pi;
-    _facingLeft = direction.dx < 0;
     _speechBubble = speechBubble;
     final fraction = (distance / math.sqrt(2)).clamp(0.12, 1.0);
     final milliseconds = (widget.walkDuration.inMilliseconds * fraction)
