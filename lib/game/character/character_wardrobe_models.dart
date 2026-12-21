@@ -72,7 +72,7 @@ class UnlockRequirement {
   /// Localized price label shown by the wardrobe UI.
   final String? displayPriceLabel;
 
-  /// Serializes the appearance to JSON-compatible values.
+  /// Serializes this requirement to JSON-compatible values.
   Map<String, Object?> toJson() => {
     'type': type.name,
     'requiredCourseOrSkillId': requiredCourseOrSkillId,
@@ -80,6 +80,7 @@ class UnlockRequirement {
     'displayPriceLabel': displayPriceLabel,
   };
 
+  /// Restores an unlock requirement from JSON-compatible values.
   factory UnlockRequirement.fromJson(Map<String, Object?> json) =>
       UnlockRequirement(
         type: UnlockType.values.byName(json['type']! as String),
@@ -146,6 +147,7 @@ class CharacterAppearanceProfile {
     chestBadgeId: clearChestBadge ? null : chestBadgeId ?? this.chestBadgeId,
   );
 
+  /// Serializes this appearance to JSON-compatible values.
   Map<String, Object?> toJson() => {
     'bodyType': bodyType.name,
     'selectedItemIds': {
@@ -304,7 +306,6 @@ class WardrobeEntitlement {
   final Set<String> completedUnitIds;
   /// Completed Academy stage identifiers.
   final Set<String> completedStageIds;
-  /// Completed course identifiers.
   /// Completed course identifiers validated against the course mapping.
   final Set<String> completedCourseIds;
   /// Known unit and stage identifiers loaded from the skill-tree asset.
