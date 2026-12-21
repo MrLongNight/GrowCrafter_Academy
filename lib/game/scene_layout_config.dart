@@ -639,7 +639,11 @@ final class SceneLayoutSlot {
   final List<String> stateChain;
 
   /// Maximum authored reference-pixel width for this slot's sprite.
-  double get maxSpriteWidth {
+  double maxSpriteWidthFor(String reference) {
+    if (reference == 'clip:dwc_bucket' ||
+        reference == 'clip:clip_fan' ||
+        reference == 'clip:climate_controller' ||
+        reference == 'clip:humidifier') return 145;
     if (slotId.startsWith('shelf_')) return 145;
     if (slotId == 'corner_left_demo_tent') return 340;
     if (slotId == 'shopkeeper_behind_counter') return 210;
@@ -656,7 +660,11 @@ final class SceneLayoutSlot {
   }
 
   /// Maximum authored reference-pixel height for this slot's sprite.
-  double get maxSpriteHeight {
+  double maxSpriteHeightFor(String reference) {
+    if (reference == 'clip:dwc_bucket' ||
+        reference == 'clip:clip_fan' ||
+        reference == 'clip:climate_controller' ||
+        reference == 'clip:humidifier') return 90;
     if (slotId.startsWith('shelf_')) return 90;
     if (slotId == 'corner_left_demo_tent') return 560;
     if (slotId == 'shopkeeper_behind_counter') return 270;
