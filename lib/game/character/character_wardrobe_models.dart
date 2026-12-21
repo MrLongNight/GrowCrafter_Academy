@@ -3,7 +3,9 @@ import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 
 /// Player movement input strategy.
-enum PlayerControlMode { clickToActionOnly, hybridTap, floatingJoystick }\n\n/// Body silhouette used by the modular wardrobe.
+enum PlayerControlMode { clickToActionOnly, hybridTap, floatingJoystick }
+
+/// Body silhouette used by the modular wardrobe.
 enum CharacterBodyType {
   /// Masculine base silhouette.
   male,
