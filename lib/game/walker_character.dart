@@ -2,10 +2,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/animation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:growcrafter_academy/game/c01_animation.dart';
-import 'package:growcrafter_academy/game/c01_character_sprite.dart';
+import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
+import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// Player movement input strategy.
+enum PlayerControlMode { clickToActionOnly, hybridTap, floatingJoystick }
 
 /// A world interaction target that runs its callback only after arrival.
 final class WalkerHotspot {
@@ -56,6 +59,8 @@ class WalkerCharacter extends StatefulWidget {
     ],
     this.initialPosition = const Offset(0.5, 0.88),
     this.characterSprite,
+    this.appearance = const CharacterAppearanceProfile(),
+    this.controlMode = PlayerControlMode.hybridTap,
     this.foreground,
     this.foregroundBuilder,
     this.characterLabel,
@@ -80,6 +85,12 @@ class WalkerCharacter extends StatefulWidget {
 
   /// Optional approved player sprite from the runtime asset manifest.
   final Widget? characterSprite;
+
+  /// Modular character wardrobe selection.
+  final CharacterAppearanceProfile appearance;
+
+  /// Input mode; defaults to the established hybrid tap interaction.
+  final PlayerControlMode controlMode;
 
   /// Optional L3 scene foreground painted above the player sprite.
   final Widget? foreground;
@@ -119,9 +130,8 @@ class _WalkerCharacterState extends State<WalkerCharacter>
   bool _facingLeft = false;
   int _walkStepCount = 1;
   int _lastFootstepIndex = -1;
-  // Accepted hotspot events route character actions through the CHAR-01 API.
-  final GlobalKey<C01CharacterSpriteState> _characterKey =
-      GlobalKey<C01CharacterSpriteState>();
+  String _currentAction = 'idle';
+  double _yawDegrees = 0;
 
   @override
   void initState() {
@@ -181,17 +191,10 @@ class _WalkerCharacterState extends State<WalkerCharacter>
         widget.onInteractionBlocked?.call(interaction);
         return;
       }
-      final actionId = interaction.characterAnimationActionId;
-      if (actionId != null) {
-        _characterKey.currentState?.playAction(
-          actionId,
-          context: C01ActionContext(
-            sceneId: interaction.sceneId,
-            targetId: interaction.targetId,
-            objectId: interaction.targetId,
-          ),
-        );
-      }
+      _currentAction = interaction.characterAnimationActionId ?? 'inspect';
+    } else {
+      _currentAction = 'idle';
+    }
     }
     action?.call();
   }
@@ -212,7 +215,11 @@ class _WalkerCharacterState extends State<WalkerCharacter>
     _lastFootstepIndex = -1;
     _pendingAction = onArrive;
     _pendingInteraction = interaction;
-    _facingLeft = target.dx < start.dx;
+    final direction = target - start;
+    _yawDegrees = direction.distanceSquared == 0
+        ? _yawDegrees
+        : math.atan2(direction.dx, direction.dy) * 180 / math.pi;
+    _facingLeft = direction.dx < 0;
     _speechBubble = speechBubble;
     final fraction = (distance / math.sqrt(2)).clamp(0.12, 1.0);
     final milliseconds = (widget.walkDuration.inMilliseconds * fraction)
@@ -225,6 +232,7 @@ class _WalkerCharacterState extends State<WalkerCharacter>
   }
 
   void _onFloorTap(TapUpDetails details, double width, double height) {
+    if (widget.controlMode == PlayerControlMode.clickToActionOnly) return;
     final destination = Offset(
       (details.localPosition.dx / width).clamp(0.0, 1.0).toDouble(),
       (details.localPosition.dy / height).clamp(0.0, 1.0).toDouble(),
@@ -321,12 +329,8 @@ class _WalkerCharacterState extends State<WalkerCharacter>
           final characterWidth = characterHeight * 0.342;
           final left = position.dx * width - characterWidth / 2;
           final top = position.dy * height - characterHeight;
-          // One six-frame loop takes 750 ms at the specified 8 FPS.
           final walkPhase = _controller.isAnimating
-              ? _controller.value *
-                    (_controller.duration!.inMicroseconds / 750000) *
-                    math.pi *
-                    2
+              ? _controller.value * math.pi * 2
               : 0.0;
           return Stack(
             key: const Key('walker-character-stack'),
@@ -353,15 +357,14 @@ class _WalkerCharacterState extends State<WalkerCharacter>
                     label: widget.characterLabel,
                     child: Transform.scale(
                       scaleX: _facingLeft ? -1 : 1,
-                      child:
-                          widget.characterSprite ??
-                          KeyedSubtree(
-                            key: const Key('c01-walker-character'),
-                            child: C01CharacterSprite(
-                              key: _characterKey,
-                              walkPhase: walkPhase,
-                              walking: _controller.isAnimating,
-                            ),
+                      child: widget.characterSprite ??
+                          Modular3DCharacterSprite(
+                            appearance: widget.appearance,
+                            animationActionId: _controller.isAnimating
+                                ? 'walk'
+                                : _currentAction,
+                            yawDegrees: _yawDegrees,
+                            animationPhase: walkPhase,
                           ),
                     ),
                   ),
