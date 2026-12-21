@@ -856,4 +856,3 @@ final class _MissingAssetBundle extends CachingAssetBundle {
     throw FlutterError('Missing test asset: ' + key);
   }
 }
-Formatted 1 file (1 changed) in 0.03 seconds.
