@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/animation.dart';
 import 'package:flutter/gestures.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
 import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
@@ -44,7 +45,7 @@ final class WalkerHotspot {
 }
 
 /// Animated tap-to-walk character and deferred scene-interaction layer.
-class WalkerCharacter extends StatefulWidget {
+class WalkerCharacter extends ConsumerStatefulWidget {
   /// Creates a tap-to-walk scene.
   const WalkerCharacter({
     required this.child,
@@ -57,8 +58,8 @@ class WalkerCharacter extends StatefulWidget {
     ],
     this.initialPosition = const Offset(0.5, 0.88),
     this.characterSprite,
-    this.appearance = const CharacterAppearanceProfile(),
-    this.controlMode = PlayerControlMode.hybridTap,
+    this.appearance,
+    this.controlMode,
     this.foreground,
     this.foregroundBuilder,
     this.characterLabel,
@@ -85,10 +86,10 @@ class WalkerCharacter extends StatefulWidget {
   final Widget? characterSprite;
 
   /// Modular character wardrobe selection.
-  final CharacterAppearanceProfile appearance;
+  final CharacterAppearanceProfile? appearance;
 
   /// Input mode; defaults to the established hybrid tap interaction.
-  final PlayerControlMode controlMode;
+  final PlayerControlMode? controlMode;
 
   /// Optional L3 scene foreground painted above the player sprite.
   final Widget? foreground;
@@ -113,10 +114,10 @@ class WalkerCharacter extends StatefulWidget {
   final Duration walkDuration;
 
   @override
-  State<WalkerCharacter> createState() => _WalkerCharacterState();
+  ConsumerState<WalkerCharacter> createState() => _WalkerCharacterState();
 }
 
-class _WalkerCharacterState extends State<WalkerCharacter>
+class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late Offset _position;
@@ -130,6 +131,9 @@ class _WalkerCharacterState extends State<WalkerCharacter>
   int _lastFootstepIndex = -1;
   String _currentAction = 'idle';
   double _yawDegrees = 0;
+  PlayerControlMode _activeControlMode = PlayerControlMode.hybridTap;
+  Offset? _joystickCenter;
+  Offset _joystickDelta = Offset.zero;
 
   @override
   void initState() {
@@ -230,7 +234,7 @@ class _WalkerCharacterState extends State<WalkerCharacter>
   }
 
   void _onFloorTap(TapUpDetails details, double width, double height) {
-    if (widget.controlMode == PlayerControlMode.clickToActionOnly) return;
+    if (_activeControlMode == PlayerControlMode.clickToActionOnly) return;
     final destination = Offset(
       (details.localPosition.dx / width).clamp(0.0, 1.0).toDouble(),
       (details.localPosition.dy / height).clamp(0.0, 1.0).toDouble(),
@@ -309,6 +313,7 @@ class _WalkerCharacterState extends State<WalkerCharacter>
     builder: (context, constraints) {
       final width = constraints.maxWidth;
       final height = constraints.maxHeight;
+      _activeControlMode = widget.controlMode ?? ref.watch(playerControlModeProvider);
       if (!width.isFinite || !height.isFinite || width <= 0 || height <= 0) {
         return widget.child;
       }
@@ -339,6 +344,43 @@ class _WalkerCharacterState extends State<WalkerCharacter>
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTapUp: (details) => _onFloorTap(details, width, height),
+                  onPanStart: _activeControlMode == PlayerControlMode.floatingJoystick
+                      ? (details) {
+                          setState(() {
+                            _joystickCenter = details.localPosition;
+                            _joystickDelta = Offset.zero;
+                            _currentAction = 'walk';
+                          });
+                        }
+                      : null,
+                  onPanUpdate: _activeControlMode == PlayerControlMode.floatingJoystick
+                      ? (details) {
+                          final delta = details.delta;
+                          final next = _clampToWalkable(Offset(
+                            _position.dx + delta.dx / width,
+                            _position.dy + delta.dy / height,
+                          ));
+                          setState(() {
+                            _position = next;
+                            _walkStart = next;
+                            _walkEnd = next;
+                            _joystickDelta = Offset(
+                              (_joystickDelta.dx + delta.dx).clamp(-28.0, 28.0),
+                              (_joystickDelta.dy + delta.dy).clamp(-28.0, 28.0),
+                            );
+                            if (delta.distanceSquared > 0) {
+                              _yawDegrees = math.atan2(delta.dx, delta.dy) * 180 / math.pi;
+                            }
+                          });
+                        }
+                      : null,
+                  onPanEnd: _activeControlMode == PlayerControlMode.floatingJoystick
+                      ? (_) => setState(() {
+                          _joystickCenter = null;
+                          _joystickDelta = Offset.zero;
+                          _currentAction = 'idle';
+                        })
+                      : null,
                 ),
               ),
               for (final hotspot in widget.hotspots)
@@ -357,7 +399,7 @@ class _WalkerCharacterState extends State<WalkerCharacter>
                       scaleX: _facingLeft ? -1 : 1,
                       child: widget.characterSprite ??
                           Modular3DCharacterSprite(
-                            appearance: widget.appearance,
+                            appearance: widget.appearance ?? ref.watch(characterAppearanceProvider),
                             animationActionId: _controller.isAnimating
                                 ? 'walk'
                                 : _currentAction,
@@ -372,6 +414,37 @@ class _WalkerCharacterState extends State<WalkerCharacter>
                 Positioned.fill(
                   key: const Key('walker-foreground-layer'),
                   child: IgnorePointer(child: foreground),
+                ),
+              if (_joystickCenter case final center?)
+                Positioned(
+                  left: (center.dx - 36).clamp(0.0, math.max(0.0, width - 72)),
+                  top: (center.dy - 36).clamp(0.0, math.max(0.0, height - 72)),
+                  width: 72,
+                  height: 72,
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: const Color(0x553B342D),
+                        shape: BoxShape.circle,
+                        border: Border.all(color: const Color(0xFFD8B77A), width: 2),
+                      ),
+                      child: Align(
+                        alignment: Alignment(
+                          (_joystickDelta.dx / 36).clamp(-1.0, 1.0),
+                          (_joystickDelta.dy / 36).clamp(-1.0, 1.0),
+                        ),
+                        child: Container(
+                          width: 27,
+                          height: 27,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFE1B95B),
+                            shape: BoxShape.circle,
+                            border: Border.all(color: const Color(0xFF2C221E), width: 2),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               if (_speechBubble != null)
                 Positioned(
