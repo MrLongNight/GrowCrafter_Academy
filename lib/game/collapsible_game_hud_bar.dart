@@ -57,7 +57,10 @@ class CollapsibleGameHudBar extends ConsumerWidget {
             ],
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            padding: EdgeInsets.symmetric(
+              horizontal: collapsed ? 4 : 8,
+              vertical: collapsed ? 4 : 3,
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
