@@ -69,7 +69,7 @@ permissions:
 # Only the newest quality run for a ref is useful; superseded runs stop immediately.
 concurrency:
   group: quality-checks-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   quality:
