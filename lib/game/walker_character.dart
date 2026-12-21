@@ -10,6 +10,18 @@ import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Converts a normalized movement vector to the scene's character yaw.
+double yawDegreesForWalkVector(Offset direction) =>
+    direction.distanceSquared == 0
+        ? 0
+        : math.atan2(direction.dx, direction.dy) * 180 / math.pi;
+
+/// Selects the visible character action for the current movement state.
+String characterAnimationActionFor({
+  required bool walking,
+  required String idleAction,
+}) => walking ? 'walk' : idleAction;
+
 /// A world interaction target that runs its callback only after arrival.
 final class WalkerHotspot {
   /// Creates an interactive world target.
@@ -229,7 +241,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     final direction = target - start;
     _yawDegrees = direction.distanceSquared == 0
         ? _yawDegrees
-        : math.atan2(direction.dx, direction.dy) * 180 / math.pi;
+        : yawDegreesForWalkVector(direction);
     _speechBubble = speechBubble;
     final fraction = (distance / math.sqrt(2)).clamp(0.12, 1.0);
     final milliseconds = (widget.walkDuration.inMilliseconds * fraction)
@@ -421,9 +433,10 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                             ),
                             Modular3DCharacterSprite(
                               appearance: appearance,
-                              animationActionId: _controller.isAnimating
-                                  ? 'walk'
-                                  : _currentAction,
+                              animationActionId: characterAnimationActionFor(
+                                walking: _controller.isAnimating,
+                                idleAction: _currentAction,
+                              ),
                               yawDegrees: _yawDegrees,
                               animationPhase: walkPhase,
                             ),
@@ -445,6 +458,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                   top: (center.dy - 36).clamp(0.0, math.max(0.0, height - 72)).toDouble(),
                   width: 72,
                   height: 72,
+                  key: const Key('walker-floating-joystick'),
                   child: IgnorePointer(
                     child: DecoratedBox(
                       decoration: BoxDecoration(
