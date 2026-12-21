@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/rendering.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/scene_layout_config.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
@@ -1324,7 +1323,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
     final entry = _file(fileName);
     if (entry == null) return null;
     return Positioned.fill(
-      child: _ScreenBlendLayer(
+      child: ScreenLightOverlay(
         child: ExcludeSemantics(
           child: Image.asset(
             entry.file,
@@ -1441,7 +1440,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       ),
     );
     final Widget blendedImage = layout.fxBlendMode == 'screen'
-        ? _ScreenBlendLayer(child: image)
+        ? ScreenLightOverlay(child: image)
         : image;
     return Positioned.fill(
       child: Opacity(opacity: preset.opacity, child: blendedImage),
@@ -1638,24 +1637,28 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
   }
 }
 
-/// Applies a screen blend to black-backed FX overlays.
-class _ScreenBlendLayer extends SingleChildRenderObjectWidget {
-  const _ScreenBlendLayer({required super.child});
+/// Converts opaque black-backed scene light into transparent pixels.
+///
+/// RGB is preserved while alpha is derived from Rec. 709 luminance. Thus an
+/// exact black pixel receives zero alpha and coloured light remains coloured.
+class ScreenLightOverlay extends StatelessWidget {
+  const ScreenLightOverlay({required this.child, super.key});
+
+  /// Image or image composition that contains the black-backed light pass.
+  final Widget child;
+
+  static const ColorFilter _luminanceToAlpha = ColorFilter.matrix(
+    <double>[
+      1, 0, 0, 0, 0,
+      0, 1, 0, 0, 0,
+      0, 0, 1, 0, 0,
+      0.2126, 0.7152, 0.0722, 0, 0,
+    ],
+  );
 
   @override
-  RenderObject createRenderObject(BuildContext context) =>
-      _RenderScreenBlendLayer();
-}
-
-class _RenderScreenBlendLayer extends RenderProxyBox {
-  @override
-  void paint(PaintingContext context, Offset offset) {
-    if (child == null) return;
-    context.canvas.saveLayer(
-      offset & size,
-      Paint()..blendMode = BlendMode.screen,
-    );
-    super.paint(context, offset);
-    context.canvas.restore();
-  }
+  Widget build(BuildContext context) => ColorFiltered(
+    colorFilter: _luminanceToAlpha,
+    child: child,
+  );
 }

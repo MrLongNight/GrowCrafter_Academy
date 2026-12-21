@@ -1,7 +1,6 @@
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/branding/academy_brand_logo.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
-import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Skippable, code-drawn startup animation with reduced-motion support.
@@ -83,7 +82,7 @@ class _IntroScreenState extends State<IntroScreen>
     );
 
     return Scaffold(
-      backgroundColor: AcademyTheme.wallBeige,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: Stack(
           children: [
@@ -107,7 +106,7 @@ class _IntroScreenState extends State<IntroScreen>
                         l10n.menu_subtitle,
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(color: AcademyTheme.outline),
+                            ?.copyWith(color: Theme.of(context).colorScheme.onSurface),
                       ),
                       const SizedBox(height: 36),
                       SizedBox(
@@ -116,7 +115,7 @@ class _IntroScreenState extends State<IntroScreen>
                           value: animation.value,
                           minHeight: 3,
                           color: colors.primary,
-                          backgroundColor: AcademyTheme.outline.withValues(
+                          backgroundColor: Theme.of(context).colorScheme.onSurface.withValues(
                             alpha: 0.18,
                           ),
                         ),

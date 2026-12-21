@@ -377,6 +377,13 @@ void main() {
       (rain.image as AssetImage).assetName,
       contains('window_rain_streaks_full.webp'),
     );
+    expect(
+      find.ancestor(
+        of: find.byKey(const Key('s01-l4-window-weather-light')),
+        matching: find.byType(ColorFiltered),
+      ),
+      findsOneWidget,
+    );
 
     await pumpForeground(weather: GrowshopSceneWeather.snow);
     final snow = tester.widget<Image>(
@@ -428,6 +435,40 @@ void main() {
     expect(
       (flareVariant.image as AssetImage).assetName,
       contains('tent_magenta_flare_b_full.webp'),
+    );
+    expect(
+      find.ancestor(
+        of: find.byKey(const Key('s01-l4-ceiling-light')),
+        matching: find.byType(ColorFiltered),
+      ),
+      findsOneWidget,
+    );
+
+    final layout = await SceneLayoutConfig.loadFromBundle(
+      SceneLayoutConfig.assetPath,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 1280,
+          height: 720,
+          child: GrowshopSceneForeground(
+            registry: registry,
+            hourOfDay: 12,
+            animate: false,
+            layoutConfig: layout,
+            variationSeed: 17,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(
+      find.ancestor(
+        of: find.byKey(const Key('s01-l4-ceiling-light')),
+        matching: find.byType(ColorFiltered),
+      ),
+      findsOneWidget,
     );
     expect(tester.takeException(), isNull);
   });

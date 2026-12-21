@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
-import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 
 /// First-run age confirmation. It stores no birth date or age value.
@@ -21,7 +20,7 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
     final colors = Theme.of(context).colorScheme;
     if (_declined) {
       return Scaffold(
-        backgroundColor: AcademyTheme.wallBeige,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -64,7 +63,7 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
     }
 
     return Scaffold(
-      backgroundColor: AcademyTheme.wallBeige,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(

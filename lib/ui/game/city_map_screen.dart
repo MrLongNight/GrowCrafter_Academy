@@ -55,7 +55,7 @@ final class CityMapScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFFF2D9B3),
+    backgroundColor: Theme.of(context).scaffoldBackgroundColor,
     body: SafeArea(
       child: LayoutBuilder(
         builder: (context, _) {
@@ -63,9 +63,16 @@ final class CityMapScreen extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               Center(
-                child: AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: LayoutBuilder(
+                child: InteractiveViewer(
+                  key: const Key('city-map-interactive-viewer'),
+                  constrained: true,
+                  minScale: 1,
+                  maxScale: 2.25,
+                  boundaryMargin: EdgeInsets.zero,
+                  clipBehavior: Clip.hardEdge,
+                  child: AspectRatio(
+                    aspectRatio: 16 / 9,
+                    child: LayoutBuilder(
                     builder: (context, mapConstraints) => Stack(
                       fit: StackFit.expand,
                       children: [
@@ -74,9 +81,9 @@ final class CityMapScreen extends StatelessWidget {
                           key: const Key('city-map-artwork'),
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) =>
-                              const ColoredBox(
-                                color: Color(0xFFE6C9A4),
-                                child: Center(
+                              ColoredBox(
+                                color: Theme.of(context).colorScheme.surface,
+                                child: const Center(
                                   child: Icon(Icons.map_outlined, size: 72),
                                 ),
                               ),
@@ -153,7 +160,7 @@ final class CityMapScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Material(
-                      color: const Color(0xFFF2D9B3).withValues(alpha: .94),
+                      color: Theme.of(context).colorScheme.surface.withValues(alpha: .90),
                       borderRadius: BorderRadius.circular(14),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -179,7 +186,7 @@ final class CityMapScreen extends StatelessWidget {
                       ),
                     ),
                     Material(
-                      color: const Color(0xFFF2D9B3).withValues(alpha: .94),
+                      color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.90),
                       borderRadius: BorderRadius.circular(14),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -246,6 +253,8 @@ final class CityMapScreen extends StatelessWidget {
     required IconData icon,
     String? disabledReason,
   }) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final label = sceneLabels[scene] ?? scene.folderName;
     final enabled = disabledReason == null;
     final semanticLabel = enabled ? label : '$label. $disabledReason';
@@ -253,10 +262,19 @@ final class CityMapScreen extends StatelessWidget {
         (currentScene == scene ||
             (scene == SceneId.s03Wohnzimmer &&
                 currentScene == SceneId.s04SchlafzimmerGrowzelt));
+    final markerColor = selected
+        ? scheme.primary
+        : enabled
+        ? scheme.surface.withValues(alpha: 0.90)
+        : scheme.surface.withValues(alpha: 0.58);
+    final foregroundColor = selected ? scheme.onPrimary : scheme.onSurface;
     return Positioned(
       left: left,
       top: top,
       child: Tooltip(
+        triggerMode: enabled
+            ? TooltipTriggerMode.longPress
+            : TooltipTriggerMode.tap,
         message: semanticLabel,
         child: Semantics(
           button: true,
@@ -264,48 +282,57 @@ final class CityMapScreen extends StatelessWidget {
           selected: selected,
           label: semanticLabel,
           child: Material(
-            color: selected
-                ? const Color(0xFF5FAE4B)
-                : enabled
-                ? const Color(0xFFFFF5E1)
-                : const Color(0xFFD8C9B7),
-            elevation: 5,
-            borderRadius: BorderRadius.circular(12),
+            color: markerColor,
+            elevation: selected ? 3 : 1,
+            borderRadius: BorderRadius.circular(18),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+              side: BorderSide(
+                color: scheme.outline.withValues(alpha: enabled ? 1 : 0.48),
+                width: 1.5,
+              ),
+            ),
             child: InkWell(
               key: Key('city-map-destination-${scene.name}'),
               onTap: enabled ? () => onSelect(scene) : null,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(18),
               child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  minWidth: 52,
-                  minHeight: 52,
-                  maxWidth: 142,
+                constraints: BoxConstraints(
+                  minWidth: enabled ? 58 : 34,
+                  minHeight: enabled ? 36 : 34,
+                  maxWidth: enabled ? 122 : 36,
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 8,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: enabled ? 7 : 5,
+                    vertical: 5,
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
                         enabled ? icon : Icons.lock_outline,
-                        color: const Color(0xFF3B2A20),
-                      ),
-                      const SizedBox(width: 6),
-                      Flexible(
-                        child: Text(
-                          label,
-                          maxLines: 2,
-                          softWrap: true,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Color(0xFF3B2A20),
-                            fontWeight: FontWeight.w700,
-                          ),
+                        size: 17,
+                        color: foregroundColor.withValues(
+                          alpha: enabled ? 1 : 0.72,
                         ),
                       ),
+                      if (enabled) ...[
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(
+                            label,
+                            maxLines: 1,
+                            softWrap: false,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: foregroundColor,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),

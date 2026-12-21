@@ -32,6 +32,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('city-map-artwork')), findsOneWidget);
+    expect(find.byType(InteractiveViewer), findsOneWidget);
     expect(
       find.byKey(const Key('city-map-destination-s03Wohnzimmer')),
       findsOneWidget,

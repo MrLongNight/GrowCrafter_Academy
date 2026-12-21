@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/app_lifecycle_service.dart';
+import 'package:growcrafter_academy/app/app_theme_preference_provider.dart';
 import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/foreground_ticker.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
@@ -172,6 +173,13 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    final currentThemePreference =
+        ref.read(gameSessionProvider)?.settings.themePreference;
+    if (currentThemePreference != null) {
+      ref.read(appThemePreferenceProvider.notifier).setPreference(
+        currentThemePreference,
+      );
+    }
     WidgetsBinding.instance.addObserver(this);
     unawaited(AppOrientationController().lockLandscapeFullscreen());
     unawaited(_loadWorldAssets());
@@ -280,6 +288,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     }
     final loadedState = session.currentState;
     if (loadedState != null) {
+      ref.read(appThemePreferenceProvider.notifier).setPreference(
+        loadedState.settings.themePreference,
+      );
       if (_hasPendingLocalePreference ||
           _hasPendingExamPreference ||
           _hasPendingTimeFactorPreference) {
@@ -507,6 +518,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         ..currentState = restored;
       await session.saveImmediately(restored);
       _selectedLocale.value = Locale(restored.settings.language);
+      ref.read(appThemePreferenceProvider.notifier).setPreference(
+        restored.settings.themePreference,
+      );
       _examsEnabled.value = restored.settings.examsEnabled;
       _timeFactor.value = restored.time.permanentFactor;
       _applyAudioReminderSettings(restored.settings);
@@ -700,6 +714,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     ),
     _AppRoute.settings => SettingsScreen(
       selectedLocale: _selectedLocale,
+      themePreference: ref.watch(appThemePreferenceProvider),
+      onThemePreferenceChanged: _updateThemePreference,
       examsEnabled: _examsEnabled,
       timeFactor: _timeFactor,
       onTimeFactorChanged: _updateTimeFactor,
@@ -735,6 +751,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       builder: (routeContext) => DmiGrowshopScreen(
         initialTab: 1,
         onBack: () => Navigator.of(routeContext).pop(),
+        onOpenMap: () => _pushRoute(_AppRoute.cityMap),
+        onOpenGrowLink: () => _pushRoute(_AppRoute.growLink),
+        onOpenSettings: _openSettings,
         onOpenSeedshop: () => _pushRoute(_AppRoute.seedshop),
         onPlayAudio: _playAudioCue,
       ),
@@ -746,6 +765,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     _AppRoute.shop => Builder(
       builder: (routeContext) => DmiGrowshopScreen(
         onBack: () => Navigator.of(routeContext).pop(),
+        onOpenMap: () => _pushRoute(_AppRoute.cityMap),
+        onOpenGrowLink: () => _pushRoute(_AppRoute.growLink),
+        onOpenSettings: _openSettings,
         onOpenSeedshop: () => _pushRoute(_AppRoute.seedshop),
         onPlayAudio: _playAudioCue,
       ),
@@ -849,9 +871,13 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           musicVolume: previous.settings.musicVolume,
           sfxVolume: previous.settings.sfxVolume,
           remindersEnabled: previous.settings.remindersEnabled,
+          themePreference: previous.settings.themePreference,
         ),
       );
     }
+    ref.read(appThemePreferenceProvider.notifier).setPreference(
+      next.settings.themePreference,
+    );
     _examsEnabled.value = next.settings.examsEnabled;
     _remindersEnabled.value = next.settings.remindersEnabled;
     _reminderIntervalHours.value = next.settings.reminderIntervalHours;
@@ -958,6 +984,11 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     if (_remindersEnabled.value) {
       unawaited(_refreshReminder(nextSettings));
     }
+  }
+
+  void _updateThemePreference(AppThemePreference preference) {
+    ref.read(appThemePreferenceProvider.notifier).setPreference(preference);
+    _patchSettings((settings) => settings.copyWith(themePreference: preference));
   }
 
   void _updateExamsEnabled(bool enabled) {
@@ -1175,6 +1206,12 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    final themePreference = ref.watch(appThemePreferenceProvider);
+    final themeMode = switch (themePreference) {
+      AppThemePreference.system => ThemeMode.system,
+      AppThemePreference.light => ThemeMode.light,
+      AppThemePreference.dark => ThemeMode.dark,
+    };
     return ValueListenableBuilder<Locale?>(
       valueListenable: _selectedLocale,
       builder: (context, locale, _) {
@@ -1189,6 +1226,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           supportedLocales: AppLocalizations.supportedLocales,
           localeResolutionCallback: _resolveLocale,
           theme: AcademyTheme.light(),
+          darkTheme: AcademyTheme.dark(),
+          themeMode: themeMode,
           home: NavigatorPopHandler(
             enabled: _routes.isNotEmpty,
             onPop: () => _navigatorKey.currentState?.pop(),

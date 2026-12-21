@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
+import 'package:growcrafter_academy/core/state/game_state_models.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
-import 'package:growcrafter_academy/ui/settings/backup_dialog.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
-import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
+import 'package:growcrafter_academy/ui/settings/backup_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Settings screen with locale, simulation, backup, log export, and debug.
@@ -33,6 +33,8 @@ class SettingsScreen extends StatelessWidget {
     this.onRemindersEnabledChanged,
     this.reminderIntervalHours,
     this.onReminderIntervalHoursChanged,
+    this.themePreference = AppThemePreference.system,
+    this.onThemePreferenceChanged,
     super.key,
   });
 
@@ -59,6 +61,12 @@ class SettingsScreen extends StatelessWidget {
 
   /// Persists a changed reminder interval in hours.
   final ValueChanged<int>? onReminderIntervalHoursChanged;
+
+  /// Selected system/light/dark app appearance.
+  final AppThemePreference themePreference;
+
+  /// Updates the selected app appearance when provided.
+  final ValueChanged<AppThemePreference>? onThemePreferenceChanged;
 
   /// Current application locale; null means follow the device locale.
   final ValueListenable<Locale?> selectedLocale;
@@ -184,7 +192,7 @@ class SettingsScreen extends StatelessWidget {
       builder: (context, locale, _) {
         final l10n = AppLocalizations.of(context)!;
         return Scaffold(
-          backgroundColor: AcademyTheme.wallBeige,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: AppBar(title: Text(l10n.settings_screen_title)),
           body: SafeArea(
             child: Center(
@@ -220,6 +228,47 @@ class SettingsScreen extends StatelessWidget {
                           locale == const Locale('en'),
                           () => onLocaleChanged(const Locale('en')),
                         ),
+                        if (onThemePreferenceChanged != null) ...[
+                          const Divider(),
+                          ListTile(
+                            title: Text(
+                              locale?.languageCode == 'en'
+                                  ? 'App appearance'
+                                  : 'App-Design',
+                            ),
+                            trailing: DropdownButton<AppThemePreference>(
+                              key: const Key('settings-theme-preference'),
+                              value: themePreference,
+                              onChanged: (value) {
+                                if (value != null) {
+                                  onThemePreferenceChanged!(value);
+                                }
+                              },
+                              items: [
+                                DropdownMenuItem(
+                                  value: AppThemePreference.system,
+                                  child: const Text('System'),
+                                ),
+                                DropdownMenuItem(
+                                  value: AppThemePreference.light,
+                                  child: Text(
+                                    locale?.languageCode == 'en'
+                                        ? 'Light'
+                                        : 'Hell',
+                                  ),
+                                ),
+                                DropdownMenuItem(
+                                  value: AppThemePreference.dark,
+                                  child: Text(
+                                    locale?.languageCode == 'en'
+                                        ? 'Dark'
+                                        : 'Dunkel',
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                         const Divider(),
                         ValueListenableBuilder<SpeedFactor>(
                           valueListenable: timeFactor,

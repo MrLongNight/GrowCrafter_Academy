@@ -26,6 +26,9 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
   const new({
     required this.onBack,
     this.onOpenSeedshop,
+    this.onOpenMap,
+    this.onOpenGrowLink,
+    this.onOpenSettings,
     this.animateScene = true,
     this.initialTab = 0,
     this.onPlayAudio,
@@ -41,6 +44,15 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
 
   /// Optional shortcut into `S02_seedshop`.
   final VoidCallback? onOpenSeedshop;
+
+  /// Optional map shortcut in the floating scene HUD.
+  final VoidCallback? onOpenMap;
+
+  /// Optional GrowLink shortcut in the floating scene HUD.
+  final VoidCallback? onOpenGrowLink;
+
+  /// Optional settings shortcut in the floating scene HUD.
+  final VoidCallback? onOpenSettings;
 
   /// Enables periodic sprite animation inside the `S01_growshop` visual stage.
   final bool animateScene;
@@ -284,108 +296,257 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     final game = ref.watch(gameSessionProvider);
     return Scaffold(
-      appBar: widget.terminalMode
-          ? null
-          : AppBar(
-              leading: IconButton(
-                key: const Key('dmi-shop-back'),
-                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                onPressed: widget.onBack,
-                icon: const Icon(Icons.arrow_back),
-              ),
-              title: Text(
-                AppLocalizations.of(context)!.dmi_growshop_grow_shop_s01,
-              ),
-              actions: [
-                if (widget.onOpenSeedshop != null)
-                  TextButton.icon(
-                    key: const Key('dmi-shop-open-seedshop'),
-                    onPressed: widget.onOpenSeedshop,
-                    icon: const Icon(Icons.spa_outlined),
-                    label: Text(
-                      AppLocalizations.of(context)!.dmi_growshop_seed_shop,
-                    ),
-                  ),
-                if (game != null)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Center(
-                      child: Chip(
-                        avatar: const Icon(Icons.toll_outlined, size: 18),
-                        label: Text(
-                          l10n.academy_shell_coins(game.wallet.coins),
+      body: SafeArea(
+        child: game == null
+            ? const Center(child: CircularProgressIndicator())
+            : FutureBuilder<_DmiShopData>(
+                future: _dataFuture,
+                builder: (context, snapshot) {
+                  if (snapshot.hasError) {
+                    return Center(
+                      // l10n-ignore: diagnostic asset load error.
+                      child: Text('${snapshot.error}'),
+                    );
+                  }
+                  if (!snapshot.hasData) {
+                    if (widget.terminalMode) {
+                      return _buildTerminalLoadingDisplay(context);
+                    }
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  final data = snapshot.data!;
+                  if (widget.terminalMode) {
+                    return _buildTerminalDisplay(context, data, game);
+                  }
+                  return Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Positioned.fill(
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 220),
+                          switchInCurve: Curves.easeOutCubic,
+                          switchOutCurve: Curves.easeInCubic,
+                          child: KeyedSubtree(
+                            key: ValueKey<int>(_tabs.index),
+                            child: _tabs.index == 0
+                                ? _buildCatalogTab(context, data)
+                                : _buildInventoryTab(context, data, game),
+                          ),
                         ),
                       ),
-                    ),
+                      _buildShopHud(context, game),
+                    ],
+                  );
+                },
+              ),
+      ),
+    );
+  }
+
+  void _selectTab(int index) {
+    if (_tabs.index == index) return;
+    setState(() => _tabs.index = index);
+  }
+
+  Widget _buildShopHud(BuildContext context, GameState game) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final hour = ref.read(clockProvider).nowUtc().toLocal().hour;
+    final timeLabel = hour.toString().padLeft(2, '0') + ':00';
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Positioned(
+          top: 8,
+          left: 8,
+          child: _shopHudPill(
+            context,
+            child: Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 4,
+              runSpacing: 2,
+              children: [
+                IconButton(
+                  key: const Key('dmi-shop-back'),
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  onPressed: widget.onBack,
+                  icon: const Icon(Icons.arrow_back),
+                ),
+                if (widget.onOpenMap != null)
+                  IconButton(
+                    key: const Key('dmi-shop-map'),
+                    tooltip: l10n.world_hud_map,
+                    onPressed: widget.onOpenMap,
+                    icon: const Icon(Icons.map_outlined),
+                  ),
+                const SizedBox(width: 4),
+                Text(
+                  l10n.dmi_growshop_grow_shop_s01,
+                  style: theme.textTheme.labelLarge,
+                ),
+                const SizedBox(width: 10),
+                Icon(Icons.toll_outlined, size: 17, color: scheme.primary),
+                const SizedBox(width: 3),
+                Text(
+                  l10n.academy_shell_coins(game.wallet.coins),
+                  style: theme.textTheme.labelMedium,
+                ),
+                const SizedBox(width: 10),
+                Icon(Icons.schedule, size: 16, color: scheme.primary),
+                const SizedBox(width: 3),
+                Text(timeLabel, style: theme.textTheme.labelMedium),
+                if (widget.onOpenSeedshop != null)
+                  IconButton(
+                    key: const Key('dmi-shop-open-seedshop'),
+                    tooltip: l10n.dmi_growshop_door_go_to_seed_shop,
+                    onPressed: widget.onOpenSeedshop,
+                    icon: const Icon(Icons.spa_outlined),
                   ),
               ],
-              bottom: TabBar(
-                controller: _tabs,
-                tabs: [
-                  Tab(
-                    key: const Key('dmi-shop-catalog-tab'),
-                    icon: const Icon(Icons.storefront_outlined),
-                    text: AppLocalizations.of(context)!.dmi_growshop_catalogue,
-                  ),
-                  Tab(
-                    key: const Key('dmi-shop-inventory-tab'),
-                    icon: const Icon(Icons.inventory_2_outlined),
-                    text: AppLocalizations.of(context)!.dmi_growshop_inventory,
-                  ),
-                ],
-              ),
             ),
-      body: game == null
-          ? Center(
-              child: Text(
-                AppLocalizations.of(context)!.dmi_growshop_loading_savegame,
-              ),
-            )
-          : FutureBuilder<_DmiShopData>(
-              future: _dataFuture,
-              builder: (context, snapshot) {
-                if (snapshot.hasError) {
-                  return Center(
-                    // l10n-ignore: diagnostic asset load error
-                    child: Text('${snapshot.error}'),
-                  );
-                }
-                if (!snapshot.hasData) {
-                  if (widget.terminalMode) {
-                    return _buildTerminalLoadingDisplay(context);
-                  }
-                  return const Center(child: CircularProgressIndicator());
-                }
-                final data = snapshot.data!;
-                if (widget.terminalMode) {
-                  return _buildTerminalDisplay(context, data, game);
-                }
-                return TabBarView(
-                  controller: _tabs,
-                  children: [
-                    _buildCatalogTab(context, data),
-                    _buildInventoryTab(context, data, game),
-                  ],
-                );
-              },
+          ),
+        ),
+        Positioned(
+          right: 8,
+          bottom: 8,
+          child: _shopHudPill(
+            context,
+            child: Wrap(
+              spacing: 5,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                if (widget.onOpenGrowLink != null)
+                  _shopHudAction(
+                    context,
+                    keyName: 'dmi-shop-phone',
+                    label: l10n.world_hud_phone,
+                    icon: Icons.phone_iphone_outlined,
+                    onPressed: widget.onOpenGrowLink!,
+                  ),
+                if (widget.onOpenSettings != null)
+                  _shopHudAction(
+                    context,
+                    keyName: 'dmi-shop-settings',
+                    label: l10n.world_hud_settings,
+                    icon: Icons.settings_outlined,
+                    onPressed: widget.onOpenSettings!,
+                  ),
+                _shopHudAction(
+                  context,
+                  keyName: 'dmi-shop-catalog-tab',
+                  label: l10n.dmi_growshop_catalogue,
+                  icon: Icons.storefront_outlined,
+                  onPressed: () => _selectTab(0),
+                  selected: _tabs.index == 0,
+                ),
+                _shopHudAction(
+                  context,
+                  keyName: 'dmi-shop-inventory-tab',
+                  label: l10n.dmi_growshop_inventory,
+                  icon: Icons.backpack_outlined,
+                  onPressed: () => _selectTab(1),
+                  selected: _tabs.index == 1,
+                ),
+              ],
             ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _shopHudPill(BuildContext context, {required Widget child}) {
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: scheme.surface.withValues(alpha: 0.92),
+      elevation: 3,
+      borderRadius: BorderRadius.circular(24),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
+        side: BorderSide(color: scheme.outline, width: 2),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+        child: child,
+      ),
+    );
+  }
+
+  Widget _shopHudAction(
+    BuildContext context, {
+    required String keyName,
+    required String label,
+    required IconData icon,
+    required VoidCallback onPressed,
+    bool selected = false,
+  }) {
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: selected
+          ? scheme.primary.withValues(alpha: 0.18)
+          : Colors.transparent,
+      borderRadius: BorderRadius.circular(18),
+      child: InkWell(
+        key: Key(keyName),
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(18),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 40),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 17, color: scheme.onSurface),
+                const SizedBox(width: 5),
+                Text(
+                  label,
+                  maxLines: 1,
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 
   void _openOrderingTerminal({String? category}) {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      PageRouteBuilder<void>(
         fullscreenDialog: true,
-        builder: (routeContext) => DmiGrowshopScreen(
-          terminalMode: true,
-          initialCategory: category,
-          onBack: () => Navigator.of(routeContext).pop(),
-          onPlayAudio: widget.onPlayAudio,
-          onGameplayInteraction: widget.onGameplayInteraction,
-        ),
+        transitionDuration: const Duration(milliseconds: 320),
+        reverseTransitionDuration: const Duration(milliseconds: 260),
+        pageBuilder: (routeContext, animation, secondaryAnimation) =>
+            DmiGrowshopScreen(
+              terminalMode: true,
+              initialCategory: category,
+              onBack: () => Navigator.of(routeContext).pop(),
+              onPlayAudio: widget.onPlayAudio,
+              onGameplayInteraction: widget.onGameplayInteraction,
+            ),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          final curved = CurvedAnimation(
+            parent: animation,
+            curve: Curves.easeOutCubic,
+            reverseCurve: Curves.easeInCubic,
+          );
+          return FadeTransition(
+            opacity: curved,
+            child: ScaleTransition(
+              scale: Tween<double>(begin: 0.94, end: 1).animate(curved),
+              alignment: const Alignment(-0.2, 0.4),
+              child: child,
+            ),
+          );
+        },
       ),
     );
   }
@@ -444,6 +605,10 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         : products
               .where((product) => product.category == _selectedCategory)
               .toList();
+    final bezel = data.registry.findSceneFile(
+      'S01_growshop',
+      'terminal_display_bezel_trans_OK.webp',
+    );
 
     return ColoredBox(
       color: const Color(0xFF07120E),
@@ -457,12 +622,15 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
               return Stack(
                 fit: StackFit.expand,
                 children: [
-                  Image.asset(
-                    'game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_display_bezel_trans_OK.webp',
-                    fit: BoxFit.fill,
-                    errorBuilder: (_, _, _) =>
-                        const ColoredBox(color: Color(0xFF17251F)),
-                  ),
+                  if (bezel == null)
+                    const ColoredBox(color: Color(0xFF17251F)),
+                  if (bezel != null)
+                    Image.asset(
+                      bezel.file,
+                      fit: BoxFit.fill,
+                      errorBuilder: (_, _, _) =>
+                          const ColoredBox(color: Color(0xFF17251F)),
+                    ),
                   Positioned(
                     left: width * 0.085,
                     top: height * 0.115,
@@ -767,7 +935,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
             Offset(1, 0.98),
             Offset(0, 0.98),
           ],
-          foreground: GrowshopSceneForeground(
+          foregroundBuilder: (playerY) => GrowshopSceneForeground(
             registry: data.registry,
             hourOfDay: hourOfDay,
             animate: widget.animateScene,
@@ -776,6 +944,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
             discoMode: widget.discoMode,
             tentDemoVariant: 2,
             tentLightsOn: true,
+            playerY: playerY,
           ),
           onInteraction: (interaction) =>
               widget.onGameplayInteraction?.call(interaction) ?? true,

@@ -4,7 +4,6 @@ import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/branding/academy_brand_logo.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
-import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Main entry point. Only implemented destinations are actionable.
@@ -61,7 +60,7 @@ class MainMenuScreen extends ConsumerWidget {
     final canContinue = sessionReady && hasSave;
 
     return Scaffold(
-      backgroundColor: AcademyTheme.wallBeige,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -78,7 +77,7 @@ class MainMenuScreen extends ConsumerWidget {
                     Text(
                       l10n.menu_subtitle,
                       style: Theme.of(context).textTheme.titleMedium
-                          ?.copyWith(color: AcademyTheme.outline),
+                          ?.copyWith(color: Theme.of(context).colorScheme.onSurface),
                     ),
                   ],
                 ),
@@ -129,7 +128,7 @@ class MainMenuScreen extends ConsumerWidget {
                         l10n.menu_waiting,
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AcademyTheme.outline.withValues(alpha: 0.7),
+                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
                         ),
                       ),
                     ],

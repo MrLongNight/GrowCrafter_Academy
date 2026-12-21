@@ -15,6 +15,9 @@ export '../economy/wallet.dart'
         WalletTransactionRejected,
         WalletTransactionResult;
 
+/// Display appearance selected by the player.
+enum AppThemePreference { system, light, dark }
+
 /// Immutable player preferences persisted with the game state.
 final class GameSettings {
   /// Creates validated settings.
@@ -27,6 +30,7 @@ final class GameSettings {
     this.musicVolume = defaultMusicVolume,
     this.sfxVolume = defaultSfxVolume,
     this.remindersEnabled = false,
+    this.themePreference = AppThemePreference.system,
     Map<String, Object?> additionalFields = const {},
   }) : additionalFields = freezeJsonObject(additionalFields) {
     if (!(musicVolume >= 0 && musicVolume <= 1)) {
@@ -77,6 +81,7 @@ final class GameSettings {
     final rawMusic = json['musicVolume'];
     final rawSfx = json['sfxVolume'];
     final rawReminders = json['remindersEnabled'];
+    final rawThemePreference = json['themePreference'];
     if (rawMusic != null &&
         (rawMusic is! num || rawMusic < 0 || rawMusic > 1)) {
       throw const FormatException('Invalid settings.musicVolume value.');
@@ -87,12 +92,20 @@ final class GameSettings {
     if (rawReminders != null && rawReminders is! bool) {
       throw const FormatException('Invalid settings.remindersEnabled value.');
     }
+    if (rawThemePreference != null && rawThemePreference is! String) {
+      throw const FormatException('Invalid settings.themePreference value.');
+    }
+    final themePreference = AppThemePreference.values.firstWhere(
+      (value) => value.name == rawThemePreference,
+      orElse: () => AppThemePreference.system,
+    );
     return GameSettings(
       language: language,
       examsEnabled: examsEnabled,
       musicVolume: (rawMusic as num?)?.toDouble() ?? defaultMusicVolume,
       sfxVolume: (rawSfx as num?)?.toDouble() ?? defaultSfxVolume,
       remindersEnabled: rawReminders as bool? ?? false,
+      themePreference: themePreference,
       reminderIntervalHours: rawReminder as int?,
       ageConfirmedAtUtc: _readOptionalUtcDate(
         rawAgeConfirmation as String?,
@@ -111,6 +124,7 @@ final class GameSettings {
         'musicVolume',
         'sfxVolume',
         'remindersEnabled',
+        'themePreference',
       }),
     );
   }
@@ -129,6 +143,9 @@ final class GameSettings {
 
   /// Whether the player opted in to local reminder notifications (default off).
   final bool remindersEnabled;
+
+  /// Player-selected app appearance; defaults to the system preference.
+  final AppThemePreference themePreference;
 
   /// Current application language, restricted to supported locales.
   final String language;
@@ -162,11 +179,13 @@ final class GameSettings {
     double? musicVolume,
     double? sfxVolume,
     bool? remindersEnabled,
+    AppThemePreference? themePreference,
     Map<String, Object?>? additionalFields,
   }) => GameSettings(
     musicVolume: musicVolume ?? this.musicVolume,
     sfxVolume: sfxVolume ?? this.sfxVolume,
     remindersEnabled: remindersEnabled ?? this.remindersEnabled,
+    themePreference: themePreference ?? this.themePreference,
     language: language ?? this.language,
     examsEnabled: examsEnabled ?? this.examsEnabled,
     reminderIntervalHours: clearReminderIntervalHours
@@ -190,6 +209,7 @@ final class GameSettings {
     'musicVolume': musicVolume,
     'sfxVolume': sfxVolume,
     'remindersEnabled': remindersEnabled,
+    'themePreference': themePreference.name,
     if (ageConfirmedAtUtc != null)
       'ageConfirmedAtUtc': ageConfirmedAtUtc!.toUtc().toIso8601String(),
     if (legalNoticeAcceptedAtUtc != null)

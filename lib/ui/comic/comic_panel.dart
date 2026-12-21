@@ -7,7 +7,7 @@ class ComicPanel extends StatelessWidget {
   const ComicPanel({
     required this.child,
     this.padding = const EdgeInsets.all(18),
-    this.backgroundColor = ComicPalette.paperLight,
+    this.backgroundColor,
     this.margin = EdgeInsets.zero,
     this.radius = ComicPalette.panelRadius,
     this.showShadow = true,
@@ -21,7 +21,7 @@ class ComicPanel extends StatelessWidget {
   final EdgeInsetsGeometry padding;
 
   /// Panel fill.
-  final Color backgroundColor;
+  final Color? backgroundColor;
 
   /// Outer spacing.
   final EdgeInsetsGeometry margin;
@@ -33,26 +33,34 @@ class ComicPanel extends StatelessWidget {
   final bool showShadow;
 
   @override
-  Widget build(BuildContext context) => Container(
-    margin: margin,
-    padding: padding,
-    decoration: BoxDecoration(
-      color: backgroundColor,
-      border: Border.all(
-        color: ComicPalette.ink,
-        width: ComicPalette.outlineWidth,
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final outline = theme.colorScheme.outline;
+    final fill = backgroundColor ?? theme.colorScheme.surface;
+    final shadow = theme.brightness == Brightness.dark
+        ? const Color(0xFF101410)
+        : outline;
+    return Container(
+      margin: margin,
+      padding: padding,
+      decoration: BoxDecoration(
+        color: fill,
+        border: Border.all(
+          color: outline,
+          width: 2,
+        ),
+        borderRadius: BorderRadius.circular(radius),
+        boxShadow: showShadow
+            ? [
+                BoxShadow(
+                  color: shadow,
+                  offset: const Offset(3, 3),
+                  blurRadius: 0,
+                ),
+              ]
+            : null,
       ),
-      borderRadius: BorderRadius.circular(radius),
-      boxShadow: showShadow
-          ? const [
-              BoxShadow(
-                color: ComicPalette.ink,
-                offset: ComicPalette.shadowOffset,
-                blurRadius: 0,
-              ),
-            ]
-          : null,
-    ),
-    child: Material(type: MaterialType.transparency, child: child),
+      child: Material(type: MaterialType.transparency, child: child),
   );
+  }
 }

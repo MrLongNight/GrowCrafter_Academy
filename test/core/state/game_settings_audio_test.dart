@@ -10,16 +10,19 @@ void main() {
     expect(legacy.musicVolume, GameSettings.defaultMusicVolume);
     expect(legacy.sfxVolume, GameSettings.defaultSfxVolume);
     expect(legacy.remindersEnabled, isFalse);
+    expect(legacy.themePreference, AppThemePreference.system);
     final next = legacy.copyWith(
       musicVolume: 0.1,
       sfxVolume: 1,
       remindersEnabled: true,
+      themePreference: AppThemePreference.dark,
     );
     final back = GameSettings.fromJson(next.toJson());
     expect(
       (back.musicVolume, back.sfxVolume, back.remindersEnabled),
       (0.1, 1.0, true),
     );
+    expect(back.themePreference, AppThemePreference.dark);
   });
 
   test('invalid values are rejected', () {

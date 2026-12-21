@@ -5,7 +5,6 @@ import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:growcrafter_academy/game/world_scene_stages.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
 import 'package:growcrafter_academy/ui/comic/comic_speech_bubble.dart';
-import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Localized copy passed from the app layer so this screen has no hard-coded UI text.
@@ -323,7 +322,7 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
       labels: sceneLabels,
     );
     return Scaffold(
-      backgroundColor: AcademyTheme.wallBeige,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: Stack(
           fit: StackFit.expand,
@@ -477,7 +476,7 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
           borderRadius: BorderRadius.circular(14),
           child: ComicPanel(
             padding: const EdgeInsets.all(10),
-            child: Icon(icon, color: AcademyTheme.outline),
+            child: Icon(icon, color: Theme.of(context).colorScheme.onSurface),
           ),
         ),
       ),

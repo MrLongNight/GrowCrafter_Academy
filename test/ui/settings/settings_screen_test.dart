@@ -1,6 +1,7 @@
 import 'dart:ui' show Tristate;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/state/game_state_models.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
@@ -436,4 +437,51 @@ void main() {
       reminderInterval.dispose();
     },
   );
+  testWidgets('exposes system, light and dark appearance preferences', (
+    tester,
+  ) async {
+    final locale = ValueNotifier<Locale?>(const Locale('de'));
+    final examsEnabled = ValueNotifier(true);
+    final timeFactor = ValueNotifier(SpeedFactor.x1);
+    var preference = AppThemePreference.system;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('de'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SettingsScreen(
+          selectedLocale: locale,
+          onLocaleChanged: (_) {},
+          examsEnabled: examsEnabled,
+          onExamsEnabledChanged: (_) {},
+          timeFactor: timeFactor,
+          onTimeFactorChanged: (_) {},
+          onDeleteSave: () async {},
+          themePreference: preference,
+          onThemePreferenceChanged: (value) => preference = value,
+        ),
+      ),
+    );
+
+    final selector = find.byKey(const Key('settings-theme-preference'));
+    expect(selector, findsOneWidget);
+    expect(
+      tester.widget<DropdownButton<AppThemePreference>>(selector).value,
+      AppThemePreference.system,
+    );
+    await tester.tap(selector);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Dunkel').last);
+    await tester.pumpAndSettle();
+    expect(preference, AppThemePreference.dark);
+
+    locale.dispose();
+    examsEnabled.dispose();
+    timeFactor.dispose();
+  });
+
 }

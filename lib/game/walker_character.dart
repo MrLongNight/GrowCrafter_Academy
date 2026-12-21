@@ -57,6 +57,7 @@ class WalkerCharacter extends StatefulWidget {
     this.initialPosition = const Offset(0.5, 0.88),
     this.characterSprite,
     this.foreground,
+    this.foregroundBuilder,
     this.characterLabel,
     this.onFootstep,
     this.onInteraction,
@@ -82,6 +83,9 @@ class WalkerCharacter extends StatefulWidget {
 
   /// Optional L3 scene foreground painted above the player sprite.
   final Widget? foreground;
+
+  /// Builds a foreground with the current normalized player-foot Y position.
+  final Widget Function(double playerY)? foregroundBuilder;
 
   /// Accessible semantics label for the player character.
   final String? characterLabel;
@@ -306,6 +310,8 @@ class _WalkerCharacterState extends State<WalkerCharacter>
         animation: _controller,
         builder: (context, _) {
           final position = _currentPosition;
+          final foreground =
+              widget.foregroundBuilder?.call(position.dy) ?? widget.foreground;
           final depthScale = (0.82 + position.dy.clamp(0.0, 1.0) * 0.25)
               .toDouble();
           // C01's canonical full-body sprite is 260:760 (about 0.34:1).
@@ -361,10 +367,10 @@ class _WalkerCharacterState extends State<WalkerCharacter>
                   ),
                 ),
               ),
-              if (widget.foreground != null)
+              if (foreground != null)
                 Positioned.fill(
                   key: const Key('walker-foreground-layer'),
-                  child: IgnorePointer(child: widget.foreground!),
+                  child: IgnorePointer(child: foreground),
                 ),
               if (_speechBubble != null)
                 Positioned(
