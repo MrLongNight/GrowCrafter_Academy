@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
-import 'package:growcrafter_academy/game/walker_character.dart' show PlayerControlMode;
 
-/// Body silhouette used by the modular wardrobe.
+
+/// Player movement input strategy.\nenum PlayerControlMode { clickToActionOnly, hybridTap, floatingJoystick }\n\n/// Body silhouette used by the modular wardrobe.
 enum CharacterBodyType { male, female }
 
 /// Independently replaceable character equipment layers.
