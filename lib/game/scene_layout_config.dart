@@ -638,52 +638,89 @@ final class SceneLayoutSlot {
   /// Optional ordered state references.
   final List<String> stateChain;
 
-  /// Returns a safe reference-pixel width for this slot and selected asset.
+  /// Size category selected from the slot role and the resolved asset.
   ///
-  /// The caller multiplies this bound by the authored slot scale and viewport
-  /// scale before painting with BoxFit.contain.
-  ///
-  /// Slot categories supply bounds when source frames exceed their intended
-  /// 1920x1080 scene footprint.
-  double maxSpriteWidthFor(String reference) {
+  /// The runtime manifest does not currently publish size classes, so the
+  /// stable scene-slot category is the authoritative fallback.
+  String sizeClassFor(String reference) {
+    if (slotId.startsWith('counter_')) return 'xs';
     if (reference == 'clip:dwc_bucket' ||
         reference == 'clip:clip_fan' ||
         reference == 'clip:climate_controller' ||
-        reference == 'clip:humidifier') return 145;
-    if (slotId.startsWith('shelf_')) return 145;
-    if (slotId == 'corner_left_demo_tent') return 340;
-    if (slotId == 'shopkeeper_behind_counter') return 210;
-    if (slotId == 'shopkeeper_floor_roam' ||
-        slotId.startsWith('customer_browse_')) return 220;
-    if (slotId == 'cat_spot_window_floor') return 160;
-    if (slotId == 'shop_glass_door') return 280;
-    if (slotId == 'wall_security_camera') return 130;
-    if (slotId == 'door_frame_person_sensor') return 60;
-    if (slotId.contains('poster') || slotId == 'wall_chalkboard') return 190;
-    if (slotId.startsWith('counter_')) return 95;
-    if (slotId.startsWith('floor_')) return 250;
-    return 180;
+        reference == 'clip:humidifier' ||
+        slotId.startsWith('shelf_') ||
+        slotId == 'cat_spot_window_floor' ||
+        slotId == 'wall_chalkboard' ||
+        slotId == 'wall_poster') {
+      return 's';
+    }
+    if (slotId == 'corner_left_demo_tent' ||
+        slotId == 'shop_glass_door' ||
+        slotId == 'wall_security_camera' ||
+        slotId == 'door_frame_person_sensor') {
+      return 'xl';
+    }
+    if (slotId.startsWith('shopkeeper_') ||
+        slotId.startsWith('customer_browse_')) {
+      return 'l';
+    }
+    return 'm';
   }
 
-  /// Maximum authored reference-pixel height for this slot's sprite.
+  /// Maximum authored reference-pixel width for the selected size category.
+  double maxSpriteWidthFor(String reference) {
+    switch (sizeClassFor(reference)) {
+      case 'xs':
+        return 95;
+      case 's':
+        return switch (slotId) {
+          'wall_chalkboard' => 300,
+          'wall_poster' => 125,
+          'cat_spot_window_floor' => 160,
+          _ => 145,
+        };
+      case 'm':
+        return 250;
+      case 'l':
+        return slotId == 'shopkeeper_behind_counter' ? 210 : 220;
+      case 'xl':
+        return switch (slotId) {
+          'corner_left_demo_tent' || 'shop_glass_door' => 340,
+          'wall_security_camera' => 130,
+          'door_frame_person_sensor' => 60,
+          _ => 340,
+        };
+      default:
+        return 180;
+    }
+  }
+
+  /// Maximum authored reference-pixel height for the selected size category.
   double maxSpriteHeightFor(String reference) {
-    if (reference == 'clip:dwc_bucket' ||
-        reference == 'clip:clip_fan' ||
-        reference == 'clip:climate_controller' ||
-        reference == 'clip:humidifier') return 90;
-    if (slotId.startsWith('shelf_')) return 90;
-    if (slotId == 'corner_left_demo_tent') return 560;
-    if (slotId == 'shopkeeper_behind_counter') return 270;
-    if (slotId == 'shopkeeper_floor_roam' ||
-        slotId.startsWith('customer_browse_')) return 470;
-    if (slotId == 'cat_spot_window_floor') return 110;
-    if (slotId == 'shop_glass_door') return 520;
-    if (slotId == 'wall_security_camera') return 100;
-    if (slotId == 'door_frame_person_sensor') return 60;
-    if (slotId.contains('poster') || slotId == 'wall_chalkboard') return 170;
-    if (slotId.startsWith('counter_')) return 95;
-    if (slotId.startsWith('floor_')) return 210;
-    return 180;
+    switch (sizeClassFor(reference)) {
+      case 'xs':
+        return 95;
+      case 's':
+        return switch (slotId) {
+          'wall_chalkboard' => 150,
+          'wall_poster' => 165,
+          'cat_spot_window_floor' => 110,
+          _ => 90,
+        };
+      case 'm':
+        return 210;
+      case 'l':
+        return slotId == 'shopkeeper_behind_counter' ? 270 : 470;
+      case 'xl':
+        return switch (slotId) {
+          'corner_left_demo_tent' || 'shop_glass_door' => 560,
+          'wall_security_camera' => 100,
+          'door_frame_person_sensor' => 60,
+          _ => 560,
+        };
+      default:
+        return 180;
+    }
   }
 
   /// Parses an authored slot.

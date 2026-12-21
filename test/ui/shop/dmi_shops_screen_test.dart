@@ -109,6 +109,7 @@ void main() {
 
     // S01_growshop visual stage renders inside the Growshop screen.
     expect(find.byKey(const Key('s01-growshop-stage')), findsOneWidget);
+    expect(find.text('Sortiment'), findsNothing);
 
     // Seedshop is entered through its in-scene door hotspot.
     await tester.tap(

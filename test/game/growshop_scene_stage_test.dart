@@ -728,6 +728,42 @@ void main() {
         ),
         90,
       );
+      expect(
+        layout.slotById('counter_pos_register')!.sizeClassFor(
+          'cell:counter_props_s:r0_c0',
+        ),
+        'xs',
+      );
+      expect(
+        layout.slotById('floor_left_demo_prop')!.sizeClassFor(
+          'clip:dwc_bucket',
+        ),
+        's',
+      );
+      expect(
+        layout.slotById('customer_browse_left')!.sizeClassFor(
+          'clip:customer_hoodie_browse',
+        ),
+        'l',
+      );
+      expect(
+        layout.slotById('corner_left_demo_tent')!.sizeClassFor(
+          'cell:tent_demo:r0_c0',
+        ),
+        'xl',
+      );
+      expect(
+        layout.slotById('wall_chalkboard')!.maxSpriteWidthFor(
+          'cell:wall_posters_chalk:r1_c0',
+        ),
+        300,
+      );
+      expect(
+        layout.slotById('wall_poster')!.maxSpriteWidthFor(
+          'cell:wall_posters_chalk:r0_c0',
+        ),
+        125,
+      );
       expect(layout.slots, hasLength(27));
       expect(layout.fxLayer, 'l4_fx_light');
       expect(layout.fxBlendMode, 'screen');
@@ -868,6 +904,23 @@ void main() {
         );
         await tester.pump();
         expect(find.byKey(const Key('s01-l2-shopkeeper-body')), findsNothing);
+        expect(find.byKey(const Key('s01-l2-shopkeeper-upper')), findsOneWidget);
+        expect(find.byKey(const Key('s01-l0-window-backdrop-clip')), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byKey(const Key('s01-l0-window-backdrop-clip')),
+            matching: find.byKey(const Key('s01-l0-track-street_vehicles')),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          tester.widgetList<Image>(find.byType(Image)).where(
+            (image) => (image.image as AssetImage).assetName.endsWith(
+              'terminal_wall_trans_OK.webp',
+            ),
+          ),
+          isEmpty,
+        );
         final terminalRect = tester.getRect(
           find.byKey(const Key('s01-l3-ordering-terminal')),
         );

@@ -963,6 +963,130 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     return _fullLayer(fallbackFile, key: const Key('s01-l0-sky'));
   }
 
+  /// Shows the street pass only through the actual glass openings in the
+  /// cleanplate. The opaque window frames remain part of the cleanplate.
+  Widget _layoutWindowBackdrop(
+    Rect stageRect,
+    bool reducedMotion,
+    String fallbackSky,
+  ) => Positioned.fill(
+    child: ClipPath(
+      key: const Key('s01-l0-window-backdrop-clip'),
+      clipper: const _GrowshopWindowGlassClipper(),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (_sceneSkyLayer(fallbackSky) case final Widget skyLayer)
+            skyLayer,
+          ..._layoutTrafficWidgets(stageRect, reducedMotion),
+        ],
+      ),
+    ),
+  );
+
+  /// Small wall-mounted room terminal; the damaged opaque screen rectangle
+  /// in terminal_wall_trans_OK.webp is deliberately not used in the scene.
+  Widget _compactOrderingTerminal(Rect stageRect) {
+    final scale = stageRect.width / 1920;
+    return Positioned(
+      left: stageRect.left + 210 * scale,
+      top: stageRect.top + 470 * scale,
+      child: SizedBox(
+        key: const Key('s01-l3-ordering-terminal'),
+        width: 110 * scale,
+        height: 150 * scale,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: const Color(0xFF202820),
+            borderRadius: BorderRadius.circular(8 * scale),
+            border: Border.all(
+              color: const Color(0xFFB8A88E),
+              width: 1.5 * scale,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.32),
+                offset: Offset(2 * scale, 3 * scale),
+                blurRadius: 3 * scale,
+              ),
+            ],
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(6 * scale),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Icon(
+                      Icons.spa_outlined,
+                      size: 15 * scale,
+                      color: const Color(0xFF9BE477),
+                    ),
+                    Container(
+                      width: 6 * scale,
+                      height: 6 * scale,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF9BE477),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 4 * scale),
+                Expanded(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF355D3B), Color(0xFF182F22)],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.circular(3 * scale),
+                      border: Border.all(
+                        color: const Color(0xFF789B65),
+                        width: 0.7 * scale,
+                      ),
+                    ),
+                    child: Center(
+                      child: Text(
+                        'GROW\\nSHOP',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: const Color(0xFFEAF4D9),
+                          fontSize: 8 * scale,
+                          height: 1.15,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.5 * scale,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 4 * scale),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    for (var index = 0; index < 3; index++)
+                      Container(
+                        width: 5 * scale,
+                        height: 5 * scale,
+                        margin: EdgeInsets.symmetric(horizontal: 2 * scale),
+                        decoration: const BoxDecoration(
+                          color: Color(0xFFB8A88E),
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final reducedMotion =
@@ -1000,17 +1124,18 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                         color: Colors.white54,
                       ),
                     ),
-                  if (_sceneSkyLayer(sky) case final Widget skyLayer) skyLayer,
-                  if (_usesDataDrivenLayout)
-                    ..._layoutTrafficWidgets(rect, reducedMotion)
-                  else
-                    ..._traffic(rect, reducedMotion),
+                  if (!_usesDataDrivenLayout)
+                    if (_sceneSkyLayer(sky) case final Widget skyLayer)
+                      skyLayer,
+                  if (!_usesDataDrivenLayout) ..._traffic(rect, reducedMotion),
                   if (_fullLayer(
                         'cleanplate_full.webp',
                         key: const Key('s01-l1-cleanplate'),
                       )
                       case final Widget baseLayer)
                     baseLayer,
+                  if (_usesDataDrivenLayout)
+                    _layoutWindowBackdrop(rect, reducedMotion, sky),
                   if (_usesDataDrivenLayout)
                     ..._layoutSlotWidgets(
                       rect,
@@ -1071,11 +1196,11 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                     ..._smallProps(rect),
                     if (_cat(rect, reducedMotion) case final Widget cat) cat,
                   ],
-                  if (_placeFile(
+                  if (_usesDataDrivenLayout)
+                    _compactOrderingTerminal(rect)
+                  else if (_placeFile(
                         'terminal_wall_trans_OK.webp',
-                        _usesDataDrivenLayout
-                            ? const Rect.fromLTWH(0.505, 0.535, 0.065, 0.145)
-                            : const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
+                        const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
                         rect,
                         key: const Key('s01-l3-ordering-terminal'),
                       )
@@ -1099,12 +1224,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                     _hotspot(
                       stageRect: rect,
                       normalized: _usesDataDrivenLayout
-                          ? const Rect.fromLTWH(
-                              0.505,
-                              0.535,
-                              0.065,
-                              0.145,
-                            )
+                          ? const Rect.fromLTWH(0.10, 0.435, 0.07, 0.15)
                           : const Rect.fromLTWH(
                               0.340,
                               0.480,
@@ -1131,6 +1251,45 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       ),
     );
   }
+}
+
+/// Reference-pixel glass openings in cleanplate_full.webp (1920×1080).
+///
+/// Each rectangle stays inside its frame so the original mullions and door
+/// frame remain visible above the clipped street composition.
+class _GrowshopWindowGlassClipper extends CustomClipper<Path> {
+  const _GrowshopWindowGlassClipper();
+
+  static const _glassPanes = <Rect>[
+    Rect.fromLTWH(1046, 292, 235, 101),
+    Rect.fromLTWH(1308, 292, 227, 101),
+    Rect.fromLTWH(1569, 292, 186, 101),
+    Rect.fromLTWH(1046, 418, 235, 328),
+    Rect.fromLTWH(1308, 418, 227, 328),
+    Rect.fromLTWH(1583, 436, 155, 388),
+  ];
+
+  @override
+  Path getClip(Size size) {
+    final scaleX = size.width / 1920;
+    final scaleY = size.height / 1080;
+    final path = Path();
+    for (final pane in _glassPanes) {
+      path.addRect(
+        Rect.fromLTWH(
+          pane.left * scaleX,
+          pane.top * scaleY,
+          pane.width * scaleX,
+          pane.height * scaleY,
+        ),
+      );
+    }
+    return path;
+  }
+
+  @override
+  bool shouldReclip(covariant _GrowshopWindowGlassClipper oldClipper) =>
+      false;
 }
 
 /// Pixel-identical counter-front crop from the approved cleanplate.

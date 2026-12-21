@@ -900,8 +900,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       ),
       WalkerHotspot(
         id: 'growshop-ordering-terminal',
-        bounds: const Rect.fromLTWH(0.505, 0.535, 0.065, 0.145),
-        destination: const Offset(0.55, 0.70),
+        bounds: const Rect.fromLTWH(0.10, 0.435, 0.07, 0.15),
+        destination: const Offset(0.15, 0.86),
         label: 'Growshop Bestellterminal',
         interaction: GameplayInteraction(
           actionId: 'shop.open_terminal',
