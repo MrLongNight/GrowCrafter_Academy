@@ -9,6 +9,7 @@ import 'package:growcrafter_academy/game/character/character_wardrobe_models.dar
 /// The painter deliberately has a deterministic vector fallback so scenes and
 /// widget tests never depend on native 3D runtimes or platform views.
 class Modular3DCharacterSprite extends StatelessWidget {
+  /// Creates the modular character renderer.
   const Modular3DCharacterSprite({
     required this.appearance,
     this.animationActionId = 'idle',
@@ -17,9 +18,13 @@ class Modular3DCharacterSprite extends StatelessWidget {
     super.key,
   });
 
+  /// Wardrobe selection rendered by the painter.
   final CharacterAppearanceProfile appearance;
+  /// Current animation action identifier.
   final String animationActionId;
+  /// Projected character yaw in degrees.
   final double yawDegrees;
+  /// Normalized animation phase.
   final double animationPhase;
 
   @override
@@ -52,7 +57,7 @@ class _HumanoidPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
-    final scale = math.min(size.width / 100, size.height / 220);
+    final scale = math.min(size.width / 100, size.height / 220).toDouble();
     final origin = Offset(
       (size.width - 100 * scale) / 2,
       size.height - 220 * scale,
@@ -99,8 +104,8 @@ class _HumanoidPainter extends CustomPainter {
       ..quadraticBezierTo(76, 5, 70, 37)
       ..lineTo(64, 24)..quadraticBezierTo(48, 34, 35, 23)..close();
     _shape(canvas, hair, Color(appearance.hairColor));
-    final facing = math.sin(yaw * math.pi / 180).clamp(-1.0, 1.0);
-    final eyeX = 47 + facing * 5;
+    final facing = math.sin(yaw * math.pi / 180).clamp(-1.0, 1.0).toDouble();
+    final eyeX = 47.0 + facing * 5;
     final eye = Paint()..color = _outline;
     canvas.drawCircle(Offset(eyeX, 39), 1.8, eye);
     canvas.drawCircle(Offset(eyeX + 9, 39), 1.8, eye);
