@@ -24,6 +24,7 @@ void main() {
         completedUnitIds: {'T1_E01'},
         completedStageIds: {'T1_S1'},
         completedCourseIds: {'indoor_basics'},
+        validSkillIds: {'T1_E01', 'T1_S1'},
       );
       expect(entitlement.isUnlocked(
         const UnlockRequirement(type: UnlockType.freeBasic),
