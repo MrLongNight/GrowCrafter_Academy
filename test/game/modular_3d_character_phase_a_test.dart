@@ -1,7 +1,30 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
+import 'package:growcrafter_academy/game/walker_character.dart';
 
 void main() {
+  group('Character control and animation contract', () {
+    test('supports all configured movement modes', () {
+      expect(PlayerControlMode.values, hasLength(3));
+      expect(PlayerControlMode.hybridTap, isNotNull);
+      expect(PlayerControlMode.clickToActionOnly, isNotNull);
+      expect(PlayerControlMode.floatingJoystick, isNotNull);
+    });
+
+    test('maps scene movement vectors to canonical yaw', () {
+      expect(yawDegreesForWalkVector(const Offset(1, 0)), 90);
+      expect(yawDegreesForWalkVector(const Offset(-1, 0)), -90);
+      expect(yawDegreesForWalkVector(const Offset(0, 1)), 0);
+      expect(yawDegreesForWalkVector(const Offset(0, -1)), 180);
+    });
+
+    test('selects idle, walk and hotspot inspect actions', () {
+      expect(characterAnimationActionFor(walking: false, idleAction: 'idle'), 'idle');
+      expect(characterAnimationActionFor(walking: true, idleAction: 'idle'), 'walk');
+      expect(characterAnimationActionFor(walking: false, idleAction: 'inspect'), 'inspect');
+    });
+  });
+
   group('Character appearance serialization', () {
     test('round trips selected wardrobe slots and palette', () {
       const profile = CharacterAppearanceProfile(
@@ -44,6 +67,7 @@ void main() {
         completedUnitIds: const {},
         completedStageIds: const {},
         completedCourseIds: const {},
+        validSkillIds: const {},
       );
       const pack = UnlockRequirement(
         type: UnlockType.iapPack,
