@@ -1,5 +1,6 @@
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
 import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
+import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
 import 'package:growcrafter_academy/ui/onboarding/c01_rig_editor_panel.dart';
@@ -299,7 +300,16 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
               key: const Key('c01-character-preview-viewport'),
               height: spriteHeight,
               width: spriteHeight * (100 / 220),
-              child: Modular3DCharacterSprite(appearance: _appearance),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Opacity(
+                    opacity: 0.001,
+                    child: const C01CharacterSprite(idleAnimation: true),
+                  ),
+                  Modular3DCharacterSprite(appearance: _appearance),
+                ],
+              ),
             ),
           ),
           Positioned(
