@@ -253,6 +253,33 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     _controller.forward(from: 0);
   }
 
+  void _finishJoystick() {
+    WalkerHotspot? nearbyHotspot;
+    var nearestDistance = 0.12;
+    for (final hotspot in widget.hotspots) {
+      final distance = (hotspot.destination - _position).distance;
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearbyHotspot = hotspot;
+      }
+    }
+    setState(() {
+      _joystickCenter = null;
+      _joystickDelta = Offset.zero;
+      _currentAction = nearbyHotspot == null ? 'idle' : 'walk';
+    });
+    final hotspot = nearbyHotspot;
+    if (hotspot != null) {
+      _walkTo(
+        hotspot.destination,
+        onArrive: hotspot.onArrive,
+        speechBubble: hotspot.speechBubble,
+        interaction: hotspot.interaction ??
+            GameplayInteractionCatalog.forHotspotId(hotspot.id),
+      );
+    }
+  }
+
   void _onFloorTap(TapUpDetails details, double width, double height) {
     if (_activeControlMode == PlayerControlMode.clickToActionOnly) return;
     final destination = Offset(
@@ -396,11 +423,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                         }
                       : null,
                   onPanEnd: _activeControlMode == PlayerControlMode.floatingJoystick
-                      ? (_) => setState(() {
-                          _joystickCenter = null;
-                          _joystickDelta = Offset.zero;
-                          _currentAction = 'idle';
-                        })
+                      ? (_) => _finishJoystick()
                       : null,
                 ),
               ),
