@@ -19,6 +19,19 @@ on:
       - 'pubspec.lock'
       - 'analysis_options.yaml'
       - '.github/workflows/dev-quality-checks.yml'
+      # Documentation-only changes do not need Flutter/asset quality runs.
+      # Keep runtime content under game_assets/runtime/** included in the quality gate.
+      - '!docs/**'
+      - '!README.md'
+      - '!CHANGELOG.md'
+      - '!agents.md'
+      - '!game_assets/README.md'
+      - '!game_assets/**/README.md'
+      - '!game_assets/**/INTEGRATION_GUIDE.md'
+      - '!game_assets/**/QA_REPORT.md'
+      - '!game_assets/**/*_summary.md'
+      - '!game_assets/_transfer_logs/**'
+      - '!game_assets/_inbox_unmapped/**'
   pull_request:
     branches:
       - main
