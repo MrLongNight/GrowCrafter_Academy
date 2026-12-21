@@ -824,7 +824,6 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     bool reducedMotion, {
     required String layer,
   }) {
-    final layout = widget.layoutConfig!;
     final placements = _selectedLayoutPlacements();
     final seenKeys = <String>{};
     final result = <Widget>[];
@@ -1059,17 +1058,11 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                     ..._smallProps(rect),
                     if (_cat(rect, reducedMotion) case final Widget cat) cat,
                   ],
-                  if (_usesDataDrivenLayout)
-                    if (_placeFile(
-                      'terminal_wall_trans_OK.webp',
-                      const Rect.fromLTWH(0.505, 0.535, 0.065, 0.145),
-                      rect,
-                      key: const Key('s01-l3-ordering-terminal'),
-                    ) case final Widget compactOrderingTerminal)
-                      compactOrderingTerminal
-                  else if (_placeFile(
+                  if (_placeFile(
                     'terminal_wall_trans_OK.webp',
-                    const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
+                    _usesDataDrivenLayout
+                        ? const Rect.fromLTWH(0.505, 0.535, 0.065, 0.145)
+                        : const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
                     rect,
                     key: const Key('s01-l3-ordering-terminal'),
                   ) case final Widget orderingTerminal)
