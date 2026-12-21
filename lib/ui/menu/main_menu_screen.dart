@@ -76,8 +76,9 @@ class MainMenuScreen extends ConsumerWidget {
                     const SizedBox(height: 12),
                     Text(
                       l10n.menu_subtitle,
-                      style: Theme.of(context).textTheme.titleMedium
-                          ?.copyWith(color: Theme.of(context).colorScheme.onSurface),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
                     ),
                   ],
                 ),
@@ -128,7 +129,8 @@ class MainMenuScreen extends ConsumerWidget {
                         l10n.menu_waiting,
                         textAlign: TextAlign.center,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                          color: Theme.of(context).colorScheme.onSurface
+                              .withValues(alpha: 0.7),
                         ),
                       ),
                     ],

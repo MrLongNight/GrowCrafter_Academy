@@ -105,8 +105,9 @@ class _IntroScreenState extends State<IntroScreen>
                       Text(
                         l10n.menu_subtitle,
                         textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(color: Theme.of(context).colorScheme.onSurface),
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
                       ),
                       const SizedBox(height: 36),
                       SizedBox(
@@ -115,9 +116,10 @@ class _IntroScreenState extends State<IntroScreen>
                           value: animation.value,
                           minHeight: 3,
                           color: colors.primary,
-                          backgroundColor: Theme.of(context).colorScheme.onSurface.withValues(
-                            alpha: 0.18,
-                          ),
+                          backgroundColor: Theme.of(context)
+                              .colorScheme
+                              .onSurface
+                              .withValues(alpha: 0.18),
                         ),
                       ),
                     ],

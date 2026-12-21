@@ -79,38 +79,37 @@ void main() {
   testWidgets(
     'integrated city scenes are selectable while pending scenes stay locked',
     (tester) async {
-    SceneId? selected;
-    await tester.pumpWidget(
-      MaterialApp(
-        home: CityMapScreen(
-          sceneLabels: const {
-            SceneId.s05Stadtstrasse01: 'Residential street',
-            SceneId.s06Stadtstrasse02: 'Shopping street',
-            SceneId.s07Balkon: 'Balcony',
-            SceneId.s08Stadtpark: 'City park',
-            SceneId.s09JobLager: 'Warehouse',
-          },
-          disabledReasons: const {
-            SceneId.s07Balkon: 'Artwork pending',
-            SceneId.s09JobLager: 'Artwork pending',
-          },
-          currentScene: SceneId.s03Wohnzimmer,
-          title: 'City map',
-          backLabel: 'Back',
-          onBack: () {},
-          onSelect: (scene) => selected = scene,
+      SceneId? selected;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: CityMapScreen(
+            sceneLabels: const {
+              SceneId.s05Stadtstrasse01: 'Residential street',
+              SceneId.s06Stadtstrasse02: 'Shopping street',
+              SceneId.s07Balkon: 'Balcony',
+              SceneId.s08Stadtpark: 'City park',
+              SceneId.s09JobLager: 'Warehouse',
+            },
+            disabledReasons: const {
+              SceneId.s07Balkon: 'Artwork pending',
+              SceneId.s09JobLager: 'Artwork pending',
+            },
+            currentScene: SceneId.s03Wohnzimmer,
+            title: 'City map',
+            backLabel: 'Back',
+            onBack: () {},
+            onSelect: (scene) => selected = scene,
+          ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    for (final scene in [SceneId.s07Balkon, SceneId.s09JobLager]) {
-      await tester.tap(
-        find.byKey(Key('city-map-destination-${scene.name}')),
       );
-    }
-    expect(selected, isNull);
-    expect(tester.takeException(), isNull);
-  });
+      await tester.pumpAndSettle();
+      for (final scene in [SceneId.s07Balkon, SceneId.s09JobLager]) {
+        await tester.tap(find.byKey(Key('city-map-destination-${scene.name}')));
+      }
+      expect(selected, isNull);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('integrated outdoor destinations can be selected', (
     tester,

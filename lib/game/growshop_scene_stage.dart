@@ -1394,9 +1394,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       );
       if (frames.isEmpty) continue;
       final fps = layout.clips[clipId]?.fps ?? 0;
-      final shouldAnimate = clipId == 'glass_door'
-          ? widget.doorOpen
-          : true;
+      final shouldAnimate = clipId == 'glass_door' ? widget.doorOpen : true;
       final frameIndex = !shouldAnimate || reducedMotion || fps <= 0
           ? 0
           : (_elapsedMs * fps ~/ 1000) % frames.length;
@@ -1647,18 +1645,30 @@ class ScreenLightOverlay extends StatelessWidget {
   /// Image or image composition that contains the black-backed light pass.
   final Widget child;
 
-  static const ColorFilter _luminanceToAlpha = ColorFilter.matrix(
-    <double>[
-      1, 0, 0, 0, 0,
-      0, 1, 0, 0, 0,
-      0, 0, 1, 0, 0,
-      0.2126, 0.7152, 0.0722, 0, 0,
-    ],
-  );
+  static const ColorFilter _luminanceToAlpha = ColorFilter.matrix(<double>[
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0.2126,
+    0.7152,
+    0.0722,
+    0,
+    0,
+  ]);
 
   @override
-  Widget build(BuildContext context) => ColorFiltered(
-    colorFilter: _luminanceToAlpha,
-    child: child,
-  );
+  Widget build(BuildContext context) =>
+      ColorFiltered(colorFilter: _luminanceToAlpha, child: child);
 }

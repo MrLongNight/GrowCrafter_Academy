@@ -173,12 +173,14 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
-    final currentThemePreference =
-        ref.read(gameSessionProvider)?.settings.themePreference;
+    final currentThemePreference = ref
+        .read(gameSessionProvider)
+        ?.settings
+        .themePreference;
     if (currentThemePreference != null) {
-      ref.read(appThemePreferenceProvider.notifier).setPreference(
-        currentThemePreference,
-      );
+      ref
+          .read(appThemePreferenceProvider.notifier)
+          .setPreference(currentThemePreference);
     }
     WidgetsBinding.instance.addObserver(this);
     unawaited(AppOrientationController().lockLandscapeFullscreen());
@@ -288,9 +290,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     }
     final loadedState = session.currentState;
     if (loadedState != null) {
-      ref.read(appThemePreferenceProvider.notifier).setPreference(
-        loadedState.settings.themePreference,
-      );
+      ref
+          .read(appThemePreferenceProvider.notifier)
+          .setPreference(loadedState.settings.themePreference);
       if (_hasPendingLocalePreference ||
           _hasPendingExamPreference ||
           _hasPendingTimeFactorPreference) {
@@ -518,9 +520,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         ..currentState = restored;
       await session.saveImmediately(restored);
       _selectedLocale.value = Locale(restored.settings.language);
-      ref.read(appThemePreferenceProvider.notifier).setPreference(
-        restored.settings.themePreference,
-      );
+      ref
+          .read(appThemePreferenceProvider.notifier)
+          .setPreference(restored.settings.themePreference);
       _examsEnabled.value = restored.settings.examsEnabled;
       _timeFactor.value = restored.time.permanentFactor;
       _applyAudioReminderSettings(restored.settings);
@@ -875,9 +877,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         ),
       );
     }
-    ref.read(appThemePreferenceProvider.notifier).setPreference(
-      next.settings.themePreference,
-    );
+    ref
+        .read(appThemePreferenceProvider.notifier)
+        .setPreference(next.settings.themePreference);
     _examsEnabled.value = next.settings.examsEnabled;
     _remindersEnabled.value = next.settings.remindersEnabled;
     _reminderIntervalHours.value = next.settings.reminderIntervalHours;
@@ -988,7 +990,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
 
   void _updateThemePreference(AppThemePreference preference) {
     ref.read(appThemePreferenceProvider.notifier).setPreference(preference);
-    _patchSettings((settings) => settings.copyWith(themePreference: preference));
+    _patchSettings(
+      (settings) => settings.copyWith(themePreference: preference),
+    );
   }
 
   void _updateExamsEnabled(bool enabled) {

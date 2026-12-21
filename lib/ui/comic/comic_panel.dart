@@ -45,10 +45,7 @@ class ComicPanel extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: fill,
-        border: Border.all(
-          color: outline,
-          width: 2,
-        ),
+        border: Border.all(color: outline, width: 2),
         borderRadius: BorderRadius.circular(radius),
         boxShadow: showShadow
             ? [
@@ -61,6 +58,6 @@ class ComicPanel extends StatelessWidget {
             : null,
       ),
       child: Material(type: MaterialType.transparency, child: child),
-  );
+    );
   }
 }

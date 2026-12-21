@@ -149,10 +149,7 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
           child: ConstrainedBox(
             constraints: BoxConstraints(maxWidth: wide ? 290 : 220),
             child: ComicPanel(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 13,
-                vertical: 9,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -284,10 +281,7 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
           Positioned(
             top: 10,
             child: ComicPanel(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 7,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
               radius: 12,
               child: Text(
                 'SPIELBARER CHARAKTER',
@@ -390,9 +384,10 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
                   ],
                 ),
                 const SizedBox(height: 10),
-                Text(bio, style: theme.textTheme.bodyMedium?.copyWith(
-                  height: 1.45,
-                )),
+                Text(
+                  bio,
+                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
+                ),
                 const SizedBox(height: 12),
                 Row(
                   children: [

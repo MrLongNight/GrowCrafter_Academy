@@ -17,26 +17,29 @@ abstract final class AcademyTheme {
 
   /// Builds the warm cream-and-espresso light theme.
   static ThemeData light() {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: plantGreen,
-      brightness: Brightness.light,
-    ).copyWith(
-      primary: plantGreen,
-      onPrimary: Colors.white,
-      secondary: const Color(0xFF8A4B08),
-      onSecondary: Colors.white,
-      tertiary: const Color(0xFF4C8060),
-      onTertiary: Colors.white,
-      surface: panelCream,
-      onSurface: outline,
-      outline: outline,
-      error: const Color(0xFF9B1C1C),
-      onError: Colors.white,
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: plantGreen,
+          brightness: Brightness.light,
+        ).copyWith(
+          primary: plantGreen,
+          onPrimary: Colors.white,
+          secondary: const Color(0xFF8A4B08),
+          onSecondary: Colors.white,
+          tertiary: const Color(0xFF4C8060),
+          onTertiary: Colors.white,
+          surface: panelCream,
+          onSurface: outline,
+          outline: outline,
+          error: const Color(0xFF9B1C1C),
+          onError: Colors.white,
+        );
+    final text = _brandText(
+      ThemeData.light().textTheme.apply(
+        bodyColor: outline,
+        displayColor: outline,
+      ),
     );
-    final text = _brandText(ThemeData.light().textTheme.apply(
-      bodyColor: outline,
-      displayColor: outline,
-    ));
     return ThemeData(
       colorScheme: scheme,
       textTheme: text,
@@ -98,26 +101,29 @@ abstract final class AcademyTheme {
 
   /// Builds the warm-slate and botanical-accent dark theme.
   static ThemeData dark() {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: darkAccent,
-      brightness: Brightness.dark,
-    ).copyWith(
-      primary: darkAccent,
-      onPrimary: const Color(0xFF102016),
-      secondary: const Color(0xFFB88A5B),
-      onSecondary: const Color(0xFF1A1D1A),
-      tertiary: const Color(0xFF93B88C),
-      onTertiary: const Color(0xFF1A1D1A),
-      surface: darkSurface,
-      onSurface: darkText,
-      outline: const Color(0xFF778575),
-      error: const Color(0xFFE28B83),
-      onError: const Color(0xFF2B1513),
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: darkAccent,
+          brightness: Brightness.dark,
+        ).copyWith(
+          primary: darkAccent,
+          onPrimary: const Color(0xFF102016),
+          secondary: const Color(0xFFB88A5B),
+          onSecondary: const Color(0xFF1A1D1A),
+          tertiary: const Color(0xFF93B88C),
+          onTertiary: const Color(0xFF1A1D1A),
+          surface: darkSurface,
+          onSurface: darkText,
+          outline: const Color(0xFF778575),
+          error: const Color(0xFFE28B83),
+          onError: const Color(0xFF2B1513),
+        );
+    final text = _brandText(
+      ThemeData.dark().textTheme.apply(
+        bodyColor: darkText,
+        displayColor: darkText,
+      ),
     );
-    final text = _brandText(ThemeData.dark().textTheme.apply(
-      bodyColor: darkText,
-      displayColor: darkText,
-    ));
     return ThemeData(
       colorScheme: scheme,
       textTheme: text,
@@ -188,9 +194,7 @@ abstract final class AcademyTheme {
       fontWeight: FontWeight.w900,
       letterSpacing: -0.8,
     ),
-    headlineLarge: source.headlineLarge?.copyWith(
-      fontWeight: FontWeight.w900,
-    ),
+    headlineLarge: source.headlineLarge?.copyWith(fontWeight: FontWeight.w900),
     headlineMedium: source.headlineMedium?.copyWith(
       fontWeight: FontWeight.w800,
     ),

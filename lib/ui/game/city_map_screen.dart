@@ -57,175 +57,187 @@ final class CityMapScreen extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: Theme.of(context).scaffoldBackgroundColor,
     body: SafeArea(
-      child: LayoutBuilder(
-        builder: (context, _) {
-          return Stack(
-            fit: StackFit.expand,
-            children: [
-              Center(
-                child: InteractiveViewer(
-                  key: const Key('city-map-interactive-viewer'),
-                  constrained: true,
-                  minScale: 1,
-                  maxScale: 2.25,
-                  boundaryMargin: EdgeInsets.zero,
-                  clipBehavior: Clip.hardEdge,
-                  child: AspectRatio(
-                    aspectRatio: 16 / 9,
-                    child: LayoutBuilder(
-                    builder: (context, mapConstraints) => Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        Image.asset(
-                          _mapAsset,
-                          key: const Key('city-map-artwork'),
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              ColoredBox(
-                                color: Theme.of(context).colorScheme.surface,
-                                child: const Center(
-                                  child: Icon(Icons.map_outlined, size: 72),
-                                ),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Center(
+            child: InteractiveViewer(
+              key: const Key('city-map-interactive-viewer'),
+              constrained: true,
+              minScale: 1,
+              maxScale: 2.25,
+              boundaryMargin: EdgeInsets.zero,
+              clipBehavior: Clip.hardEdge,
+              child: AspectRatio(
+                aspectRatio: 16 / 9,
+                child: LayoutBuilder(
+                  builder: (context, mapConstraints) => Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Image.asset(
+                        _mapAsset,
+                        key: const Key('city-map-artwork'),
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) =>
+                            ColoredBox(
+                              color: Theme.of(context).colorScheme.surface,
+                              child: const Center(
+                                child: Icon(Icons.map_outlined, size: 72),
                               ),
+                            ),
+                      ),
+                      _point(
+                        context,
+                        SceneId.s03Wohnzimmer,
+                        left: mapConstraints.maxWidth * 0.17,
+                        top: mapConstraints.maxHeight * 0.35,
+                        icon: Icons.home_outlined,
+                      ),
+                      _point(
+                        context,
+                        SceneId.s01Growshop,
+                        left: mapConstraints.maxWidth * 0.67,
+                        top: mapConstraints.maxHeight * 0.38,
+                        icon: Icons.storefront_outlined,
+                      ),
+                      _point(
+                        context,
+                        SceneId.s02Seedshop,
+                        left: mapConstraints.maxWidth * 0.76,
+                        top: mapConstraints.maxHeight * 0.58,
+                        icon: Icons.local_florist_outlined,
+                      ),
+                      _point(
+                        context,
+                        SceneId.s07Balkon,
+                        left: mapConstraints.maxWidth * 0.16,
+                        top: mapConstraints.maxHeight * 0.13,
+                        icon: Icons.deck_outlined,
+                        disabledReason: disabledReasons[SceneId.s07Balkon],
+                      ),
+                      _point(
+                        context,
+                        SceneId.s08Stadtpark,
+                        left: mapConstraints.maxWidth * 0.51,
+                        top: mapConstraints.maxHeight * 0.60,
+                        icon: Icons.nature_people_outlined,
+                        disabledReason:
+                            disabledReasons[SceneId.s08Stadtpark],
+                      ),
+                      _point(
+                        context,
+                        SceneId.s09JobLager,
+                        left: mapConstraints.maxWidth * 0.70,
+                        top: mapConstraints.maxHeight * 0.80,
+                        icon: Icons.warehouse_outlined,
+                        disabledReason: disabledReasons[SceneId.s09JobLager],
+                      ),
+                      _point(
+                        context,
+                        SceneId.s10Entsorgung,
+                        left: mapConstraints.maxWidth * 0.43,
+                        top: mapConstraints.maxHeight * 0.82,
+                        icon: Icons.recycling_outlined,
+                        disabledReason:
+                            disabledReasons[SceneId.s10Entsorgung],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 12,
+            right: 12,
+            top: 8,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Material(
+                  color: Theme.of(context)
+                      .colorScheme
+                      .surface
+                      .withValues(alpha: 0.90),
+                  borderRadius: BorderRadius.circular(14),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (onBack != null)
+                        IconButton(
+                          key: const Key('city-map-back'),
+                          tooltip: backLabel,
+                          onPressed: onBack,
+                          icon: const Icon(Icons.arrow_back),
                         ),
-                        _point(
-                          context,
-                          SceneId.s03Wohnzimmer,
-                          left: mapConstraints.maxWidth * .17,
-                          top: mapConstraints.maxHeight * .35,
-                          icon: Icons.home_outlined,
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 12,
                         ),
-                        _point(
-                          context,
-                          SceneId.s01Growshop,
-                          left: mapConstraints.maxWidth * .67,
-                          top: mapConstraints.maxHeight * .38,
-                          icon: Icons.storefront_outlined,
+                        child: Text(
+                          title,
+                          style: Theme.of(context).textTheme.titleLarge,
                         ),
-                        _point(
-                          context,
-                          SceneId.s02Seedshop,
-                          left: mapConstraints.maxWidth * .76,
-                          top: mapConstraints.maxHeight * .58,
-                          icon: Icons.local_florist_outlined,
+                      ),
+                    ],
+                  ),
+                ),
+                Material(
+                  color: Theme.of(context)
+                      .colorScheme
+                      .surface
+                      .withValues(alpha: 0.90),
+                  borderRadius: BorderRadius.circular(14),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _actionButton(
+                          'academy',
+                          Icons.school_outlined,
+                          academyLabel,
+                          onOpenAcademy,
                         ),
-                        // Provisional positions remain subject to visual
-                        // calibration after the city-map artwork is approved.
-                        _point(
-                          context,
-                          SceneId.s07Balkon,
-                          left: mapConstraints.maxWidth * .16,
-                          top: mapConstraints.maxHeight * .13,
-                          icon: Icons.deck_outlined,
-                          disabledReason:
-                              disabledReasons[SceneId.s07Balkon],
+                        _actionButton(
+                          'journal',
+                          Icons.menu_book_outlined,
+                          journalLabel,
+                          onOpenJournal,
                         ),
-                        _point(
-                          context,
-                          SceneId.s08Stadtpark,
-                          left: mapConstraints.maxWidth * .51,
-                          top: mapConstraints.maxHeight * .60,
-                          icon: Icons.nature_people_outlined,
-                          disabledReason:
-                              disabledReasons[SceneId.s08Stadtpark],
+                        _actionButton(
+                          'inventory',
+                          Icons.backpack_outlined,
+                          inventoryLabel,
+                          onOpenInventory,
                         ),
-                        _point(
-                          context,
-                          SceneId.s09JobLager,
-                          left: mapConstraints.maxWidth * .70,
-                          top: mapConstraints.maxHeight * .80,
-                          icon: Icons.warehouse_outlined,
-                          disabledReason:
-                              disabledReasons[SceneId.s09JobLager],
+                        _actionButton(
+                          'growlink',
+                          Icons.phone_iphone_outlined,
+                          growLinkLabel,
+                          onOpenGrowLink,
                         ),
-                        _point(
-                          context,
-                          SceneId.s10Entsorgung,
-                          left: mapConstraints.maxWidth * .43,
-                          top: mapConstraints.maxHeight * .82,
-                          icon: Icons.recycling_outlined,
-                          disabledReason:
-                              disabledReasons[SceneId.s10Entsorgung],
+                        _actionButton(
+                          'work',
+                          Icons.work_outline,
+                          workLabel,
+                          onOpenWork,
+                        ),
+                        _actionButton(
+                          'settings',
+                          Icons.settings_outlined,
+                          settingsLabel,
+                          onOpenSettings,
                         ),
                       ],
                     ),
                   ),
                 ),
-              ),
-              Positioned(
-                left: 12,
-                right: 12,
-                top: 8,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Material(
-                      color: Theme.of(context).colorScheme.surface.withValues(alpha: .90),
-                      borderRadius: BorderRadius.circular(14),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (onBack != null)
-                            IconButton(
-                              key: const Key('city-map-back'),
-                              tooltip: backLabel,
-                              onPressed: onBack,
-                              icon: const Icon(Icons.arrow_back),
-                            ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 12,
-                            ),
-                            child: Text(
-                              title,
-                              style: Theme.of(context).textTheme.titleLarge,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Material(
-                      color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.90),
-                      borderRadius: BorderRadius.circular(14),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            _actionButton(
-                              'academy', Icons.school_outlined, academyLabel,
-                              onOpenAcademy,
-                            ),
-                            _actionButton(
-                              'journal', Icons.menu_book_outlined, journalLabel,
-                              onOpenJournal,
-                            ),
-                            _actionButton(
-                              'inventory', Icons.backpack_outlined, inventoryLabel,
-                              onOpenInventory,
-                            ),
-                            _actionButton(
-                              'growlink', Icons.phone_iphone_outlined,
-                              growLinkLabel, onOpenGrowLink,
-                            ),
-                            _actionButton(
-                              'work', Icons.work_outline, workLabel, onOpenWork,
-                            ),
-                            _actionButton(
-                              'settings', Icons.settings_outlined, settingsLabel,
-                              onOpenSettings,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          );
-        },
+              ],
+            ),
+          ),
+        ],
       ),
     ),
   );

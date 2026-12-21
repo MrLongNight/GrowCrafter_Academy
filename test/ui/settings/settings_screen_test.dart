@@ -483,5 +483,4 @@ void main() {
     examsEnabled.dispose();
     timeFactor.dispose();
   });
-
 }

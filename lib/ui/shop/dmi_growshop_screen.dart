@@ -506,9 +506,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                 Text(
                   label,
                   maxLines: 1,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: Theme.of(context).textTheme.labelSmall
+                      ?.copyWith(fontWeight: FontWeight.w800),
                 ),
               ],
             ),
@@ -622,8 +621,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
               return Stack(
                 fit: StackFit.expand,
                 children: [
-                  if (bezel == null)
-                    const ColoredBox(color: Color(0xFF17251F)),
+                  if (bezel == null) const ColoredBox(color: Color(0xFF17251F)),
                   if (bezel != null)
                     Image.asset(
                       bezel.file,
