@@ -87,3 +87,9 @@ Der verbindliche Qualitätsnachweis besteht aus
 `.github/workflows/dev-build-android-apk.yml` auf demselben Commit-SHA.
 Workflow-Status und zugehörige Commit-SHAs werden nach Abschluss hier
 und im zentralen MVP-Implementierungsplan dokumentiert.
+
+## CI-Nachweis (21.12.2026)
+
+Der aktuelle `main`-Stand ist `636e94d7f3b4eac20139860ce8796c1f7bec18e6`. Der GitHub-Quality-Workflow `50850522634` hat Dependency-Lockfile-Prüfung, Localization-Generierung, Dart-Formatierung und `flutter analyze --no-fatal-infos` erfolgreich abgeschlossen. Der Schritt `flutter test --coverage --reporter expanded` läuft zum Zeitpunkt dieses Dokumentations-Commits noch; ein vollständiger grüner Quality-Status ist deshalb noch nicht bestätigt.
+
+Der Android-Release-Build `50850381066` wurde für Commit `fb80cf82e023c3eaff9a85f05c87c665523df6f9` erfolgreich abgeschlossen, einschließlich APK-Artefakt-Upload. Der App-Code dieses Commits entspricht dem aktuellen `main`; der nachfolgende Commit `636e94d` bereinigt nur einen versehentlich im Testfile verbliebenen Formatter-Log-Text. Visuelle Abnahme der Szene im laufenden Spiel bleibt separat erforderlich.
