@@ -902,16 +902,22 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
           top: top,
           child: FractionalTranslation(
             translation: const Offset(-0.5, -1),
-            child: Transform.scale(
-              scale: stageRect.width / layout.canvasWidth * track.scale,
-              alignment: Alignment.bottomCenter,
-              child: ExcludeSemantics(
-                child: Image.asset(
-                  entry.file,
-                  key: Key('s01-l0-track-' + track.trackId),
-                  fit: BoxFit.contain,
-                  gaplessPlayback: true,
-                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            child: SizedBox(
+              width: (track.trackId == 'street_vehicles' ? 360.0 : 150.0) *
+                  stageRect.width / layout.canvasWidth * track.scale,
+              height: (track.trackId == 'street_vehicles' ? 210.0 : 280.0) *
+                  stageRect.width / layout.canvasWidth * track.scale,
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: ExcludeSemantics(
+                  child: Image.asset(
+                    entry.file,
+                    key: Key('s01-l0-track-' + track.trackId),
+                    fit: BoxFit.contain,
+                    alignment: Alignment.bottomCenter,
+                    gaplessPlayback: true,
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                  ),
                 ),
               ),
             ),
