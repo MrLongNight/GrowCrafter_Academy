@@ -1,0 +1,803 @@
+{
+  "scene_id": "S02_seedshop",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "foreground_occlusion_crops": [
+    {
+      "id": "airlock_door_frame_left",
+      "x": 230,
+      "y": 270,
+      "width": 46,
+      "height": 638
+    },
+    {
+      "id": "airlock_door_frame_right",
+      "x": 510,
+      "y": 270,
+      "width": 42,
+      "height": 638
+    },
+    {
+      "id": "observation_window_sill",
+      "x": 648,
+      "y": 636,
+      "width": 624,
+      "height": 268
+    },
+    {
+      "id": "mother_table_front",
+      "x": 575,
+      "y": 826,
+      "width": 500,
+      "height": 154
+    },
+    {
+      "id": "cloning_workbench_front",
+      "x": 1075,
+      "y": 828,
+      "width": 340,
+      "height": 158
+    }
+  ],
+  "full_layers": {
+    "base": [
+      "cleanplate"
+    ],
+    "time_weather_variants": {
+      "layer": "l0_behind",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "anchor": "top_left",
+      "blend_mode": "normal",
+      "variants": {
+        "default": "commercial_showroom_airlock",
+        "day": "commercial_showroom_airlock",
+        "evening": "commercial_showroom_airlock",
+        "night": "commercial_showroom_airlock",
+        "counter_closeup": "commercial_counter_closeup"
+      }
+    },
+    "fx_presets": {
+      "layer": "l4_fx_light",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "anchor": "top_left",
+      "blend_mode": "screen",
+      "presets": {
+        "veg_led_full_on": {
+          "frames": [
+            "veg_led_daylight_on"
+          ],
+          "fps": 0,
+          "loop": false,
+          "opacity": 0.78,
+          "condition": "veg_lights_on"
+        },
+        "propagation_shelf_work": {
+          "frames": [
+            "propagation_shelf_glow"
+          ],
+          "fps": 0,
+          "loop": false,
+          "opacity": 0.72,
+          "condition": "propagation_lights_on || !veg_lights_on"
+        },
+        "airlock_open_spill": {
+          "frames": [
+            "airlock_showroom_spill"
+          ],
+          "fps": 0,
+          "loop": false,
+          "opacity": 0.68,
+          "condition": "airlock_door_open"
+        },
+        "window_ambient_spill": {
+          "frames": [
+            "airlock_showroom_spill"
+          ],
+          "fps": 0,
+          "loop": false,
+          "opacity": 0.42,
+          "condition": "showroom_lights_on && !airlock_door_open"
+        }
+      }
+    }
+  },
+  "clips": {
+    "airlock_door_open": {
+      "asset_id": "airlock_door_states",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 7,
+      "loop": false
+    },
+    "clip_fan_spin": {
+      "asset_id": "clip_fan_loop",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "ultrasonic_humidifier_mist": {
+      "asset_id": "cellar_micro_loops",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "aero_cloner_bubbles": {
+      "asset_id": "cellar_micro_loops",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "climate_controller_leds": {
+      "asset_id": "cellar_micro_loops",
+      "row": 2,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 3,
+      "loop": true
+    },
+    "cat_peek_airlock": {
+      "asset_id": "cellar_cat_sequence",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "cat_sleep_eurobox": {
+      "asset_id": "cellar_cat_sequence",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 3,
+      "loop": true
+    }
+  },
+  "moving_tracks": [],
+  "slots": [
+    {
+      "slot_id": "cellar_airlock_door",
+      "layer": "l2_dynamic",
+      "x": 393,
+      "y": 906,
+      "scale": 0.88,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "toggle_airlock_door_and_exit",
+      "pool": [
+        "cell:airlock_door_states:r0_c0",
+        "cell:airlock_door_states:r0_c1",
+        "cell:airlock_door_states:r0_c2",
+        "cell:airlock_door_states:r0_c3",
+        "clip:airlock_door_open"
+      ],
+      "fx_coupling": {
+        "cell:airlock_door_states:r0_c1": [
+          "airlock_open_spill"
+        ],
+        "cell:airlock_door_states:r0_c2": [
+          "airlock_open_spill"
+        ],
+        "cell:airlock_door_states:r0_c3": [
+          "airlock_open_spill"
+        ],
+        "clip:airlock_door_open": [
+          "airlock_open_spill"
+        ]
+      }
+    },
+    {
+      "slot_id": "ceiling_led_bar_left",
+      "layer": "l2_dynamic",
+      "x": 825,
+      "y": 335,
+      "scale": 0.62,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "toggle_veg_led_lighting",
+      "pool": [
+        "cell:led_bars_climate_xl:r0_c0",
+        "cell:led_bars_climate_xl:r0_c1"
+      ],
+      "fx_coupling": {
+        "cell:led_bars_climate_xl:r0_c1": [
+          "veg_led_full_on"
+        ]
+      }
+    },
+    {
+      "slot_id": "ceiling_led_bar_right",
+      "layer": "l2_dynamic",
+      "x": 1225,
+      "y": 335,
+      "scale": 0.56,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "toggle_veg_led_lighting",
+      "pool": [
+        "cell:led_bars_climate_xl:r0_c0",
+        "cell:led_bars_climate_xl:r0_c1"
+      ],
+      "fx_coupling": {
+        "cell:led_bars_climate_xl:r0_c1": [
+          "veg_led_full_on"
+        ]
+      }
+    },
+    {
+      "slot_id": "ceiling_carbon_filter_fan",
+      "layer": "l2_dynamic",
+      "x": 1560,
+      "y": 248,
+      "scale": 0.54,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "inspect_exhaust_carbon_filter",
+      "pool": [
+        "cell:led_bars_climate_xl:r1_c0"
+      ]
+    },
+    {
+      "slot_id": "wall_lab_coat_rack",
+      "layer": "l2_dynamic",
+      "x": 175,
+      "y": 660,
+      "scale": 0.42,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "inspect_cleanroom_lab_coat",
+      "pool": [
+        "cell:hygiene_station_m:r0_c1"
+      ]
+    },
+    {
+      "slot_id": "wall_thermo_hygrometer",
+      "layer": "l2_dynamic",
+      "x": 592,
+      "y": 478,
+      "scale": 0.24,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "inspect_room_climate_meter",
+      "pool": [
+        "cell:cloning_tools_xs:r1_c3"
+      ]
+    },
+    {
+      "slot_id": "wall_info_chart_upper",
+      "layer": "l2_dynamic",
+      "x": 1368,
+      "y": 438,
+      "scale": 0.36,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_botanical_wall_chart",
+      "pool": [
+        "cell:wall_charts_posters:r0_c0",
+        "cell:wall_charts_posters:r0_c1",
+        "cell:wall_charts_posters:r0_c2"
+      ]
+    },
+    {
+      "slot_id": "wall_whiteboard_lower",
+      "layer": "l2_dynamic",
+      "x": 1368,
+      "y": 608,
+      "scale": 0.36,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_strain_climate_whiteboard",
+      "pool": [
+        "cell:wall_charts_posters:r1_c0",
+        "cell:wall_charts_posters:r1_c1",
+        "cell:wall_charts_posters:r1_c2"
+      ]
+    },
+    {
+      "slot_id": "wall_climate_controller",
+      "layer": "l2_dynamic",
+      "x": 1708,
+      "y": 392,
+      "scale": 0.28,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "open_climate_controller",
+      "pool": [
+        "clip:climate_controller_leds"
+      ]
+    },
+    {
+      "slot_id": "wall_hygiene_dispenser",
+      "layer": "l2_dynamic",
+      "x": 1368,
+      "y": 732,
+      "scale": 0.3,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "use_hygiene_station",
+      "pool": [
+        "cell:hygiene_station_m:r0_c0"
+      ]
+    },
+    {
+      "slot_id": "wall_utility_sink",
+      "layer": "l2_dynamic",
+      "x": 1368,
+      "y": 878,
+      "scale": 0.34,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "wash_hands_sink",
+      "pool": [
+        "cell:hygiene_station_m:r1_c2"
+      ]
+    },
+    {
+      "slot_id": "floor_quarantine_tent",
+      "layer": "l2_dynamic",
+      "x": 132,
+      "y": 972,
+      "scale": 0.52,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.9,
+      "pick_mode": "fixed",
+      "interaction_id": "inspect_quarantine_tent",
+      "pool": [
+        "cell:hygiene_station_m:r0_c2"
+      ]
+    },
+    {
+      "slot_id": "floor_ultrasonic_humidifier",
+      "layer": "l2_dynamic",
+      "x": 556,
+      "y": 930,
+      "scale": 0.34,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "toggle_room_humidifier",
+      "pool": [
+        "clip:ultrasonic_humidifier_mist",
+        "cell:hygiene_station_m:r1_c0"
+      ]
+    },
+    {
+      "slot_id": "ebb_and_flow_mother_table",
+      "layer": "l2_dynamic",
+      "x": 825,
+      "y": 978,
+      "scale": 1.06,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "inspect_mother_plant_table",
+      "pool": [
+        "cell:grow_tables_benches:r0_c0"
+      ]
+    },
+    {
+      "slot_id": "mother_slot_01",
+      "layer": "l2_dynamic",
+      "x": 645,
+      "y": 826,
+      "scale": 0.42,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "inspect_or_clone_mother_plant_01",
+      "pool": [
+        "cell:mother_plants_giant_woody_wind_f1:r0_c0",
+        "cell:mother_plants_giant_woody_wind_f2:r0_c0",
+        "cell:mother_plants_giant_woody_wind_f3:r0_c0",
+        "cell:mother_plants_giant_woody_wind_f4:r0_c0",
+        "cell:mother_plants_giant_woody_wind_f5:r0_c0",
+        "cell:mother_plants_giant_woody_wind_f6:r0_c0",
+        "cell:mother_plants_set_a:r0_c0",
+        "cell:mother_plants_set_b:r0_c0"
+      ]
+    },
+    {
+      "slot_id": "mother_slot_02",
+      "layer": "l2_dynamic",
+      "x": 765,
+      "y": 826,
+      "scale": 0.42,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "inspect_or_clone_mother_plant_02",
+      "pool": [
+        "cell:mother_plants_giant_woody_wind_f1:r0_c1",
+        "cell:mother_plants_giant_woody_wind_f2:r0_c1",
+        "cell:mother_plants_giant_woody_wind_f3:r0_c1",
+        "cell:mother_plants_giant_woody_wind_f4:r0_c1",
+        "cell:mother_plants_giant_woody_wind_f5:r0_c1",
+        "cell:mother_plants_giant_woody_wind_f6:r0_c1",
+        "cell:mother_plants_set_a:r0_c1",
+        "cell:mother_plants_set_b:r0_c1"
+      ]
+    },
+    {
+      "slot_id": "mother_slot_03",
+      "layer": "l2_dynamic",
+      "x": 885,
+      "y": 826,
+      "scale": 0.42,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "inspect_or_clone_mother_plant_03",
+      "pool": [
+        "cell:mother_plants_giant_woody_wind_f1:r0_c2",
+        "cell:mother_plants_giant_woody_wind_f2:r0_c2",
+        "cell:mother_plants_giant_woody_wind_f3:r0_c2",
+        "cell:mother_plants_giant_woody_wind_f4:r0_c2",
+        "cell:mother_plants_giant_woody_wind_f5:r0_c2",
+        "cell:mother_plants_giant_woody_wind_f6:r0_c2",
+        "cell:mother_plants_set_a:r0_c2",
+        "cell:mother_plants_set_b:r1_c0"
+      ]
+    },
+    {
+      "slot_id": "mother_slot_04",
+      "layer": "l2_dynamic",
+      "x": 1005,
+      "y": 826,
+      "scale": 0.42,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "inspect_or_clone_mother_plant_04",
+      "pool": [
+        "cell:mother_plants_giant_woody_wind_f1:r1_c0",
+        "cell:mother_plants_giant_woody_wind_f2:r1_c0",
+        "cell:mother_plants_giant_woody_wind_f3:r1_c0",
+        "cell:mother_plants_giant_woody_wind_f4:r1_c0",
+        "cell:mother_plants_giant_woody_wind_f5:r1_c0",
+        "cell:mother_plants_giant_woody_wind_f6:r1_c0",
+        "cell:mother_plants_giant_woody_wind_f1:r1_c1",
+        "cell:mother_plants_giant_woody_wind_f2:r1_c1",
+        "cell:mother_plants_giant_woody_wind_f3:r1_c1",
+        "cell:mother_plants_giant_woody_wind_f4:r1_c1",
+        "cell:mother_plants_giant_woody_wind_f5:r1_c1",
+        "cell:mother_plants_giant_woody_wind_f6:r1_c1",
+        "cell:mother_plants_giant_woody_wind_f1:r1_c2",
+        "cell:mother_plants_giant_woody_wind_f2:r1_c2",
+        "cell:mother_plants_giant_woody_wind_f3:r1_c2",
+        "cell:mother_plants_giant_woody_wind_f4:r1_c2",
+        "cell:mother_plants_giant_woody_wind_f5:r1_c2",
+        "cell:mother_plants_giant_woody_wind_f6:r1_c2",
+        "cell:mother_plants_set_a:r1_c0",
+        "cell:mother_plants_set_a:r1_c1",
+        "cell:mother_plants_set_a:r1_c2",
+        "cell:mother_plants_set_b:r1_c1"
+      ]
+    },
+    {
+      "slot_id": "clip_fan_left",
+      "layer": "l2_dynamic",
+      "x": 608,
+      "y": 710,
+      "scale": 0.28,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "toggle_circulation_fans",
+      "pool": [
+        "clip:clip_fan_spin"
+      ]
+    },
+    {
+      "slot_id": "clip_fan_right",
+      "layer": "l2_dynamic",
+      "x": 1044,
+      "y": 710,
+      "scale": 0.28,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "toggle_circulation_fans",
+      "pool": [
+        "clip:clip_fan_spin"
+      ]
+    },
+    {
+      "slot_id": "cloning_workbench",
+      "layer": "l2_dynamic",
+      "x": 1245,
+      "y": 986,
+      "scale": 0.84,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "open_cloning_workbench",
+      "pool": [
+        "cell:grow_tables_benches:r0_c1"
+      ]
+    },
+    {
+      "slot_id": "floor_pedal_trash_bin",
+      "layer": "l2_dynamic",
+      "x": 1055,
+      "y": 992,
+      "scale": 0.34,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "dispose_plant_trimmings",
+      "pool": [
+        "cell:hygiene_station_m:r1_c1"
+      ]
+    },
+    {
+      "slot_id": "workbench_propagation_tray",
+      "layer": "l2_dynamic",
+      "x": 1142,
+      "y": 828,
+      "scale": 0.32,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.95,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_workbench_cuttings",
+      "pool": [
+        "cell:propagation_domes_m:r0_c0",
+        "cell:propagation_domes_m:r0_c1",
+        "cell:propagation_domes_m:r0_c2",
+        "cell:propagation_domes_m:r1_c0",
+        "clip:aero_cloner_bubbles"
+      ]
+    },
+    {
+      "slot_id": "workbench_cloning_tools_left",
+      "layer": "l2_dynamic",
+      "x": 1255,
+      "y": 828,
+      "scale": 0.26,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_cloning_tools",
+      "pool": [
+        "cell:cloning_tools_xs:r0_c0",
+        "cell:cloning_tools_xs:r0_c1",
+        "cell:cloning_tools_xs:r1_c0",
+        "cell:cloning_tools_xs:r1_c1",
+        "cell:cloning_tools_xs:r2_c3"
+      ]
+    },
+    {
+      "slot_id": "workbench_cloning_tools_right",
+      "layer": "l2_dynamic",
+      "x": 1352,
+      "y": 828,
+      "scale": 0.26,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.9,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_cloning_tools",
+      "pool": [
+        "cell:cloning_tools_xs:r0_c2",
+        "cell:cloning_tools_xs:r0_c3",
+        "cell:cloning_tools_xs:r1_c2",
+        "cell:cloning_tools_xs:r2_c0",
+        "cell:cloning_tools_xs:r2_c1",
+        "cell:cloning_tools_xs:r2_c2"
+      ]
+    },
+    {
+      "slot_id": "workbench_lower_storage",
+      "layer": "l2_dynamic",
+      "x": 1245,
+      "y": 936,
+      "scale": 0.3,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.85,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_propagation_supplies",
+      "pool": [
+        "cell:propagation_domes_m:r1_c2",
+        "cell:propagation_domes_m:r1_c1"
+      ]
+    },
+    {
+      "slot_id": "floor_room_dehumidifier",
+      "layer": "l2_dynamic",
+      "x": 1442,
+      "y": 948,
+      "scale": 0.44,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "inspect_room_dehumidifier",
+      "pool": [
+        "cell:led_bars_climate_xl:r1_c1"
+      ]
+    },
+    {
+      "slot_id": "propagation_shelving_rack",
+      "layer": "l2_dynamic",
+      "x": 1635,
+      "y": 952,
+      "scale": 0.84,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "inspect_propagation_rack",
+      "pool": [
+        "cell:grow_tables_benches:r0_c2"
+      ],
+      "fx_coupling": {
+        "cell:grow_tables_benches:r0_c2": [
+          "propagation_shelf_work"
+        ]
+      }
+    },
+    {
+      "slot_id": "rack_tier1_left",
+      "layer": "l2_dynamic",
+      "x": 1554,
+      "y": 656,
+      "scale": 0.28,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_propagation_tray_tier1",
+      "pool": [
+        "cell:propagation_domes_m:r0_c0",
+        "cell:propagation_domes_m:r0_c1",
+        "cell:propagation_domes_m:r0_c2"
+      ]
+    },
+    {
+      "slot_id": "rack_tier1_right",
+      "layer": "l2_dynamic",
+      "x": 1714,
+      "y": 656,
+      "scale": 0.28,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.95,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_propagation_tray_tier1",
+      "pool": [
+        "cell:propagation_domes_m:r0_c0",
+        "cell:propagation_domes_m:r0_c1",
+        "cell:propagation_domes_m:r0_c2"
+      ]
+    },
+    {
+      "slot_id": "rack_tier2_left",
+      "layer": "l2_dynamic",
+      "x": 1554,
+      "y": 788,
+      "scale": 0.28,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_propagation_tray_tier2",
+      "pool": [
+        "cell:propagation_domes_m:r0_c1",
+        "cell:propagation_domes_m:r0_c2",
+        "cell:propagation_domes_m:r1_c0",
+        "cell:propagation_domes_m:r1_c1"
+      ]
+    },
+    {
+      "slot_id": "rack_tier2_right",
+      "layer": "l2_dynamic",
+      "x": 1714,
+      "y": 788,
+      "scale": 0.28,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.95,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_propagation_tray_tier2",
+      "pool": [
+        "clip:aero_cloner_bubbles",
+        "cell:propagation_domes_m:r1_c0",
+        "cell:propagation_domes_m:r0_c0"
+      ]
+    },
+    {
+      "slot_id": "rack_tier3_left",
+      "layer": "l2_dynamic",
+      "x": 1554,
+      "y": 912,
+      "scale": 0.28,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.9,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_propagation_tray_tier3",
+      "pool": [
+        "cell:propagation_domes_m:r1_c2",
+        "cell:propagation_domes_m:r1_c1"
+      ]
+    },
+    {
+      "slot_id": "rack_tier3_right",
+      "layer": "l2_dynamic",
+      "x": 1714,
+      "y": 912,
+      "scale": 0.28,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.85,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_propagation_tray_tier3",
+      "pool": [
+        "cell:propagation_domes_m:r1_c2",
+        "cell:propagation_domes_m:r0_c0",
+        "cell:propagation_domes_m:r1_c0"
+      ]
+    },
+    {
+      "slot_id": "nutrient_reservoir_tank",
+      "layer": "l2_dynamic",
+      "x": 1838,
+      "y": 1012,
+      "scale": 0.66,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "inspect_nutrient_tank",
+      "pool": [
+        "cell:grow_tables_benches:r0_c3"
+      ]
+    },
+    {
+      "slot_id": "cat_airlock_threshold",
+      "layer": "l2_dynamic",
+      "x": 472,
+      "y": 958,
+      "scale": 0.42,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.35,
+      "pick_mode": "state_driven",
+      "interaction_id": "pet_curious_shop_cat",
+      "pool": [
+        "clip:cat_peek_airlock",
+        "clip:cat_sleep_eurobox"
+      ]
+    },
+    {
+      "slot_id": "furniture_hires_variant_backup",
+      "layer": "l2_dynamic",
+      "x": 825,
+      "y": 978,
+      "scale": 0.56,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "inspect_mother_plant_table",
+      "pool": [
+        "cell:grow_tables_benches_2x2:r0_c0",
+        "cell:grow_tables_benches_2x2:r0_c1",
+        "cell:grow_tables_benches_2x2:r1_c0",
+        "cell:grow_tables_benches_2x2:r1_c1"
+      ]
+    }
+  ]
+}
