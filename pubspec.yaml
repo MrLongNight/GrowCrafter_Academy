@@ -113,8 +113,8 @@ flutter:
     - game_assets/runtime/scenes/S08_stadtpark/l3_occlusion/
     - game_assets/runtime/scenes/S08_stadtpark/l4_fx_light/
     - game_assets/runtime/sprites/
-    - game_assets/runtime/sprites/characters/C01_character-male/\n    - game_assets/runtime/characters/modular_humanoid_v1.glb
-    - game_assets/runtime/characters/C01_character-male/
+    - game_assets/runtime/sprites/characters/C01_character-male/
+    - game_assets/runtime/characters/modular_humanoid_v1.glb
     # Calibrated C01 v3.0.0 modular PNG rig (source package remains in game_assets).
     - game_assets/C01_character-male_import_package/C01_character-male_rig_calibrated.json
     - game_assets/C01_character-male_import_package/sprites/
