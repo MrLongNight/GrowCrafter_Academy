@@ -1,33 +1,33 @@
 name: "DEV · Android APK Build"
 
+# The APK is built only from the exact commit whose complete quality workflow passed.
 on:
-  push:
+  workflow_run:
+    workflows:
+      - "DEV · Quality Checks"
+    types:
+      - completed
     branches:
       - main
-    paths:
-      - 'lib/**'
-      - 'assets/**'
-      - 'game_assets/**'
-      - 'android/**'
-      - 'pubspec.yaml'
-      - 'pubspec.lock'
-      - '.github/workflows/dev-build-android-apk.yml'
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: android-apk-build-${{ github.ref }}
+  group: android-apk-build-${{ github.event.workflow_run.head_sha }}
   cancel-in-progress: true
 
 jobs:
   build-apk:
     name: Build Android APK
+    # A failed, cancelled, or otherwise non-successful quality run must never build an APK.
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout the exact quality-checked commit
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
 
       - name: Set up Java
         uses: actions/setup-java@v4

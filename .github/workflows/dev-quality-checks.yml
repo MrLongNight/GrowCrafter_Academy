@@ -6,6 +6,10 @@ on:
       - main
     paths:
       - 'lib/**'
+      - 'assets/**'
+      - 'android/**'
+      - 'game_assets/**'
+      - '.github/workflows/dev-build-android-apk.yml'
       # Widget tests and their host-app harnesses are part of the quality gate.
       - 'test/**'
       - 'tool/**'
