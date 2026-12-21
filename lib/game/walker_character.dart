@@ -445,8 +445,8 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                 ),
               if (_joystickCenter case final center?)
                 Positioned(
-                  left: (center.dx - 36).clamp(0.0, math.max(0.0, width - 72)),
-                  top: (center.dy - 36).clamp(0.0, math.max(0.0, height - 72)),
+                  left: (center.dx - 36).clamp(0.0, math.max(0.0, width - 72)).toDouble(),
+                  top: (center.dy - 36).clamp(0.0, math.max(0.0, height - 72)).toDouble(),
                   width: 72,
                   height: 72,
                   child: IgnorePointer(
@@ -458,8 +458,8 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                       ),
                       child: Align(
                         alignment: Alignment(
-                          (_joystickDelta.dx / 36).clamp(-1.0, 1.0),
-                          (_joystickDelta.dy / 36).clamp(-1.0, 1.0),
+                          (_joystickDelta.dx / 36).clamp(-1.0, 1.0).toDouble(),
+                          (_joystickDelta.dy / 36).clamp(-1.0, 1.0).toDouble(),
                         ),
                         child: Container(
                           width: 27,
