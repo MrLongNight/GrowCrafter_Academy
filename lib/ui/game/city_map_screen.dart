@@ -121,8 +121,7 @@ final class CityMapScreen extends StatelessWidget {
                         left: mapConstraints.maxWidth * 0.51,
                         top: mapConstraints.maxHeight * 0.60,
                         icon: Icons.nature_people_outlined,
-                        disabledReason:
-                            disabledReasons[SceneId.s08Stadtpark],
+                        disabledReason: disabledReasons[SceneId.s08Stadtpark],
                       ),
                       _point(
                         context,
@@ -138,8 +137,7 @@ final class CityMapScreen extends StatelessWidget {
                         left: mapConstraints.maxWidth * 0.43,
                         top: mapConstraints.maxHeight * 0.82,
                         icon: Icons.recycling_outlined,
-                        disabledReason:
-                            disabledReasons[SceneId.s10Entsorgung],
+                        disabledReason: disabledReasons[SceneId.s10Entsorgung],
                       ),
                     ],
                   ),
@@ -155,9 +153,7 @@ final class CityMapScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Material(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .surface
+                  color: Theme.of(context).colorScheme.surface
                       .withValues(alpha: 0.90),
                   borderRadius: BorderRadius.circular(14),
                   child: Row(
@@ -184,9 +180,7 @@ final class CityMapScreen extends StatelessWidget {
                   ),
                 ),
                 Material(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .surface
+                  color: Theme.of(context).colorScheme.surface
                       .withValues(alpha: 0.90),
                   borderRadius: BorderRadius.circular(14),
                   child: Padding(
@@ -270,7 +264,8 @@ final class CityMapScreen extends StatelessWidget {
     final label = sceneLabels[scene] ?? scene.folderName;
     final enabled = disabledReason == null;
     final semanticLabel = enabled ? label : '$label. $disabledReason';
-    final selected = enabled &&
+    final selected =
+        enabled &&
         (currentScene == scene ||
             (scene == SceneId.s03Wohnzimmer &&
                 currentScene == SceneId.s04SchlafzimmerGrowzelt));
