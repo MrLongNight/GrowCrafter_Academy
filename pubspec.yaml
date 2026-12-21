@@ -76,6 +76,7 @@ flutter:
     - game_assets/runtime/content/de/indoor_basics/
     - game_assets/runtime/content/en/
     - game_assets/runtime/manifest.json
+    - game_assets/scenes/S01_growshop/S01_growshop_layout.json
     # City-map import preview; visual/runtime approval remains a separate gate.
     - game_assets/scenes/city_map/l1_base/city_master.webp
     - game_assets/runtime/scenes/

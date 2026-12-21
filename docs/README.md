@@ -19,6 +19,7 @@ Die Dokumentation ist nach Themen gegliedert. Diese Datei ist der Einstiegspunkt
 
 ## Umsetzung
 - [MVP-Implementierungsplan](implementation/MVP-Implementierungsplan.md)
+- [S01 Growshop – datengetriebenes Szenenlayout](implementation/S01-GROWSHOP-DATA-DRIVEN-LAYOUT.md)
 - [Feature-Implementierungsplan nach dem MVP](implementation/Features-Implementierungsplan.md)
 - [Audio- und Radio-Implementierungsplan](implementation/AUDIO_RADIO_IMPLEMENTATION_PLAN.md)
 - [Nacharbeiten und Korrekturen](implementation/Nacharbeiten&Korrekturen.md)

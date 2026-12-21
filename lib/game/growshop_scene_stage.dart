@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
+import 'package:growcrafter_academy/game/scene_layout_config.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -43,6 +44,9 @@ class GrowshopSceneStage extends StatefulWidget {
     this.posterRightIndex = 1,
     this.tentDemoVariant = 2,
     this.drinkVariant = 0,
+    this.layoutConfig,
+    this.variationSeed,
+    this.discoMode = false,
     super.key,
   });
 
@@ -102,6 +106,15 @@ class GrowshopSceneStage extends StatefulWidget {
 
   /// Selected drink sequence 0–3; only one drink occupies the counter edge.
   final int drinkVariant;
+
+  /// Optional parsed layout used for seeded, data-driven scene placement.
+  final SceneLayoutConfig? layoutConfig;
+
+  /// Per-visit seed; null preserves the established deterministic layout.
+  final int? variationSeed;
+
+  /// Disco presentation state shared with the foreground FX layer.
+  final bool discoMode;
 
   @override
   State<GrowshopSceneStage> createState() => _GrowshopSceneStageState();
@@ -576,7 +589,9 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       child: IgnorePointer(
         child: ClipPath(
           key: const Key('s01-l2-counter-front-occlusion'),
-          clipper: const _GrowshopCounterFrontClipper(),
+          clipper: _GrowshopCounterFrontClipper(
+            crop: widget.layoutConfig?.counterOcclusionCrop,
+          ),
           child: ExcludeSemantics(
             child: Image.asset(
               cleanplate.file,
@@ -631,6 +646,311 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     );
   }
 
+
+  bool get _usesDataDrivenLayout =>
+      widget.layoutConfig != null &&
+      widget.variationSeed != null &&
+      widget.layoutConfig!.slots.isNotEmpty;
+
+  Map<String, String> _layoutStateOverrides() {
+    final tentOpen =
+        widget.tentDemoVariant.clamp(1, 2).toInt() == 2;
+    final shopkeeperMode = switch (widget.shopkeeperMode) {
+      GrowshopShopkeeperMode.talk => 'talk',
+      GrowshopShopkeeperMode.explain => 'explain',
+      GrowshopShopkeeperMode.react => 'react',
+      _ => 'idle',
+    };
+    final catMode = switch (widget.catMode) {
+      GrowshopCatMode.sleep => 'sleep',
+      GrowshopCatMode.wakeGreet => 'wake_greet',
+      GrowshopCatMode.groomSettle => 'groom_settle',
+    };
+    return <String, String>{
+      'corner_left_demo_tent':
+          'cell:tent_demo:r0_c' + (tentOpen ? '1' : '0'),
+      'shopkeeper_behind_counter':
+          'clip:shopkeeper_upper_' + shopkeeperMode,
+      'cat_spot_window_floor': 'clip:cat_' + catMode,
+      if (tentOpen) 'floor_left_demo_prop': 'clip:dwc_bucket',
+    };
+  }
+
+  String _layoutPlacementKey(SceneLayoutPlacement placement) {
+    final layer = placement.slot.layer == 'l3_occlusion' ? 'l3' : 'l2';
+    final reference = placement.reference;
+    final cell = RegExp(r'^cell:([^:]+):r(\d+)_c(\d+)$')
+        .firstMatch(reference);
+    if (cell != null) {
+      final atlas = cell.group(1)!;
+      final row = int.parse(cell.group(2)!);
+      final column = int.parse(cell.group(3)!);
+      final columns = widget.layoutConfig!.atlasColumns[atlas] ?? 1;
+      final index = row * columns + column + 1;
+      final frame = index.toString().padLeft(2, '0');
+      return switch (atlas) {
+        'shelf_set_a' => 's01-l2-shelf-set-a-' + frame,
+        'shelf_set_b' => 's01-l2-shelf-set-b-' + frame,
+        'wall_posters_chalk' => 's01-l2-wall-poster-' + frame,
+        'tent_demo' => 's01-l2-tent-demo',
+        'floor_props' => 's01-l2-floor-prop-' + frame,
+        'counter_props_s' => 's01-l2-counter-prop-' + frame,
+        'counter_small_props' =>
+          's01-l2-counter-small-prop-' + frame,
+        'customers_a' || 'customers_b' =>
+          's01-l2-customer-' +
+              (placement.slot.slotId.endsWith('right')
+                  ? 'browse-right'
+                  : 'browse-left'),
+        'shopkeeper_states_a' || 'shopkeeper_states_b' =>
+          's01-l2-shopkeeper-body',
+        _ => 's01-' + layer + '-' + atlas + '-' + frame,
+      };
+    }
+    final clipId = reference.substring('clip:'.length);
+    return switch (clipId) {
+      'dwc_bucket' => 's01-l2-animated-prop-dwc',
+      'clip_fan' => 's01-l2-animated-prop-fan',
+      'climate_controller' => 's01-l2-animated-prop-climate-controller',
+      'humidifier' => 's01-l2-animated-prop-humidifier',
+      'coffee' => 's01-l2-mug-01',
+      'cola' => 's01-l2-mug-02',
+      'water' => 's01-l2-mug-03',
+      'orange_soda' => 's01-l2-mug-04',
+      'customer_hoodie_browse' => 's01-l2-customer-hoodie',
+      'customer_tote_browse' => 's01-l2-customer-tote',
+      'shopkeeper_idle' ||
+      'shopkeeper_talk' ||
+      'shopkeeper_wave' ||
+      'shopkeeper_clipboard' ||
+      'shopkeeper_upper_idle' ||
+      'shopkeeper_upper_talk' ||
+      'shopkeeper_upper_explain' ||
+      'shopkeeper_upper_react' => 's01-l2-shopkeeper-upper',
+      'cat_sleep' || 'cat_wake_greet' || 'cat_groom_settle' =>
+        's01-l2-cat',
+      _ => 's01-' + layer + '-' + clipId,
+    };
+  }
+
+  Widget _placeLayoutEntry(
+    AssetManifestEntry entry,
+    SceneLayoutSlot slot,
+    Rect stageRect, {
+    required Key key,
+  }) {
+    final layout = widget.layoutConfig!;
+    final left = stageRect.left +
+        slot.x / layout.canvasWidth * stageRect.width;
+    final top = stageRect.top +
+        slot.y / layout.canvasHeight * stageRect.height;
+    final viewportScale = stageRect.width / layout.canvasWidth;
+    final alignment = switch (slot.anchor) {
+      'top_left' => const Offset(0, 0),
+      'center' => const Offset(-0.5, -0.5),
+      _ => const Offset(-0.5, -1),
+    };
+    return Positioned(
+      left: left,
+      top: top,
+      child: FractionalTranslation(
+        translation: alignment,
+        child: Transform.scale(
+          scale: viewportScale * slot.scale,
+          alignment: Alignment.bottomCenter,
+          child: ExcludeSemantics(
+            child: Image.asset(
+              entry.file,
+              key: key,
+              fit: BoxFit.contain,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _layoutSlotWidgets(
+    Rect stageRect,
+    bool reducedMotion, {
+    required String layer,
+  }) {
+    final layout = widget.layoutConfig!;
+    final seed = widget.variationSeed! + (widget.discoMode ? 104729 : 0);
+    final placements = layout.selectPlacements(
+      registry: widget.registry,
+      seed: seed,
+      demoTentOpen: widget.tentDemoVariant.clamp(1, 2).toInt() == 2,
+      stateOverrides: _layoutStateOverrides(),
+    );
+    final seenKeys = <String>{};
+    final result = <Widget>[];
+    for (final placement in placements) {
+      if (placement.slot.layer != layer) continue;
+      if (placement.slot.slotId == 'shop_glass_door' ||
+          placement.slot.slotId == 'door_frame_person_sensor' ||
+          placement.slot.slotId == 'wall_security_camera') {
+        continue;
+      }
+      final frames = placement.frames;
+      final fps = placement.fps > 0 ? placement.fps : 6;
+      final frameIndex = reducedMotion
+          ? 0
+          : (_elapsedMs * fps ~/ 1000) % frames.length;
+      final entry = frames[frameIndex];
+      var keyName = _layoutPlacementKey(placement);
+      if (!seenKeys.add(keyName)) {
+        keyName += '-' + placement.slot.slotId;
+        seenKeys.add(keyName);
+      }
+      if (placement.slot.slotId == 'shopkeeper_behind_counter') {
+        final bodyClipId = switch (widget.shopkeeperMode) {
+          GrowshopShopkeeperMode.talk => 'shopkeeper_talk',
+          GrowshopShopkeeperMode.wave => 'shopkeeper_wave',
+          GrowshopShopkeeperMode.clipboard => 'shopkeeper_clipboard',
+          _ => 'shopkeeper_idle',
+        };
+        final bodyFrames = layout.resolveClipReference(
+          'clip:' + bodyClipId,
+          widget.registry,
+        );
+        if (bodyFrames.isNotEmpty) {
+          final bodyFps = layout.clips[bodyClipId]?.fps ?? 0;
+          final bodyIndex = reducedMotion || bodyFps <= 0
+              ? 0
+              : (_elapsedMs * bodyFps ~/ 1000) % bodyFrames.length;
+          result.add(
+            _placeLayoutEntry(
+              bodyFrames[bodyIndex],
+              placement.slot,
+              stageRect,
+              key: const Key('s01-l2-shopkeeper-body'),
+            ),
+          );
+        }
+        if (widget.shopkeeperMode == GrowshopShopkeeperMode.wave ||
+            widget.shopkeeperMode == GrowshopShopkeeperMode.clipboard) {
+          continue;
+        }
+        keyName = 's01-l2-shopkeeper-upper';
+        seenKeys.add(keyName);
+      }
+      result.add(
+        _placeLayoutEntry(
+          entry,
+          placement.slot,
+          stageRect,
+          key: Key(keyName),
+        ),
+      );
+    }
+    return result;
+  }
+
+  List<Widget> _layoutTrafficWidgets(
+    Rect stageRect,
+    bool reducedMotion,
+  ) {
+    final layout = widget.layoutConfig!;
+    final tracks = layout.selectMovingTracks(
+      registry: widget.registry,
+      seed: widget.variationSeed! + (widget.discoMode ? 130363 : 0),
+    );
+    final result = <Widget>[];
+    for (final selected in tracks) {
+      final track = selected.track;
+      final distance = (track.endX - track.startX).abs();
+      final travelDuration = track.speedPixelsPerSecond <= 0
+          ? 0.0
+          : distance / track.speedPixelsPerSecond;
+      final trackSeed = track.trackId.codeUnits.fold<int>(
+        widget.variationSeed!,
+        (value, codeUnit) => (value * 31 + codeUnit) & 0x7fffffff,
+      );
+      final trackRandom = math.Random(trackSeed);
+      final spawnInterval = track.spawnIntervalMin +
+          trackRandom.nextDouble() *
+              (track.spawnIntervalMax - track.spawnIntervalMin);
+      final cycleDuration = travelDuration + spawnInterval;
+      final spawnOffset = cycleDuration <= 0
+          ? 0.0
+          : trackRandom.nextDouble() * cycleDuration;
+      final phase = reducedMotion
+          ? travelDuration / 2
+          : (_elapsedMs / 1000 + spawnOffset) %
+              (cycleDuration <= 0 ? 1 : cycleDuration);
+      if (!reducedMotion && phase > travelDuration) continue;
+      final progress = travelDuration <= 0
+          ? 1.0
+          : (phase / travelDuration).clamp(0.0, 1.0).toDouble();
+      final x = track.startX + (track.endX - track.startX) * progress;
+      final frameIndex = reducedMotion || selected.fps <= 0
+          ? 0
+          : (_elapsedMs * selected.fps ~/ 1000) %
+              selected.frames.length;
+      final entry = selected.frames[frameIndex];
+      final left = stageRect.left +
+          x / layout.canvasWidth * stageRect.width;
+      final top = stageRect.top +
+          track.y / layout.canvasHeight * stageRect.height;
+      result.add(
+        Positioned(
+          left: left,
+          top: top,
+          child: FractionalTranslation(
+            translation: const Offset(-0.5, -1),
+            child: Transform.scale(
+              scale: stageRect.width /
+                  layout.canvasWidth *
+                  track.scale,
+              alignment: Alignment.bottomCenter,
+              child: ExcludeSemantics(
+                child: Image.asset(
+                  entry.file,
+                  key: Key('s01-l0-track-' + track.trackId),
+                  fit: BoxFit.contain,
+                  gaplessPlayback: true,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    return result;
+  }
+
+  Widget? _sceneSkyLayer(String fallbackFile) {
+    if (_usesDataDrivenLayout) {
+      final period = SceneManager.dayPeriodForHour(widget.hourOfDay);
+      final variant = widget.weather == GrowshopSceneWeather.rain
+          ? 'rain'
+          : period.name;
+      final entry = widget.layoutConfig!.resolveTimeWeatherVariant(
+        variant,
+        widget.registry,
+      );
+      if (entry != null) {
+        return Positioned.fill(
+          child: ExcludeSemantics(
+            child: Image.asset(
+              entry.file,
+              key: const Key('s01-l0-sky'),
+              fit: BoxFit.fill,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+        );
+      }
+    }
+    return _fullLayer(fallbackFile, key: const Key('s01-l0-sky'));
+  }
+
+
   @override
   Widget build(BuildContext context) {
     final reducedMotion =
@@ -668,53 +988,63 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                         color: Colors.white54,
                       ),
                     ),
-                  if (_fullLayer(sky, key: const Key('s01-l0-sky'))
-                      case final Widget skyLayer)
+                  if (_sceneSkyLayer(sky) case final Widget skyLayer)
                     skyLayer,
-                  ..._traffic(rect, reducedMotion),
+                  if (_usesDataDrivenLayout)
+                    ..._layoutTrafficWidgets(rect, reducedMotion)
+                  else
+                    ..._traffic(rect, reducedMotion),
                   if (_fullLayer(
                         'cleanplate_full.webp',
                         key: const Key('s01-l1-cleanplate'),
                       )
                       case final Widget baseLayer)
                     baseLayer,
-                  if (_placeFile(
-                        'tent_demo_' +
-                            _twoDigits(
-                              widget.tentDemoVariant.clamp(1, 2).toInt(),
-                            ) +
-                            '_trans.webp',
-                        const Rect.fromLTWH(0.012, 0.475, 0.165, 0.375),
-                        rect,
-                        key: const Key('s01-l2-tent-demo'),
-                      )
-                      case final Widget tent)
-                    tent,
-                  ..._shelfStock(rect),
-                  ..._posters(rect),
-                  if (_customer(
-                        'customer_hoodie_browse_trans_f',
-                        'customers_a_',
-                        const Rect.fromLTWH(0.53, 0.43, 0.115, 0.40),
-                        rect,
-                        key: const Key('s01-l2-customer-hoodie'),
-                        reducedMotion: reducedMotion,
-                      )
-                      case final Widget customer)
-                    customer,
-                  if (_customer(
-                        'customer_tote_browse_trans_f',
-                        'customers_b_',
-                        const Rect.fromLTWH(0.68, 0.43, 0.115, 0.40),
-                        rect,
-                        key: const Key('s01-l2-customer-tote'),
-                        reducedMotion: reducedMotion,
-                      )
-                      case final Widget customer)
-                    customer,
-                  ..._shopkeeper(rect, reducedMotion),
-                  ..._floorProps(rect),
-                  ..._animatedProps(rect, reducedMotion),
+                  if (_usesDataDrivenLayout)
+                    ..._layoutSlotWidgets(
+                      rect,
+                      reducedMotion,
+                      layer: 'l2_dynamic',
+                    )
+                  else ...[
+                    if (_placeFile(
+                          'tent_demo_' +
+                              _twoDigits(
+                                widget.tentDemoVariant.clamp(1, 2).toInt(),
+                              ) +
+                              '_trans.webp',
+                          const Rect.fromLTWH(0.012, 0.475, 0.165, 0.375),
+                          rect,
+                          key: const Key('s01-l2-tent-demo'),
+                        )
+                        case final Widget tent)
+                      tent,
+                    ..._shelfStock(rect),
+                    ..._posters(rect),
+                    if (_customer(
+                          'customer_hoodie_browse_trans_f',
+                          'customers_a_',
+                          const Rect.fromLTWH(0.53, 0.43, 0.115, 0.40),
+                          rect,
+                          key: const Key('s01-l2-customer-hoodie'),
+                          reducedMotion: reducedMotion,
+                        )
+                        case final Widget customer)
+                      customer,
+                    if (_customer(
+                          'customer_tote_browse_trans_f',
+                          'customers_b_',
+                          const Rect.fromLTWH(0.68, 0.43, 0.115, 0.40),
+                          rect,
+                          key: const Key('s01-l2-customer-tote'),
+                          reducedMotion: reducedMotion,
+                        )
+                        case final Widget customer)
+                      customer,
+                    ..._shopkeeper(rect, reducedMotion),
+                    ..._floorProps(rect),
+                    ..._animatedProps(rect, reducedMotion),
+                  ],
                   if (_counterFrontOcclusion()
                       case final Widget counterOcclusion)
                     counterOcclusion,
@@ -734,6 +1064,19 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                       ),
                     ),
                   ),
+                  if (_usesDataDrivenLayout)
+                    ..._layoutSlotWidgets(
+                      rect,
+                      reducedMotion,
+                      layer: 'l3_occlusion',
+                    )
+                  else ...[
+                    ..._counterProps(rect),
+                    ..._drinks(rect, reducedMotion),
+                    ..._smallProps(rect),
+                    if (_cat(rect, reducedMotion) case final Widget cat)
+                      cat,
+                  ],
                   if (_placeFile(
                         'terminal_wall_trans_OK.webp',
                         const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
@@ -742,10 +1085,6 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                       )
                       case final Widget orderingTerminal)
                     orderingTerminal,
-                  ..._counterProps(rect),
-                  ..._drinks(rect, reducedMotion),
-                  ..._smallProps(rect),
-                  if (_cat(rect, reducedMotion) case final Widget cat) cat,
                   if (widget.onTapTents != null)
                     _hotspot(
                       stageRect: rect,
@@ -787,18 +1126,41 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
 
 /// Pixel-identical counter-front crop from the approved cleanplate.
 class _GrowshopCounterFrontClipper extends CustomClipper<Path> {
-  const _GrowshopCounterFrontClipper();
+  const _GrowshopCounterFrontClipper({this.crop});
+
+  final SceneLayoutRect? crop;
 
   @override
-  Path getClip(Size size) => Path()
-    ..moveTo(size.width * 0.238, size.height * 0.663)
-    ..lineTo(size.width * 0.497, size.height * 0.665)
-    ..lineTo(size.width * 0.486, size.height * 0.924)
-    ..lineTo(size.width * 0.246, size.height * 0.925)
-    ..close();
+  Path getClip(Size size) {
+    final bounds = crop;
+    if (bounds == null) {
+      return Path()
+        ..moveTo(size.width * 0.238, size.height * 0.663)
+        ..lineTo(size.width * 0.497, size.height * 0.665)
+        ..lineTo(size.width * 0.486, size.height * 0.924)
+        ..lineTo(size.width * 0.246, size.height * 0.925)
+        ..close();
+    }
+    const referenceWidth = 1920.0;
+    const referenceHeight = 1080.0;
+    final left = bounds.x / referenceWidth;
+    final top = bounds.y / referenceHeight;
+    final right = (bounds.x + bounds.width) / referenceWidth;
+    final bottom = (bounds.y + bounds.height) / referenceHeight;
+    return Path()
+      ..moveTo(size.width * left, size.height * top)
+      ..lineTo(size.width * right, size.height * top)
+      ..lineTo(size.width * right, size.height * bottom)
+      ..lineTo(size.width * left, size.height * bottom)
+      ..close();
+  }
 
   @override
-  bool shouldReclip(covariant _GrowshopCounterFrontClipper oldClipper) => false;
+  bool shouldReclip(covariant _GrowshopCounterFrontClipper oldClipper) =>
+      oldClipper.crop?.x != crop?.x ||
+      oldClipper.crop?.y != crop?.y ||
+      oldClipper.crop?.width != crop?.width ||
+      oldClipper.crop?.height != crop?.height;
 }
 
 /// L3 door/security foreground and L4 lighting/weather overlays for S01.
@@ -814,6 +1176,10 @@ class GrowshopSceneForeground extends StatefulWidget {
     this.doorOpen = false,
     this.fxVariant = 0,
     this.tentLightsOn = true,
+    this.tentDemoVariant = 2,
+    this.layoutConfig,
+    this.variationSeed,
+    this.playerY,
     super.key,
   });
 
@@ -840,6 +1206,20 @@ class GrowshopSceneForeground extends StatefulWidget {
 
   /// Enables the tent glow only while the tent is active.
   final bool tentLightsOn;
+
+  /// Current closed (1) or open (2) demo-tent visual state.
+  final int tentDemoVariant;
+
+  /// Optional parsed layout used for data-driven foreground composition.
+  final SceneLayoutConfig? layoutConfig;
+
+  /// Per-visit seed shared with the scene stage.
+  final int? variationSeed;
+
+  /// Optional normalized player-foot Y coordinate for counter occlusion.
+  ///
+  /// Values above the counter footline (0.925) enable the foreground crop.
+  final double? playerY;
 
   @override
   State<GrowshopSceneForeground> createState() =>
@@ -935,6 +1315,201 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
     );
   }
 
+
+  bool get _usesDataDrivenLayout =>
+      widget.layoutConfig != null && widget.variationSeed != null;
+
+  Widget _placeLayoutEntry(
+    AssetManifestEntry entry,
+    SceneLayoutSlot slot,
+    Rect stageRect, {
+    required Key key,
+  }) {
+    final layout = widget.layoutConfig!;
+    final left = stageRect.left +
+        slot.x / layout.canvasWidth * stageRect.width;
+    final top = stageRect.top +
+        slot.y / layout.canvasHeight * stageRect.height;
+    final scale = stageRect.width / layout.canvasWidth * slot.scale;
+    final translation = switch (slot.anchor) {
+      'top_left' => const Offset(0, 0),
+      'center' => const Offset(-0.5, -0.5),
+      _ => const Offset(-0.5, -1),
+    };
+    return Positioned(
+      left: left,
+      top: top,
+      child: FractionalTranslation(
+        translation: translation,
+        child: Transform.scale(
+          scale: scale,
+          alignment: Alignment.bottomCenter,
+          child: ExcludeSemantics(
+            child: Image.asset(
+              entry.file,
+              key: key,
+              fit: BoxFit.contain,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _layoutForegroundWidgets(
+    Rect rect,
+    bool reducedMotion,
+  ) {
+    final layout = widget.layoutConfig!;
+    final specs = <(String, String, bool)>[
+      ('shop_glass_door', 'glass_door', widget.doorOpen),
+      ('wall_security_camera', 'security_cam', false),
+      ('door_frame_person_sensor', 'door_sensor', false),
+    ];
+    final result = <Widget>[];
+    for (final (slotId, clipId, animated) in specs) {
+      final slot = layout.slotById(slotId);
+      if (slot == null) continue;
+      final frames = layout.resolveClipReference(
+        'clip:' + clipId,
+        widget.registry,
+      );
+      if (frames.isEmpty) continue;
+      final fps = layout.clips[clipId]?.fps ?? 0;
+      final frameIndex = !animated || reducedMotion || fps <= 0
+          ? 0
+          : (_elapsedMs * fps ~/ 1000) % frames.length;
+      final key = switch (clipId) {
+        'glass_door' => const Key('s01-l3-door'),
+        'security_cam' => const Key('s01-l3-security-camera'),
+        _ => const Key('s01-l3-door-sensor'),
+      };
+      result.add(
+        _placeLayoutEntry(
+          frames[frameIndex],
+          slot,
+          rect,
+          key: key,
+        ),
+      );
+    }
+    return result;
+  }
+
+  Widget? _layoutFxPreset(
+    String presetId, {
+    required Key key,
+    required bool reducedMotion,
+  }) {
+    final layout = widget.layoutConfig!;
+    if (layout.fxLayer != 'l4_fx_light') return null;
+    final preset = layout.fxPresets[presetId];
+    if (preset == null) return null;
+    final frames = layout.resolveFxPresetFrames(presetId, widget.registry);
+    if (frames.isEmpty) return null;
+    final seedOffset = widget.variationSeed!.abs();
+    final offset = (seedOffset + widget.fxVariant).abs();
+    final frameIndex = reducedMotion || preset.fps <= 0
+        ? offset % frames.length
+        : preset.loop
+        ? (offset + _elapsedMs * preset.fps ~/ 1000) % frames.length
+        : ((_elapsedMs * preset.fps ~/ 1000) + offset)
+              .clamp(0, frames.length - 1)
+              .toInt();
+    final image = ExcludeSemantics(
+      child: Image.asset(
+        frames[frameIndex].file,
+        key: key,
+        fit: BoxFit.fill,
+        gaplessPlayback: true,
+        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+      ),
+    );
+    final Widget blendedImage = layout.fxBlendMode == 'screen'
+        ? _ScreenBlendLayer(child: image)
+        : image;
+    return Positioned.fill(
+      child: Opacity(
+        opacity: preset.opacity,
+        child: blendedImage,
+      ),
+    );
+  }
+
+  List<Widget> _layoutFxWidgets(bool reducedMotion) {
+    final period = SceneManager.dayPeriodForHour(widget.hourOfDay);
+    final weatherPreset = switch (widget.weather) {
+      GrowshopSceneWeather.rain => 'weather_rain',
+      GrowshopSceneWeather.snow => 'weather_snow',
+      GrowshopSceneWeather.clear when period == SceneDayPeriod.day =>
+        'weather_sunbeams',
+      GrowshopSceneWeather.clear => null,
+    };
+    final ceilingPreset = widget.discoMode
+        ? 'ceiling_disco'
+        : 'ceiling_normal';
+    final tentPreset =
+        !widget.tentLightsOn || widget.tentDemoVariant != 2
+        ? null
+        : widget.discoMode
+        ? 'tent_open_flare'
+        : 'tent_open_glow';
+    return <Widget>[
+      if (_layoutFxPreset(
+            ceilingPreset,
+            key: const Key('s01-l4-ceiling-light'),
+            reducedMotion: reducedMotion,
+          )
+          case final Widget ceiling)
+        ceiling,
+      if (tentPreset != null)
+        if (_layoutFxPreset(
+              tentPreset,
+              key: const Key('s01-l4-tent-light'),
+              reducedMotion: reducedMotion,
+            )
+            case final Widget tent)
+          tent,
+      if (weatherPreset != null)
+        if (_layoutFxPreset(
+              weatherPreset,
+              key: const Key('s01-l4-window-weather-light'),
+              reducedMotion: reducedMotion,
+            )
+            case final Widget weather)
+          weather,
+    ];
+  }
+
+  Widget? _counterFrontOcclusionAbovePlayer() {
+    final playerY = widget.playerY;
+    if (playerY == null || playerY >= 0.925) return null;
+    final cleanplate = _file('cleanplate_full.webp');
+    if (cleanplate == null) return null;
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: ClipPath(
+          key: const Key('s01-l3-counter-front-occlusion-over-player'),
+          clipper: _GrowshopCounterFrontClipper(
+            crop: widget.layoutConfig?.counterOcclusionCrop,
+          ),
+          child: ExcludeSemantics(
+            child: Image.asset(
+              cleanplate.file,
+              key: const Key('s01-l3-counter-front-occlusion-over-player-image'),
+              fit: BoxFit.fill,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+
   @override
   Widget build(BuildContext context) {
     final reducedMotion =
@@ -963,7 +1538,8 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
             'lights_ceiling_disco_b_full.webp',
           ][variant % 2]
         : 'lights_ceiling_on_full.webp';
-    final String? tent = !widget.tentLightsOn
+    final String? tent =
+        !widget.tentLightsOn || widget.tentDemoVariant != 2
         ? null
         : widget.discoMode
         ? [
@@ -999,44 +1575,55 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
           key: const Key('s01-growshop-foreground'),
           fit: StackFit.expand,
           children: [
-            if (_place(
-                  door,
-                  const Rect.fromLTWH(0.82, 0.39, 0.11, 0.41),
-                  rect,
-                  key: const Key('s01-l3-door'),
-                )
-                case final Widget doorLayer)
-              doorLayer,
-            if (_place(
-                  camera,
-                  const Rect.fromLTWH(0.905, 0.32, 0.06, 0.08),
-                  rect,
-                  key: const Key('s01-l3-security-camera'),
-                )
-                case final Widget cameraLayer)
-              cameraLayer,
-            if (_place(
-                  sensor,
-                  const Rect.fromLTWH(0.815, 0.365, 0.12, 0.05),
-                  rect,
-                  key: const Key('s01-l3-door-sensor'),
-                )
-                case final Widget sensorLayer)
-              sensorLayer,
-            if (_screenFx(ceiling, key: const Key('s01-l4-ceiling-light'))
-                case final Widget ceilingLayer)
-              ceilingLayer,
-            if (tent != null)
-              if (_screenFx(tent, key: const Key('s01-l4-tent-light'))
-                  case final Widget tentLayer)
-                tentLayer,
-            if (windowFx != null)
-              if (_screenFx(
-                    windowFx,
-                    key: const Key('s01-l4-window-weather-light'),
+            if (_usesDataDrivenLayout)
+              ..._layoutForegroundWidgets(rect, reducedMotion)
+            else ...[
+              if (_place(
+                    door,
+                    const Rect.fromLTWH(0.82, 0.39, 0.11, 0.41),
+                    rect,
+                    key: const Key('s01-l3-door'),
                   )
-                  case final Widget windowLayer)
-                windowLayer,
+                  case final Widget doorLayer)
+                doorLayer,
+              if (_place(
+                    camera,
+                    const Rect.fromLTWH(0.905, 0.32, 0.06, 0.08),
+                    rect,
+                    key: const Key('s01-l3-security-camera'),
+                  )
+                  case final Widget cameraLayer)
+                cameraLayer,
+              if (_place(
+                    sensor,
+                    const Rect.fromLTWH(0.815, 0.365, 0.12, 0.05),
+                    rect,
+                    key: const Key('s01-l3-door-sensor'),
+                  )
+                  case final Widget sensorLayer)
+                sensorLayer,
+            ],
+            if (_counterFrontOcclusionAbovePlayer()
+                case final Widget counterFront)
+              counterFront,
+            if (_usesDataDrivenLayout)
+              ..._layoutFxWidgets(reducedMotion)
+            else ...[
+              if (_screenFx(ceiling, key: const Key('s01-l4-ceiling-light'))
+                  case final Widget ceilingLayer)
+                ceilingLayer,
+              if (tent != null)
+                if (_screenFx(tent, key: const Key('s01-l4-tent-light'))
+                    case final Widget tentLayer)
+                  tentLayer,
+              if (windowFx != null)
+                if (_screenFx(
+                      windowFx,
+                      key: const Key('s01-l4-window-weather-light'),
+                    )
+                    case final Widget windowLayer)
+                  windowLayer,
+            ],
           ],
         );
       },

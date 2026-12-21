@@ -1,6 +1,10 @@
+import 'dart:typed_data';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
+import 'package:growcrafter_academy/game/scene_layout_config.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,7 +19,8 @@ void main() {
     final registry = await loadRegistry();
     final entries = registry.entriesForScene('S01_growshop');
 
-    expect(entries, hasLength(298));
+    // 298 source/animation frames plus the two approved terminal overlays.
+    expect(entries, hasLength(300));
     expect(
       entries.where((entry) => entry.anchorSource == null),
       isEmpty,
@@ -49,6 +54,13 @@ void main() {
       );
     }
     expect(
+      entries
+          .where((entry) => entry.layer == 'l3_occlusion')
+          .where((entry) => entry.id == 'display_bezel' || entry.id == 'wall_terminal'),
+      hasLength(2),
+      reason: 'Both approved terminal overlays belong to runtime L3.',
+    );
+    expect(
       entries.where((entry) => entry.anchorApplied != entry.anchorSource),
       isNotEmpty,
       reason: 'Processor anchor deviations must remain visible, not hidden.',
@@ -68,7 +80,7 @@ void main() {
         'l0_behind': 44,
         'l1_base': 1,
         'l2_dynamic': 225,
-        'l3_occlusion': 14,
+        'l3_occlusion': 16,
         'l4_fx_light': 14,
       },
     );
@@ -631,4 +643,225 @@ void main() {
     }
     tester.view.resetPhysicalSize();
   });
+}
+
+
+  testWidgets(
+    'S01 data-driven layout changes with visit seed without customer clones',
+    (tester) async {
+      final registry = await loadRegistry();
+      final layout = await SceneLayoutConfig.loadFromBundle(
+        SceneLayoutConfig.assetPath,
+      );
+      final missingLayout = await SceneLayoutConfig.loadFromBundle(
+        SceneLayoutConfig.assetPath,
+        bundle: _MissingAssetBundle(),
+      );
+
+      expect(missingLayout, same(SceneLayoutConfig.fallback));
+      expect(layout.sceneId, 'S01_growshop');
+      expect(layout.canvasWidth, 1920);
+      expect(layout.canvasHeight, 1080);
+      expect(layout.slots, hasLength(27));
+      expect(layout.fxLayer, 'l4_fx_light');
+      expect(layout.fxBlendMode, 'screen');
+
+      final shelf = layout.resolveCellReference(
+        'cell:shelf_set_a:r0_c0',
+        registry,
+      );
+      expect(shelf?.file, contains('shelf_set_a_01_trans.webp'));
+
+      final clipReferences = <String>[
+        'clip:dwc_bucket',
+        'clip:clip_fan',
+        'clip:climate_controller',
+        'clip:humidifier',
+        'clip:coffee',
+        'clip:cola',
+        'clip:water',
+        'clip:orange_soda',
+        'clip:glass_door',
+        'clip:security_cam',
+        'clip:door_sensor',
+      ];
+      for (final reference in clipReferences) {
+        expect(
+          layout.resolveReference(reference, registry),
+          hasLength(greaterThan(0)),
+          reason: 'Unresolved layout reference: $reference',
+        );
+      }
+      expect(
+        layout.resolveReference(
+          'cell:door_states_bell:r0_c0',
+          registry,
+        ),
+        isEmpty,
+      );
+      expect(
+        layout.resolveFxPresetFrames('ceiling_normal', registry),
+        hasLength(1),
+      );
+      expect(
+        layout.selectMovingTracks(registry: registry, seed: 11),
+        hasLength(2),
+      );
+
+      List<SceneLayoutPlacement> placementsFor(int seed) =>
+          layout.selectPlacements(
+            registry: registry,
+            seed: seed,
+            demoTentOpen: true,
+          );
+
+      List<SceneLayoutPlacement> customersFor(
+        List<SceneLayoutPlacement> placements,
+      ) =>
+          placements
+              .where(
+                (placement) =>
+                    placement.slot.slotId.startsWith('customer_browse_'),
+              )
+              .toList();
+
+      int? firstSeed;
+      List<SceneLayoutPlacement>? firstPlacements;
+      for (var seed = 0; seed < 1000; seed++) {
+        final candidate = placementsFor(seed);
+        if (customersFor(candidate).length == 2) {
+          firstSeed = seed;
+          firstPlacements = candidate;
+          break;
+        }
+      }
+      expect(firstSeed, isNotNull);
+      final seedA = firstSeed!;
+      final selectedFirstPlacements = firstPlacements!;
+      final firstSignature = selectedFirstPlacements
+          .map((placement) => placement.slot.slotId + ':' + placement.reference)
+          .toList();
+
+      int? secondSeed;
+      List<SceneLayoutPlacement>? secondPlacements;
+      for (var seed = seedA + 1; seed < 1000; seed++) {
+        final candidate = placementsFor(seed);
+        final signature = candidate
+            .map(
+              (placement) =>
+                  placement.slot.slotId + ':' + placement.reference,
+            )
+            .toList();
+        if (customersFor(candidate).length == 2 &&
+            signature.toString() != firstSignature.toString()) {
+          secondSeed = seed;
+          secondPlacements = candidate;
+          break;
+        }
+      }
+      expect(secondSeed, isNotNull);
+      final seedB = secondSeed!;
+      final selectedSecondPlacements = secondPlacements!;
+      final secondSignature = selectedSecondPlacements
+          .map((placement) => placement.slot.slotId + ':' + placement.reference)
+          .toList();
+      expect(secondSignature, isNot(equals(firstSignature)));
+
+      for (final placements in [
+        selectedFirstPlacements,
+        selectedSecondPlacements,
+      ]) {
+        final customers = customersFor(placements);
+        expect(customers, hasLength(2));
+        expect(
+          customers
+              .map((placement) => placement.frames.first.file)
+              .toSet()
+              .length,
+          customers.length,
+          reason: 'Visible customers must not use duplicate source images.',
+        );
+      }
+
+      tester.view.physicalSize = const Size(1280, 720);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      Future<Set<String>> renderSeed(int seed) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Center(
+              child: SizedBox(
+                width: 1280,
+                height: 720,
+                child: GrowshopSceneStage(
+                  registry: registry,
+                  hourOfDay: 12,
+                  catalogueLabel: 'Katalog',
+                  tentsLabel: 'Growzelte',
+                  seedshopLabel: 'Seedshop',
+                  animate: false,
+                  layoutConfig: layout,
+                  variationSeed: seed,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+        expect(tester.takeException(), isNull);
+        return tester
+            .widgetList<Image>(find.byType(Image))
+            .map((image) => (image.image as AssetImage).assetName)
+            .toSet();
+      }
+
+      final firstRenderedAssets = await renderSeed(seedA);
+      final secondRenderedAssets = await renderSeed(seedB);
+      expect(firstRenderedAssets, isNotEmpty);
+      expect(secondRenderedAssets, isNot(equals(firstRenderedAssets)));
+      expect(tester.takeException(), isNull);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Stack(
+            fit: StackFit.expand,
+            children: [
+              GrowshopSceneStage(
+                registry: registry,
+                hourOfDay: 12,
+                catalogueLabel: 'Katalog',
+                tentsLabel: 'Growzelte',
+                seedshopLabel: 'Seedshop',
+                animate: false,
+                tentDemoVariant: 1,
+                layoutConfig: layout,
+                variationSeed: seedA,
+              ),
+              GrowshopSceneForeground(
+                registry: registry,
+                hourOfDay: 12,
+                animate: false,
+                tentDemoVariant: 1,
+                layoutConfig: layout,
+                variationSeed: 11,
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byKey(const Key('s01-l2-animated-prop-dwc')), findsNothing);
+      expect(find.byKey(const Key('s01-l4-tent-light')), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+}
+
+final class _MissingAssetBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async {
+    throw FlutterError('Missing test asset: ' + key);
+  }
 }

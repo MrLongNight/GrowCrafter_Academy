@@ -4,6 +4,20 @@
     "width": 1920,
     "height": 1080
   },
+  "atlas_columns": {
+    "wall_posters_chalk": 4,
+    "shelf_set_a": 3,
+    "shelf_set_b": 4,
+    "tent_demo": 2,
+    "floor_props": 3,
+    "shopkeeper_states_a": 3,
+    "shopkeeper_states_b": 3,
+    "customers_a": 3,
+    "customers_b": 3,
+    "counter_props_s": 4,
+    "counter_small_props": 5,
+    "door_states_bell": 2
+  },
   "counter_occlusion_crop": {
     "x": 456,
     "y": 708,

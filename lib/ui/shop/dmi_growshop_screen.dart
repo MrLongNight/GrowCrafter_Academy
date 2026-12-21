@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +14,7 @@ import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
+import 'package:growcrafter_academy/game/scene_layout_config.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,6 +32,7 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
     this.onGameplayInteraction,
     this.terminalMode = false,
     this.initialCategory,
+    this.discoMode = false,
     super.key,
   });
 
@@ -58,6 +61,9 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
   /// Optional category selected when the ordering terminal opens.
   final String? initialCategory;
 
+  /// Enables the Growshop's disco lighting presentation.
+  final bool discoMode;
+
   @override
   ConsumerState<DmiGrowshopScreen> createState() => _DmiGrowshopScreenState();
 }
@@ -65,6 +71,7 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
 class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     with SingleTickerProviderStateMixin {
   late final Future<_DmiShopData> _dataFuture = _loadData();
+  late final int _variationSeed;
   late final TabController _tabs = TabController(
     length: 2,
     vsync: this,
@@ -75,6 +82,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
   @override
   void initState() {
     super.initState();
+    _variationSeed = math.Random().nextInt(0x7fffffff);
     _selectedCategory = widget.initialCategory;
   }
 
@@ -106,6 +114,9 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       ),
     ) as Map<String, Object?>;
     final registry = await AssetRegistry.loadFromBundle();
+    final layoutConfig = await SceneLayoutConfig.loadFromBundle(
+      SceneLayoutConfig.assetPath,
+    );
     final catalog = ProductCatalog.fromJson(catalogJson);
     final seedCatalog = ProductCatalog.fromJson(seedCatalogJson);
     final mapping = GrowshopEquipmentMapping.fromJson(mappingJson);
@@ -115,6 +126,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       seedCatalog: seedCatalog,
       starterIds: starter.items.map((item) => item.productId).toSet(),
       registry: registry,
+      layoutConfig: layoutConfig,
     );
   }
 
@@ -693,6 +705,9 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       catalogueLabel: catalogueLabel,
       tentsLabel: tentsLabel,
       seedshopLabel: seedshopLabel,
+      layoutConfig: data.layoutConfig,
+      variationSeed: _variationSeed,
+      discoMode: widget.discoMode,
     );
     final hotspots = <WalkerHotspot>[
       WalkerHotspot(
@@ -756,6 +771,11 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
             registry: data.registry,
             hourOfDay: hourOfDay,
             animate: widget.animateScene,
+            layoutConfig: data.layoutConfig,
+            variationSeed: _variationSeed,
+            discoMode: widget.discoMode,
+            tentDemoVariant: 2,
+            tentLightsOn: true,
           ),
           onInteraction: (interaction) =>
               widget.onGameplayInteraction?.call(interaction) ?? true,
@@ -890,10 +910,13 @@ final class _DmiShopData {
     required this.seedCatalog,
     required this.starterIds,
     required this.registry,
+    required this.layoutConfig,
   });
 
   final GrowshopService service;
   final ProductCatalog seedCatalog;
   final Set<String> starterIds;
   final AssetRegistry registry;
+
+  final SceneLayoutConfig layoutConfig;
 }
