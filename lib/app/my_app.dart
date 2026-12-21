@@ -717,6 +717,9 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     ),
     _AppRoute.settings => SettingsScreen(
       selectedLocale: _selectedLocale,
+      playerControlMode: ref.watch(playerControlModeProvider),
+      onPlayerControlModeChanged: (mode) =>
+          ref.read(playerControlModeProvider.notifier).update(mode),
       themePreference: ref.watch(appThemePreferenceProvider),
       onThemePreferenceChanged: _updateThemePreference,
       examsEnabled: _examsEnabled,
