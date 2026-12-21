@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 
@@ -22,6 +23,76 @@ void main() {
       expect(characterAnimationActionFor(walking: false, idleAction: 'idle'), 'idle');
       expect(characterAnimationActionFor(walking: true, idleAction: 'idle'), 'walk');
       expect(characterAnimationActionFor(walking: false, idleAction: 'inspect'), 'inspect');
+    });
+  });
+
+  group('Walker movement modes', () {
+    testWidgets('clickToActionOnly ignores free-floor taps', (tester) async {
+      var footsteps = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 640,
+              height: 360,
+              child: WalkerCharacter(
+                controlMode: PlayerControlMode.clickToActionOnly,
+                onFootstep: () => footsteps++,
+                child: const ColoredBox(color: Colors.white),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tapAt(const Offset(300, 310));
+      await tester.pump(const Duration(seconds: 1));
+      expect(footsteps, 0);
+    });
+
+    testWidgets('hybridTap walks when the free floor is tapped', (tester) async {
+      var footsteps = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 640,
+              height: 360,
+              child: WalkerCharacter(
+                controlMode: PlayerControlMode.hybridTap,
+                onFootstep: () => footsteps++,
+                child: const ColoredBox(color: Colors.white),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tapAt(const Offset(300, 310));
+      await tester.pump(const Duration(milliseconds: 900));
+      expect(footsteps, greaterThan(0));
+    });
+
+    testWidgets('floatingJoystick displays its branded control while dragging', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 640,
+              height: 360,
+              child: WalkerCharacter(
+                controlMode: PlayerControlMode.floatingJoystick,
+                child: const ColoredBox(color: Colors.white),
+              ),
+            ),
+          ),
+        ),
+      );
+      final gesture = await tester.startGesture(const Offset(300, 300));
+      await gesture.moveBy(const Offset(24, 0));
+      await tester.pump();
+      expect(find.byKey(const Key('walker-floating-joystick')), findsOneWidget);
+      await gesture.up();
+      await tester.pump();
+      expect(find.byKey(const Key('walker-floating-joystick')), findsNothing);
     });
   });
 
