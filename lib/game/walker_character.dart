@@ -5,6 +5,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
 import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
+import 'package:growcrafter_academy/game/c01_animation.dart';
+import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -131,6 +133,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
   int _lastFootstepIndex = -1;
   String _currentAction = 'idle';
   double _yawDegrees = 0;
+  final GlobalKey<C01CharacterSpriteState> _characterKey = GlobalKey<C01CharacterSpriteState>();
   PlayerControlMode _activeControlMode = PlayerControlMode.hybridTap;
   Offset? _joystickCenter;
   Offset _joystickDelta = Offset.zero;
@@ -193,7 +196,16 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
         widget.onInteractionBlocked?.call(interaction);
         return;
       }
-      _currentAction = interaction.characterAnimationActionId ?? 'inspect';
+      final actionId = interaction.characterAnimationActionId ?? 'inspect';
+      _currentAction = actionId;
+      _characterKey.currentState?.playAction(
+        actionId,
+        context: C01ActionContext(
+          sceneId: interaction.sceneId,
+          targetId: interaction.targetId,
+          objectId: interaction.targetId,
+        ),
+      );
     } else {
       _currentAction = 'idle';
     }
@@ -314,6 +326,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
       final width = constraints.maxWidth;
       final height = constraints.maxHeight;
       _activeControlMode = widget.controlMode ?? ref.watch(playerControlModeProvider);
+      final appearance = widget.appearance ?? ref.watch(characterAppearanceProvider);
       if (!width.isFinite || !height.isFinite || width <= 0 || height <= 0) {
         return widget.child;
       }
@@ -396,16 +409,31 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                     image: true,
                     label: widget.characterLabel,
                     child: Transform.scale(
-                      scaleX: _facingLeft ? -1 : 1,
-                      child: widget.characterSprite ??
-                          Modular3DCharacterSprite(
-                            appearance: widget.appearance ?? ref.watch(characterAppearanceProvider),
-                            animationActionId: _controller.isAnimating
-                                ? 'walk'
-                                : _currentAction,
-                            yawDegrees: _yawDegrees,
-                            animationPhase: walkPhase,
-                          ),
+                      child: widget.characterSprite ?? KeyedSubtree(
+                        key: const Key('c01-walker-character'),
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            // Keep the established CHAR-01 context bridge alive.
+                            Opacity(
+                              opacity: 0.001,
+                              child: C01CharacterSprite(
+                                key: _characterKey,
+                                walkPhase: walkPhase,
+                                walking: _controller.isAnimating,
+                              ),
+                            ),
+                            Modular3DCharacterSprite(
+                              appearance: appearance,
+                              animationActionId: _controller.isAnimating
+                                  ? 'walk'
+                                  : _currentAction,
+                              yawDegrees: _yawDegrees,
+                              animationPhase: walkPhase,
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ),
