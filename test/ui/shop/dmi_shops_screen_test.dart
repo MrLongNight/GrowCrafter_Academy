@@ -110,9 +110,13 @@ void main() {
     // S01_growshop visual stage renders inside the Growshop screen.
     expect(find.byKey(const Key('s01-growshop-stage')), findsOneWidget);
 
-    // Seedshop shortcut button works.
-    await tester.tap(find.byKey(const Key('dmi-shop-open-seedshop')));
-    await tester.pump();
+    // Seedshop is entered through its in-scene door hotspot.
+    await tester.tap(
+      find.byKey(
+        const ValueKey<String>('walker-hotspot-growshop-seedshop-door'),
+      ),
+    );
+    await tester.pumpAndSettle();
     expect(seedshopOpened, isTrue);
 
     await tester.tap(
