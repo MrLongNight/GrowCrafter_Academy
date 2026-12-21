@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:ui' show FontFeature;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +13,7 @@ import 'package:growcrafter_academy/core/economy/inventory.dart';
 import 'package:growcrafter_academy/core/economy/product_catalog.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
+import 'package:growcrafter_academy/game/collapsible_game_hud_bar.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
 import 'package:growcrafter_academy/game/scene_layout_config.dart';
@@ -362,49 +364,70 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         Positioned(
           top: 8,
           left: 8,
-          child: _shopHudPill(
-            context,
-            child: Wrap(
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 4,
-              runSpacing: 2,
+          child: CollapsibleGameHudBar(
+            isTop: true,
+            collapsedChild: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
                   key: const Key('dmi-shop-back'),
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  constraints: const BoxConstraints.tightFor(width: 28, height: 28),
+                  padding: EdgeInsets.zero,
                   onPressed: widget.onBack,
-                  icon: const Icon(Icons.arrow_back),
+                  icon: const Icon(Icons.arrow_back, size: 16),
+                ),
+                Icon(Icons.spa_outlined, size: 16, color: scheme.primary),
+              ],
+            ),
+            expandedChild: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  key: const Key('dmi-shop-back'),
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  constraints: const BoxConstraints.tightFor(width: 28, height: 28),
+                  padding: EdgeInsets.zero,
+                  onPressed: widget.onBack,
+                  icon: const Icon(Icons.arrow_back, size: 16),
                 ),
                 if (widget.onOpenMap != null)
                   IconButton(
                     key: const Key('dmi-shop-map'),
                     tooltip: l10n.world_hud_map,
+                    constraints: const BoxConstraints.tightFor(width: 28, height: 28),
+                    padding: EdgeInsets.zero,
                     onPressed: widget.onOpenMap,
-                    icon: const Icon(Icons.map_outlined),
+                    icon: const Icon(Icons.map_outlined, size: 16),
                   ),
                 const SizedBox(width: 4),
                 Text(
-                  l10n.dmi_growshop_grow_shop_s01,
-                  style: theme.textTheme.labelLarge,
+                  'Growshop',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-                const SizedBox(width: 10),
-                Icon(Icons.toll_outlined, size: 17, color: scheme.primary),
+                _hudDivider(),
+                Icon(Icons.toll_outlined, size: 15, color: scheme.primary),
                 const SizedBox(width: 3),
                 Text(
                   l10n.academy_shell_coins(game.wallet.coins),
-                  style: theme.textTheme.labelMedium,
-                ),
-                const SizedBox(width: 10),
-                Icon(Icons.schedule, size: 16, color: scheme.primary),
-                const SizedBox(width: 3),
-                Text(timeLabel, style: theme.textTheme.labelMedium),
-                if (widget.onOpenSeedshop != null)
-                  IconButton(
-                    key: const Key('dmi-shop-open-seedshop'),
-                    tooltip: l10n.dmi_growshop_door_go_to_seed_shop,
-                    onPressed: widget.onOpenSeedshop,
-                    icon: const Icon(Icons.spa_outlined),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontSize: 11.5,
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
+                ),
+                _hudDivider(),
+                Icon(Icons.schedule, size: 15, color: scheme.primary),
+                const SizedBox(width: 3),
+                Text(
+                  timeLabel,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontSize: 11.5,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
               ],
             ),
           ),
@@ -412,21 +435,28 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         Positioned(
           right: 8,
           bottom: 8,
-          child: _shopHudPill(
-            context,
-            child: Wrap(
-              spacing: 5,
-              runSpacing: 4,
-              crossAxisAlignment: WrapCrossAlignment.center,
+          child: CollapsibleGameHudBar(
+            isTop: false,
+            collapsedChild: const SizedBox.shrink(),
+            expandedChild: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 if (widget.onOpenGrowLink != null)
                   _shopHudAction(
                     context,
                     keyName: 'dmi-shop-phone',
-                    label: l10n.world_hud_phone,
+                    label: 'GrowLink',
                     icon: Icons.phone_iphone_outlined,
                     onPressed: widget.onOpenGrowLink!,
                   ),
+                _shopHudAction(
+                  context,
+                  keyName: 'dmi-shop-inventory-tab',
+                  label: l10n.dmi_growshop_inventory,
+                  icon: Icons.backpack_outlined,
+                  onPressed: () => _selectTab(_tabs.index == 1 ? 0 : 1),
+                  selected: _tabs.index == 1,
+                ),
                 if (widget.onOpenSettings != null)
                   _shopHudAction(
                     context,
@@ -435,14 +465,6 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                     icon: Icons.settings_outlined,
                     onPressed: widget.onOpenSettings!,
                   ),
-                _shopHudAction(
-                  context,
-                  keyName: 'dmi-shop-inventory-tab',
-                  label: l10n.dmi_growshop_inventory,
-                  icon: Icons.backpack_outlined,
-                  onPressed: () => _selectTab(1),
-                  selected: _tabs.index == 1,
-                ),
               ],
             ),
           ),
@@ -451,22 +473,12 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     );
   }
 
-  Widget _shopHudPill(BuildContext context, {required Widget child}) {
-    final scheme = Theme.of(context).colorScheme;
-    return Material(
-      color: scheme.surface.withValues(alpha: 0.92),
-      elevation: 3,
-      borderRadius: BorderRadius.circular(24),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-        side: BorderSide(color: scheme.outline, width: 2),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-        child: child,
-      ),
-    );
-  }
+  Widget _hudDivider() => Container(
+    width: 1,
+    height: 18,
+    margin: const EdgeInsets.symmetric(horizontal: 7),
+    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.20),
+  );
 
   Widget _shopHudAction(
     BuildContext context, {
@@ -481,25 +493,27 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       color: selected
           ? scheme.primary.withValues(alpha: 0.18)
           : Colors.transparent,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(14),
       child: InkWell(
         key: Key(keyName),
         onTap: onPressed,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(14),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 40),
+          constraints: const BoxConstraints(minHeight: 32),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(icon, size: 17, color: scheme.onSurface),
-                const SizedBox(width: 5),
+                Icon(icon, size: 16, color: scheme.onSurface),
+                const SizedBox(width: 4),
                 Text(
                   label,
                   maxLines: 1,
-                  style: Theme.of(context).textTheme.labelSmall
-                      ?.copyWith(fontWeight: FontWeight.w800),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ],
             ),

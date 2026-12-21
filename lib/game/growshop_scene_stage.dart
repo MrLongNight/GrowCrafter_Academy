@@ -1312,9 +1312,11 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
     required Key key,
   }) {
     final layout = widget.layoutConfig!;
+    final scale = stageRect.width / layout.canvasWidth * slot.scale;
+    final width = slot.maxSpriteWidth * scale;
+    final height = slot.maxSpriteHeight * scale;
     final left = stageRect.left + slot.x / layout.canvasWidth * stageRect.width;
     final top = stageRect.top + slot.y / layout.canvasHeight * stageRect.height;
-    final scale = stageRect.width / layout.canvasWidth * slot.scale;
     final translation = switch (slot.anchor) {
       'top_left' => const Offset(0, 0),
       'center' => const Offset(-0.5, -0.5),
@@ -1325,16 +1327,22 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       top: top,
       child: FractionalTranslation(
         translation: translation,
-        child: Transform.scale(
-          scale: scale,
-          alignment: Alignment.bottomCenter,
-          child: ExcludeSemantics(
-            child: Image.asset(
-              entry.file,
-              key: key,
-              fit: BoxFit.contain,
-              gaplessPlayback: true,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        child: SizedBox(
+          width: width,
+          height: height,
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: ExcludeSemantics(
+              child: Image.asset(
+                entry.file,
+                key: key,
+                width: width,
+                height: height,
+                fit: BoxFit.contain,
+                alignment: Alignment.bottomCenter,
+                gaplessPlayback: true,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
             ),
           ),
         ),

@@ -842,6 +842,9 @@ void main() {
           ),
         );
         await tester.pump();
+        expect(find.byKey(const Key('s01-l2-shopkeeper-body')), findsNothing);
+        expect(find.byKey(const Key('s01-l2-shopkeeper-upper')), findsOneWidget);
+        expect(find.byKey(const Key('s01-l3-ordering-terminal')), findsOneWidget);
         expect(tester.takeException(), isNull);
         return tester
             .widgetList<Image>(find.byType(Image))
