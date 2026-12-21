@@ -1050,7 +1050,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                     ),
                     child: Center(
                       child: Text(
-                        'GROW\\nSHOP',
+                        'GROW\nSHOP',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: const Color(0xFFEAF4D9),

@@ -904,8 +904,14 @@ void main() {
         );
         await tester.pump();
         expect(find.byKey(const Key('s01-l2-shopkeeper-body')), findsNothing);
-        expect(find.byKey(const Key('s01-l2-shopkeeper-upper')), findsOneWidget);
-        expect(find.byKey(const Key('s01-l0-window-backdrop-clip')), findsOneWidget);
+        expect(
+          find.byKey(const Key('s01-l2-shopkeeper-upper')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const Key('s01-l0-window-backdrop-clip')),
+          findsOneWidget,
+        );
         expect(
           find.descendant(
             of: find.byKey(const Key('s01-l0-window-backdrop-clip')),
