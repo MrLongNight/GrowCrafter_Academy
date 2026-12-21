@@ -8,8 +8,6 @@ import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Player movement input strategy.
-enum PlayerControlMode { clickToActionOnly, hybridTap, floatingJoystick }
-
 /// A world interaction target that runs its callback only after arrival.
 final class WalkerHotspot {
   /// Creates an interactive world target.
