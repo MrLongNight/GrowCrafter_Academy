@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/game/walker_character.dart' show PlayerControlMode;
 
 /// Body silhouette used by the modular wardrobe.
 enum CharacterBodyType { male, female }
@@ -209,5 +210,41 @@ class WardrobeEntitlement {
   /// Enables an IAP pack only for local development previews.
   void unlockPackForDevPreview(String packId) {
     _devPreviewPacks.add(packId);
+  }
+}
+
+
+/// Persisted player movement preference.
+final playerControlModeProvider =
+    NotifierProvider<PlayerControlModeNotifier, PlayerControlMode>(
+  PlayerControlModeNotifier.new,
+);
+
+class PlayerControlModeNotifier extends Notifier<PlayerControlMode> {
+  @override
+  PlayerControlMode build() {
+    final raw = ref.watch(gameSessionProvider)?.settings.additionalFields[
+      'playerControlMode'
+    ];
+    return PlayerControlMode.values.firstWhere(
+      (mode) => mode.name == raw,
+      orElse: () => PlayerControlMode.hybridTap,
+    );
+  }
+
+  void update(PlayerControlMode mode) {
+    state = mode;
+    final session = ref.read(gameSessionProvider.notifier);
+    final current = session.currentState;
+    if (current == null) return;
+    session.currentState = current.copyWith(
+      settings: current.settings.copyWith(
+        additionalFields: {
+          ...current.settings.additionalFields,
+          'playerControlMode': mode.name,
+        },
+      ),
+    );
+    session.scheduleSave();
   }
 }
