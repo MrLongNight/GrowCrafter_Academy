@@ -142,7 +142,14 @@ def sync_scene(
             continue
         target = destination / f"{scene_id}{suffix}"
         if kind == "layout" and target.is_file() and source.get("modifiedTime"):
-            local_time = dt.datetime.fromtimestamp(target.stat().st_mtime, tz=dt.timezone.utc)
+            committed_at = subprocess.run(
+                ["git", "log", "-1", "--format=%cI", "--", target.as_posix()],
+                check=True, capture_output=True, text=True,
+            ).stdout.strip()
+            if committed_at:
+                local_time = dt.datetime.fromisoformat(committed_at.replace("Z", "+00:00"))
+            else:
+                local_time = dt.datetime.fromtimestamp(target.stat().st_mtime, tz=dt.timezone.utc)
             remote_time = dt.datetime.fromisoformat(source["modifiedTime"].replace("Z", "+00:00"))
             if remote_time <= local_time:
                 print(f"KEEP newer/equal repository layout: {target}")
