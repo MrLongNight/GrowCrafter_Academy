@@ -169,9 +169,7 @@ class _HumanoidPainter extends CustomPainter {
       Offset(61, (bottomStyle == 'shorts' ? 157 : 183) - stride),
       Offset(66, 207),
       Color(
-        bottomStyle == 'shorts'
-            ? appearance.skinTone
-            : appearance.bottomColor,
+        bottomStyle == 'shorts' ? appearance.skinTone : appearance.bottomColor,
       ),
       12,
     );
