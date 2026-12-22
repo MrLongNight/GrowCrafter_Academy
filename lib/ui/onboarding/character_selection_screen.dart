@@ -503,6 +503,54 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
               style: Theme.of(context).textTheme.labelLarge,
             ),
           ),
+          _buildColorChoice(
+            label: 'Hautton',
+            selectedColor: _appearance.skinTone,
+            colors: const [0xFFF2C8A8, 0xFFE0AE8A, 0xFFB97D5B, 0xFF80523D],
+            onSelected: (color) => setState(() {
+              _appearance = _appearance.copyWith(skinTone: color);
+            }),
+          ),
+          _buildColorChoice(
+            label: 'Haarfarbe',
+            selectedColor: _appearance.hairColor,
+            colors: const [0xFF2C1D18, 0xFF493329, 0xFF8A5A36, 0xFFD1A85A],
+            onSelected: (color) => setState(() {
+              _appearance = _appearance.copyWith(hairColor: color);
+            }),
+          ),
+          _buildColorChoice(
+            label: 'Oberteilfarbe',
+            selectedColor: _appearance.topColor,
+            colors: const [0xFF527A54, 0xFF344A63, 0xFF9A5A45, 0xFFE1B95B],
+            onSelected: (color) => setState(() {
+              _appearance = _appearance.copyWith(topColor: color);
+            }),
+          ),
+          _buildColorChoice(
+            label: 'Hosenfarbe',
+            selectedColor: _appearance.bottomColor,
+            colors: const [0xFF344A63, 0xFF282F3A, 0xFF74523B, 0xFF527A54],
+            onSelected: (color) => setState(() {
+              _appearance = _appearance.copyWith(bottomColor: color);
+            }),
+          ),
+          _buildColorChoice(
+            label: 'Schuhfarbe',
+            selectedColor: _appearance.shoeColor,
+            colors: const [0xFF392F2B, 0xFF202020, 0xFF8B5E3C, 0xFF344A63],
+            onSelected: (color) => setState(() {
+              _appearance = _appearance.copyWith(shoeColor: color);
+            }),
+          ),
+          _buildColorChoice(
+            label: 'Akzentfarbe',
+            selectedColor: _appearance.accentColor,
+            colors: const [0xFFE1B95B, 0xFF6C8F6A, 0xFFB85D49, 0xFF344A63],
+            onSelected: (color) => setState(() {
+              _appearance = _appearance.copyWith(accentColor: color);
+            }),
+          ),
           Wrap(
             spacing: 8,
             children: [
@@ -580,6 +628,67 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
                 ],
               ),
             ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildColorChoice({
+    required String label,
+    required int selectedColor,
+    required List<int> colors,
+    required ValueChanged<int> onSelected,
+  }) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 112,
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.labelMedium,
+            ),
+          ),
+          Expanded(
+            child: Wrap(
+              spacing: 10,
+              children: [
+                for (final color in colors)
+                  Tooltip(
+                    message: '#${color.toRadixString(16).toUpperCase()}',
+                    child: GestureDetector(
+                      key: Key('wardrobe-color-$label-$color'),
+                      onTap: () => onSelected(color),
+                      child: Container(
+                        width: 30,
+                        height: 30,
+                        decoration: BoxDecoration(
+                          color: Color(color),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: color == selectedColor
+                                ? scheme.primary
+                                : scheme.outline,
+                            width: color == selectedColor ? 3 : 1,
+                          ),
+                        ),
+                        child: color == selectedColor
+                            ? Icon(
+                                Icons.check,
+                                size: 15,
+                                color: Color(color).computeLuminance() > 0.5
+                                    ? Colors.black
+                                    : Colors.white,
+                              )
+                            : null,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
         ],
       ),
     );
