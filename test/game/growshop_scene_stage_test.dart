@@ -1,4 +1,3 @@
-
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
@@ -593,6 +592,7 @@ void main() {
     expect(door.top, closeTo(0.39 * 720, 0.5));
     expect(tester.takeException(), isNull);
   });
+
   testWidgets('S01 closed tent hides its DWC bucket and glow', (tester) async {
     final registry = await loadRegistry();
     tester.view.physicalSize = const Size(1280, 720);
