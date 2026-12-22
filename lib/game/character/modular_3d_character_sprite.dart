@@ -350,7 +350,15 @@ class _HumanoidPainter extends CustomPainter {
         entry.key.name: entry.value,
     };
     final primitives = loadedModel.primitives
-        .where((primitive) => primitive.isVisibleFor(selected))
+        .where((primitive) {
+          if (primitive.name == 'body_male') {
+            return appearance.bodyType == CharacterBodyType.male;
+          }
+          if (primitive.name == 'body_female') {
+            return appearance.bodyType == CharacterBodyType.female;
+          }
+          return primitive.isVisibleFor(selected);
+        })
         .where((primitive) => primitive.positions.length <= 65535)
         .where(
           (primitive) => primitive.indices.every(

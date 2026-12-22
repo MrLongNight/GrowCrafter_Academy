@@ -272,7 +272,7 @@
       "slot": "top",
       "meshName": "top_hydro_shirt",
       "unlock": {
-        "type": "courseReward",
+        "type": "skillMilestone",
         "requiredCourseOrSkillId": "T7_S1"
       }
     },

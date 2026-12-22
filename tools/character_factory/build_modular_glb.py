@@ -170,6 +170,40 @@ def create_item(rig, item):
         add_sphere(parts,(0,-.215,1.43),(.09,.025,.13),skin_mat)
     return join_parts(parts,name,rig,bone,False,slot,iid)
 
+def import_optional_cc0_sources(rig):
+    """Import optional CC0 GLBs as normalized supplemental meshes."""
+    source_dir = ROOT / "tools/character_factory/cc0_sources"
+    if not source_dir.is_dir():
+        print("No optional CC0 source directory; using procedural cozy-comic assets.")
+        return
+    for source in sorted(source_dir.glob("*.glb")):
+        before = set(bpy.context.scene.objects)
+        try:
+            bpy.ops.import_scene.gltf(filepath=str(source))
+            imported = [obj for obj in bpy.context.scene.objects if obj not in before]
+            for obj in imported:
+                if obj.type == "ARMATURE":
+                    bpy.data.objects.remove(obj, do_unlink=True)
+                elif obj.type == "MESH":
+                    obj.name = "cc0_" + source.stem + "_" + obj.name
+                    for mat in obj.data.materials:
+                        if mat and mat.use_nodes:
+                            shader = mat.node_tree.nodes.get("Principled BSDF")
+                            if shader:
+                                shader.inputs["Roughness"].default_value = 1.0
+                                shader.inputs["Metallic"].default_value = 0.0
+                    group = obj.vertex_groups.get("Chest") or obj.vertex_groups.new(name="Chest")
+                    if len(obj.data.vertices):
+                        group.add([v.index for v in obj.data.vertices], 1.0, "REPLACE")
+                    modifier = obj.modifiers.new("GrowCrafter CC0 rig binding", "ARMATURE")
+                    modifier.object = rig
+                    obj.parent = rig
+            print("Imported optional CC0 source:", source.name)
+        except Exception as exc:
+            print("WARNING: optional CC0 source skipped:", source.name, exc)
+            for obj in [item for item in bpy.context.scene.objects if item not in before]:
+                bpy.data.objects.remove(obj, do_unlink=True)
+
 def make_animations(rig, names):
     pose_data={
       "idle":{},
@@ -182,6 +216,8 @@ def make_animations(rig, names):
       "celebrate":{"RightArm":-1.0,"LeftArm":1.0}
     }
     for name in names:
+        bpy.ops.object.select_all(action="DESELECT")
+        rig.select_set(True)
         bpy.context.view_layer.objects.active=rig
         bpy.ops.object.mode_set(mode="POSE")
         for pb in rig.pose.bones:
@@ -232,6 +268,7 @@ def main():
     # One shared default base plus selectable wardrobe layers. The renderer
     # chooses the body variant from the profile and filters named item meshes.
     for item in spec["items"]: create_item(rig,item)
+    import_optional_cc0_sources(rig)
     make_animations(rig,spec["animations"])
     bpy.ops.object.select_all(action="DESELECT")
     rig.select_set(True)
