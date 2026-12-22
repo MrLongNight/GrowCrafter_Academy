@@ -107,6 +107,7 @@ enum _AppRoute {
   sceneTransition,
   cityMap,
   settings,
+  characterDesigner,
   growRoom,
   growLink,
   backpack,
@@ -711,11 +712,16 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           onOpenWork: () => unawaited(_openGrowRoom()),
           settingsLabel: l10n.world_hud_settings,
           onOpenSettings: _openSettings,
+          onOpenCharacterDesigner: () => _pushRoute(_AppRoute.characterDesigner),
           onSelect: _beginSceneTransition,
         );
       },
     ),
+    _AppRoute.characterDesigner => CharacterDesignerScreen(
+      onClose: () => _navigatorKey.currentState?.pop(),
+    ),
     _AppRoute.settings => SettingsScreen(
+      onOpenCharacterDesigner: () => _pushRoute(_AppRoute.characterDesigner),
       selectedLocale: _selectedLocale,
       playerControlMode: ref.watch(playerControlModeProvider),
       onPlayerControlModeChanged: (mode) =>
@@ -1283,6 +1289,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                                   .appearance ??
                               const <String, Object?>{},
                           onComplete: _completeCharacterSelection,
+                          onOpenCharacterDesigner: () => _pushRoute(_AppRoute.characterDesigner),
                         )
                       : _showIntro
                       ? IntroScreen(onComplete: _completeIntro)
@@ -1295,6 +1302,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                       _AppRoute.sceneTransition => '/scene-transition',
                       _AppRoute.cityMap => '/city-map',
                       _AppRoute.settings => '/settings',
+                      _AppRoute.characterDesigner => '/character-designer',
                       _AppRoute.growRoom => '/grow-room',
                       _AppRoute.growLink => '/grow-link',
                       _AppRoute.backpack => '/backpack',

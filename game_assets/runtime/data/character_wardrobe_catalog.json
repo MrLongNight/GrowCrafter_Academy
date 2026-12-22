@@ -506,6 +506,50 @@
         "iapPackId": "pack_artisan_gardener",
         "displayPriceLabel": "3,99 €"
       }
+    },
+    {
+      "id": "badge_seedling_starter",
+      "label": "Keimlings-Starter",
+      "slot": "chestBadge",
+      "meshName": "badge_seedling_starter",
+      "bone": "Chest",
+      "unlock": {
+        "type": "skillMilestone",
+        "requiredCourseOrSkillId": "T1_E04"
+      }
+    },
+    {
+      "id": "badge_light_climate",
+      "label": "Licht-&-Klima-Kenner",
+      "slot": "chestBadge",
+      "meshName": "badge_light_climate",
+      "bone": "Chest",
+      "unlock": {
+        "type": "skillMilestone",
+        "requiredCourseOrSkillId": "T1_E03"
+      }
+    },
+    {
+      "id": "badge_hydro_pioneer",
+      "label": "Hydro-Pionier",
+      "slot": "chestBadge",
+      "meshName": "badge_hydro_pioneer",
+      "bone": "Chest",
+      "unlock": {
+        "type": "skillMilestone",
+        "requiredCourseOrSkillId": "T7_S1"
+      }
+    },
+    {
+      "id": "badge_living_soil",
+      "label": "Living-Soil-Meister",
+      "slot": "chestBadge",
+      "meshName": "badge_living_soil",
+      "bone": "Chest",
+      "unlock": {
+        "type": "skillMilestone",
+        "requiredCourseOrSkillId": "T1_S2"
+      }
     }
   ],
   "packs": [

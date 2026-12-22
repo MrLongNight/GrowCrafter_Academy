@@ -20,6 +20,7 @@ class CharacterSelectionScreen extends StatefulWidget {
     this.characterDescription,
     this.futureCharacterLabel,
     this.continueLabel,
+    this.onOpenCharacterDesigner,
     this.debugGrid = false,
     super.key,
   });
@@ -32,6 +33,9 @@ class CharacterSelectionScreen extends StatefulWidget {
   final String? characterDescription;
   final String? futureCharacterLabel;
   final String? continueLabel;
+
+  /// Opens the full wardrobe during first-run setup.
+  final VoidCallback? onOpenCharacterDesigner;
 
   /// Shows the calibration grid only during deliberate layout debugging.
   final bool debugGrid;
@@ -733,6 +737,13 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
             ),
           ],
         ),
+        if (widget.onOpenCharacterDesigner != null)
+          TextButton.icon(
+            key: const Key('onboarding-open-character-designer'),
+            onPressed: widget.onOpenCharacterDesigner,
+            icon: const Icon(Icons.checkroom_outlined),
+            label: const Text('Kleiderschrank öffnen'),
+          ),
         Text(
           'GROWCRAFTER ACADEMY',
           style: theme.textTheme.labelSmall?.copyWith(

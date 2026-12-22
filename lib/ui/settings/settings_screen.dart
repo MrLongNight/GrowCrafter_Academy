@@ -25,6 +25,7 @@ class SettingsScreen extends StatelessWidget {
     this.onPickImportJson,
     this.onExportLogs,
     this.onOpenDebugMenu,
+    this.onOpenCharacterDesigner,
     this.debugMenuEnabled = false,
     this.musicVolume,
     this.sfxVolume,
@@ -115,6 +116,9 @@ class SettingsScreen extends StatelessWidget {
 
   /// Optional callback opening the debug menu in debug builds.
   final VoidCallback? onOpenDebugMenu;
+
+  /// Opens the character designer from settings.
+  final VoidCallback? onOpenCharacterDesigner;
 
   /// Whether the debug menu entry is allowed (pass `kDebugMode`).
   final bool debugMenuEnabled;
@@ -312,6 +316,16 @@ class SettingsScreen extends StatelessWidget {
                                 ),
                               ],
                             ),
+                          ),
+                        ],
+                        if (onOpenCharacterDesigner != null) ...[
+                          const Divider(),
+                          ListTile(
+                            key: const Key('settings-open-character-designer'),
+                            leading: const Icon(Icons.checkroom_outlined),
+                            title: const Text('Kleiderschrank / Charakter anpassen'),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: onOpenCharacterDesigner,
                           ),
                         ],
                         const Divider(),
