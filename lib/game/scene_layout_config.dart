@@ -269,7 +269,7 @@ final class SceneLayoutConfig {
   static String _normalizeAtlasId(String value) => value
       .toLowerCase()
       .replaceAll(RegExp(r'[^a-z0-9]'), '')
-      .replaceFirst(RegExp(r'^(scenes)?s\\d+'), '');
+      .replaceFirst(RegExp(r'^(?:scenes)?s\d+'), '');
 
   /// Resolves a clip reference to its approved, ordered runtime frames.
   List<AssetManifestEntry> resolveClipReference(
