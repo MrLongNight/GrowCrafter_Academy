@@ -2,7 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
-import 'package:growcrafter_academy/game/scene_layout_config.dart' as scene_layout;
+import 'package:growcrafter_academy/game/scene_layout_config.dart'
+    as scene_layout;
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -699,75 +700,75 @@ void main() {
       expect(layout.canvasWidth, 1920);
       expect(layout.canvasHeight, 1080);
       expect(
-        layout.slotById('shopkeeper_behind_counter')!.maxSpriteWidthFor(
-          'clip:shopkeeper_upper_idle',
-        ),
+        layout
+            .slotById('shopkeeper_behind_counter')!
+            .maxSpriteWidthFor('clip:shopkeeper_upper_idle'),
         210,
       );
       expect(
-        layout.slotById('shopkeeper_behind_counter')!.maxSpriteHeightFor(
-          'clip:shopkeeper_upper_idle',
-        ),
+        layout
+            .slotById('shopkeeper_behind_counter')!
+            .maxSpriteHeightFor('clip:shopkeeper_upper_idle'),
         270,
       );
       expect(
-        layout.slotById('floor_left_demo_prop')!.maxSpriteWidthFor(
-          'clip:dwc_bucket',
-        ),
+        layout
+            .slotById('floor_left_demo_prop')!
+            .maxSpriteWidthFor('clip:dwc_bucket'),
         145,
       );
       expect(
-        layout.slotById('floor_left_demo_prop')!.maxSpriteHeightFor(
-          'clip:dwc_bucket',
-        ),
+        layout
+            .slotById('floor_left_demo_prop')!
+            .maxSpriteHeightFor('clip:dwc_bucket'),
         90,
       );
       expect(
-        layout.slotById('counter_pos_register')!.sizeClassFor(
-          'cell:counter_props_s:r0_c0',
-        ),
+        layout
+            .slotById('counter_pos_register')!
+            .sizeClassFor('cell:counter_props_s:r0_c0'),
         'xs',
       );
       expect(
-        layout.slotById('floor_left_demo_prop')!.sizeClassFor(
-          'clip:dwc_bucket',
-        ),
+        layout
+            .slotById('floor_left_demo_prop')!
+            .sizeClassFor('clip:dwc_bucket'),
         's',
       );
       expect(
-        layout.slotById('customer_browse_left')!.sizeClassFor(
-          'clip:customer_hoodie_browse',
-        ),
+        layout
+            .slotById('customer_browse_left')!
+            .sizeClassFor('clip:customer_hoodie_browse'),
         'l',
       );
       expect(
-        layout.slotById('corner_left_demo_tent')!.sizeClassFor(
-          'cell:tent_demo:r0_c0',
-        ),
+        layout
+            .slotById('corner_left_demo_tent')!
+            .sizeClassFor('cell:tent_demo:r0_c0'),
         'xl',
       );
       expect(
-        layout.slotById('shop_glass_door')!.maxSpriteWidthFor(
-          'clip:glass_door',
-        ),
+        layout
+            .slotById('shop_glass_door')!
+            .maxSpriteWidthFor('clip:glass_door'),
         175,
       );
       expect(
-        layout.slotById('shop_glass_door')!.maxSpriteHeightFor(
-          'clip:glass_door',
-        ),
+        layout
+            .slotById('shop_glass_door')!
+            .maxSpriteHeightFor('clip:glass_door'),
         400,
       );
       expect(
-        layout.slotById('wall_chalkboard')!.maxSpriteWidthFor(
-          'cell:wall_posters_chalk:r1_c0',
-        ),
+        layout
+            .slotById('wall_chalkboard')!
+            .maxSpriteWidthFor('cell:wall_posters_chalk:r1_c0'),
         300,
       );
       expect(
-        layout.slotById('wall_poster')!.maxSpriteWidthFor(
-          'cell:wall_posters_chalk:r0_c0',
-        ),
+        layout
+            .slotById('wall_poster')!
+            .maxSpriteWidthFor('cell:wall_posters_chalk:r0_c0'),
         125,
       );
       expect(layout.slots, hasLength(27));
@@ -834,14 +835,11 @@ void main() {
       final seedA = firstSeed!;
       final selectedFirstPlacements = firstPlacements!;
       final shopkeeperPlacements = selectedFirstPlacements
-          .where(
-            (placement) => placement.slot.slotId.startsWith('shopkeeper_'),
-          )
+          .where((placement) => placement.slot.slotId.startsWith('shopkeeper_'))
           .toList();
-      expect(
-        shopkeeperPlacements.map((placement) => placement.slot.slotId),
-        ['shopkeeper_behind_counter'],
-      );
+      expect(shopkeeperPlacements.map((placement) => placement.slot.slotId), [
+        'shopkeeper_behind_counter',
+      ]);
       final firstSignature = selectedFirstPlacements
           .map((placement) => '${placement.slot.slotId}:${placement.reference}')
           .toList();
@@ -931,11 +929,13 @@ void main() {
           findsOneWidget,
         );
         expect(
-          tester.widgetList<Image>(find.byType(Image)).where(
-            (image) => (image.image as AssetImage).assetName.endsWith(
-              'terminal_wall_trans_OK.webp',
-            ),
-          ),
+          tester
+              .widgetList<Image>(find.byType(Image))
+              .where(
+                (image) => (image.image as AssetImage).assetName.endsWith(
+                  'terminal_wall_trans_OK.webp',
+                ),
+              ),
           isEmpty,
         );
         final terminalRect = tester.getRect(
@@ -945,10 +945,7 @@ void main() {
         expect(terminalRect.left, closeTo(880 / 1920 * 1280, 0.5));
         expect(terminalRect.top, closeTo(614 / 1920 * 1280, 0.5));
         expect(find.byKey(const Key('s01-l2-shopkeeper-body')), findsNothing);
-        expect(
-          find.byKey(const Key('s01-hotspot-terminal')),
-          findsOneWidget,
-        );
+        expect(find.byKey(const Key('s01-hotspot-terminal')), findsOneWidget);
         final terminalHotspotRect = tester.getRect(
           find.byKey(const Key('s01-hotspot-terminal')),
         );
