@@ -1,7 +1,7 @@
-name: Assets · Build 3D Characters
+name: "Assets · Build 3D Characters"
 
-on:
-  workflow_dispatch:
+"on":
+  workflow_dispatch: {}
   push:
     branches: [main]
     paths:
@@ -34,7 +34,7 @@ jobs:
           key: blender-4.2.0-linux-x64
 
       - name: Install Blender 4.2 headless
-        if: steps.blender-cache.outputs.cache-hit != 'true'
+        if: ${{ steps.blender-cache.outputs.cache-hit != 'true' }}
         shell: bash
         run: |
           set -euo pipefail
