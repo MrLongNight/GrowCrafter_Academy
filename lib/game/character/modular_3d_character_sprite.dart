@@ -37,8 +37,7 @@ class Modular3DCharacterSprite extends StatefulWidget {
       _Modular3DCharacterSpriteState();
 }
 
-class _Modular3DCharacterSpriteState
-    extends State<Modular3DCharacterSprite> {
+class _Modular3DCharacterSpriteState extends State<Modular3DCharacterSprite> {
   late final Future<GlbCharacterModel?> _modelFuture;
 
   @override
@@ -161,9 +160,7 @@ class _HumanoidPainter extends CustomPainter {
       Offset(39, (bottomStyle == 'shorts' ? 157 : 183) + stride),
       Offset(34, 207),
       Color(
-        bottomStyle == 'shorts'
-            ? appearance.skinTone
-            : appearance.bottomColor,
+        bottomStyle == 'shorts' ? appearance.skinTone : appearance.bottomColor,
       ),
       12,
     );
@@ -210,8 +207,7 @@ class _HumanoidPainter extends CustomPainter {
           const Rect.fromLTWH(40, 112, 20, 12),
           const Radius.circular(3),
         ),
-        Paint()
-          ..color = Color(appearance.accentColor).withValues(alpha: 0.5),
+        Paint()..color = Color(appearance.accentColor).withValues(alpha: 0.5),
       );
     } else if (topStyle == 'work_shirt') {
       canvas.drawLine(
@@ -222,11 +218,7 @@ class _HumanoidPainter extends CustomPainter {
           ..strokeWidth = 1.5,
       );
       for (final y in const [91.0, 105.0, 119.0]) {
-        canvas.drawCircle(
-          Offset(50, y),
-          1.5,
-          Paint()..color = _outline,
-        );
+        canvas.drawCircle(Offset(50, y), 1.5, Paint()..color = _outline);
       }
     }
     _shape(
@@ -356,11 +348,7 @@ class _HumanoidPainter extends CustomPainter {
     canvas.restore();
   }
 
-  bool _paintModel(
-    Canvas canvas,
-    Size size,
-    GlbCharacterModel loadedModel,
-  ) {
+  bool _paintModel(Canvas canvas, Size size, GlbCharacterModel loadedModel) {
     final selected = <String, String>{
       for (final entry in appearance.selectedItemIds.entries)
         entry.key.name: entry.value,
@@ -368,9 +356,11 @@ class _HumanoidPainter extends CustomPainter {
     final primitives = loadedModel.primitives
         .where((primitive) => primitive.isVisibleFor(selected))
         .where((primitive) => primitive.positions.length <= 65535)
-        .where((primitive) => primitive.indices.every(
-          (index) => index >= 0 && index < primitive.positions.length,
-        ))
+        .where(
+          (primitive) => primitive.indices.every(
+            (index) => index >= 0 && index < primitive.positions.length,
+          ),
+        )
         .toList(growable: false);
     if (primitives.length < 2) return false;
 
@@ -388,10 +378,18 @@ class _HumanoidPainter extends CustomPainter {
         );
       }
     }
-    final minX = rotated.map((point) => point.x).reduce((a, b) => a < b ? a : b);
-    final maxX = rotated.map((point) => point.x).reduce((a, b) => a > b ? a : b);
-    final minY = rotated.map((point) => point.y).reduce((a, b) => a < b ? a : b);
-    final maxY = rotated.map((point) => point.y).reduce((a, b) => a > b ? a : b);
+    final minX = rotated
+        .map((point) => point.x)
+        .reduce((a, b) => a < b ? a : b);
+    final maxX = rotated
+        .map((point) => point.x)
+        .reduce((a, b) => a > b ? a : b);
+    final minY = rotated
+        .map((point) => point.y)
+        .reduce((a, b) => a < b ? a : b);
+    final maxY = rotated
+        .map((point) => point.y)
+        .reduce((a, b) => a > b ? a : b);
     final rangeX = (maxX - minX).clamp(0.0001, double.infinity).toDouble();
     final rangeY = (maxY - minY).clamp(0.0001, double.infinity).toDouble();
     final scale = math.min(size.width / 100, size.height / 220).toDouble();
