@@ -53,8 +53,24 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
   @override
   void initState() {
     super.initState();
+    _appearance = _readAppearance();
+  }
+
+  @override
+  void didUpdateWidget(CharacterSelectionScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // The full wardrobe saved a new look while this screen stayed mounted.
+    final next = widget.initialAppearance['modular'];
+    if (next != null &&
+        !identical(next, oldWidget.initialAppearance['modular'])) {
+      _appearance = _readAppearance();
+      _appearanceChanged = false;
+    }
+  }
+
+  CharacterAppearanceProfile _readAppearance() {
     final rawModular = widget.initialAppearance['modular'];
-    _appearance = rawModular is Map
+    return rawModular is Map
         ? CharacterAppearanceProfile.fromJson(
             Map<String, Object?>.from(rawModular),
           )

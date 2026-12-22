@@ -503,7 +503,8 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                                 idleAction: _currentAction,
                               ),
                               yawDegrees: _yawDegrees,
-                              animationPhase: walkPhase,
+                              // The 3D renderer expects a normalized 0..1 phase.
+                              animationPhase: _controller.isAnimating ? _controller.value : 0,
                             ),
                           ],
                         ),
