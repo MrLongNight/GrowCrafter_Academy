@@ -48,102 +48,102 @@
     {
       "id": "porcelain",
       "label": "Porzellan",
-      "argb": "#FFF3DCCB"
+      "argb": 4294171851
     },
     {
       "id": "ivory",
       "label": "Elfenbein",
-      "argb": "#FFE8C5A4"
+      "argb": 4293445028
     },
     {
       "id": "sand",
       "label": "Sand",
-      "argb": "#FFD9A77D"
+      "argb": 4292454269
     },
     {
       "id": "honey",
       "label": "Honig",
-      "argb": "#FFC58B62"
+      "argb": 4291136354
     },
     {
       "id": "umber",
       "label": "Umbra",
-      "argb": "#FF966044"
+      "argb": 4288045124
     },
     {
       "id": "espresso",
       "label": "Espresso",
-      "argb": "#FF684331"
+      "argb": 4285023025
     }
   ],
   "palette": [
     {
       "id": "sage",
-      "argb": "#FF789477"
+      "argb": 4286092407
     },
     {
       "id": "forest",
-      "argb": "#FF42634B"
+      "argb": 4282540875
     },
     {
       "id": "moss",
-      "argb": "#FF9AA66A"
+      "argb": 4288325226
     },
     {
       "id": "cream",
-      "argb": "#FFF0E4C8"
+      "argb": 4293977288
     },
     {
       "id": "oat",
-      "argb": "#FFD8C6A5"
+      "argb": 4292396709
     },
     {
       "id": "terracotta",
-      "argb": "#FFC8795D"
+      "argb": 4291328349
     },
     {
       "id": "rust",
-      "argb": "#FF9B5945"
+      "argb": 4288371013
     },
     {
       "id": "sky",
-      "argb": "#FF83B5C9"
+      "argb": 4286821833
     },
     {
       "id": "denim",
-      "argb": "#FF456A91"
+      "argb": 4282739345
     },
     {
       "id": "navy",
-      "argb": "#FF34465E"
+      "argb": 4281615966
     },
     {
       "id": "plum",
-      "argb": "#FF87677F"
+      "argb": 4287063935
     },
     {
       "id": "mustard",
-      "argb": "#FFD3A64D"
+      "argb": 4292060749
     },
     {
       "id": "charcoal",
-      "argb": "#FF454545"
+      "argb": 4282729797
     },
     {
       "id": "chocolate",
-      "argb": "#FF604333"
+      "argb": 4284498739
     },
     {
       "id": "rose",
-      "argb": "#FFD69A9A"
+      "argb": 4292254362
     },
     {
       "id": "white",
-      "argb": "#FFF7F4EC"
+      "argb": 4294440172
     },
     {
       "id": "black",
-      "argb": "#FF292929"
+      "argb": 4280887593
     }
   ],
   "items": [

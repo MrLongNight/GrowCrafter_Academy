@@ -89,8 +89,33 @@ def join_parts(parts, name, rig, bone_name, default=False, slot=None, item_id=No
     bpy.context.view_layer.objects.active=parts[0]
     bpy.ops.object.join()
     ob=parts[0]; ob.name=name; ob.data.name=name
-    group=ob.vertex_groups.new(name=bone_name)
-    if len(ob.data.vertices): group.add([v.index for v in ob.data.vertices],1.0,"REPLACE")
+    vertex_groups={}
+    assignments={}
+    for vertex in ob.data.vertices:
+        world=ob.matrix_world @ vertex.co
+        x,z=world.x,world.z
+        target=bone_name
+        if slot=="hair" or bone_name=="Head":
+            target="Head"
+        elif slot=="bottom":
+            target="LeftLeg" if x<0 else "RightLeg"
+        elif slot=="shoes":
+            target="LeftFoot" if x<0 else "RightFoot"
+        elif item_id in ("body_male","body_female"):
+            if z<.34: target="LeftFoot" if x<0 else "RightFoot"
+            elif z<1.10: target="LeftLeg" if x<0 else "RightLeg"
+            elif abs(x)>.27 and z<1.60:
+                target=("LeftForearm" if z<1.25 else "LeftArm") if x<0 else ("RightForearm" if z<1.25 else "RightArm")
+            elif z>1.65: target="Head"
+            else: target="Chest"
+        elif slot=="top" and abs(x)>.27 and z>1.10:
+            target="LeftArm" if x<0 else "RightArm"
+        elif slot=="accessory" and "glasses" in (item_id or ""):
+            target="Head"
+        assignments.setdefault(target,[]).append(vertex.index)
+    for group_name,indices in assignments.items():
+        vertex_groups[group_name]=ob.vertex_groups.new(name=group_name)
+        vertex_groups[group_name].add(indices,1.0,"REPLACE")
     mod=ob.modifiers.new("Humanoid skin weights","ARMATURE"); mod.object=rig
     ob.parent=rig
     ob["default"]=bool(default)
