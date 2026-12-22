@@ -168,7 +168,7 @@ class CharacterAppearanceProfile {
     final slots = <WardrobeSlot, String>{};
     if (rawSlots is Map<String, Object?>) {
       for (final entry in rawSlots.entries) {
-        if (entry.key is String && entry.value is String) {
+        if (entry.value is String) {
           final slot = WardrobeSlot.values.where((e) => e.name == entry.key);
           if (slot.isNotEmpty) slots[slot.first] = entry.value! as String;
         }
