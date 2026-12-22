@@ -33,7 +33,6 @@ S01-Bestand geprüft: 300 Runtime-Einträge, davon L0 44, L1 1,
 L2 225, L3 16 und L4 14. Die 298 Basis-Frames werden um die zwei
 freigegebenen Terminal-Overlays `display_bezel` und `wall_terminal`
 ergänzt. Alle Layout-Pool-Referenzen und Clipbereiche müssen in der
-Runtime-Registry auflösbar bleiben. `door_states_bell` ist weiterhin
 vom Runtime-Layout ausgeschlossen.
 
 ## Besuchsvariation und Platzierung
