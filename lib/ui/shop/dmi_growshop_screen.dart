@@ -15,7 +15,8 @@ import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/collapsible_game_hud_bar.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
-import 'package:growcrafter_academy/game/scene_layout_config.dart';
+import 'package:growcrafter_academy/game/scene_layout_config.dart'
+    as scene_layout;
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -127,8 +128,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       ),
     ) as Map<String, Object?>;
     final registry = await AssetRegistry.loadFromBundle();
-    final layoutConfig = await SceneLayoutConfig.loadFromBundle(
-      SceneLayoutConfig.assetPath,
+    final layoutConfig = await scene_layout.SceneLayoutConfig.loadFromBundle(
+      scene_layout.SceneLayoutConfig.assetPath,
     );
     final catalog = ProductCatalog.fromJson(catalogJson);
     final seedCatalog = ProductCatalog.fromJson(seedCatalogJson);
@@ -1090,5 +1091,5 @@ final class _DmiShopData {
   final Set<String> starterIds;
   final AssetRegistry registry;
 
-  final SceneLayoutConfig layoutConfig;
+  final scene_layout.SceneLayoutConfig layoutConfig;
 }
