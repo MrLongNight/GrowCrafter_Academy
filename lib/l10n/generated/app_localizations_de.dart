@@ -1614,10 +1614,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get world_scene_city_park => 'Stadtpark';
 
   @override
-  String get city_map_scene_assets_pending => 'Szenenassets sind noch nicht freigegeben.';
+  String get city_map_scene_assets_pending =>
+      'Szenenassets sind noch nicht freigegeben.';
 
   @override
   String get world_hud_map => 'Karte';
+
+  @override
+  String get world_hud_weather => 'Wetter';
 
   @override
   String get world_hud_backpack => 'Rucksack';
@@ -1645,6 +1649,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get world_hud_dispose_surplus => 'Überschuss entsorgen';
+
+  @override
+  String get city_map_disposal_locked_reason =>
+      'Erst verfügbar, wenn mehr als 50 g trockene Ernte gelagert sind.';
 
   @override
   String get world_hud_navigation_title => 'Wohin möchtest du gehen?';

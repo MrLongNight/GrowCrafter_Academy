@@ -1618,12 +1618,6 @@ abstract class AppLocalizations {
   /// **'Platzieren'**
   String get dmi_growshop_install;
 
-  /// Removes installed equipment from the grow room.
-  String get dmi_growshop_remove_equipment;
-
-  /// Confirmation shown after installed equipment was removed.
-  String get dmi_growshop_equipment_removed;
-
   /// No description provided for @dmi_growshop_complete_the_required_academy_unit.
   ///
   /// In de, this message translates to:
@@ -2799,10 +2793,35 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Entsorgungsstation'**
   String get world_scene_disposal_station;
+
+  /// No description provided for @world_scene_residential_street.
+  ///
+  /// In de, this message translates to:
+  /// **'Wohnstraße'**
   String get world_scene_residential_street;
+
+  /// No description provided for @world_scene_shopping_street.
+  ///
+  /// In de, this message translates to:
+  /// **'Einkaufsstraße'**
   String get world_scene_shopping_street;
+
+  /// No description provided for @world_scene_balcony.
+  ///
+  /// In de, this message translates to:
+  /// **'Balkon'**
   String get world_scene_balcony;
+
+  /// No description provided for @world_scene_city_park.
+  ///
+  /// In de, this message translates to:
+  /// **'Stadtpark'**
   String get world_scene_city_park;
+
+  /// No description provided for @city_map_scene_assets_pending.
+  ///
+  /// In de, this message translates to:
+  /// **'Szenenassets sind noch nicht freigegeben.'**
   String get city_map_scene_assets_pending;
 
   /// Localized label or message used by the Game-First comic interface.
@@ -2810,6 +2829,12 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Karte'**
   String get world_hud_map;
+
+  /// No description provided for @world_hud_weather.
+  ///
+  /// In de, this message translates to:
+  /// **'Wetter'**
+  String get world_hud_weather;
 
   /// Localized label or message used by the Game-First comic interface.
   ///
@@ -2864,6 +2889,12 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Überschuss entsorgen'**
   String get world_hud_dispose_surplus;
+
+  /// Reason why the disposal destination is locked on the city map.
+  ///
+  /// In de, this message translates to:
+  /// **'Erst verfügbar, wenn mehr als 50 g trockene Ernte gelagert sind.'**
+  String get city_map_disposal_locked_reason;
 
   /// Localized label or message used by the Game-First comic interface.
   ///
@@ -3146,6 +3177,18 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Für die schriftliche Leseansicht wird das Gerät ins Hochformat gedreht. Beim Verlassen kehrt das Spiel ins Querformat zurück.'**
   String get ebook_portrait_hint;
+
+  /// Removes the selected installed Growshop equipment from the grow room.
+  ///
+  /// In de, this message translates to:
+  /// **'Entfernen'**
+  String get dmi_growshop_remove_equipment;
+
+  /// Confirmation shown after installed equipment was removed.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausrüstung wurde aus dem Growzelt entfernt.'**
+  String get dmi_growshop_equipment_removed;
 }
 
 class _AppLocalizationsDelegate

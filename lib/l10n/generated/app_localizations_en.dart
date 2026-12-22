@@ -1609,10 +1609,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get world_scene_city_park => 'City park';
 
   @override
-  String get city_map_scene_assets_pending => 'Scene artwork is not approved yet.';
+  String get city_map_scene_assets_pending =>
+      'Scene artwork is not approved yet.';
 
   @override
   String get world_hud_map => 'Map';
+
+  @override
+  String get world_hud_weather => 'Weather';
 
   @override
   String get world_hud_backpack => 'Backpack';
@@ -1640,6 +1644,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get world_hud_dispose_surplus => 'Dispose of surplus';
+
+  @override
+  String get city_map_disposal_locked_reason =>
+      'Available only when more than 50 g of dry harvest is stored.';
 
   @override
   String get world_hud_navigation_title => 'Where would you like to go?';
