@@ -714,7 +714,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           settingsLabel: l10n.world_hud_settings,
           onOpenSettings: _openSettings,
           characterLabel: l10n.world_hud_character,
-          onOpenCharacterDesigner: () => _pushRoute(_AppRoute.characterDesigner),
+          onOpenCharacterDesigner: () =>
+                              _pushRoute(_AppRoute.characterDesigner),
           onSelect: _beginSceneTransition,
         );
       },
