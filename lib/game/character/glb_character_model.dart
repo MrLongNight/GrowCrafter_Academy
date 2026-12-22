@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
@@ -77,12 +78,12 @@ class GlbPosition {
 /// Unsupported or malformed assets are rejected by [parse], allowing the
 /// caller to keep using its in-memory painter rig.
 class GlbCharacterModel {
-  const GlbCharacterModel({
+  const GlbCharacterModel._({
     required this.primitives,
     required this.animationNames,
-    required this.nodes,
-    required this.skins,
-    required this.parents,
+    required this._nodes,
+    required this._skins,
+    required this._parents,
   });
 
   static const String assetPath =
@@ -90,12 +91,12 @@ class GlbCharacterModel {
 
   final List<GlbCharacterPrimitive> primitives;
   final Set<String> animationNames;
-  final List<_GlbNodeData> nodes;
-  final List<_GlbSkinData> skins;
-  final List<int> parents;
+  final List<_GlbNodeData> _nodes;
+  final List<_GlbSkinData> _skins;
+  final List<int> _parents;
 
   bool get isModular => primitives.length > 1;
-  bool get hasSkin => skins.isNotEmpty;
+  bool get hasSkin => _skins.isNotEmpty;
 
   static Future<GlbCharacterModel> load({AssetBundle? bundle}) async {
     final data = await (bundle ?? rootBundle).load(assetPath);
@@ -278,12 +279,12 @@ class GlbCharacterModel {
     if (primitives.isEmpty) {
       throw const FormatException('GLB contains no readable mesh primitives.');
     }
-    return GlbCharacterModel(
+    return GlbCharacterModel._(
       primitives: List.unmodifiable(primitives),
       animationNames: Set.unmodifiable(animationNames),
-      nodes: List.unmodifiable(nodeData),
-      skins: List.unmodifiable(skins),
-      parents: List.unmodifiable(parents),
+      _nodes: List.unmodifiable(nodeData),
+      _skins: List.unmodifiable(skins),
+      _parents: List.unmodifiable(parents),
     );
   }
 
@@ -294,17 +295,17 @@ class GlbCharacterModel {
     double phase,
   ) {
     final skinIndex = primitive.skinIndex;
-    if (skinIndex == null || skinIndex < 0 || skinIndex >= skins.length ||
+    if (skinIndex == null || skinIndex < 0 || skinIndex >= _skins.length ||
         primitive.jointIndices.length != primitive.positions.length ||
         primitive.jointWeights.length != primitive.positions.length) {
       return primitive.positions;
     }
-    final skin = skins[skinIndex];
+    final skin = _skins[skinIndex];
     final localRotations = <List<double>>[
-      for (final node in nodes) List<double>.of(node.rotation),
+      for (final node in _nodes) List<double>.of(node.rotation),
     ];
     final safePhase = phase.isFinite ? phase : 0.0;
-    for (var index = 0; index < nodes.length; index++) {
+    for (var index = 0; index < _nodes.length; index++) {
       final name = nodes[index].name.toLowerCase();
       final angle = _actionBoneAngle(name, action, safePhase);
       if (angle != 0) {
@@ -314,17 +315,17 @@ class GlbCharacterModel {
         );
       }
     }
-    final globals = List<List<double>?>.filled(nodes.length, null);
+    final globals = List<List<double>?>.filled(_nodes.length, null);
     List<double> globalMatrix(int index) {
       final cached = globals[index];
       if (cached != null) return cached;
-      final node = nodes[index];
+      final node = _nodes[index];
       final local = _composeMatrix(
         node.translation,
         localRotations[index],
         node.scale,
       );
-      final parent = parents[index];
+      final parent = _parents[index];
       final result = parent >= 0
           ? _multiplyMatrix(globalMatrix(parent), local)
           : local;

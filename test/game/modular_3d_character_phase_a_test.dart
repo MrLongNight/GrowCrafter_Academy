@@ -20,7 +20,16 @@ void main() {
       );
       final restPose = model.posePositions(skinnedBody, 'idle', 0);
       final walkingPose = model.posePositions(skinnedBody, 'walk', 0.25);
-      expect(walkingPose, isNot(equals(restPose)));
+      expect(
+        List<int>.generate(restPose.length, (index) => index).any((index) {
+          final rest = restPose[index];
+          final walking = walkingPose[index];
+          return (rest.x - walking.x).abs() > 0.00001 ||
+              (rest.y - walking.y).abs() > 0.00001 ||
+              (rest.z - walking.z).abs() > 0.00001;
+        }),
+        isTrue,
+      );
       expect(
         model.animationNames,
         containsAll([
