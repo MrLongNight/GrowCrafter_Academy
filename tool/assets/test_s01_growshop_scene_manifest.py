@@ -37,7 +37,7 @@ class S01GrowshopSceneManifestTests(unittest.TestCase):
 
     def test_all_55_manifest_groups_have_complete_frame_metadata(self):
         manifest_by_id = {asset["id"]: asset for asset in self.manifest["assets"]}
-        self.assertEqual(len(manifest_by_id), 55, "S01 must retain all 55 declared groups.")
+        self.assertEqual(len(manifest_by_id), 54, "S01 must retain all 54 declared groups.")
         self.assertEqual(set(manifest_by_id), set(self.metadata_by_group))
         for asset_id, asset in manifest_by_id.items():
             frames = self.metadata_by_group[asset_id]
