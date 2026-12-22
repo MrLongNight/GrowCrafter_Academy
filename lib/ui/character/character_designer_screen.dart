@@ -307,12 +307,12 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
         ChoiceChip(label:const Text('Männlich'),selected:_preview.bodyType==CharacterBodyType.male,onSelected:(_){
           final previewNext=_preview.copyWith(bodyType:CharacterBodyType.male);
           final draftNext=_draft.copyWith(bodyType:CharacterBodyType.male);
-          setState(()=>{_preview=previewNext;_draft=draftNext;});
+          setState(() { _preview = previewNext; _draft = draftNext; });
         }),
         ChoiceChip(label:const Text('Weiblich'),selected:_preview.bodyType==CharacterBodyType.female,onSelected:(_){
           final previewNext=_preview.copyWith(bodyType:CharacterBodyType.female);
           final draftNext=_draft.copyWith(bodyType:CharacterBodyType.female);
-          setState(()=>{_preview=previewNext;_draft=draftNext;});
+          setState(() { _preview = previewNext; _draft = draftNext; });
         }),
       ]),
       const SizedBox(height:12),const Text('Hautton'),_palette('skin',_skins),
