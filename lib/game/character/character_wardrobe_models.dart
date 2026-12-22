@@ -294,15 +294,66 @@ final wardrobeEntitlementProvider = FutureProvider<WardrobeEntitlement>((ref) as
       completedCourses.add(entry.key);
     }
   }
-  return WardrobeEntitlement(
+  return WardrobeEntitlement.fromProgressData(
+    courseUnlockMap: Map<String, Object?>.from(unlockMap),
+    courseProgress: game?.unlocks.courseProgress ?? const {},
     completedUnitIds: game?.academyProgress.completedUnitIds ?? const {},
     completedStageIds: game?.academyProgress.completedStageIds ?? const {},
-    completedCourseIds: completedCourses,
     validSkillIds: skillIds,
   );
 });
 
+/// Evaluates wardrobe rewards against authoritative persisted progress.
 class WardrobeEntitlement {
+  /// Creates an entitlement snapshot from the shipped course and skill data.
+  factory WardrobeEntitlement.fromProgressData({
+    required Map<String, Object?> courseUnlockMap,
+    required Map<String, Object?> courseProgress,
+    required Set<String> completedUnitIds,
+    required Set<String> completedStageIds,
+    Set<String> validSkillIds = const {},
+  }) {
+    final courseId = courseUnlockMap['courseId'];
+    final rawParts = courseUnlockMap['parts'];
+    final partIds = rawParts is Map
+        ? rawParts.keys.whereType<String>().toSet()
+        : <String>{};
+    final completedCourseIds = <String>{};
+    final explicitCourses = courseProgress['completedCourseIds'];
+    if (explicitCourses is List) {
+      completedCourseIds.addAll(explicitCourses.whereType<String>());
+    }
+
+    final completedPartKeys = <String>{};
+    final rawCompletedParts = courseProgress['completedPartKeys'];
+    if (rawCompletedParts is List) {
+      completedPartKeys.addAll(rawCompletedParts.whereType<String>());
+    }
+
+    if (courseId is String && partIds.isNotEmpty) {
+      final allPartsComplete = partIds.every(
+        (partId) =>
+            completedPartKeys.contains('$courseId::$partId') ||
+            completedPartKeys.contains('$courseId/$partId'),
+      );
+      if (allPartsComplete) completedCourseIds.add(courseId);
+    }
+
+    // Only course IDs present in the shipped unlock map can grant rewards.
+    final mappedCourseIds = courseId is String && partIds.isNotEmpty
+        ? {courseId}
+        : <String>{};
+    completedCourseIds.retainAll(mappedCourseIds);
+
+    return WardrobeEntitlement(
+      completedUnitIds: completedUnitIds,
+      completedStageIds: completedStageIds,
+      completedCourseIds: completedCourseIds,
+      validSkillIds: validSkillIds,
+    );
+  }
+
+  /// Creates an entitlement snapshot from already-resolved progress.
   WardrobeEntitlement({
     required this.completedUnitIds,
     required this.completedStageIds,
