@@ -133,6 +133,16 @@ class GlbCharacterModel {
     final accessors = _asList(document['accessors']);
     final meshes = _asList(document['meshes']);
     final materials = _asList(document['materials']);
+    final nodeDefaults = <int, bool>{};
+    final nodes = _asList(document['nodes']);
+    for (final nodeValue in nodes) {
+      final node = _asMap(nodeValue);
+      final meshIndex = node['mesh'];
+      if (meshIndex is int) {
+        final extras = _asMap(node['extras']);
+        nodeDefaults[meshIndex] = extras['default'] == true;
+      }
+    }
     final primitives = <GlbCharacterPrimitive>[];
 
     for (final meshValue in meshes) {
@@ -188,7 +198,7 @@ class GlbCharacterModel {
             positions: List.unmodifiable(positions),
             indices: List.unmodifiable(indices),
             outlineIndices: List.unmodifiable(_boundaryEdges(indices)),
-            isDefault: extras['default'] == true,
+            isDefault: extras['default'] == true || nodeDefaults[meshes.indexOf(meshValue)] == true,
             materialName: materialName,
           ),
         );

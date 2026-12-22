@@ -63,9 +63,17 @@ def main():
         reachable_names={nodes[i].get("name") for i in reachable}
         missing_hierarchy=sorted(REQUIRED_BONES-reachable_names)
         if missing_hierarchy: errors.append("Rig-Hierarchie nicht vollständig unter Root verbunden: "+", ".join(missing_hierarchy))
-    clips={a.get("name") for a in doc.get("animations",[])}
+    animations=doc.get("animations",[])
+    clips={a.get("name") for a in animations}
     missing_clips=sorted(REQUIRED_CLIPS-clips)
     if missing_clips: errors.append("Fehlende Animations-Clips: "+", ".join(missing_clips))
+    for animation in animations:
+        if not animation.get("channels") or not animation.get("samplers"):
+            errors.append("Animations-Clip ohne Keyframe-Kanäle: "+str(animation.get("name")))
+        for channel in animation.get("channels",[]):
+            sampler_index=channel.get("sampler")
+            if not isinstance(sampler_index,int) or sampler_index<0 or sampler_index>=len(animation.get("samplers",[])):
+                errors.append("Ungültiger Animations-Sampler in Clip: "+str(animation.get("name")))
     views=doc.get("bufferViews",[]); accessors=doc.get("accessors",[])
     for mesh in doc.get("meshes",[]):
         for primitive in mesh.get("primitives",[]):

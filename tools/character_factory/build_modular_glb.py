@@ -204,7 +204,7 @@ def create_item(rig, item):
         add_cylinder(parts,(.22,-.23,1.51),.065,.025,skin_mat,(math.pi/2,0,0))
     elif slot=="shirtPrint":
         add_sphere(parts,(0,-.215,1.43),(.09,.025,.13),skin_mat)
-    return join_parts(parts,name,rig,bone,False,slot,iid)
+    return join_parts(parts,name,rig,bone,bool(item.get("default",False)),slot,iid)
 
 def import_optional_cc0_sources(rig):
     """Import, scale-normalize, material-normalize and rig optional CC0 GLBs."""
@@ -304,7 +304,14 @@ def make_animations(rig, names):
             for bone,base in pose_data[name].items():
                 pb=rig.pose.bones.get(bone)
                 if pb is None: continue
-                value=base*(math.sin(phase) if name in ("walk","run","idle") else 1.0)
+                if name in ("walk","run","idle"):
+                    value=base*math.sin(phase)
+                elif name=="wave":
+                    value=base*(0.72+0.28*math.sin(phase))
+                elif name=="celebrate":
+                    value=base*(0.78+0.22*math.sin(phase))
+                else:
+                    value=base*(0.88+0.12*math.sin(phase))
                 pb.rotation_euler[1]=value
                 pb.keyframe_insert(data_path="rotation_euler",frame=frame,group=bone)
             if name=="idle":

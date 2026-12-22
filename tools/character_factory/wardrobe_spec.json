@@ -154,7 +154,8 @@
       "meshName": "hair_short_messy",
       "unlock": {
         "type": "freeBasic"
-      }
+      },
+      "default": true
     },
     {
       "id": "hair_bun",
@@ -208,7 +209,8 @@
       "meshName": "top_tshirt",
       "unlock": {
         "type": "freeBasic"
-      }
+      },
+      "default": true
     },
     {
       "id": "top_hoodie",
@@ -283,7 +285,8 @@
       "meshName": "bottom_jeans",
       "unlock": {
         "type": "freeBasic"
-      }
+      },
+      "default": true
     },
     {
       "id": "bottom_cargo",
@@ -319,7 +322,8 @@
       "meshName": "shoes_sneakers",
       "unlock": {
         "type": "freeBasic"
-      }
+      },
+      "default": true
     },
     {
       "id": "shoes_boots",
