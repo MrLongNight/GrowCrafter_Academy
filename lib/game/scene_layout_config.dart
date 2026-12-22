@@ -46,12 +46,6 @@ final class SceneLayoutConfig {
     'customers_b': 3,
     'counter_props_s': 4,
     'counter_small_props': 5,
-    'door_states_bell': 2,
-  };
-
-  /// Legacy bell atlas that must never enter the runtime scene.
-  static const Set<String> excludedAtlasIds = <String>{
-    'door_states_bell',
   };
 
   /// Empty, safe fallback used when a bundle does not contain the layout.
