@@ -15,8 +15,7 @@
     "customers_a": 3,
     "customers_b": 3,
     "counter_props_s": 4,
-    "counter_small_props": 5,
-    "door_states_bell": 2
+    "counter_small_props": 5
   },
   "counter_occlusion_crop": {
     "x": 456,
@@ -394,8 +393,8 @@
       "scale": 0.78,
       "anchor": "bottom_center",
       "spawn_interval_sec": {
-        "min": 9.0,
-        "max": 20.0
+        "min": 9,
+        "max": 20
       },
       "max_active": 1,
       "pool": [
@@ -415,8 +414,8 @@
       "scale": 0.74,
       "anchor": "bottom_center",
       "spawn_interval_sec": {
-        "min": 7.0,
-        "max": 16.0
+        "min": 7,
+        "max": 16
       },
       "max_active": 1,
       "pool": [
@@ -433,9 +432,9 @@
       "layer": "l2_dynamic",
       "x": 596,
       "y": 415,
-      "scale": 1.0,
+      "scale": 1,
       "anchor": "bottom_center",
-      "spawn_chance": 1.0,
+      "spawn_chance": 1,
       "pick_mode": "random_one",
       "interaction_id": "inspect_daily_tip",
       "pool": [
@@ -450,9 +449,9 @@
       "layer": "l2_dynamic",
       "x": 858,
       "y": 417,
-      "scale": 1.0,
+      "scale": 1,
       "anchor": "bottom_center",
-      "spawn_chance": 1.0,
+      "spawn_chance": 1,
       "pick_mode": "random_one",
       "interaction_id": "inspect_poster",
       "pool": [
@@ -493,7 +492,7 @@
       "y": 652,
       "scale": 0.92,
       "anchor": "bottom_center",
-      "spawn_chance": 1.0,
+      "spawn_chance": 1,
       "pick_mode": "random_one",
       "interaction_id": "open_shop_nutrients_substrates",
       "pool": [
@@ -570,7 +569,7 @@
       "y": 652,
       "scale": 0.92,
       "anchor": "bottom_center",
-      "spawn_chance": 1.0,
+      "spawn_chance": 1,
       "pick_mode": "random_one",
       "interaction_id": "open_shop_lighting_climate",
       "pool": [
@@ -626,9 +625,9 @@
       "layer": "l2_dynamic",
       "x": 185,
       "y": 935,
-      "scale": 1.0,
+      "scale": 1,
       "anchor": "bottom_center",
-      "spawn_chance": 1.0,
+      "spawn_chance": 1,
       "pick_mode": "state_driven",
       "interaction_id": "toggle_demo_tent_and_shop_tents",
       "pool": [
@@ -684,7 +683,7 @@
       "y": 882,
       "scale": 0.88,
       "anchor": "bottom_center",
-      "spawn_chance": 1.0,
+      "spawn_chance": 1,
       "pick_mode": "state_driven",
       "interaction_id": "inspect_umbrella_stand",
       "pool": [
@@ -698,7 +697,7 @@
       "y": 732,
       "scale": 0.95,
       "anchor": "bottom_center",
-      "spawn_chance": 1.0,
+      "spawn_chance": 1,
       "pick_mode": "state_driven",
       "interaction_id": "talk_to_shopkeeper",
       "pool": [
@@ -715,7 +714,7 @@
       "y": 918,
       "scale": 0.96,
       "anchor": "bottom_center",
-      "spawn_chance": 0.0,
+      "spawn_chance": 0,
       "pick_mode": "state_driven",
       "interaction_id": "talk_to_shopkeeper",
       "pool": [
@@ -774,7 +773,7 @@
       "y": 724,
       "scale": 0.82,
       "anchor": "bottom_center",
-      "spawn_chance": 1.0,
+      "spawn_chance": 1,
       "pick_mode": "fixed",
       "interaction_id": "open_shop_catalog",
       "pool": [
@@ -874,7 +873,7 @@
       "y": 896,
       "scale": 0.85,
       "anchor": "bottom_center",
-      "spawn_chance": 1.0,
+      "spawn_chance": 1,
       "pick_mode": "state_driven",
       "interaction_id": "pet_shop_cat",
       "state_chain": [
@@ -893,9 +892,9 @@
       "layer": "l3_occlusion",
       "x": 1662,
       "y": 856,
-      "scale": 1.0,
+      "scale": 1,
       "anchor": "bottom_center",
-      "spawn_chance": 1.0,
+      "spawn_chance": 1,
       "pick_mode": "state_driven",
       "interaction_id": "exit_growshop_to_street",
       "pool": [
@@ -911,7 +910,7 @@
       "y": 408,
       "scale": 0.72,
       "anchor": "bottom_center",
-      "spawn_chance": 1.0,
+      "spawn_chance": 1,
       "pick_mode": "state_driven",
       "interaction_id": "trigger_door_sensor",
       "pool": [
@@ -925,7 +924,7 @@
       "y": 248,
       "scale": 0.76,
       "anchor": "bottom_center",
-      "spawn_chance": 1.0,
+      "spawn_chance": 1,
       "pick_mode": "fixed",
       "interaction_id": "inspect_security_camera",
       "pool": [
