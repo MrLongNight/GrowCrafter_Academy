@@ -108,15 +108,24 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
     if (slots.isEmpty) return;
     final slot = slots.first;
     final id = item['id'] as String? ?? '';
-    final next = _preview.copyWith(
+    final unlocked = _access.isUnlocked(_requirement(item));
+    final previewNext = _preview.copyWith(
       selectedItemIds: {..._preview.selectedItemIds, slot:id},
       chestBadgeId: slot == WardrobeSlot.chestBadge ? id : _preview.chestBadgeId,
     );
-    final unlocked = _access.isUnlocked(_requirement(item));
+    final draftNext = _draft.copyWith(
+      selectedItemIds: {..._draft.selectedItemIds, slot:id},
+      chestBadgeId: slot == WardrobeSlot.chestBadge ? id : _draft.chestBadgeId,
+    );
     setState(() {
-      _preview = next;
-      _previewOnly = unlocked ? null : id;
-      if (unlocked) _draft = next;
+      if (unlocked) {
+        _draft = draftNext;
+        _preview = draftNext;
+        _previewOnly = null;
+      } else {
+        _preview = previewNext;
+        _previewOnly = id;
+      }
     });
   }
 
@@ -126,28 +135,43 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
       requiredCourseOrSkillId: badge['idReq']! as String,
     );
     final id = badge['id']! as String;
-    final next = _preview.copyWith(
+    final unlocked = _access.isUnlocked(requirement);
+    final previewNext = _preview.copyWith(
       selectedItemIds: {..._preview.selectedItemIds, WardrobeSlot.chestBadge:id},
       chestBadgeId:id,
     );
-    final unlocked = _access.isUnlocked(requirement);
+    final draftNext = _draft.copyWith(
+      selectedItemIds: {..._draft.selectedItemIds, WardrobeSlot.chestBadge:id},
+      chestBadgeId:id,
+    );
     setState(() {
-      _preview = next;
-      _previewOnly = unlocked ? null : id;
-      if (unlocked) _draft = next;
+      if (unlocked) {
+        _draft = draftNext;
+        _preview = draftNext;
+        _previewOnly = null;
+      } else {
+        _preview = previewNext;
+        _previewOnly = id;
+      }
     });
   }
 
   void _setColor(String slot, int color) {
-    final next = switch (slot) {
-      'skin' => _preview.copyWith(skinTone:color),
-      'hair' => _preview.copyWith(hairColor:color),
-      'top' => _preview.copyWith(topColor:color),
-      'bottom' => _preview.copyWith(bottomColor:color),
-      'shoes' => _preview.copyWith(shoeColor:color),
-      _ => _preview.copyWith(accentColor:color),
-    };
-    setState(() { _preview = next; _draft = next; });
+    CharacterAppearanceProfile applyColor(CharacterAppearanceProfile base) =>
+        switch (slot) {
+          'skin' => base.copyWith(skinTone:color),
+          'hair' => base.copyWith(hairColor:color),
+          'top' => base.copyWith(topColor:color),
+          'bottom' => base.copyWith(bottomColor:color),
+          'shoes' => base.copyWith(shoeColor:color),
+          _ => base.copyWith(accentColor:color),
+        };
+    final previewNext = applyColor(_preview);
+    final draftNext = applyColor(_draft);
+    setState(() {
+      _preview = previewNext;
+      _draft = draftNext;
+    });
   }
 
   void _randomLook() {
@@ -165,6 +189,7 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
     final id = pack['id'] as String? ?? '';
     final price = pack['displayPriceLabel'] as String? ?? 'Preis nicht verfügbar';
     final ids = (pack['items'] as List? ?? const []).whereType<String>().toList();
+    CharacterAppearanceProfile? unlockedPackAppearance;
     await showModalBottomSheet<void>(
       context:context,
       showDragHandle:true,
@@ -183,13 +208,20 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
             FilledButton.icon(
               key:Key('wardrobe-pack-preview-$id'),
               onPressed:(){
-                final selected=Map<WardrobeSlot,String>.from(_preview.selectedItemIds);
+                final selectedPreview=Map<WardrobeSlot,String>.from(_preview.selectedItemIds);
+                final selectedDraft=Map<WardrobeSlot,String>.from(_draft.selectedItemIds);
                 for(final item in _items.where((entry)=>ids.contains(entry['id']))) {
                   final slot=WardrobeSlot.values.where((v)=>v.name==item['slot']);
-                  if(slot.isNotEmpty) selected[slot.first]=item['id'] as String;
+                  if(slot.isNotEmpty) {
+                    selectedPreview[slot.first]=item['id'] as String;
+                    selectedDraft[slot.first]=item['id'] as String;
+                  }
                 }
-                setState(()=>_preview=_preview.copyWith(selectedItemIds:selected));
+                setState(()=>_preview=_preview.copyWith(selectedItemIds:selectedPreview));
                 _previewOnly=id;
+                if(unlocked) {
+                  unlockedPackAppearance=_draft.copyWith(selectedItemIds:selectedDraft);
+                }
                 Navigator.of(sheetContext).pop();
               },
               icon:const Icon(Icons.checkroom),
@@ -208,7 +240,13 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
     );
     if (!mounted) return;
     final unlocked = _access.isUnlocked(UnlockRequirement(type:UnlockType.iapPack,iapPackId:id));
-    if(unlocked && _previewOnly==id) setState(()=>_draft=_preview);
+    if(unlocked && unlockedPackAppearance != null) {
+      setState(() {
+        _draft = unlockedPackAppearance!;
+        _preview = unlockedPackAppearance!;
+        _previewOnly = null;
+      });
+    }
   }
 
   Future<void> _save() async {
@@ -266,8 +304,16 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
     if(_category==0) return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       const Text('Körperbau'),
       Wrap(spacing:8,children:[
-        ChoiceChip(label:const Text('Männlich'),selected:_preview.bodyType==CharacterBodyType.male,onSelected:(_){final p=_preview.copyWith(bodyType:CharacterBodyType.male);setState(()=>_preview=_draft=p);}),
-        ChoiceChip(label:const Text('Weiblich'),selected:_preview.bodyType==CharacterBodyType.female,onSelected:(_){final p=_preview.copyWith(bodyType:CharacterBodyType.female);setState(()=>_preview=_draft=p);}),
+        ChoiceChip(label:const Text('Männlich'),selected:_preview.bodyType==CharacterBodyType.male,onSelected:(_){
+          final previewNext=_preview.copyWith(bodyType:CharacterBodyType.male);
+          final draftNext=_draft.copyWith(bodyType:CharacterBodyType.male);
+          setState(()=>{_preview=previewNext;_draft=draftNext;});
+        }),
+        ChoiceChip(label:const Text('Weiblich'),selected:_preview.bodyType==CharacterBodyType.female,onSelected:(_){
+          final previewNext=_preview.copyWith(bodyType:CharacterBodyType.female);
+          final draftNext=_draft.copyWith(bodyType:CharacterBodyType.female);
+          setState(()=>{_preview=previewNext;_draft=draftNext;});
+        }),
       ]),
       const SizedBox(height:12),const Text('Hautton'),_palette('skin',_skins),
     ]);

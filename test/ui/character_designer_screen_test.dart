@@ -47,6 +47,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('wardrobe-badge-badge_seedling_starter')));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(Key('wardrobe-color-accent-${0xFF4F9D69}')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('wardrobe-modular-character')), findsOneWidget);
     expect(find.text('Nur Vorschau – nicht gespeichert'), findsOneWidget);
     await tester.tap(find.byKey(const Key('wardrobe-save')));
