@@ -548,6 +548,62 @@ GlbPosition _transformMatrixPoint(List<double> m, GlbPosition p) {
   static List<double> _numberList(Object? value, List<double> fallback) =>
       value is List ? value.map((item) => (item as num).toDouble()).toList() : List<double>.of(fallback);
 
+  static List<List<double>> _readVectors(
+    Map<String, Object?> accessor,
+    int components,
+    List<Object?> views,
+    Uint8List binary,
+  ) {
+    final expectedType = switch (components) {
+      1 => 'SCALAR',
+      2 => 'VEC2',
+      3 => 'VEC3',
+      4 => 'VEC4',
+      16 => 'MAT4',
+      _ => '',
+    };
+    if (accessor['componentType'] != 5126 ||
+        accessor['type'] != expectedType) {
+      return const [];
+    }
+    final count = accessor['count'];
+    final viewIndex = accessor['bufferView'];
+    if (count is! int ||
+        count <= 0 ||
+        count > 100000 ||
+        viewIndex is! int ||
+        viewIndex < 0 ||
+        viewIndex >= views.length) {
+      return const [];
+    }
+    final view = _asMap(views[viewIndex]);
+    final startOffset = _asInt(view['byteOffset'], 0) +
+        _asInt(accessor['byteOffset'], 0);
+    final stride = _asInt(view['byteStride'], components * 4);
+    if (stride < components * 4) return const [];
+    final data = ByteData.view(
+      binary.buffer,
+      binary.offsetInBytes,
+      binary.lengthInBytes,
+    );
+    final rows = <List<double>>[];
+    for (var row = 0; row < count; row++) {
+      final start = startOffset + row * stride;
+      if (start < 0 || start + components * 4 > binary.length) {
+        return const [];
+      }
+      rows.add(List<double>.generate(
+        components,
+        (column) => data.getFloat32(
+          start + column * 4,
+          Endian.little,
+        ),
+        growable: false,
+      ));
+    }
+    return rows;
+  }
+
   static List<List<int>> _readJoints(Map<String, Object?> accessor, List<Object?> views, Uint8List binary) {
     final type = accessor['componentType'];
     if (type != 5121 && type != 5123) return const [];

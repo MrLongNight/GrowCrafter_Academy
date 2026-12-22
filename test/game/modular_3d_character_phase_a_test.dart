@@ -15,6 +15,14 @@ void main() {
       final model = await GlbCharacterModel.load();
       expect(model.primitives, isNotEmpty);
       expect(model.hasSkin, isTrue);
+      expect(
+        model.primitives.any((primitive) => primitive.jointIndices.isNotEmpty),
+        isTrue,
+      );
+      expect(
+        model.primitives.any((primitive) => primitive.jointWeights.isNotEmpty),
+        isTrue,
+      );
       final skinnedBody = model.primitives.firstWhere(
         (primitive) => primitive.name == 'body_male' && primitive.skinIndex != null,
       );
