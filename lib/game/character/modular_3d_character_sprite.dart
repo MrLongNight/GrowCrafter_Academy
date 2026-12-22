@@ -1,14 +1,16 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
+import 'package:growcrafter_academy/game/character/glb_character_model.dart';
 
 /// Paints the modular humanoid with a projected comic-book 3D silhouette.
 ///
 /// The painter deliberately has a deterministic vector fallback so scenes and
 /// widget tests never depend on native 3D runtimes or platform views.
-class Modular3DCharacterSprite extends StatelessWidget {
+class Modular3DCharacterSprite extends StatefulWidget {
   /// Creates the modular character renderer.
   const Modular3DCharacterSprite({
     required this.appearance,
@@ -31,14 +33,41 @@ class Modular3DCharacterSprite extends StatelessWidget {
   final double animationPhase;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    painter: _HumanoidPainter(
-      appearance: appearance,
-      action: animationActionId,
-      yaw: yawDegrees,
-      phase: animationPhase,
+  State<Modular3DCharacterSprite> createState() =>
+      _Modular3DCharacterSpriteState();
+}
+
+class _Modular3DCharacterSpriteState
+    extends State<Modular3DCharacterSprite> {
+  late final Future<GlbCharacterModel?> _modelFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _modelFuture = _loadModel();
+  }
+
+  Future<GlbCharacterModel?> _loadModel() async {
+    try {
+      return await GlbCharacterModel.load();
+    } on Object {
+      return null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<GlbCharacterModel?>(
+    future: _modelFuture,
+    builder: (context, snapshot) => CustomPaint(
+      painter: _HumanoidPainter(
+        appearance: widget.appearance,
+        action: widget.animationActionId,
+        yaw: widget.yawDegrees,
+        phase: widget.animationPhase,
+        model: snapshot.data,
+      ),
+      child: const SizedBox.expand(),
     ),
-    child: const SizedBox.expand(),
   );
 }
 
@@ -48,18 +77,25 @@ class _HumanoidPainter extends CustomPainter {
     required this.action,
     required this.yaw,
     required this.phase,
+    required this.model,
   });
 
   final CharacterAppearanceProfile appearance;
   final String action;
   final double yaw;
   final double phase;
+  final GlbCharacterModel? model;
 
   static const _outline = Color(0xFF2C221E);
 
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
+    final loadedModel = model;
+    if (loadedModel != null && loadedModel.isModular) {
+      _paintModel(canvas, size, loadedModel);
+      return;
+    }
     final scale = math.min(size.width / 100, size.height / 220).toDouble();
     final origin = Offset(
       (size.width - 100 * scale) / 2,
@@ -260,6 +296,110 @@ class _HumanoidPainter extends CustomPainter {
     canvas.restore();
   }
 
+  void _paintModel(
+    Canvas canvas,
+    Size size,
+    GlbCharacterModel loadedModel,
+  ) {
+    final selected = <String, String>{
+      for (final entry in appearance.selectedItemIds.entries)
+        entry.key.name: entry.value,
+    };
+    final primitives = loadedModel.primitives
+        .where((primitive) => primitive.isVisibleFor(selected))
+        .where((primitive) => primitive.positions.length <= 65535)
+        .where((primitive) => primitive.indices.every(
+          (index) => index >= 0 && index < primitive.positions.length,
+        ))
+        .toList(growable: false);
+    if (primitives.length < 2) return;
+
+    final rotated = <GlbPosition>[];
+    final cosine = math.cos(yaw * math.pi / 180);
+    final sine = math.sin(yaw * math.pi / 180);
+    for (final primitive in primitives) {
+      for (final position in primitive.positions) {
+        rotated.add(
+          GlbPosition(
+            position.x * cosine + position.z * sine,
+            position.y,
+            -position.x * sine + position.z * cosine,
+          ),
+        );
+      }
+    }
+    final minX = rotated.map((point) => point.x).reduce(math.min);
+    final maxX = rotated.map((point) => point.x).reduce(math.max);
+    final minY = rotated.map((point) => point.y).reduce(math.min);
+    final maxY = rotated.map((point) => point.y).reduce(math.max);
+    final rangeX = math.max(maxX - minX, 0.0001);
+    final rangeY = math.max(maxY - minY, 0.0001);
+    final scale = math.min(size.width / 100, size.height / 220).toDouble();
+    final origin = Offset(
+      (size.width - 100 * scale) / 2,
+      size.height - 220 * scale,
+    );
+    canvas.save();
+    canvas.translate(origin.dx, origin.dy);
+    canvas.scale(scale);
+    canvas.drawOval(
+      const Rect.fromLTWH(17, 207, 66, 10),
+      Paint()..color = const Color(0x33000000),
+    );
+
+    var offset = 0;
+    for (final primitive in primitives) {
+      final points = <Offset>[
+        for (final point in primitive.positions)
+          Offset(
+            18 + (point.x * cosine + point.z * sine - minX) / rangeX * 64,
+            207 - (point.y - minY) / rangeY * 192,
+          ),
+      ];
+      final color = switch (primitive.wardrobeSlot) {
+        'hair' => Color(appearance.hairColor),
+        'top' => Color(appearance.topColor),
+        'bottom' => Color(appearance.bottomColor),
+        'shoes' => Color(appearance.shoeColor),
+        'accessory' || 'chestBadge' || 'shirtPrint' =>
+          Color(appearance.accentColor),
+        _ => Color(appearance.skinTone),
+      };
+      final indices = Uint16List.fromList(primitive.indices);
+      final vertices = ui.Vertices(
+        ui.VertexMode.triangles,
+        points,
+        indices: indices,
+      );
+      canvas.drawVertices(
+        vertices,
+        ui.BlendMode.srcOver,
+        Paint()..color = color,
+      );
+      final outline = Path();
+      for (var index = 0; index + 2 < primitive.indices.length; index += 3) {
+        final a = points[primitive.indices[index]];
+        final b = points[primitive.indices[index + 1]];
+        final c = points[primitive.indices[index + 2]];
+        outline
+          ..moveTo(a.dx, a.dy)
+          ..lineTo(b.dx, b.dy)
+          ..lineTo(c.dx, c.dy)
+          ..close();
+      }
+      canvas.drawPath(
+        outline,
+        Paint()
+          ..color = _outline
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2
+          ..strokeJoin = StrokeJoin.round,
+      );
+      offset += primitive.positions.length;
+    }
+    canvas.restore();
+  }
+
   void _shape(Canvas canvas, Path path, Color color) {
     final fill = Paint()..color = color;
     canvas.drawPath(path, fill);
@@ -278,12 +418,6 @@ class _HumanoidPainter extends CustomPainter {
         ..strokeWidth = 3
         ..strokeJoin = StrokeJoin.round,
     );
-    final vertices = ui.Vertices(ui.VertexMode.triangles, const [
-      Offset(0, 0),
-      Offset(2, 0),
-      Offset(0, 2),
-    ]);
-    canvas.drawVertices(vertices, ui.BlendMode.srcOver, Paint()..color = color);
   }
 
   void _rounded(Canvas canvas, RRect rect, Color color) {
