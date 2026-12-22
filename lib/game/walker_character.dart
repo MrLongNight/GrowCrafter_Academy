@@ -1,3 +1,4 @@
+// dart format off
 import 'dart:math' as math;
 
 import 'package:flutter/animation.dart';
@@ -577,3 +578,4 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     );
   }
 }
+// dart format on
