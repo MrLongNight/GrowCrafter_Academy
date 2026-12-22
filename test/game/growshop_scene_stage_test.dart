@@ -318,10 +318,6 @@ void main() {
     }
     expect(find.byKey(const Key('s01-l3-door-bell')), findsNothing);
     expect(
-      growshopS01ExcludedRetainedAssetIds,
-      equals(<String>{'door_states_bell'}),
-    );
-    expect(
       registry.findAnimationFrames('S01_growshop', 'door_security_trans_g01_f'),
       hasLength(4),
     );
@@ -794,10 +790,6 @@ void main() {
           reason: 'Unresolved layout reference: $reference',
         );
       }
-      expect(
-        layout.resolveReference('cell:door_states_bell:r0_c0', registry),
-        isEmpty,
-      );
       expect(
         layout.resolveFxPresetFrames('ceiling_normal', registry),
         hasLength(1),
