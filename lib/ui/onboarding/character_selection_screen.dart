@@ -680,10 +680,7 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
         children: [
           SizedBox(
             width: 112,
-            child: Text(
-              label,
-              style: Theme.of(context).textTheme.labelMedium,
-            ),
+            child: Text(label, style: Theme.of(context).textTheme.labelMedium),
           ),
           Expanded(
             child: Wrap(
