@@ -25,20 +25,27 @@ jobs:
           import csv,re
           from pathlib import Path
           rows=list(csv.DictReader(open('/tmp/free-sfx/CATALOG.csv',newline='',encoding='utf-8')))
-          # Target the game-specific gaps found in AUDIO_INVENTORY: gravel/wood steps,
-          # seed planting, watering can, phone-style pings, coins and park wildlife.
+          # Select only direct cue matches for the remaining documented MVP gaps.
+          # The current QA assets (phone ping, paper bag, coin, flashlight) are not duplicated.
           patterns=[
-            re.compile(r'^sounds/plinkfx/footstep/step-(?:gravel|wood)-[1-4]\\.wav$',re.I),
-            re.compile(r'^sounds/plinkfx/farm/(?:plant-seed|watering-can)-[1-4]\\.wav$',re.I),
-            re.compile(r'^sounds/plinkfx/creature/dog-bark-[1-4]\\.wav$',re.I),
-            re.compile(r'^sounds/plinkfx/nature/(?:bird-chirp|leaf-rustle)-[1-4]\\.wav$',re.I),
-            re.compile(r'^sounds/plinkfx/pickup/coin-[1-4]\\.wav$',re.I),
-            re.compile(r'^sounds/plinkfx/alert/radar-ping-[1-4]\\.wav$',re.I),
+            re.compile(r'^sounds/plinkfx/footstep/step-gravel-[1-2]\.wav$',re.I),
+            re.compile(r'^sounds/plinkfx/creature/dog-bark-[1-2]\.wav$',re.I),
+            re.compile(r'^sounds/plinkfx/nature/(?:bird-chirp|leaf-rustle|wind-loop)-[1-2]\.wav$',re.I),
+            re.compile(r'^sounds/plinkfx/pickup/coin-[1-2]\.wav$',re.I),
+            re.compile(r'^sounds/plinkfx/alert/(?:radar-ping|warning|alarm)-[1-2]\.wav$',re.I),
+            re.compile(r'^sounds/plinkfx/world/(?:glass-break|metal-clang)-[1-2]\.wav$',re.I),
+            re.compile(r'^sounds/plinkfx/jump/slide-[1-2]\.wav$',re.I),
+            re.compile(r'^sounds/plinkfx/jump/fall-whistle-[1-2]\.wav$',re.I),
+            re.compile(r'^sounds/sfx-kit/everyday-props/props-scissors\.wav$',re.I),
+            re.compile(r'^sounds/soundkit/sfx/paper-crumple\.wav$',re.I),
+            re.compile(r'^sounds/redeclipse-ambience/(?:city_15|city_16|eerie_ambience|eerie_wind|water_drops)\.ogg$',re.I),
+            re.compile(r'^sounds/lavender-cc0-sounds/30-cc0-sfx-loops/ambient_0[12]\.ogg$',re.I),
           ]
           chosen=[r for r in rows if any(p.search(r['path']) for p in patterns)]
           if not chosen: raise SystemExit('No targeted plinkfx candidates found.')
           Path('/tmp/free-sfx/selected_paths.txt').write_text('\\n'.join(r['path'] for r in chosen)+'\\n')
-          Path('/tmp/free-sfx/selected_sources.txt').write_text('plinkfx\\n')
+          sources=sorted({r['source'] for r in chosen})
+          Path('/tmp/free-sfx/selected_sources.txt').write_text('\\n'.join(sources)+'\\n')
           print(f"Catalog entries: {len(rows)}; targeted WAV candidates: {len(chosen)}")
           for r in chosen: print(f"{r['path']} | {r['duration_s']}s | {r['sample_rate']}Hz")
           PY
