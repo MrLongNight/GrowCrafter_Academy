@@ -268,7 +268,7 @@ void main() {
     },
   );
 
-  testWidgets('floor taps move the comic placeholder without an action', (
+  testWidgets('floor taps do not trigger an action without a hotspot', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -277,118 +277,14 @@ void main() {
           body: SizedBox(
             width: 640,
             height: 360,
-            child: WalkerCharacter(
-              child: ColoredBox(color: Colors.white),
-            ),
+            child: WalkerCharacter(child: ColoredBox(color: Colors.white)),
           ),
         ),
       ),
     );
     await tester.tapAt(const Offset(160, 310));
-    await tester.pump(const Duration(milliseconds: 80));
-    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
-    expect(find.byKey(const Key('c01-left-upper-arm')), findsOneWidget);
-    expect(find.byKey(const Key('c01-right-lower-leg')), findsOneWidget);
-    await tester.pump(const Duration(milliseconds: 800));
-    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 1));
     expect(find.byType(WalkerCharacter), findsOneWidget);
-    expect(find.byType(C01CharacterSprite), findsOneWidget);
-    expect(find.byKey(const Key('c01-walker-character')), findsOneWidget);
-    expect(
-      tester.getSize(find.byKey(const Key('c01-walker-character'))).height,
-      greaterThan(140),
-    );
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('C01 assembles the approved body parts into one modular rig', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: Scaffold(
-          body: SizedBox(width: 300, height: 600, child: C01CharacterSprite()),
-        ),
-      ),
-    );
-
-    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
-    for (final part in [
-      'c01-head',
-      'c01-eyes-neutral',
-      'c01-mouth-smile',
-      'c01-torso',
-      'c01-trousers',
-      'c01-left-upper-leg',
-      'c01-right-upper-leg',
-      'c01-left-upper-arm',
-      'c01-right-upper-arm',
-      'c01-left-forearm',
-      'c01-right-forearm',
-      'c01-left-lower-leg',
-      'c01-right-lower-leg',
-      'c01-left-shoe',
-      'c01-right-shoe',
-      'c01-left-hand',
-      'c01-right-hand',
-    ]) {
-      expect(find.byKey(ValueKey<String>(part)), findsOneWidget, reason: part);
-    }
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('C01 uses the same modular rig for idle and walking', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: Scaffold(body: C01CharacterSprite(idleAnimation: true)),
-      ),
-    );
-    expect(
-      find.byKey(const Key('c01-character-idle-animation')),
-      findsOneWidget,
-    );
-    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
-
-    await tester.pump(const Duration(milliseconds: 350));
-    expect(
-      find.byKey(const Key('c01-character-idle-animation')),
-      findsOneWidget,
-    );
-    expect(find.byKey(const Key('c01-left-upper-arm')), findsOneWidget);
-
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: Scaffold(body: C01CharacterSprite(walking: true, walkPhase: 1.2)),
-      ),
-    );
-    expect(find.byKey(const Key('c01-character-idle-animation')), findsNothing);
-    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
-    expect(find.byKey(const Key('c01-left-upper-arm')), findsOneWidget);
-    expect(find.byKey(const Key('c01-right-lower-leg')), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('C01 respects the system reduced-motion setting', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: MediaQuery(
-          data: MediaQueryData(disableAnimations: true),
-          child: Scaffold(
-            body: C01CharacterSprite(
-              idleAnimation: true,
-              walking: true,
-              walkPhase: 1,
-            ),
-          ),
-        ),
-      ),
-    );
-
-    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
-    expect(find.byKey(const Key('c01-character-idle-animation')), findsNothing);
-    await tester.pump(const Duration(seconds: 3));
     expect(tester.takeException(), isNull);
   });
 }

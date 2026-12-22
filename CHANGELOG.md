@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 - [D] README-Dokumentlinks auf die kanonischen Unterordner für Anforderungen, Compliance, Assets, MVP-/Feature-Pläne und Entscheidungen aktualisiert.
 - [D] Veraltete historische Korrektur-/M2.5-M3-Prompts entfernt und Dokumentationslinks auf konsolidierte Pfade aktualisiert.
-- [K] Tests mit dauerhaft animierten Grow-Room-/World-Stage-Widgets auf feste Pump-Zeiten umgestellt; Flutter-Testschritt in CI auf 15 Minuten begrenzt.
+- [K] Tests mit dauerhaft animierten Widgets verwenden feste Pump-Zeiten; Tap-to-Walk löst Hotspots bei Start am Ziel sofort aus. Redundante C01-Rig-Assertions bleiben in den dedizierten Rig-Tests; Flutter-Testschritt in CI auf 15 Minuten begrenzt.
 
 - [Assets] `C01_character-male` nach QA-Lauf #86 und expliziter Freigabe über `ASSETS · Approve Character for Game` (Run #1) vollständig in die Game-Runtime übernommen: 81 transparente WebP-Frames, `_OK`-Quellenstatus, `assets_meta.json` und 81 freigegebene Runtime-Manifest-Einträge (`status/approval: approved`). Approval-Workflow und Dokumentation der Charakterfreigabe ergänzt; Lizenzprüfung bleibt separat offen.
 

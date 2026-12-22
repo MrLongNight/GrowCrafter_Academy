@@ -189,6 +189,10 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
 
   void _onAnimationStatus(AnimationStatus status) {
     if (status != AnimationStatus.completed || !mounted) return;
+    _finishWalk();
+  }
+
+  void _finishWalk() {
     _position = _walkEnd;
     if (widget.onFootstep != null && _lastFootstepIndex < _walkStepCount - 1) {
       _lastFootstepIndex = _walkStepCount - 1;
@@ -198,13 +202,13 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     final interaction = _pendingInteraction;
     _pendingAction = null;
     _pendingInteraction = null;
-    setState(() => _speechBubble = null);
     if (interaction != null) {
       final accepted =
           interaction.isValid &&
           (widget.onInteraction?.call(interaction) ?? true);
       if (!accepted) {
         widget.onInteractionBlocked?.call(interaction);
+        setState(() => _speechBubble = null);
         return;
       }
       final actionId = interaction.characterAnimationActionId ?? 'inspect';
@@ -220,6 +224,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     } else {
       _currentAction = 'idle';
     }
+    setState(() => _speechBubble = null);
     action?.call();
   }
 
@@ -250,6 +255,10 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
         .clamp(140, widget.walkDuration.inMilliseconds)
         .toInt();
     _controller.duration = Duration(milliseconds: milliseconds);
+    if (distance == 0) {
+      _finishWalk();
+      return;
+    }
     setState(() {});
     _controller.forward(from: 0);
   }
