@@ -328,18 +328,10 @@ class _HumanoidPainter extends CustomPainter {
           ..strokeWidth = 1.2,
       );
     }
-    if (appearance.chestBadgeId != null ||
-        appearance.selectedItemIds.containsKey(WardrobeSlot.chestBadge)) {
-      final badge = Paint()..color = Color(appearance.accentColor);
-      canvas.drawCircle(const Offset(61, 84), 5, badge);
-      canvas.drawCircle(
-        const Offset(61, 84),
-        5,
-        Paint()
-          ..color = _outline
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5,
-      );
+    final badgeId = appearance.chestBadgeId ??
+        appearance.selectedItemIds[WardrobeSlot.chestBadge];
+    if (badgeId != null) {
+      _paintBadge(canvas, const Offset(61, 84), badgeId);
     }
     canvas.restore();
   }
@@ -473,43 +465,158 @@ class _HumanoidPainter extends CustomPainter {
           ..strokeJoin = StrokeJoin.round,
       );
     }
-    if (appearance.chestBadgeId != null ||
-        appearance.selectedItemIds.containsKey(WardrobeSlot.chestBadge)) {
-      final badge = Path()
-        ..moveTo(61, 77)
-        ..lineTo(68, 80)
-        ..lineTo(67, 88)
-        ..lineTo(61, 93)
-        ..lineTo(55, 88)
-        ..lineTo(54, 80)
-        ..close();
-      canvas.drawPath(badge, Paint()..color = Color(appearance.accentColor));
-      canvas.drawPath(
-        badge,
-        Paint()
-          ..color = _outline
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5,
-      );
-      canvas.drawLine(
-        const Offset(58, 84),
-        const Offset(61, 87),
-        Paint()
-          ..color = _outline
-          ..strokeWidth = 1.4
-          ..strokeCap = StrokeCap.round,
-      );
-      canvas.drawLine(
-        const Offset(61, 87),
-        const Offset(65, 81),
-        Paint()
-          ..color = _outline
-          ..strokeWidth = 1.4
-          ..strokeCap = StrokeCap.round,
-      );
+    final badgeId = appearance.chestBadgeId ??
+        appearance.selectedItemIds[WardrobeSlot.chestBadge];
+    if (badgeId != null) {
+      _paintBadge(canvas, const Offset(61, 84), badgeId);
     }
     canvas.restore();
     return true;
+  }
+
+  void _paintBadge(Canvas canvas, Offset center, String badgeId) {
+    final shield = Path()
+      ..moveTo(center.dx, center.dy - 8)
+      ..lineTo(center.dx + 7, center.dy - 5)
+      ..lineTo(center.dx + 6, center.dy + 3)
+      ..quadraticBezierTo(
+        center.dx + 4,
+        center.dy + 8,
+        center.dx,
+        center.dy + 10,
+      )
+      ..quadraticBezierTo(
+        center.dx - 4,
+        center.dy + 8,
+        center.dx - 6,
+        center.dy + 3,
+      )
+      ..lineTo(center.dx - 7, center.dy - 5)
+      ..close();
+    canvas.drawPath(
+      shield,
+      Paint()..color = Color(appearance.accentColor),
+    );
+    canvas.drawPath(
+      shield,
+      Paint()
+        ..color = _outline
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2,
+    );
+    final ink = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.25
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    if (badgeId.contains('seedling')) {
+      canvas.drawLine(
+        Offset(center.dx, center.dy + 5),
+        Offset(center.dx, center.dy - 3),
+        ink,
+      );
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(center.dx - 2.4, center.dy - 3),
+          width: 5,
+          height: 3,
+        ),
+        ink,
+      );
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(center.dx + 2.4, center.dy - 5),
+          width: 5,
+          height: 3,
+        ),
+        ink,
+      );
+    } else if (badgeId.contains('indoor')) {
+      final house = Path()
+        ..moveTo(center.dx - 4, center.dy - 1)
+        ..lineTo(center.dx, center.dy - 5)
+        ..lineTo(center.dx + 4, center.dy - 1)
+        ..lineTo(center.dx + 3, center.dy + 4)
+        ..lineTo(center.dx - 3, center.dy + 4)
+        ..close();
+      canvas.drawPath(house, ink);
+      canvas.drawLine(
+        Offset(center.dx, center.dy + 4),
+        Offset(center.dx, center.dy),
+        ink,
+      );
+    } else if (badgeId.contains('light')) {
+      canvas.drawCircle(center, 2.3, ink);
+      for (var index = 0; index < 8; index++) {
+        final angle = index * math.pi / 4;
+        canvas.drawLine(
+          Offset(
+            center.dx + math.cos(angle) * 4,
+            center.dy + math.sin(angle) * 4,
+          ),
+          Offset(
+            center.dx + math.cos(angle) * 6,
+            center.dy + math.sin(angle) * 6,
+          ),
+          ink,
+        );
+      }
+    } else if (badgeId.contains('hydro')) {
+      final drop = Path()
+        ..moveTo(center.dx, center.dy - 6)
+        ..cubicTo(
+          center.dx - 1,
+          center.dy - 3,
+          center.dx - 4,
+          center.dy,
+          center.dx - 3,
+          center.dy + 2,
+        )
+        ..quadraticBezierTo(
+          center.dx,
+          center.dy + 7,
+          center.dx + 3,
+          center.dy + 2,
+        )
+        ..cubicTo(
+          center.dx + 4,
+          center.dy,
+          center.dx + 1,
+          center.dy - 3,
+          center.dx,
+          center.dy - 6,
+        );
+      canvas.drawPath(drop, ink);
+    } else if (badgeId.contains('soil') || badgeId.contains('living')) {
+      final soil = Path()
+        ..moveTo(center.dx - 5, center.dy + 1)
+        ..quadraticBezierTo(
+          center.dx,
+          center.dy - 4,
+          center.dx + 5,
+          center.dy + 1,
+        );
+      canvas.drawPath(soil, ink);
+      for (final offset in const [-3.0, 0.0, 3.0]) {
+        canvas.drawLine(
+          Offset(center.dx + offset, center.dy + 1),
+          Offset(center.dx + offset * .65, center.dy + 5),
+          ink,
+        );
+      }
+    } else {
+      canvas.drawLine(
+        Offset(center.dx - 3, center.dy),
+        Offset(center.dx - 1, center.dy + 3),
+        ink,
+      );
+      canvas.drawLine(
+        Offset(center.dx - 1, center.dy + 3),
+        Offset(center.dx + 4, center.dy - 3),
+        ink,
+      );
+    }
   }
 
   GlbPosition _posePosition(String meshName, GlbPosition point) {
