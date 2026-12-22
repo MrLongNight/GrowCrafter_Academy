@@ -28,28 +28,28 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Cache Blender 4.2
+      - name: Cache Blender 4.2.21
         uses: actions/cache@v4
         with:
-          path: ~/.cache/blender-4.2.0
-          key: blender-4.2.0-linux-x64
+          path: ~/.cache/blender-4.2.21
+          key: blender-4.2.21-linux-x64
 
-      - name: Install Blender 4.2 when cache is empty
+      - name: Install Blender 4.2.21 when cache is empty
         shell: bash
         run: |
           set -euo pipefail
-          BLENDER="$HOME/.cache/blender-4.2.0/blender"
+          BLENDER="$HOME/.cache/blender-4.2.21/blender"
           if [ ! -x "$BLENDER" ]; then
-            mkdir -p "$HOME/.cache/blender-4.2.0"
-            curl -fL --retry 3 https://download.blender.org/release/Blender4.2/blender-4.2.0-linux-x64.tar.xz -o /tmp/blender.tar.xz
-            tar -xJf /tmp/blender.tar.xz --strip-components=1 -C "$HOME/.cache/blender-4.2.0"
+            mkdir -p "$HOME/.cache/blender-4.2.21"
+            curl -fL --retry 3 https://download.blender.org/release/Blender4.2/blender-4.2.21-linux-x64.tar.xz -o /tmp/blender.tar.xz
+            tar -xJf /tmp/blender.tar.xz --strip-components=1 -C "$HOME/.cache/blender-4.2.21"
             rm /tmp/blender.tar.xz
           fi
           "$BLENDER" --background --version
 
       - name: Generate modular character GLB and wardrobe catalog
         run: |
-          "$HOME/.cache/blender-4.2.0/blender" --background --python tools/character_factory/build_modular_glb.py
+          "$HOME/.cache/blender-4.2.21/blender" --background --python tools/character_factory/build_modular_glb.py
 
       - name: Validate GLB and wardrobe catalog
         run: python3 tools/character_factory/validate_character_build.py
