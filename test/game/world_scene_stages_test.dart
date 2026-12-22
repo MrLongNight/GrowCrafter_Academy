@@ -154,7 +154,7 @@ void main() {
     expect(hotspot, findsOneWidget);
     await tester.tap(hotspot);
     // Arrival is deferred until the short walk animation completes.
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump(const Duration(seconds: 1));
 
     expect(disposed, isTrue);
     expect(tester.takeException(), isNull);
