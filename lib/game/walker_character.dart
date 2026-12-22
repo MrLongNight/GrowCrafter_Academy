@@ -355,14 +355,32 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     ).intersect(const Rect.fromLTWH(0, 0, 1, 1));
   }
 
+  PlayerControlMode _readControlMode() {
+    if (widget.controlMode case final mode?) return mode;
+    try {
+      return ref.watch(playerControlModeProvider);
+    } on StateError {
+      // Keep the widget usable in isolated scene previews and legacy tests.
+      return PlayerControlMode.hybridTap;
+    }
+  }
+
+  CharacterAppearanceProfile _readAppearance() {
+    if (widget.appearance case final appearance?) return appearance;
+    try {
+      return ref.watch(characterAppearanceProvider);
+    } on StateError {
+      return const CharacterAppearanceProfile();
+    }
+  }
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final width = constraints.maxWidth;
       final height = constraints.maxHeight;
-      _activeControlMode = widget.controlMode ?? ref.watch(playerControlModeProvider);
-      final CharacterAppearanceProfile appearance =
-          widget.appearance ?? ref.watch(characterAppearanceProvider);
+      _activeControlMode = _readControlMode();
+      final appearance = _readAppearance();
       if (!width.isFinite || !height.isFinite || width <= 0 || height <= 0) {
         return widget.child;
       }
