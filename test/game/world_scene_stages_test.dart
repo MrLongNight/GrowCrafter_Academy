@@ -154,7 +154,8 @@ void main() {
     );
     expect(hotspot, findsOneWidget);
     await tester.tap(hotspot);
-    await tester.pumpAndSettle();
+    // The stage contains looping sprites, so it never reaches a settled frame.
+    await tester.pump();
 
     expect(disposed, isTrue);
     expect(tester.takeException(), isNull);

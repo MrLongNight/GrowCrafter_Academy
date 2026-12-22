@@ -67,29 +67,33 @@ void main() {
       find.byKey(const Key('city-map-destination-s06Stadtstrasse02')),
       findsNothing,
     );
-    await tester.tap(find.byKey(const Key('city-map-destination-s03Wohnzimmer')));
-    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byKey(const Key('city-map-destination-s03Wohnzimmer')),
+    );
+    // The world stage has looping sprites; advance the finite transition only.
+    await tester.pump(const Duration(milliseconds: 1300));
+    await tester.pump();
     expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('world-hud-settings')));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Einstellungen'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('settings-time-factor')));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.text('2×').last);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(
       container.read(gameSessionProvider)?.time.permanentFactor,
       SpeedFactor.x2,
     );
 
     await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
 
     await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.byKey(const Key('city-map-artwork')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -167,11 +171,13 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-
-    await tester.tap(find.byKey(const Key('city-map-destination-s03Wohnzimmer')));
-    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byKey(const Key('city-map-destination-s03Wohnzimmer')),
+    );
+    await tester.pump(const Duration(milliseconds: 1300));
+    await tester.pump();
     await tester.tap(find.byKey(const Key('world-hud-map')));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.byKey(const Key('city-map-artwork')), findsOneWidget);
     expect(
@@ -182,7 +188,8 @@ void main() {
     await tester.tap(
       find.byKey(const Key('city-map-destination-s03Wohnzimmer')),
     );
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 1300));
+    await tester.pump();
 
     expect(find.byKey(const Key('city-map-artwork')), findsNothing);
     expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
