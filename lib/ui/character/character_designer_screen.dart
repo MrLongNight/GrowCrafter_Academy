@@ -193,7 +193,7 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
               key:Key('wardrobe-pack-dev-unlock-$id'),
               title:const Text('Nur im Debug: Test-Freischaltung'),
               value:unlocked,
-              onChanged:(value){if(value)_access.unlockPackForDevPreview(id);updateSheet((){});},
+              onChanged:(value){if(value){_access.unlockPackForDevPreview(id);}else{_access.lockPackForDevPreview(id);}updateSheet((){});},
             ),
             TextButton(onPressed:()=>Navigator.of(sheetContext).pop(),child:const Text('Schließen')),
           ]),

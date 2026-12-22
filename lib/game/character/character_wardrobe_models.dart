@@ -340,6 +340,11 @@ class WardrobeEntitlement {
   void unlockPackForDevPreview(String packId) {
     _devPreviewPacks.add(packId);
   }
+
+  /// Revokes a local development preview entitlement.
+  void lockPackForDevPreview(String packId) {
+    _devPreviewPacks.remove(packId);
+  }
 }
 
 
