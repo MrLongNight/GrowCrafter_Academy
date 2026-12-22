@@ -1,0 +1,94 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
+import 'package:growcrafter_academy/ui/character/character_designer_screen.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  testWidgets('switches wardrobe categories and body type', (tester) async {
+    tester.view.physicalSize = const Size(1280, 720);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    CharacterAppearanceProfile? saved;
+    await tester.pumpWidget(ProviderScope(
+      child: MaterialApp(
+        home: CharacterDesignerScreen(onSaved: (value) => saved = value),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Charakter-Designer & Kleiderschrank'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('wardrobe-category-1')));
+    await tester.pumpAndSettle();
+    expect(find.text('Haar- und Mützenfarbe'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('wardrobe-category-0')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Weiblich'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('wardrobe-save')));
+    await tester.pumpAndSettle();
+    expect(saved?.bodyType, CharacterBodyType.female);
+  });
+
+  testWidgets('previews a locked course badge without saving it', (tester) async {
+    tester.view.physicalSize = const Size(1280, 720);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    CharacterAppearanceProfile? saved;
+    await tester.pumpWidget(ProviderScope(
+      child: MaterialApp(
+        home: CharacterDesignerScreen(onSaved: (value) => saved = value),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('wardrobe-category-4')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('wardrobe-badge-badge_seedling_starter')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('wardrobe-modular-character')), findsOneWidget);
+    expect(find.text('Nur Vorschau – nicht gespeichert'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('wardrobe-save')));
+    await tester.pumpAndSettle();
+    expect(saved?.chestBadgeId, isNull);
+  });
+
+  testWidgets('shows the transparent pack preview sheet and applies the outfit', (tester) async {
+    tester.view.physicalSize = const Size(1280, 720);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(const ProviderScope(
+      child: MaterialApp(home: CharacterDesignerScreen()),
+    ));
+    await tester.pumpAndSettle();
+    final pack = find.byKey(const Key('wardrobe-pack-pack_urban_hydro_lab'));
+    await tester.ensureVisible(pack);
+    await tester.tap(pack);
+    await tester.pumpAndSettle();
+    expect(find.text('Komplettes Kosmetik-Set · Fairer Festpreis · 0 % Spielvorteile'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('wardrobe-pack-preview-pack_urban_hydro_lab')));
+    await tester.pumpAndSettle();
+    expect(find.text('Nur Vorschau – nicht gespeichert'), findsOneWidget);
+  });
+
+  testWidgets('saves the edited appearance through the save action', (tester) async {
+    tester.view.physicalSize = const Size(1280, 720);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    CharacterAppearanceProfile? saved;
+    await tester.pumpWidget(ProviderScope(
+      child: MaterialApp(
+        home: CharacterDesignerScreen(onSaved: (value) => saved = value),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('wardrobe-category-2')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('wardrobe-item-top_tshirt')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('wardrobe-save')));
+    await tester.pumpAndSettle();
+    expect(saved?.selectedItemIds[WardrobeSlot.top], 'top_tshirt');
+  });
+}

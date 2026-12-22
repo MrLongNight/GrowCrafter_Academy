@@ -511,7 +511,7 @@
       "id": "badge_seedling_starter",
       "label": "Keimlings-Starter",
       "slot": "chestBadge",
-      "meshName": "badge_seedling_starter",
+      "meshName": "chest_badge_mount",
       "bone": "Chest",
       "unlock": {
         "type": "skillMilestone",
@@ -522,7 +522,7 @@
       "id": "badge_light_climate",
       "label": "Licht-&-Klima-Kenner",
       "slot": "chestBadge",
-      "meshName": "badge_light_climate",
+      "meshName": "chest_badge_mount",
       "bone": "Chest",
       "unlock": {
         "type": "skillMilestone",
@@ -533,7 +533,7 @@
       "id": "badge_hydro_pioneer",
       "label": "Hydro-Pionier",
       "slot": "chestBadge",
-      "meshName": "badge_hydro_pioneer",
+      "meshName": "chest_badge_mount",
       "bone": "Chest",
       "unlock": {
         "type": "skillMilestone",
@@ -544,7 +544,7 @@
       "id": "badge_living_soil",
       "label": "Living-Soil-Meister",
       "slot": "chestBadge",
-      "meshName": "badge_living_soil",
+      "meshName": "chest_badge_mount",
       "bone": "Chest",
       "unlock": {
         "type": "skillMilestone",

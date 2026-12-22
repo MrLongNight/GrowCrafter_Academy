@@ -475,18 +475,37 @@ class _HumanoidPainter extends CustomPainter {
     }
     if (appearance.chestBadgeId != null ||
         appearance.selectedItemIds.containsKey(WardrobeSlot.chestBadge)) {
-      canvas.drawCircle(
-        const Offset(61, 84),
-        5,
-        Paint()..color = Color(appearance.accentColor),
-      );
-      canvas.drawCircle(
-        const Offset(61, 84),
-        5,
+      final badge = Path()
+        ..moveTo(61, 77)
+        ..lineTo(68, 80)
+        ..lineTo(67, 88)
+        ..lineTo(61, 93)
+        ..lineTo(55, 88)
+        ..lineTo(54, 80)
+        ..close();
+      canvas.drawPath(badge, Paint()..color = Color(appearance.accentColor));
+      canvas.drawPath(
+        badge,
         Paint()
           ..color = _outline
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.5,
+      );
+      canvas.drawLine(
+        const Offset(58, 84),
+        const Offset(61, 87),
+        Paint()
+          ..color = _outline
+          ..strokeWidth = 1.4
+          ..strokeCap = StrokeCap.round,
+      );
+      canvas.drawLine(
+        const Offset(61, 87),
+        const Offset(65, 81),
+        Paint()
+          ..color = _outline
+          ..strokeWidth = 1.4
+          ..strokeCap = StrokeCap.round,
       );
     }
     canvas.restore();
