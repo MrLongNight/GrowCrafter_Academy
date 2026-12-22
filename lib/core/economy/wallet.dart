@@ -1,4 +1,4 @@
-import '../state/json_value.dart';
+import 'package:growcrafter_academy/core/state/json_value.dart';
 
 /// Reason recorded for a wallet credit or debit.
 enum WalletReason {

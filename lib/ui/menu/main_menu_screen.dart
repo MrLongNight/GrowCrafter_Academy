@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';

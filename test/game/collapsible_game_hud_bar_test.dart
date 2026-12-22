@@ -1,24 +1,24 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/collapsible_game_hud_bar.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('HUD bars collapse and expand with expanded defaults', (
     tester,
   ) async {
     await tester.pumpWidget(
-      ProviderScope(
+      const ProviderScope(
         child: MaterialApp(
           home: Scaffold(
             body: Column(
               children: [
-                const CollapsibleGameHudBar(
+                CollapsibleGameHudBar(
                   isTop: true,
                   expandedChild: Text('Top expanded'),
                   collapsedChild: Text('Top collapsed'),
                 ),
-                const CollapsibleGameHudBar(
+                CollapsibleGameHudBar(
                   isTop: false,
                   expandedChild: Text('Bottom expanded'),
                   collapsedChild: SizedBox.shrink(),

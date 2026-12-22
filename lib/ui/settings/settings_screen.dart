@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/core/state/game_state_models.dart';
-import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart' show PlayerControlMode;
 import 'package:growcrafter_academy/core/time/time_controller.dart';
+import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart' show PlayerControlMode;
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
 import 'package:growcrafter_academy/ui/settings/backup_dialog.dart';
@@ -290,9 +290,9 @@ class SettingsScreen extends StatelessWidget {
                                 }
                               },
                               items: [
-                                DropdownMenuItem(
+                                const DropdownMenuItem(
                                   value: AppThemePreference.system,
-                                  child: const Text('System'),
+                                  child: Text('System'),
                                 ),
                                 DropdownMenuItem(
                                   value: AppThemePreference.light,

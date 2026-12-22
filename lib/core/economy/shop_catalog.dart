@@ -91,9 +91,6 @@ final class ShopItem {
 
 /// Validated, versioned collection of all virtual MVP shop items.
 final class ShopCatalog {
-  /// Current supported catalogue schema.
-  static const int schemaVersion = 1;
-
   /// Restores a validated catalogue from JSON.
   factory ShopCatalog.fromJson(Map<String, Object?> json) {
     if (json['schemaVersion'] != schemaVersion) {
@@ -111,7 +108,7 @@ final class ShopCatalog {
         readJsonObject(rawItem, 'shop catalogue item'),
       );
       if (!ids.add(item.id)) {
-        throw FormatException('Duplicate shop item ID: ' + item.id + '.');
+        throw FormatException('Duplicate shop item ID: ${item.id}.');
       }
       items.add(item);
     }
@@ -133,6 +130,9 @@ final class ShopCatalog {
     required Map<String, Object?> additionalFields,
   }) : items = List<ShopItem>.unmodifiable(items),
        additionalFields = freezeJsonObject(additionalFields);
+
+  /// Current supported catalogue schema.
+  static const int schemaVersion = 1;
 
   /// Immutable shop item list in catalogue order.
   final List<ShopItem> items;

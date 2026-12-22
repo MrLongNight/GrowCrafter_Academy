@@ -57,7 +57,7 @@ final class GameplayInteraction {
 abstract final class GameplayInteractionCatalog {
   static final Map<String, GameplayInteraction> _worldHotspots =
       Map<String, GameplayInteraction>.unmodifiable({
-        'tablet-academy': GameplayInteraction(
+        'tablet-academy': const GameplayInteraction(
           actionId: 'academy.open',
           targetId: 'tablet-academy',
           sceneId: 'S03_wohnzimmer',
@@ -65,7 +65,7 @@ abstract final class GameplayInteractionCatalog {
           audioEventId: 'ui.confirm',
           characterAnimationActionId: 'inspect',
         ),
-        'notebook-journal': GameplayInteraction(
+        'notebook-journal': const GameplayInteraction(
           actionId: 'journal.open',
           targetId: 'notebook-journal',
           sceneId: 'S03_wohnzimmer',
@@ -73,20 +73,20 @@ abstract final class GameplayInteractionCatalog {
           audioEventId: 'ui.confirm',
           characterAnimationActionId: 'inspect',
         ),
-        'bedroom-door': GameplayInteraction(
+        'bedroom-door': const GameplayInteraction(
           actionId: 'world.open_grow_room',
           targetId: 'bedroom-door',
           sceneId: 'S03_wohnzimmer',
           resultId: 'scene.open_grow_room',
         ),
-        'apartment-door': GameplayInteraction(
+        'apartment-door': const GameplayInteraction(
           actionId: 'world.open_map',
           targetId: 'apartment-door',
           sceneId: 'S03_wohnzimmer',
           resultId: 'map.open',
           characterAnimationActionId: 'turn',
         ),
-        'start-shift': GameplayInteraction(
+        'start-shift': const GameplayInteraction(
           actionId: 'job.start_shift',
           targetId: 'start-shift',
           sceneId: 'S09_job_lager',
@@ -96,7 +96,7 @@ abstract final class GameplayInteractionCatalog {
           audioEventId: 'ui.confirm',
           characterAnimationActionId: 'use_tool',
         ),
-        'dispose-surplus': GameplayInteraction(
+        'dispose-surplus': const GameplayInteraction(
           actionId: 'inventory.dispose_surplus',
           targetId: 'dispose-surplus',
           sceneId: 'S10_entsorgung',

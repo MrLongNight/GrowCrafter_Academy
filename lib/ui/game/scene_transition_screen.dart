@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:flutter/animation.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
@@ -51,7 +50,7 @@ class _SceneTransitionScreenState extends State<SceneTransitionScreen>
 
   @override
   Widget build(BuildContext context) {
-    final sceneLabels = const WorldSceneLabels(
+    const sceneLabels = WorldSceneLabels(
       livingRoom: '',
       jobWarehouse: '',
       disposalStation: '',

@@ -30,7 +30,7 @@ abstract final class ComicPalette {
   static const Color blueLight = Color(0xFF4C9BE8);
 
   /// Outline thickness used by standard panels.
-  static const double outlineWidth = 2.0;
+  static const double outlineWidth = 2;
 
   /// Zero-blur, offset shadow characteristic of cel-shaded artwork.
   static const Offset shadowOffset = Offset(4, 4);

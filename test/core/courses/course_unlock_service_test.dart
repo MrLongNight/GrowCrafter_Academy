@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/courses/course_models.dart';
-import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/courses/course_progress.dart';
 import 'package:growcrafter_academy/core/courses/course_unlock_service.dart';
+import 'package:growcrafter_academy/core/events/game_event.dart';
 
 const Map<String, Object?> _mapping = {
   'courseId': 'indoor_basics',

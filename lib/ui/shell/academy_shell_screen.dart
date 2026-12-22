@@ -100,10 +100,10 @@ class AcademyShellScreen extends ConsumerWidget {
 }
 
 final _navigationShortcuts = <ShortcutActivator, Intent>{
-  LogicalKeySet(LogicalKeyboardKey.arrowDown): NextFocusIntent(),
-  LogicalKeySet(LogicalKeyboardKey.arrowRight): NextFocusIntent(),
-  LogicalKeySet(LogicalKeyboardKey.arrowUp): PreviousFocusIntent(),
-  LogicalKeySet(LogicalKeyboardKey.arrowLeft): PreviousFocusIntent(),
+  LogicalKeySet(LogicalKeyboardKey.arrowDown): const NextFocusIntent(),
+  LogicalKeySet(LogicalKeyboardKey.arrowRight): const NextFocusIntent(),
+  LogicalKeySet(LogicalKeyboardKey.arrowUp): const PreviousFocusIntent(),
+  LogicalKeySet(LogicalKeyboardKey.arrowLeft): const PreviousFocusIntent(),
 };
 
 class _AcademyTopBar extends StatelessWidget {

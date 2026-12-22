@@ -22,12 +22,12 @@ class ComicTabletFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _ComicDeviceFrame(
-    child: child,
     header: header,
     padding: padding,
     radius: 26,
     borderWidth: 7,
     backgroundColor: ComicPalette.paperLight,
+    child: child,
   );
 }
 
@@ -52,12 +52,12 @@ class ComicPhoneFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _ComicDeviceFrame(
-    child: child,
     header: header,
     padding: padding,
     radius: 32,
     borderWidth: 8,
     backgroundColor: ComicPalette.paperLight,
+    child: child,
   );
 }
 
@@ -82,12 +82,12 @@ class ComicNotebookFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _ComicDeviceFrame(
-    child: child,
     header: header,
     padding: padding,
     radius: 14,
     borderWidth: 3,
     backgroundColor: ComicPalette.paper,
+    child: child,
   );
 }
 

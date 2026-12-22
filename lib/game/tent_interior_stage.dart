@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:growcrafter_academy/core/economy/growshop_equipment_mapping.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Interactive two-step bedroom and tent stage with a procedural comic fallback.
 class TentInteriorStage extends StatefulWidget {
@@ -120,7 +120,7 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
             ),
             _zoneButton(
               TentZone.floorPots,
-              'Pflanzen (' + widget.plantCount.toString() + '/3)',
+              'Pflanzen (${widget.plantCount}/3)',
               const Alignment(0, 0.32),
             ),
             _zoneButton(
@@ -190,7 +190,7 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
       child: Padding(
         padding: const EdgeInsets.all(6),
         child: FilledButton.tonal(
-          key: Key('tent-zone-' + zone.name),
+          key: Key('tent-zone-${zone.name}'),
           onPressed: () => widget.onZoneSelected(zone),
           style: FilledButton.styleFrom(
             minimumSize: const Size(48, 48),

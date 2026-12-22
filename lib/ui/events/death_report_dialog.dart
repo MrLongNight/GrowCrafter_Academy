@@ -150,7 +150,7 @@ class DeathReportDialog extends StatelessWidget {
                             width: double.infinity,
                             child: OutlinedButton.icon(
                               key: Key(
-                                'death-learning-' + recommendation.contentId,
+                                'death-learning-${recommendation.contentId}',
                               ),
                               onPressed: () => onOpenLearningContent(
                                 recommendation.contentId,

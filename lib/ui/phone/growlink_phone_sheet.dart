@@ -127,7 +127,6 @@ class GrowLinkPhoneSheet extends StatelessWidget {
             initialValue: config.manualCheckReminderHours,
             items: [
               DropdownMenuItem(
-                value: null,
                 child: Text(l10n.growlink_reminder_off),
               ),
               DropdownMenuItem(

@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:math' as math;
-import 'dart:ui' show FontFeature;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -89,7 +88,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
   late final TabController _tabs = TabController(
     length: 2,
     vsync: this,
-    initialIndex: widget.initialTab.clamp(0, 1).toInt(),
+    initialIndex: widget.initialTab.clamp(0, 1),
   );
   String? _selectedCategory;
 
@@ -357,7 +356,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final hour = ref.read(clockProvider).nowUtc().toLocal().hour;
-    final timeLabel = hour.toString().padLeft(2, '0') + ':00';
+    final timeLabel = '${hour.toString().padLeft(2, '0')}:00';
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -889,7 +888,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         bounds: const Rect.fromLTWH(0.012, 0.475, 0.165, 0.375),
         destination: const Offset(0.12, 0.87),
         label: tentsLabel,
-        interaction: GameplayInteraction(
+        interaction: const GameplayInteraction(
           actionId: 'shop.open_terminal',
           targetId: 'growshop-demo-tent',
           sceneId: 'S01_growshop',
@@ -903,7 +902,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         bounds: const Rect.fromLTWH(0.10, 0.435, 0.07, 0.15),
         destination: const Offset(0.15, 0.86),
         label: 'Growshop Bestellterminal',
-        interaction: GameplayInteraction(
+        interaction: const GameplayInteraction(
           actionId: 'shop.open_terminal',
           targetId: 'growshop-ordering-terminal',
           sceneId: 'S01_growshop',
@@ -918,7 +917,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
           bounds: const Rect.fromLTWH(0.76, 0.18, 0.20, 0.68),
           destination: const Offset(0.84, 0.88),
           label: seedshopLabel,
-          interaction: GameplayInteraction(
+          interaction: const GameplayInteraction(
             actionId: 'world.open_seedshop',
             targetId: 'growshop-seedshop-door',
             sceneId: 'S01_growshop',
@@ -934,7 +933,6 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         child: WalkerCharacter(
           key: const Key('dmi-growshop-walker'),
           characterLabel: l10n.menu_subtitle,
-          child: stage,
           walkablePolygon: const [
             Offset(0.03, 0.78),
             Offset(0.97, 0.78),
@@ -948,13 +946,12 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
             layoutConfig: data.layoutConfig,
             variationSeed: _variationSeed,
             discoMode: widget.discoMode,
-            tentDemoVariant: 2,
-            tentLightsOn: true,
             playerY: playerY,
           ),
           onInteraction: (interaction) =>
               widget.onGameplayInteraction?.call(interaction) ?? true,
           hotspots: hotspots,
+          child: stage,
         ),
       ),
     );

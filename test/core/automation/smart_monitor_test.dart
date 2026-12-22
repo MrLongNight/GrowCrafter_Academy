@@ -93,8 +93,6 @@ void main() {
           cooldownMinutes: 0,
         ),
       ],
-      quietHoursStartHour: 22,
-      quietHoursEndHour: 7,
     );
     final now = DateTime.utc(2026, 12, 16, 12);
     final events = evaluator.evaluate(

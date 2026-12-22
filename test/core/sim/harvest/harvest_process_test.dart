@@ -62,7 +62,7 @@ void main() {
 
       expect(spoiled.stage, HarvestProcessStage.spoiled);
       expect(spoiled.canStartCuring, isFalse);
-      expect(() => spoiled.startCuring(), throwsStateError);
+      expect(spoiled.startCuring, throwsStateError);
     });
 
     test('spoiled harvest can only be disposed as waste', () {

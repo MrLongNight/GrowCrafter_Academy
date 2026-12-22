@@ -1,6 +1,6 @@
+import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
 import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
-import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
 import 'package:growcrafter_academy/ui/onboarding/c01_rig_editor_panel.dart';
@@ -171,7 +171,6 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
                   Icon(Icons.eco_rounded, color: scheme.primary, size: 19),
                   const SizedBox(width: 8),
                   Flexible(
-                    fit: FlexFit.loose,
                     child: Text(
                       'GROWCRAFTER  /  ACADEMY',
                       maxLines: 1,
@@ -316,9 +315,9 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Opacity(
+                  const Opacity(
                     opacity: 0.001,
-                    child: const C01CharacterSprite(idleAnimation: true),
+                    child: C01CharacterSprite(idleAnimation: true),
                   ),
                   Modular3DCharacterSprite(appearance: _appearance),
                 ],
@@ -861,7 +860,7 @@ class _CharacterCalibrationGridPainter extends CustomPainter {
       axis,
     );
 
-    final labelStyle = const TextStyle(
+    const labelStyle = TextStyle(
       color: Color(0xFFD8E1D1),
       fontSize: 8,
       fontWeight: FontWeight.w700,

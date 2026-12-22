@@ -12,15 +12,14 @@ abstract final class AcademyTheme {
   static const darkSurface = Color(0xFF242924);
   static const darkText = Color(0xFFEFE6D8);
   static const darkAccent = Color(0xFF5FB878);
-  static const accentOrange = ComicPalette.orange;
-  static const accentBlue = ComicPalette.blueLight;
+  static const Color accentOrange = ComicPalette.orange;
+  static const Color accentBlue = ComicPalette.blueLight;
 
   /// Builds the warm cream-and-espresso light theme.
   static ThemeData light() {
     final scheme =
         ColorScheme.fromSeed(
           seedColor: plantGreen,
-          brightness: Brightness.light,
         ).copyWith(
           primary: plantGreen,
           onPrimary: Colors.white,

@@ -2,10 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:growcrafter_academy/game/c01_character_rig_v3_widget.dart';
 import 'package:growcrafter_academy/game/c01_rig_geometry.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -64,9 +63,9 @@ void main() {
       for (final item in bones)
         (item as Map<String, dynamic>)['id'] as String: item,
     };
-    final backUpper = byId['arm_back_upper'] as Map<String, dynamic>;
-    final backForearm = byId['arm_back_forearm'] as Map<String, dynamic>;
-    final frontUpper = byId['arm_front_upper'] as Map<String, dynamic>;
+    final backUpper = byId['arm_back_upper']!;
+    final backForearm = byId['arm_back_forearm']!;
+    final frontUpper = byId['arm_front_upper']!;
 
     expect(backUpper['parent'], 'torso');
     expect(backUpper['attach_on_parent'][0], greaterThan(0.5));
@@ -86,11 +85,11 @@ void main() {
     'C01 renderer mirrors the calibrated far-side limb and wrist pivot',
     (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: SizedBox(
             width: 240,
             height: 480,
-            child: const C01CharacterRigV3Widget(phase: 0, idle: true),
+            child: C01CharacterRigV3Widget(phase: 0, idle: true),
           ),
         ),
       );
@@ -189,12 +188,12 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      MaterialApp(
+      const MaterialApp(
         home: Center(
           child: SizedBox(
             width: 240,
             height: 480,
-            child: const C01CharacterRigV3Widget(phase: 0, idle: true),
+            child: C01CharacterRigV3Widget(phase: 0, idle: true),
           ),
         ),
       ),

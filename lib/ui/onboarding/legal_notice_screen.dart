@@ -1,7 +1,7 @@
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// First-run legal and educational-purpose notice.
 class LegalNoticeScreen extends StatefulWidget {

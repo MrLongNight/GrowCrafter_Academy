@@ -386,7 +386,7 @@ void main() {
   group('README data inventory', () {
     test('keeps documented counts in sync with all source data assets', () async {
       final readme = await File('README.md').readAsString();
-      final inventoryMatch = RegExp(r'<!-- data-inventory: ([^>]+) -->')
+      final inventoryMatch = RegExp('<!-- data-inventory: ([^>]+) -->')
           .firstMatch(readme);
       expect(inventoryMatch, isNotNull);
 

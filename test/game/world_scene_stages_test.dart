@@ -30,7 +30,6 @@ WorldStageLabels _labels() => const WorldStageLabels(
   jobWarehouse: 'Warehouse',
   disposalStation: 'Disposal',
   assetFallback: 'Artwork pending',
-  weather: 'Weather',
 );
 
 void main() {

@@ -36,7 +36,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: [
+        localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           AppLocalizations.delegate,
         ],
@@ -83,7 +83,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: [
+        localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           AppLocalizations.delegate,
         ],

@@ -223,7 +223,7 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
         bounds: const Rect.fromLTWH(0.02, 0.28, 0.15, 0.52),
         destination: const Offset(0.12, 0.87),
         label: widget.labels.apartmentDoor,
-        onArrive: () => _showMap(),
+        onArrive: _showMap,
       ),
     ],
     SceneId.s09JobLager => [
@@ -277,7 +277,7 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                 SceneId.s10Entsorgung,
               ])
                 ListTile(
-                  key: ValueKey<String>('world-map-' + scene.name),
+                  key: ValueKey<String>('world-map-${scene.name}'),
                   title: Text(widget.labels.scenes[scene] ?? scene.folderName),
                   leading: const Icon(Icons.place_outlined),
                   onTap: () {
@@ -294,9 +294,7 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
 
   String get _timeLabel {
     final local = widget.nowUtc.toLocal();
-    return local.hour.toString().padLeft(2, '0') +
-        ':' +
-        local.minute.toString().padLeft(2, '0');
+    return '${local.hour.toString().padLeft(2, '0')}:${local.minute.toString().padLeft(2, '0')}';
   }
 
   @override
@@ -341,13 +339,13 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                             AudioCue.footstepWood,
                           _ => AudioCue.footstepConcrete,
                         }),
-                  child: stage,
                   foreground: WorldSceneForeground(
                     registry: widget.registry,
                     scene: widget.scene,
                     isRaining: widget.isRaining,
                   ),
                   hotspots: _hotspots(),
+                  child: stage,
                 ),
               ),
             ),
@@ -374,18 +372,12 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                           ),
                           const SizedBox(width: 14),
                           Text(
-                            widget.labels.coins +
-                                ': ' +
-                                widget.coins.toString(),
+                            '${widget.labels.coins}: ${widget.coins}',
                             key: const Key('world-hud-coins'),
                           ),
                           const SizedBox(width: 14),
                           Text(
-                            widget.labels.time +
-                                ': ' +
-                                _timeLabel +
-                                ' · ' +
-                                widget.speedLabel,
+                            '${widget.labels.time}: $_timeLabel · ${widget.speedLabel}',
                             key: const Key('world-hud-time'),
                           ),
                         ],

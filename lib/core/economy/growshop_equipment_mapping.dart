@@ -408,8 +408,9 @@ String _defaultUseCase(
 ) {
   if (slots.contains('exhaust') ||
       slots.contains('carbon_filter') ||
-      slots.contains('circulation'))
+      slots.contains('circulation')) {
     return 'air_management';
+  }
   if (slots.contains('tent')) return 'grow_space';
   if (slots.contains('lamp')) return 'lighting';
   if (slots.contains('measurement')) return 'climate_measurement';

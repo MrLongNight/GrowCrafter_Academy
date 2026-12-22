@@ -13,7 +13,6 @@ class AcademyBrandLogo extends StatelessWidget {
     'game_assets/logo/growcrafter_logo2_full.svg',
     width: size,
     height: size,
-    fit: BoxFit.contain,
     semanticsLabel: 'GrowCrafter Academy Logo',
   );
 }

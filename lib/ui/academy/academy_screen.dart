@@ -9,9 +9,7 @@ import 'package:growcrafter_academy/app/orientation_controller.dart';
 import 'package:growcrafter_academy/core/academy/academy_progress.dart';
 import 'package:growcrafter_academy/core/academy/academy_progress_service.dart';
 import 'package:growcrafter_academy/core/academy/academy_skill_tree.dart';
-import 'package:growcrafter_academy/core/courses/exam_attempt.dart';
 import 'package:growcrafter_academy/core/courses/exam_engine.dart';
-import 'package:growcrafter_academy/core/courses/exam_question.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
@@ -79,7 +77,7 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
   AcademySkillStage? _selectedStage;
   final AppOrientationController _orientation = AppOrientationController();
   bool _darkReader = false;
-  double _fontScale = 1.0;
+  double _fontScale = 1;
 
   Future<AcademySkillTree> _loadTree() async {
     final raw = jsonDecode(

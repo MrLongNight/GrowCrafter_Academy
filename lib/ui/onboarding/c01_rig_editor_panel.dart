@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/c01_rig_geometry.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Compact editor for the exact C01 character shown in character selection.
 class C01RigEditorPanel extends StatefulWidget {
@@ -90,7 +90,6 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
         });
         _spriteKey.currentState?.cancelAction(immediate: true);
         _runController.repeat();
-        break;
       case 'idle':
         setState(() {
           _walking = false;
@@ -99,7 +98,6 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
         _runController.stop();
         _runController.reset();
         _spriteKey.currentState?.cancelAction(immediate: true);
-        break;
       case 'jump':
         setState(() {
           _walking = false;
@@ -108,7 +106,6 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
         _runController.stop();
         _runController.reset();
         _spriteKey.currentState?.playAction('jump');
-        break;
     }
   }
 
@@ -343,9 +340,8 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                           const SizedBox(height: 6),
                           DropdownButtonFormField<String>(
                             key: const Key('c01-editor-view-selection'),
-                            value: _viewMode,
+                            initialValue: _viewMode,
                             isExpanded: true,
-                            isDense: true,
                             decoration: const InputDecoration(
                               labelText: 'Ansicht',
                               labelStyle: TextStyle(fontSize: 9),
@@ -437,9 +433,8 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                           ),
                           DropdownButtonFormField<String>(
                             key: const Key('c01-editor-layer-selection'),
-                            value: selectedId,
+                            initialValue: selectedId,
                             isExpanded: true,
-                            isDense: true,
                             decoration: const InputDecoration(
                               labelText: 'Körperteil',
                               labelStyle: TextStyle(fontSize: 9),

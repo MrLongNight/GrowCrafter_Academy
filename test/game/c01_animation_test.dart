@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/c01_animation.dart';
+import 'package:growcrafter_academy/game/c01_character_sprite.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('C01AnimationClip', () {
@@ -65,7 +65,6 @@ void main() {
       final clip = C01AnimationClip(
         id: 'blend_test',
         duration: const Duration(milliseconds: 200),
-        blendIn: const Duration(milliseconds: 100),
         blendOut: const Duration(milliseconds: 100),
         keyframes: const [
           C01Keyframe(0, C01Pose.neutral, easing: c01Linear),

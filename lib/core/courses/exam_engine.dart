@@ -12,14 +12,13 @@ export 'package:growcrafter_academy/core/courses/exam_question.dart';
 final class ExamEngine {
   /// Creates an exam engine with explicit deterministic dependencies.
   ExamEngine({
-    required SeededRng rng,
-    required Clock clock,
+    required this._rng,
+    required this._clock,
     this.questionCount = examPartQuestionCount,
     this.minimumPoolSize = examPartMinimumPoolSize,
     this.timeLimit = const Duration(seconds: examPartTimeLimitSeconds),
     this.passingPercent = examPassingPercent,
-  }) : _rng = rng,
-       _clock = clock {
+  }) {
     if (questionCount < 3 ||
         questionCount > examFinalQuestionCount ||
         minimumPoolSize < examPartMinimumPoolSize ||

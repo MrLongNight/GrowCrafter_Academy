@@ -20,7 +20,7 @@ void main() {
 
   Future<void> pumpShop(WidgetTester tester) async {
     final initialState = GameState.initial(
-      nowUtc: DateTime.utc(2026, 1),
+      nowUtc: DateTime.utc(2026),
       rng: SeededRng(1),
     );
     final container = ProviderContainer(

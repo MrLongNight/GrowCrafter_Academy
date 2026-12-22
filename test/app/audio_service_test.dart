@@ -40,9 +40,9 @@ void main() {
     'rotates available footstep takes to avoid a fixed repeated step',
     () async {
       final fake = _Fake();
-      final first =
+      const first =
           'game_assets/runtime/audio/sfx/footstep_wood_006_oneshot.ogg';
-      final second =
+      const second =
           'game_assets/runtime/audio/sfx/footstep_wood_007_oneshot.ogg';
       final service = AudioService(
         backend: fake,
@@ -89,7 +89,7 @@ void main() {
     'uses the short water splash cue rather than the long water pour',
     () async {
       final fake = _Fake();
-      final shortSplash =
+      const shortSplash =
           'game_assets/runtime/audio/sfx/water_splash_oneshot.ogg';
       final service = AudioService(
         backend: fake,

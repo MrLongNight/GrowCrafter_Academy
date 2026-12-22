@@ -71,6 +71,7 @@ abstract final class HarvestLearningIds {
 
 /// Immutable normalized component scores; every value must be in [0, 1].
 final class QualityBreakdown {
+
   //// Validates and stores all six normalized quality components.
   factory QualityBreakdown({
     required double genetics,
@@ -102,6 +103,16 @@ final class QualityBreakdown {
       equipment: equipment,
     );
   }
+  /// Restores normalized quality components from a save or report.
+  factory QualityBreakdown.fromJson(Map<String, Object?> json) =>
+      QualityBreakdown(
+        genetics: _readScore(json['genetics'], 'genetics'),
+        care: _readScore(json['care'], 'care'),
+        harvestTiming: _readScore(json['harvestTiming'], 'harvestTiming'),
+        dryCure: _readScore(json['dryCure'], 'dryCure'),
+        cleanliness: _readScore(json['cleanliness'], 'cleanliness'),
+        equipment: _readScore(json['equipment'], 'equipment'),
+      );
 
   const QualityBreakdown._({
     required this.genetics,
@@ -129,17 +140,6 @@ final class QualityBreakdown {
 
   /// Normalized equipment component.
   final double equipment;
-
-  /// Restores normalized quality components from a save or report.
-  factory QualityBreakdown.fromJson(Map<String, Object?> json) =>
-      QualityBreakdown(
-        genetics: _readScore(json['genetics'], 'genetics'),
-        care: _readScore(json['care'], 'care'),
-        harvestTiming: _readScore(json['harvestTiming'], 'harvestTiming'),
-        dryCure: _readScore(json['dryCure'], 'dryCure'),
-        cleanliness: _readScore(json['cleanliness'], 'cleanliness'),
-        equipment: _readScore(json['equipment'], 'equipment'),
-      );
 
   /// Serializes all six normalized components.
   Map<String, Object?> toJson() => <String, Object?>{

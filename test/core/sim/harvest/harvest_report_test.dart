@@ -5,8 +5,8 @@ import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/genetics/phenotype.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
 import 'package:growcrafter_academy/core/sim/harvest/harvest_calculator.dart';
-import 'package:growcrafter_academy/core/sim/harvest/harvest_report.dart';
 import 'package:growcrafter_academy/core/sim/harvest/harvest_process.dart';
+import 'package:growcrafter_academy/core/sim/harvest/harvest_report.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 
 void main() {

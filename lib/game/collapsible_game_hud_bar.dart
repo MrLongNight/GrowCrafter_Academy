@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_hud_collapse_provider.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Compact, branded and collapsible shell shared by scene HUD bars.
 ///

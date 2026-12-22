@@ -8,12 +8,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/automation/smart_monitor_capabilities.dart';
-import 'package:growcrafter_academy/core/economy/inventory.dart';
 import 'package:growcrafter_academy/core/economy/growshop_equipment_mapping.dart';
+import 'package:growcrafter_academy/core/economy/inventory.dart';
 import 'package:growcrafter_academy/core/economy/product_catalog.dart';
 import 'package:growcrafter_academy/core/economy/seedshop_strain_mapping.dart';
-import 'package:growcrafter_academy/core/journal/grow_journal.dart';
 import 'package:growcrafter_academy/core/jobs/job_def.dart';
+import 'package:growcrafter_academy/core/journal/grow_journal.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_support.dart';
@@ -169,8 +169,9 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               onManualReminder: (hours) async {
                 final reminderHandler = widget.onManualReminderChanged;
                 if (reminderHandler == null) return false;
-                if (hours != null && !await reminderHandler(hours))
+                if (hours != null && !await reminderHandler(hours)) {
                   return false;
+                }
                 if (hours == null) await reminderHandler(null);
                 final updated = activeConfig.copyWith(
                   manualCheckReminderHours: hours,
@@ -443,18 +444,17 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 _climateValue(
                   Icons.thermostat,
                   AppLocalizations.of(context)!.grow_room_temperature,
-                  temperature.toStringAsFixed(1) + ' °C',
+                  '${temperature.toStringAsFixed(1)} °C',
                 ),
                 _climateValue(
                   Icons.water_drop_outlined,
                   AppLocalizations.of(context)!.grow_room_humidity,
-                  humidity.toStringAsFixed(0) + ' %',
+                  '${humidity.toStringAsFixed(0)} %',
                 ),
                 _climateValue(
                   Icons.air,
                   AppLocalizations.of(context)!.grow_room_air_exchange,
-                  (climate.airExchangeEffectiveness * 100).round().toString() +
-                      ' %',
+                  '${(climate.airExchangeEffectiveness * 100).round()} %',
                 ),
               ],
             ),
@@ -513,10 +513,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              AppLocalizations.of(context)!.grow_room_water_amount +
-                  ': ' +
-                  _wateringAmount.round().toString() +
-                  ' ml',
+              '${AppLocalizations.of(context)!.grow_room_water_amount}: ${_wateringAmount.round()} ml',
               style: const TextStyle(color: Colors.white),
             ),
             Slider(
@@ -524,9 +521,9 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               min: 100,
               max: 1000,
               divisions: 18,
-              label: _wateringAmount.round().toString() + ' ml',
+              label: '${_wateringAmount.round()} ml',
               semanticFormatterCallback: (value) =>
-                  value.round().toString() + ' ml',
+                  '${value.round()} ml',
               onChanged: (value) => setState(() => _wateringAmount = value),
             ),
             for (var slot = 0; slot < slots; slot++)
@@ -749,7 +746,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               Expanded(
                 child: Text(
                   AppLocalizations.of(context)!.grow_room_plant_3(
-                    (slot == null ? '–' : (slot + 1).toString()),
+                    slot == null ? '–' : (slot + 1).toString(),
                   ),
                   style: const TextStyle(
                     color: Colors.white,
@@ -765,7 +762,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            plant.strainId + ' · ' + _plantAge(plant.ageSimSeconds),
+            '${plant.strainId} · ${_plantAge(plant.ageSimSeconds)}',
             style: const TextStyle(color: Colors.white70),
           ),
           const SizedBox(height: 12),
@@ -829,7 +826,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       ),
                     ),
                     Text(
-                      (finding.confidence * 100).round().toString() + ' %',
+                      '${(finding.confidence * 100).round()} %',
                       style: const TextStyle(color: Colors.white70),
                     ),
                   ],
@@ -841,7 +838,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
             runSpacing: 8,
             children: [
               FilledButton.tonalIcon(
-                key: Key('grow-water-' + plant.id),
+                key: Key('grow-water-${plant.id}'),
                 onPressed: wateringAvailable
                     ? () => _runAction(
                         game,
@@ -864,7 +861,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               if (plant.stage == PlantStage.ripe &&
                   widget.onOpenHarvest != null)
                 FilledButton.tonalIcon(
-                  key: Key('grow-harvest-' + plant.id),
+                  key: Key('grow-harvest-${plant.id}'),
                   onPressed: harvestAvailable
                       ? () {
                           final succeeded = _runAction(
@@ -885,7 +882,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                   ),
                 ),
               OutlinedButton.icon(
-                key: Key('grow-feed-' + plant.id),
+                key: Key('grow-feed-${plant.id}'),
                 onPressed: fertilizerAvailable
                     ? () => _runAction(
                         game,
@@ -968,7 +965,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 SizedBox(
                   width: 42,
                   child: Text(
-                    value.round().toString() + ' %',
+                    '${value.round()} %',
                     textAlign: TextAlign.end,
                     style: const TextStyle(color: Colors.white),
                   ),
@@ -1080,9 +1077,9 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 min: 10,
                 max: 150,
                 divisions: 28,
-                label: (_lampHeights[lamp.id] ?? 30).round().toString() + ' cm',
+                label: '${(_lampHeights[lamp.id] ?? 30).round()} cm',
                 semanticFormatterCallback: (value) =>
-                    value.round().toString() + ' cm',
+                    '${value.round()} cm',
                 onChanged: (value) =>
                     setState(() => _lampHeights[lamp.id] = value),
               ),
@@ -1130,14 +1127,14 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 max: 1,
                 divisions: 10,
                 label:
-                    ((_fanSpeeds[fan.id] ?? 1) * 100).round().toString() + ' %',
+                    '${((_fanSpeeds[fan.id] ?? 1) * 100).round()} %',
                 semanticFormatterCallback: (value) =>
-                    (value * 100).round().toString() + ' %',
+                    '${(value * 100).round()} %',
                 onChanged: (value) =>
                     setState(() => _fanSpeeds[fan.id] = value),
               ),
               FilledButton.tonal(
-                key: Key('grow-save-fan-' + fan.id),
+                key: Key('grow-save-fan-${fan.id}'),
                 onPressed: _canAct(game, 'climate')
                     ? () => _runAction(
                         game,
@@ -1186,7 +1183,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               for (var hour = 0; hour < 24; hour++)
                 DropdownMenuItem(
                   value: hour,
-                  child: Text(hour.toString().padLeft(2, '0') + ':00'),
+                  child: Text('${hour.toString().padLeft(2, '0')}:00'),
                 ),
             ],
             onChanged: (next) {
@@ -1279,7 +1276,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.history, color: Color(0xFFB5D9C2)),
                   title: Text(
-                    _actionTypeLabel(action['actionType'] as String),
+                    _actionTypeLabel(action['actionType']! as String),
                     style: const TextStyle(color: Colors.white),
                   ),
                   subtitle: Text(
@@ -1352,10 +1349,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     final now = ref.read(clockProvider).nowUtc();
     final actionContext = _actionContext();
     final actionId =
-        'grow-room-' +
-        now.microsecondsSinceEpoch.toString() +
-        '-' +
-        _actionSequence.toString();
+        'grow-room-${now.microsecondsSinceEpoch}-$_actionSequence';
     _actionSequence++;
     final result = action(actionContext, actionId);
 
@@ -1378,7 +1372,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
     if (!mounted) return result.succeeded;
     final message = _actionResultMessage(result);
-    ScaffoldMessenger.of(this.context)
+    ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
     return result.succeeded;

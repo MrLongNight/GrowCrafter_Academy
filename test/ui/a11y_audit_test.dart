@@ -6,7 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/journal/grow_journal.dart';
-import 'package:growcrafter_academy/core/journal/journal_sample.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/harvest/death_report.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';

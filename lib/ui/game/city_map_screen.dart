@@ -9,12 +9,9 @@ import 'package:material_ui/material_ui.dart';
 final class CityMapScreen extends StatelessWidget {
   const CityMapScreen({
     required this.sceneLabels,
-    this.disabledReasons = const {},
-    required this.currentScene,
-    required this.title,
+    required this.currentScene, required this.title, required this.onSelect, this.disabledReasons = const {},
     this.backLabel = '',
     this.onBack,
-    required this.onSelect,
     this.academyLabel,
     this.onOpenAcademy,
     this.journalLabel,
@@ -63,11 +60,8 @@ final class CityMapScreen extends StatelessWidget {
           Center(
             child: InteractiveViewer(
               key: const Key('city-map-interactive-viewer'),
-              constrained: true,
               minScale: 1,
               maxScale: 2.25,
-              boundaryMargin: EdgeInsets.zero,
-              clipBehavior: Clip.hardEdge,
               child: AspectRatio(
                 aspectRatio: 16 / 9,
                 child: LayoutBuilder(

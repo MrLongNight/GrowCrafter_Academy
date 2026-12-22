@@ -72,7 +72,7 @@ abstract final class ActionSupport {
                   acceptedTypes.contains(entry['itemType']) ||
                   acceptedTypes.contains(entry['itemId'])) &&
               entry['quantity'] is int &&
-              (entry['quantity'] as int) > 0,
+              (entry['quantity']! as int) > 0,
         );
   }
 
@@ -98,7 +98,7 @@ abstract final class ActionSupport {
           entry is Map<String, Object?> &&
           (entry['itemId'] == itemId || entry['id'] == itemId) &&
           entry['quantity'] is int &&
-          (entry['quantity'] as int) > 0,
+          (entry['quantity']! as int) > 0,
     );
     if (index < 0) return next;
     final item = Map<String, Object?>.from(next[index]! as Map);

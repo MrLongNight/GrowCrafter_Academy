@@ -1,4 +1,3 @@
-import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -203,7 +202,6 @@ void main() {
               catalogueLabel: 'Katalog',
               tentsLabel: 'Growzelte',
               seedshopLabel: 'Seedshop',
-              animate: true,
             ),
           ),
         ),
@@ -242,17 +240,17 @@ void main() {
                   Offset(1, 0.98),
                   Offset(0, 0.98),
                 ],
+                foreground: GrowshopSceneForeground(
+                  registry: registry,
+                  hourOfDay: 20,
+                  animate: false,
+                ),
                 child: GrowshopSceneStage(
                   registry: registry,
                   hourOfDay: 20,
                   catalogueLabel: 'Katalog',
                   tentsLabel: 'Growzelte',
                   seedshopLabel: 'Seedshop',
-                  animate: false,
-                ),
-                foreground: GrowshopSceneForeground(
-                  registry: registry,
-                  hourOfDay: 20,
                   animate: false,
                 ),
               ),
@@ -285,17 +283,17 @@ void main() {
           height: 720,
           child: WalkerCharacter(
             characterSprite: const SizedBox.shrink(),
+            foreground: GrowshopSceneForeground(
+              registry: registry,
+              hourOfDay: 12,
+              animate: false,
+            ),
             child: GrowshopSceneStage(
               registry: registry,
               hourOfDay: 12,
               catalogueLabel: 'Katalog',
               tentsLabel: 'Growzelte',
               seedshopLabel: 'Seedshop',
-              animate: false,
-            ),
-            foreground: GrowshopSceneForeground(
-              registry: registry,
-              hourOfDay: 12,
               animate: false,
             ),
           ),
@@ -658,17 +656,17 @@ void main() {
                 Offset(1, 0.98),
                 Offset(0, 0.98),
               ],
+              foreground: GrowshopSceneForeground(
+                registry: registry,
+                hourOfDay: 15,
+                animate: false,
+              ),
               child: GrowshopSceneStage(
                 registry: registry,
                 hourOfDay: 15,
                 catalogueLabel: 'Katalog',
                 tentsLabel: 'Growzelte',
                 seedshopLabel: 'Seedshop',
-                animate: false,
-              ),
-              foreground: GrowshopSceneForeground(
-                registry: registry,
-                hourOfDay: 15,
                 animate: false,
               ),
             ),
@@ -833,7 +831,7 @@ void main() {
         ['shopkeeper_behind_counter'],
       );
       final firstSignature = selectedFirstPlacements
-          .map((placement) => placement.slot.slotId + ':' + placement.reference)
+          .map((placement) => '${placement.slot.slotId}:${placement.reference}')
           .toList();
 
       int? secondSeed;
@@ -842,7 +840,7 @@ void main() {
         final candidate = placementsFor(seed);
         final signature = candidate
             .map(
-              (placement) => placement.slot.slotId + ':' + placement.reference,
+              (placement) => '${placement.slot.slotId}:${placement.reference}',
             )
             .toList();
         if (customersFor(candidate).length == 2 &&
@@ -856,7 +854,7 @@ void main() {
       final seedB = secondSeed!;
       final selectedSecondPlacements = secondPlacements!;
       final secondSignature = selectedSecondPlacements
-          .map((placement) => placement.slot.slotId + ':' + placement.reference)
+          .map((placement) => '${placement.slot.slotId}:${placement.reference}')
           .toList();
       expect(secondSignature, isNot(equals(firstSignature)));
 
@@ -992,6 +990,6 @@ void main() {
 final class _MissingAssetBundle extends CachingAssetBundle {
   @override
   Future<ByteData> load(String key) async {
-    throw FlutterError('Missing test asset: ' + key);
+    throw FlutterError('Missing test asset: $key');
   }
 }

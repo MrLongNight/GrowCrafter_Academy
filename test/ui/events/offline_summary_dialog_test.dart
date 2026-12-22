@@ -8,18 +8,18 @@ void main() {
   testWidgets('shows offline time, phase, earnings and warnings', (
     tester,
   ) async {
-    final summary = OfflineSummary(
-      realTime: const Duration(hours: 3, minutes: 20),
-      simulatedTime: const Duration(days: 1, hours: 2),
+    const summary = OfflineSummary(
+      realTime: Duration(hours: 3, minutes: 20),
+      simulatedTime: Duration(days: 1, hours: 2),
       coinsEarned: 45,
       phaseChanges: 2,
-      warnings: const [CatchUpWarningReason.catchUpCapped],
-      deaths: const [PlantDeathCause.mold],
+      warnings: [CatchUpWarningReason.catchUpCapped],
+      deaths: [PlantDeathCause.mold],
     );
 
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: [
+        localizationsDelegates: const [
           ...GlobalMaterialLocalizations.delegates,
           AppLocalizations.delegate,
         ],
@@ -30,7 +30,7 @@ void main() {
             body: FilledButton(
               onPressed: () => showDialog<void>(
                 context: context,
-                builder: (_) => OfflineSummaryDialog(summary: summary),
+                builder: (_) => const OfflineSummaryDialog(summary: summary),
               ),
               child: const Text('Open'),
             ),

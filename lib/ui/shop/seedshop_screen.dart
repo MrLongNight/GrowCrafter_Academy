@@ -209,15 +209,6 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                         child: WalkerCharacter(
                           key: const Key('seedshop-walker'),
                           characterLabel: l10n.seedshop_seed_shop_s02,
-                          child: SeedshopSceneStage(
-                            registry: registry,
-                            animate: widget.animateScene,
-                            enableCounterHotspot: false,
-                            counterViewLabel:
-                                l10n.seedshop_viewing_window_switch_to_counter,
-                            cleanroomViewLabel:
-                                l10n.seedshop_back_to_cleanroom_view,
-                          ),
                           onInteraction: (interaction) =>
                               widget.onGameplayInteraction?.call(interaction) ??
                               true,
@@ -233,7 +224,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                               destination: const Offset(0.50, 0.88),
                               label: l10n
                                   .seedshop_viewing_window_switch_to_counter,
-                              interaction: GameplayInteraction(
+                              interaction: const GameplayInteraction(
                                 actionId: 'seedshop.open_offers',
                                 targetId: 'seedshop-counter',
                                 sceneId: 'S02_seedshop',
@@ -243,6 +234,15 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                               onArrive: _expandOffers,
                             ),
                           ],
+                          child: SeedshopSceneStage(
+                            registry: registry,
+                            animate: widget.animateScene,
+                            enableCounterHotspot: false,
+                            counterViewLabel:
+                                l10n.seedshop_viewing_window_switch_to_counter,
+                            cleanroomViewLabel:
+                                l10n.seedshop_back_to_cleanroom_view,
+                          ),
                         ),
                       ),
                     ),

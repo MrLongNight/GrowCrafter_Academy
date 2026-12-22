@@ -511,12 +511,12 @@ void main() {
 
   test('equipment artwork mappings validate exact approved manifest IDs', () {
     final manifest = _readJson('game_assets/runtime/manifest.json');
-    final rawAssets = manifest['assets'] as List<Object?>;
+    final rawAssets = manifest['assets']! as List<Object?>;
     final approvedAssetIds = rawAssets
         .where(
-          (asset) => (asset as Map<String, Object?>)['status'] == 'approved',
+          (asset) => (asset! as Map<String, Object?>)['status'] == 'approved',
         )
-        .map((asset) => (asset as Map<String, Object?>)['id'] as String)
+        .map((asset) => (asset! as Map<String, Object?>)['id']! as String)
         .toSet();
 
     expect(equipMapping.validateRuntimeAssets(approvedAssetIds), isEmpty);
@@ -526,8 +526,8 @@ void main() {
         _readJson('game_assets/runtime/data/growshop_equipment_mapping.json'),
       ),
     ) as Map<String, Object?>;
-    final entries = malformed['entries'] as List<Object?>;
-    final first = Map<String, Object?>.from(entries.first as Map);
+    final entries = malformed['entries']! as List<Object?>;
+    final first = Map<String, Object?>.from(entries.first! as Map);
     first['runtime_asset_id'] = 'not-an-approved-runtime-asset';
     first['visualization_status'] = 'asset_ready';
     entries[0] = first;
@@ -567,8 +567,8 @@ void main() {
         _readJson('game_assets/runtime/data/growshop_equipment_mapping.json'),
       ),
     ) as Map<String, Object?>;
-    final entries = malformed['entries'] as List<Object?>;
-    final first = Map<String, Object?>.from(entries.first as Map);
+    final entries = malformed['entries']! as List<Object?>;
+    final first = Map<String, Object?>.from(entries.first! as Map);
     first['visualization_status'] = 'asset_ready';
     first['runtime_asset_id'] = null;
     entries[0] = first;

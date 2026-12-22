@@ -59,8 +59,9 @@ bool _isId(String value) => RegExp(r'^[a-z][a-z0-9_]*$').hasMatch(value);
 List<InventoryEntry> parseInventory(List<Object?> source) =>
     List<InventoryEntry>.unmodifiable(
       source.map((raw) {
-        if (raw is! Map)
+        if (raw is! Map) {
           throw const FormatException('Invalid inventory entry.');
+        }
         return InventoryEntry.fromJson(readJsonObject(raw, 'inventory entry'));
       }),
     );

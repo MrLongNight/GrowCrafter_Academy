@@ -46,7 +46,7 @@ class OfflineSummaryDialog extends StatelessWidget {
               _summaryRow(
                 context,
                 AppLocalizations.of(context)!.offline_summary_coins_earned,
-                summary.coinsEarned.toString() + ' Coins',
+                '${summary.coinsEarned} Coins',
               ),
               _summaryRow(
                 context,
@@ -102,9 +102,9 @@ class OfflineSummaryDialog extends StatelessWidget {
     final hours = duration.inHours;
     final minutes = duration.inMinutes.remainder(60);
     if (hours > 0) {
-      return hours.toString() + ' h ' + minutes.toString() + ' min';
+      return '$hours h $minutes min';
     }
-    return duration.inMinutes.toString() + ' min';
+    return '${duration.inMinutes} min';
   }
 
   String _warningLabel(BuildContext context, CatchUpWarningReason warning) =>

@@ -56,7 +56,7 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: GrowLinkPhoneSheet(
-              equipment: {
+              equipment: const {
                 'remote_sensor': {
                   'id': 'remote_sensor',
                   'type': 'sensor',

@@ -222,7 +222,7 @@ void main() {
         atUtc: now,
       ) as WalletTransactionApplied;
 
-      expect(() => result.wallet.ledger.clear(), throwsUnsupportedError);
+      expect(result.wallet.ledger.clear, throwsUnsupportedError);
       expect(
         () => result.entry.additionalFields['future'] = true,
         throwsUnsupportedError,

@@ -12,21 +12,12 @@ export 'package:growcrafter_academy/core/sim/harvest/quality_breakdown.dart';
 
 /// One targeted lesson recommendation with its triggering reason.
 final class HarvestLearningRecommendation {
+
   //// Creates a recommendation with a stable content link and reason key.
   const HarvestLearningRecommendation({
     required this.contentId,
     required this.reason,
   });
-
-  /// Stable learning-content identifier.
-  final String contentId;
-
-  /// Localizable reason key describing the trigger.
-  final String reason;
-
-  /// Serializes the stable learning link and its localizable reason key.
-  Map<String, Object?> toJson() => {'contentId': contentId, 'reason': reason};
-
   /// Restores a recommendation from report JSON.
   factory HarvestLearningRecommendation.fromJson(Map<String, Object?> json) {
     final contentId = json['contentId'];
@@ -39,10 +30,58 @@ final class HarvestLearningRecommendation {
     }
     return HarvestLearningRecommendation(contentId: contentId, reason: reason);
   }
+
+  /// Stable learning-content identifier.
+  final String contentId;
+
+  /// Localizable reason key describing the trigger.
+  final String reason;
+
+  /// Serializes the stable learning link and its localizable reason key.
+  Map<String, Object?> toJson() => {'contentId': contentId, 'reason': reason};
 }
 
 /// Immutable, explainable summary of a completed harvest.
 final class HarvestReport {
+  /// Restores a completed report from save JSON.
+  factory HarvestReport.fromJson(Map<String, Object?> json) {
+    final wet = _readPositiveNumber(json['wetWeightGrams'], 'wetWeightGrams');
+    final dry = _readPositiveNumber(json['dryWeightGrams'], 'dryWeightGrams');
+    final seconds = json['totalDurationSeconds'];
+    final rawErrors = json['errors'];
+    final rawRecommendations = json['recommendations'];
+    if (seconds is! int ||
+        seconds < 0 ||
+        rawErrors is! List ||
+        rawRecommendations is! List) {
+      throw const FormatException('Invalid harvest report fields.');
+    }
+    final errors = rawErrors.whereType<String>().toList();
+    if (errors.length != rawErrors.length) {
+      throw const FormatException('Invalid harvest report errors.');
+    }
+    final recommendations = rawRecommendations.map((item) {
+      if (item is! Map) {
+        throw const FormatException('Invalid harvest recommendation entry.');
+      }
+      return HarvestLearningRecommendation.fromJson(
+        Map<String, Object?>.from(item),
+      );
+    }).toList();
+    final rawQuality = json['quality'];
+    if (rawQuality is! Map) {
+      throw const FormatException('Invalid harvest report quality.');
+    }
+    return HarvestReport._(
+      wetWeightGrams: wet,
+      dryWeightGrams: dry,
+      totalDuration: Duration(seconds: seconds),
+      quality: QualityBreakdown.fromJson(Map<String, Object?>.from(rawQuality)),
+      errors: List.unmodifiable(errors),
+      recommendations: List.unmodifiable(recommendations),
+    );
+  }
+
   //// Builds a report from quality components and the harvest calculation.
   factory HarvestReport.create({
     required HarvestResult harvest,
@@ -232,45 +271,6 @@ final class HarvestReport {
 
   /// Deduplicated lesson links, weakest components first.
   final List<HarvestLearningRecommendation> recommendations;
-
-  /// Restores a completed report from save JSON.
-  factory HarvestReport.fromJson(Map<String, Object?> json) {
-    final wet = _readPositiveNumber(json['wetWeightGrams'], 'wetWeightGrams');
-    final dry = _readPositiveNumber(json['dryWeightGrams'], 'dryWeightGrams');
-    final seconds = json['totalDurationSeconds'];
-    final rawErrors = json['errors'];
-    final rawRecommendations = json['recommendations'];
-    if (seconds is! int ||
-        seconds < 0 ||
-        rawErrors is! List ||
-        rawRecommendations is! List) {
-      throw const FormatException('Invalid harvest report fields.');
-    }
-    final errors = rawErrors.whereType<String>().toList();
-    if (errors.length != rawErrors.length) {
-      throw const FormatException('Invalid harvest report errors.');
-    }
-    final recommendations = rawRecommendations.map((item) {
-      if (item is! Map) {
-        throw const FormatException('Invalid harvest recommendation entry.');
-      }
-      return HarvestLearningRecommendation.fromJson(
-        Map<String, Object?>.from(item),
-      );
-    }).toList();
-    final rawQuality = json['quality'];
-    if (rawQuality is! Map) {
-      throw const FormatException('Invalid harvest report quality.');
-    }
-    return HarvestReport._(
-      wetWeightGrams: wet,
-      dryWeightGrams: dry,
-      totalDuration: Duration(seconds: seconds),
-      quality: QualityBreakdown.fromJson(Map<String, Object?>.from(rawQuality)),
-      errors: List.unmodifiable(errors),
-      recommendations: List.unmodifiable(recommendations),
-    );
-  }
 
   /// Serializes the completed harvest report.
   Map<String, Object?> toJson() => <String, Object?>{

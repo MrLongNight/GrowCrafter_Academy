@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/economy/growshop_equipment_mapping.dart';
 import 'package:growcrafter_academy/game/tent_interior_stage.dart';
+import 'package:material_ui/material_ui.dart';
 
 EquipmentMappingEntry _pendingEntry(String productId, String slot) =>
     EquipmentMappingEntry(
@@ -41,7 +41,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(opened, isTrue);
     for (final zone in TentZone.values) {
-      expect(find.byKey(Key('tent-zone-' + zone.name)), findsOneWidget);
+      expect(find.byKey(Key('tent-zone-${zone.name}')), findsOneWidget);
     }
     await tester.tap(find.byKey(const Key('tent-zone-lamp')));
     expect(selected, [TentZone.lamp]);

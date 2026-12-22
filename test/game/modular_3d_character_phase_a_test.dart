@@ -2,10 +2,10 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
 import 'package:growcrafter_academy/game/character/glb_character_model.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -104,14 +104,14 @@ void main() {
 
     testWidgets('floatingJoystick displays its branded control while dragging', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
             body: SizedBox(
               width: 640,
               height: 360,
               child: WalkerCharacter(
                 controlMode: PlayerControlMode.floatingJoystick,
-                child: const ColoredBox(color: Colors.white),
+                child: ColoredBox(color: Colors.white),
               ),
             ),
           ),
@@ -169,7 +169,6 @@ void main() {
         completedUnitIds: const {},
         completedStageIds: const {},
         completedCourseIds: const {},
-        validSkillIds: const {},
       );
       const pack = UnlockRequirement(
         type: UnlockType.iapPack,

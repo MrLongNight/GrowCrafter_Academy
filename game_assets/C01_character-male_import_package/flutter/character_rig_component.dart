@@ -20,7 +20,7 @@ import 'package:flutter/services.dart' show rootBundle;
 double _degToRad(double deg) => deg * math.pi / 180.0;
 
 double _lerpAngleRad(double a, double b, double t) {
-  double diff = (b - a) % (2 * math.pi);
+  var diff = (b - a) % (2 * math.pi);
   if (diff > math.pi) diff -= 2 * math.pi;
   if (diff < -math.pi) diff += 2 * math.pi;
   return a + diff * t;
@@ -36,12 +36,6 @@ Color? _parseHexColor(String? hex) {
 }
 
 class SpriteMeta {
-  final String id;
-  final String file;
-  final Vector2 targetSize;
-  final Vector2? wristPivot;
-  final double baseRotationRad;
-
   SpriteMeta({
     required this.id,
     required this.file,
@@ -61,42 +55,26 @@ class SpriteMeta {
       baseRotationRad: _degToRad(((j['base_rotation_deg'] ?? 0.0) as num).toDouble()),
     );
   }
+
+  final String id;
+  final String file;
+  final Vector2 targetSize;
+  final Vector2? wristPivot;
+  final double baseRotationRad;
 }
 
 class SocketDef {
+  SocketDef({required this.id, required this.attach, required this.zIndex});
+
   final String id;
   final Vector2 attach;
   final int zIndex;
   Sprite? equippedSprite;
   Vector2? equippedSize;
-  double equippedRotationRad = 0.0;
-
-  SocketDef({required this.id, required this.attach, required this.zIndex});
+  double equippedRotationRad = 0;
 }
 
 class RigBone {
-  final String id;
-  final String? parentId;
-  String spriteId;
-  final int zIndex;
-  final Color? tint;
-  final bool useSpriteWristPivot;
-  Vector2 pivot;
-  Vector2 attachOnParent;
-  final Vector2 baseOffset;
-  final SocketDef? socket;
-
-  bool visible = true;
-  double localAngleRad = 0.0;
-  double targetAngleRad = 0.0;
-  Vector2 localScale = Vector2.all(1.0);
-  Vector2 targetScale = Vector2.all(1.0);
-
-  // Berechnete Werte nach Forward Kinematics
-  final Vector2 worldPos = Vector2.zero();
-  double worldAngleRad = 0.0;
-  final Vector2 worldScale = Vector2.all(1.0);
-
   RigBone({
     required this.id,
     required this.parentId,
@@ -137,9 +115,43 @@ class RigBone {
       socket: sock,
     );
   }
+
+  final String id;
+  final String? parentId;
+  String spriteId;
+  final int zIndex;
+  final Color? tint;
+  final bool useSpriteWristPivot;
+  Vector2 pivot;
+  Vector2 attachOnParent;
+  final Vector2 baseOffset;
+  final SocketDef? socket;
+
+  bool visible = true;
+  double localAngleRad = 0;
+  double targetAngleRad = 0;
+  Vector2 localScale = Vector2.all(1);
+  Vector2 targetScale = Vector2.all(1);
+
+  // Berechnete Werte nach Forward Kinematics
+  final Vector2 worldPos = Vector2.zero();
+  double worldAngleRad = 0;
+  final Vector2 worldScale = Vector2.all(1);
 }
 
 class CharacterRigComponent extends PositionComponent {
+  CharacterRigComponent._({
+    required this.config,
+    required this.sprites,
+    required this.spriteMeta,
+    required this.bones,
+  }) : boneById = {for (final b in bones) b.id: b} {
+    _bonesByZ = List<RigBone>.from(bones)..sort((a, b) => a.zIndex.compareTo(b.zIndex));
+    _applyViewMode('three_quarter');
+    _applyMoodSprites();
+    _solveForwardKinematics();
+  }
+
   final Map<String, dynamic> config;
   final Map<String, Sprite> sprites;
   final Map<String, SpriteMeta> spriteMeta;
@@ -156,31 +168,19 @@ class CharacterRigComponent extends PositionComponent {
   bool debugDrawPivots = false;
 
   // Timer fuer Animation, Auto-Blink, Lip-Sync & Hand-Zyklen
-  double _animTime = 0.0;
-  double _walkSpeedScale = 1.0;
+  double _animTime = 0;
+  double _walkSpeedScale = 1;
   double _blinkCooldown = 3.5;
-  double _blinkRemaining = 0.0;
+  double _blinkRemaining = 0;
   bool _talking = false;
-  double _lipSyncTimer = 0.0;
+  double _lipSyncTimer = 0;
   int _lipSyncIdx = 0;
   String? _forcedPhoneme;
-  double _handCycleTimer = 0.0;
+  double _handCycleTimer = 0;
   int _handCycleIdx = 0;
 
   final math.Random _rng = math.Random();
   static const List<String> _talkPhonemes = ['parted', 'open_ao', 'wide_ei', 'neutral_mbp', 'round_uw', 'parted'];
-
-  CharacterRigComponent._({
-    required this.config,
-    required this.sprites,
-    required this.spriteMeta,
-    required this.bones,
-  }) : boneById = {for (final b in bones) b.id: b} {
-    _bonesByZ = List<RigBone>.from(bones)..sort((a, b) => a.zIndex.compareTo(b.zIndex));
-    _applyViewMode('three_quarter');
-    _applyMoodSprites();
-    _solveForwardKinematics();
-  }
 
   /// Laedt C01_character-male_rig_calibrated.json + alle 81 transparenten PNG-Sprites aus dem Asset-Ordner.
   /// Beispiel:
@@ -395,7 +395,7 @@ class CharacterRigComponent extends PositionComponent {
     // Reset auf Neutral
     for (final b in bones) {
       b.targetAngleRad = 0.0;
-      b.targetScale.setValues(1.0, 1.0);
+      b.targetScale.setValues(1, 1);
     }
 
     final anim = (config['animations'] as Map<String, dynamic>)[_state] as Map<String, dynamic>?;
@@ -529,7 +529,7 @@ class CharacterRigComponent extends PositionComponent {
     }
 
     if (groundClampEnabled) {
-      double maxFootY = double.negativeInfinity;
+      var maxFootY = double.negativeInfinity;
       for (final fid in const ['leg_front_shoe', 'leg_back_shoe']) {
         final shoe = boneById[fid];
         if (shoe == null) continue;
@@ -556,7 +556,7 @@ class CharacterRigComponent extends PositionComponent {
   void render(Canvas canvas) {
     canvas.save();
     if (facingLeft) {
-      canvas.scale(-1.0, 1.0);
+      canvas.scale(-1, 1);
     }
 
     // Erzeuge gemeinsame Render-Liste aus Bones + aktiven Socket-Items sortiert nach zIndex
@@ -622,7 +622,7 @@ class CharacterRigComponent extends PositionComponent {
     final sz = sock.equippedSize ?? item.srcSize;
     item.render(canvas, position: Vector2(-sz.x * 0.5, -sz.y * 0.5), size: sz);
     if (debugDrawPivots) {
-      canvas.drawCircle(Offset.zero, 4.0, Paint()..color = const Color(0xFF00CC44));
+      canvas.drawCircle(Offset.zero, 4, Paint()..color = const Color(0xFF00CC44));
     }
     canvas.restore();
   }

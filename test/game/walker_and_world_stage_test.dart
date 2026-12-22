@@ -65,7 +65,6 @@ void main() {
             height: 360,
             child: WalkerCharacter(
               walkDuration: const Duration(milliseconds: 300),
-              child: const ColoredBox(color: Colors.white),
               hotspots: [
                 WalkerHotspot(
                   id: 'door',
@@ -75,6 +74,7 @@ void main() {
                   onArrive: () => arrived = true,
                 ),
               ],
+              child: const ColoredBox(color: Colors.white),
             ),
           ),
         ),
@@ -94,7 +94,7 @@ void main() {
     (tester) async {
       final events = <String>[];
       var actionCount = 0;
-      final interaction = GameplayInteraction(
+      const interaction = GameplayInteraction(
         actionId: 'world.open_grow_room',
         targetId: 'bedroom-door',
         sceneId: 'S03_wohnzimmer',
@@ -114,7 +114,6 @@ void main() {
                   events.add(event.actionId);
                   return true;
                 },
-                child: const ColoredBox(color: Colors.white),
                 hotspots: [
                   WalkerHotspot(
                     id: 'bedroom-door',
@@ -125,6 +124,7 @@ void main() {
                     onArrive: () => actionCount++,
                   ),
                 ],
+                child: const ColoredBox(color: Colors.white),
               ),
             ),
           ),
@@ -153,7 +153,7 @@ void main() {
   ) async {
     var blocked = false;
     var actionCount = 0;
-    final interaction = GameplayInteraction(
+    const interaction = GameplayInteraction(
       actionId: 'job.start_shift',
       targetId: 'start-shift',
       sceneId: 'S09_job_lager',
@@ -169,7 +169,6 @@ void main() {
               walkDuration: const Duration(milliseconds: 300),
               onInteraction: (_) => false,
               onInteractionBlocked: (_) => blocked = true,
-              child: const ColoredBox(color: Colors.white),
               hotspots: [
                 WalkerHotspot(
                   id: 'start-shift',
@@ -180,6 +179,7 @@ void main() {
                   onArrive: () => actionCount++,
                 ),
               ],
+              child: const ColoredBox(color: Colors.white),
             ),
           ),
         ),
@@ -207,7 +207,6 @@ void main() {
             height: 360,
             child: WalkerCharacter(
               walkDuration: const Duration(milliseconds: 300),
-              child: const ColoredBox(color: Colors.white),
               hotspots: [
                 WalkerHotspot(
                   id: 'door',
@@ -217,6 +216,7 @@ void main() {
                   onArrive: () => actionCount++,
                 ),
               ],
+              child: const ColoredBox(color: Colors.white),
             ),
           ),
         ),
@@ -242,7 +242,6 @@ void main() {
               height: 360,
               child: WalkerCharacter(
                 walkDuration: const Duration(milliseconds: 300),
-                child: const ColoredBox(color: Colors.white),
                 hotspots: [
                   WalkerHotspot(
                     id: 'door',
@@ -252,6 +251,7 @@ void main() {
                     onArrive: () => actionCount++,
                   ),
                 ],
+                child: const ColoredBox(color: Colors.white),
               ),
             ),
           ),
@@ -272,13 +272,13 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      MaterialApp(
+      const MaterialApp(
         home: Scaffold(
           body: SizedBox(
             width: 640,
             height: 360,
             child: WalkerCharacter(
-              child: const ColoredBox(color: Colors.white),
+              child: ColoredBox(color: Colors.white),
             ),
           ),
         ),
@@ -379,7 +379,7 @@ void main() {
             body: C01CharacterSprite(
               idleAnimation: true,
               walking: true,
-              walkPhase: 1.0,
+              walkPhase: 1,
             ),
           ),
         ),

@@ -1,5 +1,6 @@
 /// Immutable definition of a recurring weekday job.
 final class JobDef {
+
   /// Creates a job with a local wall-clock shift and fixed pay per shift.
   new({
     required this.id,
@@ -32,6 +33,22 @@ final class JobDef {
       );
     }
   }
+  /// Restores a validated job definition from JSON-compatible values.
+  factory JobDef.fromJson(Map<String, Object?> json) {
+    final id = json['id'];
+    final start = json['shiftStartMicros'];
+    final end = json['shiftEndMicros'];
+    final pay = json['payPerShift'];
+    if (id is! String || start is! int || end is! int || pay is! int) {
+      throw const FormatException('Invalid job definition fields.');
+    }
+    return JobDef(
+      id: id,
+      shiftStart: Duration(microseconds: start),
+      shiftEnd: Duration(microseconds: end),
+      payPerShift: pay,
+    );
+  }
 
   /// Stable identifier for this job.
   final String id;
@@ -55,21 +72,4 @@ final class JobDef {
     'shiftEndMicros': shiftEnd.inMicroseconds,
     'payPerShift': payPerShift,
   };
-
-  /// Restores a validated job definition from JSON-compatible values.
-  factory JobDef.fromJson(Map<String, Object?> json) {
-    final id = json['id'];
-    final start = json['shiftStartMicros'];
-    final end = json['shiftEndMicros'];
-    final pay = json['payPerShift'];
-    if (id is! String || start is! int || end is! int || pay is! int) {
-      throw const FormatException('Invalid job definition fields.');
-    }
-    return JobDef(
-      id: id,
-      shiftStart: Duration(microseconds: start),
-      shiftEnd: Duration(microseconds: end),
-      payPerShift: pay,
-    );
-  }
 }

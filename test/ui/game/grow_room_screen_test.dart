@@ -120,7 +120,7 @@ void main() {
     await tester.tap(find.byKey(const Key('tent-open')));
     // GrowRoomScreen's Flame GameWidget ticks continuously.
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.byKey(Key('tent-zone-' + zone)));
+    await tester.tap(find.byKey(Key('tent-zone-$zone')));
     await tester.pump(const Duration(milliseconds: 300));
   }
 
@@ -362,12 +362,12 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          localizationsDelegates: [
+          localizationsDelegates: const [
             ...GlobalMaterialLocalizations.delegates,
             AppLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: Locale('de'),
+          locale: const Locale('de'),
           home: GrowRoomScreen(onPlayAudio: cues.add),
         ),
       ),

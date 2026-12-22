@@ -1,8 +1,9 @@
-import 'package:growcrafter_academy/core/state/json_value.dart';
 import 'package:growcrafter_academy/core/automation/smart_monitor_capabilities.dart';
+import 'package:growcrafter_academy/core/state/json_value.dart';
 
 /// One player-configured rule for a supported remote alarm channel.
 final class SmartAlertRule {
+
   /// Creates a validated alert rule.
   SmartAlertRule({
     required this.channel,
@@ -20,22 +21,6 @@ final class SmartAlertRule {
       throw ArgumentError('Invalid smart alert rule boundaries.');
     }
   }
-
-  /// Hardware-backed channel evaluated by this rule.
-  final SmartTelemetryChannel channel;
-
-  /// Whether this rule is active.
-  final bool enabled;
-
-  /// Optional lower boundary for range-based channels.
-  final double? minThreshold;
-
-  /// Optional upper boundary for range-based channels.
-  final double? maxThreshold;
-
-  /// Minimum minutes between two alerts for this channel.
-  final int cooldownMinutes;
-
   /// Restores a rule from JSON.
   factory SmartAlertRule.fromJson(Map<String, Object?> json) {
     final channel = json['channel'];
@@ -63,6 +48,21 @@ final class SmartAlertRule {
     }
   }
 
+  /// Hardware-backed channel evaluated by this rule.
+  final SmartTelemetryChannel channel;
+
+  /// Whether this rule is active.
+  final bool enabled;
+
+  /// Optional lower boundary for range-based channels.
+  final double? minThreshold;
+
+  /// Optional upper boundary for range-based channels.
+  final double? maxThreshold;
+
+  /// Minimum minutes between two alerts for this channel.
+  final int cooldownMinutes;
+
   /// Serializes the rule.
   Map<String, Object?> toJson() => <String, Object?>{
     'channel': channel.name,
@@ -75,6 +75,7 @@ final class SmartAlertRule {
 
 /// Persisted Smart Monitor preferences and quiet-hour settings.
 final class SmartMonitorConfig {
+
   /// Creates a validated monitor configuration.
   SmartMonitorConfig({
     List<SmartAlertRule> rules = const [],
@@ -96,22 +97,6 @@ final class SmartMonitorConfig {
       }
     }
   }
-
-  /// Default empty configuration used for fresh games and migrations.
-  static final SmartMonitorConfig empty = SmartMonitorConfig();
-
-  /// One rule per channel.
-  final List<SmartAlertRule> rules;
-
-  /// First quiet hour in UTC game time.
-  final int quietHoursStartHour;
-
-  /// Last quiet hour in UTC game time.
-  final int quietHoursEndHour;
-
-  /// Optional interval for a manually configured tent-check reminder.
-  final int? manualCheckReminderHours;
-
   /// Restores the monitor configuration from JSON.
   factory SmartMonitorConfig.fromJson(Map<String, Object?> json) {
     final rawRules = json['rules'] ?? const <Object?>[];
@@ -143,6 +128,21 @@ final class SmartMonitorConfig {
       throw const FormatException('Invalid smart monitor schedule.');
     }
   }
+
+  /// Default empty configuration used for fresh games and migrations.
+  static final SmartMonitorConfig empty = SmartMonitorConfig();
+
+  /// One rule per channel.
+  final List<SmartAlertRule> rules;
+
+  /// First quiet hour in UTC game time.
+  final int quietHoursStartHour;
+
+  /// Last quiet hour in UTC game time.
+  final int quietHoursEndHour;
+
+  /// Optional interval for a manually configured tent-check reminder.
+  final int? manualCheckReminderHours;
 
   /// Returns a copy with selected values replaced.
   SmartMonitorConfig copyWith({

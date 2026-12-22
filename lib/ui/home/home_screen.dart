@@ -120,7 +120,7 @@ class HomeScreen extends ConsumerWidget {
                               label: 'Freie Plätze',
                               value: (slots - occupied).toString(),
                               detail:
-                                  'von ' + slots.toString() + ' Pflanzplätzen',
+                                  'von $slots Pflanzplätzen',
                               tint: colors.secondaryContainer,
                             ),
                             _StatCard(
@@ -146,7 +146,7 @@ class HomeScreen extends ConsumerWidget {
                           ),
                         ),
                         Text(
-                          living.toString() + ' / ' + slots.toString(),
+                          '$living / $slots',
                           style: Theme.of(context).textTheme.labelLarge
                               ?.copyWith(color: colors.onSurfaceVariant),
                         ),
@@ -354,7 +354,7 @@ class _PlantSlotCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 // l10n-ignore: Slot number is a temporary dashboard label.
                 Text(
-                  'Platz ' + slot.toString(),
+                  'Platz $slot',
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
                 const Spacer(),
@@ -377,7 +377,7 @@ class _PlantSlotCard extends StatelessWidget {
             const SizedBox(height: 6),
             if (occupied) ...[
               // l10n-ignore: Growth stage labels are localized in the plant detail screen.
-              Text('Phase: ' + plant!.stage.name),
+              Text('Phase: ${plant!.stage.name}'),
               const SizedBox(height: 12),
               _PlantMetric(
                 label: 'Gesundheit',
@@ -444,7 +444,7 @@ class _PlantMetric extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    value.round().toString() + ' %',
+                    '${value.round()} %',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
@@ -491,7 +491,7 @@ class _ProgressPanel extends StatelessWidget {
                         ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 4),
-                  Text(xp.toString() + ' XP gesammelt'),
+                  Text('$xp XP gesammelt'),
                 ],
               ),
             ),

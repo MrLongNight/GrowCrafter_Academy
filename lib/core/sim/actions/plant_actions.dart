@@ -143,7 +143,7 @@ abstract final class PlantActions {
         : ClimateEquipmentSetup.basic.timer.hoursOn;
     final simSeconds =
         SimClock.fromState(state.sim).simNow.millisecondsSinceEpoch ~/ 1000;
-    final basicEquipment = ClimateEquipmentSetup.basic;
+    const basicEquipment = ClimateEquipmentSetup.basic;
     final harvest = <String, Object?>{
       'id': 'harvest-$plantId',
       'plantId': plantId,
