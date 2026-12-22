@@ -2687,50 +2687,6 @@
       "replacement_reference": "replaces_30"
     },
     {
-      "nr": "30_bell",
-      "id": "door_states_bell",
-      "asset_status": "retained_variant",
-      "replaces_or_extends": "base_30_door_with_bell",
-      "source_filename": "1797155516294.jpg",
-      "drive_filename": "scenes--S01_growshop--l3_occlusion--door_states__grid2x1__xl_NEW.jpg",
-      "repo_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg",
-      "repo_target_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg",
-      "layer": "l3_occlusion",
-      "mode": "grid2x1",
-      "size_class": "xl",
-      "columns": 2,
-      "rows": 1,
-      "frame_count": 2,
-      "background": "magenta_#FF00FF",
-      "blend_mode": "normal",
-      "anchor": "bottom_center",
-      "cells_or_frames": {
-        "cells": [
-          "[1] Mattschwarz gerahmte Glastür halb nach innen geöffnet + Messing-Türglöckchen",
-          "[2] Mattschwarz gerahmte Glastür weit nach innen geöffnet + schwingendes Messing-Türglöckchen"
-        ]
-      },
-      "target_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg",
-      "schema_version": 2,
-      "layout": null,
-      "frames_per_sequence": 2,
-      "sequences": [],
-      "anchor_source": "bottom_center",
-      "source_manifest": "S01_growshop_manifest.json",
-      "integration_resolved": {
-        "layout": null,
-        "sequences": [],
-        "background": "magenta_#FF00FF",
-        "blend_mode": "normal",
-        "anchor_source": "bottom_center",
-        "layer": "l3_occlusion"
-      },
-      "batch": "S01_growshop",
-      "first_seen": "2026-12-16",
-      "last_seen": "2026-12-19",
-      "replacement_reference": "base_30_door_with_bell"
-    },
-    {
       "nr": "31b",
       "id": "lights_ceiling_disco_a",
       "asset_status": "special_variant",
