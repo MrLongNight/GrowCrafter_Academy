@@ -9,12 +9,16 @@ class GlbCharacterPrimitive {
     required this.name,
     required this.positions,
     required this.indices,
+    required this.outlineIndices,
+    required this.isDefault,
     this.materialName,
   });
 
   final String name;
   final List<GlbPosition> positions;
   final List<int> indices;
+  final List<int> outlineIndices;
+  final bool isDefault;
   final String? materialName;
 
   /// Wardrobe layer inferred from the authored mesh name.
@@ -45,8 +49,9 @@ class GlbCharacterPrimitive {
     final slot = wardrobeSlot;
     if (slot == null) return true;
     final selected = selectedItems[slot];
-    return selected == null ||
-        name.toLowerCase().contains(selected.toLowerCase());
+    return selected == null
+        ? isDefault
+        : name.toLowerCase().contains(selected.toLowerCase());
   }
 }
 
@@ -174,6 +179,7 @@ class GlbCharacterModel {
             materialName = material['name']! as String;
           }
         }
+        final extras = _asMap(mesh['extras']);
         primitives.add(
           GlbCharacterPrimitive(
             name: rawPrimitives.length == 1
@@ -181,6 +187,8 @@ class GlbCharacterModel {
                 : '$meshName-$primitiveIndex',
             positions: List.unmodifiable(positions),
             indices: List.unmodifiable(indices),
+            outlineIndices: List.unmodifiable(_boundaryEdges(indices)),
+            isDefault: extras['default'] == true,
             materialName: materialName,
           ),
         );
@@ -199,6 +207,27 @@ class GlbCharacterModel {
       primitives: List.unmodifiable(primitives),
       animationNames: Set.unmodifiable(animationNames),
     );
+  }
+
+  static List<int> _boundaryEdges(List<int> indices) {
+    final counts = <(int, int), int>{};
+    for (var index = 0; index + 2 < indices.length; index += 3) {
+      final triangle = [
+        indices[index],
+        indices[index + 1],
+        indices[index + 2],
+      ];
+      for (var edgeIndex = 0; edgeIndex < 3; edgeIndex++) {
+        final first = triangle[edgeIndex];
+        final second = triangle[(edgeIndex + 1) % 3];
+        final edge = first < second ? (first, second) : (second, first);
+        counts.update(edge, (count) => count + 1, ifAbsent: () => 1);
+      }
+    }
+    return [
+      for (final entry in counts.entries)
+        if (entry.value == 1) ...[entry.key.$1, entry.key.$2],
+    ];
   }
 
   static List<GlbPosition> _readPositions(
