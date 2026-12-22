@@ -209,7 +209,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 173.0,
+        "contrast_p10": 173,
         "soft_edge_ratio": 0.5919,
         "boundary_to_area_ratio": 0.0092,
         "object_component_count": 1
@@ -431,7 +431,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 171.0,
+        "contrast_p10": 171,
         "soft_edge_ratio": 0.6001,
         "boundary_to_area_ratio": 0.0157,
         "object_component_count": 1
@@ -653,7 +653,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 165.0,
+        "contrast_p10": 165,
         "soft_edge_ratio": 0.6439,
         "boundary_to_area_ratio": 0.0238,
         "object_component_count": 1
@@ -875,7 +875,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 155.0,
+        "contrast_p10": 155,
         "soft_edge_ratio": 0.5856,
         "boundary_to_area_ratio": 0.0285,
         "object_component_count": 1
@@ -1097,7 +1097,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 163.0,
+        "contrast_p10": 163,
         "soft_edge_ratio": 0.7287,
         "boundary_to_area_ratio": 0.0252,
         "object_component_count": 1
@@ -1319,7 +1319,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 161.0,
+        "contrast_p10": 161,
         "soft_edge_ratio": 0.7145,
         "boundary_to_area_ratio": 0.0247,
         "object_component_count": 1
@@ -1541,7 +1541,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 159.0,
+        "contrast_p10": 159,
         "soft_edge_ratio": 0.7079,
         "boundary_to_area_ratio": 0.0226,
         "object_component_count": 1
@@ -1763,7 +1763,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 168.0,
+        "contrast_p10": 168,
         "soft_edge_ratio": 0.7375,
         "boundary_to_area_ratio": 0.0251,
         "object_component_count": 1
@@ -1985,7 +1985,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 172.0,
+        "contrast_p10": 172,
         "soft_edge_ratio": 0.5967,
         "boundary_to_area_ratio": 0.0254,
         "object_component_count": 1
@@ -2207,7 +2207,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 170.0,
+        "contrast_p10": 170,
         "soft_edge_ratio": 0.6453,
         "boundary_to_area_ratio": 0.0254,
         "object_component_count": 1
@@ -2429,7 +2429,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "medium",
-        "contrast_p10": 33.0,
+        "contrast_p10": 33,
         "soft_edge_ratio": 0.8773,
         "boundary_to_area_ratio": 0.0179,
         "object_component_count": 1
@@ -2651,7 +2651,7 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 149.0,
+        "contrast_p10": 149,
         "soft_edge_ratio": 0.7126,
         "boundary_to_area_ratio": 0.0256,
         "object_component_count": 1
@@ -2661,188 +2661,6 @@
       "key_stage_b_edge_pixels": 1865,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
-    },
-    {
-      "file": "door_states_01_trans_OK.webp",
-      "w": 550,
-      "h": 720,
-      "anchor": "center",
-      "offset_x": 0,
-      "offset_y": 0,
-      "frames": 2,
-      "sha256": "d523533338d717e1c7c845f643d9310fec1b8ef638dc922ef92417e6b34112f1",
-      "status": "OK",
-      "reason": null,
-      "integration": {
-        "nr": "30_bell",
-        "id": "door_states_bell",
-        "asset_status": "retained_variant",
-        "replaces_or_extends": "base_30_door_with_bell",
-        "source_filename": "1797155516294.jpg",
-        "drive_filename": "scenes--S01_growshop--l3_occlusion--door_states__grid2x1__xl_NEW.jpg",
-        "repo_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg",
-        "repo_target_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg",
-        "layer": "l3_occlusion",
-        "mode": "grid2x1",
-        "size_class": "xl",
-        "columns": 2,
-        "rows": 1,
-        "frame_count": 2,
-        "background": "magenta_#FF00FF",
-        "blend_mode": "normal",
-        "anchor": "bottom_center",
-        "cells_or_frames": {
-          "cells": [
-            "[1] Mattschwarz gerahmte Glastür halb nach innen geöffnet + Messing-Türglöckchen",
-            "[2] Mattschwarz gerahmte Glastür weit nach innen geöffnet + schwingendes Messing-Türglöckchen"
-          ]
-        },
-        "schema_version": 2,
-        "layout": null,
-        "frames_per_sequence": 2,
-        "sequences": [],
-        "anchor_source": "bottom_center",
-        "source_manifest": "S01_growshop_manifest.json",
-        "integration_resolved": {
-          "layout": null,
-          "sequences": [],
-          "background": "magenta_#FF00FF",
-          "blend_mode": "normal",
-          "anchor_source": "bottom_center",
-          "layer": "l3_occlusion"
-        },
-        "batch": "S01_growshop",
-        "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_30_door_with_bell"
-      },
-      "integration_resolved": {
-        "layout": null,
-        "sequences": [],
-        "background": "magenta_#FF00FF",
-        "blend_mode": "normal",
-        "anchor_source": "bottom_center",
-        "layer": "l3_occlusion"
-      },
-      "anchor_source": "bottom_center",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'bottom_center' differs from processor anchor 'center'.",
-      "blend_mode": "normal",
-      "layer": "l3_occlusion",
-      "background": "magenta_#FF00FF",
-      "processing_warnings": [
-        "Pass B retained 22 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 166 small enclosed magenta component(s) to protect fine artwork details."
-      ],
-      "keying_pipeline": "two_pass_v1",
-      "key_profile": "fine_detail",
-      "key_metrics": {
-        "edge_type": "soft",
-        "detail_grade": "high",
-        "contrast_group": "medium",
-        "contrast_p10": 105.0,
-        "soft_edge_ratio": 0.7219,
-        "boundary_to_area_ratio": 0.0434,
-        "object_component_count": 19
-      },
-      "key_stage_a_pixels": 1812431,
-      "key_stage_b_enclosed_pixels": 5312,
-      "key_stage_b_edge_pixels": 33946,
-      "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
-    },
-    {
-      "file": "door_states_02_trans_OK.webp",
-      "w": 550,
-      "h": 720,
-      "anchor": "center",
-      "offset_x": 0,
-      "offset_y": 0,
-      "frames": 2,
-      "sha256": "1f38780ae3fb393acbd1130d9b74f6f8633b956eb8d505919bf25e29363f41bb",
-      "status": "OK",
-      "reason": null,
-      "integration": {
-        "nr": "30_bell",
-        "id": "door_states_bell",
-        "asset_status": "retained_variant",
-        "replaces_or_extends": "base_30_door_with_bell",
-        "source_filename": "1797155516294.jpg",
-        "drive_filename": "scenes--S01_growshop--l3_occlusion--door_states__grid2x1__xl_NEW.jpg",
-        "repo_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg",
-        "repo_target_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg",
-        "layer": "l3_occlusion",
-        "mode": "grid2x1",
-        "size_class": "xl",
-        "columns": 2,
-        "rows": 1,
-        "frame_count": 2,
-        "background": "magenta_#FF00FF",
-        "blend_mode": "normal",
-        "anchor": "bottom_center",
-        "cells_or_frames": {
-          "cells": [
-            "[1] Mattschwarz gerahmte Glastür halb nach innen geöffnet + Messing-Türglöckchen",
-            "[2] Mattschwarz gerahmte Glastür weit nach innen geöffnet + schwingendes Messing-Türglöckchen"
-          ]
-        },
-        "schema_version": 2,
-        "layout": null,
-        "frames_per_sequence": 2,
-        "sequences": [],
-        "anchor_source": "bottom_center",
-        "source_manifest": "S01_growshop_manifest.json",
-        "integration_resolved": {
-          "layout": null,
-          "sequences": [],
-          "background": "magenta_#FF00FF",
-          "blend_mode": "normal",
-          "anchor_source": "bottom_center",
-          "layer": "l3_occlusion"
-        },
-        "batch": "S01_growshop",
-        "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_30_door_with_bell"
-      },
-      "integration_resolved": {
-        "layout": null,
-        "sequences": [],
-        "background": "magenta_#FF00FF",
-        "blend_mode": "normal",
-        "anchor_source": "bottom_center",
-        "layer": "l3_occlusion"
-      },
-      "anchor_source": "bottom_center",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'bottom_center' differs from processor anchor 'center'.",
-      "blend_mode": "normal",
-      "layer": "l3_occlusion",
-      "background": "magenta_#FF00FF",
-      "processing_warnings": [
-        "Pass B retained 22 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 166 small enclosed magenta component(s) to protect fine artwork details."
-      ],
-      "keying_pipeline": "two_pass_v1",
-      "key_profile": "fine_detail",
-      "key_metrics": {
-        "edge_type": "soft",
-        "detail_grade": "high",
-        "contrast_group": "medium",
-        "contrast_p10": 54.0,
-        "soft_edge_ratio": 0.7621,
-        "boundary_to_area_ratio": 0.0508,
-        "object_component_count": 30
-      },
-      "key_stage_a_pixels": 1777589,
-      "key_stage_b_enclosed_pixels": 6183,
-      "key_stage_b_edge_pixels": 63674,
-      "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW_key_diagnostics.json",
       "approval": "approved",
       "approved_at": "2026-12-16T11:20:03+00:00"
     }
