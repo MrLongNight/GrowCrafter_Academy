@@ -898,9 +898,7 @@
       "pick_mode": "state_driven",
       "interaction_id": "exit_growshop_to_street",
       "pool": [
-        "clip:glass_door",
-        "cell:door_states_bell:r0_c0",
-        "cell:door_states_bell:r0_c1"
+        "clip:glass_door"
       ]
     },
     {
