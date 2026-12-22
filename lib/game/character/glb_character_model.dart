@@ -85,6 +85,7 @@ class GlbCharacterModel {
     required this._nodes,
     required this._skins,
     required this._parents,
+    required this._animations,
   });
 
   static const String assetPath =
@@ -95,6 +96,7 @@ class GlbCharacterModel {
   final List<_GlbNodeData> _nodes;
   final List<_GlbSkinData> _skins;
   final List<int> _parents;
+  final Map<String, _GlbAnimationClip> _animations;
 
   bool get isModular => primitives.length > 1;
   bool get hasSkin => _skins.isNotEmpty;
@@ -272,11 +274,13 @@ class GlbCharacterModel {
       }
     }
 
-    final animationNames = <String>{};
-    for (final animation in _asList(document['animations'])) {
-      final name = _asMap(animation)['name'];
-      if (name is String && name.isNotEmpty) animationNames.add(name);
-    }
+    final animations = _readAnimations(
+      _asList(document['animations']),
+      accessors,
+      views,
+      binary,
+    );
+    final animationNames = animations.keys.toSet();
     if (primitives.isEmpty) {
       throw const FormatException('GLB contains no readable mesh primitives.');
     }
@@ -286,10 +290,11 @@ class GlbCharacterModel {
       _nodes: List.unmodifiable(nodeData),
       _skins: List.unmodifiable(skins),
       _parents: List.unmodifiable(parents),
+      _animations: Map.unmodifiable(animations),
     );
   }
 
-  /// Applies the GLB skin and a named procedural action to mesh vertices.
+  /// Applies the selected glTF animation clip and skin to mesh vertices.
   List<GlbPosition> posePositions(
     GlbCharacterPrimitive primitive,
     String action,
@@ -302,18 +307,45 @@ class GlbCharacterModel {
       return primitive.positions;
     }
     final skin = _skins[skinIndex];
+    final localTranslations = <List<double>>[
+      for (final node in _nodes) List<double>.of(node.translation),
+    ];
     final localRotations = <List<double>>[
       for (final node in _nodes) List<double>.of(node.rotation),
     ];
-    final safePhase = phase.isFinite ? phase : 0.0;
-    for (var index = 0; index < _nodes.length; index++) {
-      final name = _nodes[index].name.toLowerCase();
-      final angle = _actionBoneAngle(name, action, safePhase);
-      if (angle != 0) {
-        localRotations[index] = _multiplyQuaternion(
-          localRotations[index],
-          [0, math.sin(angle / 2), 0, math.cos(angle / 2)],
+    final localScales = <List<double>>[
+      for (final node in _nodes) List<double>.of(node.scale),
+    ];
+    final clip = _animations[action] ?? _animations['idle'];
+    if (clip != null && clip.tracks.isNotEmpty) {
+      final safePhase = phase.isFinite ? (phase % 1 + 1) % 1 : 0.0;
+      final time = clip.start + (clip.end - clip.start) * safePhase;
+      for (final track in clip.tracks) {
+        if (track.nodeIndex < 0 || track.nodeIndex >= _nodes.length) continue;
+        final value = track.sample(time);
+        switch (track.path) {
+          case 'translation':
+            if (value.length == 3) localTranslations[track.nodeIndex] = value;
+          case 'rotation':
+            if (value.length == 4) localRotations[track.nodeIndex] = value;
+          case 'scale':
+            if (value.length == 3) localScales[track.nodeIndex] = value;
+        }
+      }
+    } else {
+      final safePhase = phase.isFinite ? phase : 0.0;
+      for (var index = 0; index < _nodes.length; index++) {
+        final angle = _actionBoneAngle(
+          _nodes[index].name.toLowerCase(),
+          action,
+          safePhase,
         );
+        if (angle != 0) {
+          localRotations[index] = _multiplyQuaternion(
+            localRotations[index],
+            [0, math.sin(angle / 2), 0, math.cos(angle / 2)],
+          );
+        }
       }
     }
     final globals = List<List<double>?>.filled(_nodes.length, null);
@@ -322,9 +354,9 @@ class GlbCharacterModel {
       if (cached != null) return cached;
       final node = _nodes[index];
       final local = _composeMatrix(
-        node.translation,
+        localTranslations[index],
         localRotations[index],
-        node.scale,
+        localScales[index],
       );
       final parent = _parents[index];
       final result = parent >= 0
@@ -366,6 +398,74 @@ class GlbCharacterModel {
       posed.add(total <= 0 ? point : GlbPosition(x / total, y / total, z / total));
     }
     return posed;
+  }
+
+  static Map<String, _GlbAnimationClip> _readAnimations(
+    List<Object?> values,
+    List<Object?> accessors,
+    List<Object?> views,
+    Uint8List binary,
+  ) {
+    final clips = <String, _GlbAnimationClip>{};
+    for (final animationValue in values) {
+      final animation = _asMap(animationValue);
+      final name = animation['name'];
+      if (name is! String || name.isEmpty) continue;
+      final samplers = _asList(animation['samplers']);
+      final tracks = <_GlbAnimationTrack>[];
+      for (final channelValue in _asList(animation['channels'])) {
+        final channel = _asMap(channelValue);
+        final target = _asMap(channel['target']);
+        final samplerIndex = channel['sampler'];
+        final nodeIndex = target['node'];
+        final path = target['path'];
+        if (samplerIndex is! int ||
+            samplerIndex < 0 ||
+            samplerIndex >= samplers.length ||
+            nodeIndex is! int ||
+            path is! String) {
+          continue;
+        }
+        final sampler = _asMap(samplers[samplerIndex]);
+        final inputIndex = sampler['input'];
+        final outputIndex = sampler['output'];
+        if (inputIndex is! int ||
+            outputIndex is! int ||
+            inputIndex < 0 ||
+            outputIndex < 0 ||
+            inputIndex >= accessors.length ||
+            outputIndex >= accessors.length) {
+          continue;
+        }
+        final times = _readVectors(
+          _asMap(accessors[inputIndex]),
+          1,
+          views,
+          binary,
+        ).map((row) => row.first).toList(growable: false);
+        final componentCount = path == 'rotation' ? 4 : 3;
+        final keyValues = _readVectors(
+          _asMap(accessors[outputIndex]),
+          componentCount,
+          views,
+          binary,
+        );
+        if (times.isEmpty || keyValues.isEmpty) continue;
+        tracks.add(_GlbAnimationTrack(
+          nodeIndex: nodeIndex,
+          path: path,
+          times: times,
+          values: keyValues,
+          interpolation: sampler['interpolation'] is String
+              ? sampler['interpolation']! as String
+              : 'LINEAR',
+        ));
+      }
+      if (tracks.isNotEmpty) {
+        clips[name] = _GlbAnimationClip(name, List.unmodifiable(tracks));
+      }
+    }
+    return clips;
   }
 
   static double _actionBoneAngle(String bone, String action, double phase) {
@@ -656,3 +756,79 @@ GlbPosition _transformMatrixPoint(List<double> m, GlbPosition p) {
   return w==0 || w==1 ? GlbPosition(x,y,z) : GlbPosition(x/w,y/w,z/w);
 }
 // dart format on
+
+class _GlbAnimationTrack {
+  const _GlbAnimationTrack({
+    required this.nodeIndex,
+    required this.path,
+    required this.times,
+    required this.values,
+    required this.interpolation,
+  });
+
+  final int nodeIndex;
+  final String path;
+  final List<double> times;
+  final List<List<double>> values;
+  final String interpolation;
+
+  List<double> sample(double time) {
+    if (times.isEmpty || values.isEmpty) return const [];
+    if (time <= times.first) return _valueAt(0);
+    if (time >= times.last) return _valueAt(times.length - 1);
+    var upper = 1;
+    while (upper < times.length && times[upper] < time) {
+      upper++;
+    }
+    final lower = upper - 1;
+    if (interpolation == 'STEP') return _valueAt(lower);
+    final span = times[upper] - times[lower];
+    final amount = span <= 0 ? 0.0 : (time - times[lower]) / span;
+    final a = _valueAt(lower);
+    final b = _valueAt(upper);
+    if (path == 'rotation' && a.length == 4 && b.length == 4) {
+      var dot = 0.0;
+      for (var index = 0; index < 4; index++) {
+        dot += a[index] * b[index];
+      }
+      final sign = dot < 0 ? -1.0 : 1.0;
+      final result = List<double>.generate(
+        4,
+        (index) => a[index] + (b[index] * sign - a[index]) * amount,
+      );
+      final magnitude = math.sqrt(
+        result.fold<double>(0, (sum, value) => sum + value * value),
+      );
+      return magnitude <= 0
+          ? const [0, 0, 0, 1]
+          : result.map((value) => value / magnitude).toList();
+    }
+    return List<double>.generate(
+      a.length,
+      (index) => a[index] + (b[index] - a[index]) * amount,
+    );
+  }
+
+  List<double> _valueAt(int index) {
+    if (interpolation == 'CUBICSPLINE' && values.length >= times.length * 3) {
+      return values[index * 3 + 1];
+    }
+    return values[index];
+  }
+}
+
+class _GlbAnimationClip {
+  const _GlbAnimationClip(this.name, this.tracks);
+
+  final String name;
+  final List<_GlbAnimationTrack> tracks;
+
+  double get start => tracks
+      .map((track) => track.times.first)
+      .reduce((a, b) => a < b ? a : b);
+
+  double get end => tracks
+      .map((track) => track.times.last)
+      .reduce((a, b) => a > b ? a : b);
+}
+
