@@ -361,7 +361,8 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
       final width = constraints.maxWidth;
       final height = constraints.maxHeight;
       _activeControlMode = widget.controlMode ?? ref.watch(playerControlModeProvider);
-      final appearance = widget.appearance ?? ref.watch(characterAppearanceProvider);
+      final CharacterAppearanceProfile appearance =
+          widget.appearance ?? ref.watch(characterAppearanceProvider);
       if (!width.isFinite || !height.isFinite || width <= 0 || height <= 0) {
         return widget.child;
       }
