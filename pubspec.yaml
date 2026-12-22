@@ -66,6 +66,7 @@ flutter:
     - game_assets/runtime/data/course_unlock_map.json
     - game_assets/runtime/data/catalog.json
     - game_assets/runtime/data/skill_tree.json
+    - game_assets/runtime/data/character_wardrobe_catalog.json
     - game_assets/runtime/data/growshop_catalog.json
     - game_assets/runtime/data/seedshop_catalog.json
     - game_assets/runtime/data/growshop_equipment_mapping.json

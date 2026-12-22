@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Build a self-contained, cozy-comic modular humanoid GLB with Blender 4.x."""
+import json, math, os, sys
+from pathlib import Path
+import bpy
+from mathutils import Vector
+
+ROOT = Path(__file__).resolve().parents[2]
+SPEC_PATH = ROOT / "tools/character_factory/wardrobe_spec.json"
+GLB_PATH = ROOT / "game_assets/runtime/characters/modular_humanoid_v1.glb"
+CATALOG_PATH = ROOT / "game_assets/runtime/data/character_wardrobe_catalog.json"
+
+def clear_scene():
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.object.delete(use_global=False)
+    for datablocks in (bpy.data.meshes, bpy.data.curves, bpy.data.materials, bpy.data.actions, bpy.data.armatures):
+        for block in list(datablocks):
+            if block.users == 0:
+                datablocks.remove(block)
+
+def material(name, color):
+    mat = bpy.data.materials.new(name)
+    mat.diffuse_color = (*color, 1.0)
+    mat.use_nodes = True
+    bs = mat.node_tree.nodes.get("Principled BSDF")
+    bs.inputs["Base Color"].default_value = (*color, 1.0)
+    bs.inputs["Roughness"].default_value = 1.0
+    bs.inputs["Metallic"].default_value = 0.0
+    return mat
+
+def make_rig(spec):
+    data = bpy.data.armatures.new("GrowCrafter_Humanoid_Rig")
+    rig = bpy.data.objects.new("GrowCrafter_Humanoid_Rig", data)
+    bpy.context.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active = rig
+    rig.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bones = {}
+    definitions = {
+      "Root":((0,0,0),(0,0,.12),None),
+      "Hips":((0,0,.88),(0,0,1.08),"Root"),
+      "Spine":((0,0,1.08),(0,0,1.34),"Hips"),
+      "Chest":((0,0,1.34),(0,0,1.58),"Spine"),
+      "Neck":((0,0,1.58),(0,0,1.68),"Chest"),
+      "Head":((0,0,1.68),(0,0,2.02),"Neck"),
+      "LeftShoulder":((-.18,0,1.53),(-.32,0,1.48),"Chest"),
+      "LeftArm":((-.32,0,1.48),(-.40,0,1.22),"LeftShoulder"),
+      "LeftForearm":((-.40,0,1.22),(-.43,0,.99),"LeftArm"),
+      "RightShoulder":((.18,0,1.53),(.32,0,1.48),"Chest"),
+      "RightArm":((.32,0,1.48),(.40,0,1.22),"RightShoulder"),
+      "RightForearm":((.40,0,1.22),(.43,0,.99),"RightArm"),
+      "LeftLeg":((-.12,0,.91),(-.14,0,.38),"Hips"),
+      "LeftFoot":((-.14,0,.38),(-.14,-.20,.12),"LeftLeg"),
+      "RightLeg":((.12,0,.91),(.14,0,.38),"Hips"),
+      "RightFoot":((.14,0,.38),(.14,-.20,.12),"RightLeg")
+    }
+    for name,(head,tail,parent) in definitions.items():
+        bone=data.edit_bones.new(name); bone.head=head; bone.tail=tail
+        if parent: bone.parent=data.edit_bones[parent]
+        bones[name]=bone
+    bpy.ops.object.mode_set(mode="OBJECT")
+    rig.select_set(False)
+    return rig
+
+def add_sphere(parts, loc, scale, mat, segments=16, rings=12):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, radius=1, location=loc)
+    ob=bpy.context.object; ob.name="part"; ob.scale=scale
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    ob.data.materials.append(mat); parts.append(ob)
+
+def add_cube(parts, loc, scale, mat, bevel=.07):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+    ob=bpy.context.object; ob.name="part"; ob.dimensions=scale
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    if bevel:
+        mod=ob.modifiers.new("Soft rounded comic edges","BEVEL"); mod.width=bevel; mod.segments=3
+        ob.modifiers.new("Weighted corner normals","WEIGHTED_NORMAL")
+        bpy.context.view_layer.objects.active=ob; bpy.ops.object.modifier_apply(modifier=mod.name)
+    ob.data.materials.append(mat); parts.append(ob)
+
+def add_cylinder(parts, loc, radius, depth, mat, rotation=(0,0,0)):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=radius, depth=depth, location=loc, rotation=rotation)
+    ob=bpy.context.object; ob.name="part"; ob.data.materials.append(mat); parts.append(ob)
+
+def join_parts(parts, name, rig, bone_name, default=False, slot=None, item_id=None):
+    if not parts: return None
+    bpy.ops.object.select_all(action="DESELECT")
+    for ob in parts: ob.select_set(True)
+    bpy.context.view_layer.objects.active=parts[0]
+    bpy.ops.object.join()
+    ob=parts[0]; ob.name=name; ob.data.name=name+"_Mesh"
+    group=ob.vertex_groups.new(name=bone_name)
+    if len(ob.data.vertices): group.add([v.index for v in ob.data.vertices],1.0,"REPLACE")
+    mod=ob.modifiers.new("Humanoid skin weights","ARMATURE"); mod.object=rig
+    ob.parent=rig
+    ob["default"]=bool(default)
+    if slot: ob["wardrobeSlot"]=slot
+    if item_id: ob["wardrobeItemId"]=item_id
+    return ob
+
+def create_body(rig, body_id, skin):
+    parts=[]
+    female=body_id=="body_female"
+    add_sphere(parts,(0,0,1.43),(.31,.19,.38),skin)
+    add_sphere(parts,(0,0,1.78),(.205,.19,.245),skin)
+    add_cylinder(parts,(0,0,1.60),.105,.18,skin)
+    # Softly shaped arms and legs, separate geometry but one replaceable body mesh.
+    for side in (-1,1):
+        add_sphere(parts,(side*.37,0,1.43),(.115,.13,.25),skin)
+        add_sphere(parts,(side*.41,-.005,1.16),(.09,.105,.23),skin)
+        add_sphere(parts,(side*.135,0,.72),(.125,.15,.37),skin)
+        add_sphere(parts,(side*.14,-.035,.25),(.13,.22,.12),skin)
+    # Face details are integrated into body mesh; eye/brow material remains comic-dark.
+    dark=material("Face_Ink",(0.12,0.085,0.07))
+    for side in (-1,1):
+        add_sphere(parts,(side*.078,-.181,1.81),(.025,.018,.035),dark,12,8)
+        add_cube(parts,(side*.078,-.179,1.865),(.075,.018,.018),dark,.008)
+    join_parts(parts,body_id,rig,"Chest",True, None, body_id)
+
+def create_item(rig, item):
+    name=item["meshName"]; iid=item["id"]; slot=item["slot"]
+    skin_mat=material("Wardrobe_"+iid,(.48,.57,.45))
+    ink=material("Ink_"+iid,(.16,.12,.10))
+    parts=[]
+    bone="Chest"
+    if slot=="hair":
+        bone="Head"
+        if iid in ("hair_short_messy","hair_bob","hair_curls"):
+            add_sphere(parts,(0,0,1.965),(.225,.205,.15),skin_mat)
+            if iid=="hair_curls":
+                for i in range(9):
+                    a=i*math.tau/9; add_sphere(parts,(math.cos(a)*.19,math.sin(a)*.14,1.91),(.085,.085,.09),skin_mat)
+            if iid=="hair_bob":
+                for x in (-.18,.18): add_sphere(parts,(x,0,1.80),(.07,.17,.19),skin_mat)
+        elif iid=="hair_bun":
+            add_sphere(parts,(0,0,1.97),(.22,.20,.13),skin_mat); add_sphere(parts,(0,.11,2.10),(.10,.10,.10),skin_mat)
+        else:
+            add_sphere(parts,(0,0,2.00),(.235,.21,.10),skin_mat)
+            if "beanie" in iid: add_cylinder(parts,(0,0,2.04),.19,.16,skin_mat)
+            else: add_cube(parts,(0,-.17,1.98),(.32,.23,.035),skin_mat,.06)
+    elif slot=="top":
+        add_sphere(parts,(0,0,1.43),(.335,.205,.38),skin_mat)
+        for side in (-1,1): add_sphere(parts,(side*.34,0,1.43),(.13,.15,.23),skin_mat)
+        if "hoodie" in iid:
+            add_sphere(parts,(0,.12,1.68),(.19,.12,.20),skin_mat)
+        if "jacket" in iid or "flannel" in iid:
+            add_cube(parts,(0,-.205,1.43),(.035,.025,.40),ink,.01)
+        if "apron" in iid:
+            add_cube(parts,(0,-.22,1.30),(.30,.035,.43),skin_mat,.035)
+        if "hydro" in iid or "lab" in iid:
+            add_cube(parts,(0,-.22,1.45),(.16,.025,.16),ink,.015)
+    elif slot=="bottom":
+        for side in (-1,1):
+            height=.28 if "shorts" in iid else .70
+            add_sphere(parts,(side*.14,0,.80-height*.28),(.145,.17,height*.62),skin_mat)
+    elif slot=="shoes":
+        for side in (-1,1):
+            add_sphere(parts,(side*.14,-.08,.16),(.15,.26,.12),skin_mat)
+            if "boots" in iid: add_cylinder(parts,(side*.14,0,.28),.105,.22,skin_mat)
+    elif slot=="accessory":
+        bone="Chest" if "backpack" in iid or "pack" in iid or "satchel" in iid else "Head"
+        if "glasses" in iid:
+            for side in (-1,1): add_cube(parts,(side*.075,-.204,1.81),(.13,.025,.075),ink,.025)
+        else:
+            add_cube(parts,(0,.22,1.34),(.30,.14,.40),skin_mat,.08)
+            add_sphere(parts,(.21,.04,1.12),(.08,.08,.20),skin_mat)
+    elif slot=="chestBadge":
+        add_cylinder(parts,(.22,-.23,1.51),.065,.025,skin_mat,(math.pi/2,0,0))
+    elif slot=="shirtPrint":
+        add_sphere(parts,(0,-.215,1.43),(.09,.025,.13),skin_mat)
+    return join_parts(parts,name,rig,bone,False,slot,iid)
+
+def make_animations(rig, names):
+    pose_data={
+      "idle":{},
+      "walk":{"LeftLeg":.32,"RightLeg":-.32,"LeftArm":-.20,"RightArm":.20},
+      "run":{"LeftLeg":.58,"RightLeg":-.58,"LeftArm":-.38,"RightArm":.38},
+      "inspect":{"RightArm":-.45,"RightForearm":-.35},
+      "wave":{"RightArm":-1.10,"RightForearm":-.65},
+      "water_plant":{"RightArm":.55,"RightForearm":.45,"Spine":.08},
+      "harvest":{"RightArm":.75,"LeftArm":-.35,"Spine":.12},
+      "celebrate":{"RightArm":-1.0,"LeftArm":1.0}
+    }
+    for name in names:
+        bpy.context.view_layer.objects.active=rig
+        bpy.ops.object.mode_set(mode="POSE")
+        for pb in rig.pose.bones:
+            pb.rotation_mode="XYZ"; pb.rotation_euler=(0,0,0)
+        bpy.context.scene.frame_start=1; bpy.context.scene.frame_end=32
+        rig.animation_data_create()
+        action=bpy.data.actions.new(name); rig.animation_data.action=action
+        for frame in (1,9,17,25,32):
+            phase=(frame-1)/31*math.tau
+            for bone,base in pose_data[name].items():
+                pb=rig.pose.bones.get(bone)
+                if pb is None: continue
+                value=base*(math.sin(phase) if name in ("walk","run","idle") else 1.0)
+                pb.rotation_euler[1]=value
+                pb.keyframe_insert(data_path="rotation_euler",frame=frame,group=bone)
+            if name=="idle":
+                pb=rig.pose.bones.get("Chest")
+                pb.location.z=.012*math.sin(phase)
+                pb.keyframe_insert(data_path="location",frame=frame,group="Chest")
+        for fc in action.fcurves:
+            for key in fc.keyframe_points: key.interpolation="BEZIER"
+        action.use_fake_user=True
+        rig.animation_data.action=None
+        track=rig.animation_data.nla_tracks.new(); track.name=name
+        strip=track.strips.new(name,1,action); strip.name=name
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+def build_catalog(spec):
+    catalog={
+      "schemaVersion":1,"style":spec["style"],"bodyTypes":spec["bodyTypes"],
+      "skinTones":spec["skinTones"],"palette":spec["palette"],
+      "slots":["hair","top","bottom","shoes","accessory","chestBadge","shirtPrint"],
+      "bones":spec["rig"]["bones"],"mounts":{"chestBadge":"chest_badge_mount","shirtPrint":"shirt_print_mount","bone":"Chest"},
+      "animations":spec["animations"],
+      "items":spec["items"],"packs":spec["packs"]
+    }
+    CATALOG_PATH.parent.mkdir(parents=True,exist_ok=True)
+    CATALOG_PATH.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
+def main():
+    spec=json.loads(SPEC_PATH.read_text(encoding="utf-8"))
+    GLB_PATH.parent.mkdir(parents=True,exist_ok=True)
+    clear_scene()
+    rig=make_rig(spec)
+    skin=material("Skin_Default",(0.76,0.55,0.40))
+    create_body(rig,"body_male",skin)
+    create_body(rig,"body_female",skin)
+    # One shared default base plus selectable wardrobe layers. The renderer
+    # chooses the body variant from the profile and filters named item meshes.
+    for item in spec["items"]: create_item(rig,item)
+    make_animations(rig,spec["animations"])
+    bpy.ops.object.select_all(action="DESELECT")
+    rig.select_set(True)
+    for ob in bpy.context.scene.objects:
+        if ob.type=="MESH": ob.select_set(True)
+    bpy.context.view_layer.objects.active=rig
+    bpy.ops.export_scene.gltf(
+      filepath=str(GLB_PATH),export_format="GLB",export_animations=True,
+      export_skins=True,export_morph=False,export_materials="EXPORT",
+      export_apply=True,export_yup=True,export_nla_strips=True,
+      export_nla_strips_merged_animation_name="GrowCrafter"
+    )
+    build_catalog(spec)
+    print("Built",GLB_PATH,"and",CATALOG_PATH)
+
+if __name__=="__main__":
+    main()

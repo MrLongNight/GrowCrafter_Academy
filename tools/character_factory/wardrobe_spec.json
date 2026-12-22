@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "style": "cozy_comic",
+  "rig": {
+    "root": "Root",
+    "bones": [
+      "Hips",
+      "Spine",
+      "Chest",
+      "Neck",
+      "Head",
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForearm",
+      "RightShoulder",
+      "RightArm",
+      "RightForearm",
+      "LeftLeg",
+      "LeftFoot",
+      "RightLeg",
+      "RightFoot"
+    ],
+    "chestMountBone": "Chest"
+  },
+  "animations": [
+    "idle",
+    "walk",
+    "run",
+    "inspect",
+    "wave",
+    "water_plant",
+    "harvest",
+    "celebrate"
+  ],
+  "bodyTypes": [
+    {
+      "id": "body_male",
+      "label": "Männlich",
+      "meshName": "body_male"
+    },
+    {
+      "id": "body_female",
+      "label": "Weiblich",
+      "meshName": "body_female"
+    }
+  ],
+  "skinTones": [
+    {
+      "id": "porcelain",
+      "label": "Porzellan",
+      "argb": "#FFF3DCCB"
+    },
+    {
+      "id": "ivory",
+      "label": "Elfenbein",
+      "argb": "#FFE8C5A4"
+    },
+    {
+      "id": "sand",
+      "label": "Sand",
+      "argb": "#FFD9A77D"
+    },
+    {
+      "id": "honey",
+      "label": "Honig",
+      "argb": "#FFC58B62"
+    },
+    {
+      "id": "umber",
+      "label": "Umbra",
+      "argb": "#FF966044"
+    },
+    {
+      "id": "espresso",
+      "label": "Espresso",
+      "argb": "#FF684331"
+    }
+  ],
+  "palette": [
+    {
+      "id": "sage",
+      "argb": "#FF789477"
+    },
+    {
+      "id": "forest",
+      "argb": "#FF42634B"
+    },
+    {
+      "id": "moss",
+      "argb": "#FF9AA66A"
+    },
+    {
+      "id": "cream",
+      "argb": "#FFF0E4C8"
+    },
+    {
+      "id": "oat",
+      "argb": "#FFD8C6A5"
+    },
+    {
+      "id": "terracotta",
+      "argb": "#FFC8795D"
+    },
+    {
+      "id": "rust",
+      "argb": "#FF9B5945"
+    },
+    {
+      "id": "sky",
+      "argb": "#FF83B5C9"
+    },
+    {
+      "id": "denim",
+      "argb": "#FF456A91"
+    },
+    {
+      "id": "navy",
+      "argb": "#FF34465E"
+    },
+    {
+      "id": "plum",
+      "argb": "#FF87677F"
+    },
+    {
+      "id": "mustard",
+      "argb": "#FFD3A64D"
+    },
+    {
+      "id": "charcoal",
+      "argb": "#FF454545"
+    },
+    {
+      "id": "chocolate",
+      "argb": "#FF604333"
+    },
+    {
+      "id": "rose",
+      "argb": "#FFD69A9A"
+    },
+    {
+      "id": "white",
+      "argb": "#FFF7F4EC"
+    },
+    {
+      "id": "black",
+      "argb": "#FF292929"
+    }
+  ],
+  "items": [
+    {
+      "id": "hair_short_messy",
+      "label": "Zerzauster Kurzhaarschnitt",
+      "slot": "hair",
+      "meshName": "hair_short_messy",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "hair_bun",
+      "label": "Dutt",
+      "slot": "hair",
+      "meshName": "hair_bun",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "hair_bob",
+      "label": "Bob",
+      "slot": "hair",
+      "meshName": "hair_bob",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "hair_curls",
+      "label": "Locken",
+      "slot": "hair",
+      "meshName": "hair_curls",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "hat_beanie",
+      "label": "Strickmütze",
+      "slot": "hair",
+      "meshName": "hair_hat_beanie",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "hat_cap",
+      "label": "Cap",
+      "slot": "hair",
+      "meshName": "hair_hat_cap",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "top_tshirt",
+      "label": "T-Shirt",
+      "slot": "top",
+      "meshName": "top_tshirt",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "top_hoodie",
+      "label": "Kapuzenpullover",
+      "slot": "top",
+      "meshName": "top_hoodie",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "top_open_jacket",
+      "label": "Offene Jacke",
+      "slot": "top",
+      "meshName": "top_open_jacket",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "top_flannel",
+      "label": "Flanellhemd",
+      "slot": "top",
+      "meshName": "top_flannel",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "top_longsleeve",
+      "label": "Langarmshirt",
+      "slot": "top",
+      "meshName": "top_longsleeve",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "top_botanist_apron",
+      "label": "Botaniker-Schürze",
+      "slot": "top",
+      "meshName": "top_botanist_apron",
+      "unlock": {
+        "type": "courseReward",
+        "requiredCourseOrSkillId": "indoor_basics"
+      }
+    },
+    {
+      "id": "top_master_grower_hoodie",
+      "label": "Master-Grower-Hoodie",
+      "slot": "top",
+      "meshName": "top_master_grower_hoodie",
+      "unlock": {
+        "type": "skillMilestone",
+        "requiredCourseOrSkillId": "T1_S3"
+      }
+    },
+    {
+      "id": "top_hydro_shirt",
+      "label": "Hydro-Labor-Shirt",
+      "slot": "top",
+      "meshName": "top_hydro_shirt",
+      "unlock": {
+        "type": "courseReward",
+        "requiredCourseOrSkillId": "T7_S1"
+      }
+    },
+    {
+      "id": "bottom_jeans",
+      "label": "Jeans",
+      "slot": "bottom",
+      "meshName": "bottom_jeans",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "bottom_cargo",
+      "label": "Cargo-Hose",
+      "slot": "bottom",
+      "meshName": "bottom_cargo",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "bottom_shorts",
+      "label": "Shorts",
+      "slot": "bottom",
+      "meshName": "bottom_shorts",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "bottom_joggers",
+      "label": "Jogginghose",
+      "slot": "bottom",
+      "meshName": "bottom_joggers",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "shoes_sneakers",
+      "label": "Sneaker",
+      "slot": "shoes",
+      "meshName": "shoes_sneakers",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "shoes_boots",
+      "label": "Stiefel",
+      "slot": "shoes",
+      "meshName": "shoes_boots",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "shoes_canvas",
+      "label": "Canvas-Schuhe",
+      "slot": "shoes",
+      "meshName": "shoes_canvas",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "acc_backpack",
+      "label": "Rucksack",
+      "slot": "accessory",
+      "meshName": "accessory_acc_backpack",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "acc_glasses",
+      "label": "Brille",
+      "slot": "accessory",
+      "meshName": "accessory_acc_glasses",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "chest_badge_mount",
+      "label": "Akademie-Abzeichenhalter",
+      "slot": "chestBadge",
+      "meshName": "chest_badge_mount",
+      "bone": "Chest",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "shirt_print_mount",
+      "label": "Shirt-Druckhalter",
+      "slot": "shirtPrint",
+      "meshName": "shirt_print_mount",
+      "bone": "Chest",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "badge_indoor_basics",
+      "label": "Indoor-Basics-Abzeichen",
+      "slot": "chestBadge",
+      "meshName": "badge_indoor_basics",
+      "bone": "Chest",
+      "unlock": {
+        "type": "courseReward",
+        "requiredCourseOrSkillId": "indoor_basics"
+      }
+    },
+    {
+      "id": "badge_hydro_mastery",
+      "label": "Hydro-Mastery-Abzeichen",
+      "slot": "chestBadge",
+      "meshName": "badge_hydro_mastery",
+      "bone": "Chest",
+      "unlock": {
+        "type": "skillMilestone",
+        "requiredCourseOrSkillId": "T7_S3"
+      }
+    },
+    {
+      "id": "print_leaf",
+      "label": "Blattmotiv",
+      "slot": "shirtPrint",
+      "meshName": "print_leaf",
+      "bone": "Chest",
+      "unlock": {
+        "type": "freeBasic"
+      }
+    },
+    {
+      "id": "top_urban_lab",
+      "label": "Urban-Lab-Jacke",
+      "slot": "top",
+      "meshName": "top_urban_lab",
+      "unlock": {
+        "type": "iapPack",
+        "iapPackId": "pack_urban_hydro_lab",
+        "displayPriceLabel": "2,99 €"
+      }
+    },
+    {
+      "id": "bottom_urban_cargo",
+      "label": "Urban-Cargo",
+      "slot": "bottom",
+      "meshName": "bottom_urban_cargo",
+      "unlock": {
+        "type": "iapPack",
+        "iapPackId": "pack_urban_hydro_lab",
+        "displayPriceLabel": "2,99 €"
+      }
+    },
+    {
+      "id": "shoes_urban_sneakers",
+      "label": "Urban-Sneaker",
+      "slot": "shoes",
+      "meshName": "shoes_urban_sneakers",
+      "unlock": {
+        "type": "iapPack",
+        "iapPackId": "pack_urban_hydro_lab",
+        "displayPriceLabel": "2,99 €"
+      }
+    },
+    {
+      "id": "accessory_urban_pack",
+      "label": "Hydro-Rucksack",
+      "slot": "accessory",
+      "meshName": "accessory_urban_pack",
+      "unlock": {
+        "type": "iapPack",
+        "iapPackId": "pack_urban_hydro_lab",
+        "displayPriceLabel": "2,99 €"
+      }
+    },
+    {
+      "id": "top_artisan_gardener",
+      "label": "Artisan-Schürzenjacke",
+      "slot": "top",
+      "meshName": "top_artisan_gardener",
+      "unlock": {
+        "type": "iapPack",
+        "iapPackId": "pack_artisan_gardener",
+        "displayPriceLabel": "3,99 €"
+      }
+    },
+    {
+      "id": "bottom_artisan_canvas",
+      "label": "Canvas-Arbeitshose",
+      "slot": "bottom",
+      "meshName": "bottom_artisan_canvas",
+      "unlock": {
+        "type": "iapPack",
+        "iapPackId": "pack_artisan_gardener",
+        "displayPriceLabel": "3,99 €"
+      }
+    },
+    {
+      "id": "shoes_artisan_boots",
+      "label": "Artisan-Stiefel",
+      "slot": "shoes",
+      "meshName": "shoes_artisan_boots",
+      "unlock": {
+        "type": "iapPack",
+        "iapPackId": "pack_artisan_gardener",
+        "displayPriceLabel": "3,99 €"
+      }
+    },
+    {
+      "id": "accessory_artisan_satchel",
+      "label": "Werkzeugtasche",
+      "slot": "accessory",
+      "meshName": "accessory_artisan_satchel",
+      "unlock": {
+        "type": "iapPack",
+        "iapPackId": "pack_artisan_gardener",
+        "displayPriceLabel": "3,99 €"
+      }
+    }
+  ],
+  "packs": [
+    {
+      "id": "pack_urban_hydro_lab",
+      "name": "Urban Hydro Lab",
+      "displayPriceLabel": "2,99 €",
+      "currency": "EUR",
+      "priceMinor": 299,
+      "items": [
+        "top_urban_lab",
+        "bottom_urban_cargo",
+        "shoes_urban_sneakers",
+        "accessory_urban_pack"
+      ]
+    },
+    {
+      "id": "pack_artisan_gardener",
+      "name": "Artisan Gardener",
+      "displayPriceLabel": "3,99 €",
+      "currency": "EUR",
+      "priceMinor": 399,
+      "items": [
+        "top_artisan_gardener",
+        "bottom_artisan_canvas",
+        "shoes_artisan_boots",
+        "accessory_artisan_satchel"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+name: Assets · Build 3D Characters
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/character_factory/**"
+      - ".github/workflows/assets-build-3d-characters.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: assets-build-3d-characters-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Cache Blender 4.2
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/blender-4.2.0
+          key: blender-4.2.0-linux-x64
+
+      - name: Install Blender 4.2 headless
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.cache"
+          curl -fL --retry 3 https://download.blender.org/release/Blender4.2/blender-4.2.0-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          mkdir -p "$HOME/.cache/blender-4.2.0"
+          tar -xJf /tmp/blender.tar.xz --strip-components=1 -C "$HOME/.cache/blender-4.2.0"
+          rm /tmp/blender.tar.xz
+
+      - name: Verify Blender runtime
+        run: "$HOME/.cache/blender-4.2.0/blender" --background --version
+
+      - name: Generate modular character GLB and wardrobe catalog
+        run: |
+          "$HOME/.cache/blender-4.2.0/blender" --background --python tools/character_factory/build_modular_glb.py
+
+      - name: Validate GLB and wardrobe catalog
+        run: python3 tools/character_factory/validate_character_build.py
+
+      - name: Commit generated assets to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add game_assets/runtime/characters/modular_humanoid_v1.glb game_assets/runtime/data/character_wardrobe_catalog.json
+          if git diff --cached --quiet; then
+            echo "Generated character assets are already up to date."
+            exit 0
+          fi
+          git commit -m "build: regenerate modular 3D character assets"
+          git push origin HEAD:main
