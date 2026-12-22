@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
-import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart' show PlayerControlMode;
 import 'package:growcrafter_academy/core/state/game_state_models.dart';
+import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart' show PlayerControlMode;
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
@@ -64,6 +64,12 @@ class SettingsScreen extends StatelessWidget {
 
   /// Persists a changed reminder interval in hours.
   final ValueChanged<int>? onReminderIntervalHoursChanged;
+
+  /// Currently selected player movement mode.
+  final PlayerControlMode playerControlMode;
+
+  /// Persists a changed player movement mode.
+  final ValueChanged<PlayerControlMode>? onPlayerControlModeChanged;
 
   /// Selected system/light/dark app appearance.
   final AppThemePreference themePreference;
