@@ -1,3 +1,4 @@
+// dart format off
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -370,3 +371,4 @@ class PlayerControlModeNotifier extends Notifier<PlayerControlMode> {
     session.scheduleSave();
   }
 }
+// dart format on
