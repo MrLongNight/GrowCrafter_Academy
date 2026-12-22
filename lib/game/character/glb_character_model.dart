@@ -11,6 +11,10 @@ class GlbCharacterPrimitive {
     required this.indices,
     required this.outlineIndices,
     required this.isDefault,
+    required this.nodeIndex,
+    required this.skinIndex,
+    required this.jointIndices,
+    required this.jointWeights,
     this.materialName,
   });
 
@@ -19,6 +23,10 @@ class GlbCharacterPrimitive {
   final List<int> indices;
   final List<int> outlineIndices;
   final bool isDefault;
+  final int nodeIndex;
+  final int? skinIndex;
+  final List<List<int>> jointIndices;
+  final List<List<double>> jointWeights;
   final String? materialName;
 
   /// Wardrobe layer inferred from the authored mesh name.
@@ -72,6 +80,9 @@ class GlbCharacterModel {
   const GlbCharacterModel({
     required this.primitives,
     required this.animationNames,
+    required this.nodes,
+    required this.skins,
+    required this.parents,
   });
 
   static const String assetPath =
@@ -79,8 +90,12 @@ class GlbCharacterModel {
 
   final List<GlbCharacterPrimitive> primitives;
   final Set<String> animationNames;
+  final List<_GlbNodeData> nodes;
+  final List<_GlbSkinData> skins;
+  final List<int> parents;
 
   bool get isModular => primitives.length > 1;
+  bool get hasSkin => skins.isNotEmpty;
 
   static Future<GlbCharacterModel> load({AssetBundle? bundle}) async {
     final data = await (bundle ?? rootBundle).load(assetPath);
@@ -135,9 +150,42 @@ class GlbCharacterModel {
     final materials = _asList(document['materials']);
     final nodeDefaults = <int, bool>{};
     final nodes = _asList(document['nodes']);
-    for (final nodeValue in nodes) {
-      final node = _asMap(nodeValue);
+    final parents = List<int>.filled(nodes.length, -1);
+    final nodeData = <_GlbNodeData>[];
+    for (var nodeIndex = 0; nodeIndex < nodes.length; nodeIndex++) {
+      final node = _asMap(nodes[nodeIndex]);
+      final translation = _numberList(node['translation'], const [0, 0, 0]);
+      final rotation = _numberList(node['rotation'], const [0, 0, 0, 1]);
+      final scale = _numberList(node['scale'], const [1, 1, 1]);
+      nodeData.add(_GlbNodeData(
+        name: node['name'] is String ? node['name']! as String : '',
+        translation: translation,
+        rotation: rotation,
+        scale: scale,
+      ));
+      for (final child in _asList(node['children'])) {
+        if (child is int && child >= 0 && child < nodes.length) {
+          parents[child] = nodeIndex;
+        }
+      }
+    }
+    final skins = <_GlbSkinData>[];
+    for (final skinValue in _asList(document['skins'])) {
+      final skin = _asMap(skinValue);
+      final joints = _asList(skin['joints']).whereType<int>().toList();
+      final inverseIndex = skin['inverseBindMatrices'];
+      final inverseBind = inverseIndex is int &&
+              inverseIndex >= 0 &&
+              inverseIndex < accessors.length
+          ? _readVectors(_asMap(accessors[inverseIndex]), 16, views, binary)
+          : <List<double>>[];
+      skins.add(_GlbSkinData(joints, inverseBind));
+    }
+    final meshNodes = <int, int>{};
+    for (var nodeIndex = 0; nodeIndex < nodes.length; nodeIndex++) {
+      final node = _asMap(nodes[nodeIndex]);
       final meshIndex = node['mesh'];
+      if (meshIndex is int) meshNodes[meshIndex] = nodeIndex;
       if (meshIndex is int) {
         final extras = _asMap(node['extras']);
         nodeDefaults[meshIndex] = extras['default'] == true;
@@ -145,8 +193,13 @@ class GlbCharacterModel {
     }
     final primitives = <GlbCharacterPrimitive>[];
 
-    for (final meshValue in meshes) {
+    for (var meshIndex = 0; meshIndex < meshes.length; meshIndex++) {
+      final meshValue = meshes[meshIndex];
       final mesh = _asMap(meshValue);
+      final nodeIndex = meshNodes[meshIndex] ?? -1;
+      final node = nodeIndex >= 0 ? _asMap(nodes[nodeIndex]) : const <String, Object?>{};
+      final skinValue = node['skin'];
+      final skinIndex = skinValue is int ? skinValue : null;
       final meshName = mesh['name'] is String
           ? mesh['name']! as String
           : 'unnamed_mesh';
@@ -177,6 +230,14 @@ class GlbCharacterModel {
                 rawIndices < accessors.length
             ? _readIndices(_asMap(accessors[rawIndices]), views, binary)
             : List<int>.generate(positions.length, (index) => index);
+        final jointsIndex = _asMap(primitive['attributes'])['JOINTS_0'];
+        final weightsIndex = _asMap(primitive['attributes'])['WEIGHTS_0'];
+        final jointIndices = jointsIndex is int && jointsIndex >= 0 && jointsIndex < accessors.length
+            ? _readJoints(_asMap(accessors[jointsIndex]), views, binary)
+            : const <List<int>>[];
+        final jointWeights = weightsIndex is int && weightsIndex >= 0 && weightsIndex < accessors.length
+            ? _readWeights(_asMap(accessors[weightsIndex]), views, binary)
+            : const <List<double>>[];
         if (indices.length < 3) continue;
 
         String? materialName;
@@ -198,7 +259,11 @@ class GlbCharacterModel {
             positions: List.unmodifiable(positions),
             indices: List.unmodifiable(indices),
             outlineIndices: List.unmodifiable(_boundaryEdges(indices)),
-            isDefault: extras['default'] == true || nodeDefaults[meshes.indexOf(meshValue)] == true,
+            isDefault: extras['default'] == true || nodeDefaults[meshIndex] == true,
+            nodeIndex: nodeIndex,
+            skinIndex: skinIndex,
+            jointIndices: List.unmodifiable(jointIndices),
+            jointWeights: List.unmodifiable(jointWeights),
             materialName: materialName,
           ),
         );
@@ -216,8 +281,161 @@ class GlbCharacterModel {
     return GlbCharacterModel(
       primitives: List.unmodifiable(primitives),
       animationNames: Set.unmodifiable(animationNames),
+      nodes: List.unmodifiable(nodeData),
+      skins: List.unmodifiable(skins),
+      parents: List.unmodifiable(parents),
     );
   }
+
+  /// Applies the GLB skin and a named procedural action to mesh vertices.
+  List<GlbPosition> posePositions(
+    GlbCharacterPrimitive primitive,
+    String action,
+    double phase,
+  ) {
+    final skinIndex = primitive.skinIndex;
+    if (skinIndex == null || skinIndex < 0 || skinIndex >= skins.length ||
+        primitive.jointIndices.length != primitive.positions.length ||
+        primitive.jointWeights.length != primitive.positions.length) {
+      return primitive.positions;
+    }
+    final skin = skins[skinIndex];
+    final localRotations = <List<double>>[
+      for (final node in nodes) List<double>.of(node.rotation),
+    ];
+    final safePhase = phase.isFinite ? phase : 0.0;
+    for (var index = 0; index < nodes.length; index++) {
+      final name = nodes[index].name.toLowerCase();
+      final angle = _actionBoneAngle(name, action, safePhase);
+      if (angle != 0) {
+        localRotations[index] = _multiplyQuaternion(
+          localRotations[index],
+          [0, math.sin(angle / 2), 0, math.cos(angle / 2)],
+        );
+      }
+    }
+    final globals = List<List<double>?>.filled(nodes.length, null);
+    List<double> globalMatrix(int index) {
+      final cached = globals[index];
+      if (cached != null) return cached;
+      final node = nodes[index];
+      final local = _composeMatrix(
+        node.translation,
+        localRotations[index],
+        node.scale,
+      );
+      final parent = parents[index];
+      final result = parent >= 0
+          ? _multiplyMatrix(globalMatrix(parent), local)
+          : local;
+      globals[index] = result;
+      return result;
+    }
+    for (var index = 0; index < nodes.length; index++) {
+      globalMatrix(index);
+    }
+    final jointMatrices = <List<double>>[];
+    for (var index = 0; index < skin.joints.length; index++) {
+      final joint = skin.joints[index];
+      if (joint < 0 || joint >= globals.length) {
+        jointMatrices.add(_identityMatrix());
+      } else {
+        final inverseBind = index < skin.inverseBindMatrices.length
+            ? skin.inverseBindMatrices[index]
+            : _identityMatrix();
+        jointMatrices.add(_multiplyMatrix(globals[joint]!, inverseBind));
+      }
+    }
+    final posed = <GlbPosition>[];
+    for (var vertex = 0; vertex < primitive.positions.length; vertex++) {
+      final point = primitive.positions[vertex];
+      final joints = primitive.jointIndices[vertex];
+      final weights = primitive.jointWeights[vertex];
+      var x = 0.0, y = 0.0, z = 0.0, total = 0.0;
+      for (var influence = 0; influence < joints.length && influence < weights.length; influence++) {
+        final joint = joints[influence], weight = weights[influence];
+        if (joint < 0 || joint >= jointMatrices.length || weight <= 0) continue;
+        final transformed = _transformMatrixPoint(jointMatrices[joint], point);
+        x += transformed.x * weight;
+        y += transformed.y * weight;
+        z += transformed.z * weight;
+        total += weight;
+      }
+      posed.add(total <= 0 ? point : GlbPosition(x / total, y / total, z / total));
+    }
+    return posed;
+  }
+
+  static double _actionBoneAngle(String bone, String action, double phase) {
+    final left = bone.contains('left');
+    final arm = bone.contains('arm') || bone.contains('shoulder');
+    final leg = bone.contains('leg') || bone.contains('foot');
+    final cycle = math.sin(phase * math.pi * 2);
+    if (action == 'walk' || action == 'run') {
+      final stride = action == 'run' ? 0.58 : 0.32;
+      final swing = action == 'run' ? 0.38 : 0.20;
+      if (leg) return cycle * stride * (left ? 1 : -1);
+      if (arm) return cycle * swing * (left ? -1 : 1);
+    }
+    if (action == 'wave' && bone.contains('rightarm')) return -1.05 + cycle * 0.18;
+    if (action == 'wave' && bone.contains('rightforearm')) return -0.55 + cycle * 0.32;
+    if (action == 'inspect' && bone.contains('rightarm')) return -0.42;
+    if (action == 'inspect' && bone.contains('rightforearm')) return -0.32;
+    if (action == 'water_plant' && bone.contains('rightarm')) return 0.50 + cycle * 0.08;
+    if (action == 'water_plant' && bone.contains('rightforearm')) return 0.40 + cycle * 0.12;
+    if (action == 'harvest' && bone.contains('rightarm')) return 0.72 + cycle * 0.08;
+    if (action == 'harvest' && bone.contains('leftarm')) return -0.30;
+    if (action == 'celebrate' && arm) return left ? 0.95 : -0.95;
+    return 0;
+  }
+
+class _GlbNodeData {
+  const _GlbNodeData({required this.name, required this.translation, required this.rotation, required this.scale});
+  final String name;
+  final List<double> translation;
+  final List<double> rotation;
+  final List<double> scale;
+}
+
+class _GlbSkinData {
+  const _GlbSkinData(this.joints, this.inverseBindMatrices);
+  final List<int> joints;
+  final List<List<double>> inverseBindMatrices;
+}
+
+List<double> _identityMatrix() => [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
+
+List<double> _composeMatrix(List<double> t, List<double> q, List<double> s) {
+  final x=q[0], y=q[1], z=q[2], w=q[3];
+  final xx=x*x, yy=y*y, zz=z*z, xy=x*y, xz=x*z, yz=y*z, wx=w*x, wy=w*y, wz=w*z;
+  return [
+    (1-2*(yy+zz))*s[0], (2*(xy+wz))*s[0], (2*(xz-wy))*s[0], 0,
+    (2*(xy-wz))*s[1], (1-2*(xx+zz))*s[1], (2*(yz+wx))*s[1], 0,
+    (2*(xz+wy))*s[2], (2*(yz-wx))*s[2], (1-2*(xx+yy))*s[2], 0,
+    t[0],t[1],t[2],1,
+  ];
+}
+
+List<double> _multiplyMatrix(List<double> a, List<double> b) {
+  final result=List<double>.filled(16,0);
+  for(var c=0;c<4;c++){for(var r=0;r<4;r++){for(var k=0;k<4;k++){result[c*4+r]+=a[k*4+r]*b[c*4+k];}}}
+  return result;
+}
+
+List<double> _multiplyQuaternion(List<double> a, List<double> b) => [
+  a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],
+  a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],
+  a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],
+  a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2],
+];
+
+GlbPosition _transformMatrixPoint(List<double> m, GlbPosition p) {
+  final x=m[0]*p.x+m[4]*p.y+m[8]*p.z+m[12];
+  final y=m[1]*p.x+m[5]*p.y+m[9]*p.z+m[13];
+  final z=m[2]*p.x+m[6]*p.y+m[10]*p.z+m[14];
+  final w=m[3]*p.x+m[7]*p.y+m[11]*p.z+m[15];
+  return w==0 || w==1 ? GlbPosition(x,y,z) : GlbPosition(x/w,y/w,z/w);
+}
 
   static List<int> _boundaryEdges(List<int> indices) {
     final counts = <(int, int), int>{};
@@ -324,6 +542,46 @@ class GlbCharacterModel {
         _ => data.getUint32(position, Endian.little),
       };
     }, growable: false);
+  }
+
+  static List<double> _numberList(Object? value, List<double> fallback) =>
+      value is List ? value.map((item) => (item as num).toDouble()).toList() : List<double>.of(fallback);
+
+  static List<List<int>> _readJoints(Map<String, Object?> accessor, List<Object?> views, Uint8List binary) {
+    final type = accessor['componentType'];
+    if (type != 5121 && type != 5123) return const [];
+    return _readUnsignedVectors(accessor, 4, views, binary)
+        .map((row) => row.map((value) => value.toInt()).toList()).toList();
+  }
+
+  static List<List<double>> _readWeights(Map<String, Object?> accessor, List<Object?> views, Uint8List binary) {
+    if (accessor['componentType'] == 5126) return _readVectors(accessor, 4, views, binary);
+    final type = accessor['componentType'];
+    final maximum = type == 5121 ? 255.0 : type == 5123 ? 65535.0 : 0.0;
+    if (maximum == 0) return const [];
+    return _readUnsignedVectors(accessor, 4, views, binary)
+        .map((row) => row.map((value) => value / maximum).toList()).toList();
+  }
+
+  static List<List<double>> _readUnsignedVectors(Map<String, Object?> accessor, int components, List<Object?> views, Uint8List binary) {
+    final type = accessor['componentType'];
+    final bytes = type == 5121 ? 1 : type == 5123 ? 2 : 0;
+    final count = accessor['count'], viewIndex = accessor['bufferView'];
+    if (bytes == 0 || count is! int || viewIndex is! int || viewIndex < 0 || viewIndex >= views.length) return const [];
+    final view = _asMap(views[viewIndex]);
+    final start = _asInt(view['byteOffset'], 0) + _asInt(accessor['byteOffset'], 0);
+    final stride = _asInt(view['byteStride'], components * bytes);
+    final data = ByteData.view(binary.buffer, binary.offsetInBytes, binary.lengthInBytes);
+    final result = <List<double>>[];
+    for (var row = 0; row < count; row++) {
+      final offset = start + row * stride;
+      if (offset < 0 || offset + components * bytes > binary.length) return const [];
+      result.add(List<double>.generate(components, (column) {
+        final position = offset + column * bytes;
+        return type == 5121 ? data.getUint8(position).toDouble() : data.getUint16(position, Endian.little).toDouble();
+      }));
+    }
+    return result;
   }
 
   static Map<String, Object?> _asMap(Object? value) =>

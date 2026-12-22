@@ -14,6 +14,13 @@ void main() {
     test('loads the starter mesh and its named action clips', () async {
       final model = await GlbCharacterModel.load();
       expect(model.primitives, isNotEmpty);
+      expect(model.hasSkin, isTrue);
+      final skinnedBody = model.primitives.firstWhere(
+        (primitive) => primitive.name == 'body_male' && primitive.skinIndex != null,
+      );
+      final restPose = model.posePositions(skinnedBody, 'idle', 0);
+      final walkingPose = model.posePositions(skinnedBody, 'walk', 0.25);
+      expect(walkingPose, isNot(equals(restPose)));
       expect(
         model.animationNames,
         containsAll([
@@ -23,6 +30,7 @@ void main() {
           'inspect',
           'wave',
           'water_plant',
+          'harvest',
           'celebrate',
         ]),
       );

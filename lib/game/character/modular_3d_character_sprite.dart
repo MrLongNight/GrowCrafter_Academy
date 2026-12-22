@@ -365,10 +365,7 @@ class _HumanoidPainter extends CustomPainter {
     final cosine = math.cos(yaw * math.pi / 180);
     final sine = math.sin(yaw * math.pi / 180);
     for (final primitive in primitives) {
-      final posed = <GlbPosition>[
-        for (final position in primitive.positions)
-          _posePosition(primitive.name, position),
-      ];
+      final posed = loadedModel.posePositions(primitive, action, phase);
       final projected = <GlbPosition>[
         for (final position in posed)
           GlbPosition(
@@ -617,44 +614,6 @@ class _HumanoidPainter extends CustomPainter {
         ink,
       );
     }
-  }
-
-  GlbPosition _posePosition(String meshName, GlbPosition point) {
-    final name = meshName.toLowerCase();
-    final left = name.contains('left');
-    final arm = name.contains('_arm');
-    final leg = name.contains('_leg');
-    if (!arm && !leg) return point;
-
-    var angle = 0.0;
-    final pivotX = arm ? (left ? -0.24 : 0.24) : (left ? -0.12 : 0.12);
-    final pivotY = arm ? 0.45 : -0.05;
-    if (leg && (action == 'walk' || action == 'run')) {
-      final stride = action == 'run' ? 0.48 : 0.28;
-      angle = math.sin(phase) * stride * (left ? 1 : -1);
-    } else if (arm && (action == 'walk' || action == 'run')) {
-      final swing = action == 'run' ? 0.32 : 0.18;
-      angle = math.sin(phase) * swing * (left ? -1 : 1);
-    } else if (arm && action == 'wave' && !left) {
-      angle = -1.15;
-    } else if (arm && action == 'celebrate') {
-      angle = left ? 0.9 : -0.9;
-    } else if (arm && action == 'inspect' && !left) {
-      angle = -0.38;
-    } else if (arm && action == 'water_plant' && !left) {
-      angle = 0.48;
-    }
-    if (angle == 0) return point;
-
-    final dx = point.x - pivotX;
-    final dy = point.y - pivotY;
-    final cosine = math.cos(angle);
-    final sine = math.sin(angle);
-    return GlbPosition(
-      pivotX + dx * cosine - dy * sine,
-      pivotY + dx * sine + dy * cosine,
-      point.z,
-    );
   }
 
   void _shape(Canvas canvas, Path path, Color color) {
