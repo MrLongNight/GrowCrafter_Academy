@@ -810,8 +810,13 @@ void main() {
         hasLength(2),
       );
 
-      List<scene_layout.SceneLayoutPlacement> placementsFor(int seed) => layout
-          .selectPlacements(registry: registry, seed: seed, demoTentOpen: true);
+      List<scene_layout.SceneLayoutPlacement> placementsFor(int seed) {
+        return layout.selectPlacements(
+          registry: registry,
+          seed: seed,
+          demoTentOpen: true,
+        );
+      }
 
       List<scene_layout.SceneLayoutPlacement> customersFor(
         List<scene_layout.SceneLayoutPlacement> placements,
