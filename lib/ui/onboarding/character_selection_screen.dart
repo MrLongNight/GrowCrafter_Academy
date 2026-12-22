@@ -49,7 +49,12 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
   @override
   void initState() {
     super.initState();
-    _appearance = CharacterAppearanceProfile.fromJson(widget.initialAppearance);
+    final rawModular = widget.initialAppearance['modular'];
+    _appearance = rawModular is Map
+        ? CharacterAppearanceProfile.fromJson(
+            Map<String, Object?>.from(rawModular),
+          )
+        : CharacterAppearanceProfile.fromJson(widget.initialAppearance);
   }
 
   Map<String, Object?> get initialAppearance => widget.initialAppearance;
@@ -439,7 +444,7 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
               key: const Key('character-selection-continue'),
               onPressed: () => onComplete({
                 ...initialAppearance,
-                if (_appearanceChanged) ..._appearance.toJson(),
+                if (_appearanceChanged) 'modular': _appearance.toJson(),
                 'characterId': C01CharacterSprite.characterId,
               }),
               child: Row(
