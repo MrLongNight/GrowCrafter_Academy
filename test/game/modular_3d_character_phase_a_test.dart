@@ -1,9 +1,39 @@
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
+import 'package:growcrafter_academy/game/character/glb_character_model.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('Bundled modular character GLB', () {
+    test('loads the starter mesh and its named action clips', () async {
+      final model = await GlbCharacterModel.load();
+      expect(model.primitives, isNotEmpty);
+      expect(
+        model.animationNames,
+        containsAll([
+          'idle',
+          'walk',
+          'run',
+          'inspect',
+          'wave',
+          'water_plant',
+          'celebrate',
+        ]),
+      );
+    });
+
+    test('rejects malformed GLB data so the painter can use its fallback', () {
+      expect(
+        () => GlbCharacterModel.parse(Uint8List(12)),
+        throwsA(isA<FormatException>()),
+      );
+    });
+  });
   group('Character control and animation contract', () {
     test('supports all configured movement modes', () {
       expect(PlayerControlMode.values, hasLength(3));
