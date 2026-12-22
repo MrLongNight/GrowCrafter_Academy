@@ -69,7 +69,10 @@ def main():
     views=doc.get("bufferViews",[]); accessors=doc.get("accessors",[])
     for mesh in doc.get("meshes",[]):
         for primitive in mesh.get("primitives",[]):
-            ai=primitive.get("attributes",{}).get("POSITION")
+            attributes=primitive.get("attributes",{})
+            if "JOINTS_0" not in attributes or "WEIGHTS_0" not in attributes:
+                errors.append("Mesh-Primitiv ohne JOINTS_0/WEIGHTS_0 Bone-Weights: "+str(mesh.get("name")))
+            ai=attributes.get("POSITION")
             if ai is None or ai>=len(accessors): errors.append("Mesh ohne gültigen POSITION-Accessor: "+str(mesh.get("name"))); continue
             accessor=accessors[ai]; vi=accessor.get("bufferView")
             if vi is None or vi>=len(views): errors.append("Ungültiger POSITION-bufferView: "+str(mesh.get("name"))); continue

@@ -207,7 +207,7 @@ def create_item(rig, item):
     return join_parts(parts,name,rig,bone,False,slot,iid)
 
 def import_optional_cc0_sources(rig):
-    """Import optional CC0 GLBs as normalized supplemental meshes."""
+    """Import, scale-normalize, material-normalize and rig optional CC0 GLBs."""
     source_dir = ROOT / "tools/character_factory/cc0_sources"
     if not source_dir.is_dir():
         print("No optional CC0 source directory; using procedural cozy-comic assets.")
@@ -217,28 +217,66 @@ def import_optional_cc0_sources(rig):
         try:
             bpy.ops.import_scene.gltf(filepath=str(source))
             imported = [obj for obj in bpy.context.scene.objects if obj not in before]
+            meshes = [obj for obj in imported if obj.type == "MESH"]
+            if not meshes:
+                raise RuntimeError("GLB contains no mesh objects")
+            world_matrices = {obj: obj.matrix_world.copy() for obj in meshes}
+            world_points = [
+                world_matrices[obj] @ vertex.co
+                for obj in meshes for vertex in obj.data.vertices
+            ]
+            min_x=min(point.x for point in world_points)
+            max_x=max(point.x for point in world_points)
+            min_y=min(point.y for point in world_points)
+            max_y=max(point.y for point in world_points)
+            min_z=min(point.z for point in world_points)
+            max_z=max(point.z for point in world_points)
+            height=max_z-min_z
+            if height <= 1e-5:
+                raise RuntimeError("source mesh has zero height")
+            scale_factor=1.95/height
+            center_x=(min_x+max_x)/2
+            center_y=(min_y+max_y)/2
+            for obj in meshes:
+                matrix=world_matrices[obj]
+                for vertex in obj.data.vertices:
+                    world=matrix @ vertex.co
+                    vertex.co=Vector(((world.x-center_x)*scale_factor,
+                                      (world.y-center_y)*scale_factor,
+                                      (world.z-min_z)*scale_factor))
+                obj.parent=None
+                obj.location=(0,0,0)
+                obj.rotation_euler=(0,0,0)
+                obj.scale=(1,1,1)
+                obj.name="cc0_"+source.stem+"_"+obj.name
+                obj.data.name=obj.name
+                for mat in obj.data.materials:
+                    if mat and mat.use_nodes:
+                        shader=mat.node_tree.nodes.get("Principled BSDF")
+                        if shader:
+                            shader.inputs["Roughness"].default_value=1.0
+                            shader.inputs["Metallic"].default_value=0.0
+                lower=obj.name.lower()
+                bone=("Head" if any(token in lower for token in ("head","hair","face"))
+                      else "LeftArm" if "left_arm" in lower or "arm_l" in lower
+                      else "RightArm" if "right_arm" in lower or "arm_r" in lower
+                      else "LeftLeg" if "left_leg" in lower or "leg_l" in lower
+                      else "RightLeg" if "right_leg" in lower or "leg_r" in lower
+                      else "Chest")
+                group=obj.vertex_groups.new(name=bone)
+                if len(obj.data.vertices):
+                    group.add([v.index for v in obj.data.vertices],1.0,"REPLACE")
+                modifier=obj.modifiers.new("GrowCrafter CC0 rig binding","ARMATURE")
+                modifier.object=rig
+                obj.parent=rig
             for obj in imported:
-                if obj.type == "ARMATURE":
-                    bpy.data.objects.remove(obj, do_unlink=True)
-                elif obj.type == "MESH":
-                    obj.name = "cc0_" + source.stem + "_" + obj.name
-                    for mat in obj.data.materials:
-                        if mat and mat.use_nodes:
-                            shader = mat.node_tree.nodes.get("Principled BSDF")
-                            if shader:
-                                shader.inputs["Roughness"].default_value = 1.0
-                                shader.inputs["Metallic"].default_value = 0.0
-                    group = obj.vertex_groups.get("Chest") or obj.vertex_groups.new(name="Chest")
-                    if len(obj.data.vertices):
-                        group.add([v.index for v in obj.data.vertices], 1.0, "REPLACE")
-                    modifier = obj.modifiers.new("GrowCrafter CC0 rig binding", "ARMATURE")
-                    modifier.object = rig
-                    obj.parent = rig
-            print("Imported optional CC0 source:", source.name)
+                if obj.type=="ARMATURE":
+                    bpy.data.objects.remove(obj,do_unlink=True)
+            print("Imported and normalized optional CC0 source:",source.name)
         except Exception as exc:
-            print("WARNING: optional CC0 source skipped:", source.name, exc)
+            print("WARNING: optional CC0 source skipped:",source.name,exc)
             for obj in [item for item in bpy.context.scene.objects if item not in before]:
-                bpy.data.objects.remove(obj, do_unlink=True)
+                bpy.data.objects.remove(obj,do_unlink=True)
 
 def make_animations(rig, names):
     pose_data={
