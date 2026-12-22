@@ -7,12 +7,12 @@ ohne Server, Account oder Tracking im MVP.
 ## Dokumente
 
 - [Arbeitsanweisungen](agents.md)
-- [Anforderungen](docs/ANFORDERUNGEN.md)
-- [Compliance](docs/COMPLIANCE.md)
-- [Asset-Vorgaben](docs/ASSETS.md)
-- [MVP-Plan](docs/MVP-Implementierungsplan.md)
-- [Feature-Roadmap](docs/Features-Implementierungsplan.md)
-- [Entscheidungen](docs/DECISIONS.md)
+- [Anforderungen](docs/product/ANFORDERUNGEN.md)
+- [Compliance](docs/legal/COMPLIANCE.md)
+- [Asset-Vorgaben](docs/assets/ASSETS.md)
+- [MVP-Plan](docs/implementation/MVP-Implementierungsplan.md)
+- [Feature-Roadmap](docs/implementation/Features-Implementierungsplan.md)
+- [Entscheidungen](docs/architecture/DECISIONS.md)
 
 ## Datenbestand der Academy
 
