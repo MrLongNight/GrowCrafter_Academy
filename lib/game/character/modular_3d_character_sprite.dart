@@ -328,12 +328,12 @@ class _HumanoidPainter extends CustomPainter {
         );
       }
     }
-    final minX = rotated.map((point) => point.x).reduce(math.min);
-    final maxX = rotated.map((point) => point.x).reduce(math.max);
-    final minY = rotated.map((point) => point.y).reduce(math.min);
-    final maxY = rotated.map((point) => point.y).reduce(math.max);
-    final rangeX = math.max(maxX - minX, 0.0001);
-    final rangeY = math.max(maxY - minY, 0.0001);
+    final minX = rotated.map((point) => point.x).reduce((a, b) => a < b ? a : b);
+    final maxX = rotated.map((point) => point.x).reduce((a, b) => a > b ? a : b);
+    final minY = rotated.map((point) => point.y).reduce((a, b) => a < b ? a : b);
+    final maxY = rotated.map((point) => point.y).reduce((a, b) => a > b ? a : b);
+    final rangeX = (maxX - minX).clamp(0.0001, double.infinity).toDouble();
+    final rangeY = (maxY - minY).clamp(0.0001, double.infinity).toDouble();
     final scale = math.min(size.width / 100, size.height / 220).toDouble();
     final origin = Offset(
       (size.width - 100 * scale) / 2,
@@ -347,7 +347,6 @@ class _HumanoidPainter extends CustomPainter {
       Paint()..color = const Color(0x33000000),
     );
 
-    var offset = 0;
     for (final primitive in primitives) {
       final points = <Offset>[
         for (final point in primitive.positions)
@@ -395,7 +394,6 @@ class _HumanoidPainter extends CustomPainter {
           ..strokeWidth = 2
           ..strokeJoin = StrokeJoin.round,
       );
-      offset += primitive.positions.length;
     }
     canvas.restore();
   }
