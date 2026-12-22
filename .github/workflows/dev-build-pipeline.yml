@@ -1,0 +1,58 @@
+name: "DEV · Build Pipeline"
+
+# Single automatic entry point: QA and every required test suite gate the APK build.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'lib/**'
+      - 'assets/**'
+      - 'android/**'
+      - 'game_assets/**'
+      - 'test/**'
+      - 'tool/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'analysis_options.yaml'
+      - '.github/workflows/**'
+      - '!docs/**'
+      - '!README.md'
+      - '!CHANGELOG.md'
+      - '!agents.md'
+      - '!game_assets/README.md'
+      - '!game_assets/**/README.md'
+      - '!game_assets/**/INTEGRATION_GUIDE.md'
+      - '!game_assets/**/QA_REPORT.md'
+      - '!game_assets/**/*_summary.md'
+      - '!game_assets/_transfer_logs/**'
+      - '!game_assets/_inbox_unmapped/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Intentionally no concurrency cancellation: every pushed commit gets its own
+# complete QA -> tests -> build result instead of cancelling its predecessor.
+
+jobs:
+  qa:
+    name: QA · Format, Analyze, Coverage and Guardrails
+    uses: ./.github/workflows/dev-quality-checks.yml
+
+  asset-tests:
+    name: Test · Asset Tooling
+    uses: ./.github/workflows/dev-test-asset-tools.yml
+
+  world-scene-tests:
+    name: Test · World Scenes
+    uses: ./.github/workflows/dev-test-world-scenes.yml
+
+  android-build:
+    name: Build · Android APK
+    needs:
+      - qa
+      - asset-tests
+      - world-scene-tests
+    if: ${{ success() }}
+    uses: ./.github/workflows/dev-build-android-apk.yml

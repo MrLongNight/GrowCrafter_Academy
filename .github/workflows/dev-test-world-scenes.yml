@@ -1,23 +1,11 @@
 name: "DEV · World Scene Stage Tests"
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "lib/game/world_scene_stages.dart"
-      - "lib/ui/game/world_stage_screen.dart"
-      - "test/game/world_scene_stages_test.dart"
-      - "test/game/city_scene_backgrounds_test.dart"
-      - "test/game/world_scene_layer_composition_test.dart"
-      - ".github/workflows/dev-test-world-scenes.yml"
+  workflow_call:
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: growcrafter-world-scene-tests
-  cancel-in-progress: false
 
 jobs:
   world-scene-tests:
@@ -36,12 +24,12 @@ jobs:
       - name: Generate localizations
         run: flutter gen-l10n
       - name: Verify changed Dart formatting
-        run: dart format --output=none --set-exit-if-changed lib/game/world_scene_stages.dart lib/ui/game/world_stage_screen.dart test/game/city_scene_backgrounds_test.dart test/game/world_scene_layer_composition_test.dart
+        run: dart format --output=none --set-exit-if-changed lib/game/world_scene_stages.dart lib/ui/game/world_stage_screen.dart test/game/world_scene_stages_test.dart test/game/city_scene_backgrounds_test.dart test/game/world_scene_layer_composition_test.dart
       - name: Show formatter diff on failure
         if: failure()
         run: |
-          for file in lib/game/world_scene_stages.dart lib/ui/game/world_stage_screen.dart test/game/city_scene_backgrounds_test.dart test/game/world_scene_layer_composition_test.dart; do
+          for file in lib/game/world_scene_stages.dart lib/ui/game/world_stage_screen.dart test/game/world_scene_stages_test.dart test/game/city_scene_backgrounds_test.dart test/game/world_scene_layer_composition_test.dart; do
             diff -u "$file" <(dart format --output=show "$file") || true
           done
       - name: Run focused world scene widget tests
-        run: flutter test --no-pub test/game/city_scene_backgrounds_test.dart test/game/world_scene_layer_composition_test.dart
+        run: flutter test --no-pub test/game/world_scene_stages_test.dart test/game/city_scene_backgrounds_test.dart test/game/world_scene_layer_composition_test.dart

@@ -1,13 +1,7 @@
 name: "DEV · Asset Tool Tests"
 
 on:
-  push:
-    paths:
-      - "tool/assets/**"
-      - "game_assets/runtime/characters/C01_character-male/rig_blueprint.json"
-      - ".github/workflows/assets-process-one-scene.yml"
-      - ".github/workflows/assets-process-chroma.yml"
-      - ".github/workflows/dev-test-asset-tools.yml"
+  workflow_call:
   pull_request:
     paths:
       - "tool/assets/**"
