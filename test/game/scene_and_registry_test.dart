@@ -2,9 +2,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
-import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:growcrafter_academy/game/scene_layout_config.dart'
     as scene_layout;
+import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:growcrafter_academy/game/seedshop_scene_stage.dart';
 import 'package:material_ui/material_ui.dart';
 
