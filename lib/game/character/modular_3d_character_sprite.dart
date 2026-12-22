@@ -416,8 +416,9 @@ class _HumanoidPainter extends CustomPainter {
         'top' => Color(appearance.topColor),
         'bottom' => Color(appearance.bottomColor),
         'shoes' => Color(appearance.shoeColor),
-        'accessory' || 'chestBadge' || 'shirtPrint' =>
-          Color(appearance.accentColor),
+        'accessory' ||
+        'chestBadge' ||
+        'shirtPrint' => Color(appearance.accentColor),
         _ => Color(appearance.skinTone),
       };
       final indices = Uint16List.fromList(primitive.indices);
