@@ -248,12 +248,6 @@ final wardrobeEntitlementProvider = FutureProvider<WardrobeEntitlement>((ref) as
     await rootBundle.loadString('game_assets/runtime/data/skill_tree.json'),
   ) as Map<String, dynamic>;
 
-  final courseParts = <String, Set<String>>{};
-  final courseId = unlockMap['courseId'];
-  final rawParts = unlockMap['parts'];
-  if (courseId is String && rawParts is Map<String, dynamic>) {
-    courseParts[courseId] = rawParts.keys.whereType<String>().toSet();
-  }
   final skillIds = <String>{};
   final tracks = skillTree['tracks'];
   if (tracks is List) {
@@ -272,28 +266,6 @@ final wardrobeEntitlementProvider = FutureProvider<WardrobeEntitlement>((ref) as
     }
   }
 
-  final completedKeys = <String>{};
-  final rawLegacyKeys = game?.unlocks.courseProgress['completedPartKeys'];
-  if (rawLegacyKeys is List) {
-    completedKeys.addAll(rawLegacyKeys.whereType<String>());
-  }
-  for (final value in game?.unlocks.courseProgress.values ?? const <Object?>[]) {
-    if (value is Map<String, Object?> &&
-        value['courseId'] is String &&
-        value['partId'] is String &&
-        (value['examPassed'] == true ||
-         (value['understoodSectionIds'] is List &&
-          (value['understoodSectionIds'] as List).isNotEmpty))) {
-      completedKeys.add('${value['courseId']}::${value['partId']}');
-    }
-  }
-  final completedCourses = <String>{};
-  for (final entry in courseParts.entries) {
-    if (entry.value.isNotEmpty &&
-        entry.value.every((part) => completedKeys.contains('${entry.key}::$part'))) {
-      completedCourses.add(entry.key);
-    }
-  }
   return WardrobeEntitlement.fromProgressData(
     courseUnlockMap: Map<String, Object?>.from(unlockMap),
     courseProgress: game?.unlocks.courseProgress ?? const {},
