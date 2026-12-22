@@ -372,10 +372,28 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
                 )),
               )),
               Wrap(spacing:4,alignment:WrapAlignment.center,children:[
-                for(final action in const ['idle','walk','wave','water_plant','celebrate'])
+                for(final action in const [
+                  'idle',
+                  'walk',
+                  'run',
+                  'inspect',
+                  'wave',
+                  'water_plant',
+                  'harvest',
+                  'celebrate',
+                ])
                   ChoiceChip(
                     key:Key('wardrobe-animation-$action'),
-                    label:Text(switch(action){'idle'=>'Idle','walk'=>'Gehen','wave'=>'Winken','water_plant'=>'Gießen',_=>'Jubeln'}),
+                    label:Text(switch(action){
+                      'idle'=>'Idle',
+                      'walk'=>'Gehen',
+                      'run'=>'Laufen',
+                      'inspect'=>'Untersuchen',
+                      'wave'=>'Winken',
+                      'water_plant'=>'Gießen',
+                      'harvest'=>'Ernten',
+                      _=>'Jubeln',
+                    }),
                     selected:_action==action,onSelected:(_)=>setState(()=>_action=action),
                   ),
               ]),

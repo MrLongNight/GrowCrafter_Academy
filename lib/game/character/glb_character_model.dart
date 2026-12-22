@@ -326,10 +326,13 @@ class GlbCharacterModel {
         switch (track.path) {
           case 'translation':
             if (value.length == 3) localTranslations[track.nodeIndex] = value;
+            break;
           case 'rotation':
             if (value.length == 4) localRotations[track.nodeIndex] = value;
+            break;
           case 'scale':
             if (value.length == 3) localScales[track.nodeIndex] = value;
+            break;
         }
       }
     } else {
@@ -368,6 +371,11 @@ class GlbCharacterModel {
     for (var index = 0; index < _nodes.length; index++) {
       globalMatrix(index);
     }
+    final meshGlobal = primitive.nodeIndex >= 0 &&
+            primitive.nodeIndex < globals.length
+        ? globals[primitive.nodeIndex]!
+        : _identityMatrix();
+    final inverseMeshGlobal = _inverseMatrix(meshGlobal) ?? _identityMatrix();
     final jointMatrices = <List<double>>[];
     for (var index = 0; index < skin.joints.length; index++) {
       final joint = skin.joints[index];
@@ -377,7 +385,11 @@ class GlbCharacterModel {
         final inverseBind = index < skin.inverseBindMatrices.length
             ? skin.inverseBindMatrices[index]
             : _identityMatrix();
-        jointMatrices.add(_multiplyMatrix(globals[joint]!, inverseBind));
+        final meshLocalJoint = _multiplyMatrix(
+          inverseMeshGlobal,
+          _multiplyMatrix(globals[joint]!, inverseBind),
+        );
+        jointMatrices.add(meshLocalJoint);
       }
     }
     final posed = <GlbPosition>[];
@@ -741,6 +753,47 @@ List<double> _multiplyMatrix(List<double> a, List<double> b) {
   return result;
 }
 
+List<double>? _inverseMatrix(List<double> matrix) {
+  if (matrix.length != 16) return null;
+  final rows = List<List<double>>.generate(
+    4,
+    (row) => [
+      for (var column = 0; column < 4; column++)
+        matrix[column * 4 + row],
+      for (var column = 0; column < 4; column++)
+        row == column ? 1.0 : 0.0,
+    ],
+  );
+  for (var pivot = 0; pivot < 4; pivot++) {
+    var best = pivot;
+    for (var row = pivot + 1; row < 4; row++) {
+      if (rows[row][pivot].abs() > rows[best][pivot].abs()) {
+        best = row;
+      }
+    }
+    if (rows[best][pivot].abs() < 1e-12) return null;
+    final swap = rows[pivot];
+    rows[pivot] = rows[best];
+    rows[best] = swap;
+    final divisor = rows[pivot][pivot];
+    for (var column = 0; column < 8; column++) {
+      rows[pivot][column] /= divisor;
+    }
+    for (var row = 0; row < 4; row++) {
+      if (row == pivot) continue;
+      final factor = rows[row][pivot];
+      for (var column = 0; column < 8; column++) {
+        rows[row][column] -= factor * rows[pivot][column];
+      }
+    }
+  }
+  return [
+    for (var column = 0; column < 4; column++)
+      for (var row = 0; row < 4; row++)
+        rows[row][column + 4],
+  ];
+}
+
 List<double> _multiplyQuaternion(List<double> a, List<double> b) => [
   a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],
   a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],
@@ -774,28 +827,54 @@ class _GlbAnimationTrack {
 
   List<double> sample(double time) {
     if (times.isEmpty || values.isEmpty) return const [];
-    if (time <= times.first) return _valueAt(0);
-    if (time >= times.last) return _valueAt(times.length - 1);
+    if (time <= times.first) return _keyValue(0);
+    if (time >= times.last) return _keyValue(times.length - 1);
     var upper = 1;
     while (upper < times.length && times[upper] < time) {
       upper++;
     }
     final lower = upper - 1;
-    if (interpolation == 'STEP') return _valueAt(lower);
+    if (interpolation == 'STEP') return _keyValue(lower);
     final span = times[upper] - times[lower];
     final amount = span <= 0 ? 0.0 : (time - times[lower]) / span;
-    final a = _valueAt(lower);
-    final b = _valueAt(upper);
-    if (path == 'rotation' && a.length == 4 && b.length == 4) {
+    final a = _keyValue(lower);
+    final b = _keyValue(upper);
+    List<double> result;
+    if (interpolation == 'CUBICSPLINE' &&
+        values.length >= times.length * 3) {
+      final outTangent = values[lower * 3 + 2];
+      final inTangent = values[upper * 3];
+      final t2 = amount * amount;
+      final t3 = t2 * amount;
+      final h00 = 2 * t3 - 3 * t2 + 1;
+      final h10 = t3 - 2 * t2 + amount;
+      final h01 = -2 * t3 + 3 * t2;
+      final h11 = t3 - t2;
+      result = List<double>.generate(
+        a.length,
+        (index) =>
+            h00 * a[index] +
+            h10 * span * outTangent[index] +
+            h01 * b[index] +
+            h11 * span * inTangent[index],
+      );
+    } else if (path == 'rotation' && a.length == 4 && b.length == 4) {
       var dot = 0.0;
       for (var index = 0; index < 4; index++) {
         dot += a[index] * b[index];
       }
       final sign = dot < 0 ? -1.0 : 1.0;
-      final result = List<double>.generate(
+      result = List<double>.generate(
         4,
         (index) => a[index] + (b[index] * sign - a[index]) * amount,
       );
+    } else {
+      result = List<double>.generate(
+        a.length,
+        (index) => a[index] + (b[index] - a[index]) * amount,
+      );
+    }
+    if (path == 'rotation' && result.length == 4) {
       final magnitude = math.sqrt(
         result.fold<double>(0, (sum, value) => sum + value * value),
       );
@@ -803,13 +882,10 @@ class _GlbAnimationTrack {
           ? const [0, 0, 0, 1]
           : result.map((value) => value / magnitude).toList();
     }
-    return List<double>.generate(
-      a.length,
-      (index) => a[index] + (b[index] - a[index]) * amount,
-    );
+    return result;
   }
 
-  List<double> _valueAt(int index) {
+  List<double> _keyValue(int index) {
     if (interpolation == 'CUBICSPLINE' && values.length >= times.length * 3) {
       return values[index * 3 + 1];
     }

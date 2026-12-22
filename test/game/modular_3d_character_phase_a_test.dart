@@ -51,6 +51,18 @@ void main() {
           'celebrate',
         ]),
       );
+      for (final action in model.animationNames) {
+        final pose = model.posePositions(skinnedBody, action, 0.37);
+        expect(pose, hasLength(skinnedBody.positions.length));
+        expect(
+          pose.every(
+            (point) =>
+                point.x.isFinite && point.y.isFinite && point.z.isFinite,
+          ),
+          isTrue,
+          reason: 'Animation "$action" must produce finite skinned vertices.',
+        );
+      }
     });
 
     test('rejects malformed GLB data so the painter can use its fallback', () {

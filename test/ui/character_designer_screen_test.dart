@@ -19,6 +19,18 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(find.text('Charakter-Designer & Kleiderschrank'), findsOneWidget);
+    for (final action in [
+      'idle',
+      'walk',
+      'run',
+      'inspect',
+      'wave',
+      'water_plant',
+      'harvest',
+      'celebrate',
+    ]) {
+      expect(find.byKey(Key('wardrobe-animation-$action')), findsOneWidget);
+    }
     await tester.tap(find.byKey(const Key('wardrobe-category-1')));
     await tester.pumpAndSettle();
     expect(find.text('Haar- und Mützenfarbe'), findsOneWidget);
