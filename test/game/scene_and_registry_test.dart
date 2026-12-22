@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
+import 'package:growcrafter_academy/game/scene_layout_config.dart';
 import 'package:growcrafter_academy/game/seedshop_scene_stage.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -88,6 +89,27 @@ void main() {
         bundledPaths,
         contains('game_assets/scenes/city_map/l1_base/city_master.webp'),
       );
+    });
+  });
+
+  group('Scene layout metadata', () {
+    test('resolves every S02 cell and clip reference from runtime assets', () async {
+      final layout = await SceneLayoutConfig.loadFromBundle(
+        'game_assets/scenes/S02_seedshop/S02_seedshop_layout.json',
+      );
+
+      expect(layout.sceneId, 'S02_seedshop');
+      expect(layout.slots, isNotEmpty);
+      for (final slot in layout.slots) {
+        for (final reference in slot.pool) {
+          final resolved = layout.resolveReference(reference, manifestRegistry);
+          expect(
+            resolved,
+            isNotEmpty,
+            reason: 'Unresolved S02 slot reference ${slot.slotId}: $reference',
+          );
+        }
+      }
     });
   });
 
