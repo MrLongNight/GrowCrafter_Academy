@@ -91,9 +91,7 @@ class _HumanoidPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     final loadedModel = model;
-    if (loadedModel != null &&
-        loadedModel.isModular &&
-        _paintModel(canvas, size, loadedModel)) {
+    if (loadedModel != null && _paintModel(canvas, size, loadedModel)) {
       return;
     }
     final scale = math.min(size.width / 100, size.height / 220).toDouble();
@@ -360,7 +358,7 @@ class _HumanoidPainter extends CustomPainter {
           ),
         )
         .toList(growable: false);
-    if (primitives.length < 2) return false;
+    if (primitives.isEmpty) return false;
 
     final rotated = <GlbPosition>[];
     final posedByPrimitive = <GlbCharacterPrimitive, List<GlbPosition>>{};
@@ -428,17 +426,20 @@ class _HumanoidPainter extends CustomPainter {
         'shirtPrint' => Color(appearance.accentColor),
         _ => Color(appearance.skinTone),
       };
+      final vertexColors = <Color>[
+        for (final point in projected)
+          point.y > minY + rangeY * 0.48
+              ? Color.lerp(color, Colors.black, 0.16)!
+              : Color.lerp(color, Colors.white, 0.12)!,
+      ];
       final indices = Uint16List.fromList(primitive.indices);
       final vertices = ui.Vertices(
         ui.VertexMode.triangles,
         points,
+        colors: vertexColors,
         indices: indices,
       );
-      canvas.drawVertices(
-        vertices,
-        ui.BlendMode.srcOver,
-        Paint()..color = color,
-      );
+      canvas.drawVertices(vertices, ui.BlendMode.srcOver, Paint());
       final outline = Path();
       for (
         var index = 0;
@@ -458,6 +459,22 @@ class _HumanoidPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2
           ..strokeJoin = StrokeJoin.round,
+      );
+    }
+    if (appearance.chestBadgeId != null ||
+        appearance.selectedItemIds.containsKey(WardrobeSlot.chestBadge)) {
+      canvas.drawCircle(
+        const Offset(61, 84),
+        5,
+        Paint()..color = Color(appearance.accentColor),
+      );
+      canvas.drawCircle(
+        const Offset(61, 84),
+        5,
+        Paint()
+          ..color = _outline
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5,
       );
     }
     canvas.restore();
