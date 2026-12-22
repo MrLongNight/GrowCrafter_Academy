@@ -204,11 +204,17 @@ final characterAppearanceProvider =
 class CharacterAppearanceNotifier extends Notifier<CharacterAppearanceProfile> {
   @override
   CharacterAppearanceProfile build() {
-    final raw = ref.watch(gameSessionProvider)?.player.appearance['modular'];
+    final appearance =
+        ref.watch(gameSessionProvider)?.player.appearance ??
+        const <String, Object?>{};
+    final raw = appearance['modular'];
     if (raw is Map) {
       return CharacterAppearanceProfile.fromJson(
         Map<String, Object?>.from(raw),
       );
+    }
+    if (appearance.containsKey('bodyType')) {
+      return CharacterAppearanceProfile.fromJson(appearance);
     }
     return const CharacterAppearanceProfile();
   }
