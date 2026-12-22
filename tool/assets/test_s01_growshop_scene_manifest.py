@@ -159,17 +159,11 @@ class S01GrowshopSceneManifestTests(unittest.TestCase):
             "S01 processor anchor deviations should remain diagnosable until reprocessed.",
         )
 
-    def test_mismatched_retained_door_variant_is_not_rendered_as_a_doorbell(self):
-        asset = next(
-            item for item in self.manifest["assets"] if item["id"] == "door_states_bell"
+    def test_obsolete_door_bell_variant_is_not_a_runtime_asset(self):
+        self.assertNotIn(
+            "door_states_bell",
+            {item["id"] for item in self.manifest["assets"]},
         )
-        self.assertEqual(asset["asset_status"], "retained_variant")
-        stage_source = (ROOT / "lib/game/growshop_scene_stage.dart").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn("growshopS01ExcludedRetainedAssetIds", stage_source)
-        self.assertNotIn("door_states_01_trans.webp", stage_source)
-        self.assertNotIn("door_states_02_trans.webp", stage_source)
 
 
 if __name__ == "__main__":
