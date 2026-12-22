@@ -13,6 +13,7 @@ final class SceneLayoutConfig {
     required this.canvasHeight,
     required this.counterOcclusionCrop,
     required Map<String, int> atlasColumns,
+    Set<String> excludedAtlasIds = const <String>{},
     required Map<String, SceneLayoutClip> clips,
     required List<SceneLayoutMovingTrack> movingTracks,
     required List<SceneLayoutSlot> slots,
@@ -22,6 +23,7 @@ final class SceneLayoutConfig {
     required this.fxLayer,
     required this.fxBlendMode,
   }) : atlasColumns = Map.unmodifiable(atlasColumns),
+       excludedAtlasIds = Set.unmodifiable(excludedAtlasIds),
        clips = Map.unmodifiable(clips),
        movingTracks = List.unmodifiable(movingTracks),
        slots = List.unmodifiable(slots),
@@ -85,6 +87,9 @@ final class SceneLayoutConfig {
   /// Atlas dimensions indexed by source atlas identifier.
   final Map<String, int> atlasColumns;
 
+  /// Atlas identifiers intentionally excluded from runtime cell resolution.
+  final Set<String> excludedAtlasIds;
+
   /// Animation clip definitions indexed by clip identifier.
   final Map<String, SceneLayoutClip> clips;
 
@@ -142,6 +147,7 @@ final class SceneLayoutConfig {
     final rawPresets = _asMap(fxSection['presets']);
     final rawClips = _asMap(root['clips']);
     final rawAtlasColumns = _asMap(root['atlas_columns']);
+    final excludedAtlasIds = _asStringList(root['excluded_atlas_ids']).toSet();
 
     final parsedClips = <String, SceneLayoutClip>{
       for (final entry in rawClips.entries)
@@ -178,6 +184,7 @@ final class SceneLayoutConfig {
           if (entry.value is num)
             entry.key: (entry.value! as num).toInt(),
       },
+      excludedAtlasIds: excludedAtlasIds,
       clips: parsedClips,
       movingTracks: <SceneLayoutMovingTrack>[
         for (final item in _asList(root['moving_tracks']))
