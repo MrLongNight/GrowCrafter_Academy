@@ -9,7 +9,10 @@ import 'package:material_ui/material_ui.dart';
 final class CityMapScreen extends StatelessWidget {
   const CityMapScreen({
     required this.sceneLabels,
-    required this.currentScene, required this.title, required this.onSelect, this.disabledReasons = const {},
+    required this.currentScene,
+    required this.title,
+    required this.onSelect,
+    this.disabledReasons = const {},
     this.backLabel = '',
     this.onBack,
     this.academyLabel,
