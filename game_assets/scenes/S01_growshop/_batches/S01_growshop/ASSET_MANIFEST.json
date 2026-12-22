@@ -1339,31 +1339,6 @@
           "[3] Kundin mit Brille schaut Richtung Demo-Zelt (Seitenansicht)"
         ]
       }
-    },
-    {
-      "nr": "30_bell",
-      "id": "door_states_bell",
-      "asset_status": "retained_variant",
-      "replaces_or_extends": "base_30_door_with_bell",
-      "source_filename": "1797155516294.jpg",
-      "drive_filename": "scenes--S01_growshop--l3_occlusion--door_states__grid2x1__xl_NEW.jpg",
-      "repo_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg",
-      "repo_target_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg",
-      "layer": "l3_occlusion",
-      "mode": "grid2x1",
-      "size_class": "xl",
-      "columns": 2,
-      "rows": 1,
-      "frame_count": 2,
-      "background": "magenta_#FF00FF",
-      "blend_mode": "normal",
-      "anchor": "bottom_center",
-      "cells_or_frames": {
-        "cells": [
-          "[1] Mattschwarz gerahmte Glastür halb nach innen geöffnet + Messing-Türglöckchen",
-          "[2] Mattschwarz gerahmte Glastür weit nach innen geöffnet + schwingendes Messing-Türglöckchen"
-        ]
-      }
     }
   ]
 }
