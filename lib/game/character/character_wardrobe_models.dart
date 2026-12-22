@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
-import 'package:growcrafter_academy/core/state/game_state.dart';
 
 /// Player movement input strategy.
 enum PlayerControlMode {
@@ -167,7 +166,7 @@ class CharacterAppearanceProfile {
   factory CharacterAppearanceProfile.fromJson(Map<String, Object?> json) {
     final rawSlots = json['selectedItemIds'];
     final slots = <WardrobeSlot, String>{};
-    if (rawSlots is Map) {
+    if (rawSlots is Map<String, Object?>) {
       for (final entry in rawSlots.entries) {
         if (entry.key is String && entry.value is String) {
           final slot = WardrobeSlot.values.where((e) => e.name == entry.key);
@@ -243,20 +242,20 @@ final wardrobeEntitlementProvider = FutureProvider<WardrobeEntitlement>((ref) as
   final courseParts = <String, Set<String>>{};
   final courseId = unlockMap['courseId'];
   final rawParts = unlockMap['parts'];
-  if (courseId is String && rawParts is Map) {
+  if (courseId is String && rawParts is Map<String, dynamic>) {
     courseParts[courseId] = rawParts.keys.whereType<String>().toSet();
   }
   final skillIds = <String>{};
   final tracks = skillTree['tracks'];
   if (tracks is List) {
-    for (final track in tracks.whereType<Map>()) {
+    for (final track in tracks.whereType<Map<String, dynamic>>()) {
       final stages = track['stages'];
       if (stages is! List) continue;
-      for (final stage in stages.whereType<Map>()) {
+      for (final stage in stages.whereType<Map<String, dynamic>>()) {
         if (stage['stage_id'] is String) skillIds.add(stage['stage_id'] as String);
         final units = stage['units'];
         if (units is List) {
-          for (final unit in units.whereType<Map>()) {
+          for (final unit in units.whereType<Map<String, dynamic>>()) {
             if (unit['unit_id'] is String) skillIds.add(unit['unit_id'] as String);
           }
         }
@@ -270,7 +269,7 @@ final wardrobeEntitlementProvider = FutureProvider<WardrobeEntitlement>((ref) as
     completedKeys.addAll(rawLegacyKeys.whereType<String>());
   }
   for (final value in game?.unlocks.courseProgress.values ?? const <Object?>[]) {
-    if (value is Map &&
+    if (value is Map<String, Object?> &&
         value['courseId'] is String &&
         value['partId'] is String &&
         (value['examPassed'] == true ||
