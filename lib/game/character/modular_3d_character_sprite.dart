@@ -81,11 +81,12 @@ class _HumanoidPainter extends CustomPainter {
       'water_plant' => 19.0,
       _ => 0.0,
     };
+    final feminine = appearance.bodyType == CharacterBodyType.female;
     final torso = Path()
-      ..moveTo(30, 70)
-      ..quadraticBezierTo(50, 62, 70, 70)
-      ..lineTo(78, 133)
-      ..quadraticBezierTo(50, 145, 22, 133)
+      ..moveTo(feminine ? 34 : 30, 70)
+      ..quadraticBezierTo(50, 62, feminine ? 66 : 70, 70)
+      ..lineTo(feminine ? 73 : 78, 133)
+      ..quadraticBezierTo(50, feminine ? 143 : 145, feminine ? 27 : 22, 133)
       ..close();
     _shape(canvas, torso, Color(appearance.topColor));
     _shape(
@@ -155,20 +156,94 @@ class _HumanoidPainter extends CustomPainter {
       const Radius.circular(17),
     );
     _rounded(canvas, head, Color(appearance.skinTone));
+    final hairStyle =
+        appearance.selectedItemIds[WardrobeSlot.hair] ?? 'short_hair';
+    final longHair = hairStyle == 'long_hair';
     final hair = Path()
-      ..moveTo(30, 35)
+      ..moveTo(longHair ? 25 : 30, 39)
       ..quadraticBezierTo(25, 4, 50, 5)
-      ..quadraticBezierTo(76, 5, 70, 37)
-      ..lineTo(64, 24)
+      ..quadraticBezierTo(76, 5, longHair ? 75 : 70, 39)
+      ..lineTo(longHair ? 73 : 64, longHair ? 69 : 24)
       ..quadraticBezierTo(48, 34, 35, 23)
+      ..lineTo(longHair ? 27 : 30, longHair ? 66 : 39)
       ..close();
     _shape(canvas, hair, Color(appearance.hairColor));
+    if (hairStyle == 'curly_hair') {
+      for (final point in const [
+        Offset(34, 14),
+        Offset(43, 7),
+        Offset(53, 6),
+        Offset(63, 12),
+        Offset(69, 22),
+      ]) {
+        canvas.drawCircle(
+          point,
+          6,
+          Paint()..color = Color(appearance.hairColor),
+        );
+        canvas.drawCircle(
+          point,
+          6,
+          Paint()
+            ..color = _outline
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2,
+        );
+      }
+    }
     final facing = math.sin(yaw * math.pi / 180).clamp(-1.0, 1.0).toDouble();
     final eyeX = 47.0 + facing * 5;
     final eye = Paint()..color = _outline;
     canvas.drawCircle(Offset(eyeX, 39), 1.8, eye);
     canvas.drawCircle(Offset(eyeX + 9, 39), 1.8, eye);
 
+    final accessory = appearance.selectedItemIds[WardrobeSlot.accessory];
+    if (accessory == 'cap') {
+      _shape(
+        canvas,
+        Path()
+          ..moveTo(29, 22)
+          ..quadraticBezierTo(50, -1, 71, 22)
+          ..lineTo(73, 29)
+          ..quadraticBezierTo(50, 23, 27, 29)
+          ..close(),
+        Color(appearance.accentColor),
+      );
+    } else if (accessory == 'glasses') {
+      final glasses = Paint()
+        ..color = _outline
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2;
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          const Rect.fromLTWH(34, 34, 13, 9),
+          const Radius.circular(3),
+        ),
+        glasses,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          const Rect.fromLTWH(53, 34, 13, 9),
+          const Radius.circular(3),
+        ),
+        glasses,
+      );
+      canvas.drawLine(const Offset(47, 38), const Offset(53, 38), glasses);
+    }
+    if (appearance.selectedItemIds[WardrobeSlot.shirtPrint] == 'leaf_print') {
+      final printPaint = Paint()..color = Color(appearance.accentColor);
+      canvas.drawOval(
+        const Rect.fromLTWH(43, 91, 8, 15),
+        printPaint,
+      );
+      canvas.drawLine(
+        const Offset(47, 92),
+        const Offset(47, 108),
+        Paint()
+          ..color = _outline
+          ..strokeWidth = 1.2,
+      );
+    }
     if (appearance.chestBadgeId != null ||
         appearance.selectedItemIds.containsKey(WardrobeSlot.chestBadge)) {
       final badge = Paint()..color = Color(appearance.accentColor);
