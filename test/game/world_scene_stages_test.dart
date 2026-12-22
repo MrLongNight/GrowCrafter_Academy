@@ -153,8 +153,8 @@ void main() {
     );
     expect(hotspot, findsOneWidget);
     await tester.tap(hotspot);
-    // The stage contains looping sprites, so it never reaches a settled frame.
-    await tester.pump();
+    // Arrival is deferred until the short walk animation completes.
+    await tester.pump(const Duration(milliseconds: 200));
 
     expect(disposed, isTrue);
     expect(tester.takeException(), isNull);
