@@ -946,7 +946,7 @@ void main() {
         expect(terminalRect.top, closeTo(614 / 1920 * 1280, 0.5));
         expect(find.byKey(const Key('s01-l2-shopkeeper-body')), findsNothing);
         expect(
-          find.byKey(const Key('walker-hotspot-s01-hotspot-terminal')),
+          find.byKey(const Key('s01-hotspot-terminal')),
           findsOneWidget,
         );
         final terminalHotspotRect = tester.getRect(
