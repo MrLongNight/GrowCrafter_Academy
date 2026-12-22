@@ -48,7 +48,8 @@ jobs:
           "$BLENDER" --background --version
 
       - name: Generate modular character GLB and wardrobe catalog
-        run: "$HOME/.cache/blender-4.2.0/blender" --background --python tools/character_factory/build_modular_glb.py
+        run: |
+          "$HOME/.cache/blender-4.2.0/blender" --background --python tools/character_factory/build_modular_glb.py
 
       - name: Validate GLB and wardrobe catalog
         run: python3 tools/character_factory/validate_character_build.py
