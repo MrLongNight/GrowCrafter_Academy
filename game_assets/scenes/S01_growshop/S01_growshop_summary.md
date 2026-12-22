@@ -63,7 +63,6 @@
 | `16_static` | `l2_dynamic` | `game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b__grid3x1__l_NEW.jpg` | `grid3x1` (3×1) | `l` | `retained_variant` |
 | `17_static` | `l2_dynamic` | `game_assets/scenes/S01_growshop/l2_dynamic/customers_a__grid3x1__l_NEW.jpg` | `grid3x1` (3×1) | `l` | `retained_variant` |
 | `18_static` | `l2_dynamic` | `game_assets/scenes/S01_growshop/l2_dynamic/customers_b__grid3x1__l_NEW.jpg` | `grid3x1` (3×1) | `l` | `retained_variant` |
-| `30_bell` | `l3_occlusion` | `game_assets/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg` | `grid2x1` (2×1) | `xl` | `retained_variant` |
 
 ## 2. Exakte Zuordnung der 5 zusätzlich enthaltenen Drive-Dateien (55/55 Abgleich)
 
@@ -73,7 +72,6 @@
 | `1797155335227.jpg` | `shopkeeper_states_b` | `game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b__grid3x1__l_NEW.jpg` | `grid3x1` (3×1) |
 | `1797155338684.jpg` | `customers_a` | `game_assets/scenes/S01_growshop/l2_dynamic/customers_a__grid3x1__l_NEW.jpg` | `grid3x1` (3×1) |
 | `1797155342218.jpg` | `customers_b` | `game_assets/scenes/S01_growshop/l2_dynamic/customers_b__grid3x1__l_NEW.jpg` | `grid3x1` (3×1) |
-| `1797155516294.jpg` | `door_states_bell` | `game_assets/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg` | `grid2x1` (2×1) |
 
 ## 3. Integrationshinweise (Flutter / Flame & GitHub Action)
 
