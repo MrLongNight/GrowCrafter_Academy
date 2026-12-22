@@ -39,10 +39,8 @@ def drive_session() -> tuple[requests.Session, dict[str, str], str]:
         )
         credentials.refresh(Request())
         headers["Authorization"] = f"Bearer {credentials.token}"
-    elif not api_key:
-        raise RuntimeError(
-            "Neither GOOGLE_SERVICE_ACCOUNT_JSON nor GOOGLE_DRIVE_API_KEY is configured."
-        )
+    # Match the established scene-import pipeline: credentials are preferred,
+    # but missing credentials must fall back to rclone/gdown rather than abort.
     return requests.Session(), headers, api_key
 
 
@@ -125,10 +123,90 @@ def atomic_write(path: Path, content: bytes) -> bool:
     return True
 
 
+def sync_downloaded_files(scene_id: str, files: list[dict[str, Any]]) -> list[str]:
+    destination = Path("game_assets/scenes") / scene_id
+    changed: list[str] = []
+    patterns = (
+        ("manifest", lambda n: "manifest" in n.casefold() and n.casefold().endswith(".json"), "_manifest.json"),
+        ("summary", lambda n: "summary" in n.casefold() and n.casefold().endswith(".md"), "_summary.md"),
+        ("layout", lambda n: "layout" in n.casefold() and n.casefold().endswith(".json"), "_layout.json"),
+    )
+    for kind, pattern, suffix in patterns:
+        source = newest([item for item in files if pattern(item.get("name", ""))])
+        if source is None:
+            continue
+        source_path = source.get("path")
+        if not isinstance(source_path, Path) or not source_path.is_file():
+            continue
+        target = destination / f"{scene_id}{suffix}"
+        if kind == "layout" and target.is_file() and source.get("modifiedTime"):
+            committed_at = subprocess.run(
+                ["git", "log", "-1", "--format=%cI", "--", target.as_posix()],
+                check=True, capture_output=True, text=True,
+            ).stdout.strip()
+            if committed_at:
+                local_time = dt.datetime.fromisoformat(committed_at.replace("Z", "+00:00"))
+            else:
+                local_time = dt.datetime.fromtimestamp(target.stat().st_mtime, tz=dt.timezone.utc)
+            remote_time = dt.datetime.fromisoformat(source["modifiedTime"].replace("Z", "+00:00"))
+            if remote_time <= local_time:
+                print(f"KEEP newer/equal repository layout: {target}")
+                continue
+        content = source_path.read_bytes()
+        if kind in {"manifest", "layout"}:
+            parsed = json.loads(content.decode("utf-8-sig"))
+            if not isinstance(parsed, dict):
+                raise ValueError(f"{source['name']}: JSON root must be an object")
+        else:
+            text = content.decode("utf-8-sig")
+            if not text.strip():
+                raise ValueError(f"{source['name']}: summary is empty")
+            content = text.encode("utf-8")
+        if atomic_write(target, content):
+            changed.append(target.as_posix())
+            print(f"UPDATED {kind}: {target} <= {source['name']}")
+        else:
+            print(f"UNCHANGED {kind}: {target}")
+    return changed
+
+
 def sync_scene(
     scene_id: str, session: requests.Session, headers: dict[str, str], api_key: str,
 ) -> list[str]:
+    downloaded_files: list[dict[str, Any]] = []
+    if not headers and not api_key:
+        from sync_drive_transfer import _download
+
+        with tempfile.TemporaryDirectory(prefix=f"scene-docs-{scene_id}-") as temporary:
+            source_root = Path(temporary)
+            folder_id = S08_FOLDER_ID if scene_id == "S08_stadtpark" else ROOT_FOLDER_ID
+            _download(
+                folder_id,
+                source_root,
+                scene_id,
+                folder_is_scene=(scene_id == "S08_stadtpark"),
+            )
+            scene_root = source_root / scene_id
+            if not scene_root.is_dir():
+                raise RuntimeError(
+                    f"Established Drive transfer pipeline did not create {scene_root}."
+                )
+            for path in scene_root.rglob("*"):
+                if not path.is_file():
+                    continue
+                downloaded_files.append({
+                    "name": path.name,
+                    "path": path,
+                    "modifiedTime": dt.datetime.fromtimestamp(
+                        path.stat().st_mtime, tz=dt.timezone.utc
+                    ).isoformat(),
+                })
+            changed = sync_downloaded_files(scene_id, downloaded_files)
+            return changed
+
     files = selected_drive_files(session, headers, api_key, scene_id)
+    # The API path has stable Drive modifiedTime metadata. Download and validate
+    # each selected document here, retaining repository-layout precedence.
     destination = Path("game_assets/scenes") / scene_id
     changed: list[str] = []
     patterns = (
