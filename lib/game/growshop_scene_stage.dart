@@ -1085,6 +1085,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
         ),
       ),
     );
+  }
 
   @override
   Widget build(BuildContext context) {
