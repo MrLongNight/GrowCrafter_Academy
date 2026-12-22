@@ -126,16 +126,19 @@ class _HumanoidPainter extends CustomPainter {
       ..quadraticBezierTo(50, feminine ? 143 : 145, feminine ? 27 : 22, 133)
       ..close();
     _shape(canvas, torso, Color(appearance.topColor));
+    final bottomStyle =
+        appearance.selectedItemIds[WardrobeSlot.bottom] ?? 'work_pants';
+    final bottomHem = bottomStyle == 'shorts' ? 162.0 : 191.0;
     _shape(
       canvas,
       Path()
         ..moveTo(30, 130)
         ..lineTo(70, 130)
-        ..lineTo(67, 191)
-        ..lineTo(53, 191)
+        ..lineTo(67, bottomHem)
+        ..lineTo(53, bottomHem)
         ..lineTo(50, 151)
-        ..lineTo(47, 191)
-        ..lineTo(33, 191)
+        ..lineTo(47, bottomHem)
+        ..lineTo(33, bottomHem)
         ..close(),
       Color(appearance.bottomColor),
     );
@@ -155,18 +158,77 @@ class _HumanoidPainter extends CustomPainter {
     );
     _limb(
       canvas,
-      Offset(39, 183 + stride),
+      Offset(39, (bottomStyle == 'shorts' ? 157 : 183) + stride),
       Offset(34, 207),
-      Color(appearance.bottomColor),
+      Color(
+        bottomStyle == 'shorts'
+            ? appearance.skinTone
+            : appearance.bottomColor,
+      ),
       12,
     );
     _limb(
       canvas,
-      Offset(61, 183 - stride),
+      Offset(61, (bottomStyle == 'shorts' ? 157 : 183) - stride),
       Offset(66, 207),
-      Color(appearance.bottomColor),
+      Color(
+        bottomStyle == 'shorts'
+            ? appearance.skinTone
+            : appearance.bottomColor,
+      ),
       12,
     );
+    final topStyle =
+        appearance.selectedItemIds[WardrobeSlot.top] ?? 'grower_hoodie';
+    if (topStyle == 'grower_hoodie') {
+      _shape(
+        canvas,
+        Path()
+          ..moveTo(37, 71)
+          ..quadraticBezierTo(50, 57, 63, 71)
+          ..lineTo(59, 83)
+          ..lineTo(41, 83)
+          ..close(),
+        Color(appearance.topColor).withValues(alpha: 0.55),
+      );
+      canvas.drawLine(
+        const Offset(47, 82),
+        const Offset(47, 101),
+        Paint()
+          ..color = _outline
+          ..strokeWidth = 1.5,
+      );
+      canvas.drawLine(
+        const Offset(53, 82),
+        const Offset(53, 101),
+        Paint()
+          ..color = _outline
+          ..strokeWidth = 1.5,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          const Rect.fromLTWH(40, 112, 20, 12),
+          const Radius.circular(3),
+        ),
+        Paint()
+          ..color = Color(appearance.accentColor).withValues(alpha: 0.5),
+      );
+    } else if (topStyle == 'work_shirt') {
+      canvas.drawLine(
+        const Offset(50, 76),
+        const Offset(50, 130),
+        Paint()
+          ..color = _outline
+          ..strokeWidth = 1.5,
+      );
+      for (final y in const [91.0, 105.0, 119.0]) {
+        canvas.drawCircle(
+          Offset(50, y),
+          1.5,
+          Paint()..color = _outline,
+        );
+      }
+    }
     _shape(
       canvas,
       Path()
