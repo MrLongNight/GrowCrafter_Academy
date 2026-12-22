@@ -41,7 +41,7 @@ jobs:
           BLENDER="$HOME/.cache/blender-4.2.21/blender"
           if [ ! -x "$BLENDER" ]; then
             mkdir -p "$HOME/.cache/blender-4.2.21"
-            curl -fL --retry 3 https://download.blender.org/release/Blender4.2/blender-4.2.21-linux-x64.tar.xz -o /tmp/blender.tar.xz
+            curl -fL --retry 3 https://mirror.blender.org/release/Blender4.2/blender-4.2.21-linux-x64.tar.xz -o /tmp/blender.tar.xz
             tar -xJf /tmp/blender.tar.xz --strip-components=1 -C "$HOME/.cache/blender-4.2.21"
             rm /tmp/blender.tar.xz
           fi
