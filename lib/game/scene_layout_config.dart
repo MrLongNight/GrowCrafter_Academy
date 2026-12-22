@@ -1,3 +1,4 @@
+// dart format off
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -865,3 +866,4 @@ int _asInt(Object? value, int fallback) =>
 
 double _asDouble(Object? value, double fallback) =>
     value is num ? value.toDouble() : fallback;
+// dart format on
