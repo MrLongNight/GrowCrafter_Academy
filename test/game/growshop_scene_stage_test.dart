@@ -747,6 +747,18 @@ void main() {
         'xl',
       );
       expect(
+        layout.slotById('shop_glass_door')!.maxSpriteWidthFor(
+          'clip:glass_door',
+        ),
+        175,
+      );
+      expect(
+        layout.slotById('shop_glass_door')!.maxSpriteHeightFor(
+          'clip:glass_door',
+        ),
+        400,
+      );
+      expect(
         layout.slotById('wall_chalkboard')!.maxSpriteWidthFor(
           'cell:wall_posters_chalk:r1_c0',
         ),
@@ -930,6 +942,13 @@ void main() {
           find.byKey(const Key('s01-l3-ordering-terminal')),
         );
         expect(terminalRect.width, lessThan(100));
+        expect(terminalRect.left, closeTo(880 / 1920 * 1280, 0.5));
+        expect(terminalRect.top, closeTo(614 / 1920 * 1280, 0.5));
+        expect(find.byKey(const Key('s01-l2-shopkeeper-body')), findsNothing);
+        expect(
+          find.byKey(const Key('walker-hotspot-s01-hotspot-terminal')),
+          findsOneWidget,
+        );
         final terminalHotspotRect = tester.getRect(
           find.byKey(const Key('s01-hotspot-terminal')),
         );
