@@ -1,3 +1,4 @@
+// dart format off
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -10,8 +11,13 @@ import 'package:material_ui/material_ui.dart';
 
 /// Landscape-first character appearance editor and wardrobe.
 class CharacterDesignerScreen extends ConsumerStatefulWidget {
+  /// Creates the landscape-first wardrobe editor.
   const CharacterDesignerScreen({this.onClose, this.onSaved, super.key});
+
+  /// Closes the editor when supplied by the owning route.
   final VoidCallback? onClose;
+
+  /// Receives the appearance after it has been persisted.
   final ValueChanged<CharacterAppearanceProfile>? onSaved;
 
   @override
@@ -349,3 +355,4 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
     );
   }
 }
+// dart format on

@@ -442,7 +442,7 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                   if (widget.onOpenCharacterDesigner != null) ...[
                     _hudButton(
                       'world-hud-character-designer',
-                      Icons.face_retouching_natural_outlined,
+                      Icons.face_outlined,
                       'Charakter anpassen',
                       widget.onOpenCharacterDesigner!,
                     ),
