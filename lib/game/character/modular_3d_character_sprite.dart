@@ -525,5 +525,6 @@ class _HumanoidPainter extends CustomPainter {
       old.appearance != appearance ||
       old.action != action ||
       old.yaw != yaw ||
-      old.phase != phase;
+      old.phase != phase ||
+      old.model != model;
 }
