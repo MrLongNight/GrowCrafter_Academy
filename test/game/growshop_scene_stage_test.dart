@@ -19,8 +19,8 @@ void main() {
     final registry = await loadRegistry();
     final entries = registry.entriesForScene('S01_growshop');
 
-    // 298 source/animation frames plus the two approved terminal overlays.
-    expect(entries, hasLength(300));
+    // 296 source/animation frames plus the two approved terminal overlays.
+    expect(entries, hasLength(298));
     expect(
       entries.where((entry) => entry.anchorSource == null),
       isEmpty,
@@ -83,7 +83,7 @@ void main() {
         'l0_behind': 44,
         'l1_base': 1,
         'l2_dynamic': 225,
-        'l3_occlusion': 16,
+        'l3_occlusion': 14,
         'l4_fx_light': 14,
       },
     );
