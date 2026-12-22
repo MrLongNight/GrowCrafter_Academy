@@ -43,6 +43,13 @@ class CharacterSelectionScreen extends StatefulWidget {
 
 class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
   bool _editorActive = false;
+  late CharacterAppearanceProfile _appearance;
+
+  @override
+  void initState() {
+    super.initState();
+    _appearance = CharacterAppearanceProfile.fromJson(widget.initialAppearance);
+  }
 
   Map<String, Object?> get initialAppearance => widget.initialAppearance;
   ValueChanged<Map<String, Object?>> get onComplete => widget.onComplete;
