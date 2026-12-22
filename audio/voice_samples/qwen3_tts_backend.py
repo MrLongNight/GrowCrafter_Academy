@@ -18,10 +18,10 @@ VOICE_DESCRIPTIONS = {
 }
 EMOTION_INSTRUCTIONS = {
     "neutral": "Sprich neutral, ruhig und sachlich, ohne zusätzliche emotionale Färbung.",
-    "friendly_encouraging": "Sprich freundlich, zugewandt und ermutigend. Die Stimme klingt unterstützend und positiv.",
-    "curious_surprised": "Sprich neugierig und hörbar überrascht, mit lebendiger, aufmerksamer Intonation.",
-    "concerned_serious": "Sprich besorgt und ernst, kontrolliert und deutlich, ohne dramatisch zu übertreiben.",
-    "firm_angry": "Sprich bestimmt und verärgert, mit klarer Durchsetzungskraft, aber ohne Schreien.",
+    "friendly_encouraging": "Sprich mit einem hörbaren, warmen Lächeln. Hebe die Schlüsselwörter freundlich und leicht an, nutze eine lebendige, melodische Intonation und ein mittleres bis leicht erhöhtes Tempo. Lass die Stimme offen, zugewandt und ermutigend klingen; vermeide monotones Vorlesen.",
+    "curious_surprised": "Reagiere spontan und deutlich überrascht. Beginne aufmerksam, hebe bei der überraschenden Information die Tonhöhe klar an, setze eine kurze echte Reaktionspause und betone das entscheidende Wort mit hörbarem Staunen. Sprich lebendig und variabel, nicht monoton.",
+    "concerned_serious": "Klinge ernsthaft besorgt und angespannt. Verwende eine etwas tiefere, festere Stimme, verlangsame das Tempo, setze vor der wichtigen Warnung eine kurze Pause und betone die Gefahr deutlich. Die Sorge soll hörbar sein, ohne zu schreien oder künstlich theatralisch zu wirken.",
+    "firm_angry": "Sprich deutlich verärgert und durchsetzungsstark. Erhöhe die stimmliche Intensität, artikuliere härter und präziser, setze klare Akzente auf die entscheidenden Wörter und halte das Tempo bestimmt. Die Verärgerung muss hörbar sein; nicht schreien und nicht lachen.",
 }
 
 
