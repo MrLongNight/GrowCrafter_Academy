@@ -16,10 +16,6 @@ enum GrowshopCustomerMode { browse, idle }
 /// Shopkeeper presentation states selected by the interaction layer.
 enum GrowshopShopkeeperMode { idle, talk, wave, clipboard, explain, react }
 
-/// Retained legacy asset whose pixels do not match its door/bell manifest.
-/// Excluded until a correctly matched approved source is supplied.
-const growshopS01ExcludedRetainedAssetIds = <String>{'door_states_bell'};
-
 /// Runtime composition for S01, driven by approved manifest files.
 class GrowshopSceneStage extends StatefulWidget {
   /// Creates the Growshop visual stage.
