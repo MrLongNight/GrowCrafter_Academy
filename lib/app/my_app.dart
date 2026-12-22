@@ -40,6 +40,7 @@ import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/academy/academy_screen.dart';
+import 'package:growcrafter_academy/ui/character/character_designer_screen.dart';
 import 'package:growcrafter_academy/ui/debug/debug_menu_screen.dart';
 import 'package:growcrafter_academy/ui/events/death_report_dialog.dart';
 import 'package:growcrafter_academy/ui/events/game_event_mapper.dart';
@@ -107,6 +108,7 @@ enum _AppRoute {
   sceneTransition,
   cityMap,
   settings,
+  characterDesigner,
   growRoom,
   growLink,
   backpack,
@@ -711,11 +713,16 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           onOpenWork: () => unawaited(_openGrowRoom()),
           settingsLabel: l10n.world_hud_settings,
           onOpenSettings: _openSettings,
+          onOpenCharacterDesigner: () => _pushRoute(_AppRoute.characterDesigner),
           onSelect: _beginSceneTransition,
         );
       },
     ),
+    _AppRoute.characterDesigner => CharacterDesignerScreen(
+      onClose: () => _navigatorKey.currentState?.pop(),
+    ),
     _AppRoute.settings => SettingsScreen(
+      onOpenCharacterDesigner: () => _pushRoute(_AppRoute.characterDesigner),
       selectedLocale: _selectedLocale,
       playerControlMode: ref.watch(playerControlModeProvider),
       onPlayerControlModeChanged: (mode) =>
@@ -1283,6 +1290,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                                   .appearance ??
                               const <String, Object?>{},
                           onComplete: _completeCharacterSelection,
+                          onOpenCharacterDesigner: () => _pushRoute(_AppRoute.characterDesigner),
                         )
                       : _showIntro
                       ? IntroScreen(onComplete: _completeIntro)
@@ -1295,6 +1303,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                       _AppRoute.sceneTransition => '/scene-transition',
                       _AppRoute.cityMap => '/city-map',
                       _AppRoute.settings => '/settings',
+                      _AppRoute.characterDesigner => '/character-designer',
                       _AppRoute.growRoom => '/grow-room',
                       _AppRoute.growLink => '/grow-link',
                       _AppRoute.backpack => '/backpack',

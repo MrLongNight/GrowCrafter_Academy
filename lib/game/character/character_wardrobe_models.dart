@@ -1,6 +1,7 @@
 // dart format off
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
@@ -91,6 +92,7 @@ class UnlockRequirement {
 }
 
 /// Immutable, serializable appearance selection.
+@immutable
 class CharacterAppearanceProfile {
   const CharacterAppearanceProfile({
     this.bodyType = CharacterBodyType.male,
@@ -337,6 +339,11 @@ class WardrobeEntitlement {
   /// Enables an IAP pack only for local development previews.
   void unlockPackForDevPreview(String packId) {
     _devPreviewPacks.add(packId);
+  }
+
+  /// Revokes a local development preview entitlement.
+  void lockPackForDevPreview(String packId) {
+    _devPreviewPacks.remove(packId);
   }
 }
 

@@ -327,6 +327,10 @@ final class SceneLayoutConfig {
     final customerFiles = <String>{};
 
     for (final slot in slots) {
+      // S01 uses the behind-counter upper-body presentation exclusively.
+      // Keep the floor-roam bank authored for a future state, but never
+      // select it in this room where it would duplicate the shopkeeper.
+      if (slot.slotId == 'shopkeeper_floor_roam') continue;
       if (slot.spawnChance <= 0) continue;
       if (slot.pickMode == 'random_one' &&
           slot.spawnChance < 1 &&
@@ -687,7 +691,8 @@ final class SceneLayoutSlot {
         return slotId == 'shopkeeper_behind_counter' ? 210 : 220;
       case 'xl':
         return switch (slotId) {
-          'corner_left_demo_tent' || 'shop_glass_door' => 340,
+          'corner_left_demo_tent' => 340,
+          'shop_glass_door' => 175,
           'wall_security_camera' => 130,
           'door_frame_person_sensor' => 60,
           _ => 340,
@@ -715,7 +720,8 @@ final class SceneLayoutSlot {
         return slotId == 'shopkeeper_behind_counter' ? 270 : 470;
       case 'xl':
         return switch (slotId) {
-          'corner_left_demo_tent' || 'shop_glass_door' => 560,
+          'corner_left_demo_tent' => 560,
+          'shop_glass_door' => 400,
           'wall_security_camera' => 100,
           'door_frame_person_sensor' => 60,
           _ => 560,

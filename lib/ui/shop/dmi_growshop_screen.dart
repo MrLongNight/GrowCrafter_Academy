@@ -898,13 +898,13 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         onArrive: () => _openOrderingTerminal(category: 'tents_structures'),
       ),
       WalkerHotspot(
-        id: 'growshop-ordering-terminal',
-        bounds: const Rect.fromLTWH(0.10, 0.435, 0.07, 0.15),
-        destination: const Offset(0.15, 0.86),
+        id: 's01-hotspot-terminal',
+        bounds: const Rect.fromLTWH(0.45, 0.55, 0.07, 0.14),
+        destination: const Offset(0.48, 0.86),
         label: 'Growshop Bestellterminal',
         interaction: const GameplayInteraction(
           actionId: 'shop.open_terminal',
-          targetId: 'growshop-ordering-terminal',
+          targetId: 's01-hotspot-terminal',
           sceneId: 'S01_growshop',
           resultId: 'terminal.open',
           characterAnimationActionId: 'inspect',

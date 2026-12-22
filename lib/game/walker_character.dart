@@ -144,10 +144,12 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
   int _lastFootstepIndex = -1;
   String _currentAction = 'idle';
   double _yawDegrees = 0;
+  double _targetYawDegrees = 0;
   final GlobalKey<C01CharacterSpriteState> _characterKey = GlobalKey<C01CharacterSpriteState>();
   PlayerControlMode _activeControlMode = PlayerControlMode.hybridTap;
   Offset? _joystickCenter;
   Offset _joystickDelta = Offset.zero;
+  WalkerHotspot? _nearbyHotspot;
 
   @override
   void initState() {
@@ -177,7 +179,13 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
   }
 
   void _onAnimationTick() {
-    if (!_controller.isAnimating || widget.onFootstep == null) return;
+    if (!_controller.isAnimating) return;
+    final delta = math.atan2(
+      math.sin((_targetYawDegrees - _yawDegrees) * math.pi / 180),
+      math.cos((_targetYawDegrees - _yawDegrees) * math.pi / 180),
+    );
+    _yawDegrees += delta * 0.22 * 180 / math.pi;
+    if (widget.onFootstep == null) return;
     final stepIndex = (_controller.value * _walkStepCount)
         .floor()
         .clamp(0, _walkStepCount - 1)
@@ -245,8 +253,8 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     _pendingAction = onArrive;
     _pendingInteraction = interaction;
     final direction = target - start;
-    _yawDegrees = direction.distanceSquared == 0
-        ? _yawDegrees
+    _targetYawDegrees = direction.distanceSquared == 0
+        ? _targetYawDegrees
         : yawDegreesForWalkVector(direction);
     _speechBubble = speechBubble;
     final fraction = (distance / math.sqrt(2)).clamp(0.12, 1.0);
@@ -276,18 +284,9 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     setState(() {
       _joystickCenter = null;
       _joystickDelta = Offset.zero;
-      _currentAction = nearbyHotspot == null ? 'idle' : 'walk';
+      _nearbyHotspot = nearbyHotspot;
+      _currentAction = 'idle';
     });
-    final hotspot = nearbyHotspot;
-    if (hotspot != null) {
-      _walkTo(
-        hotspot.destination,
-        onArrive: hotspot.onArrive,
-        speechBubble: hotspot.speechBubble,
-        interaction: hotspot.interaction ??
-            GameplayInteractionCatalog.forHotspotId(hotspot.id),
-      );
-    }
   }
 
   void _onFloorTap(TapUpDetails details, double width, double height) {
@@ -426,6 +425,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                           setState(() {
                             _joystickCenter = details.localPosition;
                             _joystickDelta = Offset.zero;
+                            _nearbyHotspot = null;
                             _currentAction = 'walk';
                           });
                         }
@@ -446,7 +446,12 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                               (_joystickDelta.dy + delta.dy).clamp(-28.0, 28.0),
                             );
                             if (delta.distanceSquared > 0) {
-                              _yawDegrees = math.atan2(delta.dx, delta.dy) * 180 / math.pi;
+                              _targetYawDegrees = math.atan2(delta.dx, delta.dy) * 180 / math.pi;
+                              final angleDelta = math.atan2(
+                                math.sin((_targetYawDegrees - _yawDegrees) * math.pi / 180),
+                                math.cos((_targetYawDegrees - _yawDegrees) * math.pi / 180),
+                              );
+                              _yawDegrees += angleDelta * 0.22 * 180 / math.pi;
                             }
                           });
                         }
@@ -531,6 +536,45 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                             color: const Color(0xFFE1B95B),
                             shape: BoxShape.circle,
                             border: Border.all(color: const Color(0xFF2C221E), width: 2),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              if (_nearbyHotspot case final hotspot?)
+                Positioned(
+                  key: const Key('walker-context-action'),
+                  left: (left + characterWidth + 8)
+                      .clamp(4.0, math.max(4.0, width - 148))
+                      .toDouble(),
+                  top: (top - 42).clamp(4.0, math.max(4.0, height - 44)).toDouble(),
+                  child: GestureDetector(
+                    onTap: () {
+                      setState(() => _nearbyHotspot = null);
+                      _walkTo(
+                        hotspot.destination,
+                        onArrive: hotspot.onArrive,
+                        speechBubble: hotspot.speechBubble,
+                        interaction: hotspot.interaction ??
+                            GameplayInteractionCatalog.forHotspotId(hotspot.id),
+                      );
+                    },
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFE1B95B),
+                        border: Border.all(color: const Color(0xFF2C221E), width: 2),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                        child: Text(
+                          hotspot.label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Color(0xFF2C221E),
+                            fontWeight: FontWeight.w800,
                           ),
                         ),
                       ),

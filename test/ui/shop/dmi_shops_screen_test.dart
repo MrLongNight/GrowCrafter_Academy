@@ -122,7 +122,7 @@ void main() {
 
     await tester.tap(
       find.byKey(
-        const ValueKey<String>('walker-hotspot-growshop-ordering-terminal'),
+        const ValueKey<String>('walker-hotspot-s01-hotspot-terminal'),
       ),
     );
     await tester.pumpAndSettle();
@@ -219,7 +219,7 @@ void main() {
       expect(find.byType(DraggableScrollableSheet), findsNothing);
       await tester.tap(
         find.byKey(
-          const ValueKey<String>('walker-hotspot-growshop-ordering-terminal'),
+          const ValueKey<String>('walker-hotspot-s01-hotspot-terminal'),
         ),
       );
       await tester.pumpAndSettle();
@@ -264,7 +264,7 @@ void main() {
 
     await tester.tap(
       find.byKey(
-        const ValueKey<String>('walker-hotspot-growshop-ordering-terminal'),
+        const ValueKey<String>('walker-hotspot-s01-hotspot-terminal'),
       ),
     );
     await tester.pumpAndSettle();

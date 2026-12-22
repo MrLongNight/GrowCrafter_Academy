@@ -990,12 +990,14 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   Widget _compactOrderingTerminal(Rect stageRect) {
     final scale = stageRect.width / 1920;
     return Positioned(
-      left: stageRect.left + 210 * scale,
-      top: stageRect.top + 470 * scale,
+      // Dedicated counter-end position: clear of the POS register at x=545
+      // and the right display at x=845, outside the shopkeeper silhouette.
+      left: stageRect.left + 880 * scale,
+      top: stageRect.top + 614 * scale,
       child: SizedBox(
         key: const Key('s01-l3-ordering-terminal'),
-        width: 110 * scale,
-        height: 150 * scale,
+        width: 80 * scale,
+        height: 110 * scale,
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: const Color(0xFF202820),
@@ -1225,7 +1227,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                     _hotspot(
                       stageRect: rect,
                       normalized: _usesDataDrivenLayout
-                          ? const Rect.fromLTWH(0.10, 0.435, 0.07, 0.15)
+                          ? const Rect.fromLTWH(0.45, 0.55, 0.07, 0.14)
                           : const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
                       key: const Key('s01-hotspot-terminal'),
                       label: widget.catalogueLabel,

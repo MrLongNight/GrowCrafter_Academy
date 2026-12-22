@@ -91,9 +91,7 @@ class _HumanoidPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     final loadedModel = model;
-    if (loadedModel != null &&
-        loadedModel.isModular &&
-        _paintModel(canvas, size, loadedModel)) {
+    if (loadedModel != null && _paintModel(canvas, size, loadedModel)) {
       return;
     }
     final scale = math.min(size.width / 100, size.height / 220).toDouble();
@@ -352,7 +350,15 @@ class _HumanoidPainter extends CustomPainter {
         entry.key.name: entry.value,
     };
     final primitives = loadedModel.primitives
-        .where((primitive) => primitive.isVisibleFor(selected))
+        .where((primitive) {
+          if (primitive.name.startsWith('body_male')) {
+            return appearance.bodyType == CharacterBodyType.male;
+          }
+          if (primitive.name.startsWith('body_female')) {
+            return appearance.bodyType == CharacterBodyType.female;
+          }
+          return primitive.isVisibleFor(selected);
+        })
         .where((primitive) => primitive.positions.length <= 65535)
         .where(
           (primitive) => primitive.indices.every(
@@ -360,7 +366,7 @@ class _HumanoidPainter extends CustomPainter {
           ),
         )
         .toList(growable: false);
-    if (primitives.length < 2) return false;
+    if (primitives.isEmpty) return false;
 
     final rotated = <GlbPosition>[];
     final posedByPrimitive = <GlbCharacterPrimitive, List<GlbPosition>>{};
@@ -418,7 +424,11 @@ class _HumanoidPainter extends CustomPainter {
             207 - (point.y - minY) / rangeY * 192,
           ),
       ];
-      final color = switch (primitive.wardrobeSlot) {
+      final materialName = primitive.materialName?.toLowerCase() ?? '';
+      final color = materialName.startsWith('face_ink') ||
+              materialName.startsWith('ink_')
+          ? _outline
+          : switch (primitive.wardrobeSlot) {
         'hair' => Color(appearance.hairColor),
         'top' => Color(appearance.topColor),
         'bottom' => Color(appearance.bottomColor),
@@ -428,17 +438,20 @@ class _HumanoidPainter extends CustomPainter {
         'shirtPrint' => Color(appearance.accentColor),
         _ => Color(appearance.skinTone),
       };
+      final vertexColors = <Color>[
+        for (final point in projected)
+          point.y > minY + rangeY * 0.48
+              ? Color.lerp(color, Colors.black, 0.16)!
+              : Color.lerp(color, Colors.white, 0.12)!,
+      ];
       final indices = Uint16List.fromList(primitive.indices);
       final vertices = ui.Vertices(
         ui.VertexMode.triangles,
         points,
+        colors: vertexColors,
         indices: indices,
       );
-      canvas.drawVertices(
-        vertices,
-        ui.BlendMode.srcOver,
-        Paint()..color = color,
-      );
+      canvas.drawVertices(vertices, ui.BlendMode.srcOver, Paint());
       final outline = Path();
       for (
         var index = 0;
@@ -458,6 +471,41 @@ class _HumanoidPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2
           ..strokeJoin = StrokeJoin.round,
+      );
+    }
+    if (appearance.chestBadgeId != null ||
+        appearance.selectedItemIds.containsKey(WardrobeSlot.chestBadge)) {
+      final badge = Path()
+        ..moveTo(61, 77)
+        ..lineTo(68, 80)
+        ..lineTo(67, 88)
+        ..lineTo(61, 93)
+        ..lineTo(55, 88)
+        ..lineTo(54, 80)
+        ..close();
+      canvas.drawPath(badge, Paint()..color = Color(appearance.accentColor));
+      canvas.drawPath(
+        badge,
+        Paint()
+          ..color = _outline
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5,
+      );
+      canvas.drawLine(
+        const Offset(58, 84),
+        const Offset(61, 87),
+        Paint()
+          ..color = _outline
+          ..strokeWidth = 1.4
+          ..strokeCap = StrokeCap.round,
+      );
+      canvas.drawLine(
+        const Offset(61, 87),
+        const Offset(65, 81),
+        Paint()
+          ..color = _outline
+          ..strokeWidth = 1.4
+          ..strokeCap = StrokeCap.round,
       );
     }
     canvas.restore();
