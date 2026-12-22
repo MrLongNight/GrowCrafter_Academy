@@ -363,18 +363,24 @@ class _HumanoidPainter extends CustomPainter {
     if (primitives.length < 2) return false;
 
     final rotated = <GlbPosition>[];
+    final posedByPrimitive = <GlbCharacterPrimitive, List<GlbPosition>>{};
     final cosine = math.cos(yaw * math.pi / 180);
     final sine = math.sin(yaw * math.pi / 180);
     for (final primitive in primitives) {
-      for (final position in primitive.positions) {
-        rotated.add(
+      final posed = <GlbPosition>[
+        for (final position in primitive.positions)
+          _posePosition(primitive.name, position),
+      ];
+      final projected = <GlbPosition>[
+        for (final position in posed)
           GlbPosition(
             position.x * cosine + position.z * sine,
             position.y,
             -position.x * sine + position.z * cosine,
           ),
-        );
-      }
+      ];
+      posedByPrimitive[primitive] = projected;
+      rotated.addAll(projected);
     }
     final minX = rotated
         .map((point) => point.x)
@@ -404,10 +410,11 @@ class _HumanoidPainter extends CustomPainter {
     );
 
     for (final primitive in primitives) {
+      final projected = posedByPrimitive[primitive]!;
       final points = <Offset>[
-        for (final point in primitive.positions)
+        for (final point in projected)
           Offset(
-            18 + (point.x * cosine + point.z * sine - minX) / rangeX * 64,
+            18 + (point.x - minX) / rangeX * 64,
             207 - (point.y - minY) / rangeY * 192,
           ),
       ];
@@ -433,15 +440,16 @@ class _HumanoidPainter extends CustomPainter {
         Paint()..color = color,
       );
       final outline = Path();
-      for (var index = 0; index + 2 < primitive.indices.length; index += 3) {
-        final a = points[primitive.indices[index]];
-        final b = points[primitive.indices[index + 1]];
-        final c = points[primitive.indices[index + 2]];
+      for (
+        var index = 0;
+        index + 1 < primitive.outlineIndices.length;
+        index += 2
+      ) {
+        final a = points[primitive.outlineIndices[index]];
+        final b = points[primitive.outlineIndices[index + 1]];
         outline
           ..moveTo(a.dx, a.dy)
-          ..lineTo(b.dx, b.dy)
-          ..lineTo(c.dx, c.dy)
-          ..close();
+          ..lineTo(b.dx, b.dy);
       }
       canvas.drawPath(
         outline,
@@ -454,6 +462,44 @@ class _HumanoidPainter extends CustomPainter {
     }
     canvas.restore();
     return true;
+  }
+
+  GlbPosition _posePosition(String meshName, GlbPosition point) {
+    final name = meshName.toLowerCase();
+    final left = name.contains('left');
+    final arm = name.contains('_arm');
+    final leg = name.contains('_leg');
+    if (!arm && !leg) return point;
+
+    var angle = 0.0;
+    final pivotX = arm ? (left ? -0.24 : 0.24) : (left ? -0.12 : 0.12);
+    final pivotY = arm ? 0.45 : -0.05;
+    if (leg && (action == 'walk' || action == 'run')) {
+      final stride = action == 'run' ? 0.48 : 0.28;
+      angle = math.sin(phase) * stride * (left ? 1 : -1);
+    } else if (arm && (action == 'walk' || action == 'run')) {
+      final swing = action == 'run' ? 0.32 : 0.18;
+      angle = math.sin(phase) * swing * (left ? -1 : 1);
+    } else if (arm && action == 'wave' && !left) {
+      angle = -1.15;
+    } else if (arm && action == 'celebrate') {
+      angle = left ? 0.9 : -0.9;
+    } else if (arm && action == 'inspect' && !left) {
+      angle = -0.38;
+    } else if (arm && action == 'water_plant' && !left) {
+      angle = 0.48;
+    }
+    if (angle == 0) return point;
+
+    final dx = point.x - pivotX;
+    final dy = point.y - pivotY;
+    final cosine = math.cos(angle);
+    final sine = math.sin(angle);
+    return GlbPosition(
+      pivotX + dx * cosine - dy * sine,
+      pivotY + dx * sine + dy * cosine,
+      point.z,
+    );
   }
 
   void _shape(Canvas canvas, Path path, Color color) {
