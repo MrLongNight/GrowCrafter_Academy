@@ -164,7 +164,8 @@
       "meshName": "hair_short_messy",
       "unlock": {
         "type": "freeBasic"
-      }
+      },
+      "default": true
     },
     {
       "id": "hair_bun",
@@ -218,7 +219,8 @@
       "meshName": "top_tshirt",
       "unlock": {
         "type": "freeBasic"
-      }
+      },
+      "default": true
     },
     {
       "id": "top_hoodie",
@@ -293,7 +295,8 @@
       "meshName": "bottom_jeans",
       "unlock": {
         "type": "freeBasic"
-      }
+      },
+      "default": true
     },
     {
       "id": "bottom_cargo",
@@ -329,7 +332,8 @@
       "meshName": "shoes_sneakers",
       "unlock": {
         "type": "freeBasic"
-      }
+      },
+      "default": true
     },
     {
       "id": "shoes_boots",
@@ -505,50 +509,6 @@
         "type": "iapPack",
         "iapPackId": "pack_artisan_gardener",
         "displayPriceLabel": "3,99 €"
-      }
-    },
-    {
-      "id": "badge_seedling_starter",
-      "label": "Keimlings-Starter",
-      "slot": "chestBadge",
-      "meshName": "chest_badge_mount",
-      "bone": "Chest",
-      "unlock": {
-        "type": "skillMilestone",
-        "requiredCourseOrSkillId": "T1_E04"
-      }
-    },
-    {
-      "id": "badge_light_climate",
-      "label": "Licht-&-Klima-Kenner",
-      "slot": "chestBadge",
-      "meshName": "chest_badge_mount",
-      "bone": "Chest",
-      "unlock": {
-        "type": "skillMilestone",
-        "requiredCourseOrSkillId": "T1_E03"
-      }
-    },
-    {
-      "id": "badge_hydro_pioneer",
-      "label": "Hydro-Pionier",
-      "slot": "chestBadge",
-      "meshName": "chest_badge_mount",
-      "bone": "Chest",
-      "unlock": {
-        "type": "skillMilestone",
-        "requiredCourseOrSkillId": "T7_S1"
-      }
-    },
-    {
-      "id": "badge_living_soil",
-      "label": "Living-Soil-Meister",
-      "slot": "chestBadge",
-      "meshName": "chest_badge_mount",
-      "bone": "Chest",
-      "unlock": {
-        "type": "skillMilestone",
-        "requiredCourseOrSkillId": "T1_S2"
       }
     }
   ],
