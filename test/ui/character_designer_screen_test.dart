@@ -31,6 +31,9 @@ void main() {
     ]) {
       expect(find.byKey(Key('wardrobe-animation-$action')), findsOneWidget);
     }
+    await tester.tap(find.byKey(const Key('wardrobe-animation-wave')));
+    await tester.pump();
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('wardrobe-category-1')));
     await tester.pumpAndSettle();
     expect(find.text('Haar- und Mützenfarbe'), findsOneWidget);

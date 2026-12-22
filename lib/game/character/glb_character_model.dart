@@ -164,11 +164,16 @@ class GlbCharacterModel {
       final translation = _numberList(node['translation'], const [0, 0, 0]);
       final rotation = _numberList(node['rotation'], const [0, 0, 0, 1]);
       final scale = _numberList(node['scale'], const [1, 1, 1]);
+      final rawMatrix = node['matrix'];
+      final matrix = rawMatrix is List && rawMatrix.length == 16
+          ? _numberList(rawMatrix, const [])
+          : null;
       nodeData.add(_GlbNodeData(
         name: node['name'] is String ? node['name']! as String : '',
         translation: translation,
         rotation: rotation,
         scale: scale,
+        matrix: matrix,
       ));
       for (final child in _asList(node['children'])) {
         if (child is int && child >= 0 && child < nodes.length) {
@@ -319,6 +324,7 @@ class GlbCharacterModel {
     final localScales = <List<double>>[
       for (final node in _nodes) List<double>.of(node.scale),
     ];
+    final animatedNodes = <int>{};
     final clip = _animations[action] ?? _animations['idle'];
     if (clip != null && clip.tracks.isNotEmpty) {
       final safePhase = phase.isFinite ? (phase % 1 + 1) % 1 : 0.0;
@@ -328,13 +334,22 @@ class GlbCharacterModel {
         final value = track.sample(time);
         switch (track.path) {
           case 'translation':
-            if (value.length == 3) localTranslations[track.nodeIndex] = value;
+            if (value.length == 3) {
+              localTranslations[track.nodeIndex] = value;
+              animatedNodes.add(track.nodeIndex);
+            }
             break;
           case 'rotation':
-            if (value.length == 4) localRotations[track.nodeIndex] = value;
+            if (value.length == 4) {
+              localRotations[track.nodeIndex] = value;
+              animatedNodes.add(track.nodeIndex);
+            }
             break;
           case 'scale':
-            if (value.length == 3) localScales[track.nodeIndex] = value;
+            if (value.length == 3) {
+              localScales[track.nodeIndex] = value;
+              animatedNodes.add(track.nodeIndex);
+            }
             break;
         }
       }
@@ -359,11 +374,13 @@ class GlbCharacterModel {
       final cached = globals[index];
       if (cached != null) return cached;
       final node = _nodes[index];
-      final local = _composeMatrix(
-        localTranslations[index],
-        localRotations[index],
-        localScales[index],
-      );
+      final local = node.matrix != null && !animatedNodes.contains(index)
+          ? List<double>.of(node.matrix!)
+          : _composeMatrix(
+              localTranslations[index],
+              localRotations[index],
+              localScales[index],
+            );
       final parent = _parents[index];
       final result = parent >= 0
           ? _multiplyMatrix(globalMatrix(parent), local)
@@ -724,11 +741,18 @@ class GlbCharacterModel {
 }
 
 class _GlbNodeData {
-  const _GlbNodeData({required this.name, required this.translation, required this.rotation, required this.scale});
+  const _GlbNodeData({
+    required this.name,
+    required this.translation,
+    required this.rotation,
+    required this.scale,
+    this.matrix,
+  });
   final String name;
   final List<double> translation;
   final List<double> rotation;
   final List<double> scale;
+  final List<double>? matrix;
 }
 
 class _GlbSkinData {
@@ -907,4 +931,3 @@ class _GlbAnimationClip {
   double get end =>
       tracks.map((track) => track.times.last).reduce((a, b) => a > b ? a : b);
 }
-

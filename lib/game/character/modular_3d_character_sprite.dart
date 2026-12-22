@@ -360,37 +360,49 @@ class _HumanoidPainter extends CustomPainter {
         .toList(growable: false);
     if (primitives.isEmpty) return false;
 
-    final rotated = <GlbPosition>[];
-    final posedByPrimitive = <GlbCharacterPrimitive, List<GlbPosition>>{};
+    final projectedByPrimitive = <GlbCharacterPrimitive, List<GlbPosition>>{};
+    final depthByPrimitive = <GlbCharacterPrimitive, double>{};
+    final projectedAll = <GlbPosition>[];
     final cosine = math.cos(yaw * math.pi / 180);
     final sine = math.sin(yaw * math.pi / 180);
+    const cameraDistance = 4.0;
+    const focalLength = 360.0;
+    const cameraTargetY = 1.0;
     for (final primitive in primitives) {
       final posed = loadedModel.posePositions(primitive, action, phase);
-      final projected = <GlbPosition>[
-        for (final position in posed)
-          GlbPosition(
-            position.x * cosine + position.z * sine,
-            position.y,
-            -position.x * sine + position.z * cosine,
-          ),
-      ];
-      posedByPrimitive[primitive] = projected;
-      rotated.addAll(projected);
+      final projected = <GlbPosition>[];
+      var depthTotal = 0.0;
+      for (final position in posed) {
+        final rotatedX = position.x * cosine + position.z * sine;
+        final rotatedZ = -position.x * sine + position.z * cosine;
+        final depth = (cameraDistance - rotatedZ).clamp(0.5, 20.0).toDouble();
+        final screenX = 50 + rotatedX * focalLength / depth;
+        final screenY = 110 - (position.y - cameraTargetY) * focalLength / depth;
+        projected.add(GlbPosition(screenX, screenY, depth));
+        projectedAll.add(GlbPosition(screenX, screenY, depth));
+        depthTotal += depth;
+      }
+      projectedByPrimitive[primitive] = projected;
+      depthByPrimitive[primitive] = depthTotal / projected.length;
     }
-    final minX = rotated
+    if (projectedAll.isEmpty) return false;
+    final minX = projectedAll
         .map((point) => point.x)
         .reduce((a, b) => a < b ? a : b);
-    final maxX = rotated
+    final maxX = projectedAll
         .map((point) => point.x)
         .reduce((a, b) => a > b ? a : b);
-    final minY = rotated
+    final minY = projectedAll
         .map((point) => point.y)
         .reduce((a, b) => a < b ? a : b);
-    final maxY = rotated
+    final maxY = projectedAll
         .map((point) => point.y)
         .reduce((a, b) => a > b ? a : b);
     final rangeX = (maxX - minX).clamp(0.0001, double.infinity).toDouble();
     final rangeY = (maxY - minY).clamp(0.0001, double.infinity).toDouble();
+    final fitScale = math.min(64 / rangeX, 192 / rangeY).toDouble();
+    final offsetX = 50 - (minX + maxX) * 0.5 * fitScale;
+    final offsetY = 110 - (minY + maxY) * 0.5 * fitScale;
     final scale = math.min(size.width / 100, size.height / 220).toDouble();
     final origin = Offset(
       (size.width - 100 * scale) / 2,
@@ -404,13 +416,17 @@ class _HumanoidPainter extends CustomPainter {
       Paint()..color = const Color(0x33000000),
     );
 
-    for (final primitive in primitives) {
-      final projected = posedByPrimitive[primitive]!;
+    final drawOrder = [...primitives]
+      ..sort(
+        (a, b) => depthByPrimitive[b]!.compareTo(depthByPrimitive[a]!),
+      );
+    for (final primitive in drawOrder) {
+      final projected = projectedByPrimitive[primitive]!;
       final points = <Offset>[
         for (final point in projected)
           Offset(
-            18 + (point.x - minX) / rangeX * 64,
-            207 - (point.y - minY) / rangeY * 192,
+            point.x * fitScale + offsetX,
+            point.y * fitScale + offsetY,
           ),
       ];
       final materialName = primitive.materialName?.toLowerCase() ?? '';
@@ -418,15 +434,14 @@ class _HumanoidPainter extends CustomPainter {
               materialName.startsWith('ink_')
           ? _outline
           : switch (primitive.wardrobeSlot) {
-        'hair' => Color(appearance.hairColor),
-        'top' => Color(appearance.topColor),
-        'bottom' => Color(appearance.bottomColor),
-        'shoes' => Color(appearance.shoeColor),
-        'accessory' ||
-        'chestBadge' ||
-        'shirtPrint' => Color(appearance.accentColor),
-        _ => Color(appearance.skinTone),
-      };
+              'hair' => Color(appearance.hairColor),
+              'top' => Color(appearance.topColor),
+              'bottom' => Color(appearance.bottomColor),
+              'shoes' => Color(appearance.shoeColor),
+              'accessory' || 'chestBadge' || 'shirtPrint' =>
+                Color(appearance.accentColor),
+              _ => Color(appearance.skinTone),
+            };
       final vertexColors = <Color>[
         for (final point in projected)
           point.y > minY + rangeY * 0.48

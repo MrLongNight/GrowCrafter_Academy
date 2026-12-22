@@ -24,7 +24,8 @@ class CharacterDesignerScreen extends ConsumerStatefulWidget {
   ConsumerState<CharacterDesignerScreen> createState() => _CharacterDesignerScreenState();
 }
 
-class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScreen> {
+class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScreen>
+    with SingleTickerProviderStateMixin {
   static const _categories = ['Typ & Hautton', 'Haare & Kopf', 'Oberteile', 'Beine & Schuhe', 'Kurs-Badges & Extras'];
   static const _badges = <Map<String, Object>>[
     {'id':'badge_seedling_starter','label':'Keimlings-Starter','icon':Icons.eco,'idReq':'T1_E04','type':'skillMilestone'},
@@ -46,13 +47,35 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
   double _yaw = 0;
   String? _previewOnly;
   bool _saving = false;
+  late final AnimationController _previewAnimation;
 
   @override
   void initState() {
     super.initState();
     _draft = ref.read(characterAppearanceProvider);
     _preview = _draft;
+    _previewAnimation = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1600),
+    );
     _loadCatalog();
+  }
+
+  @override
+  void dispose() {
+    _previewAnimation.dispose();
+    super.dispose();
+  }
+
+  void _playAction(String action) {
+    setState(() => _action = action);
+    if (action == 'idle') {
+      _previewAnimation
+        ..stop()
+        ..value = 0;
+    } else {
+      _previewAnimation.forward(from: 0);
+    }
   }
 
   Future<void> _loadCatalog() async {
@@ -367,9 +390,19 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
               Expanded(child:GestureDetector(
                 key:const Key('wardrobe-character-stage'),
                 onHorizontalDragUpdate:(details)=>setState(()=>_yaw=(_yaw+details.delta.dx*1.2)%360),
-                child:SizedBox(width:double.infinity,child:Modular3DCharacterSprite(
-                  key:const Key('wardrobe-modular-character'),appearance:_preview,animationActionId:_action,yawDegrees:_yaw,
-                )),
+                child:SizedBox(
+                  width:double.infinity,
+                  child:AnimatedBuilder(
+                    animation:_previewAnimation,
+                    builder:(context,_)=>Modular3DCharacterSprite(
+                      key:const Key('wardrobe-modular-character'),
+                      appearance:_preview,
+                      animationActionId:_action,
+                      yawDegrees:_yaw,
+                      animationPhase:_previewAnimation.value,
+                    ),
+                  ),
+                ),
               )),
               Wrap(spacing:4,alignment:WrapAlignment.center,children:[
                 for(final action in const [
@@ -394,7 +427,7 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
                       'harvest'=>'Ernten',
                       _=>'Jubeln',
                     }),
-                    selected:_action==action,onSelected:(_)=>setState(()=>_action=action),
+                    selected:_action==action,onSelected:(_)=>_playAction(action),
                   ),
               ]),
               if(_previewOnly!=null) const Padding(padding:EdgeInsets.all(4),child:Text('Nur Vorschau – nicht gespeichert')),
