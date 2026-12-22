@@ -911,10 +911,16 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
           child: FractionalTranslation(
             translation: const Offset(-0.5, -1),
             child: SizedBox(
-              width: (track.trackId == 'street_vehicles' ? 360.0 : 150.0) *
-                  stageRect.width / layout.canvasWidth * track.scale,
-              height: (track.trackId == 'street_vehicles' ? 210.0 : 280.0) *
-                  stageRect.width / layout.canvasWidth * track.scale,
+              width:
+                  (track.trackId == 'street_vehicles' ? 360.0 : 150.0) *
+                  stageRect.width /
+                  layout.canvasWidth *
+                  track.scale,
+              height:
+                  (track.trackId == 'street_vehicles' ? 210.0 : 280.0) *
+                  stageRect.width /
+                  layout.canvasWidth *
+                  track.scale,
               child: Align(
                 alignment: Alignment.bottomCenter,
                 child: ExcludeSemantics(
@@ -976,8 +982,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          if (_sceneSkyLayer(fallbackSky) case final Widget skyLayer)
-            skyLayer,
+          if (_sceneSkyLayer(fallbackSky) case final Widget skyLayer) skyLayer,
           ..._layoutTrafficWidgets(stageRect, reducedMotion),
         ],
       ),
@@ -1225,12 +1230,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                       stageRect: rect,
                       normalized: _usesDataDrivenLayout
                           ? const Rect.fromLTWH(0.10, 0.435, 0.07, 0.15)
-                          : const Rect.fromLTWH(
-                              0.340,
-                              0.480,
-                              0.100,
-                              0.190,
-                            ),
+                          : const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
                       key: const Key('s01-hotspot-terminal'),
                       label: widget.catalogueLabel,
                       onTap: widget.onTapCatalogue!,
@@ -1288,8 +1288,7 @@ class _GrowshopWindowGlassClipper extends CustomClipper<Path> {
   }
 
   @override
-  bool shouldReclip(covariant _GrowshopWindowGlassClipper oldClipper) =>
-      false;
+  bool shouldReclip(covariant _GrowshopWindowGlassClipper oldClipper) => false;
 }
 
 /// Pixel-identical counter-front crop from the approved cleanplate.
