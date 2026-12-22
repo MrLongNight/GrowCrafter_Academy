@@ -82,11 +82,14 @@ class GlbCharacterModel {
   const GlbCharacterModel._({
     required this.primitives,
     required this.animationNames,
-    required this._nodes,
-    required this._skins,
-    required this._parents,
-    required this._animations,
-  });
+    required List<_GlbNodeData> nodes,
+    required List<_GlbSkinData> skins,
+    required List<int> parents,
+    required Map<String, _GlbAnimationClip> animations,
+  }) : _nodes = nodes,
+       _skins = skins,
+       _parents = parents,
+       _animations = animations;
 
   static const String assetPath =
       'game_assets/runtime/characters/modular_humanoid_v1.glb';
@@ -287,10 +290,10 @@ class GlbCharacterModel {
     return GlbCharacterModel._(
       primitives: List.unmodifiable(primitives),
       animationNames: Set.unmodifiable(animationNames),
-      _nodes: List.unmodifiable(nodeData),
-      _skins: List.unmodifiable(skins),
-      _parents: List.unmodifiable(parents),
-      _animations: Map.unmodifiable(animations),
+      nodes: List.unmodifiable(nodeData),
+      skins: List.unmodifiable(skins),
+      parents: List.unmodifiable(parents),
+      animations: Map.unmodifiable(animations),
     );
   }
 
@@ -840,8 +843,7 @@ class _GlbAnimationTrack {
     final a = _keyValue(lower);
     final b = _keyValue(upper);
     List<double> result;
-    if (interpolation == 'CUBICSPLINE' &&
-        values.length >= times.length * 3) {
+    if (interpolation == 'CUBICSPLINE' && values.length >= times.length * 3) {
       final outTangent = values[lower * 3 + 2];
       final inTangent = values[upper * 3];
       final t2 = amount * amount;
@@ -899,12 +901,10 @@ class _GlbAnimationClip {
   final String name;
   final List<_GlbAnimationTrack> tracks;
 
-  double get start => tracks
-      .map((track) => track.times.first)
-      .reduce((a, b) => a < b ? a : b);
+  double get start =>
+      tracks.map((track) => track.times.first).reduce((a, b) => a < b ? a : b);
 
-  double get end => tracks
-      .map((track) => track.times.last)
-      .reduce((a, b) => a > b ? a : b);
+  double get end =>
+      tracks.map((track) => track.times.last).reduce((a, b) => a > b ? a : b);
 }
 
