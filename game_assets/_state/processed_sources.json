@@ -683,18 +683,6 @@
       ],
       "processed_at": "2026-12-16T00:33:13+00:00"
     },
-    "scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg": {
-      "sha256": "c61a525a3f2cb192e29bbb4ca3d7d716efa260a74393fdb5a3962ec4dcc2624e",
-      "processor_version": "2.7.0",
-      "params_hash": "1deb1de53d3448b2b8098f744adf99386515ed4833778e97a2b3242034bb9052",
-      "render_params_hash": "768ac8377ab93f6512b81cef9f2d1ff4a9d5196c814b3a7676365285161124aa",
-      "integration_hash": "1d6e90c405a9981cb148164076d4fdf88dca72923b19311172d9c0f84dcb499e",
-      "outputs": [
-        "scenes/S01_growshop/l3_occlusion/door_states_01_trans",
-        "scenes/S01_growshop/l3_occlusion/door_states_02_trans"
-      ],
-      "processed_at": "2026-12-16T00:33:13+00:00"
-    },
     "scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_a__full__raw_NEW.jpg": {
       "sha256": "f32d3373913fac084e10d7409c25d8cf4105cdb3856a7a61f7a8af7001549649",
       "processor_version": "2.7.0",
