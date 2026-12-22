@@ -351,10 +351,10 @@ class _HumanoidPainter extends CustomPainter {
     };
     final primitives = loadedModel.primitives
         .where((primitive) {
-          if (primitive.name == 'body_male') {
+          if (primitive.name.startsWith('body_male')) {
             return appearance.bodyType == CharacterBodyType.male;
           }
-          if (primitive.name == 'body_female') {
+          if (primitive.name.startsWith('body_female')) {
             return appearance.bodyType == CharacterBodyType.female;
           }
           return primitive.isVisibleFor(selected);
@@ -424,7 +424,11 @@ class _HumanoidPainter extends CustomPainter {
             207 - (point.y - minY) / rangeY * 192,
           ),
       ];
-      final color = switch (primitive.wardrobeSlot) {
+      final materialName = primitive.materialName?.toLowerCase() ?? '';
+      final color = materialName.startsWith('face_ink') ||
+              materialName.startsWith('ink_')
+          ? _outline
+          : switch (primitive.wardrobeSlot) {
         'hair' => Color(appearance.hairColor),
         'top' => Color(appearance.topColor),
         'bottom' => Color(appearance.bottomColor),

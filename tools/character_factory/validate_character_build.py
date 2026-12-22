@@ -93,8 +93,9 @@ def main():
                 a,b,c=(positions[idx[i]],positions[idx[i+1]],positions[idx[i+2]])
                 ab=[b[k]-a[k] for k in range(3)]; ac=[c[k]-a[k] for k in range(3)]
                 cross=(ab[1]*ac[2]-ab[2]*ac[1],ab[2]*ac[0]-ab[0]*ac[2],ab[0]*ac[1]-ab[1]*ac[0])
-                if sum(v*v for v in cross)<1e-20:
-                    errors.append("Degeneriertes Dreieck in "+str(mesh.get("name"))); break
+                area_squared=sum(v*v for v in cross)
+                if area_squared<1e-20:
+                    errors.append(f"Degeneriertes Dreieck in {mesh.get('name')} (Indices {idx[i:i+3]}, Fläche² {area_squared:.3e})"); break
     if errors: fail(errors)
     rows=[("GLB",f"{len(data):,} bytes","OK"),("Named meshes",str(len(meshes)),"OK"),("Rig bones",str(len(REQUIRED_BONES)),"OK"),("Animations",", ".join(sorted(clips)),"OK"),("Wardrobe items",str(len(catalog.get("items",[]))),"OK"),("Skin presets",str(len(catalog.get("skinTones",[]))),"OK")]
     summary=os.environ.get("GITHUB_STEP_SUMMARY")

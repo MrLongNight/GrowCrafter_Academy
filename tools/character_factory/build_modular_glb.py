@@ -73,9 +73,15 @@ def add_cube(parts, loc, scale, mat, bevel=.07):
     ob=bpy.context.object; ob.name="part"; ob.dimensions=scale
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     if bevel:
-        mod=ob.modifiers.new("Soft rounded comic edges","BEVEL"); mod.width=bevel; mod.segments=3
+        safe_bevel=min(bevel,min(scale)*0.20)
+        mod=ob.modifiers.new("Soft rounded comic edges","BEVEL"); mod.width=safe_bevel; mod.segments=3
         ob.modifiers.new("Weighted corner normals","WEIGHTED_NORMAL")
         bpy.context.view_layer.objects.active=ob; bpy.ops.object.modifier_apply(modifier=mod.name)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.mesh.dissolve_degenerate(threshold=1e-7)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        ob.data.validate(verbose=True,clean_customdata=True)
     ob.data.materials.append(mat); parts.append(ob)
 
 def add_cylinder(parts, loc, radius, depth, mat, rotation=(0,0,0)):
@@ -84,11 +90,13 @@ def add_cylinder(parts, loc, radius, depth, mat, rotation=(0,0,0)):
 
 def join_parts(parts, name, rig, bone_name, default=False, slot=None, item_id=None):
     if not parts: return None
-    bpy.ops.object.select_all(action="DESELECT")
-    for ob in parts: ob.select_set(True)
-    bpy.context.view_layer.objects.active=parts[0]
-    bpy.ops.object.join()
-    ob=parts[0]; ob.name=name; ob.data.name=name
+    ob=parts[0]
+    if len(parts)>1:
+        bpy.ops.object.select_all(action="DESELECT")
+        for part in parts: part.select_set(True)
+        bpy.context.view_layer.objects.active=ob
+        bpy.ops.object.join()
+    ob.name=name; ob.data.name=name
     vertex_groups={}
     assignments={}
     for vertex in ob.data.vertices:
