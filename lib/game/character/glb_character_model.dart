@@ -1,3 +1,4 @@
+// dart format off
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -390,54 +391,6 @@ class GlbCharacterModel {
     return 0;
   }
 
-class _GlbNodeData {
-  const _GlbNodeData({required this.name, required this.translation, required this.rotation, required this.scale});
-  final String name;
-  final List<double> translation;
-  final List<double> rotation;
-  final List<double> scale;
-}
-
-class _GlbSkinData {
-  const _GlbSkinData(this.joints, this.inverseBindMatrices);
-  final List<int> joints;
-  final List<List<double>> inverseBindMatrices;
-}
-
-List<double> _identityMatrix() => [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
-
-List<double> _composeMatrix(List<double> t, List<double> q, List<double> s) {
-  final x=q[0], y=q[1], z=q[2], w=q[3];
-  final xx=x*x, yy=y*y, zz=z*z, xy=x*y, xz=x*z, yz=y*z, wx=w*x, wy=w*y, wz=w*z;
-  return [
-    (1-2*(yy+zz))*s[0], (2*(xy+wz))*s[0], (2*(xz-wy))*s[0], 0,
-    (2*(xy-wz))*s[1], (1-2*(xx+zz))*s[1], (2*(yz+wx))*s[1], 0,
-    (2*(xz+wy))*s[2], (2*(yz-wx))*s[2], (1-2*(xx+yy))*s[2], 0,
-    t[0],t[1],t[2],1,
-  ];
-}
-
-List<double> _multiplyMatrix(List<double> a, List<double> b) {
-  final result=List<double>.filled(16,0);
-  for(var c=0;c<4;c++){for(var r=0;r<4;r++){for(var k=0;k<4;k++){result[c*4+r]+=a[k*4+r]*b[c*4+k];}}}
-  return result;
-}
-
-List<double> _multiplyQuaternion(List<double> a, List<double> b) => [
-  a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],
-  a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],
-  a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],
-  a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2],
-];
-
-GlbPosition _transformMatrixPoint(List<double> m, GlbPosition p) {
-  final x=m[0]*p.x+m[4]*p.y+m[8]*p.z+m[12];
-  final y=m[1]*p.x+m[5]*p.y+m[9]*p.z+m[13];
-  final z=m[2]*p.x+m[6]*p.y+m[10]*p.z+m[14];
-  final w=m[3]*p.x+m[7]*p.y+m[11]*p.z+m[15];
-  return w==0 || w==1 ? GlbPosition(x,y,z) : GlbPosition(x/w,y/w,z/w);
-}
-
   static List<int> _boundaryEdges(List<int> indices) {
     final counts = <(int, int), int>{};
     for (var index = 0; index + 2 < indices.length; index += 3) {
@@ -654,3 +607,52 @@ GlbPosition _transformMatrixPoint(List<double> m, GlbPosition p) {
   static int _asInt(Object? value, int fallback) =>
       value is int ? value : fallback;
 }
+
+class _GlbNodeData {
+  const _GlbNodeData({required this.name, required this.translation, required this.rotation, required this.scale});
+  final String name;
+  final List<double> translation;
+  final List<double> rotation;
+  final List<double> scale;
+}
+
+class _GlbSkinData {
+  const _GlbSkinData(this.joints, this.inverseBindMatrices);
+  final List<int> joints;
+  final List<List<double>> inverseBindMatrices;
+}
+
+List<double> _identityMatrix() => [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
+
+List<double> _composeMatrix(List<double> t, List<double> q, List<double> s) {
+  final x=q[0], y=q[1], z=q[2], w=q[3];
+  final xx=x*x, yy=y*y, zz=z*z, xy=x*y, xz=x*z, yz=y*z, wx=w*x, wy=w*y, wz=w*z;
+  return [
+    (1-2*(yy+zz))*s[0], (2*(xy+wz))*s[0], (2*(xz-wy))*s[0], 0,
+    (2*(xy-wz))*s[1], (1-2*(xx+zz))*s[1], (2*(yz+wx))*s[1], 0,
+    (2*(xz+wy))*s[2], (2*(yz-wx))*s[2], (1-2*(xx+yy))*s[2], 0,
+    t[0],t[1],t[2],1,
+  ];
+}
+
+List<double> _multiplyMatrix(List<double> a, List<double> b) {
+  final result=List<double>.filled(16,0);
+  for(var c=0;c<4;c++){for(var r=0;r<4;r++){for(var k=0;k<4;k++){result[c*4+r]+=a[k*4+r]*b[c*4+k];}}}
+  return result;
+}
+
+List<double> _multiplyQuaternion(List<double> a, List<double> b) => [
+  a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],
+  a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],
+  a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],
+  a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2],
+];
+
+GlbPosition _transformMatrixPoint(List<double> m, GlbPosition p) {
+  final x=m[0]*p.x+m[4]*p.y+m[8]*p.z+m[12];
+  final y=m[1]*p.x+m[5]*p.y+m[9]*p.z+m[13];
+  final z=m[2]*p.x+m[6]*p.y+m[10]*p.z+m[14];
+  final w=m[3]*p.x+m[7]*p.y+m[11]*p.z+m[15];
+  return w==0 || w==1 ? GlbPosition(x,y,z) : GlbPosition(x/w,y/w,z/w);
+}
+// dart format on
