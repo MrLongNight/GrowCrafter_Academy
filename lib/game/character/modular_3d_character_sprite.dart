@@ -2,9 +2,51 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
 import 'package:growcrafter_academy/game/character/glb_character_model.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Maps wardrobe IDs of older savegames and the onboarding quick controls to
+/// catalog IDs that match the mesh names in the shipped GLB.
+Map<String, String> resolveWardrobeSelection(
+  Map<WardrobeSlot, String> selected,
+) {
+  const legacy = <String, String>{
+    'short_hair': 'hair_short_messy',
+    'long_hair': 'hair_bob',
+    'curly_hair': 'hair_curls',
+    'grower_hoodie': 'top_hoodie',
+    'work_shirt': 'top_flannel',
+    'botanical_tee': 'top_tshirt',
+    'work_pants': 'bottom_cargo',
+    'jeans': 'bottom_jeans',
+    'shorts': 'bottom_shorts',
+    'sneakers': 'shoes_sneakers',
+    'boots': 'shoes_boots',
+    'work_shoes': 'shoes_canvas',
+    'glasses': 'acc_glasses',
+    'leaf_print': 'print_leaf',
+  };
+  final resolved = <String, String>{
+    for (final entry in selected.entries)
+      entry.key.name: legacy[entry.value] ?? entry.value,
+  };
+  // The former cap accessory is a headwear mesh in the hair slot today.
+  if (resolved['accessory'] == 'cap') {
+    resolved
+      ..remove('accessory')
+      ..['hair'] = 'hat_cap';
+  }
+  return resolved;
+}
+
+/// Chest badge position on the 100x220 painter canvas for [yawDegrees], or
+/// `null` while the chest is turned away from the camera.
+Offset? chestBadgeAnchor(double yawDegrees) {
+  final radians = yawDegrees * math.pi / 180;
+  if (math.cos(radians) < 0.2) return null;
+  return Offset(50 + 9 * math.cos(radians) + 8 * math.sin(radians), 84);
+}
 
 /// Paints the modular humanoid with a projected comic-book 3D silhouette.
 ///
@@ -115,6 +157,7 @@ class _HumanoidPainter extends CustomPainter {
       'water_plant' => 19.0,
       _ => 0.0,
     };
+    final selection = resolveWardrobeSelection(appearance.selectedItemIds);
     final feminine = appearance.bodyType == CharacterBodyType.female;
     final torso = Path()
       ..moveTo(feminine ? 34 : 30, 70)
@@ -123,9 +166,8 @@ class _HumanoidPainter extends CustomPainter {
       ..quadraticBezierTo(50, feminine ? 143 : 145, feminine ? 27 : 22, 133)
       ..close();
     _shape(canvas, torso, Color(appearance.topColor));
-    final bottomStyle =
-        appearance.selectedItemIds[WardrobeSlot.bottom] ?? 'work_pants';
-    final bottomHem = bottomStyle == 'shorts' ? 162.0 : 191.0;
+    final shorts = selection['bottom'] == 'bottom_shorts';
+    final bottomHem = shorts ? 162.0 : 191.0;
     _shape(
       canvas,
       Path()
@@ -155,25 +197,20 @@ class _HumanoidPainter extends CustomPainter {
     );
     _limb(
       canvas,
-      Offset(39, (bottomStyle == 'shorts' ? 157 : 183) + stride),
-      Offset(34, 207),
-      Color(
-        bottomStyle == 'shorts' ? appearance.skinTone : appearance.bottomColor,
-      ),
+      Offset(39, (shorts ? 157 : 183) + stride),
+      const Offset(34, 207),
+      Color(shorts ? appearance.skinTone : appearance.bottomColor),
       12,
     );
     _limb(
       canvas,
-      Offset(61, (bottomStyle == 'shorts' ? 157 : 183) - stride),
-      Offset(66, 207),
-      Color(
-        bottomStyle == 'shorts' ? appearance.skinTone : appearance.bottomColor,
-      ),
+      Offset(61, (shorts ? 157 : 183) - stride),
+      const Offset(66, 207),
+      Color(shorts ? appearance.skinTone : appearance.bottomColor),
       12,
     );
-    final topStyle =
-        appearance.selectedItemIds[WardrobeSlot.top] ?? 'grower_hoodie';
-    if (topStyle == 'grower_hoodie') {
+    final topStyle = selection['top'] ?? 'top_hoodie';
+    if (topStyle.contains('hoodie')) {
       _shape(
         canvas,
         Path()
@@ -205,7 +242,7 @@ class _HumanoidPainter extends CustomPainter {
         ),
         Paint()..color = Color(appearance.accentColor).withValues(alpha: 0.5),
       );
-    } else if (topStyle == 'work_shirt') {
+    } else if (topStyle == 'top_flannel') {
       canvas.drawLine(
         const Offset(50, 76),
         const Offset(50, 130),
@@ -243,9 +280,8 @@ class _HumanoidPainter extends CustomPainter {
       const Radius.circular(17),
     );
     _rounded(canvas, head, Color(appearance.skinTone));
-    final hairStyle =
-        appearance.selectedItemIds[WardrobeSlot.hair] ?? 'short_hair';
-    final longHair = hairStyle == 'long_hair';
+    final hairStyle = selection['hair'] ?? 'hair_short_messy';
+    final longHair = hairStyle == 'hair_bob';
     final hair = Path()
       ..moveTo(longHair ? 25 : 30, 39)
       ..quadraticBezierTo(25, 4, 50, 5)
@@ -255,7 +291,7 @@ class _HumanoidPainter extends CustomPainter {
       ..lineTo(longHair ? 27 : 30, longHair ? 66 : 39)
       ..close();
     _shape(canvas, hair, Color(appearance.hairColor));
-    if (hairStyle == 'curly_hair') {
+    if (hairStyle == 'hair_curls') {
       for (final point in const [
         Offset(34, 14),
         Offset(43, 7),
@@ -284,8 +320,7 @@ class _HumanoidPainter extends CustomPainter {
     canvas.drawCircle(Offset(eyeX, 39), 1.8, eye);
     canvas.drawCircle(Offset(eyeX + 9, 39), 1.8, eye);
 
-    final accessory = appearance.selectedItemIds[WardrobeSlot.accessory];
-    if (accessory == 'cap') {
+    if (hairStyle == 'hat_cap') {
       _shape(
         canvas,
         Path()
@@ -296,7 +331,8 @@ class _HumanoidPainter extends CustomPainter {
           ..close(),
         Color(appearance.accentColor),
       );
-    } else if (accessory == 'glasses') {
+    }
+    if (selection['accessory'] == 'acc_glasses') {
       final glasses = Paint()
         ..color = _outline
         ..style = PaintingStyle.stroke
@@ -317,7 +353,7 @@ class _HumanoidPainter extends CustomPainter {
       );
       canvas.drawLine(const Offset(47, 38), const Offset(53, 38), glasses);
     }
-    if (appearance.selectedItemIds[WardrobeSlot.shirtPrint] == 'leaf_print') {
+    if (selection['shirtPrint'] == 'print_leaf') {
       final printPaint = Paint()..color = Color(appearance.accentColor);
       canvas.drawOval(const Rect.fromLTWH(43, 91, 8, 15), printPaint);
       canvas.drawLine(
@@ -328,20 +364,12 @@ class _HumanoidPainter extends CustomPainter {
           ..strokeWidth = 1.2,
       );
     }
-    final badgeId =
-        appearance.chestBadgeId ??
-        appearance.selectedItemIds[WardrobeSlot.chestBadge];
-    if (badgeId != null) {
-      _paintBadge(canvas, const Offset(61, 84), badgeId);
-    }
+    _paintSelectedBadge(canvas);
     canvas.restore();
   }
 
   bool _paintModel(Canvas canvas, Size size, GlbCharacterModel loadedModel) {
-    final selected = <String, String>{
-      for (final entry in appearance.selectedItemIds.entries)
-        entry.key.name: entry.value,
-    };
+    final selected = resolveWardrobeSelection(appearance.selectedItemIds);
     final primitives = loadedModel.primitives
         .where((primitive) {
           if (primitive.name.startsWith('body_male')) {
@@ -475,14 +503,19 @@ class _HumanoidPainter extends CustomPainter {
           ..strokeJoin = StrokeJoin.round,
       );
     }
+    _paintSelectedBadge(canvas);
+    canvas.restore();
+    return true;
+  }
+
+  void _paintSelectedBadge(Canvas canvas) {
     final badgeId =
         appearance.chestBadgeId ??
         appearance.selectedItemIds[WardrobeSlot.chestBadge];
-    if (badgeId != null) {
-      _paintBadge(canvas, const Offset(61, 84), badgeId);
+    final anchor = chestBadgeAnchor(yaw);
+    if (badgeId != null && anchor != null) {
+      _paintBadge(canvas, anchor, badgeId);
     }
-    canvas.restore();
-    return true;
   }
 
   void _paintBadge(Canvas canvas, Offset center, String badgeId) {

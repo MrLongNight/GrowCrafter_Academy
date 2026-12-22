@@ -1,7 +1,7 @@
-import 'dart:math' as math;
-
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
-import 'package:growcrafter_academy/game/c01_character_sprite.dart';
+import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
+import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:growcrafter_academy/game/world_scene_stages.dart';
 import 'package:material_ui/material_ui.dart';
@@ -94,10 +94,17 @@ class _SceneTransitionScreenState extends State<SceneTransitionScreen>
                         child: FractionallySizedBox(
                           heightFactor: 0.48,
                           widthFactor: 0.164,
-                          child: C01CharacterSprite(
-                            key: const Key('scene-transition-walker'),
-                            walking: true,
-                            walkPhase: _controller.value * math.pi * 8,
+                          child: Consumer(
+                            builder: (context, ref, _) =>
+                                Modular3DCharacterSprite(
+                                  key: const Key('scene-transition-walker'),
+                                  appearance: ref.watch(
+                                    characterAppearanceProvider,
+                                  ),
+                                  animationActionId: 'walk',
+                                  yawDegrees: 90,
+                                  animationPhase: (_controller.value * 4) % 1,
+                                ),
                           ),
                         ),
                       ),
