@@ -218,6 +218,29 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('city map character control opens the wardrobe', (tester) async {
+    var opened = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CityMapScreen(
+          sceneLabels: const {},
+          currentScene: SceneId.s03Wohnzimmer,
+          title: 'City map',
+          onSelect: (_) {},
+          characterLabel: 'Character',
+          onOpenCharacterDesigner: () => opened = true,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('city-map-character')));
+    await tester.pump();
+
+    expect(opened, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('city map back and destination controls invoke their callbacks', (
     tester,
   ) async {

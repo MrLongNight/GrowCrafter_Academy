@@ -24,6 +24,8 @@ final class CityMapScreen extends StatelessWidget {
     this.onOpenWork,
     this.settingsLabel,
     this.onOpenSettings,
+    this.characterLabel,
+    this.onOpenCharacterDesigner,
     super.key,
   });
 
@@ -46,6 +48,8 @@ final class CityMapScreen extends StatelessWidget {
   final VoidCallback? onOpenWork;
   final String? settingsLabel;
   final VoidCallback? onOpenSettings;
+  final String? characterLabel;
+  final VoidCallback? onOpenCharacterDesigner;
 
   static const _mapAsset =
       'game_assets/scenes/city_map/l1_base/city_master.webp';
@@ -211,6 +215,12 @@ final class CityMapScreen extends StatelessWidget {
                           Icons.work_outline,
                           workLabel,
                           onOpenWork,
+                        ),
+                        _actionButton(
+                          'character',
+                          Icons.person_outline,
+                          characterLabel,
+                          onOpenCharacterDesigner,
                         ),
                         _actionButton(
                           'settings',

@@ -1,4 +1,5 @@
 // dart format off
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -58,7 +59,7 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
       vsync: this,
       duration: const Duration(milliseconds: 1600),
     );
-    _loadCatalog();
+    unawaited(_loadCatalog());
   }
 
   @override
@@ -90,19 +91,32 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
 
   List<Map<String, dynamic>> get _items {
     final raw = _catalog['items'];
-    return raw is List ? raw.whereType<Map>().map(Map<String, dynamic>.from).toList() : const [];
+    return raw is List
+        ? raw
+              .whereType<Map<String, dynamic>>()
+              .map(Map<String, dynamic>.from)
+              .toList()
+        : const [];
   }
+
   List<Map<String, dynamic>> get _packs {
     final raw = _catalog['packs'];
-    return raw is List ? raw.whereType<Map>().map(Map<String, dynamic>.from).toList() : const [];
+    return raw is List
+        ? raw
+              .whereType<Map<String, dynamic>>()
+              .map(Map<String, dynamic>.from)
+              .toList()
+        : const [];
   }
   WardrobeEntitlement get _access => _entitlement ?? WardrobeEntitlement(
     completedUnitIds: const {}, completedStageIds: const {}, completedCourseIds: const {},
   );
 
-  UnlockRequirement _requirement(Map item) {
+  UnlockRequirement _requirement(Map<String, dynamic> item) {
     final raw = item['unlock'];
-    final unlock = raw is Map ? raw : const {};
+    final unlock = raw is Map<String, dynamic>
+        ? raw
+        : const <String, dynamic>{};
     return UnlockRequirement(
       type: UnlockType.values.firstWhere((v) => v.name == unlock['type'], orElse: () => UnlockType.freeBasic),
       requiredCourseOrSkillId: unlock['requiredCourseOrSkillId'] as String?,
