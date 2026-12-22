@@ -45,7 +45,8 @@ class GlbCharacterPrimitive {
     final slot = wardrobeSlot;
     if (slot == null) return true;
     final selected = selectedItems[slot];
-    return selected == null || name.toLowerCase().contains(selected.toLowerCase());
+    return selected == null ||
+        name.toLowerCase().contains(selected.toLowerCase());
   }
 }
 
@@ -135,9 +136,11 @@ class GlbCharacterModel {
           ? mesh['name']! as String
           : 'unnamed_mesh';
       final rawPrimitives = _asList(mesh['primitives']);
-      for (var primitiveIndex = 0;
-          primitiveIndex < rawPrimitives.length;
-          primitiveIndex++) {
+      for (
+        var primitiveIndex = 0;
+        primitiveIndex < rawPrimitives.length;
+        primitiveIndex++
+      ) {
         final primitive = _asMap(rawPrimitives[primitiveIndex]);
         final attributes = _asMap(primitive['attributes']);
         final positionAccessor = attributes['POSITION'];
@@ -153,7 +156,8 @@ class GlbCharacterModel {
         );
         if (positions.isEmpty) continue;
         final rawIndices = primitive['indices'];
-        final indices = rawIndices is int &&
+        final indices =
+            rawIndices is int &&
                 rawIndices >= 0 &&
                 rawIndices < accessors.length
             ? _readIndices(_asMap(accessors[rawIndices]), views, binary)
@@ -258,8 +262,8 @@ class GlbCharacterModel {
       return const [];
     }
     final view = _asMap(views[viewIndex]);
-    final start = _asInt(view['byteOffset'], 0) +
-        _asInt(accessor['byteOffset'], 0);
+    final start =
+        _asInt(view['byteOffset'], 0) + _asInt(accessor['byteOffset'], 0);
     final bytesPerIndex = componentType == 5121
         ? 1
         : componentType == 5123
