@@ -93,24 +93,31 @@ void main() {
   });
 
   group('Scene layout metadata', () {
-    test('resolves every S02 cell and clip reference from runtime assets', () async {
-      final layout = await scene_layout.SceneLayoutConfig.loadFromBundle(
-        'game_assets/scenes/S02_seedshop/S02_seedshop_layout.json',
-      );
+    test(
+      'resolves every S02 cell and clip reference from runtime assets',
+      () async {
+        final layout = await scene_layout.SceneLayoutConfig.loadFromBundle(
+          'game_assets/scenes/S02_seedshop/S02_seedshop_layout.json',
+        );
 
-      expect(layout.sceneId, 'S02_seedshop');
-      expect(layout.slots, isNotEmpty);
-      for (final slot in layout.slots) {
-        for (final reference in slot.pool) {
-          final resolved = layout.resolveReference(reference, manifestRegistry);
-          expect(
-            resolved,
-            isNotEmpty,
-            reason: 'Unresolved S02 slot reference ${slot.slotId}: $reference',
-          );
+        expect(layout.sceneId, 'S02_seedshop');
+        expect(layout.slots, isNotEmpty);
+        for (final slot in layout.slots) {
+          for (final reference in slot.pool) {
+            final resolved = layout.resolveReference(
+              reference,
+              manifestRegistry,
+            );
+            expect(
+              resolved,
+              isNotEmpty,
+              reason:
+                  'Unresolved S02 slot reference ${slot.slotId}: $reference',
+            );
+          }
         }
-      }
-    });
+      },
+    );
   });
 
   group('SceneViewport & SceneManager', () {
