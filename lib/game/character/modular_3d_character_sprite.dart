@@ -92,8 +92,9 @@ class _HumanoidPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     final loadedModel = model;
-    if (loadedModel != null && loadedModel.isModular) {
-      _paintModel(canvas, size, loadedModel);
+    if (loadedModel != null &&
+        loadedModel.isModular &&
+        _paintModel(canvas, size, loadedModel)) {
       return;
     }
     final scale = math.min(size.width / 100, size.height / 220).toDouble();
@@ -293,7 +294,7 @@ class _HumanoidPainter extends CustomPainter {
     canvas.restore();
   }
 
-  void _paintModel(
+  bool _paintModel(
     Canvas canvas,
     Size size,
     GlbCharacterModel loadedModel,
@@ -309,7 +310,7 @@ class _HumanoidPainter extends CustomPainter {
           (index) => index >= 0 && index < primitive.positions.length,
         ))
         .toList(growable: false);
-    if (primitives.length < 2) return;
+    if (primitives.length < 2) return false;
 
     final rotated = <GlbPosition>[];
     final cosine = math.cos(yaw * math.pi / 180);
@@ -393,6 +394,7 @@ class _HumanoidPainter extends CustomPainter {
       );
     }
     canvas.restore();
+    return true;
   }
 
   void _shape(Canvas canvas, Path path, Color color) {
