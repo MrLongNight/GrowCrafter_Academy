@@ -306,7 +306,7 @@ class GlbCharacterModel {
     ];
     final safePhase = phase.isFinite ? phase : 0.0;
     for (var index = 0; index < _nodes.length; index++) {
-      final name = nodes[index].name.toLowerCase();
+      final name = _nodes[index].name.toLowerCase();
       final angle = _actionBoneAngle(name, action, safePhase);
       if (angle != 0) {
         localRotations[index] = _multiplyQuaternion(
@@ -332,7 +332,7 @@ class GlbCharacterModel {
       globals[index] = result;
       return result;
     }
-    for (var index = 0; index < nodes.length; index++) {
+    for (var index = 0; index < _nodes.length; index++) {
       globalMatrix(index);
     }
     final jointMatrices = <List<double>>[];
