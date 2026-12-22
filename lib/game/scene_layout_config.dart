@@ -241,11 +241,35 @@ final class SceneLayoutConfig {
     }
     final index = row * columns + column + 1;
     final frame = index.toString().padLeft(2, '0');
-    return registry.findSceneFile(
+    final exact = registry.findSceneFile(
       sceneId,
       atlasId + '_' + frame + '_trans.webp',
     );
+    if (exact != null) return exact;
+
+    // Imported runtime IDs occasionally carry a normalized suffix/prefix
+    // that differs from the authored atlas ID. Resolve against the actual
+    // approved scene files rather than requiring a source-manifest alias.
+    final normalizedAtlas = _normalizeAtlasId(atlasId);
+    final suffix = '_$frame' + '_trans.webp';
+    for (final entry in registry.entriesForScene(sceneId)) {
+      final fileName = entry.file.split('/').last;
+      if (!fileName.endsWith(suffix)) continue;
+      final stem = fileName.substring(0, fileName.length - suffix.length);
+      final normalizedStem = _normalizeAtlasId(stem);
+      if (normalizedStem == normalizedAtlas ||
+          normalizedStem.endsWith(normalizedAtlas) ||
+          normalizedAtlas.endsWith(normalizedStem)) {
+        return entry;
+      }
+    }
+    return null;
   }
+
+  static String _normalizeAtlasId(String value) => value
+      .toLowerCase()
+      .replaceAll(RegExp(r'[^a-z0-9]'), '')
+      .replaceFirst(RegExp(r'^(scenes)?s\\d+'), '');
 
   /// Resolves a clip reference to its approved, ordered runtime frames.
   List<AssetManifestEntry> resolveClipReference(
