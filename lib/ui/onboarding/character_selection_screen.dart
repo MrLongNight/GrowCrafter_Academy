@@ -428,7 +428,9 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
+          _buildWardrobeControls(),
+          const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
             height: 54,
@@ -436,6 +438,7 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
               key: const Key('character-selection-continue'),
               onPressed: () => onComplete({
                 ...initialAppearance,
+                ..._appearance.toJson(),
                 'characterId': C01CharacterSprite.characterId,
               }),
               child: Row(
@@ -459,6 +462,127 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildWardrobeControls() {
+    const options = <WardrobeSlot, List<String>>{
+      WardrobeSlot.hair: ['short_hair', 'long_hair', 'curly_hair'],
+      WardrobeSlot.top: ['grower_hoodie', 'work_shirt', 'botanical_tee'],
+      WardrobeSlot.bottom: ['work_pants', 'jeans', 'shorts'],
+      WardrobeSlot.shoes: ['sneakers', 'boots', 'work_shoes'],
+      WardrobeSlot.accessory: ['none', 'cap', 'glasses'],
+      WardrobeSlot.chestBadge: ['none', 'growcrafter_badge'],
+      WardrobeSlot.shirtPrint: ['none', 'leaf_print'],
+    };
+    const labels = <WardrobeSlot, String>{
+      WardrobeSlot.hair: 'Frisur',
+      WardrobeSlot.top: 'Oberteil',
+      WardrobeSlot.bottom: 'Hose',
+      WardrobeSlot.shoes: 'Schuhe',
+      WardrobeSlot.accessory: 'Accessoire',
+      WardrobeSlot.chestBadge: 'Brustabzeichen',
+      WardrobeSlot.shirtPrint: 'Shirt-Print',
+    };
+    return ComicPanel(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      child: ExpansionTile(
+        key: const Key('character-wardrobe-controls'),
+        tilePadding: EdgeInsets.zero,
+        title: const Text(
+          'OUTFIT ANPASSEN',
+          style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1),
+        ),
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              'Körperform',
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+          ),
+          Wrap(
+            spacing: 8,
+            children: [
+              ChoiceChip(
+                key: const Key('wardrobe-body-male'),
+                label: const Text('Männlich'),
+                selected: _appearance.bodyType == CharacterBodyType.male,
+                onSelected: (_) => setState(() {
+                  _appearance = _appearance.copyWith(
+                    bodyType: CharacterBodyType.male,
+                  );
+                }),
+              ),
+              ChoiceChip(
+                key: const Key('wardrobe-body-female'),
+                label: const Text('Weiblich'),
+                selected: _appearance.bodyType == CharacterBodyType.female,
+                onSelected: (_) => setState(() {
+                  _appearance = _appearance.copyWith(
+                    bodyType: CharacterBodyType.female,
+                  );
+                }),
+              ),
+            ],
+          ),
+          for (final entry in options.entries)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    labels[entry.key]!,
+                    style: Theme.of(context).textTheme.labelLarge,
+                  ),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 2,
+                    children: [
+                      for (final item in entry.value)
+                        ChoiceChip(
+                          key: Key('wardrobe-${entry.key.name}-$item'),
+                          label: Text(
+                            item
+                                .replaceAll('_', ' ')
+                                .toUpperCase(),
+                          ),
+                          selected:
+                              (_appearance.selectedItemIds[entry.key] ??
+                                  (entry.key == WardrobeSlot.chestBadge
+                                      ? _appearance.chestBadgeId
+                                      : null)) ==
+                              item,
+                          onSelected: (_) {
+                            final selected = Map<WardrobeSlot, String>.from(
+                              _appearance.selectedItemIds,
+                            );
+                            if (item == 'none') {
+                              selected.remove(entry.key);
+                            } else {
+                              selected[entry.key] = item;
+                            }
+                            setState(() {
+                              _appearance = _appearance.copyWith(
+                                selectedItemIds: selected,
+                                chestBadgeId: entry.key == WardrobeSlot.chestBadge
+                                    ? (item == 'none' ? null : item)
+                                    : null,
+                                clearChestBadge:
+                                    entry.key == WardrobeSlot.chestBadge &&
+                                    item == 'none',
+                              );
+                            });
+                          },
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
         ],
       ),
     );
