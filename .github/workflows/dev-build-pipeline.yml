@@ -32,6 +32,12 @@ on:
 permissions:
   contents: read
 
+# Serialize all main-branch build pipelines without cancelling older runs.
+# GitHub keeps one active run and queues up to 100 pending runs (FIFO by queue-entry time).
+concurrency:
+  group: dev-build-pipeline-${{ github.ref }}
+  queue: max
+
 # Intentionally no concurrency cancellation: every pushed commit gets its own
 # complete QA -> tests -> build result instead of cancelling its predecessor.
 
