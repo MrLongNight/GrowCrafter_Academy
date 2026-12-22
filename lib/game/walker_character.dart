@@ -272,6 +272,8 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
   }
 
   void _finishJoystick() {
+    _controller.stop(canceled: true);
+    _lastFootstepIndex = -1;
     WalkerHotspot? nearbyHotspot;
     var nearestDistance = 0.12;
     for (final hotspot in widget.hotspots) {
@@ -422,6 +424,11 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                   onTapUp: (details) => _onFloorTap(details, width, height),
                   onPanStart: _activeControlMode == PlayerControlMode.floatingJoystick
                       ? (details) {
+                          _walkStepCount = 4;
+                          _lastFootstepIndex = -1;
+                          _controller.repeat(
+                            period: const Duration(milliseconds: 520),
+                          );
                           setState(() {
                             _joystickCenter = details.localPosition;
                             _joystickDelta = Offset.zero;
