@@ -1,12 +1,13 @@
-name: "Assets · Build 3D Characters"
+name: "Assets - Build 3D Characters"
 
-"on":
-  workflow_dispatch: {}
+on:
   push:
-    branches: [main]
+    branches:
+      - main
     paths:
       - "tools/character_factory/**"
       - ".github/workflows/assets-build-3d-characters.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -17,6 +18,7 @@ concurrency:
 
 jobs:
   build:
+    name: Build and validate modular character package
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -27,29 +29,26 @@ jobs:
           fetch-depth: 0
 
       - name: Cache Blender 4.2
-        id: blender-cache
         uses: actions/cache@v4
         with:
           path: ~/.cache/blender-4.2.0
           key: blender-4.2.0-linux-x64
 
-      - name: Install Blender 4.2 headless
-        if: ${{ steps.blender-cache.outputs.cache-hit != 'true' }}
+      - name: Install Blender 4.2 when cache is empty
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$HOME/.cache"
-          curl -fL --retry 3 https://download.blender.org/release/Blender4.2/blender-4.2.0-linux-x64.tar.xz -o /tmp/blender.tar.xz
-          mkdir -p "$HOME/.cache/blender-4.2.0"
-          tar -xJf /tmp/blender.tar.xz --strip-components=1 -C "$HOME/.cache/blender-4.2.0"
-          rm /tmp/blender.tar.xz
-
-      - name: Verify Blender runtime
-        run: "$HOME/.cache/blender-4.2.0/blender" --background --version
+          BLENDER="$HOME/.cache/blender-4.2.0/blender"
+          if [ ! -x "$BLENDER" ]; then
+            mkdir -p "$HOME/.cache/blender-4.2.0"
+            curl -fL --retry 3 https://download.blender.org/release/Blender4.2/blender-4.2.0-linux-x64.tar.xz -o /tmp/blender.tar.xz
+            tar -xJf /tmp/blender.tar.xz --strip-components=1 -C "$HOME/.cache/blender-4.2.0"
+            rm /tmp/blender.tar.xz
+          fi
+          "$BLENDER" --background --version
 
       - name: Generate modular character GLB and wardrobe catalog
-        run: |
-          "$HOME/.cache/blender-4.2.0/blender" --background --python tools/character_factory/build_modular_glb.py
+        run: "$HOME/.cache/blender-4.2.0/blender" --background --python tools/character_factory/build_modular_glb.py
 
       - name: Validate GLB and wardrobe catalog
         run: python3 tools/character_factory/validate_character_build.py
