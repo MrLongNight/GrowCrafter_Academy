@@ -181,6 +181,69 @@ void main() {
   });
 
   group('Wardrobe entitlements', () {
+    test('course rewards accept both persisted completion-key formats', () {
+      final unlockMap = <String, Object?>{
+        'courseId': 'indoor_basics',
+        'parts': {
+          'part_1': 'genetics',
+          'part_2': 'substrate_pots',
+        },
+      };
+      final legacy = WardrobeEntitlement.fromProgressData(
+        courseUnlockMap: unlockMap,
+        courseProgress: {
+          'completedPartKeys': [
+            'indoor_basics::part_1',
+            'indoor_basics::part_2',
+          ],
+        },
+        completedUnitIds: const {},
+        completedStageIds: const {},
+      );
+      final current = WardrobeEntitlement.fromProgressData(
+        courseUnlockMap: unlockMap,
+        courseProgress: {
+          'completedPartKeys': [
+            'indoor_basics/part_1',
+            'indoor_basics/part_2',
+          ],
+        },
+        completedUnitIds: const {},
+        completedStageIds: const {},
+      );
+      const reward = UnlockRequirement(
+        type: UnlockType.courseReward,
+        requiredCourseOrSkillId: 'indoor_basics',
+      );
+      expect(legacy.isUnlocked(reward), isTrue);
+      expect(current.isUnlocked(reward), isTrue);
+    });
+
+    test('partial section progress cannot grant a completed-course reward', () {
+      final entitlement = WardrobeEntitlement.fromProgressData(
+        courseUnlockMap: {
+          'courseId': 'indoor_basics',
+          'parts': {'part_1': 'genetics', 'part_2': 'substrate_pots'},
+        },
+        courseProgress: {
+          'part_1': {
+            'courseId': 'indoor_basics',
+            'partId': 'part_1',
+            'understoodSectionIds': ['section_1'],
+          },
+        },
+        completedUnitIds: const {},
+        completedStageIds: const {},
+      );
+      expect(
+        entitlement.isUnlocked(const UnlockRequirement(
+          type: UnlockType.courseReward,
+          requiredCourseOrSkillId: 'indoor_basics',
+        )),
+        isFalse,
+      );
+    });
+
     test('free, course and skill milestones use actual progress ids', () {
       final entitlement = WardrobeEntitlement(
         completedUnitIds: {'T1_E01'},
