@@ -545,11 +545,7 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
                       for (final item in entry.value)
                         ChoiceChip(
                           key: Key('wardrobe-${entry.key.name}-$item'),
-                          label: Text(
-                            item
-                                .replaceAll('_', ' ')
-                                .toUpperCase(),
-                          ),
+                          label: Text(item.replaceAll('_', ' ').toUpperCase()),
                           selected:
                               (_appearance.selectedItemIds[entry.key] ??
                                   (entry.key == WardrobeSlot.chestBadge
@@ -568,7 +564,8 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
                             setState(() {
                               _appearance = _appearance.copyWith(
                                 selectedItemIds: selected,
-                                chestBadgeId: entry.key == WardrobeSlot.chestBadge
+                                chestBadgeId:
+                                    entry.key == WardrobeSlot.chestBadge
                                     ? (item == 'none' ? null : item)
                                     : null,
                                 clearChestBadge:
