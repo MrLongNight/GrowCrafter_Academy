@@ -328,7 +328,8 @@ class _HumanoidPainter extends CustomPainter {
           ..strokeWidth = 1.2,
       );
     }
-    final badgeId = appearance.chestBadgeId ??
+    final badgeId =
+        appearance.chestBadgeId ??
         appearance.selectedItemIds[WardrobeSlot.chestBadge];
     if (badgeId != null) {
       _paintBadge(canvas, const Offset(61, 84), badgeId);
@@ -377,7 +378,8 @@ class _HumanoidPainter extends CustomPainter {
         final rotatedZ = -position.x * sine + position.z * cosine;
         final depth = (cameraDistance - rotatedZ).clamp(0.5, 20.0).toDouble();
         final screenX = 50 + rotatedX * focalLength / depth;
-        final screenY = 110 - (position.y - cameraTargetY) * focalLength / depth;
+        final screenY =
+            110 - (position.y - cameraTargetY) * focalLength / depth;
         projected.add(GlbPosition(screenX, screenY, depth));
         projectedAll.add(GlbPosition(screenX, screenY, depth));
         depthTotal += depth;
@@ -417,29 +419,25 @@ class _HumanoidPainter extends CustomPainter {
     );
 
     final drawOrder = [...primitives]
-      ..sort(
-        (a, b) => depthByPrimitive[b]!.compareTo(depthByPrimitive[a]!),
-      );
+      ..sort((a, b) => depthByPrimitive[b]!.compareTo(depthByPrimitive[a]!));
     for (final primitive in drawOrder) {
       final projected = projectedByPrimitive[primitive]!;
       final points = <Offset>[
         for (final point in projected)
-          Offset(
-            point.x * fitScale + offsetX,
-            point.y * fitScale + offsetY,
-          ),
+          Offset(point.x * fitScale + offsetX, point.y * fitScale + offsetY),
       ];
       final materialName = primitive.materialName?.toLowerCase() ?? '';
-      final color = materialName.startsWith('face_ink') ||
-              materialName.startsWith('ink_')
+      final color =
+          materialName.startsWith('face_ink') || materialName.startsWith('ink_')
           ? _outline
           : switch (primitive.wardrobeSlot) {
               'hair' => Color(appearance.hairColor),
               'top' => Color(appearance.topColor),
               'bottom' => Color(appearance.bottomColor),
               'shoes' => Color(appearance.shoeColor),
-              'accessory' || 'chestBadge' || 'shirtPrint' =>
-                Color(appearance.accentColor),
+              'accessory' ||
+              'chestBadge' ||
+              'shirtPrint' => Color(appearance.accentColor),
               _ => Color(appearance.skinTone),
             };
       final vertexColors = <Color>[
@@ -477,7 +475,8 @@ class _HumanoidPainter extends CustomPainter {
           ..strokeJoin = StrokeJoin.round,
       );
     }
-    final badgeId = appearance.chestBadgeId ??
+    final badgeId =
+        appearance.chestBadgeId ??
         appearance.selectedItemIds[WardrobeSlot.chestBadge];
     if (badgeId != null) {
       _paintBadge(canvas, const Offset(61, 84), badgeId);
@@ -505,10 +504,7 @@ class _HumanoidPainter extends CustomPainter {
       )
       ..lineTo(center.dx - 7, center.dy - 5)
       ..close();
-    canvas.drawPath(
-      shield,
-      Paint()..color = Color(appearance.accentColor),
-    );
+    canvas.drawPath(shield, Paint()..color = Color(appearance.accentColor));
     canvas.drawPath(
       shield,
       Paint()
