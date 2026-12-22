@@ -48,7 +48,21 @@ def main():
         joint_names={nodes[i].get("name") for i in skins[0].get("joints",[]) if i<len(nodes)}
         missing_joints=sorted(REQUIRED_BONES-joint_names)
         if missing_joints: errors.append("Skin-Hierarchie unvollständig: "+", ".join(missing_joints))
-        if skins[0].get("skeleton") is None: errors.append("Skin besitzt keinen Skeleton-Root.")
+        parent_by_child={}
+        for parent_index,node in enumerate(nodes):
+            for child_index in node.get("children",[]):
+                parent_by_child[child_index]=parent_index
+        root_indices=[i for i,node in enumerate(nodes) if node.get("name")=="Root"]
+        reachable=set()
+        stack=list(root_indices)
+        while stack:
+            current=stack.pop()
+            if current in reachable or current<0 or current>=len(nodes): continue
+            reachable.add(current)
+            stack.extend(nodes[current].get("children",[]))
+        reachable_names={nodes[i].get("name") for i in reachable}
+        missing_hierarchy=sorted(REQUIRED_BONES-reachable_names)
+        if missing_hierarchy: errors.append("Rig-Hierarchie nicht vollständig unter Root verbunden: "+", ".join(missing_hierarchy))
     clips={a.get("name") for a in doc.get("animations",[])}
     missing_clips=sorted(REQUIRED_CLIPS-clips)
     if missing_clips: errors.append("Fehlende Animations-Clips: "+", ".join(missing_clips))
@@ -74,6 +88,7 @@ def main():
                 else: idx=[]
             else: idx=list(range(count))
             if len(idx)<3 or len(idx)%3: errors.append("Ungültige Dreiecksindizes: "+str(mesh.get("name"))); continue
+            if any(index<0 or index>=len(positions) for index in idx): errors.append("Index außerhalb des Meshes: "+str(mesh.get("name"))); continue
             for i in range(0,len(idx),3):
                 a,b,c=(positions[idx[i]],positions[idx[i+1]],positions[idx[i+2]])
                 ab=[b[k]-a[k] for k in range(3)]; ac=[c[k]-a[k] for k in range(3)]

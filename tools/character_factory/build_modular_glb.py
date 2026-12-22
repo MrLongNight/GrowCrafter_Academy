@@ -63,7 +63,7 @@ def make_rig(spec):
     return rig
 
 def add_sphere(parts, loc, scale, mat, segments=16, rings=12):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, radius=1, location=loc)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1, location=loc)
     ob=bpy.context.object; ob.name="part"; ob.scale=scale
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     ob.data.materials.append(mat); parts.append(ob)
@@ -88,7 +88,7 @@ def join_parts(parts, name, rig, bone_name, default=False, slot=None, item_id=No
     for ob in parts: ob.select_set(True)
     bpy.context.view_layer.objects.active=parts[0]
     bpy.ops.object.join()
-    ob=parts[0]; ob.name=name; ob.data.name=name+"_Mesh"
+    ob=parts[0]; ob.name=name; ob.data.name=name
     group=ob.vertex_groups.new(name=bone_name)
     if len(ob.data.vertices): group.add([v.index for v in ob.data.vertices],1.0,"REPLACE")
     mod=ob.modifiers.new("Humanoid skin weights","ARMATURE"); mod.object=rig
@@ -101,7 +101,10 @@ def join_parts(parts, name, rig, bone_name, default=False, slot=None, item_id=No
 def create_body(rig, body_id, skin):
     parts=[]
     female=body_id=="body_female"
-    add_sphere(parts,(0,0,1.43),(.31,.19,.38),skin)
+    torso_width=.29 if female else .32
+    hip_width=.32 if female else .27
+    add_sphere(parts,(0,0,1.43),(torso_width,.19,.38),skin)
+    add_sphere(parts,(0,0,.94),(hip_width,.18,.18),skin)
     add_sphere(parts,(0,0,1.78),(.205,.19,.245),skin)
     add_cylinder(parts,(0,0,1.60),.105,.18,skin)
     # Softly shaped arms and legs, separate geometry but one replaceable body mesh.
