@@ -268,10 +268,7 @@ class _HumanoidPainter extends CustomPainter {
     }
     if (appearance.selectedItemIds[WardrobeSlot.shirtPrint] == 'leaf_print') {
       final printPaint = Paint()..color = Color(appearance.accentColor);
-      canvas.drawOval(
-        const Rect.fromLTWH(43, 91, 8, 15),
-        printPaint,
-      );
+      canvas.drawOval(const Rect.fromLTWH(43, 91, 8, 15), printPaint);
       canvas.drawLine(
         const Offset(47, 92),
         const Offset(47, 108),
