@@ -183,7 +183,7 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
                   if(slot.isNotEmpty) selected[slot.first]=item['id'] as String;
                 }
                 setState(()=>_preview=_preview.copyWith(selectedItemIds:selected));
-                _previewOnly=unlocked?null:id;
+                _previewOnly=id;
                 Navigator.of(sheetContext).pop();
               },
               icon:const Icon(Icons.checkroom),

@@ -114,7 +114,7 @@ class WorldStageScreen extends StatefulWidget {
     required this.onOpenBackpack,
     required this.onOpenGrowLink,
     required this.onOpenSettings,
-    required this.onOpenCharacterDesigner,
+    this.onOpenCharacterDesigner,
     this.onOpenMap,
     this.onStartShift,
     this.onDisposeSurplus,
@@ -164,7 +164,7 @@ class WorldStageScreen extends StatefulWidget {
   final VoidCallback onOpenSettings;
 
   /// Opens the character designer.
-  final VoidCallback onOpenCharacterDesigner;
+  final VoidCallback? onOpenCharacterDesigner;
 
   /// Opens the dedicated city-map navigation screen.
   final VoidCallback? onOpenMap;
@@ -439,13 +439,15 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                     widget.onOpenGrowLink,
                   ),
                   const SizedBox(width: 8),
-                  _hudButton(
-                    'world-hud-character-designer',
-                    Icons.face_retouching_natural_outlined,
-                    'Charakter anpassen',
-                    widget.onOpenCharacterDesigner,
-                  ),
-                  const SizedBox(width: 8),
+                  if (widget.onOpenCharacterDesigner != null) ...[
+                    _hudButton(
+                      'world-hud-character-designer',
+                      Icons.face_retouching_natural_outlined,
+                      'Charakter anpassen',
+                      widget.onOpenCharacterDesigner!,
+                    ),
+                    const SizedBox(width: 8),
+                  ],
                   _hudButton(
                     'world-hud-settings',
                     Icons.settings_outlined,
