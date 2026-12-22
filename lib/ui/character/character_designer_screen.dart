@@ -93,7 +93,7 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
       'T7_S3':'Hydro-Mastery',
     };
     final id = req.requiredCourseOrSkillId ?? '';
-    return 'Wird freigeschaltet durch Kurs/Skill: \${labels[id] ?? id}';
+    return 'Wird freigeschaltet durch Kurs/Skill: ${labels[id] ?? id}';
   }
 
   void _selectItem(Map<String, dynamic> item) {
@@ -169,13 +169,13 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
           child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.stretch,children:[
             Text(pack['name'] as String? ?? 'Outfit-Pack',style:Theme.of(context).textTheme.titleLarge),
             const SizedBox(height:8),
-            Text('\$price · Optionales Kosmetik-Pack'),
+            Text('$price · Optionales Kosmetik-Pack'),
             const SizedBox(height:12),
             const Text('Komplettes Kosmetik-Set · Fairer Festpreis · 0 % Spielvorteile'),
-            Text('\${ids.length} kosmetische Teile im Set'),
+            Text('${ids.length} kosmetische Teile im Set'),
             const SizedBox(height:12),
             FilledButton.icon(
-              key:Key('wardrobe-pack-preview-\$id'),
+              key:Key('wardrobe-pack-preview-$id'),
               onPressed:(){
                 final selected=Map<WardrobeSlot,String>.from(_preview.selectedItemIds);
                 for(final item in _items.where((entry)=>ids.contains(entry['id']))) {
@@ -190,7 +190,7 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
               label:const Text('Komplettes Set anprobieren'),
             ),
             if(kDebugMode) SwitchListTile(
-              key:Key('wardrobe-pack-dev-unlock-\$id'),
+              key:Key('wardrobe-pack-dev-unlock-$id'),
               title:const Text('Nur im Debug: Test-Freischaltung'),
               value:unlocked,
               onChanged:(value){if(value)_access.unlockPackForDevPreview(id);updateSheet((){});},
@@ -217,7 +217,7 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
 
   Widget _palette(String slot,List<int> colors) => Wrap(spacing:8,runSpacing:8,children:[
     for(final color in colors) InkWell(
-      key:ValueKey('wardrobe-color-\$slot-\$color'),
+      key:ValueKey('wardrobe-color-$slot-$color'),
       onTap:()=>_setColor(slot,color),
       child:Container(width:30,height:30,decoration:BoxDecoration(
         color:Color(color),shape:BoxShape.circle,
@@ -234,7 +234,7 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
     final unlocked=_access.isUnlocked(requirement);
     final id=badge['id']! as String;
     return ListTile(
-      key:Key('wardrobe-badge-\$id'),
+      key:Key('wardrobe-badge-$id'),
       leading:CircleAvatar(child:Icon(badge['icon']! as IconData)),
       title:Text(badge['label']! as String),
       subtitle:Text(unlocked?'Freigeschaltet ★':_hint(requirement)),
@@ -248,7 +248,7 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
     final req=_requirement(item);
     final unlocked=_access.isUnlocked(req);
     return ListTile(
-      key:Key('wardrobe-item-\$id'),
+      key:Key('wardrobe-item-$id'),
       title:Text(item['label'] as String? ?? id),
       subtitle:Text(unlocked?'Freigeschaltet ★':_hint(req)),
       leading:Icon(unlocked?Icons.checkroom:Icons.school_outlined),
@@ -284,10 +284,10 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
     const Divider(height:24),
     const Text('OPTIONALE OUTFIT-PACKS',style:TextStyle(fontWeight:FontWeight.w900,letterSpacing:1)),
     for(final pack in _packs) ListTile(
-      key:Key('wardrobe-pack-\${pack['id']}'),
+      key:Key('wardrobe-pack-${pack['id']}'),
       leading:const Icon(Icons.sell_outlined),
       title:Text(pack['name'] as String? ?? 'Outfit-Pack'),
-      subtitle:Text('\${pack['displayPriceLabel'] ?? 'Preis nicht verfügbar'} · Kosmetik · 0 % Spielvorteile'),
+      subtitle:Text('${pack['displayPriceLabel'] ?? 'Preis nicht verfügbar'} · Kosmetik · 0 % Spielvorteile'),
       trailing:const Icon(Icons.chevron_right),
       onTap:()=>_showPack(pack),
     ),
@@ -322,7 +322,7 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
               Wrap(spacing:4,alignment:WrapAlignment.center,children:[
                 for(final action in const ['idle','walk','wave','water_plant','celebrate'])
                   ChoiceChip(
-                    key:Key('wardrobe-animation-\$action'),
+                    key:Key('wardrobe-animation-$action'),
                     label:Text(switch(action){'idle'=>'Idle','walk'=>'Gehen','wave'=>'Winken','water_plant'=>'Gießen',_=>'Jubeln'}),
                     selected:_action==action,onSelected:(_)=>setState(()=>_action=action),
                   ),
@@ -338,7 +338,7 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
               SingleChildScrollView(scrollDirection:Axis.horizontal,child:Row(children:[
                 for(var i=0;i<_categories.length;i++) Padding(
                   padding:const EdgeInsets.symmetric(horizontal:3,vertical:8),
-                  child:ChoiceChip(key:Key('wardrobe-category-\$i'),label:Text(_categories[i]),selected:_category==i,onSelected:(_)=>setState(()=>_category=i)),
+                  child:ChoiceChip(key:Key('wardrobe-category-$i'),label:Text(_categories[i]),selected:_category==i,onSelected:(_)=>setState(()=>_category=i)),
                 ),
               ])),
               Expanded(child:ListView(padding:const EdgeInsets.fromLTRB(12,4,12,12),children:[_categoryContent(),_packsSection()])),

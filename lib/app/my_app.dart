@@ -44,6 +44,7 @@ import 'package:growcrafter_academy/ui/debug/debug_menu_screen.dart';
 import 'package:growcrafter_academy/ui/events/death_report_dialog.dart';
 import 'package:growcrafter_academy/ui/events/game_event_mapper.dart';
 import 'package:growcrafter_academy/ui/events/offline_summary_dialog.dart';
+import 'package:growcrafter_academy/ui/character/character_designer_screen.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:growcrafter_academy/ui/game/city_map_screen.dart';
 import 'package:growcrafter_academy/ui/game/scene_transition_screen.dart';
