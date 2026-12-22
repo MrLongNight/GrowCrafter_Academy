@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
-import 'package:growcrafter_academy/game/scene_layout_config.dart';
+import 'package:growcrafter_academy/game/scene_layout_config.dart' as scene_layout;
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -438,8 +438,8 @@ void main() {
       findsOneWidget,
     );
 
-    final layout = await SceneLayoutConfig.loadFromBundle(
-      SceneLayoutConfig.assetPath,
+    final layout = await scene_layout.SceneLayoutConfig.loadFromBundle(
+      scene_layout.SceneLayoutConfig.assetPath,
     );
     await tester.pumpWidget(
       MaterialApp(
@@ -686,15 +686,15 @@ void main() {
     'S01 data-driven layout changes with visit seed without customer clones',
     (tester) async {
       final registry = await loadRegistry();
-      final layout = await SceneLayoutConfig.loadFromBundle(
-        SceneLayoutConfig.assetPath,
+      final layout = await scene_layout.SceneLayoutConfig.loadFromBundle(
+        scene_layout.SceneLayoutConfig.assetPath,
       );
-      final missingLayout = await SceneLayoutConfig.loadFromBundle(
-        SceneLayoutConfig.assetPath,
+      final missingLayout = await scene_layout.SceneLayoutConfig.loadFromBundle(
+        scene_layout.SceneLayoutConfig.assetPath,
         bundle: _MissingAssetBundle(),
       );
 
-      expect(missingLayout, same(SceneLayoutConfig.fallback));
+      expect(missingLayout, same(scene_layout.SceneLayoutConfig.fallback));
       expect(layout.sceneId, 'S01_growshop');
       expect(layout.canvasWidth, 1920);
       expect(layout.canvasHeight, 1080);
