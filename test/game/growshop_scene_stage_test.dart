@@ -809,11 +809,11 @@ void main() {
         hasLength(2),
       );
 
-      List<SceneLayoutPlacement> placementsFor(int seed) => layout
+      List<scene_layout.SceneLayoutPlacement> placementsFor(int seed) => layout
           .selectPlacements(registry: registry, seed: seed, demoTentOpen: true);
 
-      List<SceneLayoutPlacement> customersFor(
-        List<SceneLayoutPlacement> placements,
+      List<scene_layout.SceneLayoutPlacement> customersFor(
+        List<scene_layout.SceneLayoutPlacement> placements,
       ) => placements
           .where(
             (placement) => placement.slot.slotId.startsWith('customer_browse_'),
@@ -821,7 +821,7 @@ void main() {
           .toList();
 
       int? firstSeed;
-      List<SceneLayoutPlacement>? firstPlacements;
+      List<scene_layout.SceneLayoutPlacement>? firstPlacements;
       for (var seed = 0; seed < 1000; seed++) {
         final candidate = placementsFor(seed);
         if (customersFor(candidate).length == 2) {
@@ -847,7 +847,7 @@ void main() {
           .toList();
 
       int? secondSeed;
-      List<SceneLayoutPlacement>? secondPlacements;
+      List<scene_layout.SceneLayoutPlacement>? secondPlacements;
       for (var seed = seedA + 1; seed < 1000; seed++) {
         final candidate = placementsFor(seed);
         final signature = candidate
