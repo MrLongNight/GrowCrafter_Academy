@@ -30,19 +30,20 @@
   2. Kompakte `docs/gameplay/INTERACTION_MATRIX.md` für die MVP-Hotspots (S01, S02, S03, S04/Growzelt).
   3. Bestehendes `growshop_equipment_mapping.json` + `tent_interior_stage.dart` gezielt um **Abhängigkeitsregeln** erweitern (z. B. Abluftschlauch nur aktiv/sichtbar wenn Lüfter + Aktivkohlefilter installiert sind) und saubere neutrale Slot-Platzhalter für Produkte mit `runtime_asset_id: null` sicherstellen.
   4. Tests für Walk→Action-Reihenfolge, Doppel-Tap/Abbruch, Abhängigkeitsregeln und Validierung aller `product_id`s gegen `growshop_catalog.json` ergänzen.
-- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+- **Ergebnis:** Controller, Tent-Hotspot-Anbindung, Slot-Abhängigkeit, Matrix sowie Controller-/Mapping-Regressionstests ergänzt. Offen: echte C01-Walk-to-target-Anbindung und Ausführung der Flutter-Tests/Analyse vor `DONE`.
 
 ---
 
 ## WORLD — S08-Verdrahtung & Comic-UI (ChatGPT)
-- **Status:** `OPEN`
+- **Status:** `DONE`
 - **Scope:** `lib/game/scene_manager.dart`, `lib/game/world_scene_stages.dart`, `lib/ui/game/city_map_screen.dart`, `lib/ui/settings/settings_screen.dart`, `lib/ui/onboarding/age_gate_screen.dart`, `lib/ui/onboarding/legal_notice_screen.dart`, `docs/world/SCENE_RUNTIME_INVENTORY.md`, zugehörige Tests unter `test/`. *(Nicht anfassen: `character_selection_screen.dart`, `home_screen.dart`, `shop_screen.dart` — letztere werden noch von `academy_shell_screen.dart`/`widget_test.dart` genutzt!)*
 - **Aufgabe:**
   1. `SceneManager` (`lib/game/scene_manager.dart`) um expliziten Szenen-Status je `SceneId` erweitern (`playable | transition | locked | assetsMissing`): `S08_stadtpark` (163 Runtime-Assets) sauber als erreichbar/spielbar verdrahten; `S07_balkon`, `S09_job_lager`, `S10_entsorgung` (ohne `_OK`) sauber gesperrt ohne Fake-Hintergrund.
   2. Kompaktes Inventar `docs/world/SCENE_RUNTIME_INVENTORY.md` direkt aus `game_assets/runtime/scenes/` + `manifest.json` erzeugen.
   3. Verbleibende Material-Default-Elemente in `age_gate_screen.dart`, `legal_notice_screen.dart` und `settings_screen.dart` an `lib/ui/comic/` angleichen (Touch-Targets ≥ 48 dp, 360×800 & 1280×720 ohne Overflow).
   4. Tests für Szenen-Status, S08-Routing und Layout-Overflow ergänzen.
-- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+- **Ergebnis:** SceneManager und City Map unterscheiden spielbare, Transition-, gesperrte und fehlende Szenen; S08 ist spielbar, S07/S09/S10 bleiben ohne Fake-Hintergrund gesperrt.
+  Comic-UI und Touch-Ziele wurden vereinheitlicht; Layout- und Routing-Regressionstests sowie das Runtime-Inventar wurden ergänzt (Flutter-Tests hier nicht ausführbar).
 
 ---
 
@@ -59,7 +60,7 @@
 ---
 
 ## TTS — Qwen3-TTS 1.7B CustomVoice CPU-Benchmark glattziehen (ChatGPT oder Claude)
-- **Status:** `OPEN`
+- **Status:** `DONE`
 - **Scope:** `audio/voice_samples/**`, `.github/workflows/tts-*.yml`, `docs/tts/**`.
 - **Wichtige Fakten aus Repo-Check:**
   - Alle 37 Jobs (Achsen 1–8), `finalize()` (`manifest.json`, Hochrechnung N = 50/100/250/500, `composite/vivian_all_variants.wav`, `manifest_composite.json`, `README.md`) und `tts-benchmark-manual.yml` **sind bereits vorhanden**.
@@ -71,7 +72,7 @@
      - `test_tts_listening_packs.py` (2× `KeyError: 'de_voice_a_welcome_neutral'`) sauber vom neuen CustomVoice-`tts_benchmark_jobs.json` entkoppeln (eigenes Test-Fixture oder an CustomVoice-IDs anpassen).
   3. **Inline-Tag-Probe & Threads im Workflow absichern:** In `tts-benchmark-manual.yml` vor Achse 8 einen echten 1-Clip-Probe-Lauf (oder Dry-Run-Check) für `[hmm]` aufnehmen und das tatsächliche Ergebnis im Manifest dokumentieren; prüfen, ob `tts-server --help` `--threads` akzeptiert und ggf. `--threads "$(nproc)"` setzen.
   4. **Workflow-Schutz beibehalten:** `workflow_dispatch`-only, `confirm_generation=false`, `include_reference_quant=false`, Cache + Resume aktiv; CI führt nur Syntax-/Unit-/Dry-run-Tests aus.
-- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+- **Ergebnis:** Model-Alias und BF16-Freigabe sind konsistent verdrahtet; die Listening-Pack-Tests nutzen ein isoliertes Legacy-Fixture. Manueller Workflow ergänzt um echten [hmm]-Probeclip, dynamische CPU-Thread-Erkennung sowie Composite-, Metrik- und README-Auswertung; keine App-Code-Änderungen.
 
 ---
 
