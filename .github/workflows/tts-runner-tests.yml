@@ -11,15 +11,16 @@ on:
       - "audio/voice_samples/test_qwen3_tts_backend.py"
       - "audio/voice_samples/qwentts_cpp_backend.py"
       - "audio/voice_samples/test_qwentts_cpp_backend.py"
+      - "audio/voice_samples/qwen_customvoice_benchmark.py"
+      - "audio/voice_samples/test_qwen_customvoice_benchmark.py"
       - "audio/voice_samples/tts_benchmark_jobs.json"
-      - "audio/voice_samples/tts_cpu_preflight.json"
       - ".github/workflows/tts-runner-tests.yml"
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   runner-tests:
-    name: TTS · Validate Runner and CPU Backend Adapters
+    name: TTS · Validate Runner and CustomVoice Matrix
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -27,33 +28,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Compile runner and both Qwen adapters
+      - name: Compile TTS Python sources
         run: |
-          python -m py_compile audio/voice_samples/tts_action_runner.py audio/voice_samples/qwen3_tts_backend.py audio/voice_samples/qwentts_cpp_backend.py audio/voice_samples/tts_listening_packs.py
-      - name: Validate benchmark manifest without model access
+          python -m py_compile audio/voice_samples/tts_action_runner.py audio/voice_samples/qwen3_tts_backend.py audio/voice_samples/qwentts_cpp_backend.py audio/voice_samples/qwen_customvoice_benchmark.py audio/voice_samples/tts_listening_packs.py
+      - name: Validate full CustomVoice matrix without model access
         run: |
           python audio/voice_samples/tts_action_runner.py --manifest audio/voice_samples/tts_benchmark_jobs.json --backend python audio/voice_samples/qwentts_cpp_backend.py --backend-persistent --dry-run --output-dir tts-plan
-      - name: Assert all benchmark jobs were planned
-        run: |
           python - <<'PY'
           import json
           from pathlib import Path
           m=json.loads(Path("tts-plan/run_manifest.json").read_text())
-          assert (m["total_jobs"],m["completed_jobs"],m["failed_jobs"])==(13,13,0),m
-          assert all(j["status"]=="planned" for j in m["jobs"]),m
+          assert (m["total_jobs"],m["completed_jobs"],m["failed_jobs"]) == (37,37,0), m
+          assert all(j["status"]=="planned" for j in m["jobs"])
           assert not list(Path("tts-plan").glob("*.wav"))
           PY
-      - name: Validate single-clip CPU preflight
+      - name: Run unit tests
         run: |
-          python audio/voice_samples/tts_action_runner.py --manifest audio/voice_samples/tts_cpu_preflight.json --backend python audio/voice_samples/qwentts_cpp_backend.py --backend-persistent --dry-run --output-dir tts-preflight-plan
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          m=json.loads(Path("tts-preflight-plan/run_manifest.json").read_text())
-          assert (m["total_jobs"],m["completed_jobs"],m["failed_jobs"])==(1,1,0),m
-          assert m["jobs"][0]["status"]=="planned"
-          assert not list(Path("tts-preflight-plan").glob("*.wav"))
-          PY
-      - name: Run runner, CPU adapter and listening-pack tests
-        run: |
-          python -m unittest audio/voice_samples/test_tts_action_runner.py audio/voice_samples/test_tts_listening_packs.py audio/voice_samples/test_qwen3_tts_backend.py audio/voice_samples/test_qwentts_cpp_backend.py -v
+          python -m unittest audio/voice_samples/test_tts_action_runner.py audio/voice_samples/test_tts_listening_packs.py audio/voice_samples/test_qwen3_tts_backend.py audio/voice_samples/test_qwentts_cpp_backend.py audio/voice_samples/test_qwen_customvoice_benchmark.py -v

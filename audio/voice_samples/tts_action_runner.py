@@ -110,6 +110,7 @@ def run(args: argparse.Namespace) -> int:
         job = dict(original)
         key, extension = job_key(job), job["output_format"]
         target, cached = output_dir / f"{job['id']}.{extension}", cache_dir / f"{key}.{extension}"
+        cached_metrics = cache_dir / f"{key}.json"
         log_path = logs_dir / f"{job['id']}.log"
         started = time.perf_counter()
         result = {"id": job["id"], "cache_key": key, "status": "failed"}
@@ -132,6 +133,8 @@ def run(args: argparse.Namespace) -> int:
             if cache_valid:
                 shutil.copy2(cached, target)
                 result.update(status="cached", output=str(target), sha256=sha256_file(target))
+                if cached_metrics.is_file():
+                    result.update(json.loads(cached_metrics.read_text(encoding="utf-8")))
                 print(f"[{index}/{len(jobs)}] CACHE {job['id']}")
             else:
                 pending = output_dir / f".{job['id']}.pending.{extension}"
@@ -156,9 +159,10 @@ def run(args: argparse.Namespace) -> int:
                     log_path.write_text(canonical_json(response) + "\n", encoding="utf-8")
                     if not response.get("ok"):
                         raise RuntimeError(f"Backend-Fehler: {response.get('error', 'unbekannt')}; siehe {log_path}")
-                    result.update({k: response[k] for k in ("duration_seconds", "generation_seconds", "sample_rate_hz") if k in response})
+                    result.update({k: response[k] for k in ("duration_seconds", "generation_seconds", "sample_rate_hz", "real_time_factor", "talker_ms_per_frame", "server_ms_per_frame_estimate", "text_characters", "used_inline_tags", "inline_tag_handling", "emotion_control", "sampling") if k in response})
+                    result["backend_metrics"] = {k: v for k, v in response.items() if k not in {"ok", "error"}}
                     if response.get("duration_seconds") and response.get("generation_seconds"):
-                        result["real_time_factor"] = round(response["generation_seconds"] / response["duration_seconds"], 3)
+                        result["real_time_factor"] = round(response["generation_seconds"] / response["duration_seconds"], 5)
                 else:
                     completed = subprocess.run(args.backend, input=canonical_json(job), text=True,
                         capture_output=True, check=False, timeout=args.timeout, env=os.environ.copy())
@@ -173,6 +177,8 @@ def run(args: argparse.Namespace) -> int:
                 cache_pending = cache_dir / f".{key}.{extension}.pending"
                 shutil.copy2(pending, cache_pending)
                 cache_pending.replace(cached)
+                if "backend_metrics" in result:
+                    write_json_atomic(cached_metrics, {k: v for k, v in result.items() if k not in {"id", "cache_key", "status", "output", "sha256", "log", "wall_seconds"}})
                 pending.replace(target)
                 result.update(status="generated", output=str(target), sha256=digest, log=str(log_path))
                 print(f"[{index}/{len(jobs)}] OK {job['id']}")
