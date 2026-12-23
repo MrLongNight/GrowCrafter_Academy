@@ -109,7 +109,12 @@ def run(args: argparse.Namespace) -> int:
     for index, original in enumerate(jobs, start=1):
         job = dict(original)
         key, extension = job_key(job), job["output_format"]
-        target, cached = output_dir / f"{job['id']}.{extension}", cache_dir / f"{key}.{extension}"
+        if args.structured_output:
+            target = output_dir / job.get("quantization", "unknown") / job["voiceId"] / job.get("axis", "misc") / f"{job['id']}.{extension}"
+        else:
+            target = output_dir / f"{job['id']}.{extension}"
+        cached = cache_dir / f"{key}.{extension}"
+        target.parent.mkdir(parents=True, exist_ok=True)
         cached_metrics = cache_dir / f"{key}.json"
         log_path = logs_dir / f"{job['id']}.log"
         started = time.perf_counter()
@@ -137,7 +142,7 @@ def run(args: argparse.Namespace) -> int:
                     result.update(json.loads(cached_metrics.read_text(encoding="utf-8")))
                 print(f"[{index}/{len(jobs)}] CACHE {job['id']}")
             else:
-                pending = output_dir / f".{job['id']}.pending.{extension}"
+                pending = target.parent / f".{job['id']}.pending.{extension}"
                 pending.unlink(missing_ok=True)
                 job["output_path"] = str(pending)
                 if args.backend_persistent:
@@ -184,7 +189,7 @@ def run(args: argparse.Namespace) -> int:
                 print(f"[{index}/{len(jobs)}] OK {job['id']}")
         except Exception as exc:
             failures += 1
-            for stale in output_dir.glob(f".{job['id']}.pending.*"):
+            for stale in target.parent.glob(f".{job['id']}.pending.*"):
                 stale.unlink(missing_ok=True)
             result.update(status="failed", error=str(exc), log=str(log_path))
             print(f"[{index}/{len(jobs)}] FAIL {job['id']}: {exc}", file=sys.stderr)
@@ -213,6 +218,7 @@ def main() -> int:
     parser.add_argument("--logs-dir", default="tts-logs")
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--dry-run", action="store_true", help="Validate and print the plan; do not generate audio")
+    parser.add_argument("--structured-output", action="store_true", help="Store clips under quantization/voice/axis/job-id")
     parser.add_argument("--backend-persistent", action="store_true",
         help="Keep one backend process alive; protocol is one JSON request and response per line")
     parser.add_argument("--no-resume", dest="resume", action="store_false", help="Ignore cached audio")
