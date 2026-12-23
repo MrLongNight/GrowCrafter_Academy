@@ -110,7 +110,7 @@ def run(args: argparse.Namespace) -> int:
         job = dict(original)
         key, extension = job_key(job), job["output_format"]
         if args.structured_output:
-            target = output_dir / job.get("quantization", "unknown") / job["voiceId"] / job.get("axis", "misc") / f"{job['id']}.{extension}"
+            target = output_dir / job["voiceId"] / job.get("axis", "misc") / f"{job['id']}.{extension}"
         else:
             target = output_dir / f"{job['id']}.{extension}"
         cached = cache_dir / f"{key}.{extension}"

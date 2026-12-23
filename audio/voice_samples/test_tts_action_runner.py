@@ -144,7 +144,7 @@ class TtsActionRunnerTests(unittest.TestCase):
         }])
         result = self.invoke("--structured-output")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertTrue((self.root / "out" / "Q8_0" / "vivian" / "3_emotions" / "nested.wav").is_file())
+        self.assertTrue((self.root / "out" / "vivian" / "3_emotions" / "nested.wav").is_file())
 
     def test_dry_run_writes_manifest(self):
         self.write_matrix([self.job("one", "Hallo")])
