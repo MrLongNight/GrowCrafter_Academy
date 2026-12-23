@@ -20,7 +20,7 @@ env:
   MODEL_REVISION: "b7ee2e8c7459c3bea99da23e3d178125a7d1713c"
 jobs:
   generate:
-    if: GH{{ github.event_name == 'workflow_dispatch' && inputs.confirm_generation == true }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.confirm_generation == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -39,9 +39,9 @@ jobs:
           path: |
             .tts-models
             .tts-cache
-          key: qwen3-customvoice-cpu-GH{{ runner.os }}-GH{{ env.MODEL_REVISION }}-GH{{ hashFiles('audio/voice_samples/tts_benchmark_jobs.json') }}
+          key: qwen3-customvoice-cpu-${{ runner.os }}-${{ env.MODEL_REVISION }}-${{ hashFiles('audio/voice_samples/tts_benchmark_jobs.json') }}
           restore-keys: |
-            qwen3-customvoice-cpu-GH{{ runner.os }}-GH{{ env.MODEL_REVISION }}-
+            qwen3-customvoice-cpu-${{ runner.os }}-${{ env.MODEL_REVISION }}-
       - name: Checkout pinned qwentts.cpp engine
         uses: actions/checkout@v4
         with:
@@ -58,7 +58,7 @@ jobs:
           test -x build/tts-server
       - name: Download CustomVoice model and matching codec files
         env:
-          INCLUDE_REFERENCE: GH{{ inputs.include_reference_quant }}
+          INCLUDE_REFERENCE: ${{ inputs.include_reference_quant }}
         run: |
           python - <<'PY'
           import os
@@ -80,45 +80,45 @@ jobs:
           PY
       - name: Generate quantization batches with one persistent server per batch
         env:
-          INCLUDE_REFERENCE: GH{{ inputs.include_reference_quant }}
+          INCLUDE_REFERENCE: ${{ inputs.include_reference_quant }}
         shell: bash
         run: |
           set -euo pipefail
           quants=(Q8_0 Q4_K_M)
           if [[ "$INCLUDE_REFERENCE" == "true" ]]; then quants+=(BF16); fi
           mkdir -p tts-output tts-logs .tts-cache
-          for quant in "GH{quants[@]}"; do
+          for quant in "${quants[@]}"; do
             python audio/voice_samples/qwen_customvoice_benchmark.py split \
               --source audio/voice_samples/tts_benchmark_jobs.json \
               --quantization "$quant" \
-              --destination "tts-output/jobs-GH{quant}.json"
+              --destination "tts-output/jobs-${quant}.json"
             .deps/qwentts.cpp/build/tts-server \
-              --model ".tts-models/qwen-talker-1.7b-customvoice-GH{quant}.gguf" \
-              --codec ".tts-models/qwen-tokenizer-12hz-GH{quant}.gguf" \
-              --alias "qwen3-customvoice-GH{quant}" \
+              --model ".tts-models/qwen-talker-1.7b-customvoice-${quant}.gguf" \
+              --codec ".tts-models/qwen-tokenizer-12hz-${quant}.gguf" \
+              --alias "qwen3-customvoice-${quant}" \
               --device CPU --no-fa --host 127.0.0.1 --port 8080 --lang German \
-              > "tts-logs/server-GH{quant}.log" 2>&1 &
+              > "tts-logs/server-${quant}.log" 2>&1 &
             server_pid=$!
             echo "$server_pid" > tts-server.pid
             ready=0
             for attempt in $(seq 1 120); do
               if curl --silent --fail http://127.0.0.1:8080/health >/dev/null; then ready=1; break; fi
-              if ! kill -0 "$server_pid" 2>/dev/null; then cat "tts-logs/server-GH{quant}.log"; exit 1; fi
+              if ! kill -0 "$server_pid" 2>/dev/null; then cat "tts-logs/server-${quant}.log"; exit 1; fi
               sleep 5
             done
-            if [[ "$ready" != "1" ]]; then cat "tts-logs/server-GH{quant}.log"; exit 1; fi
+            if [[ "$ready" != "1" ]]; then cat "tts-logs/server-${quant}.log"; exit 1; fi
             python audio/voice_samples/tts_action_runner.py \
-              --manifest "tts-output/jobs-GH{quant}.json" \
+              --manifest "tts-output/jobs-${quant}.json" \
               --backend python audio/voice_samples/qwentts_cpp_backend.py \
-              --backend-persistent --output-dir "tts-output/GH{quant}" \
-              --cache-dir .tts-cache --logs-dir "tts-logs/GH{quant}"
+              --backend-persistent --output-dir "tts-output/${quant}" \
+              --cache-dir .tts-cache --logs-dir "tts-logs/${quant}"
             kill "$server_pid" 2>/dev/null || true
             wait "$server_pid" 2>/dev/null || true
             rm -f tts-server.pid
           done
       - name: Finalize manifest and build Vivian composite
         env:
-          INCLUDE_REFERENCE: GH{{ inputs.include_reference_quant }}
+          INCLUDE_REFERENCE: ${{ inputs.include_reference_quant }}
         run: |
           args=(--manifest audio/voice_samples/tts_benchmark_jobs.json
                 --run-dir tts-output/Q8_0 --run-dir tts-output/Q4_K_M
@@ -126,7 +126,7 @@ jobs:
           if [[ "$INCLUDE_REFERENCE" == "true" ]]; then
             args+=(--run-dir tts-output/BF16 --include-reference)
           fi
-          python audio/voice_samples/qwen_customvoice_benchmark.py finalize "GH{args[@]}"
+          python audio/voice_samples/qwen_customvoice_benchmark.py finalize "${args[@]}"
       - name: Upload benchmark audio, manifests, composites, and CPU logs
         if: always()
         uses: actions/upload-artifact@v4
