@@ -16,8 +16,6 @@ def read_json(path):
 def split_manifest(source, quantization, destination, include_reference=False):
     data = read_json(source)
     jobs = [job for job in data["jobs"] if job["quantization"] == quantization]
-    if quantization == "BF16" and not include_reference:
-        jobs = []
     if not jobs:
         raise ValueError(f"Keine Jobs für Quantisierung {quantization}")
     Path(destination).write_text(json.dumps({"schema_version": 1, "jobs": jobs},

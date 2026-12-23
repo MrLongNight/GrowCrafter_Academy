@@ -20,6 +20,8 @@ class CustomVoiceBenchmarkTests(unittest.TestCase):
             target = root / "q4.json"
             self.assertEqual(module.split_manifest(source, "Q4_K_M", target), 1)
             self.assertEqual(json.loads(target.read_text())["jobs"][0]["id"], "q4")
+            bf16 = root / "bf16.json"
+            self.assertEqual(module.split_manifest(source, "BF16", bf16), 1)
 
     def test_composite_order_and_300ms_gaps(self):
         with tempfile.TemporaryDirectory() as temp:
