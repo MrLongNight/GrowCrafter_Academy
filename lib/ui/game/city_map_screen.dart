@@ -298,8 +298,7 @@ final class CityMapScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final label = sceneLabels[scene] ?? scene.folderName;
-    final status =
-        sceneStatuses[scene] ?? SceneManager.defaultStatusFor(scene);
+    final status = sceneStatuses[scene] ?? SceneManager.defaultStatusFor(scene);
     final enabled =
         disabledReason == null && status == SceneRuntimeStatus.playable;
     final semanticLabel = enabled || disabledReason == null

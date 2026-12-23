@@ -42,10 +42,7 @@ void main() {
   test('a failed load is removed from the cache', () async {
     final bundle = _CountingBundle(failures: 1);
 
-    await expectLater(
-      GlbCharacterModel.load(bundle: bundle),
-      throwsStateError,
-    );
+    await expectLater(GlbCharacterModel.load(bundle: bundle), throwsStateError);
     final model = await GlbCharacterModel.load(bundle: bundle);
 
     expect(model.primitives, isNotEmpty);

@@ -29,8 +29,7 @@ final class GameHudCollapseState {
     bool? isBottomHudCollapsed,
   }) => GameHudCollapseState(
     isTopHudCollapsed: isTopHudCollapsed ?? this.isTopHudCollapsed,
-    isBottomHudCollapsed:
-        isBottomHudCollapsed ?? this.isBottomHudCollapsed,
+    isBottomHudCollapsed: isBottomHudCollapsed ?? this.isBottomHudCollapsed,
   );
 }
 

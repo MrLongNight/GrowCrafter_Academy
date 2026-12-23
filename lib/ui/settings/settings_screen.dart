@@ -244,7 +244,11 @@ class SettingsScreen extends StatelessWidget {
                           () => onLocaleChanged(const Locale('en')),
                         ),
                         if (onPlayerControlModeChanged != null) ...[
-                          const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
+                          const Divider(
+                            color: ComicPalette.ink,
+                            thickness: 1.2,
+                            height: 20,
+                          ),
                           ListTile(
                             title: Text(
                               locale?.languageCode == 'en'
@@ -293,7 +297,11 @@ class SettingsScreen extends StatelessWidget {
                           ),
                         ],
                         if (onThemePreferenceChanged != null) ...[
-                          const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
+                          const Divider(
+                            color: ComicPalette.ink,
+                            thickness: 1.2,
+                            height: 20,
+                          ),
                           ListTile(
                             title: Text(
                               locale?.languageCode == 'en'
@@ -340,7 +348,11 @@ class SettingsScreen extends StatelessWidget {
                           ),
                         ],
                         if (onOpenCharacterDesigner != null) ...[
-                          const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
+                          const Divider(
+                            color: ComicPalette.ink,
+                            thickness: 1.2,
+                            height: 20,
+                          ),
                           ListTile(
                             key: const Key('settings-open-character-designer'),
                             leading: const Icon(Icons.checkroom_outlined),
@@ -353,7 +365,11 @@ class SettingsScreen extends StatelessWidget {
                             onTap: onOpenCharacterDesigner,
                           ),
                         ],
-                        const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
+                        const Divider(
+                          color: ComicPalette.ink,
+                          thickness: 1.2,
+                          height: 20,
+                        ),
                         ValueListenableBuilder<SpeedFactor>(
                           valueListenable: timeFactor,
                           builder: (context, factor, _) => ListTile(
@@ -385,14 +401,22 @@ class SettingsScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
+                        const Divider(
+                          color: ComicPalette.ink,
+                          thickness: 1.2,
+                          height: 20,
+                        ),
                         ListTile(
                           key: const Key('settings-legal-status'),
                           title: Text(l10n.settings_screen_legal_status),
                           subtitle: const Text(legalStatusDate),
                           onTap: () => _showLegalDialog(context, l10n),
                         ),
-                        const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
+                        const Divider(
+                          color: ComicPalette.ink,
+                          thickness: 1.2,
+                          height: 20,
+                        ),
                         Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
@@ -435,7 +459,11 @@ class SettingsScreen extends StatelessWidget {
                           ),
                         ),
                         if (onExportLogs != null) ...[
-                          const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
+                          const Divider(
+                            color: ComicPalette.ink,
+                            thickness: 1.2,
+                            height: 20,
+                          ),
                           ListTile(
                             key: const Key('settings-export-logs'),
                             leading: const Icon(Icons.description_outlined),
@@ -452,7 +480,11 @@ class SettingsScreen extends StatelessWidget {
                             onTap: () => _handleExportLogs(context),
                           ),
                         ],
-                        const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
+                        const Divider(
+                          color: ComicPalette.ink,
+                          thickness: 1.2,
+                          height: 20,
+                        ),
                         ListTile(
                           key: const Key('settings-delete-save'),
                           title: Text(l10n.settings_screen_delete_save),
@@ -460,7 +492,11 @@ class SettingsScreen extends StatelessWidget {
                           textColor: Theme.of(context).colorScheme.error,
                           onTap: () => _confirmDeleteSave(context, l10n),
                         ),
-                        const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
+                        const Divider(
+                          color: ComicPalette.ink,
+                          thickness: 1.2,
+                          height: 20,
+                        ),
                         ValueListenableBuilder<bool>(
                           valueListenable: examsEnabled,
                           builder: (context, isEnabled, _) => ListTile(
@@ -546,7 +582,11 @@ class SettingsScreen extends StatelessWidget {
                               ],
                             ),
                           ),
-                        const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
+                        const Divider(
+                          color: ComicPalette.ink,
+                          thickness: 1.2,
+                          height: 20,
+                        ),
                         ListTile(
                           key: const Key('settings-app-version'),
                           title: Text(
@@ -556,7 +596,11 @@ class SettingsScreen extends StatelessWidget {
                           trailing: Text(appVersion),
                         ),
                         if (debugMenuEnabled && onOpenDebugMenu != null) ...[
-                          const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
+                          const Divider(
+                            color: ComicPalette.ink,
+                            thickness: 1.2,
+                            height: 20,
+                          ),
                           ListTile(
                             key: const Key('settings-debug-menu'),
                             leading: const Icon(Icons.bug_report_outlined),

@@ -274,7 +274,6 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-
   testWidgets(
     'default scene status keeps S08 playable and pending scenes locked',
     (tester) async {
@@ -295,7 +294,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-  
+
       for (final scene in [
         SceneId.s07Balkon,
         SceneId.s09JobLager,
@@ -306,12 +305,12 @@ void main() {
       await tester.tap(
         find.byKey(const Key('city-map-destination-s08Stadtpark')),
       );
-  
+
       expect(selected, [SceneId.s08Stadtpark]);
       expect(tester.takeException(), isNull);
     },
   );
-  
+
   testWidgets(
     'an assets-missing override disables an otherwise playable scene',
     (tester) async {
@@ -330,7 +329,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-  
+
       await tester.tap(
         find.byKey(const Key('city-map-destination-s08Stadtpark')),
       );

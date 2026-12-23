@@ -12,12 +12,12 @@ export 'package:growcrafter_academy/core/sim/harvest/quality_breakdown.dart';
 
 /// One targeted lesson recommendation with its triggering reason.
 final class HarvestLearningRecommendation {
-
   //// Creates a recommendation with a stable content link and reason key.
   const HarvestLearningRecommendation({
     required this.contentId,
     required this.reason,
   });
+
   /// Restores a recommendation from report JSON.
   factory HarvestLearningRecommendation.fromJson(Map<String, Object?> json) {
     final contentId = json['contentId'];

@@ -41,32 +41,30 @@ void main() {
     expect(confirmed, isTrue);
   });
 
+  testWidgets('age gate controls fit phone and tablet viewports', (
+    tester,
+  ) async {
+    for (final size in [const Size(360, 800), const Size(1280, 720)]) {
+      await tester.binding.setSurfaceSize(size);
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('de'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            ...GlobalMaterialLocalizations.delegates,
+            AppLocalizations.delegate,
+          ],
+          home: AgeGateScreen(onConfirm: () {}),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-  testWidgets(
-    'age gate controls fit phone and tablet viewports',
-    (tester) async {
-      for (final size in [const Size(360, 800), const Size(1280, 720)]) {
-        await tester.binding.setSurfaceSize(size);
-        await tester.pumpWidget(
-          MaterialApp(
-            locale: const Locale('de'),
-            supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: const [
-              ...GlobalMaterialLocalizations.delegates,
-              AppLocalizations.delegate,
-            ],
-            home: AgeGateScreen(onConfirm: () {}),
-          ),
-        );
-        await tester.pumpAndSettle();
-  
-        final confirm = find.byKey(const Key('age-confirm-18'));
-        final decline = find.byKey(const Key('age-decline'));
-        expect(tester.getSize(confirm).height, greaterThanOrEqualTo(48));
-        expect(tester.getSize(decline).height, greaterThanOrEqualTo(48));
-        expect(tester.takeException(), isNull);
-      }
-      await tester.binding.setSurfaceSize(null);
-    },
-  );
+      final confirm = find.byKey(const Key('age-confirm-18'));
+      final decline = find.byKey(const Key('age-decline'));
+      expect(tester.getSize(confirm).height, greaterThanOrEqualTo(48));
+      expect(tester.getSize(decline).height, greaterThanOrEqualTo(48));
+      expect(tester.takeException(), isNull);
+    }
+    await tester.binding.setSurfaceSize(null);
+  });
 }

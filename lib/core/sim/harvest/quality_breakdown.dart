@@ -71,7 +71,6 @@ abstract final class HarvestLearningIds {
 
 /// Immutable normalized component scores; every value must be in [0, 1].
 final class QualityBreakdown {
-
   //// Validates and stores all six normalized quality components.
   factory QualityBreakdown({
     required double genetics,
@@ -103,6 +102,7 @@ final class QualityBreakdown {
       equipment: equipment,
     );
   }
+
   /// Restores normalized quality components from a save or report.
   factory QualityBreakdown.fromJson(Map<String, Object?> json) =>
       QualityBreakdown(

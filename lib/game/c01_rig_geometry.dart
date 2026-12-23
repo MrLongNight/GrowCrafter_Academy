@@ -41,8 +41,7 @@ class C01RigAssembly {
     'leg_back_shoe',
   };
 
-  static bool flipXFor(String boneId) =>
-      _mirroredFarSideBones.contains(boneId);
+  static bool flipXFor(String boneId) => _mirroredFarSideBones.contains(boneId);
 }
 
 /// Small immutable vector used by the C01 rig solver (pixels in rig space).
@@ -88,6 +87,7 @@ class C01RigBone {
   final bool flipXInLocal;
   final double localAngleRad;
   final double baseRotationRad;
+
   /// Optional sprite-specific wrist pivot used for child attachment only.
   final C01Vector2? attachmentPivot;
   final C01Vector2 localOffset;
@@ -149,10 +149,14 @@ class C01RigSolver {
 
       final parent = solved[parentId]!;
       final parentSize = targetSizes[parent.bone.spriteId]!;
-      final dx = (bone.attachOnParent.x - (parent.bone.attachmentPivot ?? parent.bone.pivot).x) *
+      final dx =
+          (bone.attachOnParent.x -
+              (parent.bone.attachmentPivot ?? parent.bone.pivot).x) *
           parentSize.width *
           parent.worldScale.x;
-      final dy = (bone.attachOnParent.y - (parent.bone.attachmentPivot ?? parent.bone.pivot).y) *
+      final dy =
+          (bone.attachOnParent.y -
+              (parent.bone.attachmentPivot ?? parent.bone.pivot).y) *
           parentSize.height *
           parent.worldScale.y;
       final c = math.cos(parent.worldAngleRad);
@@ -178,14 +182,10 @@ class C01RigSolver {
       final shoe = solved[footId];
       if (shoe == null) continue;
       final size = targetSizes[shoe.bone.spriteId]!;
-      final bottom = (1 - shoe.bone.pivot.y) * size.height *
-          shoe.worldScale.y;
-      final xFront = (0.85 - shoe.bone.pivot.x) *
-          size.width *
-          shoe.worldScale.x;
-      final xBack = (0.15 - shoe.bone.pivot.x) *
-          size.width *
-          shoe.worldScale.x;
+      final bottom = (1 - shoe.bone.pivot.y) * size.height * shoe.worldScale.y;
+      final xFront =
+          (0.85 - shoe.bone.pivot.x) * size.width * shoe.worldScale.x;
+      final xBack = (0.15 - shoe.bone.pivot.x) * size.width * shoe.worldScale.x;
       final c = math.cos(shoe.worldAngleRad);
       final s = math.sin(shoe.worldAngleRad);
       final y1 = shoe.worldPosition.y + xFront * s + bottom * c;
@@ -209,9 +209,9 @@ class C01RigSolver {
       final z = a.bone.zIndex.compareTo(b.bone.zIndex);
       return z != 0
           ? z
-          : bonesInParentOrder.indexOf(a.bone).compareTo(
-              bonesInParentOrder.indexOf(b.bone),
-            );
+          : bonesInParentOrder
+                .indexOf(a.bone)
+                .compareTo(bonesInParentOrder.indexOf(b.bone));
     });
     return result;
   }

@@ -141,10 +141,7 @@ void main() {
       await renderHead('front_portrait'),
       endsWith('/head_front_blank.png'),
     );
-    expect(
-      await renderHead('side_profile'),
-      endsWith('/head_side_blank.png'),
-    );
+    expect(await renderHead('side_profile'), endsWith('/head_side_blank.png'));
     expect(await renderHead('back'), endsWith('/head_back.png'));
     expect(find.byKey(const Key('c01-bone-face_eyes')), findsNothing);
     expect(find.byKey(const Key('c01-bone-face_mouth')), findsNothing);

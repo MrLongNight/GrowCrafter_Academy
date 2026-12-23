@@ -294,8 +294,7 @@ final class GrowshopService {
       if (slot == 'pot') {
         final matchingKeys = items.entries
             .where(
-              (entry) =>
-                  entry.value.attributes['sourceProductId'] == productId,
+              (entry) => entry.value.attributes['sourceProductId'] == productId,
             )
             .map((entry) => entry.key)
             .toList();

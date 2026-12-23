@@ -49,36 +49,31 @@ void main() {
     locale.dispose();
   });
 
+  testWidgets('legal notice controls fit phone and tablet viewports', (
+    tester,
+  ) async {
+    for (final size in [const Size(360, 800), const Size(1280, 720)]) {
+      await tester.binding.setSurfaceSize(size);
+      final locale = ValueNotifier<Locale?>(const Locale('de'));
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('de'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            ...GlobalMaterialLocalizations.delegates,
+            AppLocalizations.delegate,
+          ],
+          home: LegalNoticeScreen(onAccept: () {}, selectedLocale: locale),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-  testWidgets(
-    'legal notice controls fit phone and tablet viewports',
-    (tester) async {
-      for (final size in [const Size(360, 800), const Size(1280, 720)]) {
-        await tester.binding.setSurfaceSize(size);
-        final locale = ValueNotifier<Locale?>(const Locale('de'));
-        await tester.pumpWidget(
-          MaterialApp(
-            locale: const Locale('de'),
-            supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: const [
-              ...GlobalMaterialLocalizations.delegates,
-              AppLocalizations.delegate,
-            ],
-            home: LegalNoticeScreen(
-              onAccept: () {},
-              selectedLocale: locale,
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-  
-        final continueButton = find.byKey(const Key('legal-notice-continue'));
-        await tester.ensureVisible(continueButton);
-        expect(tester.getSize(continueButton).height, greaterThanOrEqualTo(48));
-        expect(tester.takeException(), isNull);
-        locale.dispose();
-      }
-      await tester.binding.setSurfaceSize(null);
-    },
-  );
+      final continueButton = find.byKey(const Key('legal-notice-continue'));
+      await tester.ensureVisible(continueButton);
+      expect(tester.getSize(continueButton).height, greaterThanOrEqualTo(48));
+      expect(tester.takeException(), isNull);
+      locale.dispose();
+    }
+    await tester.binding.setSurfaceSize(null);
+  });
 }

@@ -149,30 +149,32 @@ void main() {
     expect(find.textContaining('vent_t2_03'), findsNothing);
   });
 
-  test('every equipment mapping product ID exists in the growshop catalog', () async {
-    final catalog = jsonDecode(
-      await rootBundle.loadString(
-        'game_assets/runtime/data/growshop_catalog.json',
-      ),
-    ) as Map<String, Object?>;
-    final mapping = jsonDecode(
-      await rootBundle.loadString(
-        'game_assets/runtime/data/growshop_equipment_mapping.json',
-      ),
-    ) as Map<String, Object?>;
-    final catalogProducts = catalog['products']! as List<Object?>;
-    final mappingEntries = mapping['entries']! as List<Object?>;
-    final catalogIds = catalogProducts
-        .map((product) => (product! as Map<String, Object?>)['id']! as String)
-        .toSet();
-    final mappingIds = mappingEntries
-        .map(
-          (entry) =>
-              (entry! as Map<String, Object?>)['product_id']! as String,
-        )
-        .toSet();
+  test(
+    'every equipment mapping product ID exists in the growshop catalog',
+    () async {
+      final catalog = jsonDecode(
+        await rootBundle.loadString(
+          'game_assets/runtime/data/growshop_catalog.json',
+        ),
+      ) as Map<String, Object?>;
+      final mapping = jsonDecode(
+        await rootBundle.loadString(
+          'game_assets/runtime/data/growshop_equipment_mapping.json',
+        ),
+      ) as Map<String, Object?>;
+      final catalogProducts = catalog['products']! as List<Object?>;
+      final mappingEntries = mapping['entries']! as List<Object?>;
+      final catalogIds = catalogProducts
+          .map((product) => (product! as Map<String, Object?>)['id']! as String)
+          .toSet();
+      final mappingIds = mappingEntries
+          .map(
+            (entry) =>
+                (entry! as Map<String, Object?>)['product_id']! as String,
+          )
+          .toSet();
 
-    expect(mappingIds, catalogIds);
-  });
-
+      expect(mappingIds, catalogIds);
+    },
+  );
 }

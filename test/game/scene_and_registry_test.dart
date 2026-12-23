@@ -180,7 +180,10 @@ void main() {
       );
       expect(manager.statusFor(SceneId.s07Balkon), SceneRuntimeStatus.locked);
       expect(manager.statusFor(SceneId.s09JobLager), SceneRuntimeStatus.locked);
-      expect(manager.statusFor(SceneId.s10Entsorgung), SceneRuntimeStatus.locked);
+      expect(
+        manager.statusFor(SceneId.s10Entsorgung),
+        SceneRuntimeStatus.locked,
+      );
       expect(manager.transitionTo(SceneId.s07Balkon), isFalse);
       expect(manager.transitionTo(SceneId.s08Stadtpark), isTrue);
       expect(manager.activeScene, SceneId.s08Stadtpark);

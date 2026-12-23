@@ -61,7 +61,8 @@ abstract final class RadioCatalog {
       id: 'dub_techno',
       name: 'Dub Garden Radio',
       genre: 'Dub Techno',
-      description: 'Hypnotic chords, spacious echoes and deep, restrained grooves.',
+      description:
+          'Hypnotic chords, spacious echoes and deep, restrained grooves.',
       minBpm: 95,
       maxBpm: 112,
     ),
@@ -69,7 +70,8 @@ abstract final class RadioCatalog {
       id: 'night_electronica',
       name: 'Night Shift',
       genre: 'Electronic / Melodic / Leftfield',
-      description: 'Atmospheric synthesizers, melodic textures and reduced beats.',
+      description:
+          'Atmospheric synthesizers, melodic textures and reduced beats.',
       minBpm: 80,
       maxBpm: 108,
     ),
@@ -85,7 +87,8 @@ abstract final class RadioCatalog {
       id: 'afterglow',
       name: 'Afterglow FM',
       genre: 'Downtempo / Trip-Hop / Ambient Electronica',
-      description: 'Slow breakbeats, hazy textures and cinematic late-night moods.',
+      description:
+          'Slow breakbeats, hazy textures and cinematic late-night moods.',
       minBpm: 70,
       maxBpm: 105,
     ),
@@ -104,11 +107,9 @@ abstract final class RadioCatalog {
 /// [randomIndex] is supplied by the caller so selection can use a seeded
 /// random source in gameplay and remain deterministic in unit tests.
 final class RadioRotation {
-  RadioRotation({
-    required List<RadioTrack> tracks,
-    int historyLimit = 3,
-  }) : _tracks = List<RadioTrack>.unmodifiable(_uniqueTracks(tracks)),
-       _historyLimit = historyLimit {
+  RadioRotation({required List<RadioTrack> tracks, int historyLimit = 3})
+    : _tracks = List<RadioTrack>.unmodifiable(_uniqueTracks(tracks)),
+      _historyLimit = historyLimit {
     if (historyLimit < 1) {
       throw ArgumentError.value(historyLimit, 'historyLimit', 'must be >= 1');
     }

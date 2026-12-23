@@ -91,8 +91,7 @@ class WorldSceneStages extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final status =
-        sceneStatuses[scene] ?? SceneManager.defaultStatusFor(scene);
+    final status = sceneStatuses[scene] ?? SceneManager.defaultStatusFor(scene);
     if (status == SceneRuntimeStatus.locked ||
         status == SceneRuntimeStatus.assetsMissing) {
       return const SizedBox.shrink(key: Key('world-stage-unavailable'));

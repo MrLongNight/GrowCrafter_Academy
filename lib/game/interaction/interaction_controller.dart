@@ -13,6 +13,7 @@ final class InteractionDefinition {
     audioCueId: interaction.audioEventId,
     animationActionId: interaction.characterAnimationActionId,
   );
+
   /// Creates an interaction definition.
   const InteractionDefinition({
     required this.actionId,
@@ -133,6 +134,5 @@ final class InteractionController {
     _disposed = true;
   }
 
-  bool _isCurrent(int generation) =>
-      !_disposed && generation == _generation;
+  bool _isCurrent(int generation) => !_disposed && generation == _generation;
 }

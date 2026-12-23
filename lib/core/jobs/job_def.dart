@@ -1,6 +1,5 @@
 /// Immutable definition of a recurring weekday job.
 final class JobDef {
-
   /// Creates a job with a local wall-clock shift and fixed pay per shift.
   new({
     required this.id,
@@ -33,6 +32,7 @@ final class JobDef {
       );
     }
   }
+
   /// Restores a validated job definition from JSON-compatible values.
   factory JobDef.fromJson(Map<String, Object?> json) {
     final id = json['id'];

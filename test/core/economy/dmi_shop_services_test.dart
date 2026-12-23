@@ -232,67 +232,71 @@ void main() {
     );
   });
 
-  test(
-    'removing a replaced product cannot remove the newer slot owner',
-    () {
-      final now = DateTime.utc(2026, 12, 16, 10);
-      var state = GameState.initial(nowUtc: now, rng: SeededRng(54));
-      state = state.copyWith(
-        academyProgress: AcademyProgressService.unlockMvpCoreEntry(
-          tree: tree,
-          progress: state.academyProgress,
-        ).progress,
-      );
+  test('removing a replaced product cannot remove the newer slot owner', () {
+    final now = DateTime.utc(2026, 12, 16, 10);
+    var state = GameState.initial(nowUtc: now, rng: SeededRng(54));
+    state = state.copyWith(
+      academyProgress: AcademyProgressService.unlockMvpCoreEntry(
+        tree: tree,
+        progress: state.academyProgress,
+      ).progress,
+    );
 
-      for (final id in const ['led_t1_01', 'led_t1_02']) {
-        final purchased = growshop.purchase(
-          state: state,
-          productId: id,
-          occurredAtUtc: now,
-        );
-        expect(purchased.succeeded, isTrue, reason: id);
-        state = purchased.state;
-      }
-
-      final firstInstall = growshop.equipItem(
+    for (final id in const ['led_t1_01', 'led_t1_02']) {
+      final purchased = growshop.purchase(
         state: state,
-        productId: 'led_t1_01',
+        productId: id,
+        occurredAtUtc: now,
       );
-      expect(firstInstall.succeeded, isTrue);
-      final replacement = growshop.equipItem(
-        state: firstInstall.state,
-        productId: 'led_t1_02',
-      );
-      expect(replacement.succeeded, isTrue);
-      expect(
-        replacement.state.room.equipment.items['lamp']?.attributes[
-          'sourceProductId'
-        ],
-        'led_t1_02',
-      );
+      expect(purchased.succeeded, isTrue, reason: id);
+      state = purchased.state;
+    }
 
-      final staleRemoval = growshop.unequipItem(
-        state: replacement.state,
-        productId: 'led_t1_01',
-      );
-      expect(staleRemoval.succeeded, isFalse);
-      expect(staleRemoval.failure, GrowshopFailure.notInstalled);
-      expect(
-        staleRemoval.state.room.equipment.items['lamp']?.attributes[
-          'sourceProductId'
-        ],
-        'led_t1_02',
-      );
+    final firstInstall = growshop.equipItem(
+      state: state,
+      productId: 'led_t1_01',
+    );
+    expect(firstInstall.succeeded, isTrue);
+    final replacement = growshop.equipItem(
+      state: firstInstall.state,
+      productId: 'led_t1_02',
+    );
+    expect(replacement.succeeded, isTrue);
+    expect(
+      replacement
+          .state
+          .room
+          .equipment
+          .items['lamp']
+          ?.attributes['sourceProductId'],
+      'led_t1_02',
+    );
 
-      final currentRemoval = growshop.unequipItem(
-        state: replacement.state,
-        productId: 'led_t1_02',
-      );
-      expect(currentRemoval.succeeded, isTrue);
-      expect(
-        currentRemoval.state.room.equipment.items.containsKey('lamp'),
-        isFalse,
-      );
+    final staleRemoval = growshop.unequipItem(
+      state: replacement.state,
+      productId: 'led_t1_01',
+    );
+    expect(staleRemoval.succeeded, isFalse);
+    expect(staleRemoval.failure, GrowshopFailure.notInstalled);
+    expect(
+      staleRemoval
+          .state
+          .room
+          .equipment
+          .items['lamp']
+          ?.attributes['sourceProductId'],
+      'led_t1_02',
+    );
+
+    final currentRemoval = growshop.unequipItem(
+      state: replacement.state,
+      productId: 'led_t1_02',
+    );
+    expect(currentRemoval.succeeded, isTrue);
+    expect(
+      currentRemoval.state.room.equipment.items.containsKey('lamp'),
+      isFalse,
+    );
   });
 
   test(
@@ -356,41 +360,52 @@ void main() {
     },
   );
 
-  test('pot placement uses the first free slot instead of overwriting a gap', () {
-    final now = DateTime.utc(2026, 12, 16, 10);
-    final state = GameState.initial(nowUtc: now, rng: SeededRng(53)).copyWith(
-      inventory: [
-        InventoryEntry(itemId: 'soil_t1_01', quantity: 1).toJson(),
-      ],
-      room: GameState.initial(nowUtc: now, rng: SeededRng(53)).room.copyWith(
-        equipment: EquipmentSetup(items: {
-          'pot_1': EquipmentItemState(
-            id: 'pot_1',
-            type: 'fabric_pot',
-            tier: 'tier_1',
-            attributes: {'sourceProductId': 'soil_t1_01'},
+  test(
+    'pot placement uses the first free slot instead of overwriting a gap',
+    () {
+      final now = DateTime.utc(2026, 12, 16, 10);
+      final state = GameState.initial(nowUtc: now, rng: SeededRng(53)).copyWith(
+        inventory: [InventoryEntry(itemId: 'soil_t1_01', quantity: 1).toJson()],
+        room: GameState.initial(nowUtc: now, rng: SeededRng(53)).room.copyWith(
+          equipment: EquipmentSetup(
+            items: {
+              'pot_1': EquipmentItemState(
+                id: 'pot_1',
+                type: 'fabric_pot',
+                tier: 'tier_1',
+                attributes: {'sourceProductId': 'soil_t1_01'},
+              ),
+              'pot_3': EquipmentItemState(
+                id: 'pot_3',
+                type: 'fabric_pot',
+                tier: 'tier_1',
+                attributes: {'sourceProductId': 'soil_t1_01'},
+              ),
+            },
           ),
-          'pot_3': EquipmentItemState(
-            id: 'pot_3',
-            type: 'fabric_pot',
-            tier: 'tier_1',
-            attributes: {'sourceProductId': 'soil_t1_01'},
-          ),
-        }),
-      ),
-    );
+        ),
+      );
 
-    final result = growshop.equipItem(state: state, productId: 'soil_t1_01');
+      final result = growshop.equipItem(state: state, productId: 'soil_t1_01');
 
-    expect(result.succeeded, isTrue);
-    expect(result.state.room.equipment.items.keys, containsAll(['pot_1', 'pot_2', 'pot_3']));
-    expect(result.state.room.equipment.items['pot_3']?.id, 'pot_3');
-    expect(
-      result.state.room.equipment.items['pot_3']?.attributes['sourceProductId'],
-      'soil_t1_01',
-    );
-    expect(result.state.room.equipment.items, hasLength(3));
-  });
+      expect(result.succeeded, isTrue);
+      expect(
+        result.state.room.equipment.items.keys,
+        containsAll(['pot_1', 'pot_2', 'pot_3']),
+      );
+      expect(result.state.room.equipment.items['pot_3']?.id, 'pot_3');
+      expect(
+        result
+            .state
+            .room
+            .equipment
+            .items['pot_3']
+            ?.attributes['sourceProductId'],
+        'soil_t1_01',
+      );
+      expect(result.state.room.equipment.items, hasLength(3));
+    },
+  );
 
   test('Seedshop enforces D-065 clone lock, seed packs and single-seed plant', () {
     final now = DateTime.utc(2026, 12, 16, 10);

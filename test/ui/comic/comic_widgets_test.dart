@@ -33,10 +33,7 @@ void main() {
       ),
     );
 
-    expect(
-      find.byKey(const Key('c01-character-preview')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const Key('c01-character-preview')), findsOneWidget);
     expect(find.text('More characters in version 1.1'), findsOneWidget);
     final continueButton = find.byKey(
       const Key('character-selection-continue'),

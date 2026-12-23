@@ -93,8 +93,9 @@ void main() {
     );
 
     expect(controller.acceptWalkerInteraction(walkerInteraction), isTrue);
-    final definition =
-        InteractionDefinition.fromGameplayInteraction(walkerInteraction);
+    final definition = InteractionDefinition.fromGameplayInteraction(
+      walkerInteraction,
+    );
     expect(await controller.interactAfterArrival(definition), isTrue);
     expect(events, ['action']);
     expect(definition.animationActionId, 'inspect');

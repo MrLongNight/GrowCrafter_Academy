@@ -5,33 +5,30 @@ import 'package:growcrafter_academy/game/c01_rig_geometry.dart';
 
 void main() {
   group('C01RigAssembly', () {
-    test(
-      'mirrors far-side arm and leg chains, including hands and shoes',
-      () {
-        for (final id in [
-          'arm_back_upper',
-          'arm_back_forearm',
-          'arm_back_hand',
-          'leg_back_thigh',
-          'leg_back_shin',
-          'leg_back_shoe',
-        ]) {
-          expect(C01RigAssembly.flipXFor(id), isTrue, reason: id);
-        }
-        for (final id in [
-          'arm_front_upper',
-          'arm_front_forearm',
-          'arm_front_hand',
-          'leg_front_thigh',
-          'leg_front_shin',
-          'leg_front_shoe',
-          'torso',
-          'head',
-        ]) {
-          expect(C01RigAssembly.flipXFor(id), isFalse, reason: id);
-        }
-      },
-    );
+    test('mirrors far-side arm and leg chains, including hands and shoes', () {
+      for (final id in [
+        'arm_back_upper',
+        'arm_back_forearm',
+        'arm_back_hand',
+        'leg_back_thigh',
+        'leg_back_shin',
+        'leg_back_shoe',
+      ]) {
+        expect(C01RigAssembly.flipXFor(id), isTrue, reason: id);
+      }
+      for (final id in [
+        'arm_front_upper',
+        'arm_front_forearm',
+        'arm_front_hand',
+        'leg_front_thigh',
+        'leg_front_shin',
+        'leg_front_shoe',
+        'torso',
+        'head',
+      ]) {
+        expect(C01RigAssembly.flipXFor(id), isFalse, reason: id);
+      }
+    });
   });
 
   group('C01RigSolver', () {
@@ -198,7 +195,9 @@ void main() {
           'shoe': C01Size2(66, 48),
         },
       );
-      final byId = {for (final transform in result) transform.bone.id: transform};
+      final byId = {
+        for (final transform in result) transform.bone.id: transform,
+      };
       double bottom(String id) =>
           byId[id]!.worldPosition.y + (1 - byId[id]!.bone.pivot.y) * 48;
       expect(bottom('leg_front_shoe'), closeTo(0, 0.0001));

@@ -89,7 +89,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     _equipmentMappingFuture = _loadEquipmentMapping();
     _interactionController = InteractionController(
       // This close-up has no walkable floor; world scenes use WalkerCharacter.
-      onWalkToTarget: (_) => Future<void>.delayed(Duration.zero),
+      onWalkToTarget: (_) => Future<void>.value(),
       onPerformAction: _performTentInteraction,
     );
     if (widget.openGrowLinkOnEntry) {

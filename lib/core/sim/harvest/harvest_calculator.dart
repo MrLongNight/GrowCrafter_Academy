@@ -117,7 +117,6 @@ final class HarvestCareHistory {
 
 /// Deterministic output from the MVP harvest calculation.
 final class HarvestResult {
-
   /// Creates one harvest estimate and its explainable factor breakdown.
   const HarvestResult({
     required this.wetWeightGrams,
@@ -130,6 +129,7 @@ final class HarvestResult {
     required this.plantDensityFactor,
     required this.ripenessYieldFactor,
   });
+
   /// Restores a validated harvest estimate from save data.
   factory HarvestResult.fromJson(Map<String, Object?> json) {
     double read(String key, {double minimum = 0, double? maximum}) {

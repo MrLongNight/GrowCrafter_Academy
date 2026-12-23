@@ -41,9 +41,7 @@ class CollapsibleGameHudBar extends ConsumerWidget {
       curve: Curves.easeOutCubic,
       alignment: isTop ? Alignment.topLeft : Alignment.bottomRight,
       child: Material(
-        color: dark
-            ? const Color(0xE01E231E)
-            : const Color(0xFFFAF0E4),
+        color: dark ? const Color(0xE01E231E) : const Color(0xFFFAF0E4),
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
@@ -83,7 +81,9 @@ class CollapsibleGameHudBar extends ConsumerWidget {
                         ),
                 ),
                 IconButton(
-                  key: Key(isTop ? 'game-hud-top-toggle' : 'game-hud-bottom-toggle'),
+                  key: Key(
+                    isTop ? 'game-hud-top-toggle' : 'game-hud-bottom-toggle',
+                  ),
                   tooltip: collapsed ? 'HUD ausklappen' : 'HUD einklappen',
                   constraints: const BoxConstraints.tightFor(
                     width: 28,
@@ -93,15 +93,13 @@ class CollapsibleGameHudBar extends ConsumerWidget {
                   visualDensity: VisualDensity.compact,
                   onPressed: () => isTop
                       ? ref.read(gameHudCollapseProvider.notifier).toggleTop()
-                      : ref.read(gameHudCollapseProvider.notifier).toggleBottom(),
+                      : ref
+                            .read(gameHudCollapseProvider.notifier)
+                            .toggleBottom(),
                   icon: Icon(
                     isTop
-                        ? (collapsed
-                            ? Icons.chevron_right
-                            : Icons.chevron_left)
-                        : (collapsed
-                            ? Icons.menu
-                            : Icons.chevron_right),
+                        ? (collapsed ? Icons.chevron_right : Icons.chevron_left)
+                        : (collapsed ? Icons.menu : Icons.chevron_right),
                     size: 17,
                     color: foreground,
                   ),
