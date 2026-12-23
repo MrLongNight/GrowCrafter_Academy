@@ -17,14 +17,14 @@
 ---
 
 ## GAME — Interaktions-Controller & Zelt-Slot-Regeln (ChatGPT)
-- **Status:** `OPEN` *(Restarbeit + QM-Fixes aus `d8e8f4e`)*
+- **Status:** `DONE`
 - **Scope:** `lib/game/interaction/**`, `lib/game/tent_interior_stage.dart`, `lib/ui/game/grow_room_screen.dart`, `game_assets/runtime/data/growshop_equipment_mapping.json`, `docs/gameplay/INTERACTION_MATRIX.md`, zugehörige Tests unter `test/game/` & `test/ui/game/grow_room_screen_test.dart`.
 - **Wichtig (Update nach `CHAR` `95e6bab`):** `WalkerCharacter` rendert nur noch `Modular3DCharacterSprite` und reicht **keinen** Kontext mehr an `C01CharacterSprite` weiter. Die Walk-to-target-Anbindung muss daher über den **3D-Charakter (`Modular3DCharacterSprite`) bzw. `WalkerCharacter.onInteraction`** laufen — **nicht** mehr über C01!
 - **Direkt fertigstellen (1 Abschluss-Commit → `Status: DONE`):**
   1. **Analyzer-Fehler fixen:** In `test/game/tent_interior_stage_test.dart:131` steht `test(` statt `testWidgets(` → auf `testWidgets(` ändern.
   2. **3 rote Tests in `test/ui/game/grow_room_screen_test.dart` beheben:** Der feste `Future.delayed(Duration(milliseconds: 350))` in `lib/ui/game/grow_room_screen.dart:91-93` lässt 3 bestehende Tests scheitern (`exposes local climate readings...`, `health and stress use accessible labels...`, `emits tentZip, waterSplash and fanSwitch audio cues`), weil dort die Zelt-Interaktion sofort nach Tap/`pump` erwartet wird. Im Zelt-Close-up (`GrowRoomScreen`) ohne Laufweg `Duration.zero` bzw. injizierbaren `onWalkToTarget`-Adapter verwenden (echter Laufweg läuft über `WalkerCharacter.onInteraction` + 3D-Charakter-`animationActionId` in begehbaren Szenen).
   3. **3D-Walk-to-target-Anbindung sauber dokumentieren/verdrahten:** In `docs/gameplay/INTERACTION_MATRIX.md` und `InteractionController`-Adapter klar auf `WalkerCharacter.onInteraction` / `Modular3DCharacterSprite` (statt C01) ausrichten.
-- **Ergebnis:** Controller, Tent-Hotspot-Anbindung, Slot-Abhängigkeit, Matrix sowie Controller-/Mapping-Tests ergänzt (`d8e8f4e`). Offen: 3D-Walker/`onInteraction`-Ausrichtung + Fix der 1 Analyzer- & 3 `grow_room_screen_test`-Fehler.
+- **Ergebnis:** Analyzer-Fehler durch `testWidgets` behoben und Zelt-Close-up auf Zero-Duration gesetzt; 3D-Szenen validieren `WalkerCharacter.onInteraction` und führen nach Ankunft `interactAfterArrival` mit der `Modular3DCharacterSprite`-Animation aus. Controller-Regression ergänzt.
 
 ---
 

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:growcrafter_academy/game/interaction/interaction_controller.dart';
 
 void main() {
@@ -76,6 +77,27 @@ void main() {
     expect(await controller.interact(definition), isFalse);
     expect(walked, isFalse);
     expect(blocked, 'Installiere zuerst die Lampe.');
+  });
+
+  test('walker arrival runs action without a second walk', () async {
+    final events = <String>[];
+    final controller = InteractionController(
+      onWalkToTarget: (_) async => events.add('walk'),
+      onPerformAction: (_) async => events.add('action'),
+    );
+    const walkerInteraction = GameplayInteraction(
+      actionId: 'inspect',
+      sceneId: 'S04_schlafzimmer_growzelt',
+      targetId: 'tent-zone-lamp',
+      characterAnimationActionId: 'inspect',
+    );
+
+    expect(controller.acceptWalkerInteraction(walkerInteraction), isTrue);
+    final definition =
+        InteractionDefinition.fromGameplayInteraction(walkerInteraction);
+    expect(await controller.interactAfterArrival(definition), isTrue);
+    expect(events, ['action']);
+    expect(definition.animationActionId, 'inspect');
   });
 
   test('dispose cancels in-flight movement', () async {

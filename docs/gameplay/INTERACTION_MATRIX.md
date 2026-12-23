@@ -16,6 +16,11 @@ reason and do not start movement.
 | S04_schlafzimmer_growzelt | `tent-zone-floorPots` | `floorPots` | `tent_open` | — | `inspect` |
 | S04_schlafzimmer_growzelt | `tent-zone-floorUtility` | `floorUtility` | `tent_open` | — | `interact_reach` |
 
-The interaction controller is scene-agnostic. Scene adapters own actual character
-movement, localization, audio playback and animation dispatch; the controller owns
-ordering, cancellation and duplicate-tap protection.
+Begehbare Szenen verwenden `WalkerCharacter` als Bewegungs-Owner: dessen
+`Modular3DCharacterSprite` zeigt während des Laufens `walk` und nach Ankunft die
+`characterAnimationActionId`. `WalkerCharacter.onInteraction` wird nach Ankunft
+zur Validierung an `InteractionController.acceptWalkerInteraction` gereicht;
+`WalkerHotspot.onArrive` ruft danach `interactAfterArrival` auf. Dadurch wird
+kein zweiter Lauf ausgelöst. `GrowRoomScreen` ist dagegen ein nicht begehbares
+Zelt-Close-up und verwendet für seine lokale Aktion einen Zero-Duration-Adapter.
+Der Controller bleibt für Reihenfolge, Sperren, Abbruch und Doppel-Tap-Schutz zuständig.

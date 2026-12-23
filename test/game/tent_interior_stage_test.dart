@@ -128,7 +128,7 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('tent-open')), findsOneWidget);
   });
-  test('hides dependent exhaust slot until its filter is installed', (
+  testWidgets('hides dependent exhaust slot until its filter is installed', (
     tester,
   ) async {
     await tester.pumpWidget(

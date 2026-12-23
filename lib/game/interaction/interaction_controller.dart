@@ -1,5 +1,18 @@
+import 'package:growcrafter_academy/game/gameplay_interaction.dart';
+
 /// A scene interaction and the stable target/action identifiers it represents.
 final class InteractionDefinition {
+  /// Adapts the shared walker event contract to this controller's definition.
+  factory InteractionDefinition.fromGameplayInteraction(
+    GameplayInteraction interaction,
+  ) => InteractionDefinition(
+    actionId: interaction.actionId,
+    sceneId: interaction.sceneId,
+    targetId: interaction.targetId,
+    prerequisites: interaction.requirementIds,
+    audioCueId: interaction.audioEventId,
+    animationActionId: interaction.characterAnimationActionId,
+  );
   /// Creates an interaction definition.
   const InteractionDefinition({
     required this.actionId,
@@ -59,8 +72,33 @@ final class InteractionController {
   /// Whether a walk/action sequence is currently running.
   bool get isBusy => _isBusy;
 
-  /// Starts one interaction. Further taps are ignored until it completes.
-  Future<bool> interact(InteractionDefinition definition) async {
+  /// Validates a [WalkerCharacter.onInteraction] event after its 3D walk.
+  ///
+  /// The corresponding [WalkerHotspot.onArrive] callback should then call
+  /// [interactAfterArrival], avoiding a second movement adapter.
+  bool acceptWalkerInteraction(GameplayInteraction interaction) {
+    final definition = InteractionDefinition.fromGameplayInteraction(
+      interaction,
+    );
+    if (_disposed || _isBusy || !interaction.isValid) return false;
+    final lockedReason = _lockedReasonFor?.call(definition);
+    if (lockedReason == null) return true;
+    _onInteractionBlocked?.call(lockedReason);
+    return false;
+  }
+
+  /// Starts an interaction using the controller's scene movement adapter.
+  Future<bool> interact(InteractionDefinition definition) =>
+      _run(definition, walkToTarget: true);
+
+  /// Runs the action after [WalkerCharacter] has already reached its target.
+  Future<bool> interactAfterArrival(InteractionDefinition definition) =>
+      _run(definition, walkToTarget: false);
+
+  Future<bool> _run(
+    InteractionDefinition definition, {
+    required bool walkToTarget,
+  }) async {
     if (_disposed || _isBusy) return false;
     final lockedReason = _lockedReasonFor?.call(definition);
     if (lockedReason != null) {
@@ -72,8 +110,10 @@ final class InteractionController {
     final generation = ++_generation;
     _onInteractionStarted?.call();
     try {
-      await _onWalkToTarget(definition);
-      if (!_isCurrent(generation)) return false;
+      if (walkToTarget) {
+        await _onWalkToTarget(definition);
+        if (!_isCurrent(generation)) return false;
+      }
       await _onPerformAction(definition);
       return _isCurrent(generation);
     } finally {
