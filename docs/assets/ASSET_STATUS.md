@@ -116,7 +116,7 @@ Insbesondere gelten weiterhin:
 
 ## C01 v3.0.0 Rig-Reimport – 2026-12-18
 
-- Die beiden Archive `C01_character-male_part1_rig_and_sprites.zip` und `C01_character-male_part2_transparent_sheets.zip` wurden durch die Import-Action geprüft und in `game_assets/C01_character-male_import_package/` bereitgestellt.
+- Die beiden Archive `C01_character-male_part1_rig_and_sprites.zip` und `C01_character-male_part2_transparent_sheets.zip` wurden durch die Import-Action geprüft und in `game_assets/C01_character-male_import_package/` bereitgestellt (die redundanten Root-ZIPs wurden am 23.12.2026 entfernt).
 - Paketprüfung: 81 transparente Einzel-PNGs in sieben Gruppen, sieben transparente PNG-Sheets, 17 Bones, vier Perspektiven, 14 Animationsdefinitionen und neun QA-Previews.
 - Das verbindliche v3-Rig-JSON und die dazugehörige Manifest-/Summary-Dokumentation bleiben zusammen im Importpaket. Die fehlerhaften historischen `repo_path`-Angaben wurden auf die tatsächlichen Paketpfade korrigiert.
 - `C01CharacterSprite` verwendet jetzt den datengetriebenen Flutter-Renderer aus `lib/game/c01_character_rig_v3_widget.dart`. Gelenkpivots, Attachments, Spritegrößen und Z-Reihenfolge werden aus dem v3-Rig gelesen; Handgelenk-Pivots werden als separate Attachment-Pivots berücksichtigt. Die alten manuell geschätzten Größen/Anker sind aus dem aktiven Renderer entfernt.
