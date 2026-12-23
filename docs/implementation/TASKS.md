@@ -36,14 +36,10 @@
 ---
 
 ## AUDIO — Finale MVP Sound-Bedarfsmatrix (Claude oder ChatGPT)
-- **Status:** `OPEN`
+- **Status:** `DONE`
 - **Scope:** ausschließlich `docs/assets/AUDIO_NEEDS_MATRIX.md` (nur Doku, kein Code, keine Downloads).
-- **Quellen (alle 3 einbeziehen!):** `docs/assets/AUDIO_INVENTORY.md` (14 QA-Dateien + 180 WAV-Rohkandidaten), `docs/assets/AUDIO_SCENE_SEQUENCE_AUDIT.md` (76 geprüfte Animationsgruppen) und `docs/assets/AUDIO_SPEC.md`.
-- **Aufgabe:**
-  1. Alle 3 Quellen in **eine** finale, entscheidungsreife Matrix `docs/assets/AUDIO_NEEDS_MATRIX.md` konsolidieren (mit konkreter finaler Soll-Zahl statt „noch nicht abschließend gezählt“): `soundId | Szene | Auslöser | Kategorie | Prio (P0/später) | Dauer | Varianten | Status (QA/Rohkandidat/fehlt) | Datei | Methode`.
-  2. Bestehende 14 QA-Datensätze und passende Treffer aus den 180 WAV-Rohkandidaten klar getrennt zuordnen (keine Duplikate; Rohkandidaten ≠ QA ≠ freigegeben); inaktive Flächen (Laminat/Kies) als `später` markieren.
-  3. Oben 3-Zeilen-Zusammenfassung (konkrete Zähler P0 vorhanden/fehlt), unten kurze Liste offener Nutzerentscheidungen.
-- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+- **Quellen:** `AUDIO_INVENTORY.md` (14 QA-Dateien + 180 Roh-WAVs), `AUDIO_SCENE_SEQUENCE_AUDIT.md` (76 Animationsgruppen) und `AUDIO_SPEC.md` vollständig konsolidiert.
+- **Ergebnis:** Finale Matrix mit 28 Cue-Familien / 39 Dateien: P0 10 Familien / 14 QA-Kandidaten, 0 zusätzliche P0-Dateien fehlend; später 18 Familien / 25 Dateien. Zehn plausible Rohquellen-Dateien sind separat als ungeprüfte Kandidaten zugeordnet; Laminat/Kies bleiben später. 0 Hör-/Runtime-Freigaben; offene Nutzerentscheidungen und Qualitäts-/Freigabegates dokumentiert.
 
 ---
 
