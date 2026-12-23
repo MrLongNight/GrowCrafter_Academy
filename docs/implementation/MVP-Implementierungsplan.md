@@ -68,7 +68,7 @@ Diese Tabelle ist die einzige aktive Statusübersicht. Fach-Chats berichten an d
 | AUDIO-02 | Audio Assets/SFX | P0 | Vollständige, priorisierte Sound-Bedarfsmatrix erstellen und abstimmen; erst danach Beschaffung/Produktion in geprüfter Qualität. | IN_ARBEIT | `game_assets/audio/` enthält 227 Dateien (davon 225 in `sfx/`); `game_assets/runtime/audio/` enthält weiterhin **0** freigegebene `.ogg`-Dateien. Matrix und Hörfreigabe vor Runtime-Promotion bleiben offen. |
 | WORLD-03 | World & Scenes | P0 | P1 City-Map-Navigation; P1B Game-First-Comic-Startoberfläche; P2 Runtime-Verdrahtung aller Szenen mit vorhandenen freigegebenen Assets. | IN_ARBEIT | `CityMapScreen` ist der aktive Game-First-Einstieg; `S05`/`S06` laufen als `SceneTransitionScreen`-Cutaways. Verifizierter Runtime-Bestand (`game_assets/runtime/scenes/`): `S01_growshop` **298** (L0 44 / L1 1 / L2 225 / L3 14 / L4 14; Quelle `_OK`: 299 / L3 15), `S02` **124**, `S03` **294**, `S04` **89**, `S05` **76**, `S06` **72**, `S08_stadtpark` **163**. Offen: `S07_balkon`, `S09_job_lager`, `S10_entsorgung` (warten auf `_OK`-Assets) sowie visuelle Abnahme und `S01`-L3-Differenz (`door_states_01/02`, `bezel_02`). |
 | GAME-04 | Gameplay & Integration | P0 | Interaktionssystem und Shop-UI/-Logik datengetrieben vervollständigen; Growshop-/Seedshop-Produkte im Growzelt praktisch nutzbar machen. | IN_ARBEIT | Commit `205e4e9` behebt alle 51 fehlgeschlagenen Flutter-Tests, das 10-Min-Timeout in `growshop_scene_stage_test.dart` (jetzt 4 s) und den 40-px-Overflow bei installierten Töpfen in `dmi_growshop_screen.dart` (**621/621 Flutter-Tests grün**, Core-Coverage **93,7 %**, **361/361 `tool/assets`-Tests grün**). Alle **85 vorbestehenden `tool/check.dart`-Guardrail-Verstöße** sind im Folgecommit behoben (`Guardrail check passed.`, 0 Verstöße). `DEV · Build Pipeline #117` (Run `51264636047`, `79127ac`) vollständig grün inkl. Android-APK. Laufende Umsetzungs-Tasks: `docs/implementation/TASKS.md`. |
-| TTS-05 | TTS/Voice | P1 | 2–3 hochwertige, unterscheidbare Stimmen mit validierten Emotionen und reproduzierbarem, effizientem Batch-Action-Runner bereitstellen. | IN_ARBEIT | `qwen3_tts_backend.py`, `qwentts_cpp_backend.py` und CustomVoice-Benchmark sind aktiv; obsoleter Chatterbox-Smoke-Trigger/-Workflow wurde entfernt. Aus vorgelagertem Commit `03ee8b7` sind aktuell 3 Unit-Tests in `audio/voice_samples/` rot (GH-Run `51260350244`). |
+| TTS-05 | TTS/Voice | P1 | Qwen3-TTS 1.7B CustomVoice CPU-Benchmark (`Serveurperso/qwentts.cpp`, 8 isolierte Achsen inkl. Disfluencies, Composite-Audio, Metriken/Hochrechnung, CI-Dry-Run) stabilisieren und auswerten. | IN_ARBEIT | Grundgerüst auf `main` vorhanden (`qwentts_cpp_backend.py`, `qwen_customvoice_benchmark.py`, `tts_benchmark_jobs.json` mit 37 Jobs über Achsen 1–8, `COMPOSITE_IDS` 14 Clips / 300 ms, `.github/workflows/tts-benchmark-manual.yml`). Offen: 3 rote Unit-Tests (`test_qwen_customvoice_benchmark.py`, `test_tts_listening_packs.py`), `include_reference_quant`-Handling in `split_manifest`, Verifikation ob Upstream `qwentts.cpp` natives `--emotion`/STEER & Inline-Tags (`[hmm]`, `[pause:500ms]`, `[sigh]`, `[huff]`) unterstützt, sowie Ergebnis-README/Hochrechnung. Siehe `docs/implementation/TASKS.md`. |
 
 ### Priorität & Abhängigkeiten
 - CHAR-01, AUDIO-02 und GAME-04 arbeiten parallel an ihren Grundlagen: Rig-/Clip-System, Sound-Bedarfsmatrix sowie Interaktions-/Shop-Logik.
@@ -186,23 +186,33 @@ Jeder Fach-Chat liefert nach einem sinnvollen Arbeitspaket einen kopierbaren Rep
 **Report:** Interaktionsmatrix, Katalog-/Mappingstatus, Produkt-IDs mit Equipment-Slots, Testnachweise, Schnittstellen zu CHAR/AUDIO/WORLD, Commit-SHA und Blocker.
 
 ### TTS-05 — TTS/Voice (P1, isoliert, nicht release-blockierend)
-**Task-IDs: TTS-05-A01 (Zugang/Lizenz/Modellvergleich), TTS-05-A02 (Stimmen-/Emotionsbenchmark), TTS-05-A03 (Action-Runner und gezielte Produktion)**
+**Task-IDs: TTS-05-A01 (Backend/STEER- & Inline-Tag-Verifikation), TTS-05-A02 (8-Achsen-CPU-Benchmark & Composite), TTS-05-A03 (Manual-Workflow, Metriken & Hochrechnung)**
 
-**Ziel:** Eine kleine, hörbar hochwertige Auswahl unterschiedlicher deutscher Stimmen mit überprüfbaren Emotionsprofilen und reproduzierbarer Batch-Generierung bereitstellen.
+**Ziel:** Qualität (Emotionserkennbarkeit, Natürlichkeit, Stimmkonsistenz) und Quantität (RTF, Talker-ms/Frame, Audiodauer, Hochrechnung für N = 50/100/250/500 Clips) von `Qwen3-TTS 1.7B CustomVoice` auf `ubuntu-latest` (CPU-only) über 8 isolierte Achsen belastbar messen.
 
-**A01 — Modellentscheidung:** Kartoffelbox v0.1/v0.2 und Turbo sind aus dem aktiven Pfad entfernt. Es gibt keine Abhängigkeit von einem manuell freizugebenden HF-Repository und kein HF_TOKEN-Secret. Aktiver Benchmark-Kandidat ist `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign`: öffentlich, nicht gated, Apache-2.0, Deutsch-Unterstützung sowie VoiceDesign- und Emotionsinstruktionen. Offizielle Model Card und Laufzeitdokumentation sind in `docs/tts/TTS-05-BENCHMARK.md` festgehalten. Kein kostenpflichtiger Generierungslauf ohne ausdrückliche Nutzerfreigabe.
+**Backend & harte Prompt-Regeln:**
+- `Serveurperso/qwentts.cpp` (C++/GGML, CPU-only, `--device CPU`, persistenter `tts-server`, Threadzahl per Hardware-Erkennung).
+- **Text immer Deutsch**, **`--instruct` immer Englisch** (deutsche Instructs trennen Emotionen nicht).
+- **Primärer Emotionskanal:** `--emotion <name>` (STEER); `--instruct` nur sekundär. *(Aktueller Befund im gepinnten `qwentts.cpp`: kein natives STEER/`--rate`/`--volume`/`--steer-weight` und kein Inline-Tag-Parser — transparent im Manifest ausweisen bzw. neueren Upstream-Build prüfen, nichts vortäuschen.)*
+- **Inline-Tags** (`[hmm]`, `[pause:500ms]`, `[sigh]`, `[huff]`) vorab per Dry-run testen, ob erkannt oder als Literaltext gesprochen; nicht mit starken Emotionen stapeln.
 
-**A02 — Qualitätsbenchmark:** Drei definierte deutsche Stimmen × drei identische Texte (9 Jobs), plus vier Emotionsvarianten derselben Warnmeldung (4 zusätzliche Jobs). Bewertung: Natürlichkeit, Verständlichkeit, Stimmkonsistenz, Emotionserkennbarkeit, Artefakte, Aussprache, DE-Sprachqualität und Generierungszeit. Die Modellunterstützung wird nicht mit tatsächlicher Hörqualität gleichgesetzt; Nutzer-Hörfreigabe bleibt Abnahmekriterium.
+**8 isolierte Benchmark-Achsen (37 Jobs, Basis-Texte: `text_growshop_beratung`, `text_seedshop_beratung`, `text_warnmeldung`):**
+1. **Quantisierung:** `Q8_0`, `Q4_K_M`, optional `BF16`/`F16` nur bei `include_reference_quant=true` (Codec = Talker; `vivian`, `joy`, temp `0.9`).
+2. **Stimmen (DE):** `vivian`, `ryan`, `aiden`, `dylan` (`Q8_0`, neutral, temp `0.9`).
+3. **Emotionen (Baseline ohne Instruct):** `neutral`, `joy`, `anger`, `fear`, `sadness`, `surprise` mit thematisch passendem Text (`vivian`, `Q8_0`).
+4. **Instruct-Overrides auf `anger`:** Baseline, `strong`, `very-strong`, `multidimensional` (Tempo + Lautstärke + Negativbedingung).
+5. **Sampling-Temperatur:** `0.7`, `0.9`, `1.1` (`top_k 50`, `repetition_penalty 1.05`).
+6. **Prosodie-Overrides auf `sadness`:** Baseline, `--rate 0.85`, `--volume 0.9`, Kombination, + `--steer-weight 12`.
+7. **Textlänge:** Kurz (~1 Satz), Mittel (~3 Sätze), Lang (~6 Sätze).
+8. **Natürliche Sprache & Disfluencies:** `8a` Baseline, `8b [hmm]`, `8c [pause:500ms]`, `8d [sigh]` (`sadness`), `8e [huff]` (`anger`), `8f` ausgeschriebenes „Ähm“, `8g` `repetition_penalty`-Sweep (`1.0`, `1.05`, `1.10`).
 
-**A03 — Action-Runner:** Der vorhandene backend-neutrale Batch-Runner bleibt bestehen. Qwen3-TTS wird in einem persistenten JSONL-Backend einmal geladen. Resume, Cache, isolierte Jobs, Logs, SHA-256, Artefakt-Download und Dry-run bleiben erhalten. CI testet ausschließlich Syntax, Unit-Tests und Dry-run; echte Audioerzeugung bleibt manuell geschützt.
+**Composite, Output & CI-Schutz:**
+- Feste Reihenfolge pro Stimme (`neutral → joy → anger → fear → sadness → surprise → anger+strong → anger+very-strong → anger+multidimensional → 8b → 8c → 8d → 8e → 8f`) mit 300 ms Stille → `output/composite/{voice}_all_variants.wav` + `manifest_composite.json`.
+- Einzelclips unter `output/benchmark/{quant}/{voice}/{achse}/{variant_id}.wav`; `manifest.json` inkl. Wall-Clock, Audiodauer, RTF, Talker-ms/Frame, Zeichenanzahl, Sampling-Parameter, Seed, Inline-Tags, Hochrechnungsformel (`RTF × Audiodauer × N_Clips`) + Tabelle (N = 50/100/250/500) + Ergebnis-README.
+- Echter Lauf ausschließlich manuell per `workflow_dispatch` mit `confirm_generation` (default `false`) und `include_reference_quant` (default `false`), Cache & Resume aktiv. CI führt nur Syntax-, Unit- und Dry-run-Tests aus.
 
-**Erlaubt:** TTS-Modelle, Voice-Samples, zugewiesene TTS-Runner-/Workflow-Dokumentation und isolierte Tests.
-
-**Verboten:** Runtime-Integration in v1.0, Änderungen an allgemeinen Asset-/Game-Workflows, ungeprüfte Alternativmodelle, kostenpflichtige Generierung ohne ausdrückliche Nutzerfreigabe.
-
-**Abnahme:** Öffentlich zugängliches Modell ohne manuelle Modellautor-Freischaltung; Lizenzstatus dokumentiert; drei klar unterscheidbare Stimmen qualitativ bewertet; Emotionsprofile anhand tatsächlicher Hörproben bestätigt; reproduzierbarer Runner mit Resume/Cache/Artefakt-Download; gemessene Generierungszeit; Nutzer-Hörfreigabe.
-
-**Report:** Modell/Version, Lizenzstatus, Zugangsstatus, Runner-Run-ID, Stimmen-/Emotionsmatrix, Beispielclips, gemessene Latenz, Fehlerrate und Nutzerentscheidung.
+**Erlaubt:** `audio/voice_samples/**`, `.github/workflows/tts-*.yml`, `docs/tts/**`.
+**Verboten:** Runtime-Integration in v1.0, Änderungen an App-Code oder allgemeinen Asset-/DEV-Workflows.
 
 ## 7. Trennung Planung vs. Umsetzung (Keep it simple)
 - **Planung:** Diese Datei (`MVP-Implementierungsplan.md`).
@@ -222,4 +232,5 @@ Jeder Fach-Chat liefert nach einem sinnvollen Arbeitspaket einen kopierbaren Rep
 | 23.12.2026 | Koordination / CI | `DEV · Build Pipeline #117` auf `79127ac` fehlerfrei (Quality, Asset-/World-Tests, Android-APK). Externe Arbeitspakete P1–P4 (CHAR-01, GAME-04, WORLD-03, AUDIO-02) für Claude/ChatGPT in `EXTERNAL_AGENT_PROMPTS.md` definiert. | Run `51264636047`. |
 | 23.12.2026 | Koordination / Hygiene / SEC-06 | `game_assets/_inbox_unmapped/` & `_transfer_logs/` entfernt; lose Docs nach `docs/quality/{a11y,balance_report}.md` und `docs/implementation/M3-simulation-status.md` verschoben (`tool/sim_balance.dart`, `dev-qa-simulation-balance.yml`, `docs/README.md` & interne Links aktualisiert). Dependabot #2 geprüft: `Pillow==13.0.0` (`GHSA-rr9w-vmjp-9cg9` / `CVE-2026-137940`, medium, `ImageMath` ungenutzt, noch kein PyPI-Release > `13.0.0`); Wartungsprompt **P5** in `EXTERNAL_AGENT_PROMPTS.md` ergänzt. | `gh api /advisories/GHSA-rr9w-vmjp-9cg9`; Commit `a36d7b3`. |
 | 23.12.2026 | Koordination / Hygiene / CHAR-01 | `game_assets/archive/old_assets/` (260 MB, 416 Dateien) gelöscht und lokalen `stash@{0}` verworfen. Workflow-Benennungen vereinheitlicht (`audio-import-cc0-sfx.yml`, `audio-import-sonniss-gdc.yml`, `ASSETS · Build 3D Characters`, `AUDIO · SFX QA Listening Review Mix`). 3D-Phase A & C vollständig als bereits umgesetzt auf `main` verifiziert. | Commit `1f7fd88`. |
-| 23.12.2026 | Koordination / Prozess | Planung (`MVP-Implementierungsplan.md`) und Umsetzung (`docs/implementation/TASKS.md`) strikt getrennt; schlankes Spezialisten-Board für direkte Plugin-Commits (1 Commit/Task) für `CHAR`, `GAME`, `WORLD`, `AUDIO` eingerichtet. | `dart run tool/check.dart` Exit 0; siehe Folgecommit. |
+| 23.12.2026 | Koordination / Prozess | Planung (`MVP-Implementierungsplan.md`) und Umsetzung (`docs/implementation/TASKS.md`) strikt getrennt; schlankes Spezialisten-Board für direkte Plugin-Commits (1 Commit/Task) für `CHAR`, `GAME`, `WORLD`, `AUDIO` eingerichtet. | Commit `ac8770a`. |
+| 23.12.2026 | TTS-05 / Planung | `TTS-05` in Plan & `TASKS.md` auf den 8-Achsen-CPU-Benchmark (`Qwen3-TTS 1.7B CustomVoice`, `Serveurperso/qwentts.cpp`, inkl. Achse 8 Disfluencies & Composite) aktualisiert. Ist-Stand geprüft: 37 Jobs & Manual-Workflow liegen vor; 3 Unit-Tests (`test_qwen_customvoice_benchmark.py`, `test_tts_listening_packs.py`) rot als erster Fix-Task eingetragen. | `python3 -m unittest discover -s audio/voice_samples` (27/30, 3 Errors); siehe Folgecommit. |

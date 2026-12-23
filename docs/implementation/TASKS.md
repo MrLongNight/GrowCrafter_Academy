@@ -58,6 +58,21 @@
 
 ---
 
+## TTS — Qwen3-TTS 1.7B CustomVoice CPU-Benchmark (ChatGPT oder Claude)
+- **Status:** `OPEN`
+- **Scope:** `audio/voice_samples/**`, `.github/workflows/tts-*.yml`, `docs/tts/**`.
+- **Ist-Stand:** Grundgerüst mit 37 Jobs über Achsen 1–8 (`tts_benchmark_jobs.json`), `qwentts_cpp_backend.py`, `qwen_customvoice_benchmark.py` (`COMPOSITE_IDS`, 300 ms) und `.github/workflows/tts-benchmark-manual.yml` ist bereits auf `main` — aber 3 Unit-Tests schlagen fehl (`TTS · Runner and Backend Tests` rot).
+- **Aufgabe:**
+  1. **3 rote Tests fixen (`python3 -m unittest discover -s audio/voice_samples -p 'test_*.py'` → 30/30 grün):**
+     - `test_qwen_customvoice_benchmark.py:24` (`BF16`-Job fehlt im Test-Fixture) & `include_reference_quant`-Flag in `qwen_customvoice_benchmark.py:split_manifest` sauber verdrahten (`BF16` nur bei `include_reference_quant=True`).
+     - `test_tts_listening_packs.py` (2× `KeyError: 'de_voice_a_welcome_neutral'`) auf die neue CustomVoice-Job-Struktur (`tts_benchmark_jobs.json`) aktualisieren oder sauber vom alten VoiceDesign-Format entkoppeln.
+  2. **Spec-Abgleich (Achsen 1–8, siehe `MVP-Implementierungsplan.md` → `TTS-05`):** Prüfen, ob alle 8 Achsen (inkl. 8a–8g Disfluencies, deutsche Texte, ausschließlich englische `--instruct`s), Composite-Reihenfolge (`neutral → joy → anger → fear → sadness → surprise → anger+strong → anger+very-strong → anger+multidimensional → 8b → 8c → 8d → 8e → 8f`, 300 ms Stille), `manifest.json` (RTF, Talker-ms/Frame, Audiodauer, Zeichenanzahl, Seed, Inline-Tags, Hochrechnung N = 50/100/250/500) und Ergebnis-README vollständig abgedeckt sind.
+  3. **Upstream-Realität transparent halten:** Verifizieren, ob `Serveurperso/qwentts.cpp` natives `--emotion`/STEER, `--rate`/`--volume`/`--steer-weight` oder Inline-Tags (`[hmm]`, `[pause:500ms]`, `[sigh]`, `[huff]`) unterstützt; falls weiterhin nicht nativ, Dry-Run-Probe-Befund klar im Manifest dokumentieren (keine Schein-STEER-Messungen).
+  4. **CI-Schutz:** Workflow bleibt `workflow_dispatch`-only mit `confirm_generation=false` & `include_reference_quant=false`, Cache + Resume aktiv; CI führt nur Syntax-/Unit-/Dry-run-Tests aus.
+- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+
+---
+
 ## VM / Lokal (Antigravity — kein externer Chat)
 - **CHAR-BLENDER:** `tools/character_factory/build_modular_glb.py` lokal mit Blender 4.2.21 auf stilisierte Comic-Proportionen, Smooth-Weights und Multi-Achs-Clips upgraden + `.glb` neu bauen & validieren (nach Nutzer-Go).
 - **SEC-06:** `Pillow==13.0.0` (`GHSA-rr9w-vmjp-9cg9`, `ImageMath` ungenutzt) auf PyPI-Release `> 13.0.0` beobachten; nicht downgraden.
