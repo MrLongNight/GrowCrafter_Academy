@@ -25,8 +25,23 @@ class ListeningPackTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        self.jobs_path = ROOT / "audio/voice_samples/tts_benchmark_jobs.json"
-        self.jobs = json.loads(self.jobs_path.read_text(encoding="utf-8"))["jobs"]
+        self.jobs_path = self.root / "legacy_listening_fixture.json"
+        # This test covers the legacy listening-pack format, not the independent
+        # Qwen3 CustomVoice benchmark matrix used by the manual CPU workflow.
+        job_ids = [
+            f"{voice}_{text}_neutral"
+            for text in MODULE.TEXT_ORDER
+            for voice in MODULE.VOICE_ORDER
+        ]
+        job_ids.extend(
+            f"de_voice_a_{suffix}"
+            for suffix in MODULE.EMOTION_ORDER
+            if f"de_voice_a_{suffix}" not in job_ids
+        )
+        self.jobs = [{"id": job_id} for job_id in job_ids]
+        self.jobs_path.write_text(
+            json.dumps({"schema_version": 1, "jobs": self.jobs}), encoding="utf-8"
+        )
         self.audio = self.root / "audio"
         results = []
         for job in self.jobs:

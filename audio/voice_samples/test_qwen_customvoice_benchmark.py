@@ -16,12 +16,19 @@ class CustomVoiceBenchmarkTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             source = root / "source.json"
-            source.write_text(json.dumps({"jobs":[{"id":"q8","quantization":"Q8_0"},{"id":"q4","quantization":"Q4_K_M"}]}))
+            source.write_text(json.dumps({"jobs":[
+                {"id":"q8","quantization":"Q8_0"},
+                {"id":"q4","quantization":"Q4_K_M"},
+                {"id":"bf16","quantization":"BF16"},
+            ]}))
             target = root / "q4.json"
             self.assertEqual(module.split_manifest(source, "Q4_K_M", target), 1)
             self.assertEqual(json.loads(target.read_text())["jobs"][0]["id"], "q4")
             bf16 = root / "bf16.json"
-            self.assertEqual(module.split_manifest(source, "BF16", bf16), 1)
+            with self.assertRaisesRegex(ValueError, "include_reference=True"):
+                module.split_manifest(source, "BF16", bf16)
+            self.assertEqual(module.split_manifest(source, "BF16", bf16, include_reference=True), 1)
+            self.assertEqual(json.loads(bf16.read_text())["jobs"][0]["id"], "bf16")
 
     def test_composite_order_and_300ms_gaps(self):
         with tempfile.TemporaryDirectory() as temp:

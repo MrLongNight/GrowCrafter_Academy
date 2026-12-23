@@ -15,6 +15,7 @@ class CustomVoiceBackendTests(unittest.TestCase):
     def test_customvoice_sampling_payload(self):
         payload = module.build_request_payload(self.job(temperature=1.1, top_k=50,
             repetition_penalty=1.10, seed=7))
+        self.assertEqual(payload["model"], module.MODEL_ALIAS)
         self.assertEqual(payload["voice"], "vivian")
         self.assertEqual(payload["language"], "German")
         self.assertEqual(payload["temperature"], 1.1)

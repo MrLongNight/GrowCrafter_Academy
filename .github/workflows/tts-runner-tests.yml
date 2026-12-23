@@ -28,9 +28,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Compile TTS Python sources
-        run: |
-          python -m py_compile audio/voice_samples/tts_action_runner.py audio/voice_samples/qwen3_tts_backend.py audio/voice_samples/qwentts_cpp_backend.py audio/voice_samples/qwen_customvoice_benchmark.py audio/voice_samples/tts_listening_packs.py
+      - name: Compile all TTS Python sources
+        run: python -m compileall -q audio/voice_samples
       - name: Validate full CustomVoice matrix without model access
         run: |
           python audio/voice_samples/tts_action_runner.py --manifest audio/voice_samples/tts_benchmark_jobs.json --backend python audio/voice_samples/qwentts_cpp_backend.py --backend-persistent --dry-run --output-dir tts-plan
@@ -42,6 +41,5 @@ jobs:
           assert all(j["status"]=="planned" for j in m["jobs"])
           assert not list(Path("tts-plan").glob("*.wav"))
           PY
-      - name: Run unit tests
-        run: |
-          python -m unittest audio/voice_samples/test_tts_action_runner.py audio/voice_samples/test_qwen3_tts_backend.py audio/voice_samples/test_qwentts_cpp_backend.py audio/voice_samples/test_qwen_customvoice_benchmark.py -v
+      - name: Run complete TTS Python test suite
+        run: python3 -m unittest discover -s audio/voice_samples -p 'test_*.py' -v

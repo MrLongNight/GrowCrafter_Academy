@@ -5,7 +5,7 @@ import io, json, os, re, subprocess, sys, time, urllib.error, urllib.request, wa
 from pathlib import Path
 
 SERVER_URL = os.environ.get("QWEN_TTS_SERVER_URL", "http://127.0.0.1:8080").rstrip("/")
-MODEL_ALIAS = "growcrafter-qwen3-tts-1.7b-customvoice"
+MODEL_ALIAS = os.environ.get("QWEN_TTS_MODEL_ALIAS", "qwen3-customvoice-Q8_0")
 EMOTION_RECIPES = {
     "neutral": "",
     "joy": "bright, radiant joy, light and warm, smiling through every word",

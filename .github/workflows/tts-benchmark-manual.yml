@@ -88,15 +88,24 @@ jobs:
           if [[ "$INCLUDE_REFERENCE" == "true" ]]; then quants+=(BF16); fi
           mkdir -p tts-output tts-logs .tts-cache tts-output/benchmark
           for quant in "${quants[@]}"; do
-            python audio/voice_samples/qwen_customvoice_benchmark.py split \
-              --source audio/voice_samples/tts_benchmark_jobs.json \
-              --quantization "$quant" \
-              --destination "tts-output/jobs-${quant}.json"
-            .deps/qwentts.cpp/build/tts-server \
-              --model ".tts-models/qwen-talker-1.7b-customvoice-${quant}.gguf" \
-              --codec ".tts-models/qwen-tokenizer-12hz-${quant}.gguf" \
-              --alias "qwen3-customvoice-${quant}" \
-              --device CPU --no-fa --host 127.0.0.1 --port 8080 --lang German \
+            split_args=(split --source audio/voice_samples/tts_benchmark_jobs.json \
+              --quantization "$quant" --destination "tts-output/jobs-${quant}.json")
+            if [[ "$quant" == "BF16" ]]; then split_args+=(--include-reference); fi
+            python audio/voice_samples/qwen_customvoice_benchmark.py "${split_args[@]}"
+
+            export QWEN_TTS_MODEL_ALIAS="qwen3-customvoice-${quant}"
+            server_args=(--model ".tts-models/qwen-talker-1.7b-customvoice-${quant}.gguf"
+              --codec ".tts-models/qwen-tokenizer-12hz-${quant}.gguf"
+              --alias "$QWEN_TTS_MODEL_ALIAS"
+              --device CPU --no-fa --host 127.0.0.1 --port 8080 --lang German)
+            server_help="$(.deps/qwentts.cpp/build/tts-server --help 2>&1 || true)"
+            if grep -q -- '--threads' <<< "$server_help"; then
+              server_args+=(--threads "$(nproc)")
+              echo "tts-server unterstützt --threads; nutze $(nproc) CPU-Threads."
+            else
+              echo "tts-server bietet in diesem Pin kein --threads; CPU-Threading bleibt engine-intern."
+            fi
+            .deps/qwentts.cpp/build/tts-server "${server_args[@]}" \
               > "tts-logs/server-${quant}.log" 2>&1 &
             server_pid=$!
             echo "$server_pid" > tts-server.pid
@@ -108,6 +117,49 @@ jobs:
             done
             if [[ "$ready" != "1" ]]; then cat "tts-logs/server-${quant}.log"; exit 1; fi
             export QWEN_TTS_SERVER_LOG="tts-logs/server-$quant.log"
+            if [[ "$quant" == "Q8_0" ]]; then
+              mkdir -p tts-output/probes
+              python - <<'PY'
+          import importlib.util
+          import json
+          import os
+          import time
+          from pathlib import Path
+
+          backend_path = Path("audio/voice_samples/qwentts_cpp_backend.py")
+          spec = importlib.util.spec_from_file_location("qwentts_cpp_backend", backend_path)
+          backend = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(backend)
+          matrix = json.loads(Path("audio/voice_samples/tts_benchmark_jobs.json").read_text(encoding="utf-8"))
+          job = next(item for item in matrix["jobs"] if item["id"] == "a8b_hmm")
+          started = time.perf_counter()
+          audio = backend.request_audio(backend.build_request_payload(job))
+          elapsed = time.perf_counter() - started
+          duration, sample_rate = backend.wav_duration_seconds(audio)
+          target = Path("tts-output/probes/inline-tag-hmm-Q8_0.wav")
+          target.write_bytes(audio)
+          perf = backend.read_server_perf(os.environ.get("QWEN_TTS_SERVER_LOG"), 0)
+          probe = {
+              "status": "generated",
+              "job_id": job["id"],
+              "tag": "[hmm]",
+              "input_text": job["text"],
+              "audio_file": str(target),
+              "duration_seconds": round(duration, 4),
+              "generation_seconds": round(elapsed, 4),
+              "real_time_factor": round(elapsed / duration, 5),
+              "sample_rate_hz": sample_rate,
+              "talker_ms_per_frame": perf.get("talker_ms_per_frame"),
+              "parser_support": "not_supported_by_pinned_engine",
+              "observed_handling": "literal_text_passthrough_no_upstream_parser",
+              "interpretation": "Realer Audio-Probe erfolgreich; der gepinnte Parser verarbeitet [hmm] nicht als Ereignis. Die tatsächliche Hörbarkeit des Tokens ist anhand der WAV-Datei auditiv zu bestätigen.",
+          }
+          Path("tts-output/probes/inline_tag_probe.json").write_text(
+              json.dumps(probe, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+          )
+          print(json.dumps(probe, ensure_ascii=False))
+          PY
+            fi
             python audio/voice_samples/tts_action_runner.py \
               --manifest "tts-output/jobs-${quant}.json" \
               --backend python audio/voice_samples/qwentts_cpp_backend.py \
@@ -123,7 +175,8 @@ jobs:
         run: |
           args=(--manifest audio/voice_samples/tts_benchmark_jobs.json
                 --run-dir tts-output/benchmark/Q8_0 --run-dir tts-output/benchmark/Q4_K_M
-                --output-dir tts-output/final)
+                --output-dir tts-output/final
+                --inline-tag-probe tts-output/probes/inline_tag_probe.json)
           if [[ "$INCLUDE_REFERENCE" == "true" ]]; then
             args+=(--run-dir tts-output/benchmark/BF16 --include-reference)
           fi

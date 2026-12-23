@@ -59,7 +59,7 @@
 ---
 
 ## TTS — Qwen3-TTS 1.7B CustomVoice CPU-Benchmark glattziehen (ChatGPT oder Claude)
-- **Status:** `OPEN`
+- **Status:** `DONE`
 - **Scope:** `audio/voice_samples/**`, `.github/workflows/tts-*.yml`, `docs/tts/**`.
 - **Wichtige Fakten aus Repo-Check:**
   - Alle 37 Jobs (Achsen 1–8), `finalize()` (`manifest.json`, Hochrechnung N = 50/100/250/500, `composite/vivian_all_variants.wav`, `manifest_composite.json`, `README.md`) und `tts-benchmark-manual.yml` **sind bereits vorhanden**.
@@ -71,7 +71,7 @@
      - `test_tts_listening_packs.py` (2× `KeyError: 'de_voice_a_welcome_neutral'`) sauber vom neuen CustomVoice-`tts_benchmark_jobs.json` entkoppeln (eigenes Test-Fixture oder an CustomVoice-IDs anpassen).
   3. **Inline-Tag-Probe & Threads im Workflow absichern:** In `tts-benchmark-manual.yml` vor Achse 8 einen echten 1-Clip-Probe-Lauf (oder Dry-Run-Check) für `[hmm]` aufnehmen und das tatsächliche Ergebnis im Manifest dokumentieren; prüfen, ob `tts-server --help` `--threads` akzeptiert und ggf. `--threads "$(nproc)"` setzen.
   4. **Workflow-Schutz beibehalten:** `workflow_dispatch`-only, `confirm_generation=false`, `include_reference_quant=false`, Cache + Resume aktiv; CI führt nur Syntax-/Unit-/Dry-run-Tests aus.
-- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+- **Ergebnis:** Model-Alias und BF16-Freigabe sind konsistent verdrahtet; die Listening-Pack-Tests nutzen ein isoliertes Legacy-Fixture. Manueller Workflow ergänzt um echten [hmm]-Probeclip, dynamische CPU-Thread-Erkennung sowie Composite-, Metrik- und README-Auswertung; keine App-Code-Änderungen.
 
 ---
 
