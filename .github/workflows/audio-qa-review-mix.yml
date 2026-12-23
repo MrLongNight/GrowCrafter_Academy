@@ -1,4 +1,4 @@
-name: Build combined SFX QA listening review
+name: "AUDIO · SFX QA Listening Review Mix"
 
 on:
   push:

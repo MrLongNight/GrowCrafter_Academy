@@ -1,4 +1,4 @@
-name: ASSETS · Approve Character for Game
+name: "ASSETS · Approve Character for Game"
 
 on:
   push:

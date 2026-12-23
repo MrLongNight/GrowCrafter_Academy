@@ -1,7 +1,7 @@
 # Game Assets – Einheitliche Arbeits- & Ablagekonvention
 
 `game_assets/` ist die **einzige Arbeits- und QA-Zone** für alle Grafik- und Audio-Assets von *GrowCrafter Academy*.
-`game_assets/runtime/` ist der **einzige Flutter-Runtime-Ordner**. Es gibt keine parallelen `assets/`- oder `old_assets/`-Wurzeln mehr. Historische Dateien bleiben unter `game_assets/archive/old_assets/` erhalten.
+`game_assets/runtime/` ist der **einzige Flutter-Runtime-Ordner**. Es gibt keine parallelen `assets/`- oder `old_assets/`-Wurzeln mehr (`game_assets/archive/old_assets/` wurde am 23.12.2026 vollständig entfernt).
 
 ---
 
@@ -19,7 +19,8 @@ Unbearbeitete Originale (`*_NEW`) und verarbeitete Ergebnisse (`*_QA`, `*_FAIL`,
 
 ```text
 game_assets/
-├── README.md                  # Diese Kurzreferenz\n├── runtime/                   # Einziger Flutter-Bundle-Ordner (data/, content/, manifest.json, scenes/, sprites/, audio/)\n├── archive/old_assets/        # Vollständig erhaltenes historisches Altmaterial
+├── README.md                  # Diese Kurzreferenz
+├── runtime/                   # Einziger Flutter-Bundle-Ordner (data/, content/, manifest.json, scenes/, sprites/, audio/)
 ├── import_queue.json          # Download-Queue für ChatGPT / Game Asset Studio URLs
 ├── style_anchors/             # 2–3 verbindliche Stil-Referenzbilder
 ├── scenes/                    # Alle 11 Szenen + _shared (maximal 1 Unterebene!)
