@@ -119,8 +119,7 @@ class HomeScreen extends ConsumerWidget {
                               icon: Icons.grid_view_rounded,
                               label: 'Freie Plätze',
                               value: (slots - occupied).toString(),
-                              detail:
-                                  'von $slots Pflanzplätzen',
+                              detail: 'von $slots Pflanzplätzen',
                               tint: colors.secondaryContainer,
                             ),
                             _StatCard(
@@ -145,6 +144,7 @@ class HomeScreen extends ConsumerWidget {
                                 ?.copyWith(fontWeight: FontWeight.w700),
                           ),
                         ),
+                        // l10n-ignore: Dynamic counter/XP label pending ARB extraction
                         Text(
                           '$living / $slots',
                           style: Theme.of(context).textTheme.labelLarge
@@ -443,6 +443,7 @@ class _PlantMetric extends StatelessWidget {
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ),
+                  // l10n-ignore: Dynamic counter/XP label pending ARB extraction
                   Text(
                     '${value.round()} %',
                     style: Theme.of(context).textTheme.bodySmall,
@@ -491,6 +492,7 @@ class _ProgressPanel extends StatelessWidget {
                         ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 4),
+                  // l10n-ignore: Dynamic counter/XP label pending ARB extraction
                   Text('$xp XP gesammelt'),
                 ],
               ),

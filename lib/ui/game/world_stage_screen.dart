@@ -375,11 +375,13 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                           const SizedBox(width: 14),
+                          // l10n-ignore: Formatted HUD label combining localized prefix and runtime value
                           Text(
                             '${widget.labels.coins}: ${widget.coins}',
                             key: const Key('world-hud-coins'),
                           ),
                           const SizedBox(width: 14),
+                          // l10n-ignore: Formatted HUD label combining localized prefix and runtime value
                           Text(
                             '${widget.labels.time}: $_timeLabel · ${widget.speedLabel}',
                             key: const Key('world-hud-time'),

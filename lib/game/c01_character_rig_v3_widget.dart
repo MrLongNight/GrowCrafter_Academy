@@ -404,11 +404,13 @@ class _C01CharacterRigV3WidgetState extends State<C01CharacterRigV3Widget> {
         errorBuilder: (context, error, stackTrace) => ColoredBox(
           color: const Color(0xFF8B2525),
           child: Center(
-            child: Text(
-              'Sprite fehlt: ${file.split('/').last}',
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 8),
-            ),
+            child:
+                // l10n-ignore: Diagnostic fallback label for missing sprite file
+                Text(
+                  'Sprite fehlt: ${file.split('/').last}',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 8),
+                ),
           ),
         ),
       );

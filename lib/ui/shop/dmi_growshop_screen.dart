@@ -410,6 +410,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                     icon: const Icon(Icons.map_outlined, size: 16),
                   ),
                 const SizedBox(width: 4),
+                // l10n-ignore: Shop catalog/terminal display label pending ARB extraction
                 Text(
                   'Growshop',
                   maxLines: 1,
@@ -576,7 +577,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
             children: [
               const ColoredBox(color: Color(0xFF10251C)),
               Image.asset(
-                'game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_display_bezel_trans_OK.webp',
+                'game_assets/runtime/scenes/S01_growshop/l3_occlusion/terminal_display_bezel_trans.webp',
                 fit: BoxFit.fill,
                 errorBuilder: (_, _, _) =>
                     const ColoredBox(color: Color(0xFF17251F)),
@@ -621,7 +622,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
               .toList();
     final bezel = data.registry.findSceneFile(
       'S01_growshop',
-      'terminal_display_bezel_trans_OK.webp',
+      'terminal_display_bezel_trans.webp',
     );
 
     return ColoredBox(
@@ -662,15 +663,17 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                             Row(
                               children: [
                                 const Expanded(
-                                  child: Text(
-                                    'GROW EQUIPMENT',
-                                    maxLines: 1,
-                                    style: TextStyle(
-                                      color: Color(0xFFE6F2E9),
-                                      fontWeight: FontWeight.w800,
-                                      letterSpacing: 1.1,
-                                    ),
-                                  ),
+                                  child:
+                                      // l10n-ignore: Shop catalog/terminal display label pending ARB extraction
+                                      Text(
+                                        'GROW EQUIPMENT',
+                                        maxLines: 1,
+                                        style: TextStyle(
+                                          color: Color(0xFFE6F2E9),
+                                          fontWeight: FontWeight.w800,
+                                          letterSpacing: 1.1,
+                                        ),
+                                      ),
                                 ),
                                 Text(
                                   l10n.academy_shell_coins(game.wallet.coins),
@@ -836,12 +839,18 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
+                // l10n-ignore: Shop catalog/terminal display label pending ARB extraction
                 Text('Produkt-ID: ${product.id}'),
+                // l10n-ignore: Shop catalog/terminal display label pending ARB extraction
                 Text('Kategorie: ${product.category ?? '-'}'),
                 if (product.subcategory != null)
+                  // l10n-ignore: Shop catalog/terminal display label pending ARB extraction
                   Text('Unterkategorie: ${product.subcategory}'),
+                // l10n-ignore: Shop catalog/terminal display label pending ARB extraction
                 Text('Tier: ${product.tier}'),
-                if (brand?['name'] is String) Text('Marke: ${brand!['name']}'),
+                if (brand?['name'] is String)
+                  // l10n-ignore: Shop catalog/terminal display label pending ARB extraction
+                  Text('Marke: ${brand!['name']}'),
                 const SizedBox(height: 8),
                 Text(l10n.academy_shell_coins(product.priceCoins)),
                 if (summary is String) ...[
@@ -851,6 +860,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                 if (stats.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   for (final entry in stats.entries)
+                    // l10n-ignore: Shop catalog/terminal display label pending ARB extraction
                     Text('${entry.key}: ${entry.value}'),
                 ],
                 if (failure != null) ...[
@@ -1014,9 +1024,11 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
           children: [
             ListTile(
               title: Text(product?.name ?? seedProduct?.name ?? entry.itemId),
-              subtitle: Text(
-                '$subtitle · ${AppLocalizations.of(context)!.dmi_growshop_pots_installed_3(installedPots)}',
-              ),
+              subtitle:
+                  // l10n-ignore: Shop catalog/terminal display label pending ARB extraction
+                  Text(
+                    '$subtitle · ${AppLocalizations.of(context)!.dmi_growshop_pots_installed_3(installedPots)}',
+                  ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),

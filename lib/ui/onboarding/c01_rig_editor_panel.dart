@@ -160,7 +160,9 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Rig-JSON mit drei Ansichten wurde kopiert.'),
+        content:
+            // l10n-ignore: Debug rig-calibration editor UI string
+            Text('Rig-JSON mit drei Ansichten wurde kopiert.'),
       ),
     );
   }
@@ -175,7 +177,9 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
           return Scaffold(
             body: Center(
               child: snapshot.hasError
-                  ? Text(
+                  ?
+                    // l10n-ignore: Debug rig-calibration editor UI string
+                    Text(
                       'Character-Rig konnte nicht geladen werden: ${snapshot.error}',
                     )
                   : const CircularProgressIndicator(),
@@ -359,15 +363,21 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                             items: const [
                               DropdownMenuItem(
                                 value: 'front_portrait',
-                                child: Text('Vorne'),
+                                child:
+                                    // l10n-ignore: Debug rig-calibration editor UI string
+                                    Text('Vorne'),
                               ),
                               DropdownMenuItem(
                                 value: 'side_profile',
-                                child: Text('Seite'),
+                                child:
+                                    // l10n-ignore: Debug rig-calibration editor UI string
+                                    Text('Seite'),
                               ),
                               DropdownMenuItem(
                                 value: 'back',
-                                child: Text('Hinten'),
+                                child:
+                                    // l10n-ignore: Debug rig-calibration editor UI string
+                                    Text('Hinten'),
                               ),
                             ],
                             onChanged: (id) {
@@ -375,6 +385,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                             },
                           ),
                           const SizedBox(height: 2),
+                          // l10n-ignore: Debug rig-calibration editor UI string
                           Text(
                             'Δ ${(_offsets[selectedId]?.dx ?? 0).toStringAsFixed(0)} / ${(_offsets[selectedId]?.dy ?? 0).toStringAsFixed(0)} px',
                             key: const Key('c01-editor-offset-readout'),
@@ -390,6 +401,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                             down: () => _nudgeSelected(0, 1),
                             right: () => _nudgeSelected(1, 0),
                           ),
+                          // l10n-ignore: Debug rig-calibration editor UI string
                           const Text(
                             '1 Druck = 1 px',
                             style: TextStyle(
@@ -423,6 +435,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                               ),
                             ],
                           ),
+                          // l10n-ignore: Debug rig-calibration editor UI string
                           Text(
                             '${(_zoom * 100).round()}%',
                             textAlign: TextAlign.right,
@@ -464,6 +477,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                             },
                           ),
                           const SizedBox(height: 3),
+                          // l10n-ignore: Debug rig-calibration editor UI string
                           Text(
                             'Ebene: $currentLayer',
                             key: const Key('c01-editor-current-layer'),
@@ -480,6 +494,7 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                             value: currentLayer.clamp(-20, 100).toDouble(),
                             onChanged: selectedId == null ? null : _setLayer,
                           ),
+                          // l10n-ignore: Debug rig-calibration editor UI string
                           Text(
                             'Aktiv: ${selectedId ?? '—'}',
                             key: const Key('c01-editor-selected-part'),
@@ -503,7 +518,9 @@ class _C01RigEditorPanelState extends State<C01RigEditorPanel>
                                 visualDensity: VisualDensity.compact,
                               ),
                               onPressed: () => _export(rig),
-                              child: const Text('JSON EXPORT'),
+                              child:
+                                  // l10n-ignore: Debug rig-calibration editor UI string
+                                  const Text('JSON EXPORT'),
                             ),
                           ),
                         ],

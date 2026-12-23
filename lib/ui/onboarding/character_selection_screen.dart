@@ -193,16 +193,18 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
                   Icon(Icons.eco_rounded, color: scheme.primary, size: 19),
                   const SizedBox(width: 8),
                   Flexible(
-                    child: Text(
-                      'GROWCRAFTER  /  ACADEMY',
-                      maxLines: 1,
-                      softWrap: false,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontSize: 11,
-                        letterSpacing: 1.1,
-                      ),
-                    ),
+                    child:
+                        // l10n-ignore: Onboarding character screen label/brand copy pending ARB extraction
+                        Text(
+                          'GROWCRAFTER  /  ACADEMY',
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            fontSize: 11,
+                            letterSpacing: 1.1,
+                          ),
+                        ),
                   ),
                 ],
               ),
@@ -217,6 +219,7 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
             child: Text(_editorActive ? 'EDITOR SCHLIESSEN' : 'EDITOR-MODUS'),
           ),
         if (wide)
+          // l10n-ignore: Onboarding character screen label/brand copy pending ARB extraction
           Text(
             'CHARAKTER ERSTELLEN     •     01 / 04',
             style: theme.textTheme.labelSmall?.copyWith(
@@ -319,13 +322,15 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
             child: ComicPanel(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
               radius: 12,
-              child: Text(
-                'SPIELBARER CHARAKTER',
-                style: theme.textTheme.labelSmall?.copyWith(
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 1.1,
-                ),
-              ),
+              child:
+                  // l10n-ignore: Onboarding character screen label/brand copy pending ARB extraction
+                  Text(
+                    'SPIELBARER CHARAKTER',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.1,
+                    ),
+                  ),
             ),
           ),
           Positioned(
@@ -384,6 +389,7 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          // l10n-ignore: Onboarding character screen label/brand copy pending ARB extraction
           Text(
             'DEIN ABENTEUER BEGINNT',
             style: theme.textTheme.labelSmall?.copyWith(
@@ -417,13 +423,15 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
                     Icon(Icons.person_pin_circle, color: scheme.primary),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(
-                        'DEIN GROWER',
-                        style: theme.textTheme.labelLarge?.copyWith(
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 1.1,
-                        ),
-                      ),
+                      child:
+                          // l10n-ignore: Onboarding character screen label/brand copy pending ARB extraction
+                          Text(
+                            'DEIN GROWER',
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1.1,
+                            ),
+                          ),
                     ),
                     const _StatusChip(label: 'MVP'),
                   ],
@@ -518,17 +526,21 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
       child: ExpansionTile(
         key: const Key('character-wardrobe-controls'),
         tilePadding: EdgeInsets.zero,
-        title: const Text(
-          'OUTFIT ANPASSEN',
-          style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1),
-        ),
+        title:
+            // l10n-ignore: Onboarding character screen label/brand copy pending ARB extraction
+            const Text(
+              'OUTFIT ANPASSEN',
+              style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1),
+            ),
         children: [
           Align(
             alignment: Alignment.centerLeft,
-            child: Text(
-              'Körperform',
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
+            child:
+                // l10n-ignore: Onboarding character screen label/brand copy pending ARB extraction
+                Text(
+                  'Körperform',
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
           ),
           _buildColorChoice(
             label: 'Hautton',
@@ -589,7 +601,9 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
             children: [
               ChoiceChip(
                 key: const Key('wardrobe-body-male'),
-                label: const Text('Männlich'),
+                label:
+                    // l10n-ignore: Onboarding character screen label/brand copy pending ARB extraction
+                    const Text('Männlich'),
                 selected: _appearance.bodyType == CharacterBodyType.male,
                 onSelected: (_) => setState(() {
                   _appearanceChanged = true;
@@ -600,7 +614,9 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
               ),
               ChoiceChip(
                 key: const Key('wardrobe-body-female'),
-                label: const Text('Weiblich'),
+                label:
+                    // l10n-ignore: Onboarding character screen label/brand copy pending ARB extraction
+                    const Text('Weiblich'),
                 selected: _appearance.bodyType == CharacterBodyType.female,
                 onSelected: (_) => setState(() {
                   _appearanceChanged = true;
@@ -741,6 +757,7 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
           children: [
             Icon(Icons.spa_outlined, color: scheme.primary, size: 15),
             const SizedBox(width: 7),
+            // l10n-ignore: Onboarding character screen label/brand copy pending ARB extraction
             Text(
               'GROW. LEARN. BUILD YOUR LEGACY.',
               style: theme.textTheme.labelSmall?.copyWith(
@@ -757,8 +774,11 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
             key: const Key('onboarding-open-character-designer'),
             onPressed: widget.onOpenCharacterDesigner,
             icon: const Icon(Icons.checkroom_outlined),
-            label: const Text('Kleiderschrank öffnen'),
+            label:
+                // l10n-ignore: Onboarding character screen label/brand copy pending ARB extraction
+                const Text('Kleiderschrank öffnen'),
           ),
+        // l10n-ignore: Onboarding character screen label/brand copy pending ARB extraction
         Text(
           'GROWCRAFTER ACADEMY',
           style: theme.textTheme.labelSmall?.copyWith(

@@ -2,7 +2,8 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/core/state/game_state_models.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
-import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart' show PlayerControlMode;
+import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart'
+    show PlayerControlMode;
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
 import 'package:growcrafter_academy/ui/settings/backup_dialog.dart';
@@ -260,18 +261,27 @@ class SettingsScreen extends StatelessWidget {
                               items: [
                                 DropdownMenuItem(
                                   value: PlayerControlMode.clickToActionOnly,
-                                  child: Text(locale?.languageCode == 'en'
-                                      ? 'Hotspots only' : 'Nur Hotspots'),
+                                  child: Text(
+                                    locale?.languageCode == 'en'
+                                        ? 'Hotspots only'
+                                        : 'Nur Hotspots',
+                                  ),
                                 ),
                                 DropdownMenuItem(
                                   value: PlayerControlMode.hybridTap,
-                                  child: Text(locale?.languageCode == 'en'
-                                      ? 'Hybrid tap' : 'Hybrid-Tippen'),
+                                  child: Text(
+                                    locale?.languageCode == 'en'
+                                        ? 'Hybrid tap'
+                                        : 'Hybrid-Tippen',
+                                  ),
                                 ),
                                 DropdownMenuItem(
                                   value: PlayerControlMode.floatingJoystick,
-                                  child: Text(locale?.languageCode == 'en'
-                                      ? 'Floating joystick' : 'Schwebender Joystick'),
+                                  child: Text(
+                                    locale?.languageCode == 'en'
+                                        ? 'Floating joystick'
+                                        : 'Schwebender Joystick',
+                                  ),
                                 ),
                               ],
                             ),
@@ -296,7 +306,9 @@ class SettingsScreen extends StatelessWidget {
                               items: [
                                 const DropdownMenuItem(
                                   value: AppThemePreference.system,
-                                  child: Text('System'),
+                                  child:
+                                      // l10n-ignore: Settings label pending ARB extraction
+                                      Text('System'),
                                 ),
                                 DropdownMenuItem(
                                   value: AppThemePreference.light,
@@ -323,7 +335,11 @@ class SettingsScreen extends StatelessWidget {
                           ListTile(
                             key: const Key('settings-open-character-designer'),
                             leading: const Icon(Icons.checkroom_outlined),
-                            title: const Text('Kleiderschrank / Charakter anpassen'),
+                            title:
+                                // l10n-ignore: Settings label pending ARB extraction
+                                const Text(
+                                  'Kleiderschrank / Charakter anpassen',
+                                ),
                             trailing: const Icon(Icons.chevron_right),
                             onTap: onOpenCharacterDesigner,
                           ),

@@ -274,9 +274,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                   future: _equipmentMappingFuture,
                   builder: (context, snapshot) {
                     final installed = _equipmentProductIds(game);
-                    final mappings = snapshot.data?.resolveInstalledProducts(
-                          installed,
-                        ) ??
+                    final mappings =
+                        snapshot.data?.resolveInstalledProducts(installed) ??
                         const <String, EquipmentMappingEntry>{};
                     return TentInteriorStage(
                       plantCount: plants.length,
@@ -512,6 +511,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               style: const TextStyle(color: Colors.white70),
             ),
             const SizedBox(height: 12),
+            // l10n-ignore: Dynamic numeric/telemetry formatting string
             Text(
               '${AppLocalizations.of(context)!.grow_room_water_amount}: ${_wateringAmount.round()} ml',
               style: const TextStyle(color: Colors.white),
@@ -522,8 +522,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
               max: 1000,
               divisions: 18,
               label: '${_wateringAmount.round()} ml',
-              semanticFormatterCallback: (value) =>
-                  '${value.round()} ml',
+              semanticFormatterCallback: (value) => '${value.round()} ml',
               onChanged: (value) => setState(() => _wateringAmount = value),
             ),
             for (var slot = 0; slot < slots; slot++)
@@ -761,6 +760,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
             ],
           ),
           const SizedBox(height: 4),
+          // l10n-ignore: Dynamic numeric/telemetry formatting string
           Text(
             '${plant.strainId} · ${_plantAge(plant.ageSimSeconds)}',
             style: const TextStyle(color: Colors.white70),
@@ -825,6 +825,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                         style: const TextStyle(color: Colors.white70),
                       ),
                     ),
+                    // l10n-ignore: Dynamic numeric/telemetry formatting string
                     Text(
                       '${(finding.confidence * 100).round()} %',
                       style: const TextStyle(color: Colors.white70),
@@ -927,54 +928,56 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     );
   }
 
-  Widget _plantMetric(String label, double value, {required IconData icon}) =>
-      Semantics(
-        container: true,
-        label: '$label: ${value.round()} %',
-        child: ExcludeSemantics(
-          child: Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Row(
-              children: [
-                Icon(
-                  icon,
-                  size: 16,
-                  color: value < 25
-                      ? const Color(0xFFFFD98A)
-                      : const Color(0xFFB5D9C2),
-                ),
-                const SizedBox(width: 6),
-                SizedBox(
-                  width: 132,
-                  child: Text(
-                    label,
-                    style: const TextStyle(color: Colors.white70),
-                  ),
-                ),
-                Expanded(
-                  child: LinearProgressIndicator(
-                    value: (value / 100).clamp(0, 1).toDouble(),
-                    minHeight: 7,
-                    backgroundColor: const Color(0xFF42564E),
-                    color: value < 25
-                        ? const Color(0xFFE7A16B)
-                        : const Color(0xFF8DC9A0),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                SizedBox(
-                  width: 42,
-                  child: Text(
+  Widget _plantMetric(
+    String label,
+    double value, {
+    required IconData icon,
+  }) => Semantics(
+    container: true,
+    label: '$label: ${value.round()} %',
+    child: ExcludeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Row(
+          children: [
+            Icon(
+              icon,
+              size: 16,
+              color: value < 25
+                  ? const Color(0xFFFFD98A)
+                  : const Color(0xFFB5D9C2),
+            ),
+            const SizedBox(width: 6),
+            SizedBox(
+              width: 132,
+              child: Text(label, style: const TextStyle(color: Colors.white70)),
+            ),
+            Expanded(
+              child: LinearProgressIndicator(
+                value: (value / 100).clamp(0, 1).toDouble(),
+                minHeight: 7,
+                backgroundColor: const Color(0xFF42564E),
+                color: value < 25
+                    ? const Color(0xFFE7A16B)
+                    : const Color(0xFF8DC9A0),
+              ),
+            ),
+            const SizedBox(width: 10),
+            SizedBox(
+              width: 42,
+              child:
+                  // l10n-ignore: Dynamic numeric/telemetry formatting string
+                  Text(
                     '${value.round()} %',
                     textAlign: TextAlign.end,
                     style: const TextStyle(color: Colors.white),
                   ),
-                ),
-              ],
             ),
-          ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 
   Widget _buildEquipmentSection(GameState game) {
     final equipment = game.room.equipment.items;
@@ -1078,8 +1081,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 max: 150,
                 divisions: 28,
                 label: '${(_lampHeights[lamp.id] ?? 30).round()} cm',
-                semanticFormatterCallback: (value) =>
-                    '${value.round()} cm',
+                semanticFormatterCallback: (value) => '${value.round()} cm',
                 onChanged: (value) =>
                     setState(() => _lampHeights[lamp.id] = value),
               ),
@@ -1126,8 +1128,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 min: 0,
                 max: 1,
                 divisions: 10,
-                label:
-                    '${((_fanSpeeds[fan.id] ?? 1) * 100).round()} %',
+                label: '${((_fanSpeeds[fan.id] ?? 1) * 100).round()} %',
                 semanticFormatterCallback: (value) =>
                     '${(value * 100).round()} %',
                 onChanged: (value) =>
@@ -1169,29 +1170,34 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     );
   }
 
-  Widget _hourSelector(String label, int value, ValueChanged<int> onChanged) =>
-      Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(label, style: const TextStyle(color: Colors.white70)),
-          const SizedBox(width: 8),
-          DropdownButton<int>(
-            value: value,
-            dropdownColor: const Color(0xFF263B34),
-            style: const TextStyle(color: Colors.white),
-            items: [
-              for (var hour = 0; hour < 24; hour++)
-                DropdownMenuItem(
-                  value: hour,
-                  child: Text('${hour.toString().padLeft(2, '0')}:00'),
-                ),
-            ],
-            onChanged: (next) {
-              if (next != null) onChanged(next);
-            },
-          ),
+  Widget _hourSelector(
+    String label,
+    int value,
+    ValueChanged<int> onChanged,
+  ) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(label, style: const TextStyle(color: Colors.white70)),
+      const SizedBox(width: 8),
+      DropdownButton<int>(
+        value: value,
+        dropdownColor: const Color(0xFF263B34),
+        style: const TextStyle(color: Colors.white),
+        items: [
+          for (var hour = 0; hour < 24; hour++)
+            DropdownMenuItem(
+              value: hour,
+              child:
+                  // l10n-ignore: Dynamic numeric/telemetry formatting string
+                  Text('${hour.toString().padLeft(2, '0')}:00'),
+            ),
         ],
-      );
+        onChanged: (next) {
+          if (next != null) onChanged(next);
+        },
+      ),
+    ],
+  );
 
   Widget _buildJournalSection(GameState game) {
     final growJournal = _readGrowJournal(game);
@@ -1348,8 +1354,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   }) {
     final now = ref.read(clockProvider).nowUtc();
     final actionContext = _actionContext();
-    final actionId =
-        'grow-room-${now.microsecondsSinceEpoch}-$_actionSequence';
+    final actionId = 'grow-room-${now.microsecondsSinceEpoch}-$_actionSequence';
     _actionSequence++;
     final result = action(actionContext, actionId);
 

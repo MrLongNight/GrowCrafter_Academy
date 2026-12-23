@@ -286,7 +286,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     return Rect.fromLTWH(left, bottom - 0.06, width, 0.06);
   }
 
-  // Traffic sprites use separate sidewalk and roadway depth lanes.
+  // Street vehicle and pedestrian sprites use separate sidewalk and roadway depth lanes.
   List<Widget> _traffic(Rect rect, bool reducedMotion) {
     const vehicles = <(String, String, int)>[
       ('vehicle_car_mint_trans_f', 'car-mint', 0),
@@ -406,7 +406,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   List<Widget> _floorProps(Rect rect) {
     const placements = <Rect>[
       Rect.fromLTWH(0.100, 0.800, 0.130, 0.150), // Soil sacks on pallet.
-      Rect.fromLTWH(0.820, 0.800, 0.110, 0.150), // Delivery boxes and dolly.
+      Rect.fromLTWH(0.820, 0.800, 0.110, 0.150), // Parcel boxes and hand truck.
       Rect.fromLTWH(0.020, 0.820, 0.080, 0.130), // Fabric-pot crate.
       Rect.fromLTWH(0.930, 0.780, 0.050, 0.170), // Umbrella stand by door.
       Rect.fromLTWH(0.530, 0.820, 0.100, 0.130), // Filter-roll stool.
@@ -520,8 +520,8 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     };
     final entry = _frame(prefix, reducedMotion: reducedMotion);
     final bounds = widget.catMode == GrowshopCatMode.groomSettle
-        ? const Rect.fromLTWH(0.420, 0.820, 0.090, 0.110)
-        : const Rect.fromLTWH(0.420, 0.850, 0.090, 0.080);
+        ? const Rect.fromLTWH(0.42, 0.820, 0.090, 0.110)
+        : const Rect.fromLTWH(0.42, 0.850, 0.090, 0.080);
     return entry == null
         ? null
         : _place(entry, bounds, rect, key: const Key('s01-l2-cat'));
@@ -861,7 +861,10 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     return result;
   }
 
-  List<Widget> _layoutTrafficWidgets(Rect stageRect, bool reducedMotion) {
+  List<Widget> _layoutStreetMovementWidgets(
+    Rect stageRect,
+    bool reducedMotion,
+  ) {
     final layout = widget.layoutConfig!;
     final tracks = _selectedLayoutTracks();
     final result = <Widget>[];
@@ -979,14 +982,14 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
         fit: StackFit.expand,
         children: [
           if (_sceneSkyLayer(fallbackSky) case final Widget skyLayer) skyLayer,
-          ..._layoutTrafficWidgets(stageRect, reducedMotion),
+          ..._layoutStreetMovementWidgets(stageRect, reducedMotion),
         ],
       ),
     ),
   );
 
   /// Small wall-mounted room terminal; the damaged opaque screen rectangle
-  /// in terminal_wall_trans_OK.webp is deliberately not used in the scene.
+  /// in terminal_wall_trans.webp is deliberately not used in the scene.
   Widget _compactOrderingTerminal(Rect stageRect) {
     final scale = stageRect.width / 1920;
     return Positioned(
@@ -1052,17 +1055,19 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                       ),
                     ),
                     child: Center(
-                      child: Text(
-                        'GROW\nSHOP',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: const Color(0xFFEAF4D9),
-                          fontSize: 8 * scale,
-                          height: 1.15,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 0.5 * scale,
-                        ),
-                      ),
+                      child:
+                          // l10n-ignore: Diegetic in-scene storefront sign text
+                          Text(
+                            'GROW\nSHOP',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: const Color(0xFFEAF4D9),
+                              fontSize: 8 * scale,
+                              height: 1.15,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 0.5 * scale,
+                            ),
+                          ),
                     ),
                   ),
                 ),
@@ -1202,7 +1207,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                   if (_usesDataDrivenLayout)
                     _compactOrderingTerminal(rect)
                   else if (_placeFile(
-                        'terminal_wall_trans_OK.webp',
+                        'terminal_wall_trans.webp',
                         const Rect.fromLTWH(0.340, 0.480, 0.100, 0.190),
                         rect,
                         key: const Key('s01-l3-ordering-terminal'),

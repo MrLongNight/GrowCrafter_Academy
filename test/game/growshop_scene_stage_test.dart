@@ -943,7 +943,7 @@ void main() {
               .widgetList<Image>(find.byType(Image))
               .where(
                 (image) => (image.image as AssetImage).assetName.endsWith(
-                  'terminal_wall_trans_OK.webp',
+                  'terminal_wall_trans.webp',
                 ),
               ),
           isEmpty,

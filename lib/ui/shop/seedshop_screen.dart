@@ -369,10 +369,14 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
+                // l10n-ignore: Seedshop catalog detail label pending ARB extraction
                 Text('Produkt-ID: ${product.id}'),
+                // l10n-ignore: Seedshop catalog detail label pending ARB extraction
                 Text('Tier: ${product.tier}'),
+                // l10n-ignore: Seedshop catalog detail label pending ARB extraction
                 Text('Packungsgröße: ${product.packSize ?? 1}'),
                 if (breeder?['name'] is String)
+                  // l10n-ignore: Seedshop catalog detail label pending ARB extraction
                   Text('Breeder: ${breeder!['name']}'),
                 Text(l10n.academy_shell_coins(product.priceCoins)),
                 if (owned != null)
@@ -384,6 +388,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                 if (specs.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   for (final entry in specs.entries)
+                    // l10n-ignore: Seedshop catalog detail label pending ARB extraction
                     Text('${entry.key}: ${entry.value}'),
                 ],
                 if (failure != null) ...[

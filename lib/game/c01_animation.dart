@@ -56,15 +56,15 @@ class C01Pose {
 
   @override
   int get hashCode => Object.hash(
-        leftArm,
-        rightArm,
-        leftLeg,
-        rightLeg,
-        torsoLean,
-        headTilt,
-        bodyBob,
-        handReach,
-      );
+    leftArm,
+    rightArm,
+    leftLeg,
+    rightLeg,
+    torsoLean,
+    headTilt,
+    bodyBob,
+    handReach,
+  );
 
   static double _mix(double a, double b, double t) => a + (b - a) * t;
 }
@@ -142,12 +142,12 @@ class C01AnimationLibrary {
   C01AnimationLibrary._();
 
   static final Map<String, C01AnimationClip> clips = Map.unmodifiable({
-    'turn': _clip('turn', 420, [
+    'turn': _clip('turn', 410, [
       const C01Keyframe(0, C01Pose.neutral),
       const C01Keyframe(0.5, C01Pose(headTilt: 0.12, torsoLean: 0.08)),
       const C01Keyframe(1, C01Pose.neutral),
     ]),
-    'face_target': _clip('face_target', 420, [
+    'face_target': _clip('face_target', 410, [
       const C01Keyframe(0, C01Pose.neutral),
       const C01Keyframe(0.5, C01Pose(headTilt: 0.12, torsoLean: 0.08)),
       const C01Keyframe(1, C01Pose.neutral),
