@@ -31,5 +31,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: simulation-balance-report
-          path: docs/balance_report.md
+          path: docs/quality/balance_report.md
           if-no-files-found: error

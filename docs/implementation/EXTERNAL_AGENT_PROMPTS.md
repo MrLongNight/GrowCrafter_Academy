@@ -10,8 +10,9 @@ Prüfung jeder Lieferung erfolgt anschließend durch Antigravity (Koordination).
 | P2 | **ChatGPT Codex** (Repo-Zugriff, Code) | GAME-04-A01/A03/A04 | nutzt `playAction`-Vertrag aus P1 nur als Interface |
 | P3 | **ChatGPT Codex** | WORLD-03-A02/A03 | keine |
 | P4 | **ChatGPT** (Deep Research, Doku) | AUDIO-02-A01 | keine |
+| P5 | **ChatGPT Codex** (Repo-Zugriff, Wartung) | SEC-06 (Dependabot #2 / Pillow & Actions-Hygiene) | wartet auf Pillow-Release > 13.0.0 |
 
-P1–P4 können parallel laufen (disjunkte Dateien).
+P1–P5 können parallel laufen (disjunkte Dateien).
 
 ---
 
@@ -86,6 +87,22 @@ Eingaben (aus Repo lesen oder vom Nutzer anhängen lassen): docs/assets/AUDIO_IN
 Ziel: docs/assets/AUDIO_NEEDS_MATRIX.md mit Tabelle: soundId | Szene | Auslöser | Kategorie (UI/Interaktion/Gerät/Schritte/Ambience-später) | Prio (MVP-P0/später) | Dauer | Varianten | Stilziel | Status (vorhanden/QA/freigegeben/fehlt) | bestehende Datei | Produktionsmethode.
 Regeln: vorhandene 14 QA-Datensätze und 225 sfx-Dateien zuordnen, keine Duplikate; Laminat/Kies = später; Zusammenfassung oben (Zähler P0 vorhanden/fehlt). Am Ende Liste „Entscheidungen für Nutzer“.
 Status-Update wie im Vorspann (AUDIO-02-Zeile → REVIEW).
+```
+
+## P5 — ChatGPT Codex · SEC-06 Sicherheitslücke (Pillow GHSA-rr9w-vmjp-9cg9) & Workflow-Hygiene
+
+```text
+Task: SEC-06 (Dependabot #2 / Wartung, nicht release-blockierend).
+Befund (Stand 23.12.2026):
+- Betroffen: `Pillow==13.0.0` in `tool/assets/requirements.txt` (nur Offline-Python-Asset-Tooling, NICHT Teil der Flutter-/Android-App).
+- Advisory: `GHSA-rr9w-vmjp-9cg9` / `CVE-2026-137940` (medium/moderate, CVSS 4.0 `5.7`, veröffentlicht 22.12.2026, CWE-190: `ImageMath`-Integer-Division/Modulo-Overflow bei präparierten Mode-`I`-TIFFs → SIGFPE).
+- Aktueller Status: `ImageMath` wird im Repo 0× genutzt. Auf PyPI ist `13.0.0` noch die neueste Version (`first_patched_version: null`; Upstream-Fix in `python-pillow/Pillow#10641` gemerged, Release > `13.0.0` steht noch aus).
+- WICHTIG: Niemals auf `Pillow <= 12.3.0` downgraden (dort liegen kritische/hohe CVEs).
+Ziel:
+1. PyPI prüfen (`python3 -m pip index versions Pillow`). Sobald ein gepatchtes Release `> 13.0.0` verfügbar ist: `Pillow==...` in `tool/assets/requirements.txt` anheben und alle Asset-Tooling-Tests ausführen (`python3 -m unittest discover -s tool/assets -p 'test_*.py'`). Falls noch kein Release `> 13.0.0` erschienen ist: `rg -n "ImageMath" tool/ tools/ audio/ .github/` prüfen (muss 0 Treffer liefern), Status dokumentieren und Pillow auf `13.0.0` belassen.
+2. Uneinheitliche GitHub-Actions-Major-Versionen in `.github/workflows/*.yml` vereinheitlichen (`actions/checkout@v4`/`v5`, `actions/upload-artifact@v4`/`v6`, `actions/setup-python@v5`/`v6`) und sicherstellen, dass `actions/download-artifact` auf `>= 4.1.3` auflöst (`GHSA-cxww-7g56-2vh6`).
+3. `dart run tool/check.dart` und `python3 -m unittest discover -s tool/assets -p 'test_*.py'` grün nachweisen; Ergebnis im Journal von `docs/implementation/MVP-Implementierungsplan.md` (Abschnitt 8) anhängen und Report im Format von Abschnitt 5 (8 Pflichtfelder) liefern.
+Nicht anfassen: `lib/**`, `pubspec.yaml`, Bild-/Audio-Assets, `tool/assets/*.py` (außer wenn ein Pillow-Upgrade eine kleine API-Anpassung erfordert).
 ```
 
 ---

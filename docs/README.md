@@ -22,7 +22,7 @@ Die Dokumentation ist nach Themen gegliedert. Diese Datei ist der Einstiegspunkt
 - [S01 Growshop – datengetriebenes Szenenlayout](implementation/S01-GROWSHOP-DATA-DRIVEN-LAYOUT.md)
 - [Feature-Implementierungsplan nach dem MVP](implementation/Features-Implementierungsplan.md)
 - [Audio- und Radio-Implementierungsplan](implementation/AUDIO_RADIO_IMPLEMENTATION_PLAN.md)
-- [M3 – Simulations-Implementierungsstatus und Abnahme](M3-simulation-status.md)
+- [M3 – Simulations-Implementierungsstatus und Abnahme](implementation/M3-simulation-status.md)
 
 ## Assets
 - [Szenen-Generierungsinventar (10.12.2026)](assets/SCENE-GENERATION-INVENTORY-2026-12-10.md)
@@ -37,6 +37,8 @@ Die Dokumentation ist nach Themen gegliedert. Diese Datei ist der Einstiegspunkt
 - [TTS-Alternativen für Lerninhalte](audio/tts-alternatives.md)
 
 ## Qualität und Betrieb
+- [Barrierefreiheit (a11y)](quality/a11y.md)
+- [Simulations-Balance-Report](quality/balance_report.md)
 - [Performance-Baselines](quality/perf.md)
 - [Android-Backup-Testprotokoll](quality/backup_test.md)
 
