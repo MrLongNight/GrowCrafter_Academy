@@ -126,11 +126,11 @@ def finalize(manifest_path, run_dirs, output_dir, include_reference=False):
     composite = build_composite(merged, output_dir / "composite")
     (output_dir / "manifest_composite.json").write_text(
         json.dumps(composite, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    rows = ["| Achse | Variante | RTF | Audiodauer (s) | ms/Frame (E2E) |",
+    rows = ["| Achse | Variante | RTF | Audiodauer (s) | Talker-ms/Frame |",
             "|---|---|---:|---:|---:|"]
     for item in merged:
         job = definitions[item["id"]]
-        ms = item.get("server_ms_per_frame_estimate")
+        ms = item.get("talker_ms_per_frame")
         rows.append(f"| {job['axis']} | {job['id']} | {item.get('real_time_factor', '—')} | "
                     f"{item.get('duration_seconds', '—')} | {ms if ms is not None else '—'} |")
     (output_dir / "README.md").write_text(

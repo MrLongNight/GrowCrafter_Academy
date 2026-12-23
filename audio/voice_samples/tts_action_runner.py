@@ -159,7 +159,7 @@ def run(args: argparse.Namespace) -> int:
                     log_path.write_text(canonical_json(response) + "\n", encoding="utf-8")
                     if not response.get("ok"):
                         raise RuntimeError(f"Backend-Fehler: {response.get('error', 'unbekannt')}; siehe {log_path}")
-                    result.update({k: response[k] for k in ("duration_seconds", "generation_seconds", "sample_rate_hz", "real_time_factor", "talker_ms_per_frame", "server_ms_per_frame_estimate", "text_characters", "used_inline_tags", "inline_tag_handling", "emotion_control", "sampling") if k in response})
+                    result.update({k: response[k] for k in ("duration_seconds", "generation_seconds", "sample_rate_hz", "real_time_factor", "talker_ms_per_frame", "talker_ms_total", "talker_ms_per_frame_note", "server_ms_per_frame_estimate", "text_characters", "used_inline_tags", "inline_tag_handling", "emotion_control", "sampling") if k in response})
                     result["backend_metrics"] = {k: v for k, v in response.items() if k not in {"ok", "error"}}
                     if response.get("duration_seconds") and response.get("generation_seconds"):
                         result["real_time_factor"] = round(response["generation_seconds"] / response["duration_seconds"], 5)

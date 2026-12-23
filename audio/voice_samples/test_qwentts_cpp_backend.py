@@ -35,6 +35,16 @@ class CustomVoiceBackendTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 module.build_request_payload(self.job(**value))
 
+    def test_reads_talker_ms_per_frame_from_server_log(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "server.log"
+            path.write_text("[Perf] TalkerDecode 900.0 ms (75 frames, 12.00 ms/frame)\n")
+            result = module.read_server_perf(path, 0)
+            self.assertEqual(result["talker_ms_total"], 900.0)
+            self.assertEqual(result["talker_frames"], 75)
+            self.assertEqual(result["talker_ms_per_frame"], 12.0)
+
     def test_inline_tags_are_passed_through_not_stripped(self):
         text = "Willkommen. [hmm] Für dich."
         self.assertEqual(module.build_request_payload(self.job(text=text))["input"], text)

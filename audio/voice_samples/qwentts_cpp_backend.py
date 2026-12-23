@@ -89,11 +89,34 @@ def apply_post_processing(source, target, job):
     else:
         target.write_bytes(source.read_bytes())
 
+def read_server_perf(path, offset):
+    if not path:
+        return {}
+    log = Path(path)
+    if not log.is_file():
+        return {}
+    try:
+        with log.open("r", encoding="utf-8", errors="replace") as stream:
+            stream.seek(offset)
+            appended = stream.read()
+    except OSError:
+        return {}
+    matches = re.findall(r"\[Perf\] TalkerDecode ([0-9.]+) ms \(([0-9]+) frames, ([0-9.]+) ms/frame\)", appended)
+    if not matches:
+        return {}
+    total_ms, frames, per_frame = matches[-1]
+    return {"talker_ms_total": float(total_ms), "talker_frames": int(frames),
+            "talker_ms_per_frame": float(per_frame)}
+
 def generate(job):
     target = Path(job["output_path"])
     target.parent.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
+    server_log = os.environ.get("QWEN_TTS_SERVER_LOG")
+    log_path = Path(server_log) if server_log else None
+    log_offset = log_path.stat().st_size if log_path and log_path.is_file() else 0
     audio = request_audio(build_request_payload(job))
+    perf = read_server_perf(server_log, log_offset)
     raw = target.with_suffix(".raw.wav")
     raw.write_bytes(audio)
     source_duration, sample_rate = wav_duration_seconds(audio)
@@ -107,10 +130,11 @@ def generate(job):
         "ok": True, "duration_seconds": round(duration, 4),
         "generation_seconds": round(elapsed, 4), "wall_clock_seconds": round(elapsed, 4),
         "real_time_factor": round(elapsed / duration, 5), "sample_rate_hz": sample_rate,
-        "audio_frames_12hz": frames,
+        "audio_frames_12hz": perf.get("talker_frames", frames),
         "server_ms_per_frame_estimate": round(elapsed * 1000 / frames, 3),
-        "talker_ms_per_frame": None,
-        "talker_ms_per_frame_note": "Nicht verfügbar: gepinnter Upstream protokolliert keine Talker-Zeit pro Frame.",
+        "talker_ms_per_frame": perf.get("talker_ms_per_frame"),
+        "talker_ms_total": perf.get("talker_ms_total"),
+        "talker_ms_per_frame_note": None if perf else "Keine [Perf] TalkerDecode-Zeile im Server-Log gefunden.",
         "text_characters": len(job["text"]), "used_inline_tags": tags,
         "inline_tag_handling": "literal_text_passthrough_no_upstream_parser" if tags else "none",
         "sampling": {"temperature": float(job.get("temperature", 0.9)),

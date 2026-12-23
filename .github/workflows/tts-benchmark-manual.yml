@@ -107,6 +107,7 @@ jobs:
               sleep 5
             done
             if [[ "$ready" != "1" ]]; then cat "tts-logs/server-${quant}.log"; exit 1; fi
+            export QWEN_TTS_SERVER_LOG="tts-logs/server-$quant.log"
             python audio/voice_samples/tts_action_runner.py \
               --manifest "tts-output/jobs-${quant}.json" \
               --backend python audio/voice_samples/qwentts_cpp_backend.py \

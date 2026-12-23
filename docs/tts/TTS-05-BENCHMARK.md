@@ -43,7 +43,7 @@ These are not native STEER measurements. Implementing genuine STEER requires an 
 - tts-output/final/composite/vivian_all_variants.wav: 14 clips in requested order with 300 ms silence.
 - tts-output/final/composite/manifest_composite.json: composite order, timing and per-clip parameters.
 - tts-logs/server-*.log: persistent server logs.
-- talker_ms_per_frame remains null because the pinned upstream does not emit Talker-only per-frame timings. server_ms_per_frame_estimate is separately labelled end-to-end and is not presented as Talker timing.
+- talker_ms_per_frame is parsed from the pinned upstream server log line [Perf] TalkerDecode; server_ms_per_frame_estimate is separately labelled end-to-end.
 
 Production formula: production_seconds ~= weighted_RTF * average_audio_duration_seconds * N_clips. Estimates for N=50, 100, 250 and 500 are written to the manifest.
 
