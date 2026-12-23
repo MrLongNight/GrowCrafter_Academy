@@ -55,3 +55,18 @@ Production formula: production_seconds ~= weighted_RTF * average_audio_duration_
 ## Manual run
 
 Open Actions → TTS · German CustomVoice CPU Benchmark. Keep include_reference_quant=false for Q8_0 and Q4_K_M. Set confirm_generation=true to authorize actual CPU generation.
+
+## Verifizierter manueller Benchmark-Lauf #180
+
+- GitHub Actions: [Run #180](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/51421048855) — **success**, Job `generate` vollständig erfolgreich.
+- Commit des Laufs: `4dbb75b3cdb1af28ba17885a374bd4787fbce370`.
+- Manuelle Freigabe: `confirm_generation=true`; optionaler Referenzlauf `include_reference_quant=true` (deshalb Q8_0, Q4_K_M **und** BF16 generiert).
+- Ergebnis: **37/37 Jobs erfolgreich, 0 fehlgeschlagen**; 35 Q8_0-Jobs, 1 Q4_K_M-Job, 1 BF16-Job.
+- Gesamte Audiodauer: **550,071 s**; gesamte gemessene Generierungs-Wall-Clock-Zeit: **1.397,188 s**; gewichteter RTF: **2,54001**.
+- Nach Quantisierung: Q8_0 520,391 s Audio / 1.318,397 s Wall-Clock / RTF 2,53347; Q4_K_M 16,000 s / 33,606 s / RTF 2,10036; BF16 13,680 s / 45,186 s / RTF 3,30306.
+- Vivian-Composite: **14 Clips**, 300 ms Stille zwischen Clips, Gesamtdauer **195,02 s**.
+- Inline-Probe: `[hmm]` erfolgreich generiert; 16,56 s Audio, 42,5425 s Laufzeit, RTF 2,56899, Talker 63,29 ms/Frame. Der gepinnte Parser unterstützt das Tag nicht nativ; tatsächliche Aussprache muss anhand der WAV auditiv bewertet werden.
+- Hochrechnung laut finalem README: N=50 **31,47 min**, N=100 **62,94 min**, N=250 **157,34 min**, N=500 **314,68 min**.
+- Artefakt: `qwen3-customvoice-german-cpu-benchmark`, ID `17700904376`, 89 Dateien/Einträge, ZIP-Größe 27.973.002 Bytes. Enthält Einzel-WAVs, Probe, Composite, Manifeste, README und Engine-Logs.
+
+**Interpretation:** Die CPU-Pipeline und alle 37 Generierungsjobs sind technisch erfolgreich. Der RTF > 1 bedeutet, dass die Generierung auf dem getesteten Runner langsamer als Echtzeit ist. Die Werte sind ein einzelner Runner-Lauf, kein statistischer Benchmark über mehrere Maschinen/Läufe. Klangqualität, Emotionsunterscheidbarkeit und die wörtliche Behandlung der Inline-Tags benötigen weiterhin eine menschliche Hörprüfung; es gibt dadurch keine Runtime-Freigabe.

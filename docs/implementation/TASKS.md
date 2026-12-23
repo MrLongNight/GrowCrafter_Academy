@@ -44,9 +44,9 @@
 ---
 
 ## TTS — Qwen3-TTS 1.7B CustomVoice CPU-Benchmark glattziehen (ChatGPT oder Claude)
-- **Status:** `DONE` *(QM: **30/30 Python-Tests grün**, CI `TTS · Runner and Backend Tests #28` & `TTS · Native CPU Engine Build #11` grün, manueller Benchmark-Lauf `#180` läuft aktiv)*
+- **Status:** `DONE` *(QM: **30/30 Python-Tests grün**, CI `TTS · Runner and Backend Tests #28` & `TTS · Native CPU Engine Build #11` grün; manueller Benchmark-Lauf `#180` erfolgreich: **37/37 Jobs**, RTF 2,54001, 550,071 s Audio)*
 - **Scope:** `audio/voice_samples/**`, `.github/workflows/tts-*.yml`, `docs/tts/**`.
-- **Ergebnis:** Model-Alias, BF16-Freigabe, Listening-Pack-Fixture, `[hmm]`-Probeclip, dynamische Threads & Composite/README-Auswertung umgesetzt (`34308b8`); 30/30 Tests grün.
+- **Ergebnis:** Model-Alias, BF16-Freigabe, Listening-Pack-Fixture, `[hmm]`-Probeclip, dynamische Threads & Composite/README-Auswertung umgesetzt (`34308b8`); 30/30 Tests grün. Manueller Lauf #180: 37/37 WAV-Jobs inkl. Q8_0/Q4_K_M/BF16, gewichteter RTF 2,54001; Ergebnisse/Artefakt in `docs/tts/TTS-05-BENCHMARK.md` dokumentiert.
 
 ---
 
