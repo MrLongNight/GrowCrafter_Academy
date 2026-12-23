@@ -1,230 +1,82 @@
-# MVP-Implementierungsplan (v6 – fünf ausführbare Fachstrategien)
-**Stand: 23.12.2026 · Verbindliche Chat-Erkennung, konkrete Fachstrategien und Übergaben**
-> **MVP-Ziel (Release 1.0): Ein begehbarer 2D-Adult-Comic-Life-Sim im 16:9-Querformat: MVP-Kerntracks (T1, T8, T9 aus skill_tree.json) abschließbar, ein vollständiger Indoor-Grow (Keimung bis Curing) direkt an Zelt/Pflanze inkl. Vollbild-S01_growshop und S02_seedshop (Saatgut) spielbar, hardwareabhängige Smart-Controller-Alarme, KCanG-Entsorgung in S10_entsorgung, Speichern/Laden/Offline.**
+# GrowCrafter Academy — Master-Roadmap v7 (bis Google Play Store Release 1.0)
 
-## 1. Verbindliche Architektur- & Prozessentscheidungen
-| Thema | Verbindliche Festlegung |
-| --- | --- |
-| Datenmodell (exklusiv) | Es wird ausschließlich das große Datenmodell genutzt: game_assets/runtime/data/skill_tree.json (1.1.0), game_assets/runtime/data/growshop_catalog.json (1.0.0, S01_growshop) und game_assets/runtime/data/seedshop_catalog.json (1.1.0, S02_seedshop). Die alten MVP-Altdateien (catalog.json, course_unlock_map.json, altes strains.json) sind abgelöst. |
-| MVP-Zuschnitt (v1.0) | Aktiv im MVP sind die als is_mvp_core: true markierten Kerntracks T1 (Erde & Indoor), T8 (Genetik, Samen & Stecklinge) und T9 (Ernte, Trocknung & Curing) sowie S01_growshop und S02_seedshop (nur Saatgut; die 15 Klone bleiben gemäß DMI-ADR-05 bis F1 + Legal-Review deaktiviert). Tracks T2–T7 und die 8 Seminare (SEM_01–SEM_08) bleiben im Schema vorbereitet für v1.1+. |
-| Visual- & Audio-MVP | Kanonische IDs gemäß docs/assets/SCENE_REGISTRY.md. Zuerst City-Map-Navigation und Runtime-Verdrahtung jeder Szene, für die freigegebene Assets existieren. MVP-Kernpfade bleiben S01/S02/S03/S04/S09/S10; S05–S08 werden nur soweit vorhandene Assets und Nutzerfreigaben reichen technisch erreichbar gemacht, ohne v1.1-Gameplay vorzutäuschen. Fehlende Assets liefert der Nutzer via Gemini. |
-| Game-First 2D-Spielwelt | Begehbare 16:9-Szenen mit Tap-to-Walk und einheitlicher 2D-Comic-Cartoon-Oberfläche statt Statistik-Dashboard als primärer App-Einstieg. Status-/Statistikdaten werden in passende In-Game-Geräte/Ansichten verlagert. Ein modularer C01-Charakter wird mit wiederverwendbaren, ereignisgesteuerten Animationsclips in allen Szenen eingesetzt. |
-| Ausrichtung (D-023-Präzisierung) | App startet und läuft durchgehend im 16:9-Querformat + Vollbild, außer in der schriftlichen eBook-POV (AcademyScreen-Lesemodus): nur dort wird Hochformat/Drehen erlaubt und beim Verlassen sofort wieder auf Querformat gesperrt. |
-| Hardware-abhängige Smart-Controller-Alarme | Kein Fernwissen ohne Hardware: Ohne Funksensor/Controller keine Fern-Pflanzenwerte und keine Klima-/Pflanzen-Pushs (met_t1_01/met_t1_02 nur lokal im geöffneten Zelt ablesbar). Produktabhängige Erweiterung: met_t1_03 (Temp/rH-Funk + Alarme), sem01_01/sem01_02 (+ VPD/Lüfter/Licht), met_t2_04/met_t3_02/sem01_03/sem06_03/ha_t3_02 (+ Substratfeuchte, pH/EC, Blatt-Temp, CO₂/Strom). Im In-Game-Handy („GrowLink“) wählt und konfiguriert der Spieler Kanäle, Min/Max-Schwellwerte und Ruhezeiten individuell (optionaler manueller Wecker bleibt). |
-| 2D-Adult-Comic-/Cartoon-UI überall | Einheitliches Comic-Designsystem (lib/ui/comic/) gemäß docs/assets/ASSET_SPEC.md (#3B2A20 Tusche-Outlines, harte Cel-Schatten, warmes Papier-Beige #F2D9B3/#FFF5E1, Holz #B67B4B, Grün #5FAE4B, WCAG AA) vom Hauptmenü über Age-Gate/Einstellungen bis zu Tablet, Handy, Shop und Notizbuch. |
-| Content- & Bild-Quelle | Gemini liefert sämtliche Kursinhalte, Fragenpools sowie sämtliche neuen Bild-Assets (Import via GitHub Action ASSETS · Process One Scene). Game Asset Studio / NebulaCafe ist abgekündigt; das alte Archiv `game_assets/archive/old_assets/` wurde am 23.12.2026 vollständig entfernt. |
-| Lokale Vorab-Checks | Antigravity führt dart format, flutter analyze --no-fatal-infos, flutter test --coverage, tool/check_coverage.py, tool/check.dart, Audio-SHA-256-Check und Python-Tests lokal in der VM vor jedem Push aus (D-014-Update). GitHub Actions auf main bleibt verbindlicher End- & APK-Nachweis. |
-| Git-Workflow | Weiterhin direkt auf main, kleine logische Commits nach Schema [<Chat-ID>] <Task-ID>: <kurze Beschreibung> (z. B. [GAME-04] GAME-04-A01: Save/Load-Regression). |
+**Stand:** 23.12.2026 · **Planung:** diese Datei · **Aktive Einzelaufgaben:** [`TASKS.md`](TASKS.md)
 
-## 2. Technische Basis & Schutzregeln
-Der vorhandene Projektstand ist Arbeitsgrundlage, aber kein pauschaler Fertig- oder QA-Nachweis. Jeder Fachbereich prüft vor Änderungen den aktuellen Code, vorhandene Assets, Spezifikationen und Tests im eigenen Bereich. Freigegebene C01-Referenzen und modulare Assets dürfen nicht überschrieben werden.
+> **Produktziel:** Ein liebevolles, spielbares **2D-Adult-Comic-Lernspiel** im 16:9-Querformat, das Spielspaß (echtes Life-Sim-Gefühl statt trockener App), fundiertes Grow-Wissen (DE/EN) und **faire, rein kosmetische In-App-Käufe (0 % Pay-to-Win)** verbindet — sauber vorbereitet bis zur Veröffentlichung im Google Play Store.
+>
+> **Arbeitsprinzip (Solo-Projekt, iterativ):** Details zu Steuerung, Sound-Design, Dialogen, Humor, Balance und Monetarisierung werden nicht starr am Reißbrett eingefroren, sondern über echte Spieltests auf dem Handy und späteres Beta-Feedback Schritt für Schritt verfeinert. Diese Roadmap bildet das **vollständige Gesamtbild** ab, damit kein wichtiges Thema (weder im Spiel noch für den Play Store) übersehen wird.
 
-- Direkt auf `main`, keine Pull Requests. Kleine, logisch getrennte Commits.
-- Ausschließlich die für den jeweiligen Fachbereich freigegebenen Pfade ändern.
-- Diese Plan-Datei wird ausschließlich durch die zentrale Koordination (dieser Chat) gepflegt.
-- Fehler zuerst anhand des konkreten Jobs, Steps, Logs und Artefakts diagnostizieren. Danach kleinste Korrektur und gezielter Einzeltest.
-- Keine identischen Retries, keine ungeprüften Asset-Packs und keine unbelegten Fertigmeldungen.
-- Vorhanden, importiert, getestet, integriert und vom Nutzer visuell/auditiv freigegeben sind getrennte Zustände.
+---
 
-## 3. Chat-Erkennung, IDs & Rollen
+## 1. Verbindliche Leitplanken (Architektur & Stil)
 
-### Verbindliche Erkennung beim Chatstart
-Jeder Fachchat muss **vor jeder Statusmeldung oder Ausführung** zuerst sein Gesprächsthema und den bisherigen Chatverlauf prüfen. Danach ordnet er sich genau einer Fachchat-ID zu und lädt ausschließlich den dazugehörigen Auftrag aus Abschnitt 6. Die ID kennzeichnet den Chat/Fachbereich dauerhaft; sie ist nicht bloß eine einzelne Aufgaben-ID.
+- **Datenmodell:** Ausschließlich das große Datenmodell (`skill_tree.json`, `growshop_catalog.json`, `seedshop_catalog.json`, `growshop_equipment_mapping.json`). MVP-Kerntracks: **T1** (Erde & Indoor), **T8** (Genetik/Samen, ohne Klone), **T9** (Ernte/Trocknung/Curing).
+- **Game-First & 16:9-Querformat:** Primärer Einstieg über die Spielwelt (`CityMapScreen` / begehbare Szenen). Querformat durchgehend; Hochformat nur im schriftlichen eBook-Lesemodus (`AcademyScreen`).
+- **Einheitlicher 2D-Adult-Comic-Stil:** `lib/ui/comic/` + `ASSET_SPEC.md` (`#3B2A20` Outlines, Cel-Shading, warmes Papier-Beige, WCAG AA). Alle neuen Bild-Assets & Kursinhalte liefert der Nutzer via Gemini.
+- **3D-Toon-Charakter (Standard):** `Modular3DCharacterSprite` (reiner Dart-GLB-Renderer via `CustomPainter`/`Canvas.drawVertices`, keine PlatformView, Impeller-/Test-sicher) löst das alte 2D-C01-Rig vollständig ab.
+- **Realismus-Regel:** Pflanzenstatus nur sichtbar im geöffneten Zelt — Fernwerte & Warn-Benachrichtigungen nur bei passendem Smart-Grow-Controller im Inventar (`GrowLink`).
+- **Workflow & Qualität:** Direkt auf `main` (keine PRs), Spezialisten-Tasks laufen schlank über [`TASKS.md`](TASKS.md) (1 Commit pro Task), Antigravity übernimmt Operations, QM-Prüfung (`dart format`, `flutter analyze`, `tool/check.dart`, Tests, Coverage) und VM-/Blender-Arbeiten.
 
-| Erkanntes Chat-Thema | Verbindliche Chat-ID | Zugehöriger Auftrag |
-| --- | --- | --- |
-| Character Animation, C01, Walkcycle | **CHAR-01** | Abschnitt 6 – CHAR-01 |
-| Audio Assets, Soundeffekte, SFX | **AUDIO-02** | Abschnitt 6 – AUDIO-02 |
-| World, Szenen, S08, City-Map | **WORLD-03** | Abschnitt 6 – WORLD-03 |
-| Gameplay, Integration, Save/Load, Quality/APK | **GAME-04** | Abschnitt 6 – GAME-04 |
-| TTS, Voice, Qwen3-TTS | **TTS-05** | Abschnitt 6 – TTS-05 |
+---
 
-**Erkennungsregeln:**
-- Die Zuordnung erfolgt anhand des tatsächlichen Chat-Themas und Verlaufs, nicht anhand einer vom Nutzer zu wiederholenden Auswahl.
-- Bei eindeutiger Übereinstimmung die erkannte Chat-ID zu Beginn des Reports nennen und den zugehörigen Auftrag aus Abschnitt 6 ausführen.
-- Bei widersprüchlichem oder nicht eindeutig erkennbarem Thema keine Aufgaben ausführen oder fremde Bereiche übernehmen; stattdessen nur die eine notwendige Klärungsfrage stellen.
-- Die IDs sind verbindlich und dürfen nicht mit Präfixen wie „GC-“ oder „WS“ erweitert werden.
-- Innerhalb eines Fachbereichs werden die Aufgaben über die in Abschnitt 6 aufgeführten Task-IDs unterschieden.
+## 2. Die 9 kompletten Säulen bis Play-Store-Release 1.0
 
-### Rollen & Ownership
-| Rolle | Verantwortung | Verbotener Scope |
-| --- | --- | --- |
-| Zentrale Koordination (dieser Chat) | Einzige Master-Liste pflegen, Reports prüfen, Status konsolidieren, Konflikte/Abhängigkeiten entscheiden. | Keine stillschweigende Änderung fremder Workstream-Dateien. |
-| CHAR-01 Character Animation | Modularen C01-Rig aus der Charakterauswahl als gemeinsames, wiederverwendbares System für Idle, Walk und ereignisgesteuerte Interaktions-/Gameplay-Animationen ausbauen. | Szenenrouting, Shop-/Gameplay-Logik, Audio, Plan-Datei. |
-| AUDIO-02 Audio Assets/SFX | Zuerst vollständige, priorisierte Sound-Bedarfsmatrix erstellen und mit dem Nutzer abstimmen; erst danach Beschaffung/Produktion. | Musik/Radio/Ambience/TTS ohne separaten Auftrag, Szenen, Gameplay-Trigger, Workflows. |
-| WORLD-03 World & Scenes | P1 City-Map-Navigation integrieren, P1B Statistik-Startoberfläche durch Game-First-Comic-UI ersetzen, P2 alle Szenen mit vorhandenen freigegebenen Assets verdrahten. | Shop-/Simulationslogik, Charakteranimationen, Audio, Workflows. Fehlende Assets liefert der Nutzer. |
-| GAME-04 Gameplay & Integration | Spielweite Interaktionslogik und Shop-UI/-Logik auf Basis der bestehenden Produktkataloge vorbereiten und vervollständigen; Growzelt-Ausrüstung datengetrieben nutzbar machen. | Weltkarten-/Szenenrouting, Charakter-Rig/Clips, Grafik-/Audio-Assets, Workflows, Plan-Datei. |
-| TTS-05 TTS/Voice | Eine kleine Auswahl klar unterscheidbarer, hochwertiger Stimmen mit brauchbarer Emotionssteuerung und effizientem Batch-Action-Runner liefern. | Runtime-Integration, unlimitierte Stimmen-/Clip-Produktion, ungeprüfte Modelle/Lizenzen, kostenpflichtige Generierung ohne Freigabe. |
-| Nutzer | Zugangsentscheidungen sowie Sicht-/Hörfreigaben. | — |
+| # | Säule | Stand | Schon da | Was noch offen ist / im Verlauf definiert wird |
+| --- | --- | --- | --- | --- |
+| **1** | **Core Gameplay, Simulation, Automatisierung & Click-2-Action** | ~75 % | Simulation, DMI-Shops, `InteractionController`, Smart-Monitor/GrowLink, 3-Modi-Steuerung | **Simulations-Balance** (aktuell 71 % Todesrate bei `perfect` → spielbar machen!), **Economy-Balance** (Coins, Preise, Job-Verdienst, Spieltempo), **Click-2-Action & Automatisierungs-Game-Feel** (Zeitschaltuhren, Controller-Alarme, Offline-Fortschritt, klare Rückmeldungen), **Onboarding / First-5-Minutes-Tutorial**. |
+| **2** | **Welt, Szenen & lebendige Szenen-Animationen** | ~60 % | 7/10 Szenen in Runtime (1.116 Assets: S01–S06, S08), City-Map, S01-Layout-System | **Szenen-Animationen systematisch beleben** (die 76+ Animationsgruppen über S01–S08 sinnvoll einbinden: Lüfter, DWC-Blasen, Katze, NPCs, Türen, Straßenleben, Tageszeit/Licht — aktuell v. a. in S01 weit), **fehlende MVP-Grafiken** (Pflanzenwachstum `0`, Equipment-Sheets `0/64`, Szenen `S09_job_lager` & `S10_entsorgung`), `S01`-L3-Differenz. |
+| **3** | **Charakter, Steuerung & Kleiderschrank** | ~85 % | 3D-Toon-Renderer (Phase A/C/B1), GLB-Cache, Normalen-Cel-Shading, `CharacterDesignerScreen` (36 Items, 5 Kurs-Badges, 2 IAP-Packs), 3-Modi-Steuerung + 3D-Yaw | **Steuerungs-Feinschliff am Smartphone** (Laufgeschwindigkeit, Touch-Zonen, Ziel-Indikator, Walkable-Polygone & Z-Occlusion hinter Theken/Möbeln), **Blender-Mesh-/Smooth-Weights-/Clip-Upgrade (`CHAR-BLENDER`)**, 2D-C01-Altlasten entfernen (82 Sprites, 4 `c01_*`-Dateien, 3 Workflows). Später (v1.1+): weitere Charaktere. |
+| **4** | **Sound Design, SFX, Ambience & Musik** | ~30 % | 14 Basis-QA-SFX + 180 ungeprüfte CC0-WAV-Rohkandidaten + `AUDIO_NEEDS_MATRIX.md` | **Hörfreigabe & Runtime-Promotion** (aktuell `0` SFX in Runtime!). **Fehlende spielwichtige Sounds** (die alte Matrix war zu eng!): Shop/Kasse/Münzen, Pflanzenpflege-Foley (Düngen, Ernteschere, Curing-Glas, Lichtschalter), Schritte für Innenräume (`laminate`) & Park (`gravel`), Türen/Ladenglocke/Handy-Ping/Warn-Alarm, **Dauer-Ambiences & Geräte-Loops** (Lüfter, DWC, Raum/Park) sowie **Musik/Radio-Entscheidung** + Stilfrage (natürlich vs. Comic). Technik-Fixes: `process_audio.py`-RMS-Reihenfolge, Harvest-Cues, S03/S04-Footstep-Fallback. |
+| **5** | **NPC-Dialoge & TTS-Voices** | ~25 % *(Technik 75 %, Konzept 10 %)* | Qwen3-TTS 1.7B CustomVoice CPU-Benchmark `#180` (37/37 Clips, Artifact `17700904376` bereit) | **Hörprüfung `#180`** (Stimmen, Emotionen, `[hmm]`-Probe). Danach **echtes Voice-Konzept** festlegen: Wer spricht überhaupt (Shop-NPCs, Tutorial, Warnungen, Podcasts)? DE/EN-Umfang, Sprechblasen/Untertitel-Sync, Audio-Kompression (Opus/OGG) & Auslieferung (App-Größe vs. On-Demand-Download). *(Optional für v1.0, darf Launch nicht blockieren.)* |
+| **6** | **Lerninhalte, Akademie & Prüfungen (T1, T8, T9)** | ~15 % *(Code 95 %, Inhalte ~5 %)* | `AcademyScreen`, `CourseContentLoader`, `ExamEngine`, `skill_tree.json` | **Größter MVP-Inhalts-Blocker:** DE/EN-Kurstexte (aktuell erst 1 DE-Markdown, 0 EN), Prüfungs-Fragenpools (`0` in Runtime), Einbindung geplanter eBooks/Podcasts/WeedTube-Medien, Faktencheck, klare Belohnungsverknüpfung (Coins, Shop-Unlocks, Kurs-Shirts & Badges). |
+| **7** | **Spielspaß, UX-Polish & faire Monetarisierung (IAP)** | ~25 % | 2 kosmetische `iapPack`-Vorschauen + `wardrobeEntitlementProvider` (Dev-Toggle) | **Guided First Grow / Tutorial** (damit Fremdspieler sofort Spaß haben), **Motivation & Humor** (NPC-Persönlichkeit, Ziele/Meilensteine, kleine Überraschungen), **Monetarisierungs-Feinkonzept** (attraktive, 100 % faire Cosmetic-/Supporter-Packs & Preispunkte), **Google Play Billing** (echte Käufe, Wiederherstellung, Lizenzprüfung, Testkäufe). |
+| **8** | **Technik, App-Größe, Stabilität & Playtesting** | ~65 % | 621+ Tests, 93,7 % Core-Coverage, `tool/check.dart`, CI-APK-Build | **App-Größe & Play Asset Delivery** (Budget prüfen bei 1.116+ Szenen-Assets + Audio + Medien!), **Crash-Reporting** (z. B. Firebase Crashlytics, DSGVO-konform), **Savegame-Migration & Android Backup/Restore-CI**, Performance-Test auf günstigen Android-Geräten, **echte Playtests mit Außenstehenden**, Legacy-Screens (`home_screen`/`shop_screen`) aufräumen, CI `cancel-in-progress: true`, `SEC-06` (`Pillow > 13.0.0` beobachten, nicht downgraden). |
+| **9** | **Google Play Store Release, Policy & Rechtliches** | ~15 % | Age-Gate, Legal-Notice, KCanG-Basisregeln, WCAG-AA-Tests | **Google Play Policy (Cannabis/Controlled Substances):** strikt edukativ/Simulation, kein Verkauf/Bezug, **IARC / USK 18+**, Länderfreigaben (Start z. B. DE/AT/CH/EU). **Closed-Testing-Pflicht** (privates Entwicklerkonto: **mind. 12 Opt-in-Tester × 14 Tage durchgehend**!). **Release-Build:** finale `applicationId`, Upload-Keystore + Play App Signing, **`.aab`** statt nur `.apk`, R8/ProGuard. **DSGVO/Recht:** öffentlich gehostete Datenschutzerklärung, Play Data-Safety-Formular, Impressum/Support-Mail; vor IAP-Einnahmen: Google-Payments-Händlerprofil + steuerliche/gewerbliche Klärung in DE. **Store-Auftritt:** Icon, Feature-Grafik, 16:9-Screenshots (DE/EN), Store-Texte, kurzer Gameplay-Trailer. |
 
-Die fünf Chats sind die fünf ausführenden Fachbereiche. Frühere GPT-G1–GPT-G5-Paketbeschreibungen und AGY-G6 sind keine zusätzlichen Fach-Chats und werden hier nicht als aktive Zuständigkeiten geführt.
+---
 
-## 4. Master-Liste — fünf Workstreams
-Diese Tabelle ist die einzige aktive Statusübersicht. Fach-Chats berichten an diesen Koordinations-Chat; nur dieser Chat ändert die Tabelle. Es werden keine erledigten Alt-Tasks oder historischen Fertigmeldungen gesammelt.
+## 3. Grobe Roadmap in 5 Phasen (bis Veröffentlichung)
 
-| Task-ID | Fach-Chat | Prio | Aktueller Auftrag | Status | Letzter belastbarer Stand |
-| --- | --- | --- | --- | --- | --- |
-| CHAR-01 | Character (3D-Toon) | P1 | **Phase A, C & B-Renderer fertig.** Nächster Schritt: Blender-Mesh/Smooth-Weights-Upgrade (`CHAR-BLENDER`, lokal VM) + spätere C01-Altlasten-Entfernung. | REVIEW | `Modular3DCharacterSprite` (reiner Dart-GLB-Renderer), 3-Modi-Steuerung, `CharacterDesignerScreen` (36 Items, 5 Kurs-Badges, 2 IAP-Packs), GLB-Cache, Normalen-Cel-Shading und C01-Hack-Entfernung komplett live (`95e6bab`, alle Character-Tests grün). Offen: Blender-Mesh/Weights-Upgrade (`build_modular_glb.py`) + altes 2D-C01 entfernen. |
-| AUDIO-02 | Audio Assets/SFX | P0 | **Matrix fertig (14 P0-QA-Dateien vorhanden, 0 neue P0-Dateien nötig).** Nächster Schritt: Nutzer-Hörfreigabe + Runtime-Promotion + `process_audio.py`/Harvest-Cues. | WARTET_AUF_NUTZER | Finale [`AUDIO_NEEDS_MATRIX.md`](../assets/AUDIO_NEEDS_MATRIX.md) (`5642cff`): 10 P0-Familien / 14 QA-Dateien vorhanden (0 runtime-freigegeben), 18 spätere Familien / 25 Dateien = 39 gesamt. Offen: Nutzer-Hörfreigabe + Promotion nach `runtime/audio/sfx/`, RMS-Order-Fix in `process_audio.py`, S03/S04-Footstep-Fallback & HarvestScreen-Cues. |
-| WORLD-03 | World & Scenes | P1 | **S01–S06 + S08 verdrahtet, Comic-UI vereinheitlicht.** Nächster Schritt: S01-L3-Differenz schließen + Import-Vorbereitung für S09/S10 (Assets vom Nutzer). | REVIEW | `SceneManager` unterscheidet `playable`/`transition`/`locked`/`assetsMissing`; `S08_stadtpark` (163 Assets) spielbar, `S07/S09/S10` sauber gesperrt, Comic-UI & `SCENE_RUNTIME_INVENTORY.md` fertig (`cdfb003`, 6 Testsuiten grün). Offen: `S09_job_lager`/`S10_entsorgung` (warten auf Gemini-`_OK`-Assets) + `S01`-L3-Differenz. |
-| GAME-04 | Gameplay & Integration | P0 | **Interaktions-Controller & Zelt-Slot-Regeln fertig.** Nächster P0-Schritt: **Simulations-Balance-Pass** (Todesrate 71 % → spielbar). | REVIEW | `InteractionController` (3D-Walker/`onInteraction`), `INTERACTION_MATRIX.md`, Slot-Abhängigkeitsregeln & Tests fertig (`d8e8f4e`, `4b2ece5`, QM-Fix `Future.value()` → 26/26 grün). Nächster P0-Blocker: Balance-Pass (`balance_report.md`: aktuell 71 % Todesrate bei `perfect`) + Einbindung kommender Produkt-/Pflanzen-Sheets. |
-| TTS-05 | TTS/Voice | P2 | **37/37 CPU-Benchmark-Clips erzeugt.** Nächster Schritt: Nutzer-Hörprüfung Artifact `#180` (nicht MVP-release-blockierend). | WARTET_AUF_NUTZER | 30/30 Python-Tests grün (`34308b8`); **Benchmark-Run `#180`** (`51421048855`, `778e852`) mit **37/37 Jobs erfolgreich** (gew. RTF 2,54, Vivian-Composite 14 Clips / 195 s, Artifact `17700904376` / 28 MB). Offen: Nutzer-Hörbewertung; keine v1.0-Runtime-Integration. |
+### Phase 1 — Spielbarer Kern-Loop auf dem eigenen Handy *(Fokus: sofort anspielbar & spaßig)*
+- **P0 Code:** Simulations-Balance-Pass (Todesrate 71 % → ≤ 10 %), Audio-Technik-Fixes (`process_audio.py`, Harvest-Cues, Footstep-Fallback).
+- **P0 Content/Assets (Nutzer/Gemini):** Erste spielbare Ladung Pflanzenwachstums-Sprites + Track-T1-Kursinhalte & Fragen + Hörfreigabe der 14 Basis-SFX.
+- **P0 Playtest (Nutzer):** Erstes echtes Anspielen am Smartphone → danach konkretes Nachschärfen von **Steuerung (Click-2-Action / Hybrid / Joystick)**, Laufgefühl, Lesbarkeit und Spieltempo.
 
-### MVP-Fortschritt & Prioritäten (ehrlicher Stand 23.12.2026)
-- **Gesamtstand:** Technik/Code **~85 %**, Content & Assets **~40–45 %** → **Gesamt-MVP ~65–70 %**.
-- **P0 — Echte Release-Blocker (zuerst):**
-  1. **Lerninhalte & Prüfungsfragen (Nutzer/Gemini):** Aktuell nur `1` DE-Markdown (`seeds_genetics.md`), `0` EN-Dateien, `0` Fragenpool-JSONs in `game_assets/runtime/content/` für T1/T8/T9.
-  2. **Simulations-Balance-Pass (`GAME-R2`):** Todesrate bei `perfect`-Strategie von **71 %** (`balance_report.md`) auf realistisches MVP-Niveau (`≤ 10 %`) korrigieren.
-  3. **Fehlende MVP-Visuals (Nutzer/Gemini):** Pflanzenwachstums-Sprites (`0` in Runtime), Kern-Equipment-Sheets (`0 / 64` MVP-Produkte mit `runtime_asset_id`), Szenen **`S10_entsorgung`** & **`S09_job_lager`**.
-  4. **MVP-P0-Audio freigeben (Nutzer + `AUDIO-R2`):** Die 14 vorhandenen QA-SFX anhören & nach `runtime/audio/sfx/` promoten + `process_audio.py`/Harvest-Cues/Footstep-Fallback fixen.
-- **P1 — Wichtig vor Store-Release (parallel / danach):**
-  5. **3D-Charakter Blender-Upgrade (`CHAR-BLENDER`, lokal VM):** Stilisierte Comic-Proportionen, Smooth-Weights & flüssigere Multi-Achs-Clips in `build_modular_glb.py`, danach 2D-C01-Altlasten + 3 alte C01-Workflows entfernen.
-  6. **Release-Technik:** Android Release-Signing (`build.gradle.kts`), Android Backup/Restore-CI-Lauf, `dev-build-pipeline.yml` auf `cancel-in-progress: true`, Smartphone-Playtest, Legacy-Screens (`home_screen`/`shop_screen`) aufräumen.
-- **P2 — Nachgelagert / Post-MVP:**
-  7. **TTS-05** Hörprüfung `#180`, 18 spätere SFX-Familien, `S07_balkon`, Tracks T2–T7 / Seminare, **SEC-06** (`Pillow==13.0.0`, `GHSA-rr9w-vmjp-9cg9`, `ImageMath` 0× genutzt, warten auf PyPI `> 13.0.0`, **nicht downgraden**).
+### Phase 2 — Kompletter MVP-Inhalt, lebendige Welt & Atmosphäre
+- **Szenen & Leben:** Fehlende MVP-Szenen (`S10_entsorgung`, `S09_job_lager`), Top-Equipment-Sheets im Growzelt, **systematische Szenen-Animationen** (S01–S08 lebendig machen).
+- **Sound Design (Ausbau):** Fehlende Spiel-SFX (Shop/Kasse, Düngen/Ernte/Curing, Laminat/Kies-Schritte, Türen/Alarme), Geräte-/Raum-Ambiences & Musik/Radio-Entscheidung.
+- **Inhalte:** Restliche Kerntracks **T8 & T9** (DE/EN) + Fragenpools + geplante Lernmedien.
+- **Charakter & Onboarding:** **Blender-3D-Upgrade (`CHAR-BLENDER`)** + C01-Altlasten entfernen + **First-5-Minutes-Tutorial** & Economy-Feinabgleich.
+- **TTS-Entscheidung:** Auf Basis der Hörprüfung `#180` festlegen, ob und in welchem Umfang Voices in v1.0 oder v1.1 kommen.
 
-## 5. Einheitliches Reporting für alle Fach-Chats
-Jeder Fach-Chat liefert nach einem sinnvollen Arbeitspaket einen kopierbaren Report an diesen Koordinations-Chat. Nicht täglich „weiterhin in Arbeit“ melden. Bei Statusänderung oder neuem belastbarem Ergebnis melden.
+### Phase 3 — Monetarisierung, Stabilität & Store-Vorbereitung
+- **Faire IAPs:** Cosmetic-/Supporter-Packs festlegen + **Google Play Billing** (Kauf, Restore, Testkonten) integrieren.
+- **Technik & Größe:** `.aab`-Release-Build + Upload-Keystore/Play App Signing, App-Größen-Check (ggf. Play Asset Delivery), **Crash-Reporting**, Savegame-Backup/Restore-Test, Geräte-Performance-Check.
+- **Recht & Store-Listing:** Datenschutzerklärung (URL), Impressum, Play Data-Safety, IARC/USK 18+, Cannabis-Policy-Prüfung, Store-Grafiken & Texte (DE/EN); bei IAP-Einnahmen Händlerprofil & DE-Gewerbe/Steuer klären.
 
-**Pflichtfelder jedes Reports:**
-1. Chat-ID, Task-ID und Status
-2. Commit-SHA (oder ausdrücklich „kein Commit“)
-3. Vollständige Liste geänderter Pfade
-4. Konkret umgesetzte Änderung bzw. Prüfergebnis
-5. Tests/Prüfungen: Befehl oder Workflow-Run-ID, Ergebnis und relevante Logstelle
-6. Abnahmekriterien: je Kriterium erfüllt/offen
-7. Blocker oder konkrete Nutzeraktion
-8. Nächster konkreter Schritt
+### Phase 4 — Google Play Closed Testing *(Pflicht-Gate)*
+- **Mind. 12 Tester über 14 Tage durchgehend** im Google Play Closed Track.
+- Echtes Feedback von Außenstehenden sammeln (Wo hängen neue Spieler? Macht der Loop Spaß? Welche Outfits/Features begeistern? Abstürze/Performance?) und gezielt nachpolieren.
 
-**Statuswerte:** `OFFEN`, `IN_ARBEIT`, `BLOCKIERT`, `WARTET_AUF_NUTZER`, `REVIEW`, `ABGENOMMEN`.
-- `REVIEW`: Implementierung und eigene Tests geliefert, unabhängige Prüfung oder Nutzerfreigabe offen.
-- `ABGENOMMEN`: alle Kriterien erfüllt und erforderliche Nutzerfreigabe tatsächlich erteilt. Kein Agent darf sich selbst abnehmen.
-- Ein Commit allein ist kein Testnachweis. Ein grüner Test auf einem anderen SHA zählt nicht.
-- Bei Fehlern zusätzlich Job/Step, exaktes Fehlerzitat, belegte Ursache und kleinste Korrektur nennen.
-- Die zentrale Koordination übernimmt die Reports und aktualisiert ausschließlich die passende Zeile in Abschnitt 4. Alte Statusmeldungen werden ersetzt, nicht angehängt.
+### Phase 5 — Google Play Release 1.0 & Post-Launch (v1.1+)
+- Produktions-Rollout (gestaffelt, z. B. DE/AT/CH zuerst), Crash- & Bewertungs-Monitoring.
+- **Post-Launch (v1.1+):** `S07_balkon`, Tracks T2–T7 & Seminare, wählbare Charaktere & neue Cosmetic-Packs, ggf. vollständige TTS-Vertonung & erweiterte Szenen-Events.
 
-## 6. Verbindliche Arbeitsaufträge der fünf Fach-Chats
+---
 
-### CHAR-01 — 3D-Toon-Charakter, Kleiderschrank & Steuerung (P1)
-**Ziel:** Der fehlerhafte 2D-Einzelteil-Charakter (`C01CharacterSprite`) ist im Spielbetrieb vollständig durch den reinen Dart-3D-Toon-Renderer (`Modular3DCharacterSprite` via `CustomPainter`/`Canvas.drawVertices`, Impeller-/Test-sicher, ohne PlatformView) abgelöst.
+## 4. Aktiver Arbeitsmodus (Spezialisten + Antigravity)
 
-- **Phase A (DONE):** Datenmodell (`character_wardrobe_models.dart`), `GlbCharacterModel` + `Modular3DCharacterSprite`, `modular_humanoid_v1.glb` (38 Meshes, 16 Bones, 8 Clips), 3-Modi-Steuerung (`PlayerControlMode`: `clickToActionOnly`, `hybridTap`, `floatingJoystick`) + stufenlose 3D-Yaw-Rotation in `WalkerCharacter` & `SettingsScreen`.
-- **Phase C (DONE):** Landscape-`CharacterDesignerScreen` (360°-Drehung, Animations-Chips, Zufalls-Look, 5 Kategorie-Reiter, erreichbar aus HUD & Settings), 36 Wardrobe-Items, 5 Kurs-/Skill-Badges am `chestBadge`-Slot, 2 faire `iapPack`-Sets mit Live-Anprobe & Persistenz über `characterAppearanceProvider`.
-- **Phase B1 — Renderer-Polish (DONE, `95e6bab`):** Statischer GLB-Future-Cache, 2-stufiges Cel-Shading nach transformierten Dreiecks-Normalen (`#2C221E`-Kontur), Entfernung des versteckten `Opacity(0.001, C01CharacterSprite)`-Workarounds.
-- **Phase B2 — Blender-Asset-Polish (OFFEN, P1, Antigravity lokal mit Blender 4.2.21):** `tools/character_factory/build_modular_glb.py` von einfachen Primitiven & harten Z-Band-Weights auf stilisierte 2D-Adult-Comic-Proportionen, Smooth-Bone-Weights an Gelenken und flüssigere Multi-Achs-Animationen upgraden, `modular_humanoid_v1.glb` neu bauen & validieren.
-- **Phase D — C01-Altlasten entfernen (OFFEN, P1, nach B2):** 82 alte 2D-C01-Sprites (`game_assets/runtime/sprites/characters/C01_*`, `game_assets/C01_*`), 4 alte `lib/game/c01_*.dart`-Dateien & 3 alte C01-Workflows gezielt entfernen.
+- **Planung (diese Datei):** Grobe Roadmap, Entscheidungen, Prioritäten.
+- **Umsetzung ([`TASKS.md`](TASKS.md)):** Ausschließlich die aktuell offenen, kleinen Arbeitspakete für die Spezialisten-Chats (`CHAR`, `GAME`, `WORLD`, `AUDIO`, `TTS` — jeweils 1 gesammelter Commit direkt auf `main`, keine PRs).
+- **Antigravity (Operations & QM / VM):** Schneidet Aufgaben ohne Ballast, prüft jeden Commit in der VM (`dart format`, `flutter analyze`, `tool/check.dart`, Tests, Coverage), übernimmt komplexe/VM-gebundene Aufgaben (u. a. Blender 4.2.21, Release-Technik, CI) und hilft dir bei Design- & Play-Store-Entscheidungen.
 
-**Erlaubt:** `lib/game/character/**`, `lib/ui/character/**`, `lib/game/walker_character.dart`, `tools/character_factory/**`, `game_assets/runtime/characters/**`, zugehörige Tests.
-**Verboten:** City-Map-/Szenenrouting, Shop-/Simulationslogik, Audio-Dateien/Player.
+---
 
-### AUDIO-02 — Audio Assets/SFX (P0)
-**Task-IDs: AUDIO-02-A01 (Bedarfs-Matrix), AUDIO-02-A02 (Quellen-/Runner-Benchmark), AUDIO-02-A03 (gezielte Produktion und Integration)**
+## 5. Kurzjournal — belegte Meilensteine
 
-**Ziel:** Zuerst eine vollständige, priorisierte und verständliche Übersicht aller benötigten Sounds. Danach nur die tatsächlich benötigten Sounds in der geforderten Qualität bereitstellen. Anbieter/Runner sind Mittel zum Zweck und kein Projektziel.
-
-**A01 — vollständige Sound-Bedarfs-Matrix:** Bestehendes docs/assets/AUDIO_INVENTORY.md und AUDIO_SPEC.md als Ausgangspunkt verwenden, nicht neu bei null beginnen. Inventar gegen alle vorhandenen Szenen, Hotspots, UI-Aktionen, Shop-Käufe, Growroom-Aktionen, Bewegungsflächen, Geräte- und Gameplay-Events abgleichen. Pro Eintrag festhalten: Sound-ID, Szene, Auslöser, Kategorie, Priorität (MVP-P0 / später), gewünschte Dauer, Variantenanzahl, Stil-/Qualitätsziel, Status (vorhanden/QA/freigegeben/fehlt), bestehende Datei und vorgesehene Produktionsmethode. Bereits vorhandene 14 QA-Datensätze (10 projekt-eigene Synthese-SFX + 4 Footsteps) korrekt einordnen; keine Duplikate produzieren. Laminat/Kies und sonstige vorgemerkte Oberflächen als später/bedingt markieren, solange die zugehörigen Szenen/Trigger nicht aktiv sind. Das Ergebnis muss für den Nutzer als kompakte Gesamtübersicht prüfbar sein.
-
-**A02 — Quellen-/Runner-Benchmark erst nach A01:** Bisherige Fehlversuche kategorisieren: Qualität unzureichend, kein direkter Download, Runner nicht nutzbar, zu kleine Auswahl, Lizenz unklar. Keine Quelle wird empfohlen, bevor ein echter Beispieldownload, Dateiformat, Lizenz und Qualität verifiziert sind. Ein Anbieter ist nur geeignet, wenn die benötigten Dateien tatsächlich heruntergeladen und automatisiert reproduzierbar bezogen werden können. Externe Anbieter sind optional; die vorhandene deterministische Eigenproduktion bleibt belastbarer Fallback. Kein blindes Durchprobieren von Plattformen oder Packs.
-
-**A03 — gezielte Produktion:** Erst nach Nutzerfreigabe der Bedarfs-Matrix die P0-Sounds erstellen/beschaffen. Zuerst je Soundfamilie ein repräsentativer Kandidat, Nutzer-Hörvergleich, danach Varianten für freigegebene Familien. Technische Vorgaben aus AUDIO_SPEC.md beibehalten: mono, 44,1 kHz, OGG/Vorbis, deterministische WAV-Quelle, RMS-Ziel -22 dBFS, Peak-Ceiling -3 dBFS, Hash-/Provenienzregister. QA ist nicht Runtime-Freigabe; keine _OK-Promotion ohne Nutzer-Hörfreigabe.
-
-**Erlaubt:** docs/assets/AUDIO_INVENTORY.md, docs/assets/AUDIO_SPEC.md, Audio-Generatoren, SFX-Assets, Audio-Tests, Provenienz-/Lizenzregister.
-
-**Verboten:** Musik/Radio/Ambience/TTS, Szenen-/Gameplay-Code, neue Soundtrigger, ungeprüfte Anbieterdownloads und Massengenerierung vor Freigabe der Matrix.
-
-**Abnahme:** Vollständige Matrix mit bestehenden/fehlenden Sounds und P0/später-Priorität; alle bisherigen Provider-/Runner-Fehler transparent dokumentiert; erst danach verifizierter Produktionsweg; Hörproben pro freigegebener Soundfamilie; technische QA und Nutzer-Hörfreigabe getrennt ausgewiesen.
-
-**Report:** Matrix, Bestandszahlen, konkrete fehlende Sounds, Quellen-/Runner-Nachweise, echte Downloadtests, Hörproben-Artefakt und offene Nutzerentscheidungen.
-
-### WORLD-03 — World & Scenes (P0)
-**Task-IDs: WORLD-03-A01 (City-Map-Steuerung), WORLD-03-A02 (Game-First-Comic-Startoberfläche), WORLD-03-A03 (Szenen-Runtime-Verdrahtung)**
-
-**Ziel:** Die Stadtkarte wird zum funktionierenden Navigationszentrum. Alle Szenen, für die bereits freigegebene Assets vorhanden sind, werden aus dem Spiel heraus erreichbar und korrekt dargestellt. Die Statistik-/Dashboard-Startoberfläche wird durch den einheitlichen 2D-Comic-Cartoon-Spielstil ersetzt.
-
-**A01 — P1 City-Map-Steuerung (höchste Priorität):** Auf vorhandenem CityMapScreen, CITY_MAP_NAVIGATION_SPEC.md, dem importierten Karten-Artwork und den 15 technischen Import-Assets aufbauen. Fehlende Hotspot-Kalibrierung anhand des tatsächlich freigegebenen Masterbilds abschließen. Alle Ziele verwenden ausschließlich kanonische IDs aus SCENE_REGISTRY.md; keine neuen IDs. Hotspots mit mindestens 48 dp, korrekten Touchflächen, lokalisierten Labels, aktueller Spielerposition, Schloss-/Freischaltzuständen und Rückkehr zur vorherigen Szene/Route umsetzen. Shopziele verwenden vorhandene Shop-Routen. Die Karte darf keine Freischaltung erfinden. S04 bleibt über Wohnung/S03 erreichbar, nicht als separates Gebäude. SceneManager und App-Routing so erweitern, dass alle kanonischen Ziele sauber unterschieden werden: spielbar, nur erreichbar/Übergang, gesperrt oder Assets fehlen. City-Map zuerst auf Smartphone und Tablet prüfen.
-
-**A02 — P1B Statistik-UI ersetzen:** HomeScreen ist aktuell noch ein klassisches Statistik-/Material-Dashboard. Den primären App-Einstieg auf die Game-First-Welt mit 16:9-WorldStage und einheitlicher Comic-Cartoon-UI umstellen. Vorhandene Spielwerte bleiben verfügbar, werden aber in passende In-Game-Elemente (HUD, GrowLink, Journal, Tablet/Notizbuch) verlagert; keine Informations-/Funktionalitätsverluste. Vorhandene Komponenten unter lib/ui/comic/ und Stilvorgaben aus ASSET_SPEC.md nutzen. Age-Gate, Settings, Shop-Screens und weitere bestehende UI-Elemente auf visuelle Inkonsistenzen prüfen; keine komplette Neuentwicklung bereits passender Screens.
-
-**A03 — P2 Szenen-Runtime-Verdrahtung:** Inventar aller kanonischen Szenenordner und Runtime-Manifeste erstellen. Jede Szene mit vorhandenen, freigegebenen und technisch passenden Assets wird an den WorldStage-/SceneManager-Vertrag angebunden. Aktueller belastbarer Bestand: S01–S04 sind freigegeben und besitzen Runtime-Bestände; S08 hat 163 ausdrücklich freigegebene _OK-Quelldateien, aber noch keinen Runtime-Sync; S10 ist laut Asset-Tracker offen. Andere Ordner dürfen nicht als Asset-Bestand gewertet werden, nur weil ein Verzeichnis existiert. Für S08 Runtime-Sync/Manifest/QA nach den vorhandenen Freigaberegeln durchführen, ohne Anchor-/Keying-Warnungen zu löschen oder Lizenzstatus zu fingieren. Für Szenen ohne Assets stabile, gesperrte/Coming-soon-Ziele ohne Fake-Hintergrund bereitstellen. Keine neuen Szene-Assets generieren: fehlende Assets liefert der Nutzer via Gemini.
-
-**Erlaubt:** lib/ui/game/city_map_screen.dart, lib/ui/game/world_stage_screen.dart, lib/ui/home/home_screen.dart, lib/app/my_app.dart (nur Start-/Navigationsrouting), lib/game/scene_manager.dart, lib/game/world_scene_stages.dart, City-Map-/Szenen-Manifeste und Runtime-Sync.
-
-**Verboten:** Shop-/Economy-/Grow-Simulationslogik, Charakteranimation, Audio, Workflows, neue Bildgenerierung und Plan-Datei.
-
-**Abnahme:** City-Map öffnet aus dem Spiel und führt zu jedem verfügbaren Ziel korrekt; Rückkehr erhält vorherigen Kontext; gesperrte/nicht vorhandene Ziele zeigen korrekten Zustand; primärer App-Start ist Game-First und 16:9; vorhandene freigegebene Szenen sind ohne Platzhalter erreichbar; fehlende Assets bleiben sauber gesperrt; Smartphone-/Tablet-Sichtprüfung und Tests.
-
-**Report:** Map-Hotspot-Liste mit Szenen-IDs/Koordinaten/Status, Szene-Inventar mit Runtime-Pfaden, Start-Routing, geänderte Pfade, Tests und Screenshots/Video für Sichtprüfung.
-
-### GAME-04 — Gameplay & Integration (P0)
-**Task-IDs: GAME-04-A01 (Interaktionssystem), GAME-04-A02 (Growshop-/Seedshop-Logik und UI), GAME-04-A03 (Growzelt-Equipment-Mapping), GAME-04-A04 (MVP-Interaktions-/Integrations-QA)**
-
-**Ziel:** Alle spielrelevanten UI- und Weltinteraktionen so vorbereiten, dass neue Produktdaten und Asset-Sheets ohne Architekturumbau eingebunden werden können. Keine Wartehaltung auf spätere Produktbilder: Datenmodell, UI, Kauf-/Inventar-/Equip-Logik und Asset-Verträge werden vorher fertiggestellt.
-
-**Source of Truth:** game_assets/runtime/data/growshop_catalog.json und seedshop_catalog.json sowie docs/product/GROWSHOP_PRODUKTE.md und docs/product/SEEDSHOP_PRODUKTE.md. Produkt-IDs, Preise, Kategorien, Marken, Unlocks und technische Eigenschaften werden nicht dupliziert oder unabhängig hardcodiert. Neue Produkt-Sheets des Nutzers werden über stabile Produkt-IDs/Mapping eingebunden. Der bestehende ProductCatalog, DmiGrowshopScreen, GrowshopService, SeedshopScreen und SeedshopService sind zuerst zu prüfen und zu vervollständigen, nicht blind neu zu bauen.
-
-**A01 — Interaktionssystem:** Alle aktuellen MVP-Hotspots und UI-Aktionen inventarisieren (Tap, Walk-to-target, Aktion nach Ankunft, Objekt öffnen/schließen, kaufen, ausrüsten, benutzen, Grow-/Pflanzenaktion, Dialog/Feedback). Einheitlichen Interaktionsvertrag mit stabiler Action-ID, Ziel-/Objekt-ID, Voraussetzungen, Ergebnis, Save-Änderung, Audio-Event und Character-Animation-Event definieren. Tap-to-Walk muss Aktionen erst nach Erreichen des Hotspots ausführen; Abbruch, Doppel-Tap, Screenwechsel und gesperrte Aktionen sauber behandeln. Keine Animationen selbst implementieren: CHAR-01 liefert playAction(actionId, context); GAME-04 triggert nur diese API. AUDIO-02-Cue-IDs werden über einen stabilen Eventvertrag angesprochen.
-
-**A02 — Shop-Logik und UI:** Bestehende Growshop-/Seedshop-Screens und Services gegen die Source-of-Truth-Kataloge prüfen. Generische Kategorie-/Produktliste, Filter, Detailansicht, Preis, Unlock-/Sperrgrund, Kauf, Fehlerfeedback, Inventar und Save/Load vervollständigen. Seedshop bleibt im MVP auf Saatgut begrenzt; 15 Klonangebote bleiben gesperrt. Kein Produkt wird kaufbar, nur weil es im Katalog steht: Unlock- und KCanG-Regeln gelten. UI im Comic-Designsystem und 16:9-Kontext ausrichten; Konflikte mit WORLD-03-Start-/Routing-Dateien vermeiden.
-
-**A03 — Growzelt-Equipment-Mapping:** Einen datengetriebenen Vertrag productId → equipmentSlot/useCase → runtimeAssetId für tatsächlich im MVP verwendete Geräte/Produkte erstellen. Praktische Verwendung im Zelt muss sichtbar werden (z. B. Zelt, Beleuchtung, Abluft/Filter, Töpfe, Substrat, Mess-/Controllergeräte, Post-Harvest-Ausrüstung), und Änderungen müssen aus dem tatsächlich ausgerüsteten Inventar/GameState abgeleitet werden. Produkte ohne sichtbare Zelt-Repräsentation bleiben als Inventar-/Verbrauchsartikel korrekt nutzbar; keine Fake-3D-/Bilddarstellung. Fehlende Produkt-Sheets werden bis zur Gemini-Lieferung über klar erkennbare neutrale Platzhalter/Asset-Slots behandelt, nicht durch erfundene Einzelbilder. Beim Eintreffen der Sheets nur Mapping/Manifest ergänzen, nicht die Shop-Logik umbauen.
-
-**A04 — Integrations-QA:** Tests für Katalogvalidierung, Produkt-ID-Stabilität, Unlocks, Kauf/Coins, Inventar, Equip/Unequip, Save/Load, Zelt-Visualisierung, Seedshop-KCanG-Sperren und Tap-to-Walk-Aktionsreihenfolge ergänzen. Gemeinsame Schnittstellen mit CHAR-01 (Animation-Action-IDs), AUDIO-02 (Sound-Cue-IDs) und WORLD-03 (SceneId/Hotspot) dokumentieren. Quality/APK auf identischem SHA erst nach Integration.
-
-**Erlaubt:** lib/core/economy/**, lib/ui/shop/**, lib/ui/game/grow_room_screen.dart, lib/game/** ausschließlich Interaktions-/Equipment-Verträge und Tests; keine Änderung an WORLD-03-Routing-Dateien oder CHAR-01-Rendererdateien.
-
-**Verboten:** Szenen-/City-Map-Routing, Character-Rig/Animationsrenderer, Asset-Bilddateien, Audio-Dateien/Player, Workflows, Plan-Datei. Fehlende Lieferungen werden als konkrete Blocker/Pfade gemeldet.
-
-**Abnahme:** Interaktionsmatrix mit stabilen IDs; vorhandene Shops funktionieren datengetrieben aus den Source-of-Truth-Katalogen; Shop-/Interaktions-UI ist im Comic-Stil; Kauf/Equip/Save ist korrekt; Equipment wird anhand Produkt-ID im Growzelt sichtbar oder als definierter nicht-visueller Inventarartikel geführt; neue Sheets können ohne Logikänderung ergänzt werden; Regressionstests bestanden.
-
-**Report:** Interaktionsmatrix, Katalog-/Mappingstatus, Produkt-IDs mit Equipment-Slots, Testnachweise, Schnittstellen zu CHAR/AUDIO/WORLD, Commit-SHA und Blocker.
-
-### TTS-05 — TTS/Voice (P1, isoliert, nicht release-blockierend)
-**Task-IDs: TTS-05-A01 (Backend/STEER- & Inline-Tag-Verifikation), TTS-05-A02 (8-Achsen-CPU-Benchmark & Composite), TTS-05-A03 (Manual-Workflow, Metriken & Hochrechnung)**
-
-**Ziel:** Qualität (Emotionserkennbarkeit, Natürlichkeit, Stimmkonsistenz) und Quantität (RTF, Talker-ms/Frame, Audiodauer, Hochrechnung für N = 50/100/250/500 Clips) von `Qwen3-TTS 1.7B CustomVoice` auf `ubuntu-latest` (CPU-only) über 8 isolierte Achsen belastbar messen.
-
-**Backend & harte Prompt-Regeln:**
-- `Serveurperso/qwentts.cpp` (C++/GGML, CPU-only, `--device CPU`, persistenter `tts-server`, Threadzahl per Hardware-Erkennung).
-- **Text immer Deutsch**, **`--instruct` immer Englisch** (deutsche Instructs trennen Emotionen nicht).
-- **Primärer Emotionskanal:** `--emotion <name>` (STEER); `--instruct` nur sekundär. *(Aktueller Befund im gepinnten `qwentts.cpp`: kein natives STEER/`--rate`/`--volume`/`--steer-weight` und kein Inline-Tag-Parser — transparent im Manifest ausweisen bzw. neueren Upstream-Build prüfen, nichts vortäuschen.)*
-- **Inline-Tags** (`[hmm]`, `[pause:500ms]`, `[sigh]`, `[huff]`) vorab per Dry-run testen, ob erkannt oder als Literaltext gesprochen; nicht mit starken Emotionen stapeln.
-
-**8 isolierte Benchmark-Achsen (37 Jobs, Basis-Texte: `text_growshop_beratung`, `text_seedshop_beratung`, `text_warnmeldung`):**
-1. **Quantisierung:** `Q8_0`, `Q4_K_M`, optional `BF16`/`F16` nur bei `include_reference_quant=true` (Codec = Talker; `vivian`, `joy`, temp `0.9`).
-2. **Stimmen (DE):** `vivian`, `ryan`, `aiden`, `dylan` (`Q8_0`, neutral, temp `0.9`).
-3. **Emotionen (Baseline ohne Instruct):** `neutral`, `joy`, `anger`, `fear`, `sadness`, `surprise` mit thematisch passendem Text (`vivian`, `Q8_0`).
-4. **Instruct-Overrides auf `anger`:** Baseline, `strong`, `very-strong`, `multidimensional` (Tempo + Lautstärke + Negativbedingung).
-5. **Sampling-Temperatur:** `0.7`, `0.9`, `1.1` (`top_k 50`, `repetition_penalty 1.05`).
-6. **Prosodie-Overrides auf `sadness`:** Baseline, `--rate 0.85`, `--volume 0.9`, Kombination, + `--steer-weight 12`.
-7. **Textlänge:** Kurz (~1 Satz), Mittel (~3 Sätze), Lang (~6 Sätze).
-8. **Natürliche Sprache & Disfluencies:** `8a` Baseline, `8b [hmm]`, `8c [pause:500ms]`, `8d [sigh]` (`sadness`), `8e [huff]` (`anger`), `8f` ausgeschriebenes „Ähm“, `8g` `repetition_penalty`-Sweep (`1.0`, `1.05`, `1.10`).
-
-**Composite, Output & CI-Schutz:**
-- Feste Reihenfolge pro Stimme (`neutral → joy → anger → fear → sadness → surprise → anger+strong → anger+very-strong → anger+multidimensional → 8b → 8c → 8d → 8e → 8f`) mit 300 ms Stille → `output/composite/{voice}_all_variants.wav` + `manifest_composite.json`.
-- Einzelclips unter `output/benchmark/{quant}/{voice}/{achse}/{variant_id}.wav`; `manifest.json` inkl. Wall-Clock, Audiodauer, RTF, Talker-ms/Frame, Zeichenanzahl, Sampling-Parameter, Seed, Inline-Tags, Hochrechnungsformel (`RTF × Audiodauer × N_Clips`) + Tabelle (N = 50/100/250/500) + Ergebnis-README.
-- Echter Lauf ausschließlich manuell per `workflow_dispatch` mit `confirm_generation` (default `false`) und `include_reference_quant` (default `false`), Cache & Resume aktiv. CI führt nur Syntax-, Unit- und Dry-run-Tests aus.
-
-**Erlaubt:** `audio/voice_samples/**`, `.github/workflows/tts-*.yml`, `docs/tts/**`.
-**Verboten:** Runtime-Integration in v1.0, Änderungen an App-Code oder allgemeinen Asset-/DEV-Workflows.
-
-## 7. Trennung Planung vs. Umsetzung (Keep it simple)
-- **Planung:** Diese Datei (`MVP-Implementierungsplan.md`).
-- **Umsetzung & Status:** ausschließlich [`TASKS.md`](TASKS.md) (nur aktive Spezialisten-Tasks, kein Bürokratie-Overhead).
-- **Ablauf:**
-  1. **Antigravity (Operations & QM):** Schreibt knappe Aufgaben pro Spezialist in [`TASKS.md`](TASKS.md).
-  2. **Spezialisten-Chats (ChatGPT & Claude per GitHub-Plugin):** Arbeiten direkt auf `main` (keine PRs, **genau 1 gesammelter Commit pro Task**) und setzen im selben Commit ihren Status in [`TASKS.md`](TASKS.md) auf `DONE` + 1–2 Zeilen Ergebnis.
-  3. **Antigravity (Review & VM-Arbeit):** Prüft Commits in der VM (Analyzer, `tool/check.dart`, Tests, CI), stellt die nächste Runde Tasks in [`TASKS.md`](TASKS.md) ein und erledigt VM-/Blender-/Komplex-Tasks direkt.
-
-## 8. Koordinationsjournal — belegte Änderungen
-
-| Datum | Bereich | Änderung | Nachweis |
+| Datum | Bereich | Meilenstein | Nachweis |
 | --- | --- | --- | --- |
-| 19.12.2026 | WORLD-03 / S01_growshop / l3_occlusion | Neu eingestelltes Terminal-Bezel-WebP nach dem vorhandenen Benennungsschema vereinheitlicht: `file_00000000fd108210a61401e8b0352190.webp` → `terminal_display_bezel_02_trans_OK.webp`. Die vorhandene Datei `terminal_display_bezel_trans_OK.webp` bleibt unverändert bestehen. | Commit `433e6bbdc9e6a63adce1eabe2d0a331bc0e342fa`; Zielpfad im Repository geprüft. |
-| 21.12.2026 | WORLD-03 / S01_growshop / datengetriebenes Layout | Layout-JSON als Flutter-Asset registriert und um Atlas-Spalten ergänzt; null-sicherer `SceneLayoutConfig`-Parser/Loader mit Runtime-Registry-Auflösung und Fallback ergänzt; Stage/Foreground um optionale Layout-Konfiguration, Besuchs-Seed, DWC-/Tent-FX-Kopplung, Moving-Tracks, FX-Blending und vorbereitete Spieler-Y-Counter-Occlusion erweitert; DMI erzeugt einen Seed pro Szenenbesuch. Runtime-Testbestand auf 300 (L3 16) präzisiert; zehnter Layout-/Variationstest ergänzt. Keine neuen Packages. | Commits `b3c5cbf049106b3bca6e1a8b33d4e99ecae56817`, `2ad52dd1f7e852f0ff3a00835009f65231914727`, `fb80cf82e023c3eaff9a85f05c87c665523df6f9`, `636e94d7f3b4eac20139860ce8796c1f7bec18e6`. GitHub Actions: Formatierung und `flutter analyze --no-fatal-infos` auf `636e94d` erfolgreich; Quality-Run `50850522634` (Flutter-Tests) beim Dokumentations-Commit noch aktiv. Android-Release-Build `50850381066` auf `fb80cf8` erfolgreich, APK-Artefakt `growcrafter-academy-android-apk` hochgeladen. |
-| 23.12.2026 | Koordination / QA / Hygiene / Blender | Alle 51 fehlgeschlagenen Flutter-Tests, das 10-Min-Timeout in `growshop_scene_stage_test.dart` (jetzt 4 s), der 40-px-Topf-Overflow in `dmi_growshop_screen.dart` und der `projection_cuts`-Bug in `tool/assets/slice_c01_character_rig.py` behoben (`205e4e9`). 6 eindeutig obsolete Dateien (~33 MB) entfernt (`f25ce2a`). Alle **85 vorbestehenden `tool/check.dart`-Guardrail-Verstöße** behoben (2× `S01/l3_occlusion` kleingeschrieben, 6× `S06` `traffic_light_states_*` → `street_signal_states_*`, `manifest.json`, 7× Identifier `420`/`Delivery`/`Traffic`/`sell_outlined`, 70× `// l10n-ignore:`). Blender 4.2.21 LTS lokal eingerichtet (`3,35 s`, Validator OK). | Commit `205e4e9` (`flutter test --coverage`: 621/621 grün, Core 4597/4908 = 93,7 %, `flutter analyze --no-fatal-infos` Exit 0, `tool/assets`: 361/361 OK) + Guardrail-Fix-Commit (`dart run tool/check.dart`: **0 Verstöße**). `DEV · Build Pipeline` FIFO-Warteschlange auf `main`. TTS-05 separat rot in Run `51260350244` (`03ee8b7`). |
-| 23.12.2026 | Koordination / CI | `DEV · Build Pipeline #117` auf `79127ac` fehlerfrei (Quality, Asset-/World-Tests, Android-APK). Externe Arbeitspakete P1–P4 (CHAR-01, GAME-04, WORLD-03, AUDIO-02) für Claude/ChatGPT in `EXTERNAL_AGENT_PROMPTS.md` definiert. | Run `51264636047`. |
-| 23.12.2026 | Koordination / Hygiene / SEC-06 | `game_assets/_inbox_unmapped/` & `_transfer_logs/` entfernt; lose Docs nach `docs/quality/{a11y,balance_report}.md` und `docs/implementation/M3-simulation-status.md` verschoben (`tool/sim_balance.dart`, `dev-qa-simulation-balance.yml`, `docs/README.md` & interne Links aktualisiert). Dependabot #2 geprüft: `Pillow==13.0.0` (`GHSA-rr9w-vmjp-9cg9` / `CVE-2026-137940`, medium, `ImageMath` ungenutzt, noch kein PyPI-Release > `13.0.0`); Wartungsprompt **P5** in `EXTERNAL_AGENT_PROMPTS.md` ergänzt. | `gh api /advisories/GHSA-rr9w-vmjp-9cg9`; Commit `a36d7b3`. |
-| 23.12.2026 | Koordination / Hygiene / CHAR-01 | `game_assets/archive/old_assets/` (260 MB, 416 Dateien) gelöscht und lokalen `stash@{0}` verworfen. Workflow-Benennungen vereinheitlicht (`audio-import-cc0-sfx.yml`, `audio-import-sonniss-gdc.yml`, `ASSETS · Build 3D Characters`, `AUDIO · SFX QA Listening Review Mix`). 3D-Phase A & C vollständig als bereits umgesetzt auf `main` verifiziert. | Commit `1f7fd88`. |
-| 23.12.2026 | Koordination / Prozess | Planung (`MVP-Implementierungsplan.md`) und Umsetzung (`docs/implementation/TASKS.md`) strikt getrennt; schlankes Spezialisten-Board für direkte Plugin-Commits (1 Commit/Task) für `CHAR`, `GAME`, `WORLD`, `AUDIO` eingerichtet. | Commit `ac8770a`. |
-| 23.12.2026 | TTS-05 / Planung | `TTS-05` in Plan & `TASKS.md` auf den 8-Achsen-CPU-Benchmark (`Qwen3-TTS 1.7B CustomVoice`, `Serveurperso/qwentts.cpp`, inkl. Achse 8 Disfluencies & Composite) aktualisiert. Ist-Stand geprüft: 37 Jobs & Manual-Workflow liegen vor; 3 Unit-Tests (`test_qwen_customvoice_benchmark.py`, `test_tts_listening_packs.py`) rot als erster Fix-Task eingetragen. | Commit `8257c55`. |
-| 23.12.2026 | Koordination / QM / Runde 1→2 | Alle 5 Runde-1-Spezialisten (`CHAR` `95e6bab`, `GAME` `d8e8f4e`/`4b2ece5`, `WORLD` `cdfb003`, `AUDIO` `5642cff`, `TTS` `34308b8`/`778e852` + Benchmark #180 37/37 grün) lokal geprüft. Letzten Timer-Bug in `grow_room_screen.dart:92` (`Future.value()`) und `dart format` (265 Dateien) bereinigt; `CHAR-01` im Plan auf realen 3D-Stand aktualisiert; ehrlichen MVP-Status (~65–70 %) + priorisierte Runde-2-Tasks (`GAME-R2` Balance-Pass, `AUDIO-R2` Technik-Fixes, `WORLD-R2` Missing-Assets-Spec) in `TASKS.md` eingestellt. | `dart format` Exit 0, `flutter analyze --no-fatal-infos` 0 Errors/Warnings, `dart run tool/check.dart` Exit 0, `grow_room`/`interaction`/`tent` 26/26 grün; siehe Folgecommit. |
+| 21.12.2026 | WORLD / S01 | Datengetriebenes S01-Growshop-Layout & erste grüne Android-APK | `636e94d`, Run `50850381066` |
+| 23.12.2026 | QA / CI / Hygiene | 51 Flutter-Tests + S01-Timeout + 85 Guardrail-Verstöße behoben; `DEV · Build Pipeline #117` grün; `old_assets` (260 MB) & Altlasten bereinigt; Blender 4.2.21 lokal eingerichtet | `205e4e9`, `79127ac`, `1f7fd88`, Run `51264636047` |
+| 23.12.2026 | Runde 1 (alle 5 Spezialisten) | `CHAR` (3D-Cache, Normalen-Cel-Shading, C01-Hack raus), `GAME` (`InteractionController` 3D, Slot-Regeln), `WORLD` (S08 spielbar, Comic-UI), `AUDIO` (`AUDIO_NEEDS_MATRIX.md`), `TTS` (30/30 Tests, CPU-Benchmark `#180` 37/37 Clips erfolgreich) + QM-Wrap-up | `95e6bab`, `4b2ece5`, `cdfb003`, `5642cff`, `778e852`, `9b8b0fb`, Run `51421048855` |
+| 23.12.2026 | Roadmap v7 | Plan komplett entschlackt und zur ganzheitlichen 9-Säulen- & 5-Phasen-Roadmap bis Google Play Store Release 1.0 (inkl. Game-Feel, Szenen-Animationen, vollem Sound-Design, TTS-Konzept, fairem IAP, Play-Store-Policy & Closed Testing) erweitert | siehe Commit |
