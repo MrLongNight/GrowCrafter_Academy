@@ -1,5 +1,6 @@
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/comic/comic_palette.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,7 +29,7 @@ class _LegalNoticeScreenState extends State<LegalNoticeScreen> {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(16),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 720),
@@ -60,6 +61,12 @@ class _LegalNoticeScreenState extends State<LegalNoticeScreen> {
                         final locale =
                             selectedLocale ?? Localizations.localeOf(context);
                         return DropdownButton<Locale>(
+                          key: const Key('legal-notice-language'),
+                          isExpanded: true,
+                          underline: Container(
+                            height: ComicPalette.outlineWidth,
+                            color: ComicPalette.ink,
+                          ),
                           value: locale.languageCode == 'en'
                               ? const Locale('en')
                               : const Locale('de'),
@@ -111,6 +118,14 @@ class _LegalNoticeScreenState extends State<LegalNoticeScreen> {
                           setState(() => _understood = value ?? false),
                       contentPadding: EdgeInsets.zero,
                       controlAffinity: ListTileControlAffinity.leading,
+                      minVerticalPadding: 12,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        side: const BorderSide(
+                          color: ComicPalette.ink,
+                          width: 1.5,
+                        ),
+                      ),
                       title: Text(
                         AppLocalizations.of(context)!
                             .legal_notice_i_have_read_and_understood,
@@ -119,6 +134,19 @@ class _LegalNoticeScreenState extends State<LegalNoticeScreen> {
                     const SizedBox(height: 12),
                     FilledButton(
                       key: const Key('legal-notice-continue'),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(
+                          ComicPalette.minimumTouchSize,
+                        ),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          side: const BorderSide(
+                            color: ComicPalette.ink,
+                            width: ComicPalette.outlineWidth,
+                          ),
+                        ),
+                      ),
                       onPressed: _understood ? widget.onAccept : null,
                       child: Text(
                         AppLocalizations.of(context)!.legal_notice_continue,

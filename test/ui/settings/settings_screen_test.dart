@@ -483,4 +483,48 @@ void main() {
     examsEnabled.dispose();
     timeFactor.dispose();
   });
+
+
+  testWidgets(
+    'comic settings layout fits phone and tablet viewports',
+    (tester) async {
+      for (final size in [const Size(360, 800), const Size(1280, 720)]) {
+        await tester.binding.setSurfaceSize(size);
+        final locale = ValueNotifier<Locale?>(const Locale('de'));
+        final examsEnabled = ValueNotifier(true);
+        final timeFactor = ValueNotifier(SpeedFactor.x1);
+  
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: const Locale('de'),
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: SettingsScreen(
+              selectedLocale: locale,
+              onLocaleChanged: (_) {},
+              examsEnabled: examsEnabled,
+              onExamsEnabledChanged: (_) {},
+              timeFactor: timeFactor,
+              onTimeFactorChanged: (_) {},
+              onDeleteSave: () async {},
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+  
+        expect(
+          find.byKey(const Key('settings-content-constraints')),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+        locale.dispose();
+        examsEnabled.dispose();
+        timeFactor.dispose();
+      }
+      await tester.binding.setSurfaceSize(null);
+    },
+  );
 }

@@ -67,6 +67,7 @@ class WorldSceneStages extends StatelessWidget {
     required this.hourOfDay,
     this.isRaining = false,
     required this.labels,
+    this.sceneStatuses = const {},
     super.key,
   });
 
@@ -85,8 +86,17 @@ class WorldSceneStages extends StatelessWidget {
   /// Localized scene labels.
   final WorldSceneLabels labels;
 
+  /// Optional runtime-status overrides for scenes with dynamic availability.
+  final Map<SceneId, SceneRuntimeStatus> sceneStatuses;
+
   @override
   Widget build(BuildContext context) {
+    final status =
+        sceneStatuses[scene] ?? SceneManager.defaultStatusFor(scene);
+    if (status == SceneRuntimeStatus.locked ||
+        status == SceneRuntimeStatus.assetsMissing) {
+      return const SizedBox.shrink(key: Key('world-stage-unavailable'));
+    }
     final sceneId = scene.folderName;
     final base =
         registry.findSceneFile(sceneId, 'cleanplate_full.webp') ??

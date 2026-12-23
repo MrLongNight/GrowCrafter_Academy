@@ -5,6 +5,7 @@ import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart'
     show PlayerControlMode;
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/comic/comic_palette.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
 import 'package:growcrafter_academy/ui/settings/backup_dialog.dart';
 import 'package:material_ui/material_ui.dart';
@@ -243,7 +244,7 @@ class SettingsScreen extends StatelessWidget {
                           () => onLocaleChanged(const Locale('en')),
                         ),
                         if (onPlayerControlModeChanged != null) ...[
-                          const Divider(),
+                          const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
                           ListTile(
                             title: Text(
                               locale?.languageCode == 'en'
@@ -252,6 +253,10 @@ class SettingsScreen extends StatelessWidget {
                             ),
                             trailing: DropdownButton<PlayerControlMode>(
                               key: const Key('settings-player-control-mode'),
+                              underline: Container(
+                                height: ComicPalette.outlineWidth,
+                                color: ComicPalette.ink,
+                              ),
                               value: playerControlMode,
                               onChanged: (value) {
                                 if (value != null) {
@@ -288,7 +293,7 @@ class SettingsScreen extends StatelessWidget {
                           ),
                         ],
                         if (onThemePreferenceChanged != null) ...[
-                          const Divider(),
+                          const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
                           ListTile(
                             title: Text(
                               locale?.languageCode == 'en'
@@ -297,6 +302,10 @@ class SettingsScreen extends StatelessWidget {
                             ),
                             trailing: DropdownButton<AppThemePreference>(
                               key: const Key('settings-theme-preference'),
+                              underline: Container(
+                                height: ComicPalette.outlineWidth,
+                                color: ComicPalette.ink,
+                              ),
                               value: themePreference,
                               onChanged: (value) {
                                 if (value != null) {
@@ -331,7 +340,7 @@ class SettingsScreen extends StatelessWidget {
                           ),
                         ],
                         if (onOpenCharacterDesigner != null) ...[
-                          const Divider(),
+                          const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
                           ListTile(
                             key: const Key('settings-open-character-designer'),
                             leading: const Icon(Icons.checkroom_outlined),
@@ -344,13 +353,17 @@ class SettingsScreen extends StatelessWidget {
                             onTap: onOpenCharacterDesigner,
                           ),
                         ],
-                        const Divider(),
+                        const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
                         ValueListenableBuilder<SpeedFactor>(
                           valueListenable: timeFactor,
                           builder: (context, factor, _) => ListTile(
                             title: Text(l10n.settings_screen_time_factor_label),
                             trailing: DropdownButton<SpeedFactor>(
                               key: const Key('settings-time-factor'),
+                              underline: Container(
+                                height: ComicPalette.outlineWidth,
+                                color: ComicPalette.ink,
+                              ),
                               value: factor,
                               items: [
                                 DropdownMenuItem(
@@ -372,14 +385,14 @@ class SettingsScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const Divider(),
+                        const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
                         ListTile(
                           key: const Key('settings-legal-status'),
                           title: Text(l10n.settings_screen_legal_status),
                           subtitle: const Text(legalStatusDate),
                           onTap: () => _showLegalDialog(context, l10n),
                         ),
-                        const Divider(),
+                        const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
                         Padding(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
@@ -387,6 +400,18 @@ class SettingsScreen extends StatelessWidget {
                           ),
                           child: Card(
                             key: const Key('settings-backup-card'),
+                            margin: EdgeInsets.zero,
+                            elevation: 0,
+                            clipBehavior: Clip.antiAlias,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                ComicPalette.panelRadius,
+                              ),
+                              side: const BorderSide(
+                                color: ComicPalette.ink,
+                                width: ComicPalette.outlineWidth,
+                              ),
+                            ),
                             child: ListTile(
                               key: const Key('settings-backup-open'),
                               leading: const Icon(Icons.backup_outlined),
@@ -410,7 +435,7 @@ class SettingsScreen extends StatelessWidget {
                           ),
                         ),
                         if (onExportLogs != null) ...[
-                          const Divider(),
+                          const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
                           ListTile(
                             key: const Key('settings-export-logs'),
                             leading: const Icon(Icons.description_outlined),
@@ -427,7 +452,7 @@ class SettingsScreen extends StatelessWidget {
                             onTap: () => _handleExportLogs(context),
                           ),
                         ],
-                        const Divider(),
+                        const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
                         ListTile(
                           key: const Key('settings-delete-save'),
                           title: Text(l10n.settings_screen_delete_save),
@@ -435,7 +460,7 @@ class SettingsScreen extends StatelessWidget {
                           textColor: Theme.of(context).colorScheme.error,
                           onTap: () => _confirmDeleteSave(context, l10n),
                         ),
-                        const Divider(),
+                        const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
                         ValueListenableBuilder<bool>(
                           valueListenable: examsEnabled,
                           builder: (context, isEnabled, _) => ListTile(
@@ -521,7 +546,7 @@ class SettingsScreen extends StatelessWidget {
                               ],
                             ),
                           ),
-                        const Divider(),
+                        const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
                         ListTile(
                           key: const Key('settings-app-version'),
                           title: Text(
@@ -531,7 +556,7 @@ class SettingsScreen extends StatelessWidget {
                           trailing: Text(appVersion),
                         ),
                         if (debugMenuEnabled && onOpenDebugMenu != null) ...[
-                          const Divider(),
+                          const Divider(color: ComicPalette.ink, thickness: 1.2, height: 20),
                           ListTile(
                             key: const Key('settings-debug-menu'),
                             leading: const Icon(Icons.bug_report_outlined),
@@ -583,6 +608,11 @@ class SettingsScreen extends StatelessWidget {
   Widget _localeTile(String title, bool selected, VoidCallback onTap) =>
       ListTile(
         title: Text(title),
+        minVerticalPadding: 12,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: ComicPalette.ink, width: 1.2),
+        ),
         selected: selected,
         trailing: selected
             ? const ExcludeSemantics(child: Icon(Icons.check))

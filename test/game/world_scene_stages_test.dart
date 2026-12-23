@@ -190,4 +190,74 @@ void main() {
     expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+
+  testWidgets(
+    'locked and missing scenes never render a fake background',
+    (tester) async {
+      const labels = WorldSceneLabels(
+        livingRoom: 'Home',
+        jobWarehouse: 'Warehouse',
+        disposalStation: 'Disposal',
+        assetFallback: 'Artwork pending',
+        tablet: 'Tablet',
+        notebook: 'Notebook',
+        bedroomDoor: 'Bedroom',
+        apartmentDoor: 'Street',
+        startShift: 'Start shift',
+        disposeSurplus: 'Dispose surplus',
+      );
+  
+      for (final scene in [
+        SceneId.s07Balkon,
+        SceneId.s09JobLager,
+        SceneId.s10Entsorgung,
+      ]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: SizedBox(
+              width: 960,
+              height: 540,
+              child: WorldSceneStages(
+                registry: AssetRegistry.empty,
+                scene: scene,
+                hourOfDay: 12,
+                labels: labels,
+              ),
+            ),
+          ),
+        );
+        expect(find.byKey(const Key('world-stage-unavailable')), findsOneWidget);
+        expect(
+          find.byKey(Key('world-stage-artwork-pending-${scene.folderName}')),
+          findsNothing,
+        );
+        expect(tester.takeException(), isNull);
+      }
+  
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SizedBox(
+            width: 960,
+            height: 540,
+            child: WorldSceneStages(
+              registry: AssetRegistry.empty,
+              scene: SceneId.s08Stadtpark,
+              hourOfDay: 12,
+              labels: labels,
+              sceneStatuses: const {
+                SceneId.s08Stadtpark: SceneRuntimeStatus.assetsMissing,
+              },
+            ),
+          ),
+        ),
+      );
+      expect(find.byKey(const Key('world-stage-unavailable')), findsOneWidget);
+      expect(
+        find.byKey(const Key('world-stage-artwork-pending-S08_stadtpark')),
+        findsNothing,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

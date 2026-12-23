@@ -43,6 +43,21 @@ enum SceneId {
   final String folderName;
 }
 
+/// Runtime availability of a canonical world scene.
+enum SceneRuntimeStatus {
+  /// Scene has approved runtime artwork and can be entered normally.
+  playable,
+
+  /// Scene is a short cutaway used only during travel.
+  transition,
+
+  /// Scene is intentionally unavailable until its gameplay is unlocked.
+  locked,
+
+  /// Scene is expected but has no approved runtime artwork.
+  assetsMissing,
+}
+
 /// Canonical z-order shared by all 1920×1080 scenes.
 const List<String> canonicalSceneLayers = <String>[
   'l0_behind',
@@ -114,8 +129,39 @@ enum SceneDayPeriod {
 /// Tracks the active world scene and resolves its time-of-day appearance.
 final class SceneManager {
   /// Creates a scene manager starting in the living-room hub.
-  SceneManager({SceneId initialScene = SceneId.s03Wohnzimmer})
-    : _activeScene = initialScene;
+  SceneManager({
+    SceneId initialScene = SceneId.s03Wohnzimmer,
+    Map<SceneId, SceneRuntimeStatus> sceneStatuses = const {},
+  }) : _activeScene = initialScene,
+       _sceneStatuses = {...defaultSceneStatuses, ...sceneStatuses};
+
+  /// Default runtime availability derived from the approved scene inventory.
+  static const Map<SceneId, SceneRuntimeStatus> defaultSceneStatuses = {
+    SceneId.s01Growshop: SceneRuntimeStatus.playable,
+    SceneId.s02Seedshop: SceneRuntimeStatus.playable,
+    SceneId.s03Wohnzimmer: SceneRuntimeStatus.playable,
+    SceneId.s04SchlafzimmerGrowzelt: SceneRuntimeStatus.playable,
+    SceneId.s05Stadtstrasse01: SceneRuntimeStatus.transition,
+    SceneId.s06Stadtstrasse02: SceneRuntimeStatus.transition,
+    SceneId.s07Balkon: SceneRuntimeStatus.locked,
+    SceneId.s08Stadtpark: SceneRuntimeStatus.playable,
+    SceneId.s09JobLager: SceneRuntimeStatus.locked,
+    SceneId.s10Entsorgung: SceneRuntimeStatus.locked,
+  };
+
+  final Map<SceneId, SceneRuntimeStatus> _sceneStatuses;
+
+  /// Returns the configured default status for [scene].
+  static SceneRuntimeStatus defaultStatusFor(SceneId scene) =>
+      defaultSceneStatuses[scene] ?? SceneRuntimeStatus.assetsMissing;
+
+  /// Current runtime availability of [scene].
+  SceneRuntimeStatus statusFor(SceneId scene) =>
+      _sceneStatuses[scene] ?? SceneRuntimeStatus.assetsMissing;
+
+  /// Whether [scene] can be entered as a normal destination.
+  bool canEnter(SceneId scene) =>
+      statusFor(scene) == SceneRuntimeStatus.playable;
 
   SceneId _activeScene;
 
@@ -124,7 +170,12 @@ final class SceneManager {
 
   /// Switches to [target] and returns true when the scene changes.
   bool transitionTo(SceneId target) {
-    if (_activeScene == target) return false;
+    final status = statusFor(target);
+    if (status == SceneRuntimeStatus.locked ||
+        status == SceneRuntimeStatus.assetsMissing ||
+        _activeScene == target) {
+      return false;
+    }
     _activeScene = target;
     return true;
   }

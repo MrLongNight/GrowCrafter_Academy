@@ -66,6 +66,12 @@ void main() {
       findsOneWidget,
     );
     expect(
+      tester
+          .getSize(find.byKey(const Key('city-map-destination-s08Stadtpark')))
+          .height,
+      greaterThanOrEqualTo(48),
+    );
+    expect(
       find.byKey(const Key('city-map-destination-s09JobLager')),
       findsOneWidget,
     );
@@ -267,4 +273,69 @@ void main() {
     expect(backed, isTrue);
     expect(tester.takeException(), isNull);
   });
+
+
+  testWidgets(
+    'default scene status keeps S08 playable and pending scenes locked',
+    (tester) async {
+      final selected = <SceneId>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          home: CityMapScreen(
+            sceneLabels: const {
+              SceneId.s07Balkon: 'Balcony',
+              SceneId.s08Stadtpark: 'City park',
+              SceneId.s09JobLager: 'Warehouse',
+              SceneId.s10Entsorgung: 'Disposal',
+            },
+            currentScene: SceneId.s03Wohnzimmer,
+            title: 'City map',
+            onSelect: selected.add,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+  
+      for (final scene in [
+        SceneId.s07Balkon,
+        SceneId.s09JobLager,
+        SceneId.s10Entsorgung,
+      ]) {
+        await tester.tap(find.byKey(Key('city-map-destination-${scene.name}')));
+      }
+      await tester.tap(
+        find.byKey(const Key('city-map-destination-s08Stadtpark')),
+      );
+  
+      expect(selected, [SceneId.s08Stadtpark]);
+      expect(tester.takeException(), isNull);
+    },
+  );
+  
+  testWidgets(
+    'an assets-missing override disables an otherwise playable scene',
+    (tester) async {
+      SceneId? selected;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: CityMapScreen(
+            sceneLabels: const {SceneId.s08Stadtpark: 'City park'},
+            sceneStatuses: const {
+              SceneId.s08Stadtpark: SceneRuntimeStatus.assetsMissing,
+            },
+            currentScene: SceneId.s03Wohnzimmer,
+            title: 'City map',
+            onSelect: (scene) => selected = scene,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+  
+      await tester.tap(
+        find.byKey(const Key('city-map-destination-s08Stadtpark')),
+      );
+      expect(selected, isNull);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

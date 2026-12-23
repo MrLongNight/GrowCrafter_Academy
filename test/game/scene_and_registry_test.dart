@@ -68,6 +68,13 @@ void main() {
         registry.entriesForScene('S04_schlafzimmer_growzelt'),
         hasLength(89),
       );
+      expect(registry.entriesForScene('S08_stadtpark'), hasLength(163));
+      final parkCleanplate = registry.findSceneFile(
+        'S08_stadtpark',
+        'cleanplate_full.webp',
+      );
+      expect(parkCleanplate, isNotNull);
+      expect(parkCleanplate!.isApproved, isTrue);
     });
 
     test('bundles every approved scene asset and the city map artwork', () async {
@@ -157,6 +164,34 @@ void main() {
       expect(SceneManager.dayPeriodForHour(19), SceneDayPeriod.evening);
       expect(SceneManager.dayPeriodForHour(23), SceneDayPeriod.night);
       expect(SceneManager.dayPeriodForHour(3), SceneDayPeriod.night);
+    });
+
+    test('exposes scene availability and prevents unavailable navigation', () {
+      final manager = SceneManager();
+
+      expect(
+        manager.statusFor(SceneId.s08Stadtpark),
+        SceneRuntimeStatus.playable,
+      );
+      expect(manager.canEnter(SceneId.s08Stadtpark), isTrue);
+      expect(
+        manager.statusFor(SceneId.s05Stadtstrasse01),
+        SceneRuntimeStatus.transition,
+      );
+      expect(manager.statusFor(SceneId.s07Balkon), SceneRuntimeStatus.locked);
+      expect(manager.statusFor(SceneId.s09JobLager), SceneRuntimeStatus.locked);
+      expect(manager.statusFor(SceneId.s10Entsorgung), SceneRuntimeStatus.locked);
+      expect(manager.transitionTo(SceneId.s07Balkon), isFalse);
+      expect(manager.transitionTo(SceneId.s08Stadtpark), isTrue);
+      expect(manager.activeScene, SceneId.s08Stadtpark);
+
+      final missing = SceneManager(
+        sceneStatuses: const {
+          SceneId.s08Stadtpark: SceneRuntimeStatus.assetsMissing,
+        },
+      );
+      expect(missing.canEnter(SceneId.s08Stadtpark), isFalse);
+      expect(missing.transitionTo(SceneId.s08Stadtpark), isFalse);
     });
   });
 

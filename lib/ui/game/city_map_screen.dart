@@ -13,6 +13,7 @@ final class CityMapScreen extends StatelessWidget {
     required this.title,
     required this.onSelect,
     this.disabledReasons = const {},
+    this.sceneStatuses = const {},
     this.backLabel = '',
     this.onBack,
     this.academyLabel,
@@ -34,6 +35,7 @@ final class CityMapScreen extends StatelessWidget {
 
   final Map<SceneId, String> sceneLabels;
   final Map<SceneId, String> disabledReasons;
+  final Map<SceneId, SceneRuntimeStatus> sceneStatuses;
   final SceneId currentScene;
   final String title;
   final String backLabel;
@@ -296,8 +298,13 @@ final class CityMapScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final label = sceneLabels[scene] ?? scene.folderName;
-    final enabled = disabledReason == null;
-    final semanticLabel = enabled ? label : '$label. $disabledReason';
+    final status =
+        sceneStatuses[scene] ?? SceneManager.defaultStatusFor(scene);
+    final enabled =
+        disabledReason == null && status == SceneRuntimeStatus.playable;
+    final semanticLabel = enabled || disabledReason == null
+        ? label
+        : '$label. $disabledReason';
     final selected =
         enabled &&
         (currentScene == scene ||
@@ -338,9 +345,9 @@ final class CityMapScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(18),
               child: ConstrainedBox(
                 constraints: BoxConstraints(
-                  minWidth: enabled ? 58 : 34,
-                  minHeight: enabled ? 36 : 34,
-                  maxWidth: enabled ? 122 : 36,
+                  minWidth: enabled ? 58 : 48,
+                  minHeight: 48,
+                  maxWidth: enabled ? 150 : 48,
                 ),
                 child: Padding(
                   padding: EdgeInsets.symmetric(

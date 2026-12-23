@@ -35,14 +35,15 @@
 ---
 
 ## WORLD — S08-Verdrahtung & Comic-UI (ChatGPT)
-- **Status:** `OPEN`
+- **Status:** `DONE`
 - **Scope:** `lib/game/scene_manager.dart`, `lib/game/world_scene_stages.dart`, `lib/ui/game/city_map_screen.dart`, `lib/ui/settings/settings_screen.dart`, `lib/ui/onboarding/age_gate_screen.dart`, `lib/ui/onboarding/legal_notice_screen.dart`, `docs/world/SCENE_RUNTIME_INVENTORY.md`, zugehörige Tests unter `test/`. *(Nicht anfassen: `character_selection_screen.dart`, `home_screen.dart`, `shop_screen.dart` — letztere werden noch von `academy_shell_screen.dart`/`widget_test.dart` genutzt!)*
 - **Aufgabe:**
   1. `SceneManager` (`lib/game/scene_manager.dart`) um expliziten Szenen-Status je `SceneId` erweitern (`playable | transition | locked | assetsMissing`): `S08_stadtpark` (163 Runtime-Assets) sauber als erreichbar/spielbar verdrahten; `S07_balkon`, `S09_job_lager`, `S10_entsorgung` (ohne `_OK`) sauber gesperrt ohne Fake-Hintergrund.
   2. Kompaktes Inventar `docs/world/SCENE_RUNTIME_INVENTORY.md` direkt aus `game_assets/runtime/scenes/` + `manifest.json` erzeugen.
   3. Verbleibende Material-Default-Elemente in `age_gate_screen.dart`, `legal_notice_screen.dart` und `settings_screen.dart` an `lib/ui/comic/` angleichen (Touch-Targets ≥ 48 dp, 360×800 & 1280×720 ohne Overflow).
   4. Tests für Szenen-Status, S08-Routing und Layout-Overflow ergänzen.
-- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+- **Ergebnis:** SceneManager und City Map unterscheiden spielbare, Transition-, gesperrte und fehlende Szenen; S08 ist spielbar, S07/S09/S10 bleiben ohne Fake-Hintergrund gesperrt.
+  Comic-UI und Touch-Ziele wurden vereinheitlicht; Layout- und Routing-Regressionstests sowie das Runtime-Inventar wurden ergänzt (Flutter-Tests hier nicht ausführbar).
 
 ---
 

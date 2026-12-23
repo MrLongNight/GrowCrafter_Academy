@@ -1,4 +1,5 @@
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/comic/comic_palette.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,6 +48,19 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
                       ),
                       const SizedBox(height: 24),
                       OutlinedButton(
+                        key: const Key('age-decline-back'),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(
+                            ComicPalette.minimumTouchSize,
+                          ),
+                          side: const BorderSide(
+                            color: ComicPalette.ink,
+                            width: ComicPalette.outlineWidth,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
                         onPressed: () => setState(() => _declined = false),
                         child: Text(
                           AppLocalizations.of(context)!.age_gate_back,
@@ -95,6 +109,19 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
                     const SizedBox(height: 28),
                     FilledButton(
                       key: const Key('age-confirm-18'),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(
+                          ComicPalette.minimumTouchSize,
+                        ),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          side: const BorderSide(
+                            color: ComicPalette.ink,
+                            width: ComicPalette.outlineWidth,
+                          ),
+                        ),
+                      ),
                       onPressed: widget.onConfirm,
                       child: Text(
                         AppLocalizations.of(context)!.age_gate_i_am_at_least_18,
@@ -103,6 +130,14 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
                     const SizedBox(height: 8),
                     TextButton(
                       key: const Key('age-decline'),
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size.fromHeight(
+                          ComicPalette.minimumTouchSize,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
                       onPressed: () => setState(() => _declined = true),
                       child: Text(
                         AppLocalizations.of(context)!.age_gate_no_i_am_under_18,
