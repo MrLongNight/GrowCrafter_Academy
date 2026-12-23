@@ -52,6 +52,7 @@ void main() {
         'musicVolume': GameSettings.defaultMusicVolume,
         'sfxVolume': GameSettings.defaultSfxVolume,
         'remindersEnabled': false,
+        'themePreference': 'system',
       };
       json['time'] = <String, Object?>{
         'permanentFactor': 'x1',

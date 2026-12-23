@@ -118,10 +118,12 @@ void main() {
 
   Future<void> openTentZone(WidgetTester tester, String zone) async {
     await tester.tap(find.byKey(const Key('tent-open')));
-    // GrowRoomScreen's Flame GameWidget ticks continuously.
-    await tester.pump(const Duration(milliseconds: 300));
+    // Advance past TentInteriorStage's 550ms walk-up animation.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 650));
     await tester.tap(find.byKey(Key('tent-zone-$zone')));
-    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
   }
 
   testWidgets('exposes local climate readings after opening the sensor panel', (
@@ -533,7 +535,8 @@ void main() {
     expect(cues, contains(AudioCue.tentZipClose));
     // The lamp zone is only available after reopening the tent.
     await tester.tap(find.byKey(const Key('tent-open')));
-    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 650));
     await tester.tap(find.byKey(const Key('tent-zone-lamp')));
     await tester.pump(const Duration(milliseconds: 300));
     final fanBtn = find.byKey(const Key('grow-save-fan-exhaust_fan'));

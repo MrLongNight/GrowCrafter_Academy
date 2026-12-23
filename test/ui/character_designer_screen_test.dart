@@ -1,11 +1,35 @@
 // dart format off
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
 import 'package:growcrafter_academy/ui/character/character_designer_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
+Future<void> _waitForDesigner(WidgetTester tester) async {
+  for (var attempt = 0; attempt < 160; attempt++) {
+    await tester.pump(const Duration(milliseconds: 50));
+    if (find.byKey(const Key('wardrobe-character-stage')).evaluate().isNotEmpty) {
+      break;
+    }
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+  }
+  await tester.pump(const Duration(milliseconds: 200));
+}
+
 void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await rootBundle.loadString(
+      'game_assets/runtime/data/character_wardrobe_catalog.json',
+    );
+    await rootBundle.load(
+      'game_assets/runtime/characters/modular_humanoid_v1.glb',
+    );
+  });
+
   testWidgets('switches wardrobe categories and body type', (tester) async {
     tester.view.physicalSize = const Size(1280, 720);
     tester.view.devicePixelRatio = 1;
@@ -17,7 +41,7 @@ void main() {
         home: CharacterDesignerScreen(onSaved: (value) => saved = value),
       ),
     ));
-    await tester.pumpAndSettle();
+    await _waitForDesigner(tester);
     expect(find.text('Charakter-Designer & Kleiderschrank'), findsOneWidget);
     for (final action in [
       'idle',
@@ -57,10 +81,23 @@ void main() {
         home: CharacterDesignerScreen(onSaved: (value) => saved = value),
       ),
     ));
+    await _waitForDesigner(tester);
+    final category4 = find.byKey(const Key('wardrobe-category-4'));
+    await tester.ensureVisible(category4);
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('wardrobe-category-4')));
+    await tester.tap(category4);
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('wardrobe-badge-badge_seedling_starter')));
+    final badge = find.byKey(const Key('wardrobe-badge-badge_seedling_starter'));
+    final listScrollable = find.descendant(
+      of: find.byType(ListView),
+      matching: find.byType(Scrollable),
+    );
+    await tester.scrollUntilVisible(
+      badge,
+      200,
+      scrollable: listScrollable,
+    );
+    await tester.tap(badge);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(Key('wardrobe-color-accent-${0xFF4F9D69}')));
     await tester.pumpAndSettle();
@@ -79,7 +116,7 @@ void main() {
     await tester.pumpWidget(const ProviderScope(
       child: MaterialApp(home: CharacterDesignerScreen()),
     ));
-    await tester.pumpAndSettle();
+    await _waitForDesigner(tester);
     final pack = find.byKey(const Key('wardrobe-pack-pack_urban_hydro_lab'));
     await tester.ensureVisible(pack);
     await tester.tap(pack);
@@ -101,7 +138,7 @@ void main() {
         home: CharacterDesignerScreen(onSaved: (value) => saved = value),
       ),
     ));
-    await tester.pumpAndSettle();
+    await _waitForDesigner(tester);
     await tester.tap(find.byKey(const Key('wardrobe-category-2')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('wardrobe-item-top_tshirt')));

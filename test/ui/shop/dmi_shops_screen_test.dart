@@ -32,6 +32,9 @@ void main() {
     await rootBundle.loadString(
       'game_assets/runtime/data/seedshop_strain_mapping.json',
     );
+    await rootBundle.loadString(
+      'game_assets/scenes/S01_growshop/S01_growshop_layout.json',
+    );
   });
 
   GameState buildFundedState({
@@ -70,13 +73,23 @@ void main() {
         ),
       );
 
-  Future<void> pumpAfterAssets(WidgetTester tester) async {
+  Future<void> pumpUntilFound(WidgetTester tester, Finder finder) async {
+    for (var attempt = 0; attempt < 250; attempt++) {
+      await tester.pump(const Duration(milliseconds: 20));
+      if (finder.evaluate().isNotEmpty) {
+        await tester.pump(const Duration(milliseconds: 350));
+        return;
+      }
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+    }
+    await tester.pump(const Duration(milliseconds: 350));
+  }
+
+  Future<void> pumpAfterAssets(WidgetTester tester, Finder readyFinder) async {
     await tester.pump();
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 100)),
-    );
-    await tester.pump();
-    await tester.pumpAndSettle();
+    await pumpUntilFound(tester, readyFinder);
   }
 
   testWidgets('DmiGrowshopScreen enforces unlocks, buys and equips items', (
@@ -105,7 +118,7 @@ void main() {
         ),
       ),
     );
-    await pumpAfterAssets(tester);
+    await pumpAfterAssets(tester, find.byKey(const Key('s01-growshop-stage')));
 
     // S01_growshop visual stage renders inside the Growshop screen.
     expect(find.byKey(const Key('s01-growshop-stage')), findsOneWidget);
@@ -121,11 +134,9 @@ void main() {
     expect(seedshopOpened, isTrue);
 
     await tester.tap(
-      find.byKey(
-        const ValueKey<String>('walker-hotspot-s01-hotspot-terminal'),
-      ),
+      find.byKey(const ValueKey<String>('walker-hotspot-s01-hotspot-terminal')),
     );
-    await tester.pumpAndSettle();
+    await pumpUntilFound(tester, find.text('GROW EQUIPMENT'));
     expect(find.text('GROW EQUIPMENT'), findsOneWidget);
 
     // Product cards open catalogue-backed details inside the terminal display.
@@ -162,6 +173,12 @@ void main() {
     );
 
     await tester.tap(find.byKey(const Key('dmi-terminal-close')));
+    await tester.pumpAndSettle();
+
+    // Dismiss purchase SnackBar so it does not cover the bottom-right HUD tab.
+    ScaffoldMessenger.of(
+      tester.element(find.byKey(const Key('dmi-shop-inventory-tab'))),
+    ).clearSnackBars();
     await tester.pumpAndSettle();
 
     // Switch to Inventory tab and equip the purchased tent.
@@ -213,7 +230,10 @@ void main() {
           ),
         ),
       );
-      await pumpAfterAssets(tester);
+      await pumpAfterAssets(
+        tester,
+        find.byKey(const Key('s01-growshop-stage')),
+      );
 
       expect(find.byKey(const Key('s01-l3-ordering-terminal')), findsOneWidget);
       expect(find.byType(DraggableScrollableSheet), findsNothing);
@@ -222,7 +242,7 @@ void main() {
           const ValueKey<String>('walker-hotspot-s01-hotspot-terminal'),
         ),
       );
-      await tester.pumpAndSettle();
+      await pumpUntilFound(tester, find.text('GROW EQUIPMENT'));
 
       expect(interactions, contains('shop.open_terminal'));
       expect(find.text('GROW EQUIPMENT'), findsOneWidget);
@@ -260,14 +280,12 @@ void main() {
         ),
       ),
     );
-    await pumpAfterAssets(tester);
+    await pumpAfterAssets(tester, find.byKey(const Key('s01-growshop-stage')));
 
     await tester.tap(
-      find.byKey(
-        const ValueKey<String>('walker-hotspot-s01-hotspot-terminal'),
-      ),
+      find.byKey(const ValueKey<String>('walker-hotspot-s01-hotspot-terminal')),
     );
-    await tester.pumpAndSettle();
+    await pumpUntilFound(tester, find.text('GROW EQUIPMENT'));
 
     final buySoil = find.byKey(const Key('dmi-growshop-buy-soil_t1_01'));
     await tester.scrollUntilVisible(
@@ -279,6 +297,10 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const Key('dmi-terminal-close')));
+    await tester.pumpAndSettle();
+    ScaffoldMessenger.of(
+      tester.element(find.byKey(const Key('dmi-shop-inventory-tab'))),
+    ).clearSnackBars();
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('dmi-shop-inventory-tab')));
     await tester.pumpAndSettle();
@@ -335,7 +357,7 @@ void main() {
         ),
       ),
     );
-    await pumpAfterAssets(tester);
+    await pumpAfterAssets(tester, find.byKey(const Key('s02-seedshop-stage')));
 
     expect(find.byKey(const Key('s02-seedshop-stage')), findsOneWidget);
 

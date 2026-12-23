@@ -175,16 +175,29 @@ void main() {
             body: Center(
               child: SizedBox(
                 width: 640,
-                child: GrowshopSceneStage(
-                  registry: registry,
-                  hourOfDay: 14,
-                  animate: false,
-                  catalogueLabel: 'Counter',
-                  tentsLabel: 'Tents',
-                  seedshopLabel: 'Seedshop',
-                  onTapCatalogue: () => counterTapped = true,
-                  onTapTents: () => tentsTapped = true,
-                  onTapSeedshop: () => seedshopTapped = true,
+                height: 360,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    GrowshopSceneStage(
+                      registry: registry,
+                      hourOfDay: 14,
+                      animate: false,
+                      catalogueLabel: 'Counter',
+                      tentsLabel: 'Tents',
+                      seedshopLabel: 'Seedshop',
+                      onTapCatalogue: () => counterTapped = true,
+                      onTapTents: () => tentsTapped = true,
+                      onTapSeedshop: () => seedshopTapped = true,
+                    ),
+                    IgnorePointer(
+                      child: GrowshopSceneForeground(
+                        registry: registry,
+                        hourOfDay: 14,
+                        animate: false,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -196,14 +209,17 @@ void main() {
       expect(find.byKey(const Key('s01-growshop-stage')), findsOneWidget);
       expect(find.byKey(const Key('s01-l0-sky')), findsOneWidget);
       expect(find.byKey(const Key('s01-l1-cleanplate')), findsOneWidget);
-      expect(find.byKey(const Key('s01-l2-tent')), findsOneWidget);
-      expect(find.byKey(const Key('s01-l2-shopkeeper')), findsOneWidget);
-      expect(find.byKey(const Key('s01-l4-ceiling')), findsOneWidget);
-      expect(find.byKey(const Key('s01-l4-sunbeams')), findsOneWidget);
+      expect(find.byKey(const Key('s01-l2-tent-demo')), findsOneWidget);
+      expect(find.byKey(const Key('s01-l2-shopkeeper-body')), findsOneWidget);
+      expect(find.byKey(const Key('s01-l4-ceiling-light')), findsOneWidget);
+      expect(
+        find.byKey(const Key('s01-l4-window-weather-light')),
+        findsOneWidget,
+      );
       expect(find.byKey(const Key('s01-growshop-fallback')), findsNothing);
 
       await tester.tap(find.byKey(const Key('s01-hotspot-tents')));
-      await tester.tap(find.byKey(const Key('s01-hotspot-counter')));
+      await tester.tap(find.byKey(const Key('s01-hotspot-terminal')));
       await tester.tap(find.byKey(const Key('s01-hotspot-seedshop')));
       await tester.pump();
 

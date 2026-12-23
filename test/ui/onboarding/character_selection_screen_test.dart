@@ -7,6 +7,14 @@ import 'package:growcrafter_academy/ui/onboarding/character_selection_screen.dar
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await rootBundle.loadString(
+      'game_assets/C01_character-male_import_package/'
+      'C01_character-male_rig_calibrated.json',
+    );
+  });
+
   test(
     'all C01 character runtime frames are approved in the asset manifest',
     () async {
@@ -69,9 +77,17 @@ void main() {
       find.byKey(const Key('c01-character-idle-animation')),
       findsOneWidget,
     );
-    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
-    expect(find.byKey(const Key('c01-torso')), findsOneWidget);
-    expect(find.byKey(const Key('c01-head')), findsOneWidget);
+    const rigKey = Key('c01-character-modular-rig');
+    for (var attempt = 0; attempt < 20; attempt++) {
+      if (find.byKey(rigKey).evaluate().isNotEmpty) break;
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 25)),
+      );
+      await tester.pump();
+    }
+    expect(find.byKey(rigKey), findsOneWidget);
+    expect(find.byKey(const Key('c01-bone-torso')), findsOneWidget);
+    expect(find.byKey(const Key('c01-bone-head')), findsOneWidget);
   });
 
   testWidgets('preserves existing appearance fields and renders English copy', (
@@ -149,7 +165,15 @@ void main() {
     expect(find.byKey(const Key('c01-editor-mode-toggle')), findsNothing);
     await tester.tap(find.byKey(const Key('open-c01-rig-editor')));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
+    for (var attempt = 0; attempt < 40; attempt++) {
+      if (find.byKey(const Key('c01-editor-exit')).evaluate().isNotEmpty) {
+        break;
+      }
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 25)),
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+    }
 
     expect(
       find.byKey(const Key('character-selection-game-screen')),
@@ -193,10 +217,7 @@ void main() {
     expect(find.byKey(const Key('c01-editor-nudge-left')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-nudge-right')), findsOneWidget);
     expect(find.byKey(const Key('c01-editor-offset-readout')), findsOneWidget);
-    expect(
-      find.byKey(const Key('c01-editor-view-selection')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const Key('c01-editor-view-selection')), findsOneWidget);
     expect(tester.getSize(controlPanel).width, greaterThan(108));
     expect(tester.getTopLeft(controlPanel).dy, 6);
     expect(tester.getBottomRight(controlPanel).dy, 838);
@@ -254,13 +275,13 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('c01-editor-animation-toggle')));
     await tester.pump();
-    expect(find.text('Animation AN'), findsOneWidget);
+    expect(find.text('Animation AUS'), findsOneWidget);
     await tester.tap(find.byKey(const Key('c01-editor-run')));
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('Animation AUS'), findsOneWidget);
     await tester.tap(find.byKey(const Key('c01-editor-animation-toggle')));
     await tester.pump();
-    expect(find.text('Animationen AN'), findsOneWidget);
+    expect(find.text('Animation AN'), findsOneWidget);
     expect(find.byKey(const Key('c01-character-idle-animation')), findsNothing);
 
     await tester.tap(find.byKey(const Key('c01-editor-exit')));

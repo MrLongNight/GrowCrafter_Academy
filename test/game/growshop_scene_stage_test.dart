@@ -9,8 +9,17 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  late final AssetRegistry cachedRegistry;
+  late final scene_layout.SceneLayoutConfig cachedLayout;
 
-  Future<AssetRegistry> loadRegistry() => AssetRegistry.loadFromBundle();
+  setUpAll(() async {
+    cachedRegistry = await AssetRegistry.loadFromBundle();
+    cachedLayout = await scene_layout.SceneLayoutConfig.loadFromBundle(
+      scene_layout.SceneLayoutConfig.assetPath,
+    );
+  });
+
+  Future<AssetRegistry> loadRegistry() async => cachedRegistry;
 
   testWidgets('S01 composes the approved shop asset groups into the room', (
     tester,
@@ -438,9 +447,7 @@ void main() {
       findsOneWidget,
     );
 
-    final layout = await scene_layout.SceneLayoutConfig.loadFromBundle(
-      scene_layout.SceneLayoutConfig.assetPath,
-    );
+    final layout = cachedLayout;
     await tester.pumpWidget(
       MaterialApp(
         home: SizedBox(
@@ -687,9 +694,7 @@ void main() {
     'S01 data-driven layout changes with visit seed without customer clones',
     (tester) async {
       final registry = await loadRegistry();
-      final layout = await scene_layout.SceneLayoutConfig.loadFromBundle(
-        scene_layout.SceneLayoutConfig.assetPath,
-      );
+      final layout = cachedLayout;
       final missingLayout = await scene_layout.SceneLayoutConfig.loadFromBundle(
         scene_layout.SceneLayoutConfig.assetPath,
         bundle: _MissingAssetBundle(),

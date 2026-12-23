@@ -181,9 +181,12 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         ?.settings
         .themePreference;
     if (currentThemePreference != null) {
-      ref
-          .read(appThemePreferenceProvider.notifier)
-          .setPreference(currentThemePreference);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ref
+            .read(appThemePreferenceProvider.notifier)
+            .setPreference(currentThemePreference);
+      });
     }
     WidgetsBinding.instance.addObserver(this);
     unawaited(AppOrientationController().lockLandscapeFullscreen());
@@ -715,7 +718,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           onOpenSettings: _openSettings,
           characterLabel: l10n.world_hud_character,
           onOpenCharacterDesigner: () =>
-                              _pushRoute(_AppRoute.characterDesigner),
+              _pushRoute(_AppRoute.characterDesigner),
           onSelect: _beginSceneTransition,
         );
       },
@@ -1292,7 +1295,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                                   .appearance ??
                               const <String, Object?>{},
                           onComplete: _completeCharacterSelection,
-                          onOpenCharacterDesigner: () => _pushRoute(_AppRoute.characterDesigner),
+                          onOpenCharacterDesigner: () =>
+                              _pushRoute(_AppRoute.characterDesigner),
                         )
                       : _showIntro
                       ? IntroScreen(onComplete: _completeIntro)

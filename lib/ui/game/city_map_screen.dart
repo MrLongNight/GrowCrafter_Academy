@@ -150,10 +150,9 @@ final class CityMapScreen extends StatelessWidget {
             left: 12,
             right: 12,
             top: 8,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Material(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final titlePill = Material(
                   color: Theme.of(context).colorScheme.surface
                       .withValues(alpha: 0.90),
                   borderRadius: BorderRadius.circular(14),
@@ -167,25 +166,29 @@ final class CityMapScreen extends StatelessWidget {
                           onPressed: onBack,
                           icon: const Icon(Icons.arrow_back),
                         ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 12,
-                        ),
-                        child: Text(
-                          title,
-                          style: Theme.of(context).textTheme.titleLarge,
+                      Flexible(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 10,
+                          ),
+                          child: Text(
+                            title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
                         ),
                       ),
                     ],
                   ),
-                ),
-                Material(
+                );
+                final actionPill = Material(
                   color: Theme.of(context).colorScheme.surface
                       .withValues(alpha: 0.90),
                   borderRadius: BorderRadius.circular(14),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -234,8 +237,32 @@ final class CityMapScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                ),
-              ],
+                );
+                if (constraints.maxWidth < 580) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Align(alignment: Alignment.centerLeft, child: titlePill),
+                      const SizedBox(height: 6),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: actionPill,
+                        ),
+                      ),
+                    ],
+                  );
+                }
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Flexible(child: titlePill),
+                    const SizedBox(width: 8),
+                    actionPill,
+                  ],
+                );
+              },
             ),
           ),
         ],
@@ -298,7 +325,6 @@ final class CityMapScreen extends StatelessWidget {
           child: Material(
             color: markerColor,
             elevation: selected ? 3 : 1,
-            borderRadius: BorderRadius.circular(18),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
               side: BorderSide(

@@ -24,7 +24,10 @@ void main() {
         isTrue,
       );
       final skinnedBody = model.primitives.firstWhere(
-        (primitive) => primitive.name == 'body_male' && primitive.skinIndex != null,
+        (primitive) =>
+            (primitive.name == 'body_male' ||
+                primitive.name.startsWith('body_male-')) &&
+            primitive.skinIndex != null,
       );
       final restPose = model.posePositions(skinnedBody, 'idle', 0);
       final walkingPose = model.posePositions(skinnedBody, 'walk', 0.25);

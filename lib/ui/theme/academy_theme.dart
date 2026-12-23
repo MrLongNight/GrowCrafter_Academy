@@ -17,22 +17,19 @@ abstract final class AcademyTheme {
 
   /// Builds the warm cream-and-espresso light theme.
   static ThemeData light() {
-    final scheme =
-        ColorScheme.fromSeed(
-          seedColor: plantGreen,
-        ).copyWith(
-          primary: plantGreen,
-          onPrimary: Colors.white,
-          secondary: const Color(0xFF8A4B08),
-          onSecondary: Colors.white,
-          tertiary: const Color(0xFF4C8060),
-          onTertiary: Colors.white,
-          surface: panelCream,
-          onSurface: outline,
-          outline: outline,
-          error: const Color(0xFF9B1C1C),
-          onError: Colors.white,
-        );
+    final scheme = ColorScheme.fromSeed(seedColor: plantGreen).copyWith(
+      primary: darkGreen,
+      onPrimary: Colors.white,
+      secondary: const Color(0xFF8A4B08),
+      onSecondary: Colors.white,
+      tertiary: const Color(0xFF3E6B4F),
+      onTertiary: Colors.white,
+      surface: panelCream,
+      onSurface: outline,
+      outline: outline,
+      error: const Color(0xFF9B1C1C),
+      onError: Colors.white,
+    );
     final text = _brandText(
       ThemeData.light().textTheme.apply(
         bodyColor: outline,
@@ -53,12 +50,12 @@ abstract final class AcademyTheme {
         shape: const Border(bottom: BorderSide(color: outline, width: 2)),
       ),
       focusColor: accentBlue.withValues(alpha: 0.18),
-      hoverColor: plantGreen.withValues(alpha: 0.08),
+      hoverColor: darkGreen.withValues(alpha: 0.08),
       splashColor: accentOrange.withValues(alpha: 0.18),
-      highlightColor: plantGreen.withValues(alpha: 0.05),
+      highlightColor: darkGreen.withValues(alpha: 0.05),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: plantGreen,
+          backgroundColor: darkGreen,
           foregroundColor: Colors.white,
           minimumSize: const Size(48, 48),
           elevation: 0,
@@ -90,7 +87,7 @@ abstract final class AcademyTheme {
       ),
       iconButtonTheme: IconButtonThemeData(
         style: IconButton.styleFrom(
-          minimumSize: const Size(44, 44),
+          minimumSize: const Size(48, 48),
           tapTargetSize: MaterialTapTargetSize.padded,
           foregroundColor: outline,
         ),
@@ -176,7 +173,7 @@ abstract final class AcademyTheme {
       ),
       iconButtonTheme: IconButtonThemeData(
         style: IconButton.styleFrom(
-          minimumSize: const Size(44, 44),
+          minimumSize: const Size(48, 48),
           tapTargetSize: MaterialTapTargetSize.padded,
           foregroundColor: darkText,
         ),

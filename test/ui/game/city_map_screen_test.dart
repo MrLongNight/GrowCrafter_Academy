@@ -51,11 +51,11 @@ void main() {
     );
     expect(
       find.byKey(const Key('city-map-destination-s05Stadtstrasse01')),
-      findsOneWidget,
+      findsNothing,
     );
     expect(
       find.byKey(const Key('city-map-destination-s06Stadtstrasse02')),
-      findsOneWidget,
+      findsNothing,
     );
     expect(
       find.byKey(const Key('city-map-destination-s07Balkon')),
@@ -111,16 +111,14 @@ void main() {
     },
   );
 
-  testWidgets('integrated outdoor destinations can be selected', (
-    tester,
-  ) async {
+  testWidgets('integrated destinations can be selected', (tester) async {
     final selected = <SceneId>[];
     await tester.pumpWidget(
       MaterialApp(
         home: CityMapScreen(
           sceneLabels: const {
-            SceneId.s05Stadtstrasse01: 'Residential street',
-            SceneId.s06Stadtstrasse02: 'Shopping street',
+            SceneId.s01Growshop: 'Growshop',
+            SceneId.s02Seedshop: 'Seedshop',
             SceneId.s08Stadtpark: 'City park',
           },
           currentScene: SceneId.s03Wohnzimmer,
@@ -134,16 +132,16 @@ void main() {
     await tester.pumpAndSettle();
 
     for (final scene in [
-      SceneId.s05Stadtstrasse01,
-      SceneId.s06Stadtstrasse02,
+      SceneId.s01Growshop,
+      SceneId.s02Seedshop,
       SceneId.s08Stadtpark,
     ]) {
       await tester.tap(find.byKey(Key('city-map-destination-${scene.name}')));
     }
 
     expect(selected, [
-      SceneId.s05Stadtstrasse01,
-      SceneId.s06Stadtstrasse02,
+      SceneId.s01Growshop,
+      SceneId.s02Seedshop,
       SceneId.s08Stadtpark,
     ]);
     expect(tester.takeException(), isNull);

@@ -284,17 +284,14 @@ void main() {
 
       for (final key in const [
         ValueKey<String>('walker-hotspot-growshop-demo-tent'),
-        ValueKey<String>('walker-hotspot-growshop-counter'),
+        ValueKey<String>('walker-hotspot-s01-hotspot-terminal'),
         ValueKey<String>('walker-hotspot-growshop-seedshop-door'),
       ]) {
         final size = tester.getSize(find.byKey(key));
         expect(size.width, greaterThanOrEqualTo(48));
         expect(size.height, greaterThanOrEqualTo(48));
       }
-      expect(
-        find.bySemanticsLabel('Theke · Alle MVP-Artikel anzeigen'),
-        findsOneWidget,
-      );
+      expect(find.bySemanticsLabel('Growshop Bestellterminal'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       // SeedshopScreen + S02 stage

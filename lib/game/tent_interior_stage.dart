@@ -71,7 +71,7 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
               left: 12,
               bottom: 8,
               child: Text(
-                'Asset-Slot: ${widget.equipmentProductIds['tent']}',
+                _equipmentLabelForProduct(widget.equipmentProductIds['tent']!),
                 key: Key(
                   'tent-asset-slot-${widget.equipmentProductIds['tent']}',
                 ),

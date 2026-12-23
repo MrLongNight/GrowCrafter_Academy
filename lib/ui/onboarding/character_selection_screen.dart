@@ -136,12 +136,14 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
                                   const SizedBox(width: 26),
                                   Expanded(
                                     flex: 5,
-                                    child: _buildDetails(
-                                      title: title,
-                                      description: description,
-                                      bio: bio,
-                                      future: future,
-                                      continueText: continueText,
+                                    child: SingleChildScrollView(
+                                      child: _buildDetails(
+                                        title: title,
+                                        description: description,
+                                        bio: bio,
+                                        future: future,
+                                        continueText: continueText,
+                                      ),
                                     ),
                                   ),
                                 ],

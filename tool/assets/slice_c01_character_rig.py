@@ -69,12 +69,20 @@ def projection_cuts(mask: np.ndarray, axis: int, divisions: int = 4,
     kernel = np.ones( nine := 9, dtype=np.float64) / nine
     smooth = np.convolve(projection, kernel, mode="same")
     length = len(smooth)
+    occupied = np.where(projection > 0)[0]
+    span_start = int(occupied[0]) if len(occupied) else 0
+    span_end = int(occupied[-1]) + 1 if len(occupied) else length
+    span_length = max(1, span_end - span_start)
     cuts = [0]
     for part in range(1, divisions):
-        expected = length * part / divisions
-        radius = max(24, int(length * 0.18))
-        lo = max(cuts[-1] + minimum_gap, int(expected - radius))
-        hi = min(length - (divisions-part)*minimum_gap, int(expected + radius))
+        expected = span_start + span_length * part / divisions
+        radius = max(24, int(span_length * 0.12))
+        lo = max(cuts[-1] + minimum_gap, span_start + minimum_gap, int(expected - radius))
+        hi = min(
+            length - (divisions - part) * minimum_gap,
+            span_end - minimum_gap,
+            int(expected + radius),
+        )
         if hi <= lo:
             raise ValueError("Projection gutters are too close to split safely")
         window = smooth[lo:hi]

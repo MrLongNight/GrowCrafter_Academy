@@ -372,7 +372,10 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                 IconButton(
                   key: const Key('dmi-shop-back'),
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                  constraints: const BoxConstraints.tightFor(width: 28, height: 28),
+                  constraints: const BoxConstraints.tightFor(
+                    width: 28,
+                    height: 28,
+                  ),
                   padding: EdgeInsets.zero,
                   onPressed: widget.onBack,
                   icon: const Icon(Icons.arrow_back, size: 16),
@@ -386,7 +389,10 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                 IconButton(
                   key: const Key('dmi-shop-back'),
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                  constraints: const BoxConstraints.tightFor(width: 28, height: 28),
+                  constraints: const BoxConstraints.tightFor(
+                    width: 28,
+                    height: 28,
+                  ),
                   padding: EdgeInsets.zero,
                   onPressed: widget.onBack,
                   icon: const Icon(Icons.arrow_back, size: 16),
@@ -395,7 +401,10 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                   IconButton(
                     key: const Key('dmi-shop-map'),
                     tooltip: l10n.world_hud_map,
-                    constraints: const BoxConstraints.tightFor(width: 28, height: 28),
+                    constraints: const BoxConstraints.tightFor(
+                      width: 28,
+                      height: 28,
+                    ),
                     padding: EdgeInsets.zero,
                     onPressed: widget.onOpenMap,
                     icon: const Icon(Icons.map_outlined, size: 16),
@@ -512,10 +521,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                 Text(
                   label,
                   maxLines: 1,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: Theme.of(context).textTheme.labelSmall
+                      ?.copyWith(fontSize: 11.5, fontWeight: FontWeight.w800),
                 ),
               ],
             ),
@@ -1001,62 +1008,85 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                 entry.remainingUnits!.toStringAsFixed(1),
               )
             : AppLocalizations.of(context)!.dmi_growshop_qty(entry.quantity);
-        return Card(
-          key: Key('dmi-inventory-${entry.itemId}'),
-          margin: const EdgeInsets.only(bottom: 8),
-          child: ListTile(
-            title: Text(product?.name ?? seedProduct?.name ?? entry.itemId),
-            subtitle: Text(
-              isPot
-                  ? '$subtitle · ${AppLocalizations.of(context)!.dmi_growshop_pots_installed_3(installedPots)}'
-                  : subtitle,
+        final potActions = Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ListTile(
+              title: Text(product?.name ?? seedProduct?.name ?? entry.itemId),
+              subtitle: Text(
+                '$subtitle · ${AppLocalizations.of(context)!.dmi_growshop_pots_installed_3(installedPots)}',
+              ),
             ),
-            trailing: !equipable
-                ? null
-                : isPot
-                ? Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      FilledButton.tonal(
-                        key: Key('dmi-equip-${entry.itemId}'),
-                        onPressed: canEquipMore
-                            ? () => _equip(context, service, game, entry.itemId)
-                            : null,
-                        child: Text(
-                          AppLocalizations.of(context)!.dmi_growshop_install,
-                        ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: Wrap(
+                alignment: WrapAlignment.end,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  if (isInstalled)
+                    TextButton(
+                      key: Key('dmi-unequip-${entry.itemId}'),
+                      onPressed: () =>
+                          _unequip(context, service, game, entry.itemId),
+                      child: Text(
+                        AppLocalizations.of(context)!
+                            .dmi_growshop_remove_equipment,
                       ),
-                      if (isInstalled)
-                        TextButton(
-                          key: Key('dmi-unequip-${entry.itemId}'),
-                          onPressed: () =>
-                              _unequip(context, service, game, entry.itemId),
-                          child: Text(
-                            AppLocalizations.of(context)!
-                                .dmi_growshop_remove_equipment,
-                          ),
-                        ),
-                    ],
-                  )
-                : FilledButton.tonal(
-                    key: Key(
-                      (isInstalled ? 'dmi-unequip-' : 'dmi-equip-') +
-                          entry.itemId,
                     ),
-                    onPressed: isInstalled
-                        ? () => _unequip(context, service, game, entry.itemId)
-                        : canEquipMore
+                  FilledButton.tonal(
+                    key: Key('dmi-equip-${entry.itemId}'),
+                    onPressed: canEquipMore
                         ? () => _equip(context, service, game, entry.itemId)
                         : null,
                     child: Text(
-                      isInstalled
-                          ? AppLocalizations.of(context)!
-                                .dmi_growshop_remove_equipment
-                          : AppLocalizations.of(context)!.dmi_growshop_install,
+                      AppLocalizations.of(context)!.dmi_growshop_install,
                     ),
                   ),
-          ),
+                ],
+              ),
+            ),
+          ],
+        );
+        return Card(
+          key: Key('dmi-inventory-${entry.itemId}'),
+          margin: const EdgeInsets.only(bottom: 8),
+          child: equipable && isPot
+              ? potActions
+              : ListTile(
+                  title: Text(
+                    product?.name ?? seedProduct?.name ?? entry.itemId,
+                  ),
+                  subtitle: Text(subtitle),
+                  trailing: !equipable
+                      ? null
+                      : FilledButton.tonal(
+                          key: Key(
+                            (isInstalled ? 'dmi-unequip-' : 'dmi-equip-') +
+                                entry.itemId,
+                          ),
+                          onPressed: isInstalled
+                              ? () => _unequip(
+                                  context,
+                                  service,
+                                  game,
+                                  entry.itemId,
+                                )
+                              : canEquipMore
+                              ? () =>
+                                    _equip(context, service, game, entry.itemId)
+                              : null,
+                          child: Text(
+                            isInstalled
+                                ? AppLocalizations.of(context)!
+                                      .dmi_growshop_remove_equipment
+                                : AppLocalizations.of(context)!
+                                      .dmi_growshop_install,
+                          ),
+                        ),
+                ),
         );
       },
     );

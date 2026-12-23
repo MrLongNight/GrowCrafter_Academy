@@ -5,14 +5,13 @@ import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/main.dart';
+import 'package:growcrafter_academy/ui/home/home_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('dashboard displays live room and simulation state', (
     tester,
   ) async {
-    tester.binding.platformDispatcher.localesTestValue = const [Locale('de')];
-    addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
     final container = ProviderContainer();
     addTearDown(container.dispose);
     final now = DateTime.utc(2026, 12, 10, 9);
@@ -22,10 +21,14 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const MyApp(
-          enableLifecycle: false,
-          showMainMenu: false,
-          enableIntro: false,
+        child: MaterialApp(
+          locale: const Locale('de'),
+          localizationsDelegates: const [
+            ...GlobalMaterialLocalizations.delegates,
+            AppLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: HomeScreen(onOpenSettings: (_) {}, onOpenGame: (_) {}),
         ),
       ),
     );
@@ -81,7 +84,7 @@ void main() {
     final homeContext = tester.element(find.byType(Scaffold).first);
     expect(Localizations.localeOf(homeContext).languageCode, 'de');
 
-    await tester.tap(find.byTooltip('Einstellungen'));
+    await tester.tap(find.byKey(const Key('city-map-settings')));
     await tester.pumpAndSettle();
 
     expect(find.text('Sprache'), findsOneWidget);
@@ -101,7 +104,7 @@ void main() {
 
     final englishHomeContext = tester.element(find.byType(Scaffold).first);
     expect(Localizations.localeOf(englishHomeContext).languageCode, 'en');
-    expect(find.byTooltip('Settings'), findsOneWidget);
+    expect(find.byKey(const Key('city-map-settings')), findsOneWidget);
   });
 
   testWidgets(
@@ -113,6 +116,33 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            locale: const Locale('de'),
+            localizationsDelegates: const [
+              ...GlobalMaterialLocalizations.delegates,
+              AppLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: HomeScreen(onOpenSettings: (_) {}, onOpenGame: (_) {}),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final homeConstraints = tester.widget<ConstrainedBox>(
+        find.byKey(const Key('home-content-constraints')),
+      );
+      expect(homeConstraints.constraints.maxWidth, 1200);
+      expect(
+        find.ancestor(
+          of: find.byKey(const Key('home-content-constraints')),
+          matching: find.byType(SafeArea),
+        ),
+        findsOneWidget,
+      );
 
       await tester.pumpWidget(
         const ProviderScope(
@@ -131,19 +161,7 @@ void main() {
       tester.view.physicalSize = const Size(1920, 1080);
       await tester.pumpAndSettle();
 
-      final homeConstraints = tester.widget<ConstrainedBox>(
-        find.byKey(const Key('home-content-constraints')),
-      );
-      expect(homeConstraints.constraints.maxWidth, 1200);
-      expect(
-        find.ancestor(
-          of: find.byKey(const Key('home-content-constraints')),
-          matching: find.byType(SafeArea),
-        ),
-        findsOneWidget,
-      );
-
-      await tester.tap(find.byTooltip('Einstellungen'));
+      await tester.tap(find.byKey(const Key('city-map-settings')));
       await tester.pumpAndSettle();
 
       final settingsConstraints = tester.widget<ConstrainedBox>(

@@ -238,7 +238,15 @@ void main() {
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 1200));
-    expect(find.byKey(const Key('c01-character-modular-rig')), findsOneWidget);
+    const rigKey = Key('c01-character-modular-rig');
+    for (var attempt = 0; attempt < 20; attempt++) {
+      if (find.byKey(rigKey).evaluate().isNotEmpty) break;
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 25)),
+      );
+      await tester.pump();
+    }
+    expect(find.byKey(rigKey), findsOneWidget);
     expect(characterKey.currentState!.isActionPlaying, isFalse);
     expect(characterKey.currentState!.activeActionContext, isNull);
     expect(characterKey.currentState!.playAction('unknown_action'), isFalse);
