@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
@@ -46,6 +45,29 @@ Offset? chestBadgeAnchor(double yawDegrees) {
   final radians = yawDegrees * math.pi / 180;
   if (math.cos(radians) < 0.2) return null;
   return Offset(50 + 9 * math.cos(radians) + 8 * math.sin(radians), 84);
+}
+
+/// Whether the view-space triangle [a], [b], [c] faces the fixed comic key
+/// light (upper left, in front). The camera looks along the negative z axis.
+bool isCelLit(GlbPosition a, GlbPosition b, GlbPosition c) {
+  final ux = b.x - a.x;
+  final uy = b.y - a.y;
+  final uz = b.z - a.z;
+  final vx = c.x - a.x;
+  final vy = c.y - a.y;
+  final vz = c.z - a.z;
+  var nx = uy * vz - uz * vy;
+  var ny = uz * vx - ux * vz;
+  var nz = ux * vy - uy * vx;
+  // Shade both windings like the side that is turned towards the camera.
+  if (nz < 0) {
+    nx = -nx;
+    ny = -ny;
+    nz = -nz;
+  }
+  final length = math.sqrt(nx * nx + ny * ny + nz * nz);
+  if (length == 0) return true;
+  return (-0.45 * nx + 0.65 * ny + 0.61 * nz) / length >= 0.35;
 }
 
 /// Paints the modular humanoid with a projected comic-book 3D silhouette.
@@ -390,6 +412,7 @@ class _HumanoidPainter extends CustomPainter {
     if (primitives.isEmpty) return false;
 
     final projectedByPrimitive = <GlbCharacterPrimitive, List<GlbPosition>>{};
+    final rotatedByPrimitive = <GlbCharacterPrimitive, List<GlbPosition>>{};
     final depthByPrimitive = <GlbCharacterPrimitive, double>{};
     final projectedAll = <GlbPosition>[];
     final cosine = math.cos(yaw * math.pi / 180);
@@ -400,6 +423,7 @@ class _HumanoidPainter extends CustomPainter {
     for (final primitive in primitives) {
       final posed = loadedModel.posePositions(primitive, action, phase);
       final projected = <GlbPosition>[];
+      final rotated = <GlbPosition>[];
       var depthTotal = 0.0;
       for (final position in posed) {
         final rotatedX = position.x * cosine + position.z * sine;
@@ -408,11 +432,13 @@ class _HumanoidPainter extends CustomPainter {
         final screenX = 50 + rotatedX * focalLength / depth;
         final screenY =
             110 - (position.y - cameraTargetY) * focalLength / depth;
+        rotated.add(GlbPosition(rotatedX, position.y, rotatedZ));
         projected.add(GlbPosition(screenX, screenY, depth));
         projectedAll.add(GlbPosition(screenX, screenY, depth));
         depthTotal += depth;
       }
       projectedByPrimitive[primitive] = projected;
+      rotatedByPrimitive[primitive] = rotated;
       depthByPrimitive[primitive] = depthTotal / projected.length;
     }
     if (projectedAll.isEmpty) return false;
@@ -450,13 +476,16 @@ class _HumanoidPainter extends CustomPainter {
       ..sort((a, b) => depthByPrimitive[b]!.compareTo(depthByPrimitive[a]!));
     for (final primitive in drawOrder) {
       final projected = projectedByPrimitive[primitive]!;
+      final rotated = rotatedByPrimitive[primitive]!;
       final points = <Offset>[
         for (final point in projected)
           Offset(point.x * fitScale + offsetX, point.y * fitScale + offsetY),
       ];
       final materialName = primitive.materialName?.toLowerCase() ?? '';
-      final color =
-          materialName.startsWith('face_ink') || materialName.startsWith('ink_')
+      final isInk =
+          materialName.startsWith('face_ink') ||
+          materialName.startsWith('ink_');
+      final color = isInk
           ? _outline
           : switch (primitive.wardrobeSlot) {
               'hair' => Color(appearance.hairColor),
@@ -468,18 +497,34 @@ class _HumanoidPainter extends CustomPainter {
               'shirtPrint' => Color(appearance.accentColor),
               _ => Color(appearance.skinTone),
             };
-      final vertexColors = <Color>[
-        for (final point in projected)
-          point.y > minY + rangeY * 0.48
-              ? Color.lerp(color, Colors.black, 0.16)!
-              : Color.lerp(color, Colors.white, 0.12)!,
-      ];
-      final indices = Uint16List.fromList(primitive.indices);
+      final litColor = isInk ? color : Color.lerp(color, Colors.white, 0.12)!;
+      final shadeColor = isInk ? color : Color.lerp(color, Colors.black, 0.22)!;
+      final indices = primitive.indices;
+      double triangleDepth(int start) =>
+          projected[indices[start]].z +
+          projected[indices[start + 1]].z +
+          projected[indices[start + 2]].z;
+      // Far triangles first, so hidden faces cannot overwrite visible shades.
+      final triangles = <int>[
+        for (var start = 0; start + 2 < indices.length; start += 3) start,
+      ]..sort((a, b) => triangleDepth(b).compareTo(triangleDepth(a)));
+      // Unshared vertices keep each face flat: one of exactly two tones.
+      final facePoints = <Offset>[];
+      final faceColors = <Color>[];
+      for (final start in triangles) {
+        final a = indices[start];
+        final b = indices[start + 1];
+        final c = indices[start + 2];
+        final faceColor = isCelLit(rotated[a], rotated[b], rotated[c])
+            ? litColor
+            : shadeColor;
+        facePoints.addAll([points[a], points[b], points[c]]);
+        faceColors.addAll([faceColor, faceColor, faceColor]);
+      }
       final vertices = ui.Vertices(
         ui.VertexMode.triangles,
-        points,
-        colors: vertexColors,
-        indices: indices,
+        facePoints,
+        colors: faceColors,
       );
       canvas.drawVertices(vertices, ui.BlendMode.srcOver, Paint());
       final outline = Path();

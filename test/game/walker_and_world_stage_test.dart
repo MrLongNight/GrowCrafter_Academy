@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:growcrafter_academy/game/c01_character_sprite.dart';
+import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:material_ui/material_ui.dart';
@@ -93,6 +93,7 @@ void main() {
     'gameplay interaction metadata is dispatched only after arrival',
     (tester) async {
       final events = <String>[];
+      GameplayInteraction? dispatched;
       var actionCount = 0;
       const interaction = GameplayInteraction(
         actionId: 'world.open_grow_room',
@@ -112,6 +113,7 @@ void main() {
                 walkDuration: const Duration(milliseconds: 300),
                 onInteraction: (event) {
                   events.add(event.actionId);
+                  dispatched = event;
                   return true;
                 },
                 hotspots: [
@@ -139,11 +141,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       expect(events, ['world.open_grow_room']);
       expect(actionCount, 1);
-      final character = tester.state<C01CharacterSpriteState>(
-        find.byType(C01CharacterSprite),
+      expect(dispatched?.sceneId, 'S03_wohnzimmer');
+      expect(dispatched?.targetId, 'bedroom-door');
+      final character = tester.widget<Modular3DCharacterSprite>(
+        find.byType(Modular3DCharacterSprite),
       );
-      expect(character.activeActionContext?.sceneId, 'S03_wohnzimmer');
-      expect(character.activeActionContext?.targetId, 'bedroom-door');
+      expect(character.animationActionId, 'inspect');
       expect(tester.takeException(), isNull);
     },
   );

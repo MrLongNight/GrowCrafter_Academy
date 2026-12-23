@@ -1,8 +1,10 @@
 // dart format off
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 /// One named mesh primitive decoded from a glTF binary character asset.
@@ -94,6 +96,9 @@ class GlbCharacterModel {
   static const String assetPath =
       'game_assets/runtime/characters/modular_humanoid_v1.glb';
 
+  static final Map<(AssetBundle, String), Future<GlbCharacterModel>> _cache =
+      {};
+
   final List<GlbCharacterPrimitive> primitives;
   final Set<String> animationNames;
   final List<_GlbNodeData> _nodes;
@@ -104,10 +109,38 @@ class GlbCharacterModel {
   bool get isModular => primitives.length > 1;
   bool get hasSkin => _skins.isNotEmpty;
 
-  static Future<GlbCharacterModel> load({AssetBundle? bundle}) async {
-    final data = await (bundle ?? rootBundle).load(assetPath);
-    return parse(Uint8List.sublistView(data));
+  /// Loads the bundled model once per [bundle]; failed loads are not cached.
+  static Future<GlbCharacterModel> load({AssetBundle? bundle}) {
+    final source = bundle ?? rootBundle;
+    final key = (source, assetPath);
+    final cached = _cache[key];
+    if (cached != null) return cached;
+    final pending = Future<ByteData>.sync(() => source.load(assetPath))
+        .then((data) => parse(Uint8List.sublistView(data)));
+    _cache[key] = pending;
+    unawaited(
+      pending.then<void>(
+        (model) {
+          // A completed future stays bound to the zone that created it (for
+          // example a finished widget test), so keep a zone-free one instead.
+          if (identical(_cache[key], pending)) {
+            _cache[key] = SynchronousFuture<GlbCharacterModel>(model);
+          }
+        },
+        onError: (Object _) {
+          // The caller receives the error through the returned future.
+          if (identical(_cache[key], pending)) {
+            unawaited(_cache.remove(key));
+          }
+        },
+      ),
+    );
+    return pending;
   }
+
+  /// Drops all cached models.
+  @visibleForTesting
+  static void clearCacheForTesting() => _cache.clear();
 
   /// Parses a GLB container and its POSITION/index accessors.
   static GlbCharacterModel parse(Uint8List bytes) {

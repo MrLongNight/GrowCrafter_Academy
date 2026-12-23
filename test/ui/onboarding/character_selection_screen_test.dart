@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
+import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/onboarding/character_selection_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -72,22 +73,14 @@ void main() {
     await tester.pump();
 
     expect(selectedAppearance, {'characterId': 'mvp_grower'});
-    expect(find.byType(C01CharacterSprite), findsOneWidget);
     expect(
-      find.byKey(const Key('c01-character-idle-animation')),
+      find.descendant(
+        of: find.byKey(const Key('c01-character-preview-viewport')),
+        matching: find.byType(Modular3DCharacterSprite),
+      ),
       findsOneWidget,
     );
-    const rigKey = Key('c01-character-modular-rig');
-    for (var attempt = 0; attempt < 20; attempt++) {
-      if (find.byKey(rigKey).evaluate().isNotEmpty) break;
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 25)),
-      );
-      await tester.pump();
-    }
-    expect(find.byKey(rigKey), findsOneWidget);
-    expect(find.byKey(const Key('c01-bone-torso')), findsOneWidget);
-    expect(find.byKey(const Key('c01-bone-head')), findsOneWidget);
+    expect(find.byType(C01CharacterSprite), findsNothing);
   });
 
   testWidgets('preserves existing appearance fields and renders English copy', (

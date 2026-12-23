@@ -339,16 +339,7 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
               key: const Key('c01-character-preview-viewport'),
               height: spriteHeight,
               width: spriteHeight * (100 / 220),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  const Opacity(
-                    opacity: 0.001,
-                    child: C01CharacterSprite(idleAnimation: true),
-                  ),
-                  Modular3DCharacterSprite(appearance: _appearance),
-                ],
-              ),
+              child: Modular3DCharacterSprite(appearance: _appearance),
             ),
           ),
           Positioned(

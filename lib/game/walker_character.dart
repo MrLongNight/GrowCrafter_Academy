@@ -4,8 +4,6 @@ import 'dart:math' as math;
 import 'package:flutter/animation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:growcrafter_academy/game/c01_animation.dart';
-import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
 import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
@@ -147,7 +145,6 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
   String _currentAction = 'idle';
   double _yawDegrees = 0;
   double _targetYawDegrees = 0;
-  final GlobalKey<C01CharacterSpriteState> _characterKey = GlobalKey<C01CharacterSpriteState>();
   PlayerControlMode _activeControlMode = PlayerControlMode.hybridTap;
   Offset? _joystickCenter;
   Offset _joystickDelta = Offset.zero;
@@ -226,17 +223,8 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
         setState(() => _speechBubble = null);
         return;
       }
-      final actionId = interaction.characterAnimationActionId ?? 'inspect';
-      _currentAction = actionId;
+      _currentAction = interaction.characterAnimationActionId ?? 'inspect';
       _actionController.forward(from: 0);
-      _characterKey.currentState?.playAction(
-        actionId,
-        context: C01ActionContext(
-          sceneId: interaction.sceneId,
-          targetId: interaction.targetId,
-          objectId: interaction.targetId,
-        ),
-      );
     } else {
       _currentAction = 'idle';
     }
@@ -419,9 +407,6 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
           final characterWidth = characterHeight * 0.342;
           final left = position.dx * width - characterWidth / 2;
           final top = position.dy * height - characterHeight;
-          final walkPhase = _controller.isAnimating
-              ? _controller.value * math.pi * 2
-              : 0.0;
           return Stack(
             key: const Key('walker-character-stack'),
             fit: StackFit.expand,
@@ -494,31 +479,17 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                       scale: 1,
                       child: widget.characterSprite ?? KeyedSubtree(
                         key: const Key('c01-walker-character'),
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            // Keep the established CHAR-01 context bridge alive.
-                            Opacity(
-                              opacity: 0.001,
-                              child: C01CharacterSprite(
-                                key: _characterKey,
-                                walkPhase: walkPhase,
-                                walking: _controller.isAnimating,
-                              ),
-                            ),
-                            Modular3DCharacterSprite(
-                              appearance: appearance,
-                              animationActionId: characterAnimationActionFor(
-                                walking: _controller.isAnimating,
-                                idleAction: _currentAction,
-                              ),
-                              yawDegrees: _yawDegrees,
-                              // The 3D renderer expects a normalized 0..1 phase.
-                              animationPhase: _controller.isAnimating
-                                  ? _controller.value
-                                  : _actionController.value,
-                            ),
-                          ],
+                        child: Modular3DCharacterSprite(
+                          appearance: appearance,
+                          animationActionId: characterAnimationActionFor(
+                            walking: _controller.isAnimating,
+                            idleAction: _currentAction,
+                          ),
+                          yawDegrees: _yawDegrees,
+                          // The 3D renderer expects a normalized 0..1 phase.
+                          animationPhase: _controller.isAnimating
+                              ? _controller.value
+                              : _actionController.value,
                         ),
                       ),
                     ),
