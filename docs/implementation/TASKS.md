@@ -61,14 +61,15 @@
 ## TTS — Qwen3-TTS 1.7B CustomVoice CPU-Benchmark (ChatGPT oder Claude)
 - **Status:** `OPEN`
 - **Scope:** `audio/voice_samples/**`, `.github/workflows/tts-*.yml`, `docs/tts/**`.
-- **Ist-Stand:** Grundgerüst mit 37 Jobs über Achsen 1–8 (`tts_benchmark_jobs.json`), `qwentts_cpp_backend.py`, `qwen_customvoice_benchmark.py` (`COMPOSITE_IDS`, 300 ms) und `.github/workflows/tts-benchmark-manual.yml` ist bereits auf `main` — aber 3 Unit-Tests schlagen fehl (`TTS · Runner and Backend Tests` rot).
-- **Aufgabe:**
-  1. **3 rote Tests fixen (`python3 -m unittest discover -s audio/voice_samples -p 'test_*.py'` → 30/30 grün):**
-     - `test_qwen_customvoice_benchmark.py:24` (`BF16`-Job fehlt im Test-Fixture) & `include_reference_quant`-Flag in `qwen_customvoice_benchmark.py:split_manifest` sauber verdrahten (`BF16` nur bei `include_reference_quant=True`).
-     - `test_tts_listening_packs.py` (2× `KeyError: 'de_voice_a_welcome_neutral'`) auf die neue CustomVoice-Job-Struktur (`tts_benchmark_jobs.json`) aktualisieren oder sauber vom alten VoiceDesign-Format entkoppeln.
-  2. **Spec-Abgleich (Achsen 1–8, siehe `MVP-Implementierungsplan.md` → `TTS-05`):** Prüfen, ob alle 8 Achsen (inkl. 8a–8g Disfluencies, deutsche Texte, ausschließlich englische `--instruct`s), Composite-Reihenfolge (`neutral → joy → anger → fear → sadness → surprise → anger+strong → anger+very-strong → anger+multidimensional → 8b → 8c → 8d → 8e → 8f`, 300 ms Stille), `manifest.json` (RTF, Talker-ms/Frame, Audiodauer, Zeichenanzahl, Seed, Inline-Tags, Hochrechnung N = 50/100/250/500) und Ergebnis-README vollständig abgedeckt sind.
-  3. **Upstream-Realität transparent halten:** Verifizieren, ob `Serveurperso/qwentts.cpp` natives `--emotion`/STEER, `--rate`/`--volume`/`--steer-weight` oder Inline-Tags (`[hmm]`, `[pause:500ms]`, `[sigh]`, `[huff]`) unterstützt; falls weiterhin nicht nativ, Dry-Run-Probe-Befund klar im Manifest dokumentieren (keine Schein-STEER-Messungen).
-  4. **CI-Schutz:** Workflow bleibt `workflow_dispatch`-only mit `confirm_generation=false` & `include_reference_quant=false`, Cache + Resume aktiv; CI führt nur Syntax-/Unit-/Dry-run-Tests aus.
+- **Ziel:** Konfiguration, Backend, Workflow und Tests **direkt komplett glattziehen**, damit der manuelle Benchmark-Lauf (`TTS · German CustomVoice CPU Benchmark`) unmittelbar danach fehlerfrei die geforderten Test-Voices über alle 8 Achsen generiert.
+- **Direkt umsetzen:**
+  1. **Alle 3 roten Tests direkt beheben (`python3 -m unittest discover -s audio/voice_samples -p 'test_*.py'` → alle grün):**
+     - `include_reference_quant` in `qwen_customvoice_benchmark.py:split_manifest` sauber verdrahten (`BF16` nur bei `include_reference_quant=True`) und `test_qwen_customvoice_benchmark.py` entsprechend korrigieren.
+     - `test_tts_listening_packs.py` (2× `KeyError: 'de_voice_a_welcome_neutral'`) direkt auf die CustomVoice-Struktur umstellen bzw. sauber entkoppeln.
+  2. **Backend & Konfig direkt auf die 8-Achsen-Spec (`MVP-Implementierungsplan.md` → `TTS-05`) anpassen:**
+     - `Serveurperso/qwentts.cpp`-Pin/Build-Konfig in `.github/workflows/tts-cpu-engine-build.yml` & `qwentts_cpp_backend.py` direkt so aktualisieren, dass natives `--emotion` (STEER), `--rate`/`--volume`/`--steer-weight` und Inline-Tags (`[hmm]`, `[pause:500ms]`, `[sigh]`, `[huff]`) genutzt werden, sobald Upstream sie bietet (falls einzelne Flags im aktuellen `qwentts.cpp`-Head fehlen, Fallback sauber aktiv halten und im Manifest kennzeichnen).
+     - Alle Abweichungen in `tts_benchmark_jobs.json`, `qwen_customvoice_benchmark.py` und `tts-benchmark-manual.yml` direkt korrigieren: alle 8 Achsen (inkl. 8a–8g Disfluencies, deutscher Text, ausschließlich englisches `--instruct`), feste 14-Clip-Composite-Reihenfolge mit 300 ms Stille (`output/composite/{voice}_all_variants.wav` + `manifest_composite.json`), `manifest.json` (Wall-Clock, Audiodauer, RTF, Talker-ms/Frame, Zeichenanzahl, Sampling-Parameter, Seed, Inline-Tags, Inline-Tag-Dry-Run-Probe, Hochrechnung N = 50/100/250/500) + Ergebnis-README.
+  3. **Workflow-Schutz sicherstellen:** `workflow_dispatch`-only mit `confirm_generation=false` & `include_reference_quant=false`, Cache + Resume aktiv; CI führt nur Syntax-/Unit-/Dry-run-Tests aus.
 - **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
 
 ---
