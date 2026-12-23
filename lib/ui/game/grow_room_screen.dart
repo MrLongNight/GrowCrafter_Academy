@@ -23,6 +23,7 @@ import 'package:growcrafter_academy/core/sim/diagnosis/diagnosis.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/game/interaction/interaction_controller.dart';
 import 'package:growcrafter_academy/game/tent_interior_stage.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/comic/comic_speech_bubble.dart';
@@ -80,11 +81,18 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   final Map<String, double> _lampHeights = {};
   final Map<String, double> _fanSpeeds = {};
   late final Future<GrowshopEquipmentMapping> _equipmentMappingFuture;
+  late final InteractionController _interactionController;
 
   @override
   void initState() {
     super.initState();
     _equipmentMappingFuture = _loadEquipmentMapping();
+    _interactionController = InteractionController(
+      onWalkToTarget: (_) => Future<void>.delayed(
+        const Duration(milliseconds: 350),
+      ),
+      onPerformAction: _performTentInteraction,
+    );
     if (widget.openGrowLinkOnEntry) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -93,6 +101,26 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
       });
     }
   }
+
+  @override
+  void dispose() {
+    _interactionController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _performTentInteraction(InteractionDefinition definition) async {
+    if (!mounted) return;
+    final zone = TentZone.values.byName(definition.actionId);
+    final game = ref.read(gameSessionProvider);
+    await _onTentZoneSelected(zone, game, _climateFor(game));
+  }
+
+  InteractionDefinition _definitionForZone(TentZone zone) =>
+      InteractionDefinition(
+        actionId: zone.name,
+        sceneId: 'S04_schlafzimmer_growzelt',
+        targetId: 'tent-zone-${zone.name}',
+      );
 
   Future<GrowshopEquipmentMapping> _loadEquipmentMapping() async {
     final raw = jsonDecode(
@@ -281,6 +309,13 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       plantCount: plants.length,
                       equipmentProductIds: installed,
                       equipmentMappingsBySlot: mappings,
+                      slotDependencies:
+                          snapshot.data?.slotDependencies ?? const {},
+                      onZoneInteraction: (zone) async {
+                        await _interactionController.interact(
+                          _definitionForZone(zone),
+                        );
+                      },
                       onOpenTent: () =>
                           widget.onPlayAudio?.call(AudioCue.tentZipOpen),
                       onCloseTent: () =>

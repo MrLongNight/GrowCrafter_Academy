@@ -30,7 +30,7 @@
   2. Kompakte `docs/gameplay/INTERACTION_MATRIX.md` für die MVP-Hotspots (S01, S02, S03, S04/Growzelt).
   3. Bestehendes `growshop_equipment_mapping.json` + `tent_interior_stage.dart` gezielt um **Abhängigkeitsregeln** erweitern (z. B. Abluftschlauch nur aktiv/sichtbar wenn Lüfter + Aktivkohlefilter installiert sind) und saubere neutrale Slot-Platzhalter für Produkte mit `runtime_asset_id: null` sicherstellen.
   4. Tests für Walk→Action-Reihenfolge, Doppel-Tap/Abbruch, Abhängigkeitsregeln und Validierung aller `product_id`s gegen `growshop_catalog.json` ergänzen.
-- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+- **Ergebnis:** Controller, Tent-Hotspot-Anbindung, Slot-Abhängigkeit, Matrix sowie Controller-/Mapping-Regressionstests ergänzt. Offen: echte C01-Walk-to-target-Anbindung und Ausführung der Flutter-Tests/Analyse vor `DONE`.
 
 ---
 

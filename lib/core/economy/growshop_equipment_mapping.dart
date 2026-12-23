@@ -171,6 +171,28 @@ final class GrowshopEquipmentMapping {
         'Unsupported equipment mapping schema version: $schemaVersion.',
       );
     }
+    final rawDependencies = json['slot_dependencies'];
+    final slotDependencies = <String, List<String>>{};
+    if (rawDependencies != null) {
+      if (rawDependencies is! List) {
+        throw const FormatException('slot_dependencies must be a list.');
+      }
+      for (final raw in rawDependencies) {
+        final dependency = readJsonObject(raw, 'slot dependency');
+        final slot = _requiredText(dependency, 'slot');
+        final required = readJsonStringArray(
+          dependency['requires'],
+          'slot dependency requires',
+        );
+        if (!supportedEquipmentSlots.contains(slot) ||
+            required.isEmpty ||
+            required.any((value) => !supportedEquipmentSlots.contains(value)) ||
+            slotDependencies.containsKey(slot)) {
+          throw FormatException('Invalid slot dependency for $slot.');
+        }
+        slotDependencies[slot] = List<String>.unmodifiable(required);
+      }
+    }
     final rawEntries = json['entries'];
     if (rawEntries is! List || rawEntries.isEmpty) {
       throw const FormatException('Equipment mapping must contain entries.');
@@ -190,13 +212,18 @@ final class GrowshopEquipmentMapping {
     return GrowshopEquipmentMapping._(
       schemaVersion: schemaVersion,
       entriesById: byId,
+      slotDependencies: slotDependencies,
     );
   }
 
   GrowshopEquipmentMapping._({
     required this.schemaVersion,
     required Map<String, EquipmentMappingEntry> entriesById,
-  }) : _entriesById = Map<String, EquipmentMappingEntry>.unmodifiable(
+    required Map<String, List<String>> slotDependencies,
+  }) : slotDependencies = Map<String, List<String>>.unmodifiable(
+         slotDependencies,
+       ),
+       _entriesById = Map<String, EquipmentMappingEntry>.unmodifiable(
          entriesById,
        );
 
@@ -204,6 +231,9 @@ final class GrowshopEquipmentMapping {
   final String schemaVersion;
 
   final Map<String, EquipmentMappingEntry> _entriesById;
+
+  /// Slot dependencies that gate equipment visibility and activation.
+  final Map<String, List<String>> slotDependencies;
 
   /// All mapping entries in source order.
   Iterable<EquipmentMappingEntry> get entries => _entriesById.values;

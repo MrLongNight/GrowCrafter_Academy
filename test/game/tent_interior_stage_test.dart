@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/economy/growshop_equipment_mapping.dart';
 import 'package:growcrafter_academy/game/tent_interior_stage.dart';
@@ -125,4 +128,51 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('tent-open')), findsOneWidget);
   });
+  test('hides dependent exhaust slot until its filter is installed', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: TentInteriorStage(
+            onZoneSelected: (_) {},
+            equipmentProductIds: const {'exhaust': 'vent_t2_03'},
+            slotDependencies: const {
+              'exhaust': ['exhaust', 'carbon_filter'],
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('tent-open')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('vent_t2_03'), findsNothing);
+  });
+
+  test('every equipment mapping product ID exists in the growshop catalog', () async {
+    final catalog = jsonDecode(
+      await rootBundle.loadString(
+        'game_assets/runtime/data/growshop_catalog.json',
+      ),
+    ) as Map<String, Object?>;
+    final mapping = jsonDecode(
+      await rootBundle.loadString(
+        'game_assets/runtime/data/growshop_equipment_mapping.json',
+      ),
+    ) as Map<String, Object?>;
+    final catalogProducts = catalog['products']! as List<Object?>;
+    final mappingEntries = mapping['entries']! as List<Object?>;
+    final catalogIds = catalogProducts
+        .map((product) => (product! as Map<String, Object?>)['id']! as String)
+        .toSet();
+    final mappingIds = mappingEntries
+        .map(
+          (entry) =>
+              (entry! as Map<String, Object?>)['product_id']! as String,
+        )
+        .toSet();
+
+    expect(mappingIds, catalogIds);
+  });
+
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:growcrafter_academy/core/economy/growshop_equipment_mapping.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,6 +12,8 @@ class TentInteriorStage extends StatefulWidget {
     this.plantCount = 0,
     this.equipmentProductIds = const {},
     this.equipmentMappingsBySlot = const {},
+    this.slotDependencies = const {},
+    this.onZoneInteraction,
     super.key,
   });
   final ValueChanged<TentZone> onZoneSelected;
@@ -22,6 +26,12 @@ class TentInteriorStage extends StatefulWidget {
 
   /// Catalog-backed mapping for each installed equipment slot, when loaded.
   final Map<String, EquipmentMappingEntry> equipmentMappingsBySlot;
+
+  /// Required installed slots for each dependent equipment slot.
+  final Map<String, List<String>> slotDependencies;
+
+  /// Runs the shared walk-to-action controller when supplied.
+  final Future<void> Function(TentZone zone)? onZoneInteraction;
 
   @override
   State<TentInteriorStage> createState() => _TentInteriorStageState();
@@ -157,6 +167,12 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
     };
     final productIds = <String>[];
     for (final slot in slots) {
+      final requiredSlots = widget.slotDependencies[slot] ?? const <String>[];
+      if (requiredSlots.any(
+        (required) => !widget.equipmentProductIds.containsKey(required),
+      )) {
+        continue;
+      }
       final productId = widget.equipmentProductIds[slot];
       if (productId != null) productIds.add(productId);
     }
@@ -191,7 +207,14 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
         padding: const EdgeInsets.all(6),
         child: FilledButton.tonal(
           key: Key('tent-zone-${zone.name}'),
-          onPressed: () => widget.onZoneSelected(zone),
+          onPressed: () {
+            final interaction = widget.onZoneInteraction;
+            if (interaction != null) {
+              unawaited(interaction(zone));
+            } else {
+              widget.onZoneSelected(zone);
+            }
+          },
           style: FilledButton.styleFrom(
             minimumSize: const Size(48, 48),
             foregroundColor: const Color(0xFF3B2A20),
