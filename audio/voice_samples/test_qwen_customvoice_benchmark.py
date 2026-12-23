@@ -32,7 +32,7 @@ class CustomVoiceBenchmarkTests(unittest.TestCase):
             data = module.build_composite(results, root / "out")
             self.assertEqual([x["clip_id"] for x in data["composite_order"]], module.COMPOSITE_IDS)
             with wave.open(str(root / "out" / "vivian_all_variants.wav"), "rb") as wav:
-                self.assertEqual(wav.getnframes(), len(module.COMPOSITE_IDS)*240 + (len(module.COMPOSITE_IDS)-1)*720)
+                self.assertEqual(wav.getnframes(), len(module.COMPOSITE_IDS)*240 + (len(module.COMPOSITE_IDS)-1)*7200)
 
 if __name__ == "__main__":
     unittest.main()

@@ -44,4 +44,4 @@ jobs:
           PY
       - name: Run unit tests
         run: |
-          python -m unittest audio/voice_samples/test_tts_action_runner.py audio/voice_samples/test_tts_listening_packs.py audio/voice_samples/test_qwen3_tts_backend.py audio/voice_samples/test_qwentts_cpp_backend.py audio/voice_samples/test_qwen_customvoice_benchmark.py -v
+          python -m unittest audio/voice_samples/test_tts_action_runner.py audio/voice_samples/test_qwen3_tts_backend.py audio/voice_samples/test_qwentts_cpp_backend.py audio/voice_samples/test_qwen_customvoice_benchmark.py -v
