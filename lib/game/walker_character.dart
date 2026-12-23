@@ -4,10 +4,10 @@ import 'dart:math' as math;
 import 'package:flutter/animation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
-import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
 import 'package:growcrafter_academy/game/c01_animation.dart';
 import 'package:growcrafter_academy/game/c01_character_sprite.dart';
+import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
+import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -132,8 +132,10 @@ class WalkerCharacter extends ConsumerStatefulWidget {
 }
 
 class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _controller;
+  // Plays the arrival action (inspect, wave, ...) once after a walk.
+  late final AnimationController _actionController;
   late Offset _position;
   late Offset _walkStart;
   late Offset _walkEnd;
@@ -161,6 +163,10 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
         AnimationController(vsync: this, duration: widget.walkDuration)
           ..addListener(_onAnimationTick)
           ..addStatusListener(_onAnimationStatus);
+    _actionController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1600),
+    );
   }
 
   @override
@@ -169,6 +175,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
       ..removeListener(_onAnimationTick)
       ..removeStatusListener(_onAnimationStatus)
       ..dispose();
+    _actionController.dispose();
     super.dispose();
   }
 
@@ -221,6 +228,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
       }
       final actionId = interaction.characterAnimationActionId ?? 'inspect';
       _currentAction = actionId;
+      _actionController.forward(from: 0);
       _characterKey.currentState?.playAction(
         actionId,
         context: C01ActionContext(
@@ -246,6 +254,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     final start = _currentPosition;
     final distance = (target - start).distance;
     _controller.stop(canceled: true);
+    _actionController.reset();
     _walkStart = start;
     _walkEnd = target;
     _walkStepCount = (distance * 8).round().clamp(1, 8).toInt();
@@ -396,7 +405,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
         return widget.child;
       }
       return AnimatedBuilder(
-        animation: _controller,
+        animation: Listenable.merge([_controller, _actionController]),
         builder: (context, _) {
           final position = _currentPosition;
           final foreground =
@@ -426,6 +435,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                       ? (details) {
                           _walkStepCount = 4;
                           _lastFootstepIndex = -1;
+                          _actionController.reset();
                           _controller.repeat(
                             period: const Duration(milliseconds: 520),
                           );
@@ -504,7 +514,9 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                               ),
                               yawDegrees: _yawDegrees,
                               // The 3D renderer expects a normalized 0..1 phase.
-                              animationPhase: _controller.isAnimating ? _controller.value : 0,
+                              animationPhase: _controller.isAnimating
+                                  ? _controller.value
+                                  : _actionController.value,
                             ),
                           ],
                         ),
