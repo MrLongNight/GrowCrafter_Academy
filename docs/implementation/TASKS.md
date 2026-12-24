@@ -84,14 +84,9 @@
 ---
 
 ## P1 · TTS-A — Spiel-Voice-Katalog (Sprecher, Sätze & Varianten gegen Eintönigkeit)
-- **Status:** `OPEN`
+- **Status:** `DONE`
 - **Scope:** `docs/tts/VOICE_LINE_CATALOG.md`.
-- **Aufgabe (anhand des echten Repos/Spiels, keine komplexen Dialoge!):**
-  1. **Spiel prüfen:** Szenen (`S01`–`S10`), `docs/gameplay/INTERACTION_MATRIX.md`, Shops, GrowLink-Warnungen, Tutorial/Prüfungs-Feedback und NPCs durchgehen und festlegen, **wo überhaupt jemand sprechen sollte** (z. B. Growshop-Verkäufer, Seedshop-Berater, Buddy/Park, GrowLink-/System-Warnungen, Tutorial-Stimme).
-  2. **Sätze & Varianten-Anzahl definieren:** Keine komplexen Gespräche — sondern kurze, treffende Spiel-Sätze (Begrüßung, Kauf/Danke, Beratungshinweis, Warnmeldung, Abschied, Event-Reaktion). Für jeden Satz-Typ bewusst **mehrere natürliche Varianten** festlegen (z. B. 5–6 Varianten bei häufigen Shop-Begrüßungen, 3–4 bei Kauf/Beratung, 2–3 bei selteneren Warnungen), damit sich das Spiel nach wenigen Minuten nicht eintönig wiederholt.
-  3. **Kompaktes Tabellen-Format:** Pro Kategorie/Sprecher: `cue_id` | `Szene/Auslöser` | `Sprecher` | `Emotion/Stil` | `Varianten-Anzahl` | `Konkrete DE-Beispielsätze (alle Varianten)` — am Ende **Gesamt-Clipzahl** & geschätzte Generierungszeit. Keine offenen Fragen im Dokument parken.
-- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
-
+- **Ergebnis:** 10 Szenen und reale Interaktions-/UI-Flows geprüft; Sprecher nur für belegte Spielmomente festgelegt (Shopkeeper S01, Seedshop-Off, System-/GrowLink-Ereignisse, Exam-Ergebnis). Nicht vorhandene Tutorial- und Park-NPC-Dialoge sowie gesperrte/Übergangsszenen bewusst ausgeschlossen. Katalog enthält 20 Cue-Gruppen mit 70 kurzen DE-Varianten; CPU-Generierungsaufwand aus Benchmark-RTF #180 auf ca. 7,4 min geschätzt.
 ---
 
 ## P1 · TTS-B — Backend auf `gabriele-mastrapasqua/qwen3-tts` umstellen (natives `--emotion`/STEER, `--rate`, `--volume`, `--steer-weight`, Inline-Tags)
