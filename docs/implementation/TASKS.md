@@ -86,6 +86,9 @@
   3. **Pro Sound-Eintrag genau 6 kompakte Spalten (kein Roman!):**
      `sound_id` | `Typ` (`sfx` / `loop` / `ambience` / `ui` / `music`) | `Szene / Auslöser` | `Prio` (`P0-MVP` / `P1-Polish` / `P2-Nice`) | `Bestand` (`QA vorhanden` / `CC0-Rohkandidat vorhanden` / `fehlt`) | `Quelle/Notiz`.
   4. Am Ende eine **kompakte Stückzahl-Zusammenfassung** (wie viele `P0-MVP` vs. `P1` vs. `P2`, wie viele schon als QA/CC0 da sind und wie viele wirklich noch beschafft/erzeugt werden müssen).
+  5. **Wichtige Prozess-Regel (verbindlich in `AUDIO_NEEDS_MATRIX.md` festhalten):**
+     - **QA-Hörfreigaben sind KEINE Blocker!** Kein Agent sperrt Folge-Tasks wegen fehlender Nutzer-Hörfreigabe — der Nutzer entscheidet selbst, wann er probehört.
+     - **Gebündeltes Probehören statt Einzeldateien:** Fürs Probehören werden Sounds immer als **eine Sammel-Aufnahme pro Szene (bzw. pro Kategorie wie UI)** zusammengeschnitten (inkl. kurzer Tracklist/Zeitmarken) — niemals zig Mini-Dateien einzeln.
 - **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
 
 ---
@@ -109,11 +112,11 @@
 
 ---
 
-## Nutzer-Freigaben & Content-Lieferungen
+## Nutzer-Lieferungen & optionale Hörprüfungen *(Hörprüfungen sind KEINE Blocker!)*
 1. **P0 · Kurse & Fragenpools (Gemini):** DE/EN-Lerninhalte & Prüfungsfragen für Kerntracks **T1, T8, T9** nach `game_assets/runtime/content/` liefern (aktuell nur 1 DE-Datei vorhanden).
-2. **P0 · Audio-Hörfreigabe:** Die 14 fertigen MVP-P0-QA-SFX anhören + die 4 kurzen Entscheidungen aus `docs/assets/AUDIO_NEEDS_MATRIX.md` (Abschnitt 6) treffen → danach Promotion nach `runtime/audio/sfx/`.
-3. **P1 · Fehlende MVP-Grafiken (Gemini, nach S01-Pipeline-Fix):** Pflanzenwachstums-Sprites, Kern-Equipment-Sheets, `S10_entsorgung` & `S09_job_lager`.
-4. **P2 · TTS-Hörprüfung:** Artifact `17700904376` aus Benchmark-Run `#180` anhören (`vivian_all_variants.wav` + `[hmm]`-Probe).
+2. **P1 · Fehlende MVP-Grafiken (Gemini, nach S01-Pipeline-Fix):** Pflanzenwachstums-Sprites, Kern-Equipment-Sheets, `S10_entsorgung` & `S09_job_lager`.
+3. **Optional (wann immer du willst) · Audio-Probehören:** Immer gebündelt als **eine Sammel-Aufnahme pro Szene/Kategorie** (nicht 14 lose Einzel-Clips) — blockiert keine weiteren Audio-Tasks.
+4. **Optional · TTS-Hörprüfung:** Artifact `17700904376` aus Benchmark-Run `#180` (`vivian_all_variants.wav`).
 
 ---
 
