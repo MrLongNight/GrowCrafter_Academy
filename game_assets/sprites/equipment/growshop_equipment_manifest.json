@@ -1,0 +1,6221 @@
+{
+  "schema_version": "1.0.0",
+  "package_id": "growcrafter_equipment_catalog_128",
+  "project": "GrowCrafter Academy",
+  "target_scenes": [
+    "S01_growshop",
+    "S04_schlafzimmer_growzelt"
+  ],
+  "reference_resolution": "1920x1080",
+  "source_format": "jpg",
+  "target_runtime_format": "webp",
+  "chroma_key_hex": "#FF00FF",
+  "style_bible": {
+    "art_style": "2D adult comic / cartoon game art",
+    "outline_hex": "#3B2A20",
+    "shading": "Flat cel shading with 1 soft shadow tone, light source top-left",
+    "camera_tent_cells": "Strict 1-point frontal orthographic (0 deg horizontal, 90 deg vertical, eye height ~55%)",
+    "camera_shop_card": "Clean 3/4 front view (~20 deg from above, centered ~78% fill)"
+  },
+  "total_batches": 13,
+  "images_count": 128,
+  "mvp_count": 65,
+  "non_mvp_count": 63,
+  "batch_counts": {
+    "1": 10,
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10,
+    "6": 10,
+    "7": 10,
+    "8": 10,
+    "9": 10,
+    "10": 10,
+    "11": 10,
+    "12": 10,
+    "13": 8
+  },
+  "size_class_counts": {
+    "xl": 9,
+    "s": 48,
+    "m": 71
+  },
+  "zone_counts": {
+    "zone_shell": 12,
+    "zone_pole_wall": 9,
+    "zone_lamp": 9,
+    "zone_ceiling": 13,
+    "zone_floor_pots": 46,
+    "zone_floor_utility": 39
+  },
+  "size_classes_px": {
+    "xl": {
+      "width": 550,
+      "height": 720
+    },
+    "m": {
+      "width": 420,
+      "height": 320
+    },
+    "s": {
+      "width": 260,
+      "height": 180
+    },
+    "xs": {
+      "width": 120,
+      "height": 90
+    }
+  },
+  "qa_review_items": [
+    {
+      "product_id": "vent_t3_03",
+      "file": "vent_t3_03__grid2x2__s_NEW.jpg",
+      "note": "Minor purple contact shadow in cell 1 (shop_card); cells 2-4 clean."
+    },
+    {
+      "product_id": "met_t3_01",
+      "file": "met_t3_01__grid2x2__s_NEW.jpg",
+      "note": "Subtle purple contact shadow beneath console/scale."
+    },
+    {
+      "product_id": "nut_t1_02",
+      "file": "nut_t1_02__grid2x2__s_NEW.jpg",
+      "note": "Thin baseline stroke drawn beneath bottles in cells 2-4."
+    },
+    {
+      "product_id": "ph_t2_01",
+      "file": "ph_t2_01__grid2x2__s_NEW.jpg",
+      "note": "Minor purple contact shadow under microscope base/tray."
+    },
+    {
+      "product_id": "ph_t3_01",
+      "file": "ph_t3_01__grid2x2__s_NEW.jpg",
+      "note": "Very subtle purple contact shadow beneath analyzer/tray."
+    },
+    {
+      "product_id": "out_sh_t3_02",
+      "file": "out_sh_t3_02__grid2x2__m_NEW.jpg",
+      "note": "White cell divider borders present around the 4 cells; recommended for clean re-render before auto-slicing."
+    },
+    {
+      "product_id": "nut_t3_02",
+      "file": "nut_t3_02__grid2x2__s_NEW.jpg",
+      "note": "Very subtle purple contact shadow beneath bottles/pipette."
+    },
+    {
+      "product_id": "ls_t2_04",
+      "file": "ls_t2_04__grid2x2__m_NEW.jpg",
+      "note": "Faint purple contact shadow beneath pots/bags."
+    }
+  ],
+  "items": [
+    {
+      "nr": "001",
+      "batch": 1,
+      "product_id": "tent_t1_01",
+      "name": "StartBox 80 (80x80x160 cm)",
+      "mvp": true,
+      "file": "tent_t1_01__grid2x2__xl_NEW.jpg",
+      "repo_path": "game_assets/equipment/tent_t1_01__grid2x2__xl_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "xl",
+      "cell_target_px": {
+        "width": 550,
+        "height": 720
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "exhaust_port_top_right",
+          "type": "duct_out",
+          "x_norm": 0.8,
+          "y_norm": 0.17,
+          "dir": "right"
+        },
+        {
+          "id": "cable_port_bottom_right",
+          "type": "cable_out",
+          "x_norm": 0.82,
+          "y_norm": 0.82,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "nr": "002",
+      "batch": 1,
+      "product_id": "tent_t1_02",
+      "name": "EcoGrow 80 (80x80x180 cm)",
+      "mvp": true,
+      "file": "tent_t1_02__grid2x2__xl_NEW.jpg",
+      "repo_path": "game_assets/equipment/tent_t1_02__grid2x2__xl_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "xl",
+      "cell_target_px": {
+        "width": 550,
+        "height": 720
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "exhaust_port_top_right",
+          "type": "duct_out",
+          "x_norm": 0.8,
+          "y_norm": 0.16,
+          "dir": "right"
+        },
+        {
+          "id": "cable_port_bottom_right",
+          "type": "cable_out",
+          "x_norm": 0.81,
+          "y_norm": 0.84,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "nr": "003",
+      "batch": 1,
+      "product_id": "tent_t1_03",
+      "name": "HomeTent 90 (90x90x180 cm)",
+      "mvp": true,
+      "file": "tent_t1_03__grid2x2__xl_NEW.jpg",
+      "repo_path": "game_assets/equipment/tent_t1_03__grid2x2__xl_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "xl",
+      "cell_target_px": {
+        "width": 550,
+        "height": 720
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "exhaust_port_top_right",
+          "type": "duct_out",
+          "x_norm": 0.81,
+          "y_norm": 0.17,
+          "dir": "right"
+        },
+        {
+          "id": "cable_port_bottom_right",
+          "type": "cable_out",
+          "x_norm": 0.82,
+          "y_norm": 0.82,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "nr": "004",
+      "batch": 1,
+      "product_id": "tent_t2_01",
+      "name": "ProLine 100 (100x100x200 cm)",
+      "mvp": true,
+      "file": "tent_t2_01__grid2x2__xl_NEW.jpg",
+      "repo_path": "game_assets/equipment/tent_t2_01__grid2x2__xl_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "xl",
+      "cell_target_px": {
+        "width": 550,
+        "height": 720
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "exhaust_port_top_right",
+          "type": "duct_out",
+          "x_norm": 0.8,
+          "y_norm": 0.17,
+          "dir": "right"
+        },
+        {
+          "id": "cable_port_bottom_right",
+          "type": "cable_out",
+          "x_norm": 0.81,
+          "y_norm": 0.83,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "nr": "005",
+      "batch": 1,
+      "product_id": "tent_t2_02",
+      "name": "AeroShell 100 (inkl. Anti-Unterdruck-Stangen)",
+      "mvp": true,
+      "file": "tent_t2_02__grid2x2__xl_NEW.jpg",
+      "repo_path": "game_assets/equipment/tent_t2_02__grid2x2__xl_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "xl",
+      "cell_target_px": {
+        "width": 550,
+        "height": 720
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "exhaust_port_top_right",
+          "type": "duct_out",
+          "x_norm": 0.82,
+          "y_norm": 0.18,
+          "dir": "right"
+        },
+        {
+          "id": "cable_port_bottom_right",
+          "type": "cable_out",
+          "x_norm": 0.82,
+          "y_norm": 0.83,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "nr": "006",
+      "batch": 1,
+      "product_id": "tent_t2_03",
+      "name": "DualBay 120x60 Panorama",
+      "mvp": true,
+      "file": "tent_t2_03__grid2x2__xl_NEW.jpg",
+      "repo_path": "game_assets/equipment/tent_t2_03__grid2x2__xl_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "xl",
+      "cell_target_px": {
+        "width": 550,
+        "height": 720
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "exhaust_port_top_right",
+          "type": "duct_out",
+          "x_norm": 0.86,
+          "y_norm": 0.22,
+          "dir": "right"
+        },
+        {
+          "id": "cable_port_bottom_right",
+          "type": "cable_out",
+          "x_norm": 0.86,
+          "y_norm": 0.82,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "nr": "007",
+      "batch": 1,
+      "product_id": "tent_t3_01",
+      "name": "IsoVault 120 (Akustik- & Thermowand)",
+      "mvp": true,
+      "file": "tent_t3_01__grid2x2__xl_NEW.jpg",
+      "repo_path": "game_assets/equipment/tent_t3_01__grid2x2__xl_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "xl",
+      "cell_target_px": {
+        "width": 550,
+        "height": 720
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "exhaust_port_top_right",
+          "type": "duct_out",
+          "x_norm": 0.8,
+          "y_norm": 0.19,
+          "dir": "right"
+        },
+        {
+          "id": "cable_port_bottom_right",
+          "type": "cable_out",
+          "x_norm": 0.81,
+          "y_norm": 0.82,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "nr": "008",
+      "batch": 1,
+      "product_id": "tent_t3_02",
+      "name": "LabChamber S3 (Cleanroom-Dichtlippen)",
+      "mvp": true,
+      "file": "tent_t3_02__grid2x2__xl_NEW.jpg",
+      "repo_path": "game_assets/equipment/tent_t3_02__grid2x2__xl_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "xl",
+      "cell_target_px": {
+        "width": 550,
+        "height": 720
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "exhaust_port_top_right",
+          "type": "duct_out",
+          "x_norm": 0.86,
+          "y_norm": 0.22,
+          "dir": "right"
+        },
+        {
+          "id": "cable_port_bottom_right",
+          "type": "cable_out",
+          "x_norm": 0.87,
+          "y_norm": 0.85,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "nr": "009",
+      "batch": 1,
+      "product_id": "tent_t3_03",
+      "name": "StealthSchrank Eiche (Möbel-Growkabine)",
+      "mvp": true,
+      "file": "tent_t3_03__grid2x2__xl_NEW.jpg",
+      "repo_path": "game_assets/equipment/tent_t3_03__grid2x2__xl_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "xl",
+      "cell_target_px": {
+        "width": 550,
+        "height": 720
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.94
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "exhaust_port_top_right",
+          "type": "duct_out",
+          "x_norm": 0.8,
+          "y_norm": 0.16,
+          "dir": "right"
+        },
+        {
+          "id": "cable_port_bottom_right",
+          "type": "cable_out",
+          "x_norm": 0.81,
+          "y_norm": 0.81,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "nr": "010",
+      "batch": 1,
+      "product_id": "led_acc_t1_01",
+      "name": "KlickUhr Mechanisch + Seilzug-Paar",
+      "mvp": true,
+      "file": "led_acc_t1_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/led_acc_t1_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "anchor_norm": {
+        "x": 0.12,
+        "y": 0.48
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "power_socket_front",
+          "type": "cable_out",
+          "x_norm": 0.24,
+          "y_norm": 0.72,
+          "dir": "down"
+        },
+        {
+          "id": "ratchet_hook_1",
+          "type": "hang_point",
+          "x_norm": 0.62,
+          "y_norm": 0.82,
+          "dir": "down"
+        },
+        {
+          "id": "ratchet_hook_2",
+          "type": "hang_point",
+          "x_norm": 0.82,
+          "y_norm": 0.82,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "nr": "011",
+      "batch": 2,
+      "product_id": "led_acc_t1_02",
+      "name": "DigiTakt Zeitschaltuhr + Ratschen-Pro",
+      "mvp": true,
+      "file": "led_acc_t1_02__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/led_acc_t1_02__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "anchor_norm": {
+        "x": 0.12,
+        "y": 0.48
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "power_socket_front",
+          "type": "cable_out",
+          "x_norm": 0.25,
+          "y_norm": 0.72,
+          "dir": "down"
+        },
+        {
+          "id": "ratchet_hook_1",
+          "type": "hang_point",
+          "x_norm": 0.61,
+          "y_norm": 0.84,
+          "dir": "down"
+        },
+        {
+          "id": "ratchet_hook_2",
+          "type": "hang_point",
+          "x_norm": 0.82,
+          "y_norm": 0.84,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "nr": "012",
+      "batch": 2,
+      "product_id": "led_t1_01",
+      "name": "FunzelBoard 120W (fix)",
+      "mvp": true,
+      "file": "led_t1_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/led_t1_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.34
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "hang_eyelet_left",
+          "type": "hang_point",
+          "x_norm": 0.25,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "hang_eyelet_right",
+          "type": "hang_point",
+          "x_norm": 0.75,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "power_in_top",
+          "type": "cable_in",
+          "x_norm": 0.5,
+          "y_norm": 0.2,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "013",
+      "batch": 2,
+      "product_id": "led_t1_02",
+      "name": "FuchsStart 150W (3-Stufen)",
+      "mvp": true,
+      "file": "led_t1_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/led_t1_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.34
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "hang_eyelet_left",
+          "type": "hang_point",
+          "x_norm": 0.25,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "hang_eyelet_right",
+          "type": "hang_point",
+          "x_norm": 0.75,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "power_in_top",
+          "type": "cable_in",
+          "x_norm": 0.5,
+          "y_norm": 0.2,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "014",
+      "batch": 2,
+      "product_id": "led_t1_03",
+      "name": "MiniSun 150W Stufenlos",
+      "mvp": true,
+      "file": "led_t1_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/led_t1_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.34
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "hang_eyelet_left",
+          "type": "hang_point",
+          "x_norm": 0.25,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "hang_eyelet_right",
+          "type": "hang_point",
+          "x_norm": 0.75,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "power_in_top",
+          "type": "cable_in",
+          "x_norm": 0.5,
+          "y_norm": 0.2,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "015",
+      "batch": 2,
+      "product_id": "led_t2_01",
+      "name": "QuadPanel 240W Dim",
+      "mvp": true,
+      "file": "led_t2_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/led_t2_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.34
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "hang_eyelet_left",
+          "type": "hang_point",
+          "x_norm": 0.25,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "hang_eyelet_right",
+          "type": "hang_point",
+          "x_norm": 0.75,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "power_in_top",
+          "type": "cable_in",
+          "x_norm": 0.5,
+          "y_norm": 0.2,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "016",
+      "batch": 2,
+      "product_id": "led_t2_02",
+      "name": "RasterBar 260W (4-Bar)",
+      "mvp": true,
+      "file": "led_t2_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/led_t2_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.34
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "hang_eyelet_left",
+          "type": "hang_point",
+          "x_norm": 0.25,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "hang_eyelet_right",
+          "type": "hang_point",
+          "x_norm": 0.75,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "power_in_top",
+          "type": "cable_in",
+          "x_norm": 0.5,
+          "y_norm": 0.2,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "017",
+      "batch": 2,
+      "product_id": "led_t2_03",
+      "name": "EvoGrid 300W (0-10V Ready)",
+      "mvp": true,
+      "file": "led_t2_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/led_t2_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.34
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "hang_eyelet_left",
+          "type": "hang_point",
+          "x_norm": 0.25,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "hang_eyelet_right",
+          "type": "hang_point",
+          "x_norm": 0.75,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "control_0_10v_port",
+          "type": "signal_in",
+          "x_norm": 0.5,
+          "y_norm": 0.2,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "018",
+      "batch": 2,
+      "product_id": "led_t3_01",
+      "name": "ApexBar 320W (10 % Blau-Optimum)",
+      "mvp": true,
+      "file": "led_t3_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/led_t3_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.34
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "hang_eyelet_left",
+          "type": "hang_point",
+          "x_norm": 0.25,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "hang_eyelet_right",
+          "type": "hang_point",
+          "x_norm": 0.75,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "power_in_top",
+          "type": "cable_in",
+          "x_norm": 0.5,
+          "y_norm": 0.2,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "019",
+      "batch": 2,
+      "product_id": "led_t3_02",
+      "name": "ePAR-Matrix 360W (inkl. 6 % Far-Red)",
+      "mvp": true,
+      "file": "led_t3_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/led_t3_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.34
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "hang_eyelet_left",
+          "type": "hang_point",
+          "x_norm": 0.25,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "hang_eyelet_right",
+          "type": "hang_point",
+          "x_norm": 0.75,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "power_in_top",
+          "type": "cable_in",
+          "x_norm": 0.5,
+          "y_norm": 0.2,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "020",
+      "batch": 2,
+      "product_id": "led_t3_03",
+      "name": "PhotonLab 420W Dual-Channel",
+      "mvp": true,
+      "file": "led_t3_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/led_t3_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.34
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "hang_eyelet_left",
+          "type": "hang_point",
+          "x_norm": 0.25,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "hang_eyelet_right",
+          "type": "hang_point",
+          "x_norm": 0.75,
+          "y_norm": 0.18,
+          "dir": "up"
+        },
+        {
+          "id": "power_in_top",
+          "type": "cable_in",
+          "x_norm": 0.5,
+          "y_norm": 0.2,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "021",
+      "batch": 3,
+      "product_id": "shared_duct_kit",
+      "name": "Modularer Abluftschlauch- & Schellen-Baukasten (6 Teile)",
+      "mvp": true,
+      "file": "shared_duct_kit__grid3x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/shared_duct_kit__grid3x2__s_NEW.jpg",
+      "mode": "grid3x2",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "duct_straight_short",
+        "duct_straight_long",
+        "duct_elbow_45",
+        "duct_elbow_90",
+        "hose_clamp_steel",
+        "tent_wall_flange"
+      ],
+      "zone": "zone_ceiling",
+      "anchor": "center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.16
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "duct_left",
+          "type": "duct_in",
+          "x_norm": 0.08,
+          "y_norm": 0.5,
+          "dir": "left"
+        },
+        {
+          "id": "duct_right",
+          "type": "duct_out",
+          "x_norm": 0.92,
+          "y_norm": 0.5,
+          "dir": "right"
+        }
+      ]
+    },
+    {
+      "nr": "022",
+      "batch": 3,
+      "product_id": "akf_t2_01",
+      "name": "EcoCarbon 400 + Vorfilter-3er-Pack",
+      "mvp": true,
+      "file": "akf_t2_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/akf_t2_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.28,
+        "y": 0.15
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "flange_out_right",
+          "type": "duct_out",
+          "x_norm": 0.9,
+          "y_norm": 0.5,
+          "dir": "right"
+        }
+      ]
+    },
+    {
+      "nr": "023",
+      "batch": 3,
+      "product_id": "akf_t2_02",
+      "name": "ProPellet CTC75 (500 m³/h) + Hygiene-Set",
+      "mvp": true,
+      "file": "akf_t2_02__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/akf_t2_02__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.28,
+        "y": 0.15
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "flange_out_right",
+          "type": "duct_out",
+          "x_norm": 0.9,
+          "y_norm": 0.5,
+          "dir": "right"
+        }
+      ]
+    },
+    {
+      "nr": "024",
+      "batch": 3,
+      "product_id": "akf_t2_03",
+      "name": "Nachfüll-AKF HydroShield 600",
+      "mvp": true,
+      "file": "akf_t2_03__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/akf_t2_03__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.28,
+        "y": 0.15
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "flange_out_right",
+          "type": "duct_out",
+          "x_norm": 0.9,
+          "y_norm": 0.5,
+          "dir": "right"
+        }
+      ]
+    },
+    {
+      "nr": "025",
+      "batch": 3,
+      "product_id": "vent_t1_01",
+      "name": "Röhre 180 Basis-Set (AC + AKF + Clip-Fan)",
+      "mvp": true,
+      "file": "vent_t1_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/vent_t1_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.56,
+        "y": 0.15
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "duct_in_left",
+          "type": "duct_in",
+          "x_norm": 0.14,
+          "y_norm": 0.5,
+          "dir": "left"
+        },
+        {
+          "id": "duct_out_right",
+          "type": "duct_out",
+          "x_norm": 0.88,
+          "y_norm": 0.5,
+          "dir": "right"
+        }
+      ],
+      "secondary_zone": "zone_pole_wall"
+    },
+    {
+      "nr": "026",
+      "batch": 3,
+      "product_id": "vent_t1_02",
+      "name": "CleanAir 220 Komplett (2-Stufen + AKF)",
+      "mvp": true,
+      "file": "vent_t1_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/vent_t1_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.56,
+        "y": 0.15
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "duct_in_left",
+          "type": "duct_in",
+          "x_norm": 0.14,
+          "y_norm": 0.5,
+          "dir": "left"
+        },
+        {
+          "id": "duct_out_right",
+          "type": "duct_out",
+          "x_norm": 0.88,
+          "y_norm": 0.5,
+          "dir": "right"
+        }
+      ],
+      "secondary_zone": "zone_pole_wall"
+    },
+    {
+      "nr": "027",
+      "batch": 3,
+      "product_id": "vent_t1_03",
+      "name": "QuietStart 250 (gedämmt + Clip-Fan)",
+      "mvp": true,
+      "file": "vent_t1_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/vent_t1_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.56,
+        "y": 0.15
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "duct_in_left",
+          "type": "duct_in",
+          "x_norm": 0.14,
+          "y_norm": 0.5,
+          "dir": "left"
+        },
+        {
+          "id": "duct_out_right",
+          "type": "duct_out",
+          "x_norm": 0.88,
+          "y_norm": 0.5,
+          "dir": "right"
+        }
+      ],
+      "secondary_zone": "zone_pole_wall"
+    },
+    {
+      "nr": "028",
+      "batch": 3,
+      "product_id": "vent_t2_01",
+      "name": "EC-Boost 350 (Thermo-Fühler + 2x Oszillations-Fan)",
+      "mvp": true,
+      "file": "vent_t2_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/vent_t2_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.56,
+        "y": 0.15
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "duct_in_left",
+          "type": "duct_in",
+          "x_norm": 0.14,
+          "y_norm": 0.5,
+          "dir": "left"
+        },
+        {
+          "id": "duct_out_right",
+          "type": "duct_out",
+          "x_norm": 0.88,
+          "y_norm": 0.5,
+          "dir": "right"
+        }
+      ],
+      "secondary_zone": "zone_pole_wall"
+    },
+    {
+      "nr": "029",
+      "batch": 3,
+      "product_id": "vent_t2_02",
+      "name": "WhisperEC 400 + 2x Schwenk-Umluft",
+      "mvp": true,
+      "file": "vent_t2_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/vent_t2_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.56,
+        "y": 0.15
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "duct_in_left",
+          "type": "duct_in",
+          "x_norm": 0.14,
+          "y_norm": 0.5,
+          "dir": "left"
+        },
+        {
+          "id": "duct_out_right",
+          "type": "duct_out",
+          "x_norm": 0.88,
+          "y_norm": 0.5,
+          "dir": "right"
+        }
+      ],
+      "secondary_zone": "zone_pole_wall"
+    },
+    {
+      "nr": "030",
+      "batch": 3,
+      "product_id": "vent_t2_03",
+      "name": "VPD-Inline 480 (EC + Klima-Sonde)",
+      "mvp": true,
+      "file": "vent_t2_03__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/vent_t2_03__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.56,
+        "y": 0.15
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "duct_in_left",
+          "type": "duct_in",
+          "x_norm": 0.14,
+          "y_norm": 0.5,
+          "dir": "left"
+        },
+        {
+          "id": "duct_out_right",
+          "type": "duct_out",
+          "x_norm": 0.88,
+          "y_norm": 0.5,
+          "dir": "right"
+        }
+      ]
+    },
+    {
+      "nr": "031",
+      "batch": 4,
+      "product_id": "vent_t3_01",
+      "name": "SilentMax EC 680 (Schallgedämmt)",
+      "mvp": true,
+      "file": "vent_t3_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/vent_t3_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.56,
+        "y": 0.15
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "duct_in_left",
+          "type": "duct_in",
+          "x_norm": 0.14,
+          "y_norm": 0.5,
+          "dir": "left"
+        },
+        {
+          "id": "duct_out_right",
+          "type": "duct_out",
+          "x_norm": 0.88,
+          "y_norm": 0.5,
+          "dir": "right"
+        }
+      ]
+    },
+    {
+      "nr": "032",
+      "batch": 4,
+      "product_id": "vent_t3_02",
+      "name": "LaminarFlow Pro Set (EC-Turbine + 2x EC-Balken)",
+      "mvp": true,
+      "file": "vent_t3_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/vent_t3_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.56,
+        "y": 0.15
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "duct_in_left",
+          "type": "duct_in",
+          "x_norm": 0.14,
+          "y_norm": 0.5,
+          "dir": "left"
+        },
+        {
+          "id": "duct_out_right",
+          "type": "duct_out",
+          "x_norm": 0.88,
+          "y_norm": 0.5,
+          "dir": "right"
+        }
+      ],
+      "secondary_zone": "zone_pole_wall"
+    },
+    {
+      "nr": "033",
+      "batch": 4,
+      "product_id": "vent_t3_03",
+      "name": "CTC80 Industrie-Set + AeroVortex EC",
+      "mvp": true,
+      "file": "vent_t3_03__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/vent_t3_03__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.15
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "duct_out_right",
+          "type": "duct_out",
+          "x_norm": 0.88,
+          "y_norm": 0.5,
+          "dir": "right"
+        },
+        {
+          "id": "hang_eyelet_left",
+          "type": "hang_point",
+          "x_norm": 0.62,
+          "y_norm": 0.24,
+          "dir": "up"
+        },
+        {
+          "id": "hang_eyelet_right",
+          "type": "hang_point",
+          "x_norm": 0.74,
+          "y_norm": 0.24,
+          "dir": "up"
+        }
+      ],
+      "qa_note": "Minor purple contact shadow in cell 1 (shop_card); cells 2-4 clean."
+    },
+    {
+      "nr": "034",
+      "batch": 4,
+      "product_id": "soil_t1_01",
+      "name": "3x 11-L-Plastiktopf + Universal-Erde 40 L",
+      "mvp": true,
+      "file": "soil_t1_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/soil_t1_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "035",
+      "batch": 4,
+      "product_id": "soil_t1_02",
+      "name": "3x 14-L-Vierkant + LightMix 50 L + Mini-Gewächshaus",
+      "mvp": true,
+      "file": "soil_t1_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/soil_t1_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "036",
+      "batch": 4,
+      "product_id": "soil_t1_03",
+      "name": "3x 15-L-DrainTopf + AllMix Struktur-Erde 50 L",
+      "mvp": true,
+      "file": "soil_t1_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/soil_t1_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "037",
+      "batch": 4,
+      "product_id": "soil_t2_01",
+      "name": "3x 15-L-Stofftopf Basic + Perlit 10 L",
+      "mvp": true,
+      "file": "soil_t2_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/soil_t2_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "038",
+      "batch": 4,
+      "product_id": "soil_t2_02",
+      "name": "3x 15-L-AirPrune Lochtopf + Bims-Strukturmix",
+      "mvp": true,
+      "file": "soil_t2_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/soil_t2_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "039",
+      "batch": 4,
+      "product_id": "soil_t2_03",
+      "name": "3x 20-L-Atmungs-Gewebetopf Pro + Untersetzer-Rost",
+      "mvp": true,
+      "file": "soil_t2_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/soil_t2_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "040",
+      "batch": 4,
+      "product_id": "met_t1_01",
+      "name": "KlimaMini Thermo-Hygrometer",
+      "mvp": true,
+      "file": "met_t1_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/met_t1_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "anchor_norm": {
+        "x": 0.14,
+        "y": 0.48
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "pole_clamp_left",
+          "type": "pole_mount",
+          "x_norm": 0.14,
+          "y_norm": 0.5,
+          "dir": "left"
+        }
+      ]
+    },
+    {
+      "nr": "041",
+      "batch": 5,
+      "product_id": "met_t1_02",
+      "name": "DualCheck Digital (Min/Max + pH-Teststreifen)",
+      "mvp": true,
+      "file": "met_t1_02__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/met_t1_02__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "anchor_norm": {
+        "x": 0.14,
+        "y": 0.48
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "pole_clamp_left",
+          "type": "pole_mount",
+          "x_norm": 0.14,
+          "y_norm": 0.5,
+          "dir": "left"
+        }
+      ]
+    },
+    {
+      "nr": "042",
+      "batch": 5,
+      "product_id": "met_t1_03",
+      "name": "KlimaFunksensor Duo (2 Zonen + Alarm)",
+      "mvp": true,
+      "file": "met_t1_03__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/met_t1_03__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "anchor_norm": {
+        "x": 0.14,
+        "y": 0.48
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "pole_clamp_left",
+          "type": "pole_mount",
+          "x_norm": 0.14,
+          "y_norm": 0.5,
+          "dir": "left"
+        }
+      ]
+    },
+    {
+      "nr": "043",
+      "batch": 5,
+      "product_id": "met_t2_01",
+      "name": "GelbStift pH/EC Kombi (1-Punkt)",
+      "mvp": true,
+      "file": "met_t2_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/met_t2_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "044",
+      "batch": 5,
+      "product_id": "met_t2_02",
+      "name": "ProPen pH & EC Set (2-Punkt, ATC, KCl & Puffer)",
+      "mvp": true,
+      "file": "met_t2_02__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/met_t2_02__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "045",
+      "batch": 5,
+      "product_id": "met_t2_03",
+      "name": "Lux2PAR Basis-Quantenmeter + Outdoor-Logger",
+      "mvp": true,
+      "file": "met_t2_03__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/met_t2_03__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "anchor_norm": {
+        "x": 0.14,
+        "y": 0.48
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "pole_clamp_left",
+          "type": "pole_mount",
+          "x_norm": 0.14,
+          "y_norm": 0.5,
+          "dir": "left"
+        }
+      ]
+    },
+    {
+      "nr": "046",
+      "batch": 5,
+      "product_id": "met_t3_01",
+      "name": "LabBench pH/EC/Temp + Präzisions-Salzwaage",
+      "mvp": true,
+      "file": "met_t3_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/met_t3_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [],
+      "qa_note": "Subtle purple contact shadow beneath console/scale."
+    },
+    {
+      "nr": "047",
+      "batch": 5,
+      "product_id": "met_t3_02",
+      "name": "IR-LeafTemp + TDR-Substratsonde (VWC/Poren-EC/Temp)",
+      "mvp": true,
+      "file": "met_t3_02__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/met_t3_02__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "anchor_norm": {
+        "x": 0.14,
+        "y": 0.48
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "pole_clamp_left",
+          "type": "pole_mount",
+          "x_norm": 0.14,
+          "y_norm": 0.5,
+          "dir": "left"
+        }
+      ]
+    },
+    {
+      "nr": "048",
+      "batch": 5,
+      "product_id": "met_t3_03",
+      "name": "Ionen-Photometer + Inline-Sonde (pH/EC/DO/ORP) + Strommesser",
+      "mvp": true,
+      "file": "met_t3_03__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/met_t3_03__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "anchor_norm": {
+        "x": 0.14,
+        "y": 0.48
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "pole_clamp_left",
+          "type": "pole_mount",
+          "x_norm": 0.14,
+          "y_norm": 0.5,
+          "dir": "left"
+        },
+        {
+          "id": "power_socket_front",
+          "type": "cable_out",
+          "x_norm": 0.85,
+          "y_norm": 0.62,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "nr": "049",
+      "batch": 5,
+      "product_id": "sec_t1_01",
+      "name": "KlippSchloss 30",
+      "mvp": true,
+      "file": "sec_t1_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/sec_t1_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_shell",
+      "anchor": "center",
+      "anchor_norm": {
+        "x": 0.86,
+        "y": 0.55
+      },
+      "z_layer": "l3_occlusion",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "zipper_lock_shackle",
+          "type": "shell_lock",
+          "x_norm": 0.5,
+          "y_norm": 0.32,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "050",
+      "batch": 5,
+      "product_id": "sec_t1_02",
+      "name": "SafeZip Doppel-Set",
+      "mvp": true,
+      "file": "sec_t1_02__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/sec_t1_02__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_shell",
+      "anchor": "center",
+      "anchor_norm": {
+        "x": 0.86,
+        "y": 0.55
+      },
+      "z_layer": "l3_occlusion",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "zipper_lock_left",
+          "type": "shell_lock",
+          "x_norm": 0.36,
+          "y_norm": 0.28,
+          "dir": "up"
+        },
+        {
+          "id": "zipper_lock_right",
+          "type": "shell_lock",
+          "x_norm": 0.64,
+          "y_norm": 0.28,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "051",
+      "batch": 6,
+      "product_id": "sec_t1_03",
+      "name": "BioRiegel Stahl-Set",
+      "mvp": true,
+      "file": "sec_t1_03__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/sec_t1_03__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_shell",
+      "anchor": "center",
+      "anchor_norm": {
+        "x": 0.86,
+        "y": 0.55
+      },
+      "z_layer": "l3_occlusion",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "zipper_lock_shackle",
+          "type": "shell_lock",
+          "x_norm": 0.5,
+          "y_norm": 0.3,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "052",
+      "batch": 6,
+      "product_id": "nut_t1_01",
+      "name": "Grün&Blüte Duo (2x 500 ml)",
+      "mvp": true,
+      "file": "nut_t1_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t1_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "053",
+      "batch": 6,
+      "product_id": "nut_t1_02",
+      "name": "StartKomplett A+B (2x 1 L)",
+      "mvp": true,
+      "file": "nut_t1_02__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t1_02__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [],
+      "qa_note": "Thin baseline stroke drawn beneath bottles in cells 2-4."
+    },
+    {
+      "nr": "054",
+      "batch": 6,
+      "product_id": "nut_t2_01",
+      "name": "Phasen-3-Part + CalMag Basis",
+      "mvp": true,
+      "file": "nut_t2_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t2_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "055",
+      "batch": 6,
+      "product_id": "nut_t2_02",
+      "name": "PhasenProfil 3-Part + Einzel-CalMag + Mikro-Fix",
+      "mvp": true,
+      "file": "nut_t2_02__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t2_02__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "056",
+      "batch": 6,
+      "product_id": "nut_t3_01",
+      "name": "Massenbilanz Einzelsalz-Koffer (NO3-/NH4+ getrennt)",
+      "mvp": true,
+      "file": "nut_t3_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t3_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "057",
+      "batch": 6,
+      "product_id": "ph_t1_01",
+      "name": "Ernte-Startpack (Schere + Trockennetz + 30x Lupe)",
+      "mvp": true,
+      "file": "ph_t1_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/ph_t1_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "net_hang_loop_top",
+          "type": "hang_point",
+          "x_norm": 0.44,
+          "y_norm": 0.08,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "058",
+      "batch": 6,
+      "product_id": "ph_t1_02",
+      "name": "SauberSchnitt Comfort (gebogene Schere + Handschuhe + 60x LED-Lupe)",
+      "mvp": true,
+      "file": "ph_t1_02__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/ph_t1_02__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "059",
+      "batch": 6,
+      "product_id": "ph_t1_03",
+      "name": "3x Bügelglas + Mini-Hygrometer + Feinwaage (0,1 g)",
+      "mvp": true,
+      "file": "ph_t1_03__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/ph_t1_03__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "060",
+      "batch": 6,
+      "product_id": "ph_t2_01",
+      "name": "USB-Standmikroskop 200x + Antihaft-Präzisionsschere & Trimmschale",
+      "mvp": true,
+      "file": "ph_t2_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/ph_t2_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [],
+      "qa_note": "Minor purple contact shadow under microscope base/tray."
+    },
+    {
+      "nr": "061",
+      "batch": 7,
+      "product_id": "ph_t2_02",
+      "name": "DryBox 60 (Separates Trockenzelt + Mini-EC-Abluft)",
+      "mvp": true,
+      "file": "ph_t2_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ph_t2_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "mini_ec_exhaust_top_right",
+          "type": "duct_out",
+          "x_norm": 0.78,
+          "y_norm": 0.14,
+          "dir": "right"
+        }
+      ]
+    },
+    {
+      "nr": "062",
+      "batch": 7,
+      "product_id": "ph_t2_03",
+      "name": "Violettglas-Set + 2-Wege-Feuchtepuffer (62 %) + Isolierbox-Logger",
+      "mvp": true,
+      "file": "ph_t2_03__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/ph_t2_03__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "063",
+      "batch": 7,
+      "product_id": "ph_t3_01",
+      "name": "AquaActiv aw-Meter (Wasseraktivität 0,55-0,65) + Steril-Arbeitskit",
+      "mvp": true,
+      "file": "ph_t3_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/ph_t3_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [],
+      "qa_note": "Very subtle purple contact shadow beneath analyzer/tray."
+    },
+    {
+      "nr": "064",
+      "batch": 7,
+      "product_id": "ph_t3_02",
+      "name": "Horden-Präzisions-Trockenregal + VPD-/Taupunkt-Logger",
+      "mvp": true,
+      "file": "ph_t3_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ph_t3_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "065",
+      "batch": 7,
+      "product_id": "ph_t3_03",
+      "name": "BioLock Temperier-Safe + MAP-Stickstoff-Versiegler + 0,01-g-Feuchtewaage",
+      "mvp": true,
+      "file": "ph_t3_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ph_t3_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "066",
+      "batch": 7,
+      "product_id": "out_sh_t2_01",
+      "name": "RegenSchirm UV-Dach (Balkon-Haube)",
+      "mvp": false,
+      "file": "out_sh_t2_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/out_sh_t2_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "067",
+      "batch": 7,
+      "product_id": "out_sh_t2_02",
+      "name": "PolyCarb Mini-Gewächshaus Lock",
+      "mvp": false,
+      "file": "out_sh_t2_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/out_sh_t2_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "068",
+      "batch": 7,
+      "product_id": "out_sh_t2_03",
+      "name": "Schattier- & Hagelschutz-Set (35 %)",
+      "mvp": false,
+      "file": "out_sh_t2_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/out_sh_t2_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "069",
+      "batch": 7,
+      "product_id": "out_sh_t3_01",
+      "name": "Alu-Glas-Balkonhaus mit Firstlüftung",
+      "mvp": false,
+      "file": "out_sh_t3_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/out_sh_t3_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "070",
+      "batch": 7,
+      "product_id": "out_sh_t3_02",
+      "name": "PollenSchutz-Vlies & Filter-Lüftermodul",
+      "mvp": false,
+      "file": "out_sh_t3_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/out_sh_t3_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "hepa_filter_intake_right",
+          "type": "duct_in",
+          "x_norm": 0.88,
+          "y_norm": 0.72,
+          "dir": "right"
+        }
+      ],
+      "qa_note": "White cell divider borders present around the 4 cells; recommended for clean re-render before auto-slicing."
+    },
+    {
+      "nr": "071",
+      "batch": 8,
+      "product_id": "out_care_t2_01",
+      "name": "Regenwasser-Tonne 120 L mit Filter + Schneckenkragen + Netz",
+      "mvp": false,
+      "file": "out_care_t2_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/out_care_t2_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "072",
+      "batch": 8,
+      "product_id": "out_care_t3_01",
+      "name": "Profi-Spalier & Doppel-Trellis-Rahmen (Outdoor)",
+      "mvp": false,
+      "file": "out_care_t3_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/out_care_t3_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "073",
+      "batch": 8,
+      "product_id": "out_soil_t1_01",
+      "name": "3x 20-L-Outdoor-Kübel + Balkon-Erde 60 L",
+      "mvp": false,
+      "file": "out_soil_t1_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/out_soil_t1_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "074",
+      "batch": 8,
+      "product_id": "out_soil_t1_02",
+      "name": "3x 25-L-Helltöpfe auf Füßen + Blähton-Drainage + Erde",
+      "mvp": false,
+      "file": "out_soil_t1_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/out_soil_t1_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "075",
+      "batch": 8,
+      "product_id": "out_soil_t1_03",
+      "name": "Vorzucht-Töpfe + Vlies-Frostschutzhauben (3er) + Stützstäbe",
+      "mvp": false,
+      "file": "out_soil_t1_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/out_soil_t1_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "076",
+      "batch": 8,
+      "product_id": "met_t2_04",
+      "name": "Dauer-Tankmonitor (pH/EC/Temp) + Boden-Slurry-Kit",
+      "mvp": false,
+      "file": "met_t2_04__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/met_t2_04__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "sensor_stub_left",
+          "type": "cable_out",
+          "x_norm": 0.24,
+          "y_norm": 0.82,
+          "dir": "down"
+        },
+        {
+          "id": "sensor_stub_right",
+          "type": "cable_out",
+          "x_norm": 0.37,
+          "y_norm": 0.82,
+          "dir": "down"
+        }
+      ]
+    },
+    {
+      "nr": "077",
+      "batch": 8,
+      "product_id": "met_t3_04",
+      "name": "Outdoor-Wetterstation + Boden- & Schwermetall-Labor-Kit",
+      "mvp": false,
+      "file": "met_t3_04__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/met_t3_04__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "anchor_norm": {
+        "x": 0.14,
+        "y": 0.48
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "pole_clamp_left",
+          "type": "pole_mount",
+          "x_norm": 0.27,
+          "y_norm": 0.72,
+          "dir": "left"
+        }
+      ]
+    },
+    {
+      "nr": "078",
+      "batch": 8,
+      "product_id": "sec_t1_out_01",
+      "name": "Balkon-Sichtschutz & Gitter-Riegel",
+      "mvp": false,
+      "file": "sec_t1_out_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/sec_t1_out_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "079",
+      "batch": 8,
+      "product_id": "sec_t1_out_02",
+      "name": "Balkon-Kleingewächshaus Lock",
+      "mvp": false,
+      "file": "sec_t1_out_02__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/sec_t1_out_02__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "080",
+      "batch": 8,
+      "product_id": "sec_t1_out_03",
+      "name": "SafeBalcony Alurahmen-Gitter",
+      "mvp": false,
+      "file": "sec_t1_out_03__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/sec_t1_out_03__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "081",
+      "batch": 9,
+      "product_id": "nut_t1_03",
+      "name": "Outdoor-Langzeit-Pellets (2 kg)",
+      "mvp": false,
+      "file": "nut_t1_03__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t1_03__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "082",
+      "batch": 9,
+      "product_id": "nut_t1_ls_01",
+      "name": "TopDress Bio-Mix (Wurmhumus + Urgesteinsmehl 3 kg)",
+      "mvp": false,
+      "file": "nut_t1_ls_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t1_ls_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "083",
+      "batch": 9,
+      "product_id": "nut_t1_ls_02",
+      "name": "Flüssig-Organik Sanft (Veg + Blüte, 2x 1 L)",
+      "mvp": false,
+      "file": "nut_t1_ls_02__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t1_ls_02__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "084",
+      "batch": 9,
+      "product_id": "nut_t1_sl_01",
+      "name": "Kokos & Hydro A+B Basis (2x 1 L) + Pipetten-Set",
+      "mvp": false,
+      "file": "nut_t1_sl_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t1_sl_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "085",
+      "batch": 9,
+      "product_id": "nut_t2_03",
+      "name": "HydroChelat Pro (Fe-DTPA & pH-Stabilisator)",
+      "mvp": false,
+      "file": "nut_t2_03__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t2_03__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "086",
+      "batch": 9,
+      "product_id": "nut_t2_bio_01",
+      "name": "MykoPlus AMF (Rhizophagus) + PGPR/Trichoderma-Kit",
+      "mvp": false,
+      "file": "nut_t2_bio_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t2_bio_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "087",
+      "batch": 9,
+      "product_id": "nut_t2_bio_02",
+      "name": "HydroGuard Bacillus-Stämme (Pythium-Schutz)",
+      "mvp": false,
+      "file": "nut_t2_bio_02__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t2_bio_02__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "088",
+      "batch": 9,
+      "product_id": "nut_t2_org_01",
+      "name": "Organik-Duo Veg/Blüte + Algenkalk + Pflanzenmehle",
+      "mvp": false,
+      "file": "nut_t2_org_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t2_org_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "089",
+      "batch": 9,
+      "product_id": "nut_t2_out_01",
+      "name": "Outdoor-CRF Kontrollierte Freisetzung (2,5 kg)",
+      "mvp": false,
+      "file": "nut_t2_out_01__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t2_out_01__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "090",
+      "batch": 9,
+      "product_id": "nut_t3_02",
+      "name": "Mono-Silizium K2SiO3 Hochrein + Kalium-Supplement",
+      "mvp": false,
+      "file": "nut_t3_02__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t3_02__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [],
+      "qa_note": "Very subtle purple contact shadow beneath bottles/pipette."
+    },
+    {
+      "nr": "091",
+      "batch": 10,
+      "product_id": "nut_t3_03",
+      "name": "Sekundär-Konsortium (AMF-Trockenstress + Endophyten + ISR)",
+      "mvp": false,
+      "file": "nut_t3_03__grid2x2__s_NEW.jpg",
+      "repo_path": "game_assets/equipment/nut_t3_03__grid2x2__s_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "s",
+      "cell_target_px": {
+        "width": 260,
+        "height": 180
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "092",
+      "batch": 10,
+      "product_id": "ls_t1_01",
+      "name": "BioBett Living-Start 50 L",
+      "mvp": false,
+      "file": "ls_t1_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ls_t1_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "093",
+      "batch": 10,
+      "product_id": "ls_t1_02",
+      "name": "LebendErde Vollkompost 60 L + Wurmhumus",
+      "mvp": false,
+      "file": "ls_t1_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ls_t1_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "094",
+      "batch": 10,
+      "product_id": "ls_t1_03",
+      "name": "3x 30-L-Stofftopf + Hanf-Mulchmatten + Chlor-Aktivkohlebrause",
+      "mvp": false,
+      "file": "ls_t1_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ls_t1_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "095",
+      "batch": 10,
+      "product_id": "ls_t1_out_01",
+      "name": "Balkon-Hochbeet 120 L + Sicherungsgitter + Stroh-Mulch",
+      "mvp": false,
+      "file": "ls_t1_out_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ls_t1_out_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "096",
+      "batch": 10,
+      "product_id": "ls_t1_out_02",
+      "name": "Lärche-Hochbeet Lock 180 L + Komposter + Hand-Grabegabel",
+      "mvp": false,
+      "file": "ls_t1_out_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ls_t1_out_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "097",
+      "batch": 10,
+      "product_id": "ls_t2_01",
+      "name": "No-Till Stoffbeet 100 L + Lavagranulat",
+      "mvp": false,
+      "file": "ls_t2_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ls_t2_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "098",
+      "batch": 10,
+      "product_id": "ls_t2_02",
+      "name": "No-Till Pro-Beet 150 L + Analog-Tensiometer",
+      "mvp": false,
+      "file": "ls_t2_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ls_t2_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "099",
+      "batch": 10,
+      "product_id": "ls_t2_03",
+      "name": "Gründüngung (Weißklee/Phacelia) + Bentonit/Lava + Dolomitkalk",
+      "mvp": false,
+      "file": "ls_t2_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ls_t2_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "100",
+      "batch": 10,
+      "product_id": "ls_t2_04",
+      "name": "Aktiv-Kompost & Pflanzenkohle-Mix 40 L + Starter-Frass",
+      "mvp": false,
+      "file": "ls_t2_04__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ls_t2_04__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ],
+      "qa_note": "Faint purple contact shadow beneath pots/bags."
+    },
+    {
+      "nr": "101",
+      "batch": 11,
+      "product_id": "ls_t3_01",
+      "name": "Ko-Kompostierte Pflanzenkohle (Biochar) 20 L + Rein-Mineralmehle",
+      "mvp": false,
+      "file": "ls_t3_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ls_t3_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "102",
+      "batch": 11,
+      "product_id": "ls_t3_02",
+      "name": "AeroExtrakt DO-Überwachter Komposttee-Brauer 20 L",
+      "mvp": false,
+      "file": "ls_t3_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ls_t3_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": []
+    },
+    {
+      "nr": "103",
+      "batch": 11,
+      "product_id": "ls_t3_03",
+      "name": "Modulares Premium-No-Till-Hochbeet + Thermokomposter + Sensorik",
+      "mvp": false,
+      "file": "ls_t3_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ls_t3_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "104",
+      "batch": 11,
+      "product_id": "sl_t1_01",
+      "name": "Kokos-Ziegel Unbuffered (70 L) + 12x Steinwollewürfel",
+      "mvp": false,
+      "file": "sl_t1_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/sl_t1_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "105",
+      "batch": 11,
+      "product_id": "sl_t1_02",
+      "name": "Buffered-Kokos Sack 50 L (EC < 0,4) + Anzucht-Würfel",
+      "mvp": false,
+      "file": "sl_t1_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/sl_t1_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "106",
+      "batch": 11,
+      "product_id": "sl_t1_03",
+      "name": "Drain-Auffangwanne 80x80 + Perlit 20 L + CalMag-Pufferbad",
+      "mvp": false,
+      "file": "sl_t1_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/sl_t1_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "107",
+      "batch": 11,
+      "product_id": "sl_t2_01",
+      "name": "Kokos-Perlit 70/30 Klassiert (50 L)",
+      "mvp": false,
+      "file": "sl_t2_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/sl_t2_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "108",
+      "batch": 11,
+      "product_id": "sl_t2_02",
+      "name": "Steinwolle-Block-Set 15x15 (6er) + Tropf-Spieße",
+      "mvp": false,
+      "file": "sl_t2_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/sl_t2_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "109",
+      "batch": 11,
+      "product_id": "sl_t2_03",
+      "name": "Drain-to-Waste Fluttisch 100x60 + Plattformwaage + Extraktor",
+      "mvp": false,
+      "file": "sl_t2_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/sl_t2_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "110",
+      "batch": 11,
+      "product_id": "sl_t3_01",
+      "name": "Dichte Steinwolle-Slabs (3er) + Crop-Steering-Tisch",
+      "mvp": false,
+      "file": "sl_t3_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/sl_t3_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "111",
+      "batch": 12,
+      "product_id": "sl_t3_02",
+      "name": "EcoCert Kokos-Slabs (3er, mehrfach nutzbar) + Lysimeter-Plattform",
+      "mvp": false,
+      "file": "sl_t3_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/sl_t3_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "112",
+      "batch": 12,
+      "product_id": "hr_t1_01",
+      "name": "Flutwanne DIY 60 L + Blähton 45 L + Wasch-Sieb",
+      "mvp": false,
+      "file": "hr_t1_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/hr_t1_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "113",
+      "batch": 12,
+      "product_id": "hr_t1_02",
+      "name": "EbbeFlut StartSet 60 L + Digital-Minutentimer + Blähton",
+      "mvp": false,
+      "file": "hr_t1_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/hr_t1_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "114",
+      "batch": 12,
+      "product_id": "hr_t1_03",
+      "name": "Wohnraum-Auslaufschutz-Set (Notüberlauf + Rückschlag + Wanne)",
+      "mvp": false,
+      "file": "hr_t1_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/hr_t1_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "overflow_standpipe_top_right",
+          "type": "water_out",
+          "x_norm": 0.78,
+          "y_norm": 0.16,
+          "dir": "right"
+        }
+      ]
+    },
+    {
+      "nr": "115",
+      "batch": 12,
+      "product_id": "hr_t2_01",
+      "name": "3er-Durchfluss-Eimer Rezirkulation (90-L-Tank)",
+      "mvp": false,
+      "file": "hr_t2_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/hr_t2_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "116",
+      "batch": 12,
+      "product_id": "hr_t2_02",
+      "name": "IsoTank 120 L Rezirkulations-System + Scheibenfilter + Reiniger",
+      "mvp": false,
+      "file": "hr_t2_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/hr_t2_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "disc_filter_manifold_right",
+          "type": "water_out",
+          "x_norm": 0.84,
+          "y_norm": 0.5,
+          "dir": "right"
+        }
+      ]
+    },
+    {
+      "nr": "117",
+      "batch": 12,
+      "product_id": "hr_t2_03",
+      "name": "Hybrid-Substrat Blähton-Kokos 1:1 (50 L) + Filtervlies",
+      "mvp": false,
+      "file": "hr_t2_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/hr_t2_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": true,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "118",
+      "batch": 12,
+      "product_id": "hr_t3_01",
+      "name": "MagnetKreisel-Pumpe Extern + Sekundentakt-Ventile",
+      "mvp": false,
+      "file": "hr_t3_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/hr_t3_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "valve_out_1",
+          "type": "water_out",
+          "x_norm": 0.66,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "valve_out_2",
+          "type": "water_out",
+          "x_norm": 0.76,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "valve_out_3",
+          "type": "water_out",
+          "x_norm": 0.86,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "119",
+      "batch": 12,
+      "product_id": "hr_t3_02",
+      "name": "Zero-Discharge Dual-Tank-Anlage + Inline-UV-C Entkeimer",
+      "mvp": false,
+      "file": "hr_t3_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/hr_t3_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "uvc_inline_chamber",
+          "type": "water_loop",
+          "x_norm": 0.5,
+          "y_norm": 0.72,
+          "dir": "left"
+        }
+      ]
+    },
+    {
+      "nr": "120",
+      "batch": 12,
+      "product_id": "hr_t3_03",
+      "name": "Profi-Hybrid-Tisch (Umschaltbar Rezirkulation / Drain-to-Waste)",
+      "mvp": false,
+      "file": "hr_t3_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/hr_t3_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "121",
+      "batch": 13,
+      "product_id": "ha_t1_01",
+      "name": "3x Einzel-DWC-Eimer Basis (Membranpumpe + Luftsteine)",
+      "mvp": false,
+      "file": "ha_t1_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ha_t1_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "122",
+      "batch": 13,
+      "product_id": "ha_t1_02",
+      "name": "3x DWC-Pro Eimer (Silent-Pumpe + Isolierhülle + Reserve-Steine)",
+      "mvp": false,
+      "file": "ha_t1_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ha_t1_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "123",
+      "batch": 13,
+      "product_id": "ha_t2_01",
+      "name": "NFT-Fließrinnen-Set (3 Pflanzen, 1 % Gefälle)",
+      "mvp": false,
+      "file": "ha_t2_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ha_t2_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "124",
+      "batch": 13,
+      "product_id": "ha_t2_02",
+      "name": "RDWC-3er-System + Externer Kontrolltank + Keramik-Diffusoren",
+      "mvp": false,
+      "file": "ha_t2_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ha_t2_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "125",
+      "batch": 13,
+      "product_id": "ha_t2_03",
+      "name": "LPA Niederdruck-Aeroponik-Anlage (inkl. Feinfilter & Ersatzdüsen)",
+      "mvp": false,
+      "file": "ha_t2_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ha_t2_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    },
+    {
+      "nr": "126",
+      "batch": 13,
+      "product_id": "ha_t3_01",
+      "name": "OxyInject Mikroblasen-Generator + Optische DO-Sonde",
+      "mvp": false,
+      "file": "ha_t3_01__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ha_t3_01__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "oxy_out_right",
+          "type": "water_out",
+          "x_norm": 0.66,
+          "y_norm": 0.74,
+          "dir": "right"
+        }
+      ]
+    },
+    {
+      "nr": "127",
+      "batch": 13,
+      "product_id": "ha_t3_02",
+      "name": "Mini-USV Notstrom + Blasentank + Durchfluss-Alarm",
+      "mvp": false,
+      "file": "ha_t3_02__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ha_t3_02__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.9
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "flow_alarm_out_right",
+          "type": "water_out",
+          "x_norm": 0.91,
+          "y_norm": 0.72,
+          "dir": "right"
+        }
+      ]
+    },
+    {
+      "nr": "128",
+      "batch": 13,
+      "product_id": "ha_t3_03",
+      "name": "HPA Hochdruck-Aeroponik 50 µm (Impuls-Controller + Blasentank)",
+      "mvp": false,
+      "file": "ha_t3_03__grid2x2__m_NEW.jpg",
+      "repo_path": "game_assets/equipment/ha_t3_03__grid2x2__m_NEW.jpg",
+      "mode": "grid2x2",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "size_class": "m",
+      "cell_target_px": {
+        "width": 420,
+        "height": 320
+      },
+      "cell_order": [
+        "shop_card",
+        "tent_active",
+        "tent_off",
+        "tent_alt"
+      ],
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "anchor_norm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "z_layer": "l2_dynamic",
+      "flip_x_allowed": false,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "ports": [
+        {
+          "id": "plant_slot_left",
+          "type": "plant_anchor",
+          "x_norm": 0.22,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_center",
+          "type": "plant_anchor",
+          "x_norm": 0.5,
+          "y_norm": 0.4,
+          "dir": "up"
+        },
+        {
+          "id": "plant_slot_right",
+          "type": "plant_anchor",
+          "x_norm": 0.78,
+          "y_norm": 0.4,
+          "dir": "up"
+        }
+      ]
+    }
+  ]
+}
