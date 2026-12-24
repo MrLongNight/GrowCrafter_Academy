@@ -25,11 +25,7 @@ import 'package:material_ui/material_ui.dart';
 /// Manages persisted harvest drying and curing workflows.
 class HarvestScreen extends ConsumerStatefulWidget {
   /// Creates the harvest and post-harvest screen.
-  const HarvestScreen({
-    required this.onBack,
-    this.onPlayAudio,
-    super.key,
-  });
+  const HarvestScreen({required this.onBack, this.onPlayAudio, super.key});
 
   /// Returns to the grow room.
   final VoidCallback onBack;

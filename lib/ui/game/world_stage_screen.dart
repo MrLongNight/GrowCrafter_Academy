@@ -12,8 +12,8 @@ AudioCue? footstepCueForScene(SceneId scene) => switch (scene) {
   // The only confirmed wooden route is the Growshop staircase.
   SceneId.s01Growshop => AudioCue.footstepWood,
   // Concrete is limited to confirmed outdoor street surfaces.
-  SceneId.s05Stadtstrasse01 || SceneId.s06Stadtstrasse02 =>
-    AudioCue.footstepConcrete,
+  SceneId.s05Stadtstrasse01 ||
+  SceneId.s06Stadtstrasse02 => AudioCue.footstepConcrete,
   _ => null,
 };
 
