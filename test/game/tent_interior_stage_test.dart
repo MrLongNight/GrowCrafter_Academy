@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/economy/growshop_equipment_mapping.dart';
+import 'package:growcrafter_academy/game/equipment_frames_catalog.dart';
 import 'package:growcrafter_academy/game/tent_interior_stage.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,6 +23,65 @@ EquipmentMappingEntry _pendingEntry(String productId, String slot) =>
     );
 
 void main() {
+  testWidgets('renders installed equipment frames with safe state fallbacks', (
+    tester,
+  ) async {
+    final frames = await EquipmentFramesCatalog.loadFromBundle();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: TentInteriorStage(
+            onZoneSelected: (_) {},
+            equipmentProductIds: const {
+              'tent': 'tent_t1_01',
+              'lamp': 'led_t1_01',
+              'exhaust': 'vent_t1_01',
+              'carbon_filter': 'akf_t2_01',
+              'pot_1': 'soil_t1_01',
+            },
+            equipmentMappingsBySlot: {
+              'tent': _pendingEntry('tent_t1_01', 'tent'),
+              'lamp': _pendingEntry('led_t1_01', 'lamp'),
+              'exhaust': _pendingEntry('vent_t1_01', 'exhaust'),
+              'carbon_filter': _pendingEntry('akf_t2_01', 'carbon_filter'),
+              'pot_1': _pendingEntry('soil_t1_01', 'pot'),
+            },
+            slotDependencies: const {
+              'exhaust': ['exhaust', 'carbon_filter'],
+            },
+            equipmentFrames: frames,
+            equipmentFrameVariantsBySlot: const {
+              'lamp': EquipmentFrameVariant.tentAlt,
+            },
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byKey(const Key('tent-shell-frame-tentOff')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('tent-open')));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.byKey(const Key('tent-shell-frame-tentActive')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('tent-equipment-frame-led_t1_01-tentAlt')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('tent-equipment-frame-vent_t1_01-tentActive')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const Key('tent-equipment-frame-soil_t1_01-tentActive')),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+
   testWidgets('opens the tent before exposing the five interactive zones', (
     tester,
   ) async {

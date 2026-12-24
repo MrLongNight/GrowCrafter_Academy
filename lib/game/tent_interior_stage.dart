@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:growcrafter_academy/core/economy/growshop_equipment_mapping.dart';
+import 'package:growcrafter_academy/game/equipment_frames_catalog.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Interactive two-step bedroom and tent stage with a procedural comic fallback.
@@ -13,6 +14,8 @@ class TentInteriorStage extends StatefulWidget {
     this.equipmentProductIds = const {},
     this.equipmentMappingsBySlot = const {},
     this.slotDependencies = const {},
+    this.equipmentFrames = EquipmentFramesCatalog.empty,
+    this.equipmentFrameVariantsBySlot = const {},
     this.onZoneInteraction,
     super.key,
   });
@@ -29,6 +32,12 @@ class TentInteriorStage extends StatefulWidget {
 
   /// Required installed slots for each dependent equipment slot.
   final Map<String, List<String>> slotDependencies;
+
+  /// Indexed product frames; missing entries retain the neutral fallback.
+  final EquipmentFramesCatalog equipmentFrames;
+
+  /// Optional per-slot state override; the tent shell defaults off/open-active.
+  final Map<String, EquipmentFrameVariant> equipmentFrameVariantsBySlot;
 
   /// Runs the shared walk-to-action controller when supplied.
   final Future<void> Function(TentZone zone)? onZoneInteraction;
@@ -76,7 +85,10 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
           Positioned.fill(
             child: CustomPaint(painter: _TentRoomPainter(isOpen: _isOpen)),
           ),
-          if (_isOpen && widget.equipmentProductIds['tent'] != null)
+          _tentShellImage(),
+          if (_isOpen &&
+              widget.equipmentProductIds['tent'] != null &&
+              _tentShellFrameAsset() == null)
             Positioned(
               left: 12,
               bottom: 8,
@@ -179,6 +191,97 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
     return productIds;
   }
 
+  EquipmentFrameAsset? _tentShellFrameAsset() {
+    final productId = widget.equipmentProductIds['tent'];
+    if (productId == null) return null;
+    final mapping = widget.equipmentMappingsBySlot['tent'];
+    if (mapping != null && !mapping.isEquipable) return null;
+    final variant =
+        widget.equipmentFrameVariantsBySlot['tent'] ??
+        (_isOpen
+            ? EquipmentFrameVariant.tentActive
+            : EquipmentFrameVariant.tentOff);
+    return widget.equipmentFrames.frameFor(productId, variant);
+  }
+
+  Widget _tentShellImage() {
+    final frame = _tentShellFrameAsset();
+    if (frame == null) return const SizedBox.shrink();
+    final variant =
+        widget.equipmentFrameVariantsBySlot['tent'] ??
+        (_isOpen
+            ? EquipmentFrameVariant.tentActive
+            : EquipmentFrameVariant.tentOff);
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: Align(
+          alignment: Alignment.center,
+          child: FractionallySizedBox(
+            widthFactor: 0.46,
+            heightFactor: 0.9,
+            child: Image.asset(
+              frame.assetPath,
+              key: Key('tent-shell-frame-${variant.name}'),
+              fit: BoxFit.contain,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  EquipmentFrameAsset? _equipmentFrameForProduct(String productId) {
+    String? slot;
+    for (final entry in widget.equipmentProductIds.entries) {
+      if (entry.value == productId) {
+        slot = entry.key;
+        break;
+      }
+    }
+    if (slot == null) return null;
+    final mapping = widget.equipmentMappingsBySlot[slot];
+    if (mapping != null && !mapping.isEquipable) return null;
+    final variant =
+        widget.equipmentFrameVariantsBySlot[slot] ??
+        EquipmentFrameVariant.tentActive;
+    return widget.equipmentFrames.frameFor(productId, variant);
+  }
+
+  Widget _equipmentVisual(String productId) {
+    final frame = _equipmentFrameForProduct(productId);
+    if (frame == null) {
+      return Text(
+        _equipmentLabelForProduct(productId),
+        key: Key('tent-asset-slot-$productId'),
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: 10),
+      );
+    }
+    String? slot;
+    for (final entry in widget.equipmentProductIds.entries) {
+      if (entry.value == productId) {
+        slot = entry.key;
+        break;
+      }
+    }
+    final variant = widget.equipmentFrameVariantsBySlot[slot] ??
+        EquipmentFrameVariant.tentActive;
+    return Image.asset(
+      frame.assetPath,
+      key: Key('tent-equipment-frame-$productId-${variant.name}'),
+      width: 72,
+      height: 46,
+      fit: BoxFit.contain,
+      errorBuilder: (_, _, _) => Text(
+        _equipmentLabelForProduct(productId),
+        key: Key('tent-asset-slot-$productId'),
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: 10),
+      ),
+    );
+  }
+
   String _equipmentLabelForProduct(String productId) {
     EquipmentMappingEntry? entry;
     for (final mapping in widget.equipmentMappingsBySlot.values) {
@@ -226,10 +329,7 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
               Text(label, textAlign: TextAlign.center),
               for (final productId in productIds)
                 Text(
-                  _equipmentLabelForProduct(productId),
-                  key: Key('tent-asset-slot-$productId'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 10),
+                  _equipmentVisual(productId),
                 ),
             ],
           ),

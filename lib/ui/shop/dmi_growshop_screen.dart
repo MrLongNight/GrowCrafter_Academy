@@ -12,6 +12,7 @@ import 'package:growcrafter_academy/core/economy/inventory.dart';
 import 'package:growcrafter_academy/core/economy/product_catalog.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
+import 'package:growcrafter_academy/game/equipment_frames_catalog.dart';
 import 'package:growcrafter_academy/game/collapsible_game_hud_bar.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
@@ -128,6 +129,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       ),
     ) as Map<String, Object?>;
     final registry = await AssetRegistry.loadFromBundle();
+    final equipmentFrames = await EquipmentFramesCatalog.loadFromBundle();
     final layoutConfig = await scene_layout.SceneLayoutConfig.loadFromBundle(
       scene_layout.SceneLayoutConfig.assetPath,
     );
@@ -140,6 +142,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       seedCatalog: seedCatalog,
       starterIds: starter.items.map((item) => item.productId).toSet(),
       registry: registry,
+      equipmentFrames: equipmentFrames,
       layoutConfig: layoutConfig,
     );
   }
@@ -738,6 +741,11 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                                         product,
                                         game.academyProgress,
                                       );
+                                  final equipmentFrame = data.equipmentFrames
+                                      .frameFor(
+                                        product.id,
+                                        EquipmentFrameVariant.shopCard,
+                                      );
                                   return Card(
                                     key: Key('dmi-growshop-item-${product.id}'),
                                     color: const Color(0xFF1B3A2D),
@@ -751,6 +759,30 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                                       ),
                                       dense: true,
                                       visualDensity: VisualDensity.compact,
+                                      leading: SizedBox(
+                                        width: 48,
+                                        height: 48,
+                                        child: equipmentFrame == null
+                                            ? Icon(
+                                                Icons.inventory_2_outlined,
+                                                key: ValueKey<String>(
+                                                  'shop-fallback-${product.id}',
+                                                ),
+                                                color: const Color(0xFFB8D0BF),
+                                              )
+                                            : Image.asset(
+                                                equipmentFrame.assetPath,
+                                                key: ValueKey<String>(
+                                                  'shop-frame-${product.id}',
+                                                ),
+                                                fit: BoxFit.contain,
+                                                errorBuilder: (_, _, _) =>
+                                                    const Icon(
+                                                      Icons.inventory_2_outlined,
+                                                      color: Color(0xFFB8D0BF),
+                                                    ),
+                                              ),
+                                      ),
                                       title: Text(
                                         product.name,
                                         maxLines: 1,
@@ -1132,6 +1164,7 @@ final class _DmiShopData {
     required this.seedCatalog,
     required this.starterIds,
     required this.registry,
+    required this.equipmentFrames,
     required this.layoutConfig,
   });
 
@@ -1139,6 +1172,7 @@ final class _DmiShopData {
   final ProductCatalog seedCatalog;
   final Set<String> starterIds;
   final AssetRegistry registry;
+  final EquipmentFramesCatalog equipmentFrames;
 
   final scene_layout.SceneLayoutConfig layoutConfig;
 }

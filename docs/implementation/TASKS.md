@@ -133,14 +133,15 @@
 ---
 
 ## P1 · WORLD/GAME — Importierte Equipment-Frames an Shop & Zelt anbinden
-- **Status:** `OPEN`
+- **Status:** `DONE`
 - **Scope:** `game_assets/sprites/equipment/equipment_frames_index.json` (read-only), `lib/game/**`, `lib/ui/shop/**` (inkl. `growshop_equipment_mapping.json` falls vorhanden) und zugehörige Tests unter `test/`.
 - **Problem:** 128 Growshop-Equipment-Sheets sind jetzt als 514 transparente WebP-Frames in `game_assets/sprites/equipment/frames/` samt `equipment_frames_index.json` im Repo, aber noch nicht in das Shop- und Zelt-Rendering verdrahtet.
 - **Aufgabe:**
   1. Bestehendes Equipment-Mapping/Rendering im Shop (`shop_card`) und im Growzelt (`tent_active`, `tent_off`, `tent_alt`) prüfen.
   2. `equipment_frames_index.json` sauber anbinden (sauberer Fallback, falls für ein Produkt wie die 21 fehlenden `sem*`-Items noch kein Frame existiert).
   3. Kurze gezielte Unit-/Widget-Tests für Mapping + Fallback ergänzen (`very_good_analysis` grün).
-- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+- **Ergebnis:** Read-only-Index und Frame-Verzeichnis als Flutter-Assets registriert; Shop-Karten verwenden `shop_card`, das Zelt `tent_off`/`tent_active` und unterstützt `tent_alt`.
+  Produkt-ID-Mapping, fehlende `sem*`-Frames und die vier UNKEYED-Frames behalten sichere Fallbacks; Parser-, Coverage- und Widget-Regressionstests ergänzt.
 
 ---
 

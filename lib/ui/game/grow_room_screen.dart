@@ -23,6 +23,7 @@ import 'package:growcrafter_academy/core/sim/diagnosis/diagnosis.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/game/equipment_frames_catalog.dart';
 import 'package:growcrafter_academy/game/interaction/interaction_controller.dart';
 import 'package:growcrafter_academy/game/tent_interior_stage.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
@@ -81,12 +82,14 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   final Map<String, double> _lampHeights = {};
   final Map<String, double> _fanSpeeds = {};
   late final Future<GrowshopEquipmentMapping> _equipmentMappingFuture;
+  late final Future<EquipmentFramesCatalog> _equipmentFramesFuture;
   late final InteractionController _interactionController;
 
   @override
   void initState() {
     super.initState();
     _equipmentMappingFuture = _loadEquipmentMapping();
+    _equipmentFramesFuture = EquipmentFramesCatalog.loadFromBundle();
     _interactionController = InteractionController(
       // This close-up has no walkable floor; world scenes use WalkerCharacter.
       onWalkToTarget: (_) => Future<void>.value(),
@@ -304,23 +307,30 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                     final mappings =
                         snapshot.data?.resolveInstalledProducts(installed) ??
                         const <String, EquipmentMappingEntry>{};
-                    return TentInteriorStage(
-                      plantCount: plants.length,
-                      equipmentProductIds: installed,
-                      equipmentMappingsBySlot: mappings,
-                      slotDependencies:
-                          snapshot.data?.slotDependencies ?? const {},
-                      onZoneInteraction: (zone) async {
-                        await _interactionController.interact(
-                          _definitionForZone(zone),
-                        );
-                      },
-                      onOpenTent: () =>
-                          widget.onPlayAudio?.call(AudioCue.tentZipOpen),
-                      onCloseTent: () =>
-                          widget.onPlayAudio?.call(AudioCue.tentZipClose),
-                      onZoneSelected: (zone) =>
-                          _onTentZoneSelected(zone, game, climate),
+                    return FutureBuilder<EquipmentFramesCatalog>(
+                      future: _equipmentFramesFuture,
+                      builder: (context, framesSnapshot) =>
+                          TentInteriorStage(
+                            plantCount: plants.length,
+                            equipmentProductIds: installed,
+                            equipmentMappingsBySlot: mappings,
+                            slotDependencies:
+                                snapshot.data?.slotDependencies ?? const {},
+                            equipmentFrames:
+                                framesSnapshot.data ??
+                                EquipmentFramesCatalog.empty,
+                            onZoneInteraction: (zone) async {
+                              await _interactionController.interact(
+                                _definitionForZone(zone),
+                              );
+                            },
+                            onOpenTent: () =>
+                                widget.onPlayAudio?.call(AudioCue.tentZipOpen),
+                            onCloseTent: () =>
+                                widget.onPlayAudio?.call(AudioCue.tentZipClose),
+                            onZoneSelected: (zone) =>
+                                _onTentZoneSelected(zone, game, climate),
+                          ),
                     );
                   },
                 ),

@@ -25,6 +25,12 @@ void main() {
     await rootBundle.loadString(
       'game_assets/runtime/data/growshop_equipment_mapping.json',
     );
+    await rootBundle.loadString(
+      'game_assets/sprites/equipment/equipment_frames_index.json',
+    );
+    await rootBundle.load(
+      'game_assets/sprites/equipment/frames/tent_t1_01_shop_card_trans_QA.webp',
+    );
     await rootBundle.loadString('game_assets/runtime/data/starter_setup.json');
     await rootBundle.loadString(
       'game_assets/runtime/data/seedshop_catalog.json',
@@ -145,6 +151,14 @@ void main() {
       tentCard,
       300,
       scrollable: find.byType(Scrollable).last,
+    );
+    final tentCardFrame = find.byKey(
+      const Key('shop-frame-tent_t1_01'),
+    );
+    expect(tentCardFrame, findsOneWidget);
+    expect(
+      (tester.widget<Image>(tentCardFrame).image as AssetImage).assetName,
+      contains('tent_t1_01_shop_card_trans_QA.webp'),
     );
     await tester.tap(tentCard);
     await tester.pumpAndSettle();

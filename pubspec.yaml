@@ -114,6 +114,8 @@ flutter:
     - game_assets/runtime/scenes/S08_stadtpark/l2_dynamic/
     - game_assets/runtime/scenes/S08_stadtpark/l3_occlusion/
     - game_assets/runtime/scenes/S08_stadtpark/l4_fx_light/
+    - game_assets/sprites/equipment/equipment_frames_index.json
+    - game_assets/sprites/equipment/frames/
     - game_assets/runtime/sprites/
     - game_assets/runtime/sprites/characters/C01_character-male/
     - game_assets/runtime/characters/modular_humanoid_v1.glb
