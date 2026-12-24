@@ -124,10 +124,11 @@
 ## P1 · ASSETS — `out_sh_t3_02` nachkeyen (Weißrahmen entfernen)
 - **Status:** `OPEN`
 - **Scope:** `game_assets/sprites/equipment/frames/out_sh_t3_02_*.webp`, `game_assets/sprites/equipment/equipment_frames_index.json`. *(Ausnahme von der Bild-Regel: genau diese 4 WebP-Frames dürfen ersetzt werden.)*
-- **Problem:** `game_assets/sprites/equipment/out_sh_t3_02__grid2x2__m_NEW.jpg` (4 Zellen: `shop_card`, `tent_active`, `tent_off`, `tent_alt`) hat einen dünnen weißen Außenrahmen um das Magenta (`#FF00FF`). Der randgebundene `two_pass_keyer` konnte deshalb nicht ins Magenta fluten — die 4 WebPs sind aktuell ungekeyt.
+- **Problem:** Die Quelldatei `game_assets/sprites/equipment/out_sh_t3_02__grid2x2__m_NEW.jpg` (`1152×864`, 4 Zellen: `shop_card`, `tent_active`, `tent_off`, `tent_alt`) wurde mit einem reinweißen Rahmen geliefert: **18 px Außenrahmen** rundum + **16 px Mittelkreuz-Trenner** (`x=568..583`, `y=424..439`). Innen liegt normales Magenta (`RGB [255, 10, 255]`). Weil `two_pass_keyer` vom Bildrand aus flutet, hat der Weißrahmen das Keying blockiert.
 - **Aufgabe:**
-  1. Weißen Außenrahmen der 4 Zellen (bzw. des Quell-Sheets vor dem Slicing) entfernen und mit `two_pass_keyer.remove_key_two_pass(..., background='magenta_#FF00FF')` sauber freistellen (6 px Rand trimmen).
-  2. Die 4 WebP-Dateien ersetzen und den `UNKEYED`-Hinweis in `equipment_frames_index.json` entfernen sowie Dateigrößen aktualisieren.
+  1. Vor dem Keying entweder die reinweißen Ränder/Trenner der 4 Zellen auf **#FF00FF** füllen **oder** pro Zelle die **18 px Außen- / 8 px Innenkanten** wegschneiden (z. B. direkt mit `tool/assets/two_pass_keyer.py` → `remove_key_two_pass(..., background='magenta_#FF00FF')`, anschließend mit 6 px Rand trimmen).
+  2. Die 4 WebPs (`out_sh_t3_02_shop_card_trans_QA.webp`, `tent_active`, `tent_off`, `tent_alt`) ersetzen und den `UNKEYED`-Hinweis in `equipment_frames_index.json` entfernen sowie die neuen Dateigrößen aktualisieren.
+  3. **Hinweis:** Die 4 Frames werden in `equipment_frames_catalog.dart` danach automatisch genutzt (kein Dart-Code nötig).
 - **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
 
 ---
