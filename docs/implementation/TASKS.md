@@ -32,13 +32,13 @@
 ---
 
 ## P0 · CHAR-BLENDER — Blender-Generator upgraden (über GitHub-Workflow)
-- **Status:** `OPEN`
+- **Status:** `DONE`
 - **Scope:** `tools/character_factory/build_modular_glb.py`, `tools/character_factory/validate_character_build.py`. *(Keine Binärdateien manuell committen — der Push auf `main` triggert automatisch `.github/workflows/assets-build-3d-characters.yml` mit Blender 4.2.21, der `modular_humanoid_v1.glb` & `character_wardrobe_catalog.json` baut, validiert und committed.)*
 - **Aufgabe:**
   1. `build_modular_glb.py` auf stilisierte Comic-Proportionen (saubere Silhouette, klarer Kopf/Torso/Gliedmaßen-Aufbau statt roher Primitiven) und **verschweißte Meshes** (shared Vertices statt gesplitteter Dreiecke) umstellen.
   2. Harte Z-Band-Skin-Weights (`1.0`) durch weiche Smooth-Weights über Gelenke ersetzen und Multi-Achs-Animationsclips (`idle`, `walk`, `run`, `inspect`, `wave`, `water_plant`, `celebrate`) sauber ausbauen.
   3. `validate_character_build.py` ggf. um Prüfungen auf verschweißte Vertices / gültige Bounding-Box ergänzen.
-- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+- **Ergebnis:** Joined Meshes werden nach dem Zusammenfügen verschweißt; Bone-Weights werden über die nächsten Rig-Segmente weich normalisiert, und alle geforderten Clips animieren mehrere Achsen. Der Validator prüft geteilte geometrische Kanten sowie endliche, konsistente Mesh-Bounding-Boxes.
 
 ---
 

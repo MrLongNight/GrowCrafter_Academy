@@ -97,33 +97,45 @@ def join_parts(parts, name, rig, bone_name, default=False, slot=None, item_id=No
         bpy.context.view_layer.objects.active=ob
         bpy.ops.object.join()
     ob.name=name; ob.data.name=name
-    vertex_groups={}
-    assignments={}
+    # Weld coincident vertices after joining component meshes.
+    bpy.context.view_layer.objects.active=ob
+    ob.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.remove_doubles(threshold=1e-5)
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    ob.data.validate(verbose=True,clean_customdata=True)
+    # Smoothly blend each vertex across the nearest deform-bone segments.
+    # This avoids hard Z-band assignments and keeps joints from shearing.
+    deform_bones=[b for b in rig.data.bones if b.use_deform and b.name!="Root"]
+    groups={b.name:ob.vertex_groups.new(name=b.name) for b in deform_bones}
+    sigma=.30
     for vertex in ob.data.vertices:
-        world=ob.matrix_world @ vertex.co
-        x,z=world.x,world.z
-        target=bone_name
-        if slot=="hair" or bone_name=="Head":
-            target="Head"
-        elif slot=="bottom":
-            target="LeftLeg" if x<0 else "RightLeg"
-        elif slot=="shoes":
-            target="LeftFoot" if x<0 else "RightFoot"
-        elif item_id in ("body_male","body_female"):
-            if z<.34: target="LeftFoot" if x<0 else "RightFoot"
-            elif z<1.10: target="LeftLeg" if x<0 else "RightLeg"
-            elif abs(x)>.27 and z<1.60:
-                target=("LeftForearm" if z<1.25 else "LeftArm") if x<0 else ("RightForearm" if z<1.25 else "RightArm")
-            elif z>1.65: target="Head"
-            else: target="Chest"
-        elif slot=="top" and abs(x)>.27 and z>1.10:
-            target="LeftArm" if x<0 else "RightArm"
-        elif slot=="accessory" and "glasses" in (item_id or ""):
-            target="Head"
-        assignments.setdefault(target,[]).append(vertex.index)
-    for group_name,indices in assignments.items():
-        vertex_groups[group_name]=ob.vertex_groups.new(name=group_name)
-        vertex_groups[group_name].add(indices,1.0,"REPLACE")
+        point=ob.matrix_world @ vertex.co
+        influences=[]
+        for bone in deform_bones:
+            start=bone.head_local
+            end=bone.tail_local
+            segment=end-start
+            length_squared=segment.length_squared
+            if length_squared>1e-12:
+                factor=max(0.0,min(1.0,(point-start).dot(segment)/length_squared))
+                nearest=start+segment*factor
+            else:
+                nearest=start
+            distance=(point-nearest).length
+            weight=math.exp(-(distance*distance)/(2.0*sigma*sigma))
+            influences.append((weight,bone.name))
+        influences.sort(reverse=True)
+        strongest=influences[:4]
+        total=sum(weight for weight,_ in strongest)
+        if total<=1e-12:
+            continue
+        for weight,group_name in strongest:
+            normalized=weight/total
+            if normalized>=.015:
+                groups[group_name].add([vertex.index],normalized,"REPLACE")
     mod=ob.modifiers.new("Humanoid skin weights","ARMATURE"); mod.object=rig
     ob.parent=rig
     ob["default"]=bool(default)
@@ -138,7 +150,8 @@ def create_body(rig, body_id, skin):
     hip_width=.32 if female else .27
     add_sphere(parts,(0,0,1.43),(torso_width,.19,.38),skin)
     add_sphere(parts,(0,0,.94),(hip_width,.18,.18),skin)
-    add_sphere(parts,(0,0,1.78),(.205,.19,.245),skin)
+    # Slightly oversized head and readable comic silhouette at game-camera scale.
+    add_sphere(parts,(0,0,1.79),(.235,.205,.265),skin)
     add_cylinder(parts,(0,0,1.60),.105,.18,skin)
     # Softly shaped arms and legs, separate geometry but one replaceable body mesh.
     for side in (-1,1):
@@ -279,51 +292,61 @@ def import_optional_cc0_sources(rig):
                 bpy.data.objects.remove(obj,do_unlink=True)
 
 def make_animations(rig, names):
-    pose_data={
-      "idle":{},
-      "walk":{"LeftLeg":.32,"RightLeg":-.32,"LeftArm":-.20,"RightArm":.20},
-      "run":{"LeftLeg":.58,"RightLeg":-.58,"LeftArm":-.38,"RightArm":.38},
-      "inspect":{"RightArm":-.45,"RightForearm":-.35},
-      "wave":{"RightArm":-1.10,"RightForearm":-.65},
-      "water_plant":{"RightArm":.55,"RightForearm":.45,"Spine":.08},
-      "harvest":{"RightArm":.75,"LeftArm":-.35,"Spine":.12},
-      "celebrate":{"RightArm":-1.0,"LeftArm":1.0}
+    # Explicit XYZ poses give the clips readable multi-axis joint motion.
+    poses={
+      "idle":{"Spine":(.012,0,.008),"Chest":(.018,0,-.012),"LeftArm":(.015,0,.018),"RightArm":(-.015,0,-.018)},
+      "walk":{"LeftLeg":(.08,.34,.025),"RightLeg":(-.08,-.34,-.025),"LeftArm":(-.10,-.22,.04),"RightArm":(.10,.22,-.04),"Spine":(.025,0,.015),"Chest":(.02,0,-.015)},
+      "run":{"LeftLeg":(.14,.62,.06),"RightLeg":(-.14,-.62,-.06),"LeftArm":(-.18,-.42,.09),"RightArm":(.18,.42,-.09),"Spine":(.06,0,.035),"Chest":(.04,0,-.025)},
+      "inspect":{"RightArm":(.10,-.48,.16),"RightForearm":(-.20,-.38,.08),"Spine":(.04,0,.035),"Neck":(.08,0,.02),"Head":(.04,0,.02)},
+      "wave":{"RightArm":(.08,-1.05,.20),"RightForearm":(-.12,-.72,.12),"RightShoulder":(.04,0,.10),"Spine":(.025,0,-.02)},
+      "water_plant":{"RightArm":(.20,.58,.12),"RightForearm":(-.35,.42,.16),"Spine":(.12,0,.045),"Chest":(.05,0,-.025),"LeftArm":(-.08,-.22,-.04)},
+      "harvest":{"RightArm":(.24,.72,.18),"RightForearm":(-.42,.38,.12),"LeftArm":(-.12,-.32,-.08),"Spine":(.14,0,.05)},
+      "celebrate":{"RightArm":(.12,-1.02,.18),"LeftArm":(-.12,1.02,-.18),"RightForearm":(-.16,-.52,.12),"LeftForearm":(.16,.52,-.12),"Spine":(-.08,0,.025),"Chest":(.05,0,-.025)}
     }
     for name in names:
+        if name not in poses:
+            raise ValueError("No multi-axis animation definition for: "+name)
         bpy.ops.object.select_all(action="DESELECT")
         rig.select_set(True)
         bpy.context.view_layer.objects.active=rig
         bpy.ops.object.mode_set(mode="POSE")
-        for pb in rig.pose.bones:
-            pb.rotation_mode="XYZ"; pb.rotation_euler=(0,0,0)
-        bpy.context.scene.frame_start=1; bpy.context.scene.frame_end=32
+        for pose_bone in rig.pose.bones:
+            pose_bone.rotation_mode="XYZ"
+            pose_bone.rotation_euler=(0,0,0)
+        bpy.context.scene.frame_start=1
+        bpy.context.scene.frame_end=32
         rig.animation_data_create()
-        action=bpy.data.actions.new(name); rig.animation_data.action=action
+        action=bpy.data.actions.new(name)
+        rig.animation_data.action=action
         for frame in (1,9,17,25,32):
             phase=(frame-1)/31*math.tau
-            for bone,base in pose_data[name].items():
-                pb=rig.pose.bones.get(bone)
-                if pb is None: continue
-                if name in ("walk","run","idle"):
-                    value=base*math.sin(phase)
-                elif name=="wave":
-                    value=base*(0.72+0.28*math.sin(phase))
-                elif name=="celebrate":
-                    value=base*(0.78+0.22*math.sin(phase))
-                else:
-                    value=base*(0.88+0.12*math.sin(phase))
-                pb.rotation_euler[1]=value
-                pb.keyframe_insert(data_path="rotation_euler",frame=frame,group=bone)
+            for bone_name,amplitudes in poses[name].items():
+                pose_bone=rig.pose.bones.get(bone_name)
+                if pose_bone is None:
+                    continue
+                axis_phase=(phase,phase+.55,phase+1.10)
+                for axis,amplitude in enumerate(amplitudes):
+                    if name=="idle":
+                        value=amplitude*math.sin(axis_phase[axis])
+                    elif name in ("wave","celebrate"):
+                        value=amplitude*(.78+.22*math.sin(axis_phase[axis]))
+                    else:
+                        value=amplitude*math.sin(axis_phase[axis])
+                    pose_bone.rotation_euler[axis]=value
+                pose_bone.keyframe_insert(data_path="rotation_euler",frame=frame,group=bone_name)
             if name=="idle":
-                pb=rig.pose.bones.get("Chest")
-                pb.location.z=.012*math.sin(phase)
-                pb.keyframe_insert(data_path="location",frame=frame,group="Chest")
-        for fc in action.fcurves:
-            for key in fc.keyframe_points: key.interpolation="BEZIER"
+                chest=rig.pose.bones.get("Chest")
+                chest.location.z=.012*math.sin(phase)
+                chest.keyframe_insert(data_path="location",frame=frame,group="Chest")
+        for fcurve in action.fcurves:
+            for key in fcurve.keyframe_points:
+                key.interpolation="BEZIER"
         action.use_fake_user=True
         rig.animation_data.action=None
-        track=rig.animation_data.nla_tracks.new(); track.name=name
-        strip=track.strips.new(name,1,action); strip.name=name
+        track=rig.animation_data.nla_tracks.new()
+        track.name=name
+        strip=track.strips.new(name,1,action)
+        strip.name=name
         bpy.ops.object.mode_set(mode="OBJECT")
 
 def build_catalog(spec):

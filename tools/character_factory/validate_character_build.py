@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Strict structural QA for the generated character GLB and wardrobe catalog."""
-import json, os, struct, sys
+import json, math, os, struct, sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -89,7 +89,26 @@ def main():
             if accessor.get("componentType")!=5126 or accessor.get("type")!="VEC3": errors.append("POSITION muss FLOAT VEC3 sein: "+str(mesh.get("name"))); continue
             positions=[]
             for i in range(count):
-                p=struct.unpack_from("<fff",bin_chunk,start+i*stride); positions.append(p)
+                p=struct.unpack_from("<fff",bin_chunk,start+i*stride)
+                if not all(math.isfinite(component) for component in p):
+                    errors.append("Nicht-endliche POSITION-Koordinate: "+str(mesh.get("name")))
+                    break
+                positions.append(p)
+            if not positions:
+                errors.append("Leeres oder ungültiges POSITION-Mesh: "+str(mesh.get("name")))
+                continue
+            bounds_min=tuple(min(point[axis] for point in positions) for axis in range(3))
+            bounds_max=tuple(max(point[axis] for point in positions) for axis in range(3))
+            extents=tuple(bounds_max[axis]-bounds_min[axis] for axis in range(3))
+            if max(extents)<=1e-5 or sum(extent>1e-5 for extent in extents)<2:
+                errors.append("Ungültige Mesh-Bounding-Box: "+str(mesh.get("name")))
+            declared_min=accessor.get("min")
+            declared_max=accessor.get("max")
+            if declared_min is not None and declared_max is not None:
+                for axis in range(3):
+                    if abs(declared_min[axis]-bounds_min[axis])>1e-4 or abs(declared_max[axis]-bounds_max[axis])>1e-4:
+                        errors.append("POSITION-Bounding-Box stimmt nicht mit Vertexdaten überein: "+str(mesh.get("name")))
+                        break
             indices=primitive.get("indices")
             if indices is not None and indices<len(accessors):
                 ia=accessors[indices]; iv=views[ia["bufferView"]]; off=iv.get("byteOffset",0)+ia.get("byteOffset",0)
@@ -100,6 +119,18 @@ def main():
             else: idx=list(range(count))
             if len(idx)<3 or len(idx)%3: errors.append("Ungültige Dreiecksindizes: "+str(mesh.get("name"))); continue
             if any(index<0 or index>=len(positions) for index in idx): errors.append("Index außerhalb des Meshes: "+str(mesh.get("name"))); continue
+            # Reconstruct geometric edges from rounded positions so split
+            # triangle soup cannot pass as a welded mesh.
+            edge_uses={}
+            def position_key(vertex_index):
+                return tuple(round(value,5) for value in positions[vertex_index])
+            for triangle in range(0,len(idx),3):
+                tri=idx[triangle:triangle+3]
+                for left,right in ((tri[0],tri[1]),(tri[1],tri[2]),(tri[2],tri[0])):
+                    edge=tuple(sorted((position_key(left),position_key(right))))
+                    edge_uses[edge]=edge_uses.get(edge,0)+1
+            if not any(uses>=2 for uses in edge_uses.values()):
+                errors.append("Mesh besitzt keine geteilten geometrischen Kanten (Vertices offenbar nicht verschweißt): "+str(mesh.get("name")))
             for i in range(0,len(idx),3):
                 a,b,c=(positions[idx[i]],positions[idx[i+1]],positions[idx[i+2]])
                 ab=[b[k]-a[k] for k in range(3)]; ac=[c[k]-a[k] for k in range(3)]
