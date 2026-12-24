@@ -778,7 +778,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                                                 fit: BoxFit.contain,
                                                 errorBuilder: (_, _, _) =>
                                                     const Icon(
-                                                      Icons.inventory_2_outlined,
+                                                      Icons
+                                                          .inventory_2_outlined,
                                                       color: Color(0xFFB8D0BF),
                                                     ),
                                               ),

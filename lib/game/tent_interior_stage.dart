@@ -265,7 +265,8 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
         break;
       }
     }
-    final variant = widget.equipmentFrameVariantsBySlot[slot] ??
+    final variant =
+        widget.equipmentFrameVariantsBySlot[slot] ??
         EquipmentFrameVariant.tentActive;
     return Image.asset(
       frame.assetPath,
@@ -327,8 +328,7 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(label, textAlign: TextAlign.center),
-              for (final productId in productIds)
-                _equipmentVisual(productId),
+              for (final productId in productIds) _equipmentVisual(productId),
             ],
           ),
         ),

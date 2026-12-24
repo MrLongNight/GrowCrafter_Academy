@@ -6,6 +6,8 @@ import 'package:growcrafter_academy/core/economy/growshop_equipment_mapping.dart
 import 'package:growcrafter_academy/game/equipment_frames_catalog.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('all MVP mapping entries resolve their shop and tent frames', () async {
     final indexJson = jsonDecode(
       await rootBundle.loadString(EquipmentFramesCatalog.assetIndexPath),
@@ -69,7 +71,8 @@ void main() {
           'anchor': 'top_center',
           'frames': {
             'tent_active': {
-              'file': 'sprites/equipment/frames/' +
+              'file':
+                  'sprites/equipment/frames/' +
                   'demo_lamp_tent_active_trans_QA.webp',
               'size': [64, 32],
             },
@@ -79,9 +82,7 @@ void main() {
     });
 
     expect(
-      frames
-          .frameFor('demo_lamp', EquipmentFrameVariant.tentOff)
-          ?.assetPath,
+      frames.frameFor('demo_lamp', EquipmentFrameVariant.tentOff)?.assetPath,
       'game_assets/sprites/equipment/frames/' +
           'demo_lamp_tent_active_trans_QA.webp',
     );

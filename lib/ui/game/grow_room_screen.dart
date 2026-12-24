@@ -309,28 +309,26 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                         const <String, EquipmentMappingEntry>{};
                     return FutureBuilder<EquipmentFramesCatalog>(
                       future: _equipmentFramesFuture,
-                      builder: (context, framesSnapshot) =>
-                          TentInteriorStage(
-                            plantCount: plants.length,
-                            equipmentProductIds: installed,
-                            equipmentMappingsBySlot: mappings,
-                            slotDependencies:
-                                snapshot.data?.slotDependencies ?? const {},
-                            equipmentFrames:
-                                framesSnapshot.data ??
-                                EquipmentFramesCatalog.empty,
-                            onZoneInteraction: (zone) async {
-                              await _interactionController.interact(
-                                _definitionForZone(zone),
-                              );
-                            },
-                            onOpenTent: () =>
-                                widget.onPlayAudio?.call(AudioCue.tentZipOpen),
-                            onCloseTent: () =>
-                                widget.onPlayAudio?.call(AudioCue.tentZipClose),
-                            onZoneSelected: (zone) =>
-                                _onTentZoneSelected(zone, game, climate),
-                          ),
+                      builder: (context, framesSnapshot) => TentInteriorStage(
+                        plantCount: plants.length,
+                        equipmentProductIds: installed,
+                        equipmentMappingsBySlot: mappings,
+                        slotDependencies:
+                            snapshot.data?.slotDependencies ?? const {},
+                        equipmentFrames:
+                            framesSnapshot.data ?? EquipmentFramesCatalog.empty,
+                        onZoneInteraction: (zone) async {
+                          await _interactionController.interact(
+                            _definitionForZone(zone),
+                          );
+                        },
+                        onOpenTent: () =>
+                            widget.onPlayAudio?.call(AudioCue.tentZipOpen),
+                        onCloseTent: () =>
+                            widget.onPlayAudio?.call(AudioCue.tentZipClose),
+                        onZoneSelected: (zone) =>
+                            _onTentZoneSelected(zone, game, climate),
+                      ),
                     );
                   },
                 ),

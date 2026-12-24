@@ -152,9 +152,7 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).last,
     );
-    final tentCardFrame = find.byKey(
-      const Key('shop-frame-tent_t1_01'),
-    );
+    final tentCardFrame = find.byKey(const Key('shop-frame-tent_t1_01'));
     expect(tentCardFrame, findsOneWidget);
     expect(
       (tester.widget<Image>(tentCardFrame).image as AssetImage).assetName,

@@ -241,8 +241,7 @@ final class EquipmentFramesCatalog {
   int get itemCount => itemsByProductId.length;
 
   /// Returns index metadata for [productId], or null when not indexed.
-  EquipmentFrameItem? itemFor(String productId) =>
-      itemsByProductId[productId];
+  EquipmentFrameItem? itemFor(String productId) => itemsByProductId[productId];
 
   /// Resolves a frame with safe variant fallback, or null when unavailable.
   EquipmentFrameAsset? frameFor(

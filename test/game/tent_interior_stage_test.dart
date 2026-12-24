@@ -26,7 +26,9 @@ void main() {
   testWidgets('renders installed equipment frames with safe state fallbacks', (
     tester,
   ) async {
-    final frames = await EquipmentFramesCatalog.loadFromBundle();
+    final frames = (await tester.runAsync(
+      EquipmentFramesCatalog.loadFromBundle,
+    ))!;
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
