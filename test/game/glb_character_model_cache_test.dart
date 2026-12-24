@@ -60,10 +60,14 @@ void main() {
       GlbPosition(0, 1, 0),
     ];
 
-    final edges = GlbCharacterModel.boundaryEdgesForTesting(
-      positions,
-      const [0, 1, 2, 3, 4, 5],
-    );
+    final edges = GlbCharacterModel.boundaryEdgesForTesting(positions, const [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+    ]);
 
     expect(edges, hasLength(8));
     final edgePairs = [

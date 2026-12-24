@@ -574,9 +574,9 @@ class GlbCharacterModel {
       );
     }
 
-    final counts = <((int, int, int), (int, int, int)): int>{};
+    final counts = <((int, int, int), (int, int, int)), int>{};
     final representatives =
-        <((int, int, int), (int, int, int)): (int, int)>{};
+        <((int, int, int), (int, int, int)), (int, int)>{};
     for (var index = 0; index + 2 < indices.length; index += 3) {
       final triangle = [
         indices[index],

@@ -29,7 +29,7 @@
   2. **Schweben (`modular_3d_character_sprite.dart:459-473`):** `offsetY = 110 - (minY + maxY) * 0.5 * fitScale` zentriert vertikal statt die Füße (`maxY`) am Schatten-Oval (`y = 207`) auszurichten. Fix: `maxY` fest auf Fußlinie `y = 207` verankern.
   3. **Onboarding/Wardrobe-UI:** In `character_selection_screen.dart:328` verdeckt das Pill-Label `SPIELBARER CHARAKTER` den Kopf, und das Podest zeigt 2 überlappende Ellipsen. Im Kleiderschrank (`010247`) ist der 5. Tab abgeschnitten (Scroll-Hinweis/Layout prüfen).
   4. Unit-Test ergänzen: verschweißtes `_boundaryEdges` unterdrückt Innenkanten bei gesplitteten Vertices; Füße liegen auf `y = 207`.
-- **Ergebnis:** GLB-Outline-Kanten werden positionsbasiert verschweißt; Strichstärke skaliert mit dem Modell und die Füße sitzen exakt auf der Schattenlinie `y = 207`. Onboarding-Pill/Podest und horizontaler Wardrobe-Tab-Scrollindikator angepasst; Regressionstests für Split-Vertices und Bodenanker ergänzt.
+- **Ergebnis:** GLB-Outline-Kanten werden positionsbasiert verschweißt; Strichstärke skaliert mit dem Modell und die Füße sitzen exakt auf der Schattenlinie `y = 207`. Onboarding-Pill/Podest und horizontaler Wardrobe-Tab-Scrollindikator angepasst; Regressionstests für Split-Vertices und Bodenanker ergänzt. CI-QM-Nachfix: ungültige Record-Map-Typen korrigiert und Cache-Regressionstest Dart-formatiert.
 
 ---
 
