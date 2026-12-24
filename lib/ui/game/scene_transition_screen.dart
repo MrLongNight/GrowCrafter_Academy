@@ -6,7 +6,7 @@ import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:growcrafter_academy/game/world_scene_stages.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Brief non-interactive street cutaway played while travelling to a location.
+/// Non-interactive street cutaway shown while travelling to a location.
 final class SceneTransitionScreen extends StatefulWidget {
   const SceneTransitionScreen({
     required this.registry,
@@ -24,27 +24,34 @@ final class SceneTransitionScreen extends StatefulWidget {
 }
 
 class _SceneTransitionScreenState extends State<SceneTransitionScreen>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
+    with TickerProviderStateMixin {
+  static const _walkerDuration = Duration(milliseconds: 3200);
+  static const _sceneDuration = Duration(milliseconds: 4800);
+
+  late final AnimationController _walkerController;
+  late final AnimationController _sceneController;
 
   @override
   void initState() {
     super.initState();
-    _controller =
-        AnimationController(
-          vsync: this,
-          duration: const Duration(milliseconds: 1250),
-        )..addStatusListener((status) {
-          if (status == AnimationStatus.completed && mounted) {
-            widget.onComplete();
-          }
-        });
-    _controller.forward();
+    _walkerController = AnimationController(
+      vsync: this,
+      duration: _walkerDuration,
+    )..forward();
+    _sceneController =
+        AnimationController(vsync: this, duration: _sceneDuration)
+          ..addStatusListener((status) {
+            if (status == AnimationStatus.completed && mounted) {
+              widget.onComplete();
+            }
+          })
+          ..forward();
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _walkerController.dispose();
+    _sceneController.dispose();
     super.dispose();
   }
 
@@ -70,10 +77,13 @@ class _SceneTransitionScreenState extends State<SceneTransitionScreen>
           child: AspectRatio(
             aspectRatio: SceneViewport.aspectRatio,
             child: AnimatedBuilder(
-              animation: _controller,
+              animation: Listenable.merge([
+                _walkerController,
+                _sceneController,
+              ]),
               builder: (context, _) {
                 final progress = Curves.easeInOutCubic.transform(
-                  _controller.value,
+                  _walkerController.value,
                 );
                 return Stack(
                   fit: StackFit.expand,
@@ -85,6 +95,7 @@ class _SceneTransitionScreenState extends State<SceneTransitionScreen>
                       labels: sceneLabels,
                     ),
                     Align(
+                      key: const Key('scene-transition-walker-position'),
                       alignment: Alignment.lerp(
                         const Alignment(-1.15, 0.62),
                         const Alignment(1.15, 0.62),
@@ -103,7 +114,8 @@ class _SceneTransitionScreenState extends State<SceneTransitionScreen>
                                   ),
                                   animationActionId: 'walk',
                                   yawDegrees: 90,
-                                  animationPhase: (_controller.value * 4) % 1,
+                                  animationPhase:
+                                      (_walkerController.value * 4) % 1,
                                 ),
                           ),
                         ),
