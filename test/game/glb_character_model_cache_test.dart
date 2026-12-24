@@ -49,6 +49,38 @@ void main() {
     expect(bundle.loads, 2);
   });
 
+  test('welds split vertices when finding mesh boundary edges', () {
+    const positions = [
+      GlbPosition(0, 0, 0),
+      GlbPosition(1, 0, 0),
+      GlbPosition(1, 1, 0),
+      // The second triangle repeats the shared diagonal endpoints.
+      GlbPosition(0, 0, 0),
+      GlbPosition(1, 1, 0),
+      GlbPosition(0, 1, 0),
+    ];
+
+    final edges = GlbCharacterModel.boundaryEdgesForTesting(
+      positions,
+      const [0, 1, 2, 3, 4, 5],
+    );
+
+    expect(edges, hasLength(8));
+    expect(edges, isNot(containsAll([1, 2, 3, 4])));
+  });
+
+  test('aligns the lowest character vertex with the shadow baseline', () {
+    const lowestProjectedY = 164.5;
+    const fitScale = 1.25;
+
+    final offset = characterGroundOffsetY(
+      maxY: lowestProjectedY,
+      fitScale: fitScale,
+    );
+
+    expect(lowestProjectedY * fitScale + offset, 207);
+  });
+
   test('cel shading follows the triangle normal', () {
     const origin = GlbPosition(0, 0, 0);
     const x = GlbPosition(1, 0, 0);

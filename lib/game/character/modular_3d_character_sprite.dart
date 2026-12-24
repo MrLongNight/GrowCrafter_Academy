@@ -70,6 +70,13 @@ bool isCelLit(GlbPosition a, GlbPosition b, GlbPosition c) {
   return (-0.45 * nx + 0.65 * ny + 0.61 * nz) / length >= 0.35;
 }
 
+/// Aligns the lowest projected vertex with the renderer's ground line.
+@visibleForTesting
+double characterGroundOffsetY({
+  required double maxY,
+  required double fitScale,
+}) => 207 - maxY * fitScale;
+
 /// Paints the modular humanoid with a projected comic-book 3D silhouette.
 ///
 /// The painter deliberately has a deterministic vector fallback so scenes and
@@ -458,7 +465,7 @@ class _HumanoidPainter extends CustomPainter {
     final rangeY = (maxY - minY).clamp(0.0001, double.infinity).toDouble();
     final fitScale = math.min(64 / rangeX, 192 / rangeY).toDouble();
     final offsetX = 50 - (minX + maxX) * 0.5 * fitScale;
-    final offsetY = 110 - (minY + maxY) * 0.5 * fitScale;
+    final offsetY = characterGroundOffsetY(maxY: maxY, fitScale: fitScale);
     final scale = math.min(size.width / 100, size.height / 220).toDouble();
     final origin = Offset(
       (size.width - 100 * scale) / 2,
@@ -544,7 +551,7 @@ class _HumanoidPainter extends CustomPainter {
         Paint()
           ..color = _outline
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 2
+          ..strokeWidth = (1.35 * fitScale).clamp(0.65, 1.8).toDouble()
           ..strokeJoin = StrokeJoin.round,
       );
     }

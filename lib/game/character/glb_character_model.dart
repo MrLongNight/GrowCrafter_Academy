@@ -303,7 +303,7 @@ class GlbCharacterModel {
                 : '$meshName-$primitiveIndex',
             positions: List.unmodifiable(positions),
             indices: List.unmodifiable(indices),
-            outlineIndices: List.unmodifiable(_boundaryEdges(indices)),
+            outlineIndices: List.unmodifiable(_boundaryEdges(positions, indices)),
             isDefault: extras['default'] == true || nodeDefaults[meshIndex] == true,
             nodeIndex: nodeIndex,
             skinIndex: skinIndex,
@@ -556,26 +556,73 @@ class GlbCharacterModel {
     return 0;
   }
 
-  static List<int> _boundaryEdges(List<int> indices) {
-    final counts = <(int, int), int>{};
+  /// Returns geometric boundary edges, welding duplicated GLTF vertices.
+  ///
+  /// Position quantization absorbs tiny exporter precision differences while
+  /// preserving the original vertex indices required by the painter.
+  static List<int> _boundaryEdges(
+    List<GlbPosition> positions,
+    List<int> indices,
+  ) {
+    (int, int, int) positionKey(int index) {
+      final point = positions[index];
+      const precision = 100000;
+      return (
+        (point.x * precision).round(),
+        (point.y * precision).round(),
+        (point.z * precision).round(),
+      );
+    }
+
+    final counts = <((int, int, int), (int, int, int)): int>{};
+    final representatives =
+        <((int, int, int), (int, int, int)): (int, int)>{};
     for (var index = 0; index + 2 < indices.length; index += 3) {
       final triangle = [
         indices[index],
         indices[index + 1],
         indices[index + 2],
       ];
+      if (triangle.any((vertex) => vertex < 0 || vertex >= positions.length)) {
+        continue;
+      }
       for (var edgeIndex = 0; edgeIndex < 3; edgeIndex++) {
         final first = triangle[edgeIndex];
         final second = triangle[(edgeIndex + 1) % 3];
-        final edge = first < second ? (first, second) : (second, first);
+        final firstKey = positionKey(first);
+        final secondKey = positionKey(second);
+        final edge = _comparePositionKeys(firstKey, secondKey) <= 0
+            ? (firstKey, secondKey)
+            : (secondKey, firstKey);
         counts.update(edge, (count) => count + 1, ifAbsent: () => 1);
+        representatives.putIfAbsent(edge, () => (first, second));
       }
     }
     return [
       for (final entry in counts.entries)
-        if (entry.value == 1) ...[entry.key.$1, entry.key.$2],
+        if (entry.value == 1) ...[
+          representatives[entry.key]!.$1,
+          representatives[entry.key]!.$2,
+        ],
     ];
   }
+
+  static int _comparePositionKeys(
+    (int, int, int) first,
+    (int, int, int) second,
+  ) {
+    final x = first.$1.compareTo(second.$1);
+    if (x != 0) return x;
+    final y = first.$2.compareTo(second.$2);
+    return y != 0 ? y : first.$3.compareTo(second.$3);
+  }
+
+  /// Test seam for the GLB outline topology without requiring an asset load.
+  @visibleForTesting
+  static List<int> boundaryEdgesForTesting(
+    List<GlbPosition> positions,
+    List<int> indices,
+  ) => _boundaryEdges(positions, indices);
 
   static List<GlbPosition> _readPositions(
     Map<String, Object?> accessor,

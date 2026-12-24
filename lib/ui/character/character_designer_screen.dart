@@ -42,6 +42,7 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
   Map<String, dynamic> _catalog = {};
   bool _loading = true;
   int _category = 0;
+  final ScrollController _categoryScrollController = ScrollController();
   late CharacterAppearanceProfile _draft;
   late CharacterAppearanceProfile _preview;
   WardrobeEntitlement? _entitlement;
@@ -71,6 +72,7 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
   @override
   void dispose() {
     _previewAnimation.dispose();
+    _categoryScrollController.dispose();
     super.dispose();
   }
 
@@ -496,12 +498,20 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
             ]))),
             const SizedBox(width:12),
             Expanded(flex:6,child:Card(color:scheme.surface,shape:shape,child:Column(children:[
-              SingleChildScrollView(scrollDirection:Axis.horizontal,child:Row(children:[
+              Scrollbar(
+                controller: _categoryScrollController,
+                thumbVisibility: true,
+                child: SingleChildScrollView(
+                  controller: _categoryScrollController,
+                  scrollDirection: Axis.horizontal,
+                  child: Row(children:[
                 for(var i=0;i<_categories.length;i++) Padding(
                   padding:const EdgeInsets.symmetric(horizontal:3,vertical:8),
                   child:ChoiceChip(key:Key('wardrobe-category-$i'),label:Text(_categories[i]),selected:_category==i,onSelected:(_)=>setState(()=>_category=i)),
                 ),
-              ])),
+                  ]),
+                ),
+              ),
               Expanded(child:ListView(padding:const EdgeInsets.fromLTRB(12,4,12,12),children:[_categoryContent(),_packsSection()])),
             ]))),
           ]),

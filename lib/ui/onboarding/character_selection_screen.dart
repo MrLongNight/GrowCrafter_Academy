@@ -283,22 +283,6 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
             ),
           ),
           Positioned(
-            bottom: 40,
-            child: Container(
-              width: wide ? 350 : 260,
-              height: wide ? 350 : 260,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    scheme.primary.withValues(alpha: 0.23),
-                    scheme.primary.withValues(alpha: 0),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          Positioned(
             bottom: 22,
             child: Container(
               width: wide ? 350 : 260,
@@ -319,6 +303,7 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
           ),
           Positioned(
             top: 10,
+            left: 10,
             child: ComicPanel(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
               radius: 12,
