@@ -121,9 +121,32 @@
 
 ---
 
+## P1 · ASSETS — `out_sh_t3_02` nachkeyen (Weißrahmen entfernen)
+- **Status:** `OPEN`
+- **Scope:** `game_assets/sprites/equipment/frames/out_sh_t3_02_*.webp`, `game_assets/sprites/equipment/equipment_frames_index.json`. *(Ausnahme von der Bild-Regel: genau diese 4 WebP-Frames dürfen ersetzt werden.)*
+- **Problem:** `game_assets/sprites/equipment/out_sh_t3_02__grid2x2__m_NEW.jpg` (4 Zellen: `shop_card`, `tent_active`, `tent_off`, `tent_alt`) hat einen dünnen weißen Außenrahmen um das Magenta (`#FF00FF`). Der randgebundene `two_pass_keyer` konnte deshalb nicht ins Magenta fluten — die 4 WebPs sind aktuell ungekeyt.
+- **Aufgabe:**
+  1. Weißen Außenrahmen der 4 Zellen (bzw. des Quell-Sheets vor dem Slicing) entfernen und mit `two_pass_keyer.remove_key_two_pass(..., background='magenta_#FF00FF')` sauber freistellen (6 px Rand trimmen).
+  2. Die 4 WebP-Dateien ersetzen und den `UNKEYED`-Hinweis in `equipment_frames_index.json` entfernen sowie Dateigrößen aktualisieren.
+- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+
+---
+
+## P1 · WORLD/GAME — Importierte Equipment-Frames an Shop & Zelt anbinden
+- **Status:** `OPEN`
+- **Scope:** `game_assets/sprites/equipment/equipment_frames_index.json` (read-only), `lib/game/**`, `lib/ui/shop/**` (inkl. `growshop_equipment_mapping.json` falls vorhanden) und zugehörige Tests unter `test/`.
+- **Problem:** 128 Growshop-Equipment-Sheets sind jetzt als 514 transparente WebP-Frames in `game_assets/sprites/equipment/frames/` samt `equipment_frames_index.json` im Repo, aber noch nicht in das Shop- und Zelt-Rendering verdrahtet.
+- **Aufgabe:**
+  1. Bestehendes Equipment-Mapping/Rendering im Shop (`shop_card`) und im Growzelt (`tent_active`, `tent_off`, `tent_alt`) prüfen.
+  2. `equipment_frames_index.json` sauber anbinden (sauberer Fallback, falls für ein Produkt wie die 21 fehlenden `sem*`-Items noch kein Frame existiert).
+  3. Kurze gezielte Unit-/Widget-Tests für Mapping + Fallback ergänzen (`very_good_analysis` grün).
+- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+
+---
+
 ## Nutzer-Lieferungen & optionale Hörprüfungen *(Hörprüfungen sind KEINE Blocker!)*
 1. **P0 · Kurse & Fragenpools (Gemini):** DE/EN-Lerninhalte & Prüfungsfragen für Kerntracks **T1, T8, T9** nach `game_assets/runtime/content/` liefern (aktuell nur 1 DE-Datei vorhanden).
-2. **P1 · Fehlende MVP-Grafiken (Gemini, nach S01-Pipeline-Fix):** Pflanzenwachstums-Sprites, Kern-Equipment-Sheets, `S10_entsorgung` & `S09_job_lager`.
+2. **P1 · Fehlende MVP-Grafiken (Gemini):** Pflanzenwachstums-Sequenzen (`sprites/pflanzen/`), Ernte/UI, `S09_job_lager`-Bilder, 21 fehlende `sem*`-Equipment-Sheets, 9 fehlende `clone_*`-Sheets sowie lesbare Dateinamen für `seedshop_products` und `S07_balkon`.
 3. **Optional (wann immer du willst) · Audio-Probehören:** Immer gebündelt als **eine Sammel-Aufnahme pro Szene/Kategorie** (nicht 14 lose Einzel-Clips) — blockiert keine weiteren Audio-Tasks.
 4. **Optional · TTS-Hörprüfung:** Artifact `17700904376` aus Benchmark-Run `#180` (`vivian_all_variants.wav`).
 
