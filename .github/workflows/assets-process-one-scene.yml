@@ -663,22 +663,22 @@ jobs:
         if: ${{ steps.resolve_package_folder.outputs.folder_id != '' }}
         env:
           PACKAGE_DRIVE_FOLDER_ID: ${{ steps.resolve_package_folder.outputs.folder_id }}
+          GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
+          RCLONE_REMOTE: ${{ vars.RCLONE_REMOTE || 'gdrive' }}
         run: |
           set -Eeuo pipefail
           mkdir -p build/package-drive-transfer
           python - <<'PY'
-          import gdown, os
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, "tool/assets")
+          import sync_drive_transfer
           folder_id = os.environ["PACKAGE_DRIVE_FOLDER_ID"]
-          downloaded = gdown.download_folder(
-              url=f"https://drive.google.com/drive/folders/{folder_id}",
-              output="build/package-drive-transfer",
-              quiet=False,
-              use_cookies=True,
-              retries=3,
-          )
-          if not downloaded:
-              raise SystemExit(f"Google Drive folder {folder_id} returned no downloadable files.")
-          print(f"Downloaded {len(downloaded)} Drive entries.")
+          dest = Path("build/package-drive-transfer")
+          count = sync_drive_transfer._download(folder_id, dest)
+          print(f"Downloaded {count} Drive entries.")
           PY
 
       - name: Validate and import asset package

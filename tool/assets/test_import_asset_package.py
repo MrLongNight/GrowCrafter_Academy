@@ -65,7 +65,7 @@ class ImportAssetPackageTests(unittest.TestCase):
             dry = validate_and_import_package("plant_growth_strains", src, root, dry_run=True)
             self.assertEqual(dry["status"], "dry_run_ok")
             self.assertEqual(dry["imported_files"], 0)
-            self.assertTrue(any("total_assets=2" in w for w in dry["warnings"]))
+            self.assertTrue(any("total=2" in w for w in dry["warnings"]))
 
             live = validate_and_import_package("plant_growth_strains", src, root, dry_run=False)
             self.assertEqual(live["status"], "imported")
@@ -99,6 +99,87 @@ class ImportAssetPackageTests(unittest.TestCase):
             res = validate_and_import_package("harvest_vessels_ui", src, root, dry_run=True)
             self.assertEqual(res["status"], "failed")
             self.assertTrue(res["errors"])
+
+    def test_growshop_items_schema_canonicalizes_target_and_preserves_cell_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            src = base / "src"
+            root = base / "game_assets"
+            src.mkdir()
+            (root / "runtime/data").mkdir(parents=True)
+            (root / "runtime/data/growshop_catalog.json").write_text(
+                json.dumps({"products": [{"id": "tent_t1_01"}, {"id": "sem01_01"}]}),
+                encoding="utf-8",
+            )
+            img = src / "tent_t1_01__grid2x2__xl_NEW.jpg"
+            Image.new("RGB", (64, 64), (10, 90, 20)).save(img)
+            manifest = {
+                "images_count": 2,
+                "items": [
+                    {
+                        "product_id": "tent_t1_01",
+                        "file": img.name,
+                        "repo_path": f"game_assets/equipment/{img.name}",
+                        "z_layer": "l2_dynamic",
+                        "mode": "grid2x2",
+                        "columns": 2,
+                        "rows": 2,
+                        "frame_count": 4,
+                        "cell_order": ["shop_card", "tent_active", "tent_off", "tent_alt"],
+                        "zone": "zone_floor_utility",
+                        "anchor": "bottom_center",
+                        "mvp": True,
+                    },
+                    {
+                        "product_id": "shared_duct_kit",
+                        "file": "shared_duct_kit__grid3x2__s_NEW.jpg",
+                        "repo_path": "game_assets/equipment/shared_duct_kit__grid3x2__s_NEW.jpg",
+                        "z_layer": "l2_dynamic",
+                    },
+                ],
+            }
+            Image.new("RGB", (96, 64), (40, 40, 40)).save(
+                src / "shared_duct_kit__grid3x2__s_NEW.jpg"
+            )
+            (src / "growshop_equipment_manifest.json").write_text(
+                json.dumps(manifest), encoding="utf-8"
+            )
+            (src / "growshop_equipment_summary.md").write_text("# Growshop\n", encoding="utf-8")
+
+            res = validate_and_import_package("growshop_equipment", src, root, dry_run=False)
+            self.assertEqual(res["status"], "imported")
+            self.assertEqual(res["manifest_schema"], "items")
+            self.assertEqual(res["imported_files"], 2)
+            self.assertTrue((root / "sprites/equipment" / img.name).is_file())
+            self.assertEqual(
+                res["records"][0]["cell_order"],
+                ["shop_card", "tent_active", "tent_off", "tent_alt"],
+            )
+            self.assertTrue(any("sem01_01" in w for w in res["warnings"]))
+            self.assertTrue(any("shared_duct_kit" in w for w in res["warnings"]))
+
+    def test_seedshop_products_schema_reads_products_logos_and_banners(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            src = base / "src"
+            root = base / "game_assets"
+            src.mkdir()
+            root.mkdir()
+            for name in ("seed_t1_01.jpg", "logo_a.jpg", "banner_a.jpg"):
+                Image.new("RGB", (32, 32), (80, 120, 40)).save(src / name)
+            manifest = {
+                "counts": {"total_sheets": 3},
+                "products": [{"product_id": "seed_t1_01", "file": "seed_t1_01.jpg"}],
+                "breeder_logos": [{"breeder_id": "renis_seeds", "file": "logo_a.jpg"}],
+                "promo_banners": [{"sheet_id": "promo_a", "file": "banner_a.jpg"}],
+            }
+            (src / "S02_seedshop_sprites_manifest.json").write_text(
+                json.dumps(manifest), encoding="utf-8"
+            )
+            res = validate_and_import_package("seedshop_products", src, root, dry_run=True)
+            self.assertEqual(res["status"], "dry_run_ok")
+            self.assertEqual(res["manifest_schema"], "products")
+            self.assertEqual(res["validated_count"], 3)
 
 
 if __name__ == "__main__":

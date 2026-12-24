@@ -132,13 +132,42 @@ def _asset_filename_candidates(entry: dict[str, Any]) -> list[str]:
     return list(dict.fromkeys(names))
 
 
+def _extract_manifest_entries(manifest: dict[str, Any]) -> tuple[list[dict[str, Any]], str, int | None]:
+    """Return (entries, schema_key, declared_total) for canonical and Drive manifests."""
+    if isinstance(manifest.get("assets"), list) and manifest["assets"]:
+        total = manifest.get("total_assets")
+        return list(manifest["assets"]), "assets", int(total) if isinstance(total, int) else None
+    if isinstance(manifest.get("items"), list) and manifest["items"]:
+        total = manifest.get("images_count") or manifest.get("total_assets")
+        return list(manifest["items"]), "items", int(total) if isinstance(total, int) else None
+    if isinstance(manifest.get("products"), list) and manifest["products"]:
+        entries: list[dict[str, Any]] = []
+        for entry in manifest["products"]:
+            if isinstance(entry, dict):
+                entries.append(entry)
+        for group_key in ("breeder_logos", "promo_banners"):
+            for entry in manifest.get(group_key, []) or []:
+                if isinstance(entry, dict):
+                    copy = dict(entry)
+                    copy.setdefault("id", entry.get("breeder_id") or entry.get("sheet_id"))
+                    copy.setdefault("layer", "l2_dynamic")
+                    entries.append(copy)
+        counts = manifest.get("counts") if isinstance(manifest.get("counts"), dict) else {}
+        total = counts.get("total_sheets")
+        return entries, "products", int(total) if isinstance(total, int) else None
+    return [], "", None
+
+
 def _resolve_target_path(assets_root: Path, package: str, entry: dict[str, Any], source_file: Path) -> Path:
     spec = PACKAGE_SPECS[package]
-    raw_target = entry.get("repo_target_path")
+    raw_target = entry.get("repo_target_path") or entry.get("repo_path")
     if isinstance(raw_target, str) and raw_target.strip():
         rel = Path(raw_target.strip())
         if rel.parts and rel.parts[0] == "game_assets":
             rel = Path(*rel.parts[1:])
+        # Canonicalize legacy Growshop manifest target `game_assets/equipment/...` into `game_assets/sprites/equipment/...`.
+        if package == "growshop_equipment" and rel.parts and rel.parts[0] == "equipment":
+            rel = Path("sprites", *rel.parts)
         candidate = (assets_root / rel).resolve()
         root_resolved = assets_root.resolve()
         if not candidate.is_relative_to(root_resolved):
@@ -188,9 +217,9 @@ def validate_and_import_package(
         warnings.append(f"Summary fehlt ({spec['summary_hint']}).")
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    assets = manifest.get("assets")
-    if not isinstance(assets, list) or not assets:
-        errors.append("Manifest enthält kein nicht-leeres assets[]-Array.")
+    assets, schema_key, declared_total = _extract_manifest_entries(manifest)
+    if not assets:
+        errors.append("Manifest enthält kein nicht-leeres assets[]-, items[]- oder products[]-Array.")
         return {
             "package": package,
             "status": "failed",
@@ -201,10 +230,9 @@ def validate_and_import_package(
             "imported_files": 0,
         }
 
-    declared_total = manifest.get("total_assets")
     if declared_total is not None and declared_total != len(assets):
         warnings.append(
-            f"Manifest total_assets={declared_total} weicht von len(assets)={len(assets)} ab (nur assets[] zählt)."
+            f"Manifest total={declared_total} ({schema_key}) weicht von len={len(assets)} ab (nur tatsächliche Einträge zählen)."
         )
 
     files_by_name: dict[str, list[Path]] = {}
@@ -220,14 +248,20 @@ def validate_and_import_package(
 
     for idx, entry in enumerate(assets):
         if not isinstance(entry, dict):
-            errors.append(f"assets[{idx}] ist kein Objekt.")
+            errors.append(f"{schema_key}[{idx}] ist kein Objekt.")
             continue
-        asset_id = str(entry.get("id") or entry.get("product_id") or f"asset_{idx}")
+        asset_id = str(
+            entry.get("id")
+            or entry.get("product_id")
+            or entry.get("breeder_id")
+            or entry.get("sheet_id")
+            or f"asset_{idx}"
+        )
         if asset_id in seen_ids:
             errors.append(f"Doppelte Asset-ID: {asset_id}")
             continue
         seen_ids.add(asset_id)
-        layer = str(entry.get("layer") or "l2_dynamic")
+        layer = str(entry.get("layer") or entry.get("z_layer") or "l2_dynamic")
         layer_counts[layer] += 1
 
         candidates = _asset_filename_candidates(entry)
@@ -265,7 +299,7 @@ def validate_and_import_package(
             continue
         seen_targets.add(target)
 
-        records.append({
+        record: dict[str, Any] = {
             "id": asset_id,
             "source": matched.name,
             "target": str(target.relative_to(assets_root.resolve())),
@@ -273,7 +307,11 @@ def validate_and_import_package(
             "height": height,
             "layer": layer,
             "sha256": sha256(matched),
-        })
+        }
+        for meta_key in ("mode", "columns", "rows", "frame_count", "cell_order", "zone", "anchor", "mvp"):
+            if meta_key in entry:
+                record[meta_key] = entry[meta_key]
+        records.append(record)
 
         if not dry_run:
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -288,12 +326,30 @@ def validate_and_import_package(
     # Catalog coverage hints (warnings, not hard failures, so partial deliveries still import cleanly).
     all_ids, seed_ids, clone_ids = _load_catalog_ids(assets_root, package)
     if package == "growshop_equipment" and all_ids:
-        matched_ids = {str(e.get("product_id") or e.get("id") or "") for e in assets if isinstance(e, dict)}
+        matched_ids = {
+            str(e.get("product_id") or e.get("id") or "")
+            for e in assets
+            if isinstance(e, dict)
+        }
         missing = sorted(pid for pid in all_ids if pid not in matched_ids)
+        extra = sorted(pid for pid in matched_ids if pid and pid not in all_ids)
         if missing:
             warnings.append(
                 f"{len(missing)}/{len(all_ids)} Katalog-Produkte noch ohne Sheet: {', '.join(missing[:10])}"
                 + (" …" if len(missing) > 10 else "")
+            )
+        if extra:
+            warnings.append(f"Extra-Sheets außerhalb growshop_catalog.json: {', '.join(extra)}")
+    elif package == "seedshop_products" and all_ids:
+        matched_ids = {
+            str(e.get("product_id") or "")
+            for e in manifest.get("products", [])
+            if isinstance(e, dict)
+        }
+        missing = sorted(pid for pid in all_ids if pid not in matched_ids)
+        if missing:
+            warnings.append(
+                f"{len(missing)}/{len(all_ids)} Seedshop-Katalog-Produkte noch ohne Sheet: {', '.join(missing)}"
             )
     elif package == "plant_growth_strains":
         if len(assets) < spec["expected_count"]:
@@ -315,6 +371,7 @@ def validate_and_import_package(
 
     return {
         "package": package,
+        "manifest_schema": schema_key,
         "status": "failed" if errors else ("dry_run_ok" if dry_run else "imported"),
         "manifest": manifest_path.name,
         "summary": summary_path.name if summary_path else None,
