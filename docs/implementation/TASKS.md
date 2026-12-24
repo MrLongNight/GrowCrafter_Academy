@@ -70,10 +70,30 @@
 
 ---
 
-## P0/P1 · AUDIO — Audio-Technik-Fixes & Harvest-Cues (Claude oder ChatGPT)
+## P0 · AUDIO — Komplette Audio-Bedarfsmatrix neu aufsetzen (alle Szenen, Animationen, Ambience, Interaktionen, UI)
+- **Status:** `OPEN`
+- **Scope:** `docs/assets/AUDIO_NEEDS_MATRIX.md` (alleinige, vollständige Quelle — darf komplett neu strukturiert werden).
+- **Problem:** Die aktuelle `AUDIO_NEEDS_MATRIX.md` ist unbrauchbar, weil sie sich künstlich auf 14 One-Shots beschränkt und fast alles Wichtige (Ambience, Geräte-Loops, Szenen-Animationen, Shop/Kasse, Pflege-Foley, Türen/Alarme, allgemeine UI-Sounds) mit „nicht im Scope“ rausgestrichen hat.
+- **Verbindliche Aufgabe (KEINE künstlichen Ausschlüsse mehr!):**
+  1. **Jede Szene (`S01` bis `S10` + City-Map) einzeln durchgehen** — gegen echte Dateien in `game_assets/scenes/S01..S10/` (`*_manifest.json`, `*_summary.md`, `l2_dynamic/**`) sowie `docs/gameplay/INTERACTION_MATRIX.md` und für jede Szene in einer klaren Tabelle auflisten:
+     - **Szenen-Hintergrund / Ambience-Loops** (Tag/Nacht/Wetter, z. B. Laden-Raumton, Straße/Verkehr/Regen, Park/Vögel/Wind/Grillen, Wohnung, Lager, Entsorgung).
+     - **Geräte- & Objekt-Loops** (z. B. Lüfter, Abluft, DWC-Blasen, Luftbefeuchter, Diffuser, Saugroboter, Kamin, TV).
+     - **Animations-Sounds** (alle sichtbaren/bewegten Loops & Events: Katze, Hund, Tauben, Autos/Bus/Fahrrad, Türen/Schleuse, Rollgitter, Shopkeeper, Kunden, Rutschen/Fallen usw.).
+     - **Interaktions- & Gameplay-Sounds** (alles, was der Spieler auslöst: Shop-Kauf/Kasse/Münzen, Saatgut-Tüte, Gießen, Düngen, Ernteschere, Curing-Glas, Lichtschalter, Zelt-Reißverschluss, Schritte je echtem Bodenmaterial inkl. Holz/Laminat/Beton/Kies, Job-Schicht, Entsorgung, Türen/Ladenglocke).
+  2. **Allgemeine / Globale Sounds (szenenübergreifend):**
+     - **UI & Feedback:** Button-Klick, Bestätigen, Fehler/Gesperrt, Tab/Sheet öffnen/schließen, Benachrichtigung/GrowLink-Handy-Ping, Warn-/Kritisch-Alarm (VPD/Schimmel/Trockenheit), Prüfung bestanden/nicht bestanden, Level-Up/Freischaltung, Kleiderschrank-Wechsel, Foto/Scan.
+     - **Musik / Radio:** Kurzer eigener Abschnitt (wo sinnvoll, z. B. Hauptmenü, Shop-Radio, Wohnzimmer — als Option klar markiert).
+  3. **Pro Sound-Eintrag genau 6 kompakte Spalten (kein Roman!):**
+     `sound_id` | `Typ` (`sfx` / `loop` / `ambience` / `ui` / `music`) | `Szene / Auslöser` | `Prio` (`P0-MVP` / `P1-Polish` / `P2-Nice`) | `Bestand` (`QA vorhanden` / `CC0-Rohkandidat vorhanden` / `fehlt`) | `Quelle/Notiz`.
+  4. Am Ende eine **kompakte Stückzahl-Zusammenfassung** (wie viele `P0-MVP` vs. `P1` vs. `P2`, wie viele schon als QA/CC0 da sind und wie viele wirklich noch beschafft/erzeugt werden müssen).
+- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+
+---
+
+## P0/P1 · AUDIO — Audio-Technik-Fixes & Harvest-Cues (separater Commit oder nach Matrix)
 - **Status:** `OPEN`
 - **Scope:** `tool/assets/process_audio.py`, `tool/assets/test_process_audio.py` (bzw. zugehörige Audio-Tool-Tests), `lib/app/audio_service.dart`, `lib/ui/harvest/harvest_screen.dart`, zugehörige Tests unter `test/`.
-- **Aufgabe (direkt aus `AUDIO_NEEDS_MATRIX.md`):**
+- **Aufgabe:**
   1. **`process_audio.py` RMS-Bug fixen:** RMS-Messung hinter `silenceremove` verschieben (bisher davor gemessen) + gezielten Python-Regressionstest ergänzen.
   2. **Footstep-Material-Fallback korrigieren:** Falschen Holz-Fallback für `S03_wohnzimmer`/`S04_schlafzimmer_growzelt` und pauschalen Beton-Fallback für `S09`/`S10` gemäß `AUDIO_SPEC.md` aus dem Runtime-Mapping entfernen (Holz nur auf S01-Treppe, Beton nur auf bestätigten S01/S05/S06-Außenflächen).
   3. **HarvestScreen-Feedback schließen:** Vorhandene `AudioCue.uiConfirm` / `AudioCue.uiError` (keine neuen Dateien!) an Curing starten/abschließen, Ernte einlagern und Überschuss/verdorbene Ernte entsorgen in `harvest_screen.dart` verdrahten + Widget-Test ergänzen.
