@@ -146,8 +146,9 @@ void main() {
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 100)),
     );
-    await tester.pump();
-    await tester.pumpAndSettle();
+    // Shop scenes may keep equipment-frame animations scheduled even when
+    // their scene animation is disabled; advance a bounded frame instead.
+    await tester.pump(const Duration(milliseconds: 250));
   }
 
   test(
