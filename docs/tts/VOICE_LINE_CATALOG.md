@@ -169,8 +169,8 @@ Die folgenden Cues sind **Vorlagen für echte versteckte Interaktionen**, keine 
 
 | Kennzahl | Wert |
 | --- | ---: |
-| Cue-Gruppen | **76** (57 Aktions-/Szenen-Cues + 19 Ambient-/Easter-Egg-Cues) |
-| Vollständig ausgeschriebene DE-Varianten | **483** (378 bestehende + 105 neue) |
+| Cue-Gruppen | **73** (57 Aktions-/Szenen-Cues + 16 Ambient-/Easter-Egg-Cues) |
+| Vollständig ausgeschriebene DE-Varianten | **459** (378 bestehende + 81 neue) |
 | Sprecherprofile | **1** (Spielercharakter) |
 | Varianten bei häufigen Begrüßungen / Verabschiedungen | **10 je Cue-Gruppe** |
 | Geplante mittlere Clipdauer | **ca. 2,5 s** |
