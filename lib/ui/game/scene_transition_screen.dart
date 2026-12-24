@@ -25,8 +25,8 @@ final class SceneTransitionScreen extends StatefulWidget {
 
 class _SceneTransitionScreenState extends State<SceneTransitionScreen>
     with TickerProviderStateMixin {
-  static const _walkerDuration = Duration(milliseconds: 3200);
-  static const _sceneDuration = Duration(milliseconds: 4800);
+  static const _walkerDuration = Duration(milliseconds: 5000);
+  static const _sceneDuration = Duration(milliseconds: 7000);
 
   late final AnimationController _walkerController;
   late final AnimationController _sceneController;

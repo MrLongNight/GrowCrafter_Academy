@@ -10,7 +10,7 @@ void main() {
     SceneId.s06Stadtstrasse02,
   ]) {
     testWidgets(
-      '${scene.folderName} transition slows the walker and keeps the scene visible',
+      '${scene.folderName} transition shows the walker for 5s and scene for 7s',
       (tester) async {
         var completed = false;
         await tester.pumpWidget(
@@ -28,14 +28,14 @@ void main() {
         );
         expect(walkerPosition, findsOneWidget);
 
-        await tester.pump(const Duration(milliseconds: 1600));
+        await tester.pump(const Duration(milliseconds: 2500));
         final halfwayAlignment = tester
             .widget<Align>(walkerPosition)
             .alignment;
         expect(halfwayAlignment.x, closeTo(0, 0.08));
         expect(completed, isFalse);
 
-        await tester.pump(const Duration(milliseconds: 1700));
+        await tester.pump(const Duration(milliseconds: 2500));
         final arrivedAlignment = tester
             .widget<Align>(walkerPosition)
             .alignment;
@@ -43,7 +43,7 @@ void main() {
         expect(completed, isFalse);
         expect(find.byKey(const Key('scene-transition-screen')), findsOneWidget);
 
-        await tester.pump(const Duration(milliseconds: 1499));
+        await tester.pump(const Duration(milliseconds: 1999));
         expect(completed, isFalse);
         await tester.pump(const Duration(milliseconds: 1));
         expect(completed, isTrue);
