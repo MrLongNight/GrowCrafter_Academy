@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:collection/collection.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/config/harvest_config.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
@@ -24,10 +25,17 @@ import 'package:material_ui/material_ui.dart';
 /// Manages persisted harvest drying and curing workflows.
 class HarvestScreen extends ConsumerStatefulWidget {
   /// Creates the harvest and post-harvest screen.
-  const HarvestScreen({required this.onBack, super.key});
+  const HarvestScreen({
+    required this.onBack,
+    this.onPlayAudio,
+    super.key,
+  });
 
   /// Returns to the grow room.
   final VoidCallback onBack;
+
+  /// Plays existing success/error UI feedback for harvest actions.
+  final ValueChanged<AudioCue>? onPlayAudio;
 
   @override
   ConsumerState<HarvestScreen> createState() => _HarvestScreenState();
@@ -232,6 +240,17 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     }
   }
 
+  void _playAudio(AudioCue cue) => widget.onPlayAudio?.call(cue);
+
+  void _disposeSpoiled(String id) {
+    try {
+      _updateProcess(id, (value) => value.disposeSpoiled());
+      _playAudio(AudioCue.uiConfirm);
+    } on Object {
+      _playAudio(AudioCue.uiError);
+    }
+  }
+
   void _updateProcess(
     String id,
     HarvestProcess Function(HarvestProcess process) update,
@@ -402,6 +421,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
     session
       ..currentState = state.copyWith(harvests: nextHarvests)
       ..scheduleSave();
+    _playAudio(AudioCue.uiConfirm);
   }
 
   void _applyDisposal(
@@ -447,6 +467,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
         session.pendingEvents = [...session.pendingEvents, result.event!];
       }
       session.scheduleSave();
+      _playAudio(AudioCue.uiConfirm);
       if (!mounted) return;
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
@@ -461,6 +482,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
           ),
         );
     } on Object {
+      _playAudio(AudioCue.uiError);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -545,7 +567,9 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
         ]
         ..scheduleSave();
       _lastSyncedSimSeconds = _currentSimSeconds(latestState);
+      _playAudio(AudioCue.uiConfirm);
     } on Object {
+      _playAudio(AudioCue.uiError);
       final latest = ref.read(gameSessionProvider);
       if (latest != null) _lastSyncedSimSeconds = _currentSimSeconds(latest);
       if (mounted) setState(() => _syncFailed = true);
@@ -740,8 +764,10 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                 alignment: Alignment.centerRight,
                 child: FilledButton(
                   key: Key('harvest-start-curing-$id'),
-                  onPressed: () =>
-                      _updateProcess(id, (value) => value.startCuring()),
+                  onPressed: () {
+                    _updateProcess(id, (value) => value.startCuring());
+                    _playAudio(AudioCue.uiConfirm);
+                  },
                   child: Text(localizations.harvest_screen_start_curing),
                 ),
               ),
@@ -785,8 +811,7 @@ class _HarvestScreenState extends ConsumerState<HarvestScreen> {
                 alignment: Alignment.centerRight,
                 child: OutlinedButton(
                   key: Key('harvest-dispose-waste-$id'),
-                  onPressed: () =>
-                      _updateProcess(id, (value) => value.disposeSpoiled()),
+                  onPressed: () => _disposeSpoiled(id),
                   child: Text(localizations.harvest_screen_dispose_waste),
                 ),
               ),

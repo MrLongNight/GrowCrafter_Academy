@@ -33,6 +33,42 @@ class OneShotGainTests(unittest.TestCase):
             _oneshot_gain_db(float("-inf"), float("-inf"))
 
 
+class OneShotTrimmedRmsTests(unittest.TestCase):
+    def test_rms_is_measured_from_trimmed_audio_before_gain_is_applied(self):
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            source = folder / "click__oneshot_NEW.wav"
+            output = folder / "click_oneshot_QA.ogg"
+            source.write_bytes(b"source")
+            measured_paths = []
+            commands = []
+
+            def fake_run(args, check=True):
+                commands.append(args)
+                Path(args[-1]).write_bytes(b"intermediate-or-output")
+
+            def fake_volume_stats(path):
+                measured_paths.append(Path(path))
+                return -12.0, -32.0, "trimmed statistics"
+
+            with patch("process_audio._run", side_effect=fake_run), patch(
+                "process_audio._volume_stats", side_effect=fake_volume_stats
+            ):
+                from process_audio import _run_ffmpeg
+                _run_ffmpeg(source, output, "oneshot", 1)
+
+            self.assertEqual(len(commands), 2)
+            self.assertIn("silenceremove", commands[0][commands[0].index("-af") + 1])
+            self.assertEqual(measured_paths, [Path(commands[0][-1])])
+            self.assertNotEqual(measured_paths[0], source)
+            self.assertIn("volume=9.00dB", commands[1][commands[1].index("-af") + 1])
+            self.assertEqual(commands[1][commands[1].index("-i") + 1], str(measured_paths[0]))
+            self.assertTrue(output.is_file())
+            self.assertFalse(measured_paths[0].exists())
+
+
 class AudioIncrementalTests(unittest.TestCase):
     def test_audio_ledger_skips_only_matching_source_version_params_and_output(self):
         with tempfile.TemporaryDirectory() as temp:

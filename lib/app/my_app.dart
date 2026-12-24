@@ -778,7 +778,10 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     ),
     _AppRoute.harvest => Builder(
       builder: (routeContext) =>
-          HarvestScreen(onBack: () => Navigator.of(routeContext).pop()),
+          HarvestScreen(
+            onBack: () => Navigator.of(routeContext).pop(),
+            onPlayAudio: _playAudioCue,
+          ),
     ),
     _AppRoute.shop => Builder(
       builder: (routeContext) => DmiGrowshopScreen(

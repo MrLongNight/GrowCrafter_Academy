@@ -1,10 +1,36 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/app/audio_service.dart';
+import 'package:growcrafter_academy/game/scene_manager.dart';
+import 'package:growcrafter_academy/ui/game/world_stage_screen.dart';
 import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  test('footstep material mapping only uses confirmed scene surfaces', () {
+    expect(footstepCueForScene(SceneId.s01Growshop), AudioCue.footstepWood);
+    expect(
+      footstepCueForScene(SceneId.s05Stadtstrasse01),
+      AudioCue.footstepConcrete,
+    );
+    expect(
+      footstepCueForScene(SceneId.s06Stadtstrasse02),
+      AudioCue.footstepConcrete,
+    );
+    for (final scene in [
+      SceneId.s02Seedshop,
+      SceneId.s03Wohnzimmer,
+      SceneId.s04SchlafzimmerGrowzelt,
+      SceneId.s07Balkon,
+      SceneId.s08Stadtpark,
+      SceneId.s09JobLager,
+      SceneId.s10Entsorgung,
+    ]) {
+      expect(footstepCueForScene(scene), isNull, reason: scene.folderName);
+    }
+  });
+
   // Keep the event catalog aligned with all currently shipped world hotspots.
   test('world hotspot catalog covers every current MVP hotspot', () {
     const hotspotIds = [

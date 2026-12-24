@@ -61,20 +61,43 @@ def _oneshot_gain_db(peak_dbfs, mean_dbfs, target_rms_dbfs=-22.0,
 
 def _run_ffmpeg(source,out,kind,channels,target=None):
     if kind=="oneshot":
-        maximum,average,_=_volume_stats(source)
-        gain=_oneshot_gain_db(maximum,average)
-        print(
-            f"[audio-qa] {source.name}: source_peak={maximum:.2f} dBFS, "
-            f"source_rms={average:.2f} dBFS, gain={gain:.2f} dB "
-            "(target_rms=-22.0 dBFS, peak_ceiling=-3.0 dBFS)"
+        trimmed = out.with_name(f".{out.stem}_trimmed.wav")
+        trim_filter = (
+            "silenceremove=start_periods=1:start_threshold=-55dB:"
+            "start_silence=0.02:stop_periods=1:stop_threshold=-55dB:"
+            "stop_silence=0.05"
         )
-        filters=f"silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.02:stop_periods=1:stop_threshold=-55dB:stop_silence=0.05,volume={gain:.2f}dB"
-    else:
-        values=_loudnorm_measure(source,target)
-        filters=(f"loudnorm=I={target}:LRA=7:TP=-1:measured_I={values['input_i']}:"
-                 f"measured_TP={values['input_tp']}:measured_LRA={values['input_lra']}:"
-                 f"measured_thresh={values['input_thresh']}:offset={values['target_offset']}:"
-                 "linear=true:print_format=summary")
+        try:
+            # Measure the actual body that survives trimming, not leading/trailing
+            # silence that would otherwise depress the RMS and over-amplify it.
+            _run([
+                "ffmpeg", "-hide_banner", "-nostdin", "-y", "-i", str(source),
+                "-map", "0:a:0", "-vn", "-af", trim_filter,
+                "-ar", "44100", "-ac", str(channels), "-c:a", "pcm_s16le",
+                str(trimmed),
+            ])
+            maximum, average, _ = _volume_stats(trimmed)
+            gain = _oneshot_gain_db(maximum, average)
+            print(
+                f"[audio-qa] {source.name}: trimmed_peak={maximum:.2f} dBFS, "
+                f"trimmed_rms={average:.2f} dBFS, gain={gain:.2f} dB "
+                "(target_rms=-22.0 dBFS, peak_ceiling=-3.0 dBFS)"
+            )
+            _run([
+                "ffmpeg", "-hide_banner", "-nostdin", "-y", "-i", str(trimmed),
+                "-map", "0:a:0", "-vn", "-af", f"volume={gain:.2f}dB",
+                "-ar", "44100", "-ac", str(channels), "-c:a", "libvorbis",
+                "-q:a", "5", str(out),
+            ])
+        finally:
+            trimmed.unlink(missing_ok=True)
+        return
+
+    values=_loudnorm_measure(source,target)
+    filters=(f"loudnorm=I={target}:LRA=7:TP=-1:measured_I={values['input_i']}:"
+             f"measured_TP={values['input_tp']}:measured_LRA={values['input_lra']}:"
+             f"measured_thresh={values['input_thresh']}:offset={values['target_offset']}:"
+             "linear=true:print_format=summary")
     _run(["ffmpeg","-hide_banner","-nostdin","-y","-i",str(source),"-map","0:a:0","-vn","-af",filters,
           "-ar","44100","-ac",str(channels),"-c:a","libvorbis","-q:a","5",str(out)])
 
@@ -156,7 +179,7 @@ def process_file(source):
                 "status":"FAIL","reason":str(exc)}
         return failed,record,str(exc)
 
-AUDIO_PROCESSOR_VERSION = "1.2.0"
+AUDIO_PROCESSOR_VERSION = "1.3.0"
 
 
 def _audio_params_hash(info, source):

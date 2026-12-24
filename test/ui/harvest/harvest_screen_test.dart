@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/sim/harvest/harvest_calculator.dart';
@@ -66,6 +67,7 @@ void main() {
       ],
     );
 
+    final playedCues = <AudioCue>[];
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: session,
@@ -77,7 +79,12 @@ void main() {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           home: ScaffoldMessenger(
-            child: Scaffold(body: HarvestScreen(onBack: () {})),
+            child: Scaffold(
+              body: HarvestScreen(
+                onBack: () {},
+                onPlayAudio: playedCues.add,
+              ),
+            ),
           ),
         ),
       ),
@@ -98,6 +105,7 @@ void main() {
     final afterDisposal = session.read(gameSessionProvider)!;
     final stored = afterDisposal.harvests.single! as Map<String, Object?>;
     expect(stored['storedWeightGrams'], closeTo(50, 0.001));
+    expect(playedCues, [AudioCue.uiConfirm]);
     expect(find.byKey(const Key('harvest-dispose-surplus')), findsNothing);
     expect(find.byKey(const Key('harvest-complete')), findsOneWidget);
 
@@ -109,5 +117,6 @@ void main() {
             as Map<String, Object?>;
     expect(completed['stage'], HarvestProcessStage.completed.name);
     expect(find.textContaining('Der Grow wurde abgeschlossen'), findsOneWidget);
+    expect(playedCues, [AudioCue.uiConfirm, AudioCue.uiConfirm]);
   });
 }

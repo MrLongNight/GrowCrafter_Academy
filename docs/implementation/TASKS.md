@@ -73,13 +73,13 @@
 ---
 
 ## P0/P1 · AUDIO — Audio-Technik-Fixes & Harvest-Cues (separater Commit oder nach Matrix)
-- **Status:** `OPEN`
-- **Scope:** `tool/assets/process_audio.py`, `tool/assets/test_process_audio.py` (bzw. zugehörige Audio-Tool-Tests), `lib/app/audio_service.dart`, `lib/ui/harvest/harvest_screen.dart`, zugehörige Tests unter `test/`.
+- **Status:** `DONE`
+- **Scope:** `tool/assets/process_audio.py`, `tool/assets/test_process_audio.py`, `lib/ui/game/world_stage_screen.dart`, `lib/ui/harvest/harvest_screen.dart`, `lib/app/my_app.dart` und zugehörige Tests unter `test/`.
 - **Aufgabe:**
   1. **`process_audio.py` RMS-Bug fixen:** RMS-Messung hinter `silenceremove` verschieben (bisher davor gemessen) + gezielten Python-Regressionstest ergänzen.
   2. **Footstep-Material-Fallback korrigieren:** Falschen Holz-Fallback für `S03_wohnzimmer`/`S04_schlafzimmer_growzelt` und pauschalen Beton-Fallback für `S09`/`S10` gemäß `AUDIO_SPEC.md` aus dem Runtime-Mapping entfernen (Holz nur auf S01-Treppe, Beton nur auf bestätigten S01/S05/S06-Außenflächen).
   3. **HarvestScreen-Feedback schließen:** Vorhandene `AudioCue.uiConfirm` / `AudioCue.uiError` (keine neuen Dateien!) an Curing starten/abschließen, Ernte einlagern und Überschuss/verdorbene Ernte entsorgen in `harvest_screen.dart` verdrahten + Widget-Test ergänzen.
-- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+- **Ergebnis:** One-Shot-RMS/Peak werden nach `silenceremove` auf temporärem PCM gemessen (Processor 1.3.0); Python-Regressionstest ergänzt. Footsteps sind auf S01-Holz und S05/S06-Beton begrenzt; S03/S04/S09/S10 und unbelegte Flächen bleiben stumm. Harvest-Aktionen verwenden die vorhandenen `uiConfirm`-/`uiError`-Cues; App-Callback und Widget-Test für Entsorgungs-/Abschlussfeedback ergänzt. Keine neuen Audio-Dateien.
 
 ---
 

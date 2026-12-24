@@ -7,6 +7,16 @@ import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
 import 'package:growcrafter_academy/ui/comic/comic_speech_bubble.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Resolves only scene/material pairs backed by the current audio specification.
+AudioCue? footstepCueForScene(SceneId scene) => switch (scene) {
+  // The only confirmed wooden route is the Growshop staircase.
+  SceneId.s01Growshop => AudioCue.footstepWood,
+  // Concrete is limited to confirmed outdoor street surfaces.
+  SceneId.s05Stadtstrasse01 || SceneId.s06Stadtstrasse02 =>
+    AudioCue.footstepConcrete,
+  _ => null,
+};
+
 /// Localized copy passed from the app layer so this screen has no hard-coded UI text.
 final class WorldStageLabels {
   /// Creates the labels required by the scene HUD and world hotspots.
@@ -337,12 +347,10 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                   characterLabel: widget.labels.character,
                   onFootstep: widget.onPlayAudio == null
                       ? null
-                      : () => widget.onPlayAudio!(switch (widget.scene) {
-                          SceneId.s03Wohnzimmer ||
-                          SceneId.s04SchlafzimmerGrowzelt =>
-                            AudioCue.footstepWood,
-                          _ => AudioCue.footstepConcrete,
-                        }),
+                      : () {
+                          final cue = footstepCueForScene(widget.scene);
+                          if (cue != null) widget.onPlayAudio!(cue);
+                        },
                   foreground: WorldSceneForeground(
                     registry: widget.registry,
                     scene: widget.scene,
