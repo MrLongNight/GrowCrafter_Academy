@@ -37,16 +37,11 @@ jobs:
           make clean
           make blas SIMD=portable -j"$(nproc)"
           test -x qwen_tts
-      - name: Verify native CLI and feature surface
+      - name: Smoke-test native CLI and CPU kernels
         working-directory: .deps/qwen3-tts
         run: |
           ./qwen_tts --caps > engine-caps.txt 2>&1
           test -s engine-caps.txt
-          ./qwen_tts --help > engine-help.txt 2>&1 || true
-          grep -q -- "--emotion" engine-help.txt
-          grep -q -- "--steer-weight" engine-help.txt
-          grep -q -- "--rate" engine-help.txt
-          grep -q -- "--volume" engine-help.txt
-          grep -q -- "--int8" engine-help.txt
-          grep -q -- "--int4" engine-help.txt
-          echo "Native Qwen3-TTS CPU build and CLI feature checks passed; no model weights downloaded."
+          ./qwen_tts --self-test > engine-self-test.txt 2>&1
+          test -s engine-self-test.txt
+          echo "Native Qwen3-TTS CPU build and kernel self-test passed; no model weights downloaded."
