@@ -81,7 +81,6 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-
   testWidgets('opens the tent before exposing the five interactive zones', (
     tester,
   ) async {

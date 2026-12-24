@@ -46,16 +46,17 @@ void main() {
   test(
     'missing products and explicitly unkeyed frames use the fallback',
     () async {
-    final frames = await EquipmentFramesCatalog.loadFromBundle();
+      final frames = await EquipmentFramesCatalog.loadFromBundle();
 
-    expect(
-      frames.frameFor('sem01_01', EquipmentFrameVariant.shopCard),
-      isNull,
-    );
-    for (final variant in EquipmentFrameVariant.values) {
-      expect(frames.frameFor('out_sh_t3_02', variant), isNull);
-    }
-  });
+      expect(
+        frames.frameFor('sem01_01', EquipmentFrameVariant.shopCard),
+        isNull,
+      );
+      for (final variant in EquipmentFrameVariant.values) {
+        expect(frames.frameFor('out_sh_t3_02', variant), isNull);
+      }
+    },
+  );
 
   test('tent variants fall back only to another tent presentation', () {
     final frames = EquipmentFramesCatalog.fromJson({
@@ -82,7 +83,7 @@ void main() {
           .frameFor('demo_lamp', EquipmentFrameVariant.tentOff)
           ?.assetPath,
       'game_assets/sprites/equipment/frames/' +
-      'demo_lamp_tent_active_trans_QA.webp',
+          'demo_lamp_tent_active_trans_QA.webp',
     );
     expect(
       frames.frameFor('demo_lamp', EquipmentFrameVariant.shopCard),

@@ -328,9 +328,7 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
             children: [
               Text(label, textAlign: TextAlign.center),
               for (final productId in productIds)
-                Text(
-                  _equipmentVisual(productId),
-                ),
+                _equipmentVisual(productId),
             ],
           ),
         ),
