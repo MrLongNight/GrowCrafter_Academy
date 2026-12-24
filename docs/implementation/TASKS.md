@@ -18,6 +18,31 @@
 
 ---
 
+## P0 · CHAR — 3D-Charakter-Renderer fixen (APK #128 Screenshots)
+- **Status:** `OPEN`
+- **Scope:** `lib/game/character/glb_character_model.dart`, `lib/game/character/modular_3d_character_sprite.dart`, `lib/ui/onboarding/character_selection_screen.dart`, `lib/ui/character/character_designer_screen.dart`, zugehörige Tests unter `test/`.
+- **Problem (Screenshots `010138`, `010247`, `010434`, `010545`, `010550`):** Der 3D-Charakter rendert als komplett schwarzer, löchriger Wireframe-Klumpen und schwebt in allen Szenen über seinem Schatten.
+- **Ursache & Aufgabe:**
+  1. **Wireframe-Bug (`glb_character_model.dart:559`, `modular_3d_character_sprite.dart:530-549`):** `modular_humanoid_v1.glb` hat getrennte/ungeteilte Vertices (`verts > tris`, z. B. 395 Verts / 268 Tris). Deshalb markiert `_boundaryEdges` fast jede innere Dreieckskante als Rand und malt `2 px` `#2C221E` über den gesamten Körper. Fix: Vertices für `_boundaryEdges` über gerundete `(x,y,z)`-Positionen verschweißen (bzw. nur echte Silhouetten-/Faltkanten zeichnen) und Strichstärke an Figuren-Skalierung koppeln.
+  2. **Schweben (`modular_3d_character_sprite.dart:459-473`):** `offsetY = 110 - (minY + maxY) * 0.5 * fitScale` zentriert vertikal statt die Füße (`maxY`) am Schatten-Oval (`y = 207`) auszurichten. Fix: `maxY` fest auf Fußlinie `y = 207` verankern.
+  3. **Onboarding/Wardrobe-UI:** In `character_selection_screen.dart:328` verdeckt das Pill-Label `SPIELBARER CHARAKTER` den Kopf, und das Podest zeigt 2 überlappende Ellipsen. Im Kleiderschrank (`010247`) ist der 5. Tab abgeschnitten (Scroll-Hinweis/Layout prüfen).
+  4. Unit-Test ergänzen: verschweißtes `_boundaryEdges` unterdrückt Innenkanten bei gesplitteten Vertices; Füße liegen auf `y = 207`.
+- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+
+---
+
+## P0 · WORLD — Screenshot-Bugs fixen (`S03`, `S05`, `S01`, `S02` — APK #128)
+- **Status:** `OPEN`
+- **Scope:** `lib/game/world_scene_stages.dart`, `lib/game/growshop_scene_stage.dart`, `lib/game/seedshop_scene_stage.dart`, `lib/ui/shop/seedshop_screen.dart`, `lib/ui/game/world_stage_screen.dart`, `game_assets/scenes/S01_growshop/S01_growshop_layout.json`, zugehörige Tests unter `test/`.
+- **Problem (Screenshots `010355`, `010434`, `010545`, `010550`, `234916`):**
+  1. **`S03_wohnzimmer` komplett leer:** Trotz **294 Runtime-Dateien** (`room_props_m_*`, `houseplants_set_*`, `decor_posters_*`, `tv_content_loops_*`, `ai_robot_actions_*`, `designer_ceiling_lamps_*`) gibt `world_scene_stages.dart` für `s03Wohnzimmer` in `_sceneStaticSprites`, `_sceneLoopSprites` und `_sceneForegroundSprites` nur `[]` zurück. Kern-Möbel/Props/Loops sinnvoll einhängen.
+  2. **`S05_stadtstrasse_01` Positionen & Licht (`world_scene_stages.dart:317-326, 562-596`):** `parked_cars_01` schwebt auf OG-Fensterhöhe (`centerY: 0.68`); `street_foreground_01/02/03` blind auf `[0.14, 0.52, 0.90]` / `centerY: 0.66` setzt den Holzzaun schwebend über die Passantin mit Kinderwagen und den Baum mitten auf die Fahrbahn; `sunbeams_morning_full.webp` (`BlendMode.screen`) überstrahlt Dächer/Auto bei Tag. Anker auf reale Straßen-/Gehwegkanten (`bottom_center`) korrigieren, Tageslicht-Bloom stark dämpfen, fehlende HUD & graue Letterbox-Ränder (`0xFFD4DBD7`) prüfen.
+  3. **`S01_growshop` (`growshop_scene_stage.dart:312, 327, 1711`, `S01_growshop_layout.json:891`):** Grünes Auto (`bottom: 0.70`) schwebt draußen im Fenster — Autos & Fußgänger (`bottom: 0.60`) auf reale Straßen-/Gehweglinie abgleichen; zu kleine/überlappende `shop_glass_door`-Position/Skalierung korrigieren; `tent_magenta_glow_full.webp`-Ausbluten links unten abschwächen; Bottom-Right-Dock innerhalb des 16:9-Stage-Rahmens halten (nicht in den schwarzen Rand ragen).
+  4. **`S02_seedshop` (`seedshop_scene_stage.dart`, `seedshop_screen.dart`):** Schwebende `mother_plants` (`Rect.fromLTWH(0.06, 0.34, 0.24, 0.56)`) aus der Tür auf den Boden setzen; Bottom-Sheet verdeckt die untere Shop-Hälfte (kompakter/einklappbar machen); rohe IDs (`T1_E04, T8_E01, T8_E03` über `seedshop_unlock_via`) durch lesbare Kurstitel ersetzen; prüfen, warum in `#128` (`010355`) kein Charakter sichtbar ist (und `'Charakter anpassen'` in `world_stage_screen.dart:448` lokalisieren).
+- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+
+---
+
 ## P0 · GAME — Simulations-Balance-Pass (ChatGPT)
 - **Status:** `OPEN`
 - **Scope:** `lib/core/sim/**`, `tool/sim_balance.dart`, `docs/quality/balance_report.md`, `docs/implementation/M3-simulation-status.md`, zugehörige Tests unter `test/core/sim/**`.
@@ -60,6 +85,6 @@
 ---
 
 ## VM / Lokal (Antigravity — kein externer Chat)
-- **CHAR-BLENDER (P1):** `tools/character_factory/build_modular_glb.py` lokal mit Blender 4.2.21 auf stilisierte Comic-Proportionen, Smooth-Weights und Multi-Achs-Clips upgraden + `modular_humanoid_v1.glb` neu bauen & validieren (sobald du „Go“ gibst).
+- **CHAR-BLENDER (P0):** `tools/character_factory/build_modular_glb.py` lokal mit Blender 4.2.21 auf stilisierte Comic-Proportionen, verschweißte Meshes (behebt Wireframe-Explosion), Smooth-Weights und Multi-Achs-Clips upgraden + `modular_humanoid_v1.glb` neu bauen & validieren (sobald du „Go“ gibst).
 - **C01-LEGACY & WORKFLOWS (P1, nach CHAR-BLENDER):** 82 alte 2D-C01-Sprites, 4 `c01_*.dart`-Dateien, 3 alte C01-Workflows + `dev-build-pipeline.yml` (`cancel-in-progress: true`) & Legacy `home_screen`/`shop_screen` bereinigen.
 - **RELEASE-QA (P1):** Android Release-Signing, Backup/Restore-CI-Lauf, `SEC-06` (`Pillow > 13.0.0` sobald auf PyPI).
