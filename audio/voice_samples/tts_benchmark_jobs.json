@@ -415,7 +415,7 @@
       "volume": 0.9
     },
     {
-      "id": "a6_sadness_steer_weight_12",
+      "id": "a6_sadness_steer_weight_1_2",
       "axis": "6_prosody",
       "voiceId": "vivian",
       "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
@@ -432,7 +432,7 @@
       "emotion_instruction": "sad, sorrowful, gloomy and downcast tone, voice low and heavy, on the verge of tears",
       "rate": 0.85,
       "volume": 0.9,
-      "steer_weight": 12
+      "steer_weight": 1.2
     },
     {
       "id": "a7_length_short",

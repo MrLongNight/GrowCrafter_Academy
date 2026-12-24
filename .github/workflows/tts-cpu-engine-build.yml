@@ -1,12 +1,13 @@
-# Build-only check: compiles the pinned native CPU engine; never downloads model weights or generates audio.
-name: "TTS · Native CPU Engine Build"
+# Build-only check for the pinned upstream pure-C Qwen3-TTS engine.
+name: "TTS · Native Qwen3-TTS Engine Build"
 
 on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/tts-benchmark-manual.yml"
       - ".github/workflows/tts-cpu-engine-build.yml"
+      - "audio/voice_samples/qwen3_tts_native_backend.py"
+      - "audio/voice_samples/test_qwen3_tts_native_backend.py"
   workflow_dispatch:
 
 permissions:
@@ -14,42 +15,38 @@ permissions:
 
 jobs:
   cpu-engine-build:
-    name: TTS · Compile Native CPU Inference Engine
+    name: TTS · Compile native Qwen3-TTS CPU engine
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout pinned qwentts.cpp source
+      - name: Checkout pinned native Qwen3-TTS source
         uses: actions/checkout@v4
         with:
-          repository: ServeurpersoCom/qwentts.cpp
-          ref: f7e9ad57e01b2fb6a3f55785d683e09a19cc0153
-          path: qwentts.cpp
+          repository: gabriele-mastrapasqua/qwen3-tts
+          ref: ef339be58a778b062e1c14382347964552eae007
+          path: .deps/qwen3-tts
           submodules: recursive
           persist-credentials: false
-      - name: Install native build dependencies
+      - name: Install native CPU build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install --yes build-essential cmake git
-      - name: Configure optimized CPU-only build
-        working-directory: qwentts.cpp
+          sudo apt-get install --yes build-essential git libopenblas-dev
+      - name: Build portable CPU engine with OpenBLAS
+        working-directory: .deps/qwen3-tts
         run: |
-          cmake -S . -B build \
-            -DGGML_BLAS=OFF \
-            -DGGML_NATIVE=ON \
-            -DGGML_CPU_REPACK=ON \
-            -DCMAKE_BUILD_TYPE=Release
-      - name: Compile all native engine tools
-        working-directory: qwentts.cpp
+          make clean
+          make blas SIMD=portable -j"$(nproc)"
+          test -x qwen_tts
+      - name: Verify native CLI and feature surface
+        working-directory: .deps/qwen3-tts
         run: |
-          cmake --build build --config Release -j "$(nproc)"
-          test -x build/qwen-tts
-          test -x build/tts-server
-          test -x build/qwen-codec
-      - name: Verify CPU server executable
-        working-directory: qwentts.cpp
-        run: |
-          set +e
-          ./build/tts-server --help > server-help.txt 2>&1
-          set -e
-          grep -q "Usage:" server-help.txt
-          echo "Native CPU build completed. No model weights downloaded and no audio generated."
+          ./qwen_tts --caps > engine-caps.txt 2>&1
+          test -s engine-caps.txt
+          ./qwen_tts --help > engine-help.txt 2>&1 || true
+          grep -q -- "--emotion" engine-help.txt
+          grep -q -- "--steer-weight" engine-help.txt
+          grep -q -- "--rate" engine-help.txt
+          grep -q -- "--volume" engine-help.txt
+          grep -q -- "--int8" engine-help.txt
+          grep -q -- "--int4" engine-help.txt
+          echo "Native Qwen3-TTS CPU build and CLI feature checks passed; no model weights downloaded."

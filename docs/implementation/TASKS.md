@@ -95,14 +95,10 @@
 ---
 
 ## P1 · TTS-B — Backend auf `gabriele-mastrapasqua/qwen3-tts` umstellen (natives `--emotion`/STEER, `--rate`, `--volume`, `--steer-weight`, Inline-Tags)
-- **Status:** `OPEN`
-- **Scope:** `.github/workflows/tts-cpu-engine-build.yml`, `.github/workflows/tts-benchmark-manual.yml`, `.github/workflows/tts-runner-tests.yml`, TTS-Skripte & Tests im Repo, `docs/tts/TTS-05-BENCHMARK.md`.
-- **Ursache:** `Serveurperso/qwentts.cpp` unterstützt kein natives `--emotion`/STEER, `--rate`, `--volume`, `--steer-weight` und kein Inline-Tag-Parsing (`[pause:500ms]`, `[sigh]`, `[huff]`, `[hmm]`). Die reine C-Engine **`gabriele-mastrapasqua/qwen3-tts`** (Pure C + BLAS, AVX2/AVX-512, Linux CPU, kein Python/PyTorch) unterstützt dagegen **alle** diese Features nativ über CLI & HTTP-Server (`/v1/tts` mit `emotion`, `instruct`, `rate`, `volume`, Inline-Markup, 1.7B & 0.6B, 9 CustomVoice-Stimmen inkl. `vivian`/`ryan`/`aiden`/`dylan`, Deutsch).
-- **Aufgabe:**
-  1. Engine-Build-Workflow (`.github/workflows/tts-cpu-engine-build.yml`) und Benchmark-Runner/Backend auf `gabriele-mastrapasqua/qwen3-tts` (auf aktuellen Commit pinnen) umstellen — persistenter HTTP-Server auf `ubuntu-latest` CPU.
-  2. Alle künstlichen Fallbacks (FFmpeg-Rate/Volume, Instruct-Workaround statt nativem `--emotion`/STEER) durch die **echten nativen Parameter** (`emotion`, `instruct`, `rate`, `volume`, `steer-weight`, Inline-Tags `[pause:500ms]`, `[sigh]`, `[huff]`, `[hmm]`) ersetzen. Quantisierungs-Achse ehrlich auf die von `gabriele-mastrapasqua/qwen3-tts` unterstützten Formate (z. B. `--int8` vs. BF16) mappen.
-  3. Python-Unit- & Dry-run-Tests aktualisieren, sodass CI (`tts-runner-tests.yml`) grün läuft (`confirm_generation` bleibt Default `false`), und `docs/tts/TTS-05-BENCHMARK.md` auf den neuen Stand bringen.
-- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+- **Status:** `DONE`
+- **Scope:** `.github/workflows/tts-cpu-engine-build.yml`, `.github/workflows/tts-benchmark-manual.yml`, `.github/workflows/tts-runner-tests.yml`, nativer TTS-JSONL-Adapter/Runner, Benchmark-Matrix & Tests, `docs/tts/TTS-05-BENCHMARK.md`.
+- **Technische Entscheidung:** Der Upstream-HTTP-Request-Vertrag dokumentiert kein `steer_weight`; deshalb verwendet der persistente JSONL-Runner die native CLI pro nicht gecachtem Job. So werden alle geforderten Controls ohne HTTP-/Instruct-Workaround nativ übergeben.
+- **Ergebnis:** Build, Runner, Benchmark und Tests auf `gabriele-mastrapasqua/qwen3-tts` (`ef339be58a778b062e1c14382347964552eae007`) umgestellt. Pure-C/OpenBLAS-Build und Safetensors-Modell; native `--emotion`, `--steer-weight`, `--rate`, `--volume`, `--instruct`, Inline-Markup sowie INT8/INT4/BF16. GGUF-Quantisierungen und der Serveurperso-Backend-Fallback samt Tests entfernt; keine FFmpeg-Prosodie-Nachbearbeitung und keine englischen Emotion-Instruct-Fallbacks. Neue native Backend-Regressionstests und 37-Job-Dry-Run-Gate; CI läuft beim Push.
 
 ---
 

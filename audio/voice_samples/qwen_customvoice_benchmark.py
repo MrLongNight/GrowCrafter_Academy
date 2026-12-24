@@ -19,7 +19,7 @@ def read_json(path):
 def split_manifest(source, quantization, destination, include_reference=False):
     data = read_json(source)
     if quantization == "BF16" and not include_reference:
-        raise ValueError("BF16 ist optional und nur mit include_reference=True erlaubt")
+        raise ValueError("BF16 ist die native, optionale Referenz ohne Quantisierungsflag und nur mit include_reference=True erlaubt")
     jobs = [job for job in data["jobs"] if job["quantization"] == quantization]
     if not jobs:
         raise ValueError(f"Keine Jobs für Quantisierung {quantization}")

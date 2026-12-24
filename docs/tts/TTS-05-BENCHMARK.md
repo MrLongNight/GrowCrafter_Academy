@@ -1,72 +1,64 @@
-# TTS-05 – Qwen3-TTS 1.7B CustomVoice CPU Benchmark
+# TTS-05 – Qwen3-TTS 1.7B CustomVoice Native CPU Benchmark
 
-Stand: 2026-12-23.
+Stand: 24.12.2026.
 
-## Fixed constraints
+## Verbindlicher Engine-Stand
 
-- Model: Qwen3-TTS 1.7B CustomVoice; German input text and English instructions.
-- Runner: GitHub Actions ubuntu-latest, CPU-only, server started with --device CPU.
-- Engine: Serveurperso/qwentts.cpp at f7e9ad57e01b2fb6a3f55785d683e09a19cc0153.
-- Persistent inference: one server process per quantization batch; Talker and Codec load once per batch.
-- Quantizations: Q8_0 reference and Q4_K_M; optional BF16 reference controlled by include_reference_quant (default false). Talker and codec quantizations always match.
-- Workflow is manual only and requires confirm_generation=true.
-- CI runs syntax, unit and dry-run checks only. It never downloads model weights or generates audio.
-- Existing cache and resume are enabled.
-- QWEN_TTS_MODEL_ALIAS matches the running server alias for each quantization.
-- BF16 split and finalization are rejected unless include_reference_quant=true; the manual workflow passes --include-reference only for its optional BF16 batch.
-- The manual Q8_0 batch performs one real [hmm] audio probe before the benchmark batch, saves the WAV and records the probe result in manifest.json. The probe runs only after confirm_generation=true.
+- Upstream: [gabriele-mastrapasqua/qwen3-tts](https://github.com/gabriele-mastrapasqua/qwen3-tts).
+- Gepinnter Commit: `ef339be58a778b062e1c14382347964552eae007`.
+- Engine: Pure C, OpenBLAS, Linux CPU; keine Python-/PyTorch-Inferenz und kein GGUF-Backend.
+- Modell: `Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice`, native Safetensors-Dateien aus Hugging Face.
+- Build: `make clean && make blas SIMD=portable`.
+- Stimmen: die nativen CustomVoice-Presets `vivian`, `ryan`, `aiden`, `dylan` (Upstream enthält weitere Presets).
+- Native Quantisierung: `INT8` (`--int8`), `INT4` (`--int4`) und `BF16` (kein Quantisierungsflag). Alte GGUF-Bezeichnungen `Q8_0` und `Q4_K_M` werden nicht mehr verwendet.
 
-## Important upstream capability boundary
+## Native Feature-Abbildung
 
-The pinned qwentts.cpp revision supports CustomVoice speaker selection, English instructions, temperature, top_k, repetition_penalty and seed. It does not expose native --emotion/STEER, --rate, --volume or --steer-weight controls, and it has no inline-tag parser.
+| Benchmark-Feld | Native Engine-Steuerung |
+|---|---|
+| `emotion` | `--emotion` (z. B. joy, anger, fear, sad, surprise); neutral ohne Flag |
+| `steer_weight` | `--steer-weight` |
+| `rate` | `--rate` |
+| `volume` | `--volume` |
+| `instruct_override` | `--instruct` |
+| Inline-Tags im Text | Native Composer-/Markup-Parsing: `[pause:500ms]`, `[sigh]`, `[huff]`, `[hmm]`, Mood-Tags |
+| Sampling | `--temperature`, `--top-k`, `--rep-penalty`, `--seed` |
 
-The benchmark labels its implementation honestly:
-- emotion recipe is supplied as English CustomVoice instruction text;
-- secondary instruct override is appended after the emotion recipe;
-- rate and volume are applied after synthesis using FFmpeg;
-- steer_weight adds a stronger English intensity instruction, not native model steering;
-- inline tags are passed through unchanged as text. The upstream has no tag parser, so tags may be spoken literally; the actual [hmm] probe WAV and measured metadata are included in the output manifest for listening review.
+Es gibt keine englischen Emotion-Instructions als Ersatz für STEER, keine FFmpeg-Tempo-/Lautstärke-Nachbearbeitung und keine wörtlich durchgereichten Inline-Tags. FFmpeg wird nur optional für die reine Container-Formatkonvertierung verwendet; der Benchmark erzeugt WAV.
 
-These are not native STEER measurements. Implementing genuine STEER requires an upstream model/ABI capability; adding a CLI spelling alone would not create that capability.
+## Build, Runner und Test-Gates
 
-## Eight axes
+- `.github/workflows/tts-cpu-engine-build.yml`: checkt den gepinnten Upstream aus, installiert Build-Tools/OpenBLAS, kompiliert `qwen_tts` und prüft die nativen CLI-Optionen ohne Modelldownload.
+- `.github/workflows/tts-runner-tests.yml`: Python-Compile, 37-Job-Dry-Run ohne Modellzugriff und vollständige TTS-Unittests.
+- `.github/workflows/tts-benchmark-manual.yml`: manuell, nur mit `confirm_generation=true`; baut die native Engine, lädt das 1.7B-CustomVoice-Safetensors-Modell, führt INT8/INT4 und optional BF16 aus und lädt WAVs/Manifeste/Logs als Artifact hoch.
+- `tts_action_runner.py` behält Resume-/Cache-/JSONL-Persistenz. Der native Adapter startet die Engine-CLI pro nicht gecachtem Job; alle Modellparameter werden direkt an die native Engine übergeben.
+- `confirm_generation` bleibt Default `false`. CI-Dry-Runs laden weder Modellgewichte noch erzeugen sie Audio.
 
-1. Quantization: Q8_0, Q4_K_M and optional BF16; Vivian, joy recipe, growshop text.
-2. Voices: Vivian, Ryan, Aiden, Dylan; Q8_0, neutral.
-3. Emotion recipes: neutral, joy, anger, fear, sadness, surprise; Vivian, Q8_0.
-4. Anger instruct overrides: baseline, strong, very strong, multidimensional.
-5. Temperature: 0.7, 0.9, 1.1; top_k=50 and repetition_penalty=1.05.
-6. Sadness prosody: baseline, rate=0.85, volume=0.9, both, and both plus steer_weight=12.
-7. Text length: short, medium, long; neutral.
-8. Natural language/disfluencies: baseline, hmm, pause, sigh, huff, written Ähm, and repetition penalty 1.0/1.05/1.10.
+## Acht Benchmark-Achsen
 
-## Outputs
+1. Native Quantisierung: INT8, INT4 und optional BF16.
+2. CustomVoice-Stimmen: Vivian, Ryan, Aiden, Dylan.
+3. Native Emotion/STEER: neutral, joy, anger, fear, sadness, surprise.
+4. Native `--instruct`-Overrides.
+5. Sampling: Temperatur 0.7/0.9/1.1, top-k und repetition penalty.
+6. Prosodie: rate, volume und steer-weight als native Engine-Parameter.
+7. Textlänge: kurz, mittel, lang.
+8. Inline-Markup/Disfluencies: `[hmm]`, `[pause:500ms]`, `[sigh]`, `[huff]` sowie geschriebenes Ähm und Wiederholungen.
 
-- tts-output/final/manifest.json: per-clip timing, audio duration, RTF, characters, sampling settings, seed, inline tags, and production estimates.
-- tts-output/final/composite/vivian_all_variants.wav: 14 clips in requested order with 300 ms silence.
-- tts-output/final/composite/manifest_composite.json: composite order, timing and per-clip parameters.
-- tts-output/probes/inline-tag-hmm-Q8_0.wav and inline_tag_probe.json: actual single-clip probe output, duration, RTF and parser-capability result.
-- tts-logs/server-*.log: persistent server logs.
-- README.md includes the per-clip metrics table and N=50/100/250/500 production-estimate table.
-- talker_ms_per_frame is parsed from the pinned upstream server log line [Perf] TalkerDecode; server_ms_per_frame_estimate is separately labelled end-to-end.
+## Output-Artefakte
 
-Production formula: production_seconds ~= weighted_RTF * average_audio_duration_seconds * N_clips. Estimates for N=50, 100, 250 and 500 are written to both manifest.json and README.md.
+- `tts-output/final/manifest.json`: native Engine-Revision, Quantisierung, Parameter, Laufzeit, WAV-Dauer und RTF.
+- `tts-output/final/composite/vivian_all_variants.wav`: feste 14-Clip-Reihenfolge mit 300 ms Stille.
+- `tts-output/final/composite/manifest_composite.json`: Reihenfolge, Zeitmarken und Parameter.
+- `tts-output/probes/inline-tag-hmm-INT8.wav` und `inline_tag_probe.json`: echter nativer Inline-Tag-Probe-Lauf.
+- `tts-logs/`: pro Job gespeicherte CLI-Fehler-/Statusantworten.
 
-## Manual run
+Produktionsformel: `production_seconds ~= weighted_RTF * average_audio_duration_seconds * N_clips`; Hochrechnungen für N=50/100/250/500 stehen im finalen Manifest und README.
 
-Open Actions → TTS · German CustomVoice CPU Benchmark. Keep include_reference_quant=false for Q8_0 and Q4_K_M. Set confirm_generation=true to authorize actual CPU generation.
+## Manueller Lauf
 
-## Verifizierter manueller Benchmark-Lauf #180
+Actions → **TTS · German CustomVoice Native CPU Benchmark**. `include_reference_quant=false` führt INT8 und INT4 aus. `confirm_generation=true` autorisiert Modell-Download und reale CPU-Generierung. BF16 ist optional.
 
-- GitHub Actions: [Run #180](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/51421048855) — **success**, Job `generate` vollständig erfolgreich.
-- Commit des Laufs: `4dbb75b3cdb1af28ba17885a374bd4787fbce370`.
-- Manuelle Freigabe: `confirm_generation=true`; optionaler Referenzlauf `include_reference_quant=true` (deshalb Q8_0, Q4_K_M **und** BF16 generiert).
-- Ergebnis: **37/37 Jobs erfolgreich, 0 fehlgeschlagen**; 35 Q8_0-Jobs, 1 Q4_K_M-Job, 1 BF16-Job.
-- Gesamte Audiodauer: **550,071 s**; gesamte gemessene Generierungs-Wall-Clock-Zeit: **1.397,188 s**; gewichteter RTF: **2,54001**.
-- Nach Quantisierung: Q8_0 520,391 s Audio / 1.318,397 s Wall-Clock / RTF 2,53347; Q4_K_M 16,000 s / 33,606 s / RTF 2,10036; BF16 13,680 s / 45,186 s / RTF 3,30306.
-- Vivian-Composite: **14 Clips**, 300 ms Stille zwischen Clips, Gesamtdauer **195,02 s**.
-- Inline-Probe: `[hmm]` erfolgreich generiert; 16,56 s Audio, 42,5425 s Laufzeit, RTF 2,56899, Talker 63,29 ms/Frame. Der gepinnte Parser unterstützt das Tag nicht nativ; tatsächliche Aussprache muss anhand der WAV auditiv bewertet werden.
-- Hochrechnung laut finalem README: N=50 **31,47 min**, N=100 **62,94 min**, N=250 **157,34 min**, N=500 **314,68 min**.
-- Artefakt: `qwen3-customvoice-german-cpu-benchmark`, ID `17700904376`, 89 Dateien/Einträge, ZIP-Größe 27.973.002 Bytes. Enthält Einzel-WAVs, Probe, Composite, Manifeste, README und Engine-Logs.
+## Historische Vergleichbarkeit
 
-**Interpretation:** Die CPU-Pipeline und alle 37 Generierungsjobs sind technisch erfolgreich. Der RTF > 1 bedeutet, dass die Generierung auf dem getesteten Runner langsamer als Echtzeit ist. Die Werte sind ein einzelner Runner-Lauf, kein statistischer Benchmark über mehrere Maschinen/Läufe. Klangqualität, Emotionsunterscheidbarkeit und die wörtliche Behandlung der Inline-Tags benötigen weiterhin eine menschliche Hörprüfung; es gibt dadurch keine Runtime-Freigabe.
+Der frühere Benchmark-Lauf #180 (37/37 Jobs) verwendete ein anderes GGUF-Backend ohne native STEER-/Markup-Unterstützung. Seine Laufzeit- und Audioergebnisse bleiben als historischer Datensatz erhalten, sind aber **nicht** als Messung der nativen Engine oder als direkte Quantisierungsvergleichswerte zu verwenden. Der neue Benchmark muss mit der nativen Engine erneut ausgeführt werden; ein erfolgreicher Build-/Unit-Test-Lauf ist keine Hör- oder Produktionsfreigabe.

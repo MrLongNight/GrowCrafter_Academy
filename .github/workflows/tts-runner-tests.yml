@@ -1,4 +1,4 @@
-name: "TTS · Runner and Backend Tests"
+name: "TTS · Native Runner and Backend Tests"
 on:
   push:
     branches: [main]
@@ -7,10 +7,8 @@ on:
       - "audio/voice_samples/test_tts_action_runner.py"
       - "audio/voice_samples/tts_listening_packs.py"
       - "audio/voice_samples/test_tts_listening_packs.py"
-      - "audio/voice_samples/qwen3_tts_backend.py"
-      - "audio/voice_samples/test_qwen3_tts_backend.py"
-      - "audio/voice_samples/qwentts_cpp_backend.py"
-      - "audio/voice_samples/test_qwentts_cpp_backend.py"
+      - "audio/voice_samples/qwen3_tts_native_backend.py"
+      - "audio/voice_samples/test_qwen3_tts_native_backend.py"
       - "audio/voice_samples/qwen_customvoice_benchmark.py"
       - "audio/voice_samples/test_qwen_customvoice_benchmark.py"
       - "audio/voice_samples/tts_benchmark_jobs.json"
@@ -20,7 +18,7 @@ permissions:
   contents: read
 jobs:
   runner-tests:
-    name: TTS · Validate Runner and CustomVoice Matrix
+    name: TTS · Validate native backend, runner, and CustomVoice matrix
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -30,15 +28,18 @@ jobs:
           python-version: "3.11"
       - name: Compile all TTS Python sources
         run: python -m compileall -q audio/voice_samples
-      - name: Validate full CustomVoice matrix without model access
+      - name: Validate full native CustomVoice matrix without model access
         run: |
-          python audio/voice_samples/tts_action_runner.py --manifest audio/voice_samples/tts_benchmark_jobs.json --backend python audio/voice_samples/qwentts_cpp_backend.py --backend-persistent --dry-run --output-dir tts-plan
+          python audio/voice_samples/tts_action_runner.py \
+            --manifest audio/voice_samples/tts_benchmark_jobs.json \
+            --backend python audio/voice_samples/qwen3_tts_native_backend.py \
+            --backend-persistent --dry-run --output-dir tts-plan
           python - <<'PY'
           import json
           from pathlib import Path
-          m=json.loads(Path("tts-plan/run_manifest.json").read_text())
-          assert (m["total_jobs"],m["completed_jobs"],m["failed_jobs"]) == (37,37,0), m
-          assert all(j["status"]=="planned" for j in m["jobs"])
+          manifest=json.loads(Path("tts-plan/run_manifest.json").read_text())
+          assert (manifest["total_jobs"],manifest["completed_jobs"],manifest["failed_jobs"]) == (37,37,0), manifest
+          assert all(job["status"]=="planned" for job in manifest["jobs"])
           assert not list(Path("tts-plan").glob("*.wav"))
           PY
       - name: Run complete TTS Python test suite
