@@ -66,7 +66,12 @@ void main() {
     );
 
     expect(edges, hasLength(8));
-    expect(edges, isNot(containsAll([1, 2, 3, 4])));
+    final edgePairs = [
+      for (var index = 0; index < edges.length; index += 2)
+        '${edges[index]}-${edges[index + 1]}',
+    ];
+    expect(edgePairs, isNot(contains('0-2')));
+    expect(edgePairs, isNot(contains('3-4')));
   });
 
   test('aligns the lowest character vertex with the shadow baseline', () {
