@@ -76,7 +76,7 @@
           ],
           "fps": 0,
           "loop": false,
-          "opacity": 0.8,
+          "opacity": 0.45,
           "condition": "demo_tent_open"
         },
         "tent_open_flare": {

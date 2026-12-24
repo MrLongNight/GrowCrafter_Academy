@@ -77,6 +77,17 @@ void main() {
       reason: 'Processor anchor deviations must remain visible, not hidden.',
     );
     expect(
+      entries.where((entry) => entry.file.contains('door_states_')),
+      isEmpty,
+      reason: 'Superseded door sheets are excluded from S01 runtime.',
+    );
+    expect(
+      entries.where(
+        (entry) => entry.file.endsWith('terminal_display_bezel_trans.webp'),
+      ),
+      hasLength(1),
+    );
+    expect(
       <String, int>{
         for (final layer in [
           'l0_behind',
@@ -219,7 +230,16 @@ void main() {
     await tester.pump();
 
     final vehicle = find.byKey(const Key('s01-l0-vehicle-car-mint'));
+    final pedestrian = find.byKey(
+      const Key('s01-l0-pedestrian-coffee'),
+    );
     expect(vehicle, findsOneWidget);
+    expect(pedestrian, findsOneWidget);
+    final vehicleRect = tester.getRect(vehicle);
+    final pedestrianRect = tester.getRect(pedestrian);
+    expect(vehicleRect.bottom, closeTo(738 / 1080 * 720, 0.5));
+    expect(pedestrianRect.bottom, closeTo(756 / 1080 * 720, 0.5));
+    expect(vehicleRect.height, greaterThan(pedestrianRect.height));
     final start = tester.getTopLeft(vehicle);
     await tester.pump(const Duration(seconds: 3));
     final end = tester.getTopLeft(vehicle);
@@ -365,6 +385,8 @@ void main() {
               weather: weather,
               discoMode: discoMode,
               fxVariant: fxVariant,
+              layoutConfig: cachedLayout,
+              variationSeed: 11,
             ),
           ),
         ),
@@ -380,6 +402,15 @@ void main() {
       (rain.image as AssetImage).assetName,
       contains('window_rain_streaks_full.webp'),
     );
+    final glowOpacity = tester.widget<Opacity>(
+      find
+          .ancestor(
+            of: find.byKey(const Key('s01-l4-tent-light')),
+            matching: find.byType(Opacity),
+          )
+          .first,
+    );
+    expect(glowOpacity.opacity, 0.45);
     expect(
       find.ancestor(
         of: find.byKey(const Key('s01-l4-window-weather-light')),
@@ -439,6 +470,15 @@ void main() {
       (flareVariant.image as AssetImage).assetName,
       contains('tent_magenta_flare_b_full.webp'),
     );
+    final flareOpacity = tester.widget<Opacity>(
+      find
+          .ancestor(
+            of: find.byKey(const Key('s01-l4-tent-light')),
+            matching: find.byType(Opacity),
+          )
+          .first,
+    );
+    expect(flareOpacity.opacity, 0.45);
     expect(
       find.ancestor(
         of: find.byKey(const Key('s01-l4-ceiling-light')),
@@ -764,6 +804,9 @@ void main() {
             .maxSpriteHeightFor('clip:glass_door'),
         400,
       );
+      expect(layout.slotById('shop_glass_door')!.x, 1662);
+      expect(layout.slotById('shop_glass_door')!.y, 856);
+      expect(layout.slotById('shop_glass_door')!.scale, 1);
       expect(
         layout
             .slotById('wall_chalkboard')!

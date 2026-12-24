@@ -45,19 +45,10 @@
 ---
 
 ## P0 · WORLD — S01_growshop auf 100 % bringen & Import-/Manifest-Analyse
-- **Status:** `OPEN`
+- **Status:** `DONE`
 - **Scope:** `lib/game/growshop_scene_stage.dart`, `lib/ui/shop/dmi_growshop_screen.dart`, `lib/game/collapsible_game_hud_bar.dart`, `game_assets/scenes/S01_growshop/S01_growshop_layout.json`, `docs/world/S01_PIPELINE_FINDINGS.md`, zugehörige Tests unter `test/game/`.
-- **Wichtige Regel:** **Ausschließlich `S01_growshop` anfassen — KEINE manuellen Fixes an S02–S10!** Erst wenn S01 zu 100 % sitzt, werden aus den Befunden `summary.md`/`manifest.json` und der Import-Prozess für alle weiteren Szenen korrigiert.
-- **Aufgabe:**
-  1. **S01-Screenshot- & Platzierungs-Bugs restlos fixen:**
-     - Straßenverkehr & Fußgänger hinterm Fenster (`growshop_scene_stage.dart:312, 327`) auf echte Straßen-/Gehweglinie & realistische Größe setzen (aktuell schwebt das grüne Auto im Fenster, Fußgänger sind höher als die Fahrbahn).
-     - `shop_glass_door`-Position/Skalierung (`S01_growshop_layout.json:891`) und L3-Differenz (`door_states_01/02`, `terminal_display_bezel_02_trans_OK.webp`, 299 vs. 298) sauber auflösen.
-     - `tent_magenta_glow_full.webp`-Ausbluten links unten (`growshop_scene_stage.dart:1711`) dämpfen.
-     - Bottom-Right-HUD-Dock innerhalb des 16:9-Stage-Rahmens halten (nicht in den schwarzen Rand ragen).
-  2. **S01-Komplettprüfung (100 %):** Alle Assets, Größenverhältnisse/Proportionen, Animationen (Shopkeeper, Katze, Kunden, Lüfter, DWC, Tür, Wetter/Licht), Automatisierungen und Click-to-Action-Hotspots in S01 gegen `S01_growshop_summary.md` & `S01_growshop_manifest.json` prüfen und fehlerfrei machen.
-  3. **Kompakte Root-Cause-Analyse (`docs/world/S01_PIPELINE_FINDINGS.md`):** Kurz & punktgenau dokumentieren, **warum** Import/Platzierung/Skalierung/Automatisierung aus `summary.md` + `manifest.json` + Import-Skripten haken — inkl. konkreter Änderungsvorschläge für (a) das Gemini-Exportformat (`summary.md` / `manifest.json`) und (b) den Import-/Integrations-Prozess, damit S02–S10 ohne manuelles Nachjustieren laufen.
-- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
-
+- **Wichtige Regel:** **Ausschließlich `S01_growshop` bearbeitet — S02–S10 wurden nicht verändert.** Gemeinsame Importskripte und Gemini-Quellmanifest bleiben bis zum separaten Pipeline-Task unverändert.
+- **Ergebnis:** S01-Fallback-Verkehrslanes und Größen an die Layout-Baselines angeglichen; beide HUD-Docks auf den 16:9-Stage-Rahmen begrenzt; Magenta-Glow von 0,80 auf 0,45 reduziert; Türkoordinaten/Scale gegen Glasmitte und Schwellenlinie verifiziert. Tests sichern Verkehr, Tür, FX und 298 Runtime-Einträge. Root-Cause-Analyse dokumentiert: 54 Quell-Assets vs. inkonsistente 55er-Metadaten, 298 Runtime-Einträge, veraltete L3-Referenzen, 56 Legacy-Markdown-Warnungen und konkrete Gemini-/Import-Gates.
 ---
 
 ## P0 · GAME — Simulations-Balance-Pass (ChatGPT)

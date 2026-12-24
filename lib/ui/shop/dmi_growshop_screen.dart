@@ -358,133 +358,137 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     final scheme = theme.colorScheme;
     final hour = ref.read(clockProvider).nowUtc().toLocal().hour;
     final timeLabel = '${hour.toString().padLeft(2, '0')}:00';
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        Positioned(
-          top: 8,
-          left: 8,
-          child: CollapsibleGameHudBar(
-            isTop: true,
-            collapsedChild: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                IconButton(
-                  key: const Key('dmi-shop-back'),
-                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                  constraints: const BoxConstraints.tightFor(
-                    width: 28,
-                    height: 28,
-                  ),
-                  padding: EdgeInsets.zero,
-                  onPressed: widget.onBack,
-                  icon: const Icon(Icons.arrow_back, size: 16),
-                ),
-                Icon(Icons.spa_outlined, size: 16, color: scheme.primary),
-              ],
-            ),
-            expandedChild: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                IconButton(
-                  key: const Key('dmi-shop-back'),
-                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                  constraints: const BoxConstraints.tightFor(
-                    width: 28,
-                    height: 28,
-                  ),
-                  padding: EdgeInsets.zero,
-                  onPressed: widget.onBack,
-                  icon: const Icon(Icons.arrow_back, size: 16),
-                ),
-                if (widget.onOpenMap != null)
-                  IconButton(
-                    key: const Key('dmi-shop-map'),
-                    tooltip: l10n.world_hud_map,
-                    constraints: const BoxConstraints.tightFor(
-                      width: 28,
-                      height: 28,
+    return Center(
+      child: AspectRatio(
+        aspectRatio: 16 / 9,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Positioned(
+              top: 8,
+              left: 8,
+              child: CollapsibleGameHudBar(
+                isTop: true,
+                collapsedChild: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      key: const Key('dmi-shop-back'),
+                      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                      constraints: const BoxConstraints.tightFor(
+                        width: 28,
+                        height: 28,
+                      ),
+                      padding: EdgeInsets.zero,
+                      onPressed: widget.onBack,
+                      icon: const Icon(Icons.arrow_back, size: 16),
                     ),
-                    padding: EdgeInsets.zero,
-                    onPressed: widget.onOpenMap,
-                    icon: const Icon(Icons.map_outlined, size: 16),
-                  ),
-                const SizedBox(width: 4),
-                // l10n-ignore: Shop catalog/terminal display label pending ARB extraction
-                Text(
-                  'Growshop',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                  ),
+                    Icon(Icons.spa_outlined, size: 16, color: scheme.primary),
+                  ],
                 ),
-                _hudDivider(),
-                Icon(Icons.toll_outlined, size: 15, color: scheme.primary),
-                const SizedBox(width: 3),
-                Text(
-                  l10n.academy_shell_coins(game.wallet.coins),
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    fontSize: 11.5,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
+                expandedChild: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      key: const Key('dmi-shop-back'),
+                      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                      constraints: const BoxConstraints.tightFor(
+                        width: 28,
+                        height: 28,
+                      ),
+                      padding: EdgeInsets.zero,
+                      onPressed: widget.onBack,
+                      icon: const Icon(Icons.arrow_back, size: 16),
+                    ),
+                    if (widget.onOpenMap != null)
+                      IconButton(
+                        key: const Key('dmi-shop-map'),
+                        tooltip: l10n.world_hud_map,
+                        constraints: const BoxConstraints.tightFor(
+                          width: 28,
+                          height: 28,
+                        ),
+                        padding: EdgeInsets.zero,
+                        onPressed: widget.onOpenMap,
+                        icon: const Icon(Icons.map_outlined, size: 16),
+                      ),
+                    const SizedBox(width: 4),
+                    // l10n-ignore: Shop catalog/terminal display label pending ARB extraction
+                    Text(
+                      'Growshop',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    _hudDivider(),
+                    Icon(Icons.toll_outlined, size: 15, color: scheme.primary),
+                    const SizedBox(width: 3),
+                    Text(
+                      l10n.academy_shell_coins(game.wallet.coins),
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        fontSize: 11.5,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                    _hudDivider(),
+                    Icon(Icons.schedule, size: 15, color: scheme.primary),
+                    const SizedBox(width: 3),
+                    Text(
+                      timeLabel,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        fontSize: 11.5,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ],
                 ),
-                _hudDivider(),
-                Icon(Icons.schedule, size: 15, color: scheme.primary),
-                const SizedBox(width: 3),
-                Text(
-                  timeLabel,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    fontSize: 11.5,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
-              ],
+              ),
             ),
-          ),
-        ),
-        Positioned(
-          right: 8,
-          bottom: 8,
-          child: CollapsibleGameHudBar(
-            isTop: false,
-            collapsedChild: const SizedBox.shrink(),
-            expandedChild: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (widget.onOpenGrowLink != null)
-                  _shopHudAction(
-                    context,
-                    keyName: 'dmi-shop-phone',
-                    label: 'GrowLink',
-                    icon: Icons.phone_iphone_outlined,
-                    onPressed: widget.onOpenGrowLink!,
-                  ),
-                if (widget.onOpenSettings != null)
-                  _shopHudAction(
-                    context,
-                    keyName: 'dmi-shop-settings',
-                    label: l10n.world_hud_settings,
-                    icon: Icons.settings_outlined,
-                    onPressed: widget.onOpenSettings!,
-                  ),
-                _shopHudAction(
-                  context,
-                  keyName: 'dmi-shop-inventory-tab',
-                  label: l10n.dmi_growshop_inventory,
-                  icon: Icons.backpack_outlined,
-                  onPressed: () => _selectTab(_tabs.index == 1 ? 0 : 1),
-                  selected: _tabs.index == 1,
+            Positioned(
+              right: 8,
+              bottom: 8,
+              child: CollapsibleGameHudBar(
+                isTop: false,
+                collapsedChild: const SizedBox.shrink(),
+                expandedChild: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (widget.onOpenGrowLink != null)
+                      _shopHudAction(
+                        context,
+                        keyName: 'dmi-shop-phone',
+                        label: 'GrowLink',
+                        icon: Icons.phone_iphone_outlined,
+                        onPressed: widget.onOpenGrowLink!,
+                      ),
+                    if (widget.onOpenSettings != null)
+                      _shopHudAction(
+                        context,
+                        keyName: 'dmi-shop-settings',
+                        label: l10n.world_hud_settings,
+                        icon: Icons.settings_outlined,
+                        onPressed: widget.onOpenSettings!,
+                      ),
+                    _shopHudAction(
+                      context,
+                      keyName: 'dmi-shop-inventory-tab',
+                      label: l10n.dmi_growshop_inventory,
+                      icon: Icons.backpack_outlined,
+                      onPressed: () => _selectTab(_tabs.index == 1 ? 0 : 1),
+                      selected: _tabs.index == 1,
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
-          ),
+          ],
         ),
-      ],
+      ),
     );
   }
-
   Widget _hudDivider() => Container(
     width: 1,
     height: 18,
