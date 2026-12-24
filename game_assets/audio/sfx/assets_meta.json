@@ -11,7 +11,7 @@
       "mean_dbfs": -22.5,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": 0.0,
-      "sha256": "7e7c6c9df17c2268d0a91c917b3e0c76af2ee66003de016ba050ec86ab4456c1",
+      "sha256": "145a2eeec0a728fcbe6eb52c480b905afb54dc66e40cd720c550a923c4655511",
       "status": "QA",
       "provenance": {
         "status": "verified",
@@ -21,7 +21,7 @@
         "license": "Project-owned original procedural synthesis; no third-party samples",
         "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
         "attribution_required": false,
-        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 d930c2f33cd0d36d833299c17f8a78a8507b2cd4e4ce0388536e01b17685f7c6; QA output SHA-256 7e7c6c9df17c2268d0a91c917b3e0c76af2ee66003de016ba050ec86ab4456c1; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
+        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 d930c2f33cd0d36d833299c17f8a78a8507b2cd4e4ce0388536e01b17685f7c6; QA output SHA-256 145a2eeec0a728fcbe6eb52c480b905afb54dc66e40cd720c550a923c4655511; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
       }
     },
     {
@@ -35,7 +35,7 @@
       "mean_dbfs": -25.5,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": 0.0,
-      "sha256": "557b7794c372aae296fa425551acd1a8873d89bc93bf71f90ef2af2a8b5e273a",
+      "sha256": "1cb3c18b0612020b433c17e8c012a9c26a55644ca6aa827e3797c0a69600f5c5",
       "status": "QA",
       "provenance": {
         "status": "verified",
@@ -45,7 +45,7 @@
         "license": "Project-owned original procedural synthesis; no third-party samples",
         "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
         "attribution_required": false,
-        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 79ea0fb86be238d5489b35cea3cd910739581dd65048d52f44aaaca8205a9609; QA output SHA-256 557b7794c372aae296fa425551acd1a8873d89bc93bf71f90ef2af2a8b5e273a; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
+        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 79ea0fb86be238d5489b35cea3cd910739581dd65048d52f44aaaca8205a9609; QA output SHA-256 1cb3c18b0612020b433c17e8c012a9c26a55644ca6aa827e3797c0a69600f5c5; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
       }
     },
     {
@@ -59,7 +59,7 @@
       "mean_dbfs": -27.6,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": 0.0,
-      "sha256": "8b85face5751629481cf7f0ee1ff8096748457c7b8f64a0c7361a726a3de94fe",
+      "sha256": "788453a17938a959c2ede68aae6e5aa574581c08c1b709aa53e294fbbbe34508",
       "status": "QA",
       "provenance": {
         "status": "verified",
@@ -69,7 +69,7 @@
         "license": "Project-owned original procedural synthesis; no third-party samples",
         "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
         "attribution_required": false,
-        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 8ac949ad427a348463a80ea7a8fd7af9c7fa404c15bf86c6d8b9b4567680ca16; QA output SHA-256 8b85face5751629481cf7f0ee1ff8096748457c7b8f64a0c7361a726a3de94fe; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
+        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 8ac949ad427a348463a80ea7a8fd7af9c7fa404c15bf86c6d8b9b4567680ca16; QA output SHA-256 788453a17938a959c2ede68aae6e5aa574581c08c1b709aa53e294fbbbe34508; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
       }
     },
     {
@@ -175,11 +175,11 @@
       "channels": 1,
       "codec": "vorbis",
       "target_lufs": null,
-      "peak_dbfs": -12.9,
-      "mean_dbfs": -21.1,
+      "peak_dbfs": -13.9,
+      "mean_dbfs": -22.0,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": 0.0,
-      "sha256": "d38945cb54a5a871b1b3838494274b2287e068d74ebb837b1833c6464f41838e",
+      "sha256": "81df93a7cdc21bcd0673b6adbb4db8a8b5ad3bb50263bcc5a1439c7e93b66b2a",
       "status": "QA",
       "provenance": {
         "status": "verified",
@@ -189,7 +189,7 @@
         "license": "Project-owned original procedural synthesis; no third-party samples",
         "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
         "attribution_required": false,
-        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 cf510678b9d28d677cf7d5a49bb3cf9a21b06ba702081b6e864d48eef126660b; QA output SHA-256 d38945cb54a5a871b1b3838494274b2287e068d74ebb837b1833c6464f41838e; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
+        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 cf510678b9d28d677cf7d5a49bb3cf9a21b06ba702081b6e864d48eef126660b; QA output SHA-256 81df93a7cdc21bcd0673b6adbb4db8a8b5ad3bb50263bcc5a1439c7e93b66b2a; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
       }
     },
     {
@@ -203,7 +203,7 @@
       "mean_dbfs": -22.2,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": 0.0,
-      "sha256": "f885cab644df5498d9a270c76e2695a4556220ee96193a092c784bd438a41432",
+      "sha256": "65a965ae795a6677b94fed5f4de1d8e0bb0944ac89dd486c2511cb1e8ace8771",
       "status": "QA",
       "provenance": {
         "status": "verified",
@@ -213,7 +213,7 @@
         "license": "Project-owned original procedural synthesis; no third-party samples",
         "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
         "attribution_required": false,
-        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 be421a68d054fbd2e510f14820ee9d1f357efb037165aea130edf5cd7dba76d9; QA output SHA-256 f885cab644df5498d9a270c76e2695a4556220ee96193a092c784bd438a41432; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
+        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 be421a68d054fbd2e510f14820ee9d1f357efb037165aea130edf5cd7dba76d9; QA output SHA-256 65a965ae795a6677b94fed5f4de1d8e0bb0944ac89dd486c2511cb1e8ace8771; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
       }
     },
     {
@@ -223,11 +223,11 @@
       "channels": 1,
       "codec": "vorbis",
       "target_lufs": null,
-      "peak_dbfs": -10.5,
-      "mean_dbfs": -20.6,
+      "peak_dbfs": -11.9,
+      "mean_dbfs": -22.0,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": 0.0,
-      "sha256": "9c9a24e5ec940cf6e3b0f8417a27191dbd7a14ed2bd8acb5a41669a7b7c8ca53",
+      "sha256": "06bb948f8f6c542b338dcbd7644a6f0129c93f2c8de2ef840ee8091a759e8f0f",
       "status": "QA",
       "provenance": {
         "status": "verified",
@@ -237,7 +237,7 @@
         "license": "Project-owned original procedural synthesis; no third-party samples",
         "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
         "attribution_required": false,
-        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 9c32e4c5fe1accd6aab2f72ee45351d4a9cb02b631952e163e7bc30d517afa2b; QA output SHA-256 9c9a24e5ec940cf6e3b0f8417a27191dbd7a14ed2bd8acb5a41669a7b7c8ca53; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
+        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 9c32e4c5fe1accd6aab2f72ee45351d4a9cb02b631952e163e7bc30d517afa2b; QA output SHA-256 06bb948f8f6c542b338dcbd7644a6f0129c93f2c8de2ef840ee8091a759e8f0f; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
       }
     },
     {
@@ -247,11 +247,11 @@
       "channels": 1,
       "codec": "vorbis",
       "target_lufs": null,
-      "peak_dbfs": -9.0,
-      "mean_dbfs": -22.1,
+      "peak_dbfs": -9.4,
+      "mean_dbfs": -22.3,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": 0.0,
-      "sha256": "387294e4bc7886b3623c2c3b96f59264368cba87adcbefc2f0f4775e8b56b054",
+      "sha256": "b3d2a0b481bc4fdef403b6bde64d8f9afba05e05080919bb2b5023ba638c72e9",
       "status": "QA",
       "provenance": {
         "status": "verified",
@@ -261,7 +261,7 @@
         "license": "Project-owned original procedural synthesis; no third-party samples",
         "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
         "attribution_required": false,
-        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 a8b061e0b6e0d4aac7d0f959a15668041704dfae1f0b5f01314f52a3e07a305e; QA output SHA-256 387294e4bc7886b3623c2c3b96f59264368cba87adcbefc2f0f4775e8b56b054; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
+        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 a8b061e0b6e0d4aac7d0f959a15668041704dfae1f0b5f01314f52a3e07a305e; QA output SHA-256 b3d2a0b481bc4fdef403b6bde64d8f9afba05e05080919bb2b5023ba638c72e9; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
       }
     },
     {
@@ -275,7 +275,7 @@
       "mean_dbfs": -29.2,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": 0.0,
-      "sha256": "47d3a5aaf393f90a534d54e190be67efdd560f4a8c8b6f172d21061f72c0e234",
+      "sha256": "8c4760776e47ab18b9531832233d24878c11800494eca5b4e74d7dfa0835314d",
       "status": "QA",
       "provenance": {
         "status": "verified",
@@ -285,7 +285,7 @@
         "license": "Project-owned original procedural synthesis; no third-party samples",
         "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
         "attribution_required": false,
-        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 e609230ab896f5ad1a60987f6a75271fb9ff55b609ba199fc23c58de623aa3f4; QA output SHA-256 47d3a5aaf393f90a534d54e190be67efdd560f4a8c8b6f172d21061f72c0e234; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
+        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 e609230ab896f5ad1a60987f6a75271fb9ff55b609ba199fc23c58de623aa3f4; QA output SHA-256 8c4760776e47ab18b9531832233d24878c11800494eca5b4e74d7dfa0835314d; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
       }
     },
     {
@@ -299,7 +299,7 @@
       "mean_dbfs": -30.7,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": 0.0,
-      "sha256": "08c726e28ec56dcb5cd0f0dc8ecb49e8f381db8343f30dbad8b17a9d5fb36045",
+      "sha256": "fa73311f7df1151c3756e4a7fd93978f90e52bd5777674dab27336e03ed16726",
       "status": "QA",
       "provenance": {
         "status": "verified",
@@ -309,7 +309,7 @@
         "license": "Project-owned original procedural synthesis; no third-party samples",
         "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
         "attribution_required": false,
-        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 360850c19600861dbd7419cab6000c6a21b93a173ed8c85e91f45afd2d795f8e; QA output SHA-256 08c726e28ec56dcb5cd0f0dc8ecb49e8f381db8343f30dbad8b17a9d5fb36045; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
+        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 360850c19600861dbd7419cab6000c6a21b93a173ed8c85e91f45afd2d795f8e; QA output SHA-256 fa73311f7df1151c3756e4a7fd93978f90e52bd5777674dab27336e03ed16726; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
       }
     },
     {
@@ -323,7 +323,7 @@
       "mean_dbfs": -31.1,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": 0.0,
-      "sha256": "c6f52cfae0b380a92f147e7faa64a34ff58b65a9e89745099cb67629580ead8c",
+      "sha256": "f21e8bf3bd38501a1c3119ba3737bcdabe63f0294e59035103f2209a1c43a638",
       "status": "QA",
       "provenance": {
         "status": "verified",
@@ -333,7 +333,7 @@
         "license": "Project-owned original procedural synthesis; no third-party samples",
         "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
         "attribution_required": false,
-        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 0e72c68e3186ddc883dce0acbb8cfbc3a16979dd929cc1054817ecf0f7b4d2f5; QA output SHA-256 c6f52cfae0b380a92f147e7faa64a34ff58b65a9e89745099cb67629580ead8c; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
+        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 0e72c68e3186ddc883dce0acbb8cfbc3a16979dd929cc1054817ecf0f7b4d2f5; QA output SHA-256 f21e8bf3bd38501a1c3119ba3737bcdabe63f0294e59035103f2209a1c43a638; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
       }
     },
     {
@@ -347,7 +347,7 @@
       "mean_dbfs": -28.4,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": 0.0,
-      "sha256": "8124ee355c061be74ed1cf996e6d8840a551a5109e67ebfd7be4659bd959fc79",
+      "sha256": "4436046f381e325e34f3bd2246149b38fe675b0af5606aa053010cc71021685d",
       "status": "QA",
       "provenance": {
         "status": "verified",
@@ -357,7 +357,7 @@
         "license": "Project-owned original procedural synthesis; no third-party samples",
         "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
         "attribution_required": false,
-        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 67f6e56be1e77f0994959f4c81bc881cb1f7e52e7cb16590f520011d24c95d4b; QA output SHA-256 8124ee355c061be74ed1cf996e6d8840a551a5109e67ebfd7be4659bd959fc79; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
+        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 67f6e56be1e77f0994959f4c81bc881cb1f7e52e7cb16590f520011d24c95d4b; QA output SHA-256 4436046f381e325e34f3bd2246149b38fe675b0af5606aa053010cc71021685d; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
       }
     },
     {
@@ -367,11 +367,11 @@
       "channels": 1,
       "codec": "vorbis",
       "target_lufs": null,
-      "peak_dbfs": -16.2,
-      "mean_dbfs": -23.0,
+      "peak_dbfs": -15.3,
+      "mean_dbfs": -22.0,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": 0.0,
-      "sha256": "1f7586056e456148110c2c662143678f634d729c915f95365ea8986d6aa9c49d",
+      "sha256": "8c3425cbabf38d9a75e8fb2f55b76ac5d91c4c492b9cb9e45313d5a288521a6a",
       "status": "QA",
       "provenance": {
         "status": "verified",
@@ -381,7 +381,7 @@
         "license": "Project-owned original procedural synthesis; no third-party samples",
         "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
         "attribution_required": false,
-        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 c137d086eb7c5617a853813fdaa6dfc9e645fffa785a0782ae453f8624770a6b; QA output SHA-256 1f7586056e456148110c2c662143678f634d729c915f95365ea8986d6aa9c49d; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
+        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 c137d086eb7c5617a853813fdaa6dfc9e645fffa785a0782ae453f8624770a6b; QA output SHA-256 8c3425cbabf38d9a75e8fb2f55b76ac5d91c4c492b9cb9e45313d5a288521a6a; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
       }
     },
     {
@@ -395,7 +395,7 @@
       "mean_dbfs": -21.9,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": 0.0,
-      "sha256": "e64c5dc078da75c98ba6a7935d395319a943d693acab5c38da8e36775881b1a3",
+      "sha256": "6d9c566aa7b46cc68e5c5f78ee1c4cfabc36cbbbe8be37789401d60bc02ee098",
       "status": "QA",
       "provenance": {
         "status": "verified",
@@ -405,7 +405,7 @@
         "license": "Project-owned original procedural synthesis; no third-party samples",
         "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
         "attribution_required": false,
-        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 8b6d366c75c5bc8513185b9b6edd954e251d9562dc61b747f82e3c77f9243dd1; QA output SHA-256 e64c5dc078da75c98ba6a7935d395319a943d693acab5c38da8e36775881b1a3; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
+        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 8b6d366c75c5bc8513185b9b6edd954e251d9562dc61b747f82e3c77f9243dd1; QA output SHA-256 6d9c566aa7b46cc68e5c5f78ee1c4cfabc36cbbbe8be37789401d60bc02ee098; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
       }
     },
     {
@@ -419,7 +419,7 @@
       "mean_dbfs": -23.5,
       "loop_boundary_checked": null,
       "peak_headroom_correction_db": 0.0,
-      "sha256": "46395e472d8596d5ab90e42b863fc9149f4f6e91d3c6a9f7ad9b7d35349be1aa",
+      "sha256": "107c43dfb55866b639fbdbe9f3b5bede26f247ecd2113bfc02d1d1b801ac7af4",
       "status": "QA",
       "provenance": {
         "status": "verified",
@@ -429,7 +429,7 @@
         "license": "Project-owned original procedural synthesis; no third-party samples",
         "license_url": "https://github.com/MrLongNight/GrowCrafter_Academy/blob/main/game_assets/audio/sfx/ORIGINAL-MVP-SFX-LICENSE.txt",
         "attribution_required": false,
-        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 a5b5c064144f1d01244798ea725ab336001735bed739f425b5679d2baccea931; QA output SHA-256 46395e472d8596d5ab90e42b863fc9149f4f6e91d3c6a9f7ad9b7d35349be1aa; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
+        "evidence": "Generator tool/assets/generate_original_mvp_sfx.py v2.3.0; NEW source SHA-256 a5b5c064144f1d01244798ea725ab336001735bed739f425b5679d2baccea931; QA output SHA-256 107c43dfb55866b639fbdbe9f3b5bede26f247ecd2113bfc02d1d1b801ac7af4; manifest e4261b3a2ce098eb37b479afedd1b9299f6d74976e8c929bbd7fe605fcd7d78f. Project-owned synthesis; QA only, listening approval pending."
       }
     }
   ]
