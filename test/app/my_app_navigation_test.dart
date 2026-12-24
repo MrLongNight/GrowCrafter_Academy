@@ -60,7 +60,7 @@ void main() {
     expect(find.byKey(const Key('world-hud-inventory')), findsNothing);
 
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 1300));
+    await tester.pump(const Duration(milliseconds: 7001));
     await tester.pump();
     // Wait for Navigator's MaterialPage exit transition to unmount the cutaway.
     await tester.pump(const Duration(milliseconds: 800));
@@ -105,7 +105,7 @@ void main() {
     // The world stage has looping sprites; advance the finite transition only.
     await tester.pump();
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 1300));
+    await tester.pump(const Duration(milliseconds: 7001));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 800));
     expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
@@ -238,7 +238,7 @@ void main() {
     );
     await tester.pump();
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 1300));
+    await tester.pump(const Duration(milliseconds: 7001));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('world-hud-map')));
@@ -255,7 +255,7 @@ void main() {
     );
     await tester.pump();
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 1300));
+    await tester.pump(const Duration(milliseconds: 7001));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 

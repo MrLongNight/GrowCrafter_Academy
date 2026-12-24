@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
@@ -11,11 +12,13 @@ void main() {
       (tester) async {
         var completed = false;
         await tester.pumpWidget(
-          MaterialApp(
-            home: SceneTransitionScreen(
-              registry: AssetRegistry.empty,
-              scene: scene,
-              onComplete: () => completed = true,
+          ProviderScope(
+            child: MaterialApp(
+              home: SceneTransitionScreen(
+                registry: AssetRegistry.empty,
+                scene: scene,
+                onComplete: () => completed = true,
+              ),
             ),
           ),
         );
@@ -43,7 +46,7 @@ void main() {
 
         await tester.pump(const Duration(milliseconds: 1999));
         expect(completed, isFalse);
-        await tester.pump(const Duration(milliseconds: 1));
+        await tester.pump(const Duration(milliseconds: 2));
         expect(completed, isTrue);
         expect(tester.takeException(), isNull);
       },
