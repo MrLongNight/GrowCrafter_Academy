@@ -1,104 +1,193 @@
-# AUDIO_NEEDS_MATRIX – Finale MVP-Sound-Bedarfsmatrix
+# AUDIO_NEEDS_MATRIX – vollständige Audio-Bedarfsmatrix
 
-**Stand:** 23.12.2026 · AUDIO-02-A01 · Branch `main`  
-**Quellen:** `AUDIO_INVENTORY.md` (14 QA-Dateien + 180 importierte WAV-Rohkandidaten), `AUDIO_SCENE_SEQUENCE_AUDIT.md` (76 Animationsgruppen), `AUDIO_SPEC.md` (verbindliche Technik- und Materialregeln).
+**Stand:** 24.12.2026 · P0 AUDIO – vollständige Szenen-/Gameplay-/UI-Erfassung · Branch `main`
 
-## Ergebnis in drei Zeilen
+## Zweck und verbindlicher Umfang
 
-- **MVP-P0:** 10 Cue-Familien / 14 Dateien im Soll; 14 Dateien als technische QA-Kandidaten vorhanden, **0 hör- oder runtime-freigegeben**.
-- **P0-Fehlbedarf:** **0 zusätzliche Sounddateien** für den derzeit belegten Interaktionsvertrag; fehlende Harvest-/Disposal-Bestätigungen verwenden vorhandene `ui.confirm`/`ui.error`-Cues. Zwei Footstep-Materialzuordnungen bleiben technisch zu korrigieren/zu bestätigen, erzeugen aber keinen neuen Dateibedarf.
-- **Später/bedingt:** 18 zusätzliche Cue-Familien / 25 Dateien als Zielbestand. **Gesamt-Soll: 28 Cue-Familien / 39 Dateien** (14 P0 + 25 später); Rohkandidaten werden nicht als erfüllter Bedarf gezählt.
+Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map und globale UI-/System-Sounds**. Sie ersetzt die frühere, künstlich auf 14 One-Shots verengte Sicht. Erfasst sind Szenen-Ambiences, Wetter-/Tageszeitvarianten, Geräte-Dauerloops, Animationsereignisse, Spielerinteraktionen, Gameplay-Feedback, TV-/Radio-/Musikmedien und Footsteps. Einträge bleiben auch dann sichtbar, wenn eine Szene aktuell noch keine Assets/Animationen besitzt: dort ist der Bedarf als vorläufiger Szenenvertrag markiert und nicht stillschweigend ausgeschlossen.
 
-> **Zählregel:** Gezählt werden kuratierte Audio-Dateien, nicht Animationsgruppen, Trigger-Aufrufe oder bloße Dateinamen. Eine Cue-Familie kann mehrere Varianten enthalten. Die 76 geprüften Gruppen werden über gemeinsame Cue-Familien abgedeckt. Musik/Radio/TV-Programmton, Dialog/TTS und dauerhafte Szenen-Ambiences/Loops sind getrennte Medienbestände und nicht Teil dieser SFX-Dateizahl.
+**Spaltenvertrag:** exakt sechs Spalten je Sound-Eintrag: `sound_id` | `Typ` (`sfx` / `loop` / `ambience` / `ui` / `music`) | `Szene / Auslöser` | `Prio` (`P0-MVP` / `P1-Polish` / `P2-Nice`) | `Bestand` (`QA vorhanden` / `CC0-Rohkandidat vorhanden` / `fehlt`) | `Quelle/Notiz`.
 
-## 1. MVP-P0 – aktive MVP-Interaktionen und bestehende Kandidaten
+**Zählregel:** Eine Tabellenzeile ist ein Bedarfs-/Cue-Eintrag, keine einzelne Audiodatei oder Animationsframe. Wiederverwendbare Familien werden szenenübergreifend referenziert, bleiben aber je Szene/Trigger sichtbar. Varianten, Takes, Loop-Stems, Voice-/Musik-Tracks und Runtime-Callsites werden im nächsten Produktions-/Integrationsschritt konkretisiert. Rohkandidaten zählen nicht als QA oder Freigabe.
 
-| soundId | Szene | Auslöser | Kategorie | Prio (P0/später) | Dauer | Varianten | Status (QA/Rohkandidat/fehlt) | Datei | Methode |
-|---|---|---|---|---|---:|---:|---|---|---|
-| `footstep.wood` | S01 Growshop | Treppe zum Seedshop; ausschließlich Holz laut AUDIO_SPEC | Foley / Schritt | P0 | 0,15–0,35 s | 2 | QA | `footstep_wood_006_oneshot_QA.ogg`; `footstep_wood_007_oneshot_QA.ogg` | Bestehende Kenney-CC0-Kandidaten hören/prüfen; Trigger erst nach Materialbeleg zuordnen |
-| `footstep.concrete` | S01/S05/S06, nur bestätigte Betonflächen | Gehen/Laufen auf hartem Außenboden | Foley / Schritt | P0 | 0,15–0,35 s | 2 | QA | `footstep_concrete_006_oneshot_QA.ogg`; `footstep_concrete_007_oneshot_QA.ogg` | Bestehende Kenney-CC0-Kandidaten prüfen; keine pauschale Beton-Fallback-Zuordnung |
-| `tent.zip.open` | S04 Growzelt | Zelt-Reißverschluss öffnen | Foley / Mechanik | P0 | 0,5–1,2 s | 2 (kurz/lang) | QA | `tent_zipper_open_short_oneshot_QA.ogg`; `tent_zipper_open_long_oneshot_QA.ogg` | Bestehende deterministische Synthese prüfen; Länge an Aktion koppeln |
-| `tent.zip.close` | S04 Growzelt | Zelt-Reißverschluss schließen | Foley / Mechanik | P0 | 0,5–1,2 s | 2 (kurz/lang) | QA | `tent_zipper_close_short_oneshot_QA.ogg`; `tent_zipper_close_long_oneshot_QA.ogg` | Bestehende deterministische Synthese prüfen; Länge an Aktion koppeln |
-| `plant.seed` | S04 Growzelt | Erfolgreich Saat pflanzen | Foley / Pflanzenpflege | P0 | 0,3–0,8 s | 1 | QA | `plant_seed_oneshot_QA.ogg` | Bestehende Synthese prüfen; kein Duplikat produzieren |
-| `plant.water` | S04 Growzelt | Erfolgreich gießen | Foley / Wasser | P0 | 0,4–1,0 s | 1 | QA | `water_splash_oneshot_QA.ogg` | Bestehende Synthese prüfen; kein Duplikat produzieren |
-| `equipment.fan.switch` | S04 Growzelt | Lüfterbedienung erfolgreich ändern | Foley / Equipment | P0 | 0,1–0,4 s | 1 | QA | `fan_switch_oneshot_QA.ogg` | Bestehende Synthese hören; prüfen, ob Schalter- oder Regleraktion getroffen wird |
-| `ui.confirm` | S01/S02/S03/S04/S09/S10 + HarvestScreen | Kauf/Equip, Bestätigung, erfolgreiche nicht-physische Aktion; Curing/Lagerung/Entsorgung | UI / Feedback | P0 | 0,15–0,5 s | 1 | QA | `ui_confirm_oneshot_QA.ogg` | Bestehende Synthese prüfen; für fehlende Harvest-Bestätigungen wiederverwenden |
-| `ui.error` | S01/S02/S04 + HarvestScreen | Abgelehnte/fehlgeschlagene Aktion | UI / Feedback | P0 | 0,15–0,5 s | 1 | QA | `ui_error_oneshot_QA.ogg` | Bestehende Synthese prüfen; für Harvest-/Disposal-Fehler wiederverwenden |
-| `academy.level_up` | Academy | Prüfung/Level-up erfolgreich | UI / Progression | P0 | 0,5–1,2 s | 1 | QA | `level_up_oneshot_QA.ogg` | Bestehende Synthese prüfen; nur beim echten Level-up auslösen |
+## Quellenabgleich und belastbare Grenzen
 
-**P0-Abgleich:** 10 Familien, 14 konkrete QA-Dateien (10 projekt-eigene Synthese-SFX + 4 Kenney-CC0-Footsteps). Es gibt 0 Runtime-Freigaben. Die HarvestScreen-Lücken (Curing starten/abschließen, Ernte einlagern, Überschuss/verdorbene Ernte entsorgen) sind **Integrationslücken**, keine neuen Datei-Lücken: vorhandene `ui.confirm`/`ui.error`-Cues genügen. Keine zusätzlichen Kauf-, Equip-, Dünge-, Ernte-, Slider-, Tab- oder Navigationstöne beauftragen.
+- Szenenprüfung: `game_assets/scenes/S01_growshop` bis `S10_*`, jeweils vorhandene `*_manifest.json`, `*_summary.md`, `INTEGRATION_GUIDE.md`, `l2_dynamic/**`; zusätzlich `city_map_manifest.json` und `IMPORT_SUMMARY.md`.
+- Bewegungs-/Interaktionsprüfung: `docs/assets/AUDIO_SCENE_SEQUENCE_AUDIT.md`, `docs/gameplay/INTERACTION_MATRIX.md`, `docs/assets/AUDIO_INVENTORY.md`, `docs/assets/AUDIO_SPEC.md`.
+- Das Animationsaudit zählt 76 Gruppen: S01 24, S02 3, S03 18, S04 3 plus Zipper-Sequenz/Zustände, S05 6, S06 5, S08 17. S07/S09/S10 haben aktuell keine Szenenmanifest-/Sequenzbestände (nur .gitkeep/Grundstruktur); diese fehlende Assetbasis wird als offene Bestandslage dokumentiert, nicht als Ausschluss.
+- City-Map-Manifest: 15 Asset-Einträge einschließlich Stadt-LOD, Verkehrs-/Spezialfahrzeug-/Event-Overlays, Fußgänger-, Fahrrad-, Brunnen- und Dach-Dampf-Loops sowie Nacht-/Regen-FX.
+- Die Interaktionsmatrix belegt u. a. Shop-/Seedshop-Öffnen, GrowLink, Journal, Zeltzonen/Lampe und die bestehenden Animationen. Der umfassendere Audio-Inventarvertrag belegt zusätzlich S09-Schichtstart, S10-Entsorgung, Shop-/GrowRoom-/Harvest-Aktionen und UI-Feedback.
+- Statische Cleanplates, reine Licht-/LED-Overlays, Dampf als rein visueller Effekt, Idle-Posen, Status-Icons und Animationsframes erhalten nicht automatisch einen eigenen Sound. Der zugehörige Eintrag bleibt als stiller/bedingter Auslöser in der Notiz erkennbar, wenn er Teil einer hörbaren Sequenz ist.
 
-### P0-Materialkorrekturen (kein zusätzlicher Dateibedarf)
+## Vollständige Bedarfstabelle
 
-- AUDIO_SPEC erlaubt Holz ausschließlich auf der Growshop-Treppe. Der bisherige S03/S04-Holz-Fallback ist falsch und muss aus dem Runtime-Mapping entfernt werden; diese Matrix ändert keinen Runtime-Code.
-- Beton darf nur auf bestätigten Stadtwegen/harten Außenflächen genutzt werden. Der pauschale Fallback für S09/S10 ist kein Materialnachweis.
-- Laminat und Kies sind ausdrücklich **später/bedingt** (siehe unten). Keine der 180 Rohquellen ist als verifizierter Foley-Fußschritt belegt; `tone-step-1.wav` bis `tone-step-5.wav` sind tonal und ungeeignet.
+| `sound_id` | Typ | Szene / Auslöser | Prio | Bestand | Quelle/Notiz |
+|---|---|---|---|---|---|
+| `s01.ambience.day` | ambience | S01 · Growshop tagsüber: Innenraum, Kundengeräuschbett, Straße gedämpft | P0-MVP | fehlt | Shop-Raumton + leiser Straßenverkehr; Loop-Varianten Tag/Abend/Nacht/Regen nach Zustand. |
+| `s01.ambience.weather` | ambience | S01 · Fenster/Straße: Abend, Nacht, Regen, Schnee | P1-Polish | fehlt | Wetterbett je aktivem Zustand; Regen am Fenster separat layern, keine Licht-FX vertonen. |
+| `s01.traffic.passby` | sfx | S01 · Auto, Transporter, Lastenrad, Roller passieren | P0-MVP | fehlt | Gemeinsame Pass-by-Familien; 4 sichtbare Fahrzeugtypen, Distanzmix. |
+| `s01.traffic.skateboard` | loop | S01 · Skater fährt vorbei | P1-Polish | fehlt | Roll-/Push-Loop mit kurzen Fugenimpulsen; nur während Fahrt. |
+| `s01.pedestrian.foley` | sfx | S01 · Passanten/Dogwalker/Pflanzenwagen: Schritte, Leine, Rollen | P0-MVP | fehlt | Gehschritte + Wagenrollen; Material erst nach Bodenbeleg. |
+| `s01.dwc.loop` | loop | S01 · DWC-Eimer: Wasser-/Luftblasen und Pumpe | P0-MVP | fehlt | Leises Blubbern/Pumpen, zustandsabhängig. |
+| `s01.fan.loop` | loop | S01 · Clip-Ventilator: Rotor/Schwenkkopf | P0-MVP | fehlt | Gemeinsamer Ventilator-Motor-/Luftstromloop. |
+| `s01.humidifier.loop` | loop | S01 · Luftbefeuchter vernebelt | P0-MVP | fehlt | Ultraschall-Hum/feines Zischen; nur bei Betrieb. |
+| `s01.cat.groom` | sfx | S01 · Katze putzt sich/legt sich hin | P1-Polish | fehlt | Lecken/Fellpflege als kurze Foley-Aktion. |
+| `s01.cat.purr` | loop | S01 · Katze schläft/ruht | P1-Polish | fehlt | Leises Schnurren/Atmen, optional und nicht permanent dominant. |
+| `s01.cat.meow` | sfx | S01 · Katze wacht auf und begrüßt | P1-Polish | fehlt | Miauen bei Wake-/Greet-Event. |
+| `s01.shop.paper` | sfx | S01 · Shopkeeper prüft Klemmbrett/schreibt | P1-Polish | CC0-Rohkandidat vorhanden | foley-paper-slide.wav / foley-paper-touch.wav; Hör-/Lizenzprüfung vor QA. |
+| `s01.shop.voice` | music | S01 · Shopkeeper spricht/erklärt/reagiert | P1-Polish | fehlt | Voice/TTS-Dialogbestand, keine Lippenbewegungs-SFX pro Frame. |
+| `s01.door.security` | sfx | S01 · Sicherheits-/Eingangstür, Öffnen/Schließen, Eintrittsgong | P0-MVP | CC0-Rohkandidat vorhanden | props-doorbell.wav / props-shop-bell.wav; Mechanik und Gong getrennt prüfen. |
+| `s01.shop.transaction` | ui | S01 · Produkt kaufen/Inventar-Produkt ausrüsten | P0-MVP | QA vorhanden | ui.confirm_oneshot_QA.ogg / ui.error_oneshot_QA.ogg; generisches Feedback laut Service. |
+| `s02.ambience.cleanroom` | ambience | S02 · Seedshop/Reinraum: Raumton, Lüftung, Hygiene-Schleuse | P0-MVP | fehlt | Leiser Reinraum-/HVAC-Bed; Vorraum/Tresen als akustische Perspektive. |
+| `s02.airlock.door` | sfx | S02 · Schleusentür öffnet/schließt und dichtet ab | P0-MVP | CC0-Rohkandidat vorhanden | props-doorbell.wav nur prüfen, voraussichtlich Mechanik-Eigenproduktion; 4 Türzustände = ein Ereignis. |
+| `s02.airlock.lock` | ui | S02 · Schleuse verriegelt/freigegeben | P1-Polish | fehlt | Kurzer Beep nur bei tatsächlichem Lock-State, kein Loop. |
+| `s02.fan.loop` | loop | S02 · Clip-Fan / Pflanzenwind-Frames | P0-MVP | fehlt | Ventilator-/Luftstrom-Loop, shared mit anderen Lüftern; Windbewegung allein nicht mehrfach zählen. |
+| `s02.humidifier.loop` | loop | S02 · Luftbefeuchter in cellar_micro_loops | P0-MVP | fehlt | Geräte-Hum bei aktivem Betrieb. |
+| `s02.aerocloner.loop` | loop | S02 · Aero-Kloner blubbert in cellar_micro_loops | P0-MVP | fehlt | Wasser-/Luftblasenloop; gegen DWC klanglich variieren, nicht stumm auslassen. |
+| `s02.climate.feedback` | ui | S02 · Klima-Controller-LEDs/Bedienung | P1-Polish | fehlt | Idle-LED stumm; Beep nur bei Eingabe/Alarm. |
+| `s02.cat` | sfx | S02 · Zwei Katzen-Loops: neugierig an Schwelle / schlafend | P1-Polish | fehlt | Shared Katze aus S01: Miauen/Schnurren je Aktion. |
+| `s02.purchase` | ui | S02 · Saatgut-Angebot kaufen | P0-MVP | QA vorhanden | ui.confirm / ui.error wiederverwenden; kein eigener Kassenklang belegt. |
+| `s03.ambience.livingroom` | ambience | S03 · Wohnzimmer Tag/Abend/Nacht, Innenraum und Fensterstraße | P0-MVP | fehlt | Wohnraumton; Straße stark gedämpft und zeit-/wetterabhängig. |
+| `s03.robot.motor` | loop | S03 · Saugroboter fährt | P0-MVP | fehlt | Leiser Motor-/Rollenloop nur während Bewegung. |
+| `s03.robot.wipe` | sfx | S03 · Roboter wischt/bürstet | P1-Polish | fehlt | Bürsten-/Wischkontakt als Aktion; Winken bleibt stumm. |
+| `s03.robot.water` | sfx | S03 · Roboter gießt Pflanze | P0-MVP | QA vorhanden | water_splash_oneshot_QA.ogg wiederverwenden, wenn identischer Gießvorgang. |
+| `s03.tea.kettle` | sfx | S03 · Tee: Kessel/Tasse wird tatsächlich bedient/abgestellt | P1-Polish | fehlt | Dampf-Loop selbst stumm; Foley nur für sichtbare Handhabung. |
+| `s03.curtain.air` | loop | S03 · Vorhang bewegt sich im Luftzug | P2-Nice | fehlt | Sehr dezenter Luftzug optional; kein Sound pro Frame. |
+| `s03.fan.loop` | loop | S03 · Decken-/Tischventilator rotiert | P0-MVP | fehlt | Gemeinsame Ventilatorfamilie, passende Distanz-/Drehzahlvariante. |
+| `s03.plant.rustle` | loop | S03 · Pflanze bewegt sich | P2-Nice | fehlt | Leises Blätterrascheln; Kerzenflackern stumm. |
+| `s03.traffic.window` | ambience | S03 · Auto/Passant hinter Fenster | P0-MVP | fehlt | Entferntes, stark gedämpftes Stadtbett; nicht Einzelpass-by voll laut. |
+| `s03.phone.notification` | ui | S03 · Handy-/Tablet-Ping und sichtbare Vibration | P0-MVP | CC0-Rohkandidat vorhanden | digital-blip-clear.wav als Rohkandidat; Vibrationssummen separat fehlt. |
+| `s03.humidifier.loop` | loop | S03 · Luftbefeuchter läuft | P0-MVP | fehlt | Geräte-Hum während Betrieb. |
+| `s03.zombie.sting` | sfx | S03 · Nacht-Zombie am Fenster: Jumpscare-Trigger | P1-Polish | fehlt | Einmaliger Schrecklaut/Sting, nicht an Idle-Animation koppeln. |
+| `s03.tv.boot` | sfx | S03 · TV startet | P1-Polish | fehlt | Kurzer TV-Startton/Jingle. |
+| `s03.tv.program` | music | S03 · TV-Inhalte: Nachrichten/Wetter/Musik/Sport/Sci-Fi/Kochshow/Spiel/Umwelt | P1-Polish | fehlt | Programmspezifischer Medienpool inkl. Sprache/Musik/Atmo; getrennte Rechte/Tracks. |
+| `s03.fireplace.loop` | loop | S03 · TV-Kaminprogramm / sichtbarer Kamin | P1-Polish | fehlt | Knistern nur wenn Kamininhalt aktiv; nicht gleichzeitig mit anderem TV-Mix doppeln. |
+| `s03.tv.jumpscare` | sfx | S03 · TV-Ring/Geistermädchen-Jumpscare | P1-Polish | fehlt | Eigenständiger Sting nur falls Timing/Charakter vom Zombie-Trigger verschieden. |
+| `s03.phone.open` | ui | S03 · GrowLink-Handy öffnen / Benachrichtigung | P0-MVP | QA vorhanden | ui.confirm für Öffnen; Ping als separater Notification-Cue. |
+| `s03.journal.open` | ui | S03 · Journal/Notebook öffnen, Papier umblättern | P0-MVP | CC0-Rohkandidat vorhanden | paper_flip aus Interaktionsmatrix; foley-paper-slide/touch Rohkandidaten prüfen. |
+| `s03.world.doors` | sfx | S03 · Schlafzimmertür/Wohnungsausgang | P1-Polish | fehlt | Nur Tür-Foley wenn sichtbare Türanimation tatsächlich abgespielt wird; reine Navigation stumm. |
+| `s04.ambience.bedroom` | ambience | S04 · Schlafzimmer Tag/Abend/Nacht, Fensterhof | P0-MVP | fehlt | Ruhiger Innenraum, zeitliche Varianten; Vorhangbewegung nicht als eigener Dauerton. |
+| `s04.ambience.tent` | ambience | S04 · Growzelt-Innenraum Grundbett | P0-MVP | fehlt | Leises geschlossenes Zelt-/Raumtonbett; nach Innen-/Außenansicht mischen. |
+| `s04.diffuser.loop` | loop | S04 · Aroma-Diffuser vernebelt | P1-Polish | fehlt | Leiser Geräte-Hum, solange aktiv. |
+| `s04.alarm.clock` | sfx | S04 · Retro-Doppelglockenwecker klingelt | P1-Polish | fehlt | Weckerevent als One-shot/kurze Klingelphase; nur beim Trigger. |
+| `s04.curtain.air` | loop | S04 · Gardine weht | P2-Nice | fehlt | Optionaler Luftzug; visuelle Bewegung allein kein Muss. |
+| `s04.zipper.open` | sfx | S04 · Growzelt öffnen, 6-Frame-Sequenz | P0-MVP | QA vorhanden | tent_zipper_open_short/long_oneshot_QA.ogg; ein Ereignis über Sequenz, nicht sechs. |
+| `s04.zipper.close` | sfx | S04 · Growzelt schließen | P0-MVP | QA vorhanden | tent_zipper_close_short/long_oneshot_QA.ogg; zwei Längen. |
+| `s04.tent.fan.loop` | loop | S04 · Umluft-Luftstrom im Zelt | P0-MVP | fehlt | Ventilator-/Luftstromloop, getrennt vom einmaligen Fan-Schalter. |
+| `s04.tent.drip` | loop | S04 · Kondenswasser tropft / Drain-Pfütze | P1-Polish | CC0-Rohkandidat vorhanden | props-drip.wav als Rohkandidat; nur bei sichtbarem Tropfenereignis, QA fehlt. |
+| `s04.tent.switch` | sfx | S04 · Lichtschalter / Lampen an-aus | P0-MVP | fehlt | Kurzer mechanischer Klick bei sichtbarer Bedienung; Licht-Overlays selbst stumm. |
+| `s04.seed.plant` | sfx | S04 · Saat pflanzen | P0-MVP | QA vorhanden | plant_seed_oneshot_QA.ogg. |
+| `s04.water` | sfx | S04 · Gießen | P0-MVP | QA vorhanden | water_splash_oneshot_QA.ogg. |
+| `s04.feed` | sfx | S04 · Düngen / Dosieren | P0-MVP | fehlt | Generisches ui.confirm deckt Erfolg; Dosier-/Flaschen-Foley als eigener sichtbarer Vorgang. |
+| `s04.harvest` | sfx | S04 · Ernte auslösen/Schere/Pflanzenkontakt | P1-Polish | fehlt | Ernteschere/Pflanzenschnitt nur bei tatsächlicher Animation; Harvest-UI hat eigenen Confirm. |
+| `s04.fan.switch` | sfx | S04 · Lüftergeschwindigkeit ändern | P0-MVP | QA vorhanden | fan_switch_oneshot_QA.ogg; für Zuluft/Exhaust nur wiederverwenden wenn Bedienart passt. |
+| `s04.equipment.loop` | loop | S04 · Zuluft/Abluft, Umluft, DWC-/Pumpe, Luftbefeuchter | P0-MVP | fehlt | Pro realem aktivem Gerät Loop; gemeinsame Ventilatorfamilie mit getrennten Mix-Varianten. |
+| `s04.tent.klappe` | sfx | S04 · Zuluftklappe/Kabel/Seilzug/SCROG-Netz bedienen | P1-Polish | fehlt | Je physischer Interaktion passendes Mechanik-/Stoff-Foley, nicht für statische States. |
+| `s04.curing.jar` | sfx | S04 · Curing-Glas öffnen/schließen/lüften | P1-Polish | CC0-Rohkandidat vorhanden | foley-glass-touch.wav als Rohkandidat; Deckel-/Glaspassung prüfen. |
+| `s04.curing.workflow` | ui | S04/HarvestScreen · Curing starten/abschließen, Ernte einlagern | P0-MVP | QA vorhanden | ui.confirm für Erfolg, ui.error für Ablehnung; bekannte Runtime-Integrationslücke separat. |
+| `s04.disposal` | ui | S04/HarvestScreen · Überschuss/verdorbene Ernte entsorgen | P0-MVP | QA vorhanden | ui.confirm / ui.error; kein neuer One-shot erforderlich. |
+| `s05.ambience.day` | ambience | S05 · Wohnstraße Tag/Abend/Nacht | P0-MVP | fehlt | Straßenbett mit entfernter Stadt, Vögeln und Nachbarschaft. |
+| `s05.ambience.weather` | ambience | S05 · Regen/Schnee und nasse Fahrbahn | P0-MVP | fehlt | Regen-/Schneebett nach aktivem Wetterzustand; Regen-Overlay ist nicht selbst der Ton. |
+| `s05.traffic.car` | sfx | S05 · Kombi fährt vorbei | P0-MVP | fehlt | Shared Auto-Pass-by; Fahrzeugloop nur bei aktiver Fahrt. |
+| `s05.bike` | sfx | S05 · Radfahrerin fährt vorbei | P0-MVP | fehlt | Freilauf/Rollen/Tretbewegung als kurzer Pass-by. |
+| `s05.jogger` | sfx | S05 · Jogger läuft | P0-MVP | fehlt | Lauf-Footsteps, materialabhängig. |
+| `s05.stroller` | sfx | S05 · Person schiebt Kinderwagen | P1-Polish | fehlt | Schritte + leises Kinderwagenrollen. |
+| `s05.pigeon` | sfx | S05 · Taube pickt/gurrt/fliegt auf | P1-Polish | fehlt | Picken/Gurren/Flügelschlag als gemeinsame Taubenfamilie. |
+| `s05.bin` | sfx | S05 · Metall-Mülleimer klappt (COMEDY_TRASH_BIN_CLANG) | P0-MVP | fehlt | Metallklang, klar synchron zum Deckel-Frame. |
+| `s05.dog` | sfx | S05 · Hund erschrickt/bellt (COMEDY_DOG_BARK_STARTLE) | P0-MVP | fehlt | Bellen synchron zum Startle-Event. |
+| `s05.ball.glass` | sfx | S05 · COMEDY_BALL_WINDOW: Fußballaufprall und Fensterbruch | P1-Polish | fehlt | Zwei getrennte Transienten; nur bei tatsächlichem Event. |
+| `s05.weather.footing` | loop | S05 · Regenpfütze/Blätter und Wetterbett | P1-Polish | fehlt | Boden-/Wetterloop nur bei aktiver Szene und Zustand. |
+| `s06.ambience.day` | ambience | S06 · Einkaufsstraße Tag/Abend/Nacht | P0-MVP | fehlt | Café-/Shop-/Straßenmix, Perspektive und Tageszeit. |
+| `s06.ambience.weather` | ambience | S06 · Regen/Schnee, Straße und Zebrastreifen | P0-MVP | fehlt | Wettervarianten inkl. Spritz-/Reifenbett. |
+| `s06.bus` | sfx | S06 · Elektrobus fährt vorbei / hält sichtbar | P0-MVP | fehlt | Busmotor/Reifen-Pass-by; Brems-/Türsignal nur bei Halt. |
+| `s06.bike` | sfx | S06 · Fahrradkurier fährt vorbei | P0-MVP | fehlt | Freilauf/Rollen/Tretbewegung. |
+| `s06.pedestrians` | sfx | S06 · Passanten gehen, Shopper mit Papiertüten | P0-MVP | fehlt | Schritte + Tütenrascheln bei Bewegung/Übergabe. |
+| `s06.slip` | sfx | S06 · COMEDY_SLIP_RECOVER: Ausrutschen und Recover | P0-MVP | fehlt | Schuh-Rutsch, Stolpern, Recover-Foley synchron über 4 Frames. |
+| `s06.bag.spill` | sfx | S06 · COMEDY_BAG_SPILL: Tüte, Obst, Kaffee, Backwaren fallen | P0-MVP | CC0-Rohkandidat vorhanden | foley-paper-slide/touch.wav + props-splash.wav; Obst/Becher-Aufprall separat noch zu prüfen. |
+| `s06.rollgate` | sfx | S06 · Growshop-Nachtrollgitter öffnet/schließt | P1-Polish | fehlt | Metall-/Motor-Mechanik nur bei echter Bedienanimation. |
+| `s06.traffic.signal` | ui | S06 · Fußgängerampel ROT/GRÜN bei interaktiver Querung | P1-Polish | fehlt | Akustisches Signal nur wenn Querung Gameplay-Interaktion ist; reine Ampel-State stumm. |
+| `s06.shop.door` | sfx | S06 · Café-/Growshop-Tür öffnet/schließt | P1-Polish | CC0-Rohkandidat vorhanden | props-doorbell.wav / props-shop-bell.wav prüfen; Mechanik separat. |
+| `s07.ambience.balcony` | ambience | S07 · Balkon: Außenraum Tag/Abend/Nacht, Nachbarschaft | P0-MVP | fehlt | Szenenordner enthält nur .gitkeep; Bedarf als Szenenvertrag, Details nach Asset-Lieferung. |
+| `s07.weather` | ambience | S07 · Balkon: Regen/Wind/Vögel nach Wetterzustand | P1-Polish | fehlt | Kein Manifest/Sequenzbestand aktuell; keine stillschweigende Auslassung. |
+| `s07.plants` | loop | S07 · Balkonpflanzen bewegen sich bei Wind | P1-Polish | fehlt | Loop falls Pflanzen-/Windanimationen im Szenenaufbau aktiviert werden. |
+| `s07.interactions` | sfx | S07 · Balkon-Tür, Pflanzenpflege, Gießkanne/Equipment | P1-Polish | fehlt | Tür-/Gieß-/Geräte-Foley bei konkreten Spieleraktionen; Szenenassets/Hotspots fehlen derzeit. |
+| `s08.ambience.day` | ambience | S08 · Stadtpark Tag: Vögel, Wind, Blätter, entfernte Stadt | P0-MVP | fehlt | Park-Ambience-Loop mit Tagvariante. |
+| `s08.ambience.night` | ambience | S08 · Stadtpark Abend/Nacht: Grillen, Nachtvögel, Wind | P0-MVP | fehlt | Eigene Nachtvariante; nicht Tagloop unverändert wiederholen. |
+| `s08.leaves` | loop | S08 · Blätter/Motten und Hangout-Props bewegen sich | P1-Polish | fehlt | Blätterrascheln; Props nur wenn akustisch plausibel bewegt. |
+| `s08.buddy.foley` | sfx | S08 · Alex/Marco/Sam gehen, laufen, ducken, übergeben Gegenstand | P0-MVP | fehlt | Schritte auf Kies/Gras nach Material; Stoff-/Handover-Foley shared. |
+| `s08.patrol.foley` | sfx | S08 · Polizei geht/prüft, Uniform/Ausrüstung | P1-Polish | fehlt | Schritte, Stoff, Funk/Ausrüstung nur bei sichtbarer Bedienung. |
+| `s08.flashlight` | sfx | S08 · Nachtstreife schaltet Taschenlampe | P1-Polish | fehlt | Klick beim Ein-/Ausschalten; Lichtkegel selbst stumm. |
+| `s08.animals` | sfx | S08 · Eichhörnchen/Vogel/Tauben/Hund in Parksequenzen | P1-Polish | fehlt | Picken, Flügelschlag, Rufe, Pfoten; Shared Nature-/Animal-Familien. |
+| `s08.stealth` | ui | S08 · Stealth-/Risiko-Status wechselt Verdacht/Alarm | P0-MVP | fehlt | Kurze Status-Cues nur bei Stufenwechsel; kein Ton pro Icon/Frame. |
+| `s08.handover` | sfx | S08 · Buddy-Übergabe-Props: Papier/Gegenstand/Münze | P0-MVP | fehlt | Konkretes Material nach tatsächlichem Handover-Item; kein One-shot pro Prop-Sprite. |
+| `s08.voice` | music | S08 · Buddy-/Zeugen-/Polizei-Dialoge | P1-Polish | fehlt | Voice/TTS-/Dialogbestand; getrennt von Foley. |
+| `s09.ambience.warehouse` | ambience | S09 · Job-Lager: Hall, Lüftung, Lagergrundton | P0-MVP | fehlt | Szenenordner aktuell nur .gitkeep; Bedarf aus Job-/Schicht-Interaktion. |
+| `s09.equipment.loop` | loop | S09 · Lagerlüftung/Transport-/Arbeitsgeräte sofern vorhanden | P1-Polish | fehlt | Keine Asset-Belege vorhanden; zu konkretisieren, aber Bedarf explizit erfasst. |
+| `s09.job.start` | ui | S09 · Schicht starten/fortsetzen (job.start_shift) | P0-MVP | QA vorhanden | ui.confirm; Audio-Event im Gameplay-Interaktionsvertrag. |
+| `s09.job.work` | sfx | S09 · Arbeitsaktion/Tool-use während Schicht | P1-Polish | fehlt | use_tool-Animation belegt; konkrete Werkzeug-/Objekt-Foley nach Szenenasset. |
+| `s09.job.complete` | ui | S09 · Schichtende/Ergebnis/Auszahlung | P1-Polish | fehlt | Nur wenn eigener aktiver Eventpfad; Erfolgs-/Fehlerfeedback wiederverwenden. |
+| `s10.ambience.disposal` | ambience | S10 · Entsorgungsbereich: Außen-/Innenraum, Lüftung/Behälter | P0-MVP | fehlt | Szenenordner aktuell nur .gitkeep; Bedarf aus Entsorgungs-Gameplay. |
+| `s10.disposal.container` | sfx | S10 · Behälter/Deckel/Material wird entsorgt | P0-MVP | fehlt | Physisches Einwerfen/Deckel nur wenn im Spiel sichtbar; nicht aus UI-Aktion ableiten. |
+| `s10.disposal.action` | ui | S10 · Überschuss entsorgen (inventory.dispose_surplus) | P0-MVP | QA vorhanden | ui.confirm; Audio-Event im Gameplay-Interaktionsvertrag. |
+| `s10.disposal.harvest` | ui | S10/HarvestScreen · verdorbene Ernte entsorgen | P0-MVP | QA vorhanden | ui.confirm / ui.error; derzeitige Integrationslücke nutzt vorhandene Cues. |
+| `city.ambience.day` | ambience | City-Map · Stadtgrundbett tagsüber: Verkehr, Fußgänger, Stadtleben | P0-MVP | fehlt | Großflächiger, perspektivisch gedämpfter Stadtloop. |
+| `city.ambience.night` | ambience | City-Map · Nacht: reduzierter Verkehr, entfernte Stadt, Nachtvögel | P0-MVP | fehlt | Eigene Nachtvariante, passend zum LOD/Zoom. |
+| `city.ambience.weather` | ambience | City-Map · Regen/Nacht-FX und Wetterzustand | P1-Polish | fehlt | Manifest enthält l4_fx_rain/l4_fx_night; Regen-/Windbett je Zustand. |
+| `city.traffic` | loop | City-Map · l2_traffic/l2_special_vehicles, Passanten-/Rad-Loops | P0-MVP | fehlt | city_pedestrians_walk, city_cyclist_ride plus Fahrzeugbewegung; gedämpfter Kartenmix. |
+| `city.fountain` | loop | City-Map · city_fountain_loop (6 Frames) | P1-Polish | fehlt | Wasserplätschern, räumlich klein und optional nach Nähe/Zoom. |
+| `city.rooftop.steam` | loop | City-Map · city_rooftop_steam (6 Frames) | P1-Polish | fehlt | Leiser Abluft-/Dampf-Loop nur wenn Quelle als Gerät/Entlüftung sichtbar ist. |
+| `city.map.navigation` | ui | City-Map · Pin/POI auswählen, Reise/Ort öffnen, gesperrte Ziele | P0-MVP | fehlt | Select/Confirm/Locked-Feedback; UI global wiederverwendbar, kein Karten-Ambience-Click pro Pin. |
+| `global.ui.button` | ui | Global · Button/Primary Action/Confirm/Cancel | P0-MVP | QA vorhanden | ui.confirm_oneshot_QA.ogg als Bestätigung; dedizierter Click optional nur wenn UX unterscheidet. |
+| `global.ui.error` | ui | Global · Fehler/gesperrt/abgelehnte Aktion | P0-MVP | QA vorhanden | ui.error_oneshot_QA.ogg. |
+| `global.ui.panel` | ui | Global · Tab/Sheet/Dialog öffnen und schließen | P0-MVP | fehlt | Kurze, dezente Open/Close-Familie; kein Sound pro Slider/Scroll. |
+| `global.ui.tab` | ui | Global · Tab-/Navigation-Select | P1-Polish | fehlt | Leiser Select nur wenn bewusstes Feedback; nicht zusätzlich zu jedem Tap. |
+| `global.notification` | ui | Global · GrowLink-Handy-Ping/Benachrichtigung | P0-MVP | CC0-Rohkandidat vorhanden | digital-blip-clear.wav Rohkandidat; QA fehlt. |
+| `global.alarm.warning` | ui | Global · Warnung VPD/Schimmel/Trockenheit | P0-MVP | fehlt | Distinct warning cue; nur bei Warnschwellen-/Statuswechsel. |
+| `global.alarm.critical` | ui | Global · kritischer Alarm | P0-MVP | fehlt | Distinct critical cue, nicht als Dauerton bei jedem Simulations-Tick. |
+| `global.academy.pass` | ui | Global · Prüfung bestanden/nicht bestanden | P0-MVP | QA vorhanden | level_up_oneshot_QA.ogg für Level-up/Erfolg; ui.error für Ablehnung nur soweit semantisch passend. |
+| `global.progress.unlock` | ui | Global · Level-up/Freischaltung | P0-MVP | QA vorhanden | level_up_oneshot_QA.ogg; Freischaltung ggf. kurzer Zusatzton erst nach Hörprüfung. |
+| `global.wardrobe` | ui | Global · Kleiderschrank-/Charakter-Outfit-Wechsel | P1-Polish | fehlt | Kurzes Equip/cloth feedback; kein Sound je Vorschau-Frame. |
+| `global.camera.scan` | ui | Global · Foto/Scan/Bestätigung | P1-Polish | fehlt | Shutter/Scan-beep bei tatsächlichem Aufnahme-/Scan-Event. |
+| `global.music.menu` | music | Global · Hauptmenü / Academy-Start | P1-Polish | fehlt | Optionale kurze Theme-/Loop-Musik, separat regelbar. |
+| `global.music.radio` | music | S01 Shopradio / S03 Wohnzimmer-TV-Musik / S08 Park-Radio falls aktiviert | P2-Nice | fehlt | Optionale Musik-/Radio-Inhalte, Trackliste und Rechte separat; keine SFX-Zählung. |
+| `global.music.game` | music | Global · Gameplay-Grundmusik / City-Map | P2-Nice | fehlt | Optionale adaptive Musik, mute/volume settings berücksichtigen. |
+| `global.footstep.wood` | sfx | Global Material · Holz ausschließlich Growshop-Treppe | P0-MVP | QA vorhanden | 2 QA Takes footstep_wood_006/007; keine Holz-Fallbacks in S03/S04. |
+| `global.footstep.concrete` | sfx | Global Material · bestätigte harte Außenflächen S01/S05/S06 | P0-MVP | QA vorhanden | 2 QA Takes footstep_concrete_006/007; nur nach Materialnachweis. |
+| `global.footstep.laminate` | sfx | Global Material · bestätigte Innenräume S03/S04 | P1-Polish | fehlt | 2 Takes laut AUDIO_SPEC; Holz nicht als Ersatz. |
+| `global.footstep.gravel` | sfx | Global Material · S08 Stadtparkwege | P0-MVP | fehlt | 2 Takes laut AUDIO_SPEC; Kies erst nach bestätigtem Wegmaterial. |
+| `global.footstep.other` | sfx | S07/S09/S10 · Material-Footsteps nach tatsächlichem Bodenbeleg | P1-Polish | fehlt | Keine pauschalen Holz-/Beton-Fallbacks; Boden je Szene bestätigen. |
 
-## 2. Später / bedingt – 18 zusätzliche Cue-Familien, 25 Dateien
+## Bestand und Freigabestatus
 
-Diese Einträge stammen aus den sichtbaren Vorgängen der 76 Animationsgruppen. Sie werden erst P0, wenn Szene, Trigger und konkrete Wiedergabe im MVP aktiviert und bestätigt sind. Dateinamen aus dem 180er-Import sind lediglich Suchtreffer; ohne Anhören/technische Prüfung bleiben sie Rohkandidaten.
+- **14 QA-Dateien registriert:** 10 projekt-eigene Synthese-SFX und 4 Kenney-CC0-Footsteps. QA ist nur technischer Kandidatenstatus; **0 Nutzer-Hörfreigaben und 0 Runtime-Freigaben**.
+- **180 importierte WAV-Rohkandidaten** sind ungeprüft und nicht als erfüllter Bedarf zu zählen. Aus dem Bestand sind dateinamensbasierte Kandidaten für Papier, Stoff, Glas, Tropfen, Splash, Türgong und Digital-Ping bekannt; sie müssen einzeln angehört und lizenz-/technisch geprüft werden.
+- CC0-Dateien `props-doorbell.wav`, `props-shop-bell.wav`, `props-drip.wav`, `props-splash.wav`, `foley-paper-slide.wav`, `foley-paper-touch.wav`, `foley-fabric-slide.wav`, `foley-fabric-touch.wav`, `foley-glass-touch.wav`, `digital-blip-clear.wav` sind Rohkandidaten, keine geprüften Treffer. Fehlende passende Samples werden neu produziert/beschafft.
+- Keine QA-Datei ist als Nutzerfreigabe oder Runtime-Promotion zu interpretieren. Die frühere 14-Dateien-Aussage beschreibt nur den aktuellen SFX-QA-Bestand, niemals den vollständigen Spielbedarf.
 
-| soundId | Szene | Auslöser | Kategorie | Prio (P0/später) | Dauer | Varianten | Status (QA/Rohkandidat/fehlt) | Datei | Methode |
-|---|---|---|---|---|---:|---:|---|---|---|
-| `footstep.laminate` | S03/S04 Innenräume | Gehen auf nachgewiesenem Laminatboden | Foley / Schritt | später | 0,15–0,35 s | 2 | fehlt | — | Eigenproduktion nach Boden-/Triggernachweis; nicht Holz wiederverwenden |
-| `footstep.gravel` | S08 Stadtpark | Gehen auf Kiesweg nach S08-Aktivierung | Foley / Schritt | später | 0,15–0,35 s | 2 | fehlt | — | Eigenproduktion nach Szenenfreigabe; keine tonal benannten Rohdateien verwenden |
-| `door.security` | S01 Growshop | Sicherheits-/Eingangstür öffnet/schließt, Gong bei Eintritt | Foley / Tür | später | 0,4–1,5 s | 2 | Rohkandidat | `sounds/sfx-kit/everyday-props/props-doorbell.wav`; `props-shop-bell.wav` | Rohkandidat anhören; Mechanik separat synthetisieren, falls nicht enthalten |
-| `door.airlock` | S02 Seedshop | Schleusentür schließt/öffnet und verriegelt | Foley / Mechanik | später | 0,5–1,5 s | 1 | Rohkandidat | `sounds/sfx-kit/everyday-props/props-doorbell.wav` (nur falls mechanisch passend; sonst kein Match) | Kandidat nur Sicht-/Hörprüfung; ansonsten Eigenproduktion |
-| `door.roll_gate` | S06 Einkaufsstraße | Rollgitter/Tür in sichtbarer Öffnungsanimation | Foley / Mechanik | später | 0,8–2,0 s | 1 | fehlt | — | Eigenproduktion nach Triggernachweis |
-| `paper.handling` | S01/S06/S08 | Klemmbrett, Tütenbewegung, Buddy-Übergabe | Foley / Papier | später | 0,2–0,8 s | 2 | Rohkandidat | `sounds/sfx-kit/foley/foley-paper-slide.wav`; `foley-paper-touch.wav` | Kandidaten anhören; eine gemeinsame Familie, keine Sequenz-Dubletten |
-| `fabric.rustle` | S08 Stadtpark | Buddy-/Polizei-/Passantenbewegung mit sichtbarem Kleidungsrascheln | Foley / Stoff | später | 0,2–0,7 s | 1 | Rohkandidat | `sounds/sfx-kit/foley/foley-fabric-slide.wav`; `foley-fabric-touch.wav` | Kandidat anhören; nur bei klar hörbarem Bedarf |
-| `glass.handling` | S03/S06 | Glas/Tasse abstellen oder Becherkontakt; nicht TV-Programmton | Foley / Glas | später | 0,2–0,8 s | 1 | Rohkandidat | `sounds/sfx-kit/foley/foley-glass-touch.wav` | Kandidat anhören; nicht mit Glasbruch verwechseln |
-| `water.drip` | S02/S04 | Sichtbares Kondenswasser-/Tropfereignis | Foley / Wasser | später | 0,2–1,4 s | 1 | Rohkandidat | `sounds/sfx-kit/everyday-props/props-drip.wav` | Kandidat anhören; nur wenn die Animation tatsächlich aktiv ist |
-| `water.splash.small` | S03/S04/S06 | Roboter gießt / sichtbarer Flüssigkeits- oder Spill-Aufprall | Foley / Wasser | später | 0,3–0,8 s | 1 | Rohkandidat | `sounds/sfx-kit/everyday-props/props-splash.wav` | Gegen vorhandenes `plant.water` abgleichen; kein zweites Sample bei gleichem Vorgang |
-| `pedestrian.slip` | S06 Einkaufsstraße | Passant rutscht aus und fängt sich sichtbar | Foley / Schuh-Rutsch/Recover | später | 0,3–1,0 s | 1 | fehlt | — | Eigenproduktion oder gezielte lizenzgeprüfte Quelle nach Animationsprüfung |
-| `phone.notification` | S03 Wohnzimmer | Sichtbare Handy-/Tablet-Benachrichtigung | UI / Notification | später | 0,1–0,5 s | 1 | Rohkandidat | `sounds/sfx-kit/digital/digital-blip-clear.wav` | Kandidat anhören; Vibration separat nur bei sichtbarem Vibrationsereignis |
-| `tv.boot` | S03 Wohnzimmer | TV startet | Foley / Elektronik | später | 0,3–1,2 s | 1 | fehlt | — | Eigenproduktion; TV-Programmton bleibt separater Medienbestand |
-| `alarm.clock` | S04 Schlafzimmer | Retro-Wecker klingelt | Foley / Gerät | später | 1–3 s | 1 | fehlt | — | Eigenproduktion oder gezielter Rohquellenfund nach Sichtprüfung |
-| `bin.lid` | S05 Wohnstraße | Metall-Mülleimerdeckel klappt | Foley / Metall | später | 0,3–0,9 s | 1 | fehlt | — | Eigenproduktion; mit Hundebellen als getrennte Ereignisse |
-| `animal.dog.bark` | S01/S05/S08 | Hund bellt bei sichtbarer Reaktion | Tier / One-shot | später | 0,2–0,8 s | 2 | fehlt | — | Eigenproduktion oder gezielte lizenzgeprüfte Quelle |
-| `animal.pigeon` | S05 Wohnstraße | Taube pickt/gurrt/Flügelschlag | Tier / One-shot | später | 0,2–1,0 s | 2 | fehlt | — | Eine geteilte Taubenfamilie; keine Datei pro Animationsgruppe |
-| `vehicle.passby` | S01/S03/S05/S06 | Auto/Transporter/Bus/Roller/Fahrrad/Skateboard zieht vorbei | Verkehr / One-shot | später | 1–4 s | 3 (leicht, schwer, rollend) | fehlt | — | Gemeinsame, kuratierte Pass-by-Familien; konkrete Varianten erst nach Szenenmix festlegen |
+## Stückzahl-Zusammenfassung
 
-**Soll-Zählung später:** 18 Familien / 25 Dateien (Laminat 2, Kies 2, Tür/Sicherheitsgong 2, Schleuse 1, Rollgitter 1, Papier 2, Stoff 1, Glas 1, Tropfen 1, kleiner Splash 1, Rutsch/Recover 1, Notification 1, TV-Start 1, Wecker 1, Mülleimer 1, Hund 2, Taube 2, Verkehr 3). Davon sind 8 Cue-Familien mit 10 plausiblen Rohkandidaten-Dateien aus dem Importbestand ausdrücklich **nicht QA** und reduzieren den fehlenden/zu produzierenden Bedarf erst nach Hör- und Lizenzprüfung.
+**Cue-/Bedarfszeilen:** 133 gesamt.
 
-## 3. Abgleich der 180 WAV-Rohkandidaten
+| Kennzahl | Anzahl |
+|---|---:|
+| P0-MVP | 77 |
+| P1-Polish | 51 |
+| P2-Nice | 5 |
+| QA vorhanden | 20 |
+| CC0-Rohkandidat vorhanden (ungeprüft) | 10 |
+| Fehlt / muss beschafft oder erzeugt werden | 103 |
+| Nutzer-Hörfreigaben | 0 |
+| Runtime-Freigaben | 0 |
 
-- Import 1: 180 WAV-Dateien aus `Robj1925/free-sfx-library`, dokumentiert unter `game_assets/audio/sfx/source_candidates/free-sfx-library/`; Status bleibt **Rohkandidat / ungeprüft**.
-- Für die obigen späteren Familien sind folgende dateinamensbasierte Suchtreffer plausibel: `props-doorbell.wav`, `props-shop-bell.wav`, `props-drip.wav`, `props-splash.wav`, `foley-paper-slide.wav`, `foley-paper-touch.wav`, `foley-fabric-slide.wav`, `foley-fabric-touch.wav`, `foley-glass-touch.wav`, `digital-blip-clear.wav`. Sie bleiben Rohkandidaten; Dateiname/Katalogmetadaten beweisen weder klangliche Eignung noch eine Freigabe.
-- Kein bestätigter zusätzlicher Fußschritt-Treffer. Die fünf `tone-step-*.wav`-Dateien sind tonal, keine Foley-Footsteps. Keine weiteren Schritte importieren.
-- Import 2 (PlinkFX-Auswahl): fehlgeschlagen, **0 Dateien übernommen**; Auswahlregex fand keine passenden Katalogeinträge. Kein zusätzlicher Kandidat.
-- Keine WAV-Datei wurde konvertiert, kopiert, bearbeitet oder in QA/Runtime promotet. Keine weiteren Downloads oder Produktion in AUDIO-02-A01.
+**Interpretation:** Die Matrix zählt Anforderungen/Cue-Familien, nicht fertige Dateien. Eine Tabellenzeile mit QA-Bestand kann mehrere Varianten/Takes benötigen; eine CC0-Zeile bleibt bis zur Hör-/Lizenzprüfung fehlend im Sinne eines freigegebenen Assets. Die 14 vorhandenen QA-Dateien sind gegen die Matrix zuzuordnen; alle anderen fehlenden Einträge erfordern Produktion/Beschaffung oder bewusste spätere Priorisierung. Die konkrete Dateistückzahl wird pro Cue-Familie, Variante, Loop-Stem und Medien-Track im Produktionsplan festgelegt.
 
-## 4. Abdeckung der 76 Animationsgruppen und Ausschlüsse
+## Technische, kreative und Integrationsregeln
 
-Die 76 Gruppen aus `AUDIO_SCENE_SEQUENCE_AUDIT.md` werden auf die oben definierten gemeinsamen Familien bzw. getrennte Medienbestände abgebildet:
-
-- **S01 Growshop (24):** Schritte, Verkehr/Pass-by, DWC-/Ventilator-/Befeuchter-Loops, Katze, Tür/Gong, Papier/Klemmbrett, Shopkeeper-Voice. Statische/Idle-Posen bleiben stumm.
-- **S02 Seedshop (3 + Zustandsbilder):** Tür-/Schleusenmechanik, geteilte Katzenfamilie und Ventilator-/Geräte-Loops.
-- **S03 Wohnzimmer (18):** Roboter-/Wisch-Loop (separater Loop-Bestand), Telefonbenachrichtigung, TV-Start, geteilte Verkehr-/Schritte, Glas-/Tee-Foley; TV-Inhalte, Voice und Programmton bleiben Medien/Voice.
-- **S04 Schlafzimmer/Growzelt (3 + Sequenzen):** bestehende Zipper-, Saat-, Wasser- und Fan-Cues; Tropfen-/Geräte-Loops; Wecker nur beim tatsächlichen Klingeln. Sechs Zipper-Frames sind ein Ereignis, keine sechs Dateien.
-- **S05 Wohnstraße (6):** Mülleimerdeckel, Hund, Taube, geteilte Schritte und Verkehr; Wetter-Overlays nur bei aktivem Wetterzustand.
-- **S06 Einkaufsstraße (5):** Papier/Spill, Rutsch-/Recover nur bei aktiver Animation, Bus-/Fahrrad-Pass-by und Rollgitter nur bei echter Bedienung.
-- **S08 Stadtpark (17):** Kies-Schritte, Buddy-/Polizei-Stoff-Foley, Übergabe/Papier, Hund/Tiere, Park-Loops und Stealth-Statuswechsel erst bei aktivierter Mechanik.
-
-**Nicht in den 39 SFX-Dateien enthalten:** Ambience- und Geräte-Dauerloops (Park Tag/Nacht, Vögel/Wind/Grillen, DWC, Ventilatoren, Luftbefeuchter, Diffuser, Kamin, Saugroboter), TV-Programm-/Sport-/Musik-/Wetterton, Dialog/TTS, Musik/Radio sowie UI-Idle-/Hover-/Slider-/Tab-Sounds. Das Audit führt diese Vorgänge, AUDIO-02-Scope und AUDIO_SPEC führen sie jedoch in getrennten Medien-/Loop-Beständen. Keine statische Grafik, Licht-Overlay, Statusanzeige, Idle-Pose oder passive Simulation erhält automatisch einen Sound.
-
-## 5. Verbindliche Qualitäts- und Freigaberegeln
-
-- Kuratierte One-Shots: mono, 44,1 kHz, OGG/Vorbis; deterministische WAV-Quelle, SHA-256 und Lizenz/Quelle je Datei dokumentieren.
-- Pegel nach Stille-Trim: RMS-Ziel −22 dBFS; Gain maximal +18 dB; Peak-Obergrenze −3 dBFS. Processor-Version in Hash-/QA-Ledger dokumentieren.
-- Zielnamen: `<sound_id>_<variant>_QA.ogg`, lowercase `snake_case`; keine Zufallsnummern aus Upstream-Dateinamen übernehmen.
-- Rohkandidat ≠ QA ≠ Nutzer-Hörfreigabe ≠ Runtime-Freigabe. Der vorhandene 14er Review-Mix ist eine Hörhilfe, keine Freigabe.
-- Zuerst Matrix durch Nutzer bestätigen. Danach pro freigegebener Familie einen repräsentativen Kandidaten erzeugen/prüfen, Hörvergleich abwarten, erst danach Varianten produzieren. Keine _OK-Promotion ohne ausdrückliche Nutzer-Hörfreigabe.
-- Bekannter offener technischer Befund: `process_audio.py` misst den RMS vor `silenceremove`; vor einer neuen QA-Batch-Erzeugung muss diese Reihenfolge separat mit Regressionstest korrigiert werden.
-
-## 6. Offene Nutzerentscheidungen
-
-1. **Priorität:** Sind die 18 späteren Familien zunächst vollständig aus dem MVP ausgeschlossen, oder sollen einzelne davon (z. B. Türgong, Hund/Taube, Verkehr) für den ersten spielbaren Szenenstand vorgezogen werden?
-2. **Footsteps:** Ist der tatsächliche Growshop-Treppenboden Holz und welche S01/S05/S06-Flächen sind nachweislich Beton? Laminat/Kies erst nach Materialbestätigung.
-3. **Rohkandidaten:** Sollen die oben genannten CC0-Rohkandidaten nach einer Hörprüfung bevorzugt werden, oder bleibt Eigenproduktion der Standard?
-4. **Stil:** Soll Foley eher realistisch/natürlich oder bewusst leicht überzeichnet im Comic-Spielstil gemischt werden?
-
----
-
-**Abgrenzung:** Diese Datei erledigt AUDIO-02-A01 (Bedarfs-Matrix) ausschließlich dokumentarisch. Keine Produktion, kein Download, keine Runtime-Änderung und keine Nutzer-Hörfreigabe. AUDIO-02-A02/A03 bleiben gesperrt bis zur Matrixentscheidung.
+1. **Keine künstlichen Scope-Ausschlüsse:** Ambience, Geräte-Loops, Animationen, Interaktionen, Voice-/TV-/Musikmedien, City-Map, S07/S09/S10 und allgemeine UI-Sounds bleiben Bestandteil dieser Matrix. Nicht belegte Assets werden ausdrücklich als offene Szenenbasis gekennzeichnet.
+2. **Trigger statt Dauerbeschallung:** One-shots synchron zum tatsächlichen Animations-/Gameplay-Event; Loops nur solange das zugehörige Gerät/Objekt aktiv ist; Ambience je Szene, Tageszeit und Wetter mit Crossfade.
+3. **Gemeinsame Familien statt Duplikate:** Ventilatoren, Schritte, Verkehr, Tiere, Papier, Türmechanik und UI-Feedback szenenübergreifend wiederverwenden; Varianten nur bei hörbarem Material-/Perspektiv-/Geräteunterschied.
+4. **Footsteps:** Holz ausschließlich Growshop-Treppe; Beton nur belegte Außenflächen; Laminat nur belegte Innenräume; Kies für belegte Parkwege. Niemals pauschale Fallback-Zuordnung.
+5. **UI:** Bestätigen/Fehler/Gesperrt, Tabs/Sheets/Dialoge, Benachrichtigung, Warnung/kritischer Alarm, Prüfung/Level-up/Freischaltung, Outfit, Foto/Scan abdecken. Slider, Scroll, Idle-Icons und rein passive Simulation bleiben ohne Einzelton.
+6. **TV/Radio/Musik:** Als `music`-Einträge in derselben Gesamtmatrix erfasst, aber eigene Track-/Voice-/Rechte-/Lautstärkeplanung. Shopradio, Wohnzimmer-TV und optionale Hauptmenü-/Gameplay-Musik sind sichtbar und priorisiert.
+7. **Bestandsstatus:** QA ≠ Nutzer-Hörfreigabe ≠ Runtime-Freigabe; CC0-Rohkandidat ≠ QA. Keine Promotion ohne explizite Hörfreigabe.
+8. **Keine Audio-Dateien oder Runtime-Code geändert:** Dieser Task aktualisiert ausschließlich die dokumentarische Bedarfsmatrix sowie seinen Status in `TASKS.md`.

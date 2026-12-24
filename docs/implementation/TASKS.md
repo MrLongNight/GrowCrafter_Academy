@@ -71,25 +71,11 @@
 ---
 
 ## P0 · AUDIO — Komplette Audio-Bedarfsmatrix neu aufsetzen (alle Szenen, Animationen, Ambience, Interaktionen, UI)
-- **Status:** `OPEN`
+- **Status:** `DONE`
 - **Scope:** `docs/assets/AUDIO_NEEDS_MATRIX.md` (alleinige, vollständige Quelle — darf komplett neu strukturiert werden).
-- **Problem:** Die aktuelle `AUDIO_NEEDS_MATRIX.md` ist unbrauchbar, weil sie sich künstlich auf 14 One-Shots beschränkt und fast alles Wichtige (Ambience, Geräte-Loops, Szenen-Animationen, Shop/Kasse, Pflege-Foley, Türen/Alarme, allgemeine UI-Sounds) mit „nicht im Scope“ rausgestrichen hat.
-- **Verbindliche Aufgabe (KEINE künstlichen Ausschlüsse mehr!):**
-  1. **Jede Szene (`S01` bis `S10` + City-Map) einzeln durchgehen** — gegen echte Dateien in `game_assets/scenes/S01..S10/` (`*_manifest.json`, `*_summary.md`, `l2_dynamic/**`) sowie `docs/gameplay/INTERACTION_MATRIX.md` und für jede Szene in einer klaren Tabelle auflisten:
-     - **Szenen-Hintergrund / Ambience-Loops** (Tag/Nacht/Wetter, z. B. Laden-Raumton, Straße/Verkehr/Regen, Park/Vögel/Wind/Grillen, Wohnung, Lager, Entsorgung).
-     - **Geräte- & Objekt-Loops** (z. B. Lüfter, Abluft, DWC-Blasen, Luftbefeuchter, Diffuser, Saugroboter, Kamin, TV).
-     - **Animations-Sounds** (alle sichtbaren/bewegten Loops & Events: Katze, Hund, Tauben, Autos/Bus/Fahrrad, Türen/Schleuse, Rollgitter, Shopkeeper, Kunden, Rutschen/Fallen usw.).
-     - **Interaktions- & Gameplay-Sounds** (alles, was der Spieler auslöst: Shop-Kauf/Kasse/Münzen, Saatgut-Tüte, Gießen, Düngen, Ernteschere, Curing-Glas, Lichtschalter, Zelt-Reißverschluss, Schritte je echtem Bodenmaterial inkl. Holz/Laminat/Beton/Kies, Job-Schicht, Entsorgung, Türen/Ladenglocke).
-  2. **Allgemeine / Globale Sounds (szenenübergreifend):**
-     - **UI & Feedback:** Button-Klick, Bestätigen, Fehler/Gesperrt, Tab/Sheet öffnen/schließen, Benachrichtigung/GrowLink-Handy-Ping, Warn-/Kritisch-Alarm (VPD/Schimmel/Trockenheit), Prüfung bestanden/nicht bestanden, Level-Up/Freischaltung, Kleiderschrank-Wechsel, Foto/Scan.
-     - **Musik / Radio:** Kurzer eigener Abschnitt (wo sinnvoll, z. B. Hauptmenü, Shop-Radio, Wohnzimmer — als Option klar markiert).
-  3. **Pro Sound-Eintrag genau 6 kompakte Spalten (kein Roman!):**
-     `sound_id` | `Typ` (`sfx` / `loop` / `ambience` / `ui` / `music`) | `Szene / Auslöser` | `Prio` (`P0-MVP` / `P1-Polish` / `P2-Nice`) | `Bestand` (`QA vorhanden` / `CC0-Rohkandidat vorhanden` / `fehlt`) | `Quelle/Notiz`.
-  4. Am Ende eine **kompakte Stückzahl-Zusammenfassung** (wie viele `P0-MVP` vs. `P1` vs. `P2`, wie viele schon als QA/CC0 da sind und wie viele wirklich noch beschafft/erzeugt werden müssen).
-  5. **Wichtige Prozess-Regel (verbindlich in `AUDIO_NEEDS_MATRIX.md` festhalten):**
-     - **QA-Hörfreigaben sind KEINE Blocker!** Kein Agent sperrt Folge-Tasks wegen fehlender Nutzer-Hörfreigabe — der Nutzer entscheidet selbst, wann er probehört.
-     - **Gebündeltes Probehören statt Einzeldateien:** Fürs Probehören werden Sounds immer als **eine Sammel-Aufnahme pro Szene (bzw. pro Kategorie wie UI)** zusammengeschnitten (inkl. kurzer Tracklist/Zeitmarken) — niemals zig Mini-Dateien einzeln.
-- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+- **Problem:** Die bisherige Matrix war künstlich auf 14 One-Shots beschränkt und schloss Ambience, Geräte-Loops, Szenen-Animationen, Interaktionen und allgemeine UI-Sounds aus.
+- **Verbindliche Aufgabe:** Vollständige Erfassung S01–S10 + City-Map und globale UI-/Musikbedarfe; pro Eintrag exakt sechs Spalten gemäß Aufgabenvertrag.
+- **Ergebnis:** Vollständige 133 Cue-Zeilen für alle 11 Szenenbereiche plus globale Sounds. Verteilung: 77 P0, 51 P1, 5 P2. In 20 Tabellenzeilen sind vorhandene QA-Dateien zugeordnet (14 eindeutige QA-Dateien); 10 Zeilen verweisen auf bekannte ungeprüfte CC0-Rohkandidaten (10 Dateien); 103 Cue-Zeilen haben keinen QA-/Rohkandidaten-Match. Ambience, Geräte-/Objekt-Loops, Animationen, Interaktionen, Footsteps, TV/Radio/Musik und UI sind aufgenommen. Keine Audio-/Runtime-Dateien geändert.
 
 ---
 
