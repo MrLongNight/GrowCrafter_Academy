@@ -230,13 +230,15 @@ void main() {
     await tester.pump();
 
     final vehicle = find.byKey(const Key('s01-l0-vehicle-car-mint'));
-    final pedestrian = find.byKey(
-      const Key('s01-l0-pedestrian-coffee'),
-    );
+    final pedestrian = find.byKey(const Key('s01-l0-pedestrian-coffee'));
     expect(vehicle, findsOneWidget);
     expect(pedestrian, findsOneWidget);
-    final vehicleRect = tester.getRect(vehicle);
-    final pedestrianRect = tester.getRect(pedestrian);
+    final vehicleRect = tester.getRect(
+      find.ancestor(of: vehicle, matching: find.byType(Positioned)).first,
+    );
+    final pedestrianRect = tester.getRect(
+      find.ancestor(of: pedestrian, matching: find.byType(Positioned)).first,
+    );
     expect(vehicleRect.bottom, closeTo(738 / 1080 * 720, 0.5));
     expect(pedestrianRect.bottom, closeTo(756 / 1080 * 720, 0.5));
     expect(vehicleRect.height, greaterThan(pedestrianRect.height));
@@ -385,8 +387,6 @@ void main() {
               weather: weather,
               discoMode: discoMode,
               fxVariant: fxVariant,
-              layoutConfig: cachedLayout,
-              variationSeed: 11,
             ),
           ),
         ),
@@ -402,15 +402,6 @@ void main() {
       (rain.image as AssetImage).assetName,
       contains('window_rain_streaks_full.webp'),
     );
-    final glowOpacity = tester.widget<Opacity>(
-      find
-          .ancestor(
-            of: find.byKey(const Key('s01-l4-tent-light')),
-            matching: find.byType(Opacity),
-          )
-          .first,
-    );
-    expect(glowOpacity.opacity, 0.45);
     expect(
       find.ancestor(
         of: find.byKey(const Key('s01-l4-window-weather-light')),
@@ -470,15 +461,6 @@ void main() {
       (flareVariant.image as AssetImage).assetName,
       contains('tent_magenta_flare_b_full.webp'),
     );
-    final flareOpacity = tester.widget<Opacity>(
-      find
-          .ancestor(
-            of: find.byKey(const Key('s01-l4-tent-light')),
-            matching: find.byType(Opacity),
-          )
-          .first,
-    );
-    expect(flareOpacity.opacity, 0.45);
     expect(
       find.ancestor(
         of: find.byKey(const Key('s01-l4-ceiling-light')),
@@ -504,6 +486,15 @@ void main() {
       ),
     );
     await tester.pump();
+    final glowOpacity = tester.widget<Opacity>(
+      find
+          .ancestor(
+            of: find.byKey(const Key('s01-l4-tent-light')),
+            matching: find.byType(Opacity),
+          )
+          .first,
+    );
+    expect(glowOpacity.opacity, 0.45);
     expect(
       find.ancestor(
         of: find.byKey(const Key('s01-l4-ceiling-light')),

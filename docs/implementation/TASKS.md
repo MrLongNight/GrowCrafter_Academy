@@ -97,8 +97,8 @@
 
 ---
 
-## P1 · WORLD — Asset-Vertrag für fehlende MVP-Grafiken *(erst nach `S01_PIPELINE_FINDINGS.md`)*
-- **Status:** `BLOCKED (wartet auf P0 · WORLD S01-Pipeline-Analyse)`
+## P1 · WORLD — Asset-Vertrag für fehlende MVP-Grafiken
+- **Status:** `OPEN` *(Basis: [`docs/world/S01_PIPELINE_FINDINGS.md`](../world/S01_PIPELINE_FINDINGS.md))*
 - **Scope:** `docs/assets/MVP_MISSING_ASSETS_SPEC.md`.
 - **Aufgabe:** Auf Basis des korrigierten `summary.md`/`manifest.json`-Formats eine kompakte, sofort für Gemini nutzbare Import-Spezifikation für (a) **Pflanzenwachstums-Sprites**, (b) **Top-15-Starter-Equipment-Sheets** und (c) **`S10_entsorgung` & `S09_job_lager`** erstellen.
 - **Ergebnis:** *(hier 1–2 Zeilen eintragen)*

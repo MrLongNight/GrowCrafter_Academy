@@ -374,7 +374,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                   children: [
                     IconButton(
                       key: const Key('dmi-shop-back'),
-                      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                      tooltip: MaterialLocalizations.of(context)
+                          .backButtonTooltip,
                       constraints: const BoxConstraints.tightFor(
                         width: 28,
                         height: 28,
@@ -391,7 +392,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                   children: [
                     IconButton(
                       key: const Key('dmi-shop-back'),
-                      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                      tooltip: MaterialLocalizations.of(context)
+                          .backButtonTooltip,
                       constraints: const BoxConstraints.tightFor(
                         width: 28,
                         height: 28,
@@ -489,6 +491,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       ),
     );
   }
+
   Widget _hudDivider() => Container(
     width: 1,
     height: 18,
