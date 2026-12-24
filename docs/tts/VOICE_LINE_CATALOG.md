@@ -12,7 +12,11 @@
 5. **Keine erfundenen Fakten:** Der Charakter kommentiert seine eigene Handlung, nicht den Zustand der Simulation. Er behauptet weder Messwerte noch Ursachen, Erfolge oder Probleme, die das Spiel nicht ausdrücklich als Ergebnis zurückgegeben hat.
 6. **Erfolg und Fehlschlag:** Aktions-Lines nur nach bestätigtem Ergebnis abspielen. Bei abgelehnten oder ungültigen Aktionen keine sprechende Fehlermeldung. Für Prüfungen gibt es eine Reaktion nur auf das echte Prüfungsergebnis.
 7. **Variantensteuerung:** Pro Cue zufällig eine Variante wählen. Keine unmittelbare Wiederholung derselben Variante; erst alle Varianten der Cue-Gruppe ausschöpfen, bevor eine wiederverwendet wird. Häufige Szenenbegrüßungen und Verabschiedungen haben 10 Varianten. Cooldown pro Cue-Gruppe: mindestens 60 Sekunden; bei Szenenwechseln keine doppelte Begrüßung durch überlappende globale und lokale Cues.
-8. **Sprechtempo:** überwiegend 1–3 Sekunden, kurze natürliche Pausen. Keine langen Erklärungen, keine Fragen, auf die das Spiel eine Antwort erwarten müsste.
+8. **Seltene Ambient-Lines:** Kommentare zu Animationen, Wetter, sichtbaren NPCs und Easter Eggs sind optionale Zufallsereignisse, keine Pflichtansagen. Sie dürfen nur bei einem passenden, tatsächlich eingetretenen Ereignis geprüft werden – niemals pro Frame, Animationsloop, Sekunde oder dauerhaft im Hintergrund. Globale Sprechpause mindestens 45 Sekunden nach jeder Line; Ambient-Lines zusätzlich mit eigenem Cooldown und niedriger Zufallschance.
+9. **Prioritäten:** Explizite Spieleraktionen und wichtige Szenenwechsel haben Vorrang. Ambient-Lines werden verworfen, wenn gerade eine Aktion gesprochen wird, ein Dialog/UI-Flow offen ist, Musik/Sound bereits stark präsent ist oder der Spieler aktiv schnell navigiert. Keine aufgestauten Lines nach Ende einer Sperre nachholen.
+10. **Abwechslung:** Innerhalb einer Ambient-Gruppe keine direkte Wiederholung; nach Möglichkeit auch nicht dieselbe Gruppe zweimal hintereinander. Wetter- und NPC-Kommentare nur, wenn das passende Wetter bzw. die beobachtete Figur sichtbar und aktuell vorhanden ist. Keine Behauptung über Gedanken, Namen, Absichten oder Gespräche von NPCs.
+11. **Easter Eggs:** Nur nach einem tatsächlich registrierten, absichtlich versteckten Click-/Tap-Trigger sprechen. Pro Fund maximal eine Entdeckungs-Line; weitere Reaktionen nur, wenn das Easter Egg ausdrücklich mehrere Stufen besitzt. Kein zufälliges Auslösen, kein Hinweis vor der Entdeckung und keine Wiederholung bei erneutem Öffnen desselben Fundes.
+12. **Sprechtempo:** überwiegend 1–3 Sekunden, kurze natürliche Pausen. Keine langen Erklärungen, keine Fragen, auf die das Spiel eine Antwort erwarten müsste.
 
 ## Prüfung der echten Spielstruktur
 
@@ -97,12 +101,76 @@ Alle Zeilen einer Gruppe sind eigenständige Produktionsvarianten. Sprecher für
 | HARVEST_DISPOSE_WASTE | Ernte · verdorbene Ernte entsorgen · Spieler bestätigt bewusst die Entsorgung verdorbener Ernte | nüchtern, nicht dramatisch | **6** · 1. „Das muss weg. Hilft ja nichts.“<br>2. „Lieber ordentlich entsorgen.“<br>3. „Schade drum, aber weiter geht's.“<br>4. „So, wieder Platz geschaffen.“<br>5. „Nicht schön, aber erledigt.“<br>6. „Beim nächsten Mal mache ich's besser.“ |
 | HARVEST_DISPOSE_SURPLUS | Ernte · Überschuss abgeben · Spieler bestätigt die Aufteilung und Abgabe des Überschusses | pragmatisch, locker | **6** · 1. „So, das ist geregelt.“<br>2. „Ein bisschen weniger Zeug zum Verstauen.“<br>3. „Passt, damit ist das erledigt.“<br>4. „Ordnung muss sein.“<br>5. „Gut, dass ich das gleich mit erledige.“<br>6. „Weiter geht's, genug herumgerechnet.“ |
 
+
+## Seltene Ambient-, Animations- und Easter-Egg-Lines
+
+Diese zusätzliche Ebene soll die Welt lebendiger wirken lassen, ohne den Spieler mit Kommentaren zu überreden. Sie ist ausdrücklich **nicht permanent aktiv**. Die folgenden Gruppen sind Content-Vorschläge für passende Runtime-Events. Ein Cue darf erst verdrahtet werden, wenn das beschriebene Ereignis in der jeweiligen Szene tatsächlich existiert und zuverlässig erkannt wird.
+
+### Zufalls- und Abspielregeln
+
+| Regel | Verbindliches Verhalten |
+| --- | --- |
+| Prüfung | Ambient-Scheduler nur an geeigneten Event-Grenzen prüfen (z. B. Ende einer Idle-Phase, sichtbarer Wetterwechsel, abgeschlossene NPC-Animationssequenz oder bestätigter Easter-Egg-Klick). |
+| Grundchance | Pro geeignetem Prüffenster höchstens 8 % Chance auf eine Ambient-Line. Das ist eine Obergrenze, kein Zielwert. Bei sehr kurzen Szenen oder häufigen Events Chance weiter reduzieren. |
+| Mindestabstand | Mindestens 90 Sekunden zwischen zwei Ambient-Lines; zusätzlich mindestens 45 Sekunden globale Sprechpause nach jeder gesprochenen Line. |
+| Tageslimit | Höchstens 5 Ambient-Lines pro realer Spielstunde und höchstens 12 pro Spielsitzung. Easter-Egg-Entdeckungs-Lines zählen mit. |
+| Ruhephasen | Keine Ambient-Line während Menüs, Dialogen, Tutorials, Kauf-/Ernte-/Prüfungsabläufen, aktiver Navigation, Szenenübergängen oder anderer Sprachausgabe. |
+| Auswahl | Zufällige Auswahl aus der passenden Cue-Gruppe, ohne direkte Wiederholung. Eine Gruppe nicht zweimal hintereinander; Varianten erst nach Ausschöpfen des Pools wiederholen. |
+| Abbruch | Ist das auslösende Objekt nicht mehr sichtbar oder das Ereignis nicht mehr aktuell, Line verwerfen und nicht später nachholen. |
+| Persistenz | Bereits entdeckte Easter Eggs nicht erneut als „Entdeckung“ kommentieren. Optional weitere Stufen separat und einmalig speichern. |
+| Lokalisierung | Wetter-/NPC-/Animations-Cues nur in Szenen aktivieren, in denen das jeweilige Objekt oder Ereignis tatsächlich vorkommt. Keine generischen Zufallsrufe ohne sichtbaren Anlass. |
+
+**Wichtig:** Zufall bedeutet nicht beliebige Aussagen. Jede Line muss zum gerade sichtbaren Kontext passen. Die Chance wird nur nach erfüllten Sperrbedingungen geprüft. Die Werte sind konservative Startwerte und sollten nach Playtests anhand der wahrgenommenen Häufigkeit angepasst werden.
+
+### Animations- und Idle-Reaktionen
+
+| cue_id | Ereignis / Voraussetzung | Chance / Sperre | Varianten |
+| --- | --- | --- | --- |
+| AMB_IDLE_LONG | Spielercharakter beendet eine längere, ununterbrochene Idle-Animation; nur wenn die Animation wirklich sichtbar war | 5 % je abgeschlossener Idle-Phase; mindestens 5 Minuten Gruppen-Cooldown | **5** · 1. „So, kurz die Beine vertreten wäre auch mal was.“<br>2. „Ich steh hier schon wieder länger als geplant.“<br>3. „Na, wird's noch oder machen wir gleich weiter?“<br>4. „Einmal kurz sammeln. Dann geht's weiter.“<br>5. „Ich sollte mir angewöhnen, nicht ständig herumzustehen.“ |
+| AMB_PLAYER_ANIM | Eine klar erkennbare, seltene Spieleranimation wird vollständig abgespielt (z. B. sichtbares Gähnen oder Dehnen, sofern vorhanden) | 8 % je Ereignis; nur einmal pro Animationssequenz | **5** · 1. „Uff, das musste gerade sein.“<br>2. „Okay, wieder etwas wacher.“<br>3. „Das sah hoffentlich niemand.“<br>4. „Einmal strecken, dann passt das.“<br>5. „So langsam komme ich in Schwung.“ |
+| AMB_NPC_PASS | Ein animierter Passant läuft im Stadtpark sichtbar am Spieler vorbei; keine Interaktion behaupten | 6 % je abgeschlossenem Vorbeilaufen; 3 Minuten Gruppen-Cooldown | **5** · 1. „Hier ist heute ganz schön was los.“<br>2. „Alle haben irgendwie ihr eigenes Tempo.“<br>3. „Die Leute sind ganz schön unterwegs heute.“<br>4. „Jeder scheint irgendwohin zu müssen.“<br>5. „Ich frag mich, wo die alle hinwollen.“ |
+| AMB_NPC_IDLE | Eine sichtbare NPC-Idle-Animation ist in unmittelbarer Nähe länger zu sehen | 4 % je Beobachtungsfenster; nicht öfter als alle 5 Minuten | **5** · 1. „Der scheint es nicht eilig zu haben.“<br>2. „Auch mal schön, wenn jemand einfach Pause macht.“<br>3. „Jeder hat wohl seinen eigenen Plan.“<br>4. „Hier passiert mehr, wenn man mal kurz hinschaut.“<br>5. „Ich sollte nicht der Einzige sein, der mal Pause macht.“ |
+| AMB_NPC_GROUP | Mehrere Passanten sind gleichzeitig sichtbar; nur bei tatsächlich vorhandener Gruppendarstellung | 4 % je neu erkannter Gruppensituation; 5 Minuten Cooldown | **5** · 1. „Heute ist der Park richtig gut besucht.“<br>2. „Da ist ja einiges los.“<br>3. „Scheint ein beliebter Treffpunkt zu sein.“<br>4. „Ganz schön Betrieb für so einen ruhigen Ort.“<br>5. „Ich such mir mal ein ruhiges Plätzchen.“ |
+
+### Wetter- und Umgebungsbeobachtungen
+
+Nur verwenden, wenn das Wetter bzw. der Effekt in der aktuellen Szene sichtbar und durch den Runtime-Zustand bestätigt ist. Keine Wetterlage erfinden und keine reale lokale Wettervorhersage simulieren.
+
+| cue_id | Ereignis / Voraussetzung | Chance / Sperre | Varianten |
+| --- | --- | --- | --- |
+| AMB_WEATHER_SUN | Sichtbarer Wechsel zu sonnigem Wetter oder erstmaliges Betreten einer nachweislich sonnigen Außenszene | 8 %; höchstens einmal je Wetterphase | **5** · 1. „Die Sonne lässt sich heute auch mal blicken.“<br>2. „So kann man's draußen aushalten.“<br>3. „Ein bisschen Sonne hebt direkt die Laune.“<br>4. „Das Licht ist heute echt angenehm.“<br>5. „Da bekommt man direkt Lust, rauszugehen.“ |
+| AMB_WEATHER_CLOUD | Sichtbar stärker bewölkter Himmel; nur bei vorhandenem Wolkenzustand | 6 %; höchstens einmal je Wetterphase | **5** · 1. „Heute hält sich die Sonne wohl etwas zurück.“<br>2. „Sieht nach einem eher grauen Tag aus.“<br>3. „Ein paar Wolken machen noch keinen schlechten Tag.“<br>4. „Das Licht könnte gerade etwas freundlicher sein.“<br>5. „Na, vielleicht kommt die Sonne später noch raus.“ |
+| AMB_WEATHER_WIND | Sichtbare Windreaktion an Bäumen, Kleidung oder anderen Umgebungsobjekten | 6 %; nur wenn Windanimation sichtbar ist | **5** · 1. „Heute pustet's aber ordentlich.“<br>2. „Da geht ganz schön was durch die Straßen.“<br>3. „Ein bisschen Wind ist ja ganz angenehm.“<br>4. „Meine Frisur findet das gerade weniger gut.“<br>5. „Hier zieht's ganz schön.“ |
+| AMB_WEATHER_RAIN | Regen ist in der Szene sichtbar aktiv; nicht bei jedem Regentropfen oder Partikeleffekt | 6 % beim ersten passenden Ruhefenster; höchstens einmal je Regenphase | **5** · 1. „Na, das wird heute wohl nichts mit trocken bleiben.“<br>2. „Regen klingt drinnen gemütlicher.“<br>3. „Hoffentlich lässt das bald wieder nach.“<br>4. „Jetzt wäre ein Dach über dem Kopf nicht schlecht.“<br>5. „Die Straßen glänzen immerhin ganz schön.“ |
+| AMB_WEATHER_CLEAR | Sichtbarer Übergang von Regen zu trockenem Wetter | 8 %; einmal je Übergang | **5** · 1. „Ah, endlich lässt es nach.“<br>2. „Na bitte, es klart wieder auf.“<br>3. „Das sieht direkt freundlicher aus.“<br>4. „Dann kann man ja wieder raus.“<br>5. „War auch genug Regen für heute.“ |
+| AMB_ENV_NIGHT | Spieler befindet sich sichtbar in einer nächtlichen Außenszene; Zeit-/Lichtphase muss aus dem Spielzustand stammen | 5 %; einmal pro Ingame-Nacht und Szene | **5** · 1. „Ganz schön ruhig geworden um die Uhrzeit.“<br>2. „Nachts sieht die Stadt gleich ganz anders aus.“<br>3. „Die meisten sind wohl schon zu Hause.“<br>4. „Irgendwie hat die Nacht ihre eigene Stimmung.“<br>5. „Okay, langsam wird's spät.“ |
+
+### Seltene Click-/Tap-Easter-Eggs
+
+Die folgenden Cues sind **Vorlagen für echte versteckte Interaktionen**, keine Behauptung, dass diese Easter Eggs bereits im Spiel eingebaut sind. Sie dürfen erst aktiviert werden, wenn ein konkreter Hotspot, eine eindeutige Click-/Tap-Aktion und ein persistenter Entdeckungsstatus implementiert sind. Kein zufälliges Abspielen ohne Spielerfund.
+
+| cue_id | Ereignis / Voraussetzung | Abspielregel | Varianten |
+| --- | --- | --- | --- |
+| EGG_FIRST_FIND | Spieler löst erstmals einen ausdrücklich versteckten Click-/Tap-Hotspot aus | 100 % beim ersten bestätigten Fund; genau einmal pro Easter Egg | **6** · 1. „Moment mal ... das war doch Absicht, oder?“<br>2. „Ha! Da war tatsächlich etwas versteckt.“<br>3. „Okay, damit hab ich jetzt nicht gerechnet.“<br>4. „Na bitte. Augen offen halten lohnt sich.“<br>5. „Erwischt! Das hätte ich fast übersehen.“<br>6. „Das bleibt unser kleines Geheimnis.“ |
+| EGG_REPEAT_FOUND | Bereits entdecktes Easter Egg wird erneut bewusst angeklickt und hat eine definierte Wiederholungsreaktion | 10 %; höchstens einmal pro Sitzung und Easter Egg; sonst stumm | **5** · 1. „Ja, ja, ich weiß. Ich hab's schon gefunden.“<br>2. „Du schon wieder. Ich hab dich im Blick.“<br>3. „Das Geheimnis ist inzwischen keines mehr.“<br>4. „Einmal entdeckt reicht eigentlich, oder?“<br>5. „Na gut, ein zweites Mal ist auch okay.“ |
+| EGG_MULTI_STAGE | Ein Easter Egg schaltet nach einem weiteren echten Schritt eine zusätzliche Stufe frei | 100 % nach bestätigtem neuen Fortschritt; jede Stufe einmalig | **5** · 1. „Warte, da geht ja noch mehr!“<br>2. „Okay, das ist größer als gedacht.“<br>3. „Das wird ja immer besser.“<br>4. „Da hat sich jemand wirklich Mühe gegeben.“<br>5. „Ich glaube, ich bin hier etwas auf der Spur.“ |
+| EGG_SECRET_ROOM | Spieler betritt erstmals einen tatsächlich implementierten geheimen Bereich | 100 % beim ersten Betreten; danach keine automatische Wiederholung | **5** · 1. „Was ... wie bin ich denn hier gelandet?“<br>2. „Das stand definitiv nicht auf dem normalen Weg.“<br>3. „Okay, den Ort hätte ich fast verpasst.“<br>4. „Das ist mal eine Überraschung.“<br>5. „Ich schau mich hier erst mal in Ruhe um.“ |
+| EGG_OBJECT | Spieler klickt erstmals ein bewusst verstecktes, rein dekoratives Objekt an | 100 % beim ersten bestätigten Fund; pro Objekt einmalig | **5** · 1. „Das Ding hat also doch eine Funktion.“<br>2. „Ich wusste, dass da irgendwas dran ist.“<br>3. „Kleines Detail, große Überraschung.“<br>4. „Wer hat das denn hier versteckt?“<br>5. „Okay, das ist ein nettes Extra.“ |
+
+### Abgrenzung zu bestehenden Aktions-Cues
+
+- Ein bewusst ausgelöster Button, Kauf, Pflanzenvorgang oder Szenenwechsel bleibt ein normaler Aktions-Cue und wird nicht zusätzlich als Ambient-Line gewertet.
+- Animations-Cues reagieren nur auf semantische Ereignisse (Animation gestartet/abgeschlossen, Passant sichtbar vorbeigelaufen), nie auf einzelne Frames oder Render-Ticks.
+- NPC-Lines bleiben Beobachtungen des Spielercharakters. Keine NPC-Stimmen, keine erfundenen Gespräche und keine Aussagen, die eine nicht implementierte Interaktion vortäuschen.
+- Easter-Egg-Lines werden an konkrete IDs und persistente Entdeckungsflags gebunden. Ohne bestätigten Fund bleibt die Gruppe vollständig stumm.
+- Alle neuen Gruppen erben die Sprachregeln des Hauptkatalogs: Ich-Perspektive, kurze Alltagssprache, keine Systemansagen und keine erfundenen Simulationsdaten.
+
 ## Umfang
 
 | Kennzahl | Wert |
 | --- | ---: |
-| Cue-Gruppen | **57** |
-| Vollständig ausgeschriebene DE-Varianten | **378** |
+| Cue-Gruppen | **76** (57 Aktions-/Szenen-Cues + 19 Ambient-/Easter-Egg-Cues) |
+| Vollständig ausgeschriebene DE-Varianten | **483** (378 bestehende + 105 neue) |
 | Sprecherprofile | **1** (Spielercharakter) |
 | Varianten bei häufigen Begrüßungen / Verabschiedungen | **10 je Cue-Gruppe** |
 | Geplante mittlere Clipdauer | **ca. 2,5 s** |
