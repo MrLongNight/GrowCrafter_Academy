@@ -90,6 +90,18 @@
 
 ---
 
+## P1 · TTS — Backend auf `gabriele-mastrapasqua/qwen3-tts` umstellen (natives `--emotion`/STEER, `--rate`, `--volume`, `--steer-weight`, Inline-Tags)
+- **Status:** `OPEN`
+- **Scope:** `.github/workflows/tts-cpu-engine-build.yml`, `.github/workflows/tts-benchmark-manual.yml`, `.github/workflows/tts-runner-tests.yml`, TTS-Skripte & Tests im Repo, `docs/tts/TTS-05-BENCHMARK.md`.
+- **Ursache:** `Serveurperso/qwentts.cpp` unterstützt kein natives `--emotion`/STEER, `--rate`, `--volume`, `--steer-weight` und kein Inline-Tag-Parsing (`[pause:500ms]`, `[sigh]`, `[huff]`, `[hmm]`). Die reine C-Engine **`gabriele-mastrapasqua/qwen3-tts`** (Pure C + BLAS, AVX2/AVX-512, Linux CPU, kein Python/PyTorch) unterstützt dagegen **alle** diese Features nativ über CLI & HTTP-Server (`/v1/tts` mit `emotion`, `instruct`, `rate`, `volume`, Inline-Markup, 1.7B & 0.6B, 9 CustomVoice-Stimmen inkl. `vivian`/`ryan`/`aiden`/`dylan`, Deutsch).
+- **Aufgabe:**
+  1. Engine-Build-Workflow (`.github/workflows/tts-cpu-engine-build.yml`) und Benchmark-Runner/Backend auf `gabriele-mastrapasqua/qwen3-tts` (auf aktuellen Commit pinnen) umstellen — persistenter HTTP-Server auf `ubuntu-latest` CPU.
+  2. Alle künstlichen Fallbacks (FFmpeg-Rate/Volume, Instruct-Workaround statt nativem `--emotion`/STEER) durch die **echten nativen Parameter** (`emotion`, `instruct`, `rate`, `volume`, `steer-weight`, Inline-Tags `[pause:500ms]`, `[sigh]`, `[huff]`, `[hmm]`) ersetzen. Quantisierungs-Achse ehrlich auf die von `gabriele-mastrapasqua/qwen3-tts` unterstützten Formate (z. B. `--int8` vs. BF16) mappen.
+  3. Python-Unit- & Dry-run-Tests aktualisieren, sodass CI (`tts-runner-tests.yml`) grün läuft (`confirm_generation` bleibt Default `false`), und `docs/tts/TTS-05-BENCHMARK.md` auf den neuen Stand bringen.
+- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+
+---
+
 ## P1 · WORLD — Asset-Vertrag für fehlende MVP-Grafiken *(erst nach `S01_PIPELINE_FINDINGS.md`)*
 - **Status:** `BLOCKED (wartet auf P0 · WORLD S01-Pipeline-Analyse)`
 - **Scope:** `docs/assets/MVP_MISSING_ASSETS_SPEC.md`.
