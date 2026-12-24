@@ -1,0 +1,1468 @@
+{
+  "scene_id": "S10_entsorgung",
+  "source_assets": 18,
+  "generated_webp_count": 133,
+  "status": "qa_pending_review",
+  "frames": [
+    {
+      "id": "01",
+      "layer": "l1_base",
+      "mode": "full",
+      "file": "scenes/S10_entsorgung/l1_base/cleanplate_full.webp",
+      "size": [
+        1344,
+        756
+      ]
+    },
+    {
+      "id": "02",
+      "layer": "l0_behind",
+      "mode": "full",
+      "file": "scenes/S10_entsorgung/l0_behind/courtyard_sky_day_full.webp",
+      "size": [
+        1344,
+        756
+      ]
+    },
+    {
+      "id": "03",
+      "layer": "l2_dynamic",
+      "mode": "grid2x1",
+      "frame_index": 1,
+      "file": "scenes/S10_entsorgung/l2_dynamic/greenwaste_container_xl_01_trans_QA.webp",
+      "size": [
+        593,
+        286
+      ]
+    },
+    {
+      "id": "03",
+      "layer": "l2_dynamic",
+      "mode": "grid2x1",
+      "frame_index": 2,
+      "file": "scenes/S10_entsorgung/l2_dynamic/greenwaste_container_xl_02_trans_QA.webp",
+      "size": [
+        593,
+        371
+      ]
+    },
+    {
+      "id": "04",
+      "layer": "l2_dynamic",
+      "mode": "loop2x2",
+      "frame_index": 1,
+      "file": "scenes/S10_entsorgung/l2_dynamic/biobin_open_loop_f01_trans_QA.webp",
+      "size": [
+        672,
+        378
+      ]
+    },
+    {
+      "id": "04",
+      "layer": "l2_dynamic",
+      "mode": "loop2x2",
+      "frame_index": 2,
+      "file": "scenes/S10_entsorgung/l2_dynamic/biobin_open_loop_f02_trans_QA.webp",
+      "size": [
+        672,
+        378
+      ]
+    },
+    {
+      "id": "04",
+      "layer": "l2_dynamic",
+      "mode": "loop2x2",
+      "frame_index": 3,
+      "file": "scenes/S10_entsorgung/l2_dynamic/biobin_open_loop_f03_trans_QA.webp",
+      "size": [
+        672,
+        378
+      ]
+    },
+    {
+      "id": "04",
+      "layer": "l2_dynamic",
+      "mode": "loop2x2",
+      "frame_index": 4,
+      "file": "scenes/S10_entsorgung/l2_dynamic/biobin_open_loop_f04_trans_QA.webp",
+      "size": [
+        672,
+        378
+      ]
+    },
+    {
+      "id": "05",
+      "layer": "l2_dynamic",
+      "mode": "loop2x2",
+      "frame_index": 1,
+      "file": "scenes/S10_entsorgung/l2_dynamic/shredder_loop_f01_trans_QA.webp",
+      "size": [
+        672,
+        378
+      ]
+    },
+    {
+      "id": "05",
+      "layer": "l2_dynamic",
+      "mode": "loop2x2",
+      "frame_index": 2,
+      "file": "scenes/S10_entsorgung/l2_dynamic/shredder_loop_f02_trans_QA.webp",
+      "size": [
+        672,
+        378
+      ]
+    },
+    {
+      "id": "05",
+      "layer": "l2_dynamic",
+      "mode": "loop2x2",
+      "frame_index": 3,
+      "file": "scenes/S10_entsorgung/l2_dynamic/shredder_loop_f03_trans_QA.webp",
+      "size": [
+        672,
+        378
+      ]
+    },
+    {
+      "id": "05",
+      "layer": "l2_dynamic",
+      "mode": "loop2x2",
+      "frame_index": 4,
+      "file": "scenes/S10_entsorgung/l2_dynamic/shredder_loop_f04_trans_QA.webp",
+      "size": [
+        672,
+        378
+      ]
+    },
+    {
+      "id": "06",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "frame_index": 1,
+      "file": "scenes/S10_entsorgung/l2_dynamic/other_bins_bags_m_01_trans_QA.webp",
+      "size": [
+        227,
+        345
+      ]
+    },
+    {
+      "id": "06",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "frame_index": 2,
+      "file": "scenes/S10_entsorgung/l2_dynamic/other_bins_bags_m_02_trans_QA.webp",
+      "size": [
+        226,
+        345
+      ]
+    },
+    {
+      "id": "06",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "frame_index": 3,
+      "file": "scenes/S10_entsorgung/l2_dynamic/other_bins_bags_m_03_trans_QA.webp",
+      "size": [
+        226,
+        345
+      ]
+    },
+    {
+      "id": "06",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "frame_index": 4,
+      "file": "scenes/S10_entsorgung/l2_dynamic/other_bins_bags_m_04_trans_QA.webp",
+      "size": [
+        256,
+        348
+      ]
+    },
+    {
+      "id": "06",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "frame_index": 5,
+      "file": "scenes/S10_entsorgung/l2_dynamic/other_bins_bags_m_05_trans_QA.webp",
+      "size": [
+        248,
+        347
+      ]
+    },
+    {
+      "id": "06",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "frame_index": 6,
+      "file": "scenes/S10_entsorgung/l2_dynamic/other_bins_bags_m_06_trans_QA.webp",
+      "size": [
+        256,
+        348
+      ]
+    },
+    {
+      "id": "07",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "frame_index": 1,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_props_xs_01_trans_QA.webp",
+      "size": [
+        198,
+        219
+      ]
+    },
+    {
+      "id": "07",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "frame_index": 2,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_props_xs_02_trans_QA.webp",
+      "size": [
+        265,
+        202
+      ]
+    },
+    {
+      "id": "07",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "frame_index": 3,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_props_xs_03_trans_QA.webp",
+      "size": [
+        250,
+        187
+      ]
+    },
+    {
+      "id": "07",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "frame_index": 4,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_props_xs_04_trans_QA.webp",
+      "size": [
+        256,
+        184
+      ]
+    },
+    {
+      "id": "07",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "frame_index": 5,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_props_xs_05_trans_QA.webp",
+      "size": [
+        260,
+        247
+      ]
+    },
+    {
+      "id": "07",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "frame_index": 6,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_props_xs_06_trans_QA.webp",
+      "size": [
+        173,
+        248
+      ]
+    },
+    {
+      "id": "07",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "frame_index": 7,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_props_xs_07_trans_QA.webp",
+      "size": [
+        177,
+        177
+      ]
+    },
+    {
+      "id": "07",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "frame_index": 8,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_props_xs_08_trans_QA.webp",
+      "size": [
+        240,
+        189
+      ]
+    },
+    {
+      "id": "07",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "frame_index": 9,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_props_xs_09_trans_QA.webp",
+      "size": [
+        260,
+        133
+      ]
+    },
+    {
+      "id": "07",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "frame_index": 10,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_props_xs_10_trans_QA.webp",
+      "size": [
+        253,
+        160
+      ]
+    },
+    {
+      "id": "07",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "frame_index": 11,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_props_xs_11_trans_QA.webp",
+      "size": [
+        269,
+        112
+      ]
+    },
+    {
+      "id": "07",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "frame_index": 12,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_props_xs_12_trans_QA.webp",
+      "size": [
+        205,
+        165
+      ]
+    },
+    {
+      "id": "08",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 1,
+      "file": "scenes/S10_entsorgung/l2_dynamic/shred_particles_bird_f01_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "08",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 2,
+      "file": "scenes/S10_entsorgung/l2_dynamic/shred_particles_bird_f02_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "08",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 3,
+      "file": "scenes/S10_entsorgung/l2_dynamic/shred_particles_bird_f03_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "08",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 4,
+      "file": "scenes/S10_entsorgung/l2_dynamic/shred_particles_bird_f04_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "08",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 5,
+      "file": "scenes/S10_entsorgung/l2_dynamic/shred_particles_bird_f05_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "08",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 6,
+      "file": "scenes/S10_entsorgung/l2_dynamic/shred_particles_bird_f06_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "08",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 7,
+      "file": "scenes/S10_entsorgung/l2_dynamic/shred_particles_bird_f07_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "08",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 8,
+      "file": "scenes/S10_entsorgung/l2_dynamic/shred_particles_bird_f08_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "09",
+      "layer": "l3_occlusion",
+      "mode": "grid2x1",
+      "frame_index": 1,
+      "file": "scenes/S10_entsorgung/l3_occlusion/courtyard_foreground_01_trans_QA.webp",
+      "size": [
+        451,
+        585
+      ]
+    },
+    {
+      "id": "09",
+      "layer": "l3_occlusion",
+      "mode": "grid2x1",
+      "frame_index": 2,
+      "file": "scenes/S10_entsorgung/l3_occlusion/courtyard_foreground_02_trans_QA.webp",
+      "size": [
+        485,
+        586
+      ]
+    },
+    {
+      "id": "10",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "file": "scenes/S10_entsorgung/l4_fx_light/courtyard_light_rain_full.webp",
+      "size": [
+        1344,
+        756
+      ]
+    },
+    {
+      "id": "11",
+      "layer": "l2_dynamic",
+      "mode": "loop2x2",
+      "frame_index": 1,
+      "file": "scenes/S10_entsorgung/l2_dynamic/metal_gate_open_f01_trans_QA.webp",
+      "size": [
+        672,
+        378
+      ]
+    },
+    {
+      "id": "11",
+      "layer": "l2_dynamic",
+      "mode": "loop2x2",
+      "frame_index": 2,
+      "file": "scenes/S10_entsorgung/l2_dynamic/metal_gate_open_f02_trans_QA.webp",
+      "size": [
+        672,
+        378
+      ]
+    },
+    {
+      "id": "11",
+      "layer": "l2_dynamic",
+      "mode": "loop2x2",
+      "frame_index": 3,
+      "file": "scenes/S10_entsorgung/l2_dynamic/metal_gate_open_f03_trans_QA.webp",
+      "size": [
+        672,
+        378
+      ]
+    },
+    {
+      "id": "11",
+      "layer": "l2_dynamic",
+      "mode": "loop2x2",
+      "frame_index": 4,
+      "file": "scenes/S10_entsorgung/l2_dynamic/metal_gate_open_f04_trans_QA.webp",
+      "size": [
+        672,
+        378
+      ]
+    },
+    {
+      "id": "12",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "frame_index": 1,
+      "file": "scenes/S10_entsorgung/l2_dynamic/wheelbarrow_compost_m_01_trans_QA.webp",
+      "size": [
+        383,
+        234
+      ]
+    },
+    {
+      "id": "12",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "frame_index": 2,
+      "file": "scenes/S10_entsorgung/l2_dynamic/wheelbarrow_compost_m_02_trans_QA.webp",
+      "size": [
+        434,
+        250
+      ]
+    },
+    {
+      "id": "12",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "frame_index": 3,
+      "file": "scenes/S10_entsorgung/l2_dynamic/wheelbarrow_compost_m_03_trans_QA.webp",
+      "size": [
+        395,
+        234
+      ]
+    },
+    {
+      "id": "12",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "frame_index": 4,
+      "file": "scenes/S10_entsorgung/l2_dynamic/wheelbarrow_compost_m_04_trans_QA.webp",
+      "size": [
+        240,
+        333
+      ]
+    },
+    {
+      "id": "12",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "frame_index": 5,
+      "file": "scenes/S10_entsorgung/l2_dynamic/wheelbarrow_compost_m_05_trans_QA.webp",
+      "size": [
+        308,
+        277
+      ]
+    },
+    {
+      "id": "12",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "frame_index": 6,
+      "file": "scenes/S10_entsorgung/l2_dynamic/wheelbarrow_compost_m_06_trans_QA.webp",
+      "size": [
+        308,
+        277
+      ]
+    },
+    {
+      "id": "13",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 1,
+      "file": "scenes/S10_entsorgung/l2_dynamic/recycling_bins_open_f01_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "13",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 2,
+      "file": "scenes/S10_entsorgung/l2_dynamic/recycling_bins_open_f02_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "13",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 3,
+      "file": "scenes/S10_entsorgung/l2_dynamic/recycling_bins_open_f03_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "13",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 4,
+      "file": "scenes/S10_entsorgung/l2_dynamic/recycling_bins_open_f04_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "13",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 5,
+      "file": "scenes/S10_entsorgung/l2_dynamic/recycling_bins_open_f05_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "13",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 6,
+      "file": "scenes/S10_entsorgung/l2_dynamic/recycling_bins_open_f06_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "13",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 7,
+      "file": "scenes/S10_entsorgung/l2_dynamic/recycling_bins_open_f07_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "13",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 8,
+      "file": "scenes/S10_entsorgung/l2_dynamic/recycling_bins_open_f08_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "14",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 1,
+      "file": "scenes/S10_entsorgung/l2_dynamic/compost_steam_mulch_f01_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "14",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 2,
+      "file": "scenes/S10_entsorgung/l2_dynamic/compost_steam_mulch_f02_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "14",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 3,
+      "file": "scenes/S10_entsorgung/l2_dynamic/compost_steam_mulch_f03_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "14",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 4,
+      "file": "scenes/S10_entsorgung/l2_dynamic/compost_steam_mulch_f04_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "14",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 5,
+      "file": "scenes/S10_entsorgung/l2_dynamic/compost_steam_mulch_f05_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "14",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 6,
+      "file": "scenes/S10_entsorgung/l2_dynamic/compost_steam_mulch_f06_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "14",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 7,
+      "file": "scenes/S10_entsorgung/l2_dynamic/compost_steam_mulch_f07_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "14",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 8,
+      "file": "scenes/S10_entsorgung/l2_dynamic/compost_steam_mulch_f08_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "15",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 1,
+      "file": "scenes/S10_entsorgung/l2_dynamic/hedge_ivy_wind_f01_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "15",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 2,
+      "file": "scenes/S10_entsorgung/l2_dynamic/hedge_ivy_wind_f02_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "15",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 3,
+      "file": "scenes/S10_entsorgung/l2_dynamic/hedge_ivy_wind_f03_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "15",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 4,
+      "file": "scenes/S10_entsorgung/l2_dynamic/hedge_ivy_wind_f04_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "15",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 5,
+      "file": "scenes/S10_entsorgung/l2_dynamic/hedge_ivy_wind_f05_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "15",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 6,
+      "file": "scenes/S10_entsorgung/l2_dynamic/hedge_ivy_wind_f06_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "15",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 7,
+      "file": "scenes/S10_entsorgung/l2_dynamic/hedge_ivy_wind_f07_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "15",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "frame_index": 8,
+      "file": "scenes/S10_entsorgung/l2_dynamic/hedge_ivy_wind_f08_trans_QA.webp",
+      "size": [
+        336,
+        378
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 1,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f01_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 2,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f02_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 3,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f03_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 4,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f04_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 5,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f05_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 6,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f06_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 7,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f07_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 8,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f08_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 9,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f09_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 10,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f10_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 11,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f11_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 12,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f12_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 13,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f13_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 14,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f14_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 15,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f15_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 16,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f16_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 17,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f17_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 18,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f18_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 19,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f19_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 20,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f20_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 21,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f21_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 22,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f22_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 23,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f23_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "16",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 24,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops_f24_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 1,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f01_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 2,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f02_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 3,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f03_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 4,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f04_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 5,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f05_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 6,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f06_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 7,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f07_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 8,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f08_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 9,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f09_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 10,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f10_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 11,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f11_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 12,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f12_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 13,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f13_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 14,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f14_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 15,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f15_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 16,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f16_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 17,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f17_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 18,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f18_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 19,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f19_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 20,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f20_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 21,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f21_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 22,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f22_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 23,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f23_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "17",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "frame_index": 24,
+      "file": "scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops_f24_trans_QA.webp",
+      "size": [
+        224,
+        189
+      ]
+    },
+    {
+      "id": "18",
+      "layer": "l2_dynamic",
+      "mode": "grid5x2",
+      "frame_index": 1,
+      "file": "scenes/S10_entsorgung/l2_dynamic/yard_tools_sorting_s_01_trans_QA.webp",
+      "size": [
+        149,
+        309
+      ]
+    },
+    {
+      "id": "18",
+      "layer": "l2_dynamic",
+      "mode": "grid5x2",
+      "frame_index": 2,
+      "file": "scenes/S10_entsorgung/l2_dynamic/yard_tools_sorting_s_02_trans_QA.webp",
+      "size": [
+        90,
+        296
+      ]
+    },
+    {
+      "id": "18",
+      "layer": "l2_dynamic",
+      "mode": "grid5x2",
+      "frame_index": 3,
+      "file": "scenes/S10_entsorgung/l2_dynamic/yard_tools_sorting_s_03_trans_QA.webp",
+      "size": [
+        244,
+        209
+      ]
+    },
+    {
+      "id": "18",
+      "layer": "l2_dynamic",
+      "mode": "grid5x2",
+      "frame_index": 4,
+      "file": "scenes/S10_entsorgung/l2_dynamic/yard_tools_sorting_s_04_trans_QA.webp",
+      "size": [
+        208,
+        217
+      ]
+    },
+    {
+      "id": "18",
+      "layer": "l2_dynamic",
+      "mode": "grid5x2",
+      "frame_index": 5,
+      "file": "scenes/S10_entsorgung/l2_dynamic/yard_tools_sorting_s_05_trans_QA.webp",
+      "size": [
+        219,
+        151
+      ]
+    },
+    {
+      "id": "18",
+      "layer": "l2_dynamic",
+      "mode": "grid5x2",
+      "frame_index": 6,
+      "file": "scenes/S10_entsorgung/l2_dynamic/yard_tools_sorting_s_06_trans_QA.webp",
+      "size": [
+        220,
+        309
+      ]
+    },
+    {
+      "id": "18",
+      "layer": "l2_dynamic",
+      "mode": "grid5x2",
+      "frame_index": 7,
+      "file": "scenes/S10_entsorgung/l2_dynamic/yard_tools_sorting_s_07_trans_QA.webp",
+      "size": [
+        237,
+        309
+      ]
+    },
+    {
+      "id": "18",
+      "layer": "l2_dynamic",
+      "mode": "grid5x2",
+      "frame_index": 8,
+      "file": "scenes/S10_entsorgung/l2_dynamic/yard_tools_sorting_s_08_trans_QA.webp",
+      "size": [
+        188,
+        249
+      ]
+    },
+    {
+      "id": "18",
+      "layer": "l2_dynamic",
+      "mode": "grid5x2",
+      "frame_index": 9,
+      "file": "scenes/S10_entsorgung/l2_dynamic/yard_tools_sorting_s_09_trans_QA.webp",
+      "size": [
+        212,
+        232
+      ]
+    },
+    {
+      "id": "18",
+      "layer": "l2_dynamic",
+      "mode": "grid5x2",
+      "frame_index": 10,
+      "file": "scenes/S10_entsorgung/l2_dynamic/yard_tools_sorting_s_10_trans_QA.webp",
+      "size": [
+        175,
+        254
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5020 @@
+{
+  "package_id": "growshop_equipment_frames",
+  "status": "qa_pending_review",
+  "source_sheets": 128,
+  "generated_webp_count": 514,
+  "keyer_notes": [
+    "out_sh_t3_02/shop_card: UNKEYED (manual QA needed)",
+    "out_sh_t3_02/tent_active: UNKEYED (manual QA needed)",
+    "out_sh_t3_02/tent_off: UNKEYED (manual QA needed)",
+    "out_sh_t3_02/tent_alt: UNKEYED (manual QA needed)"
+  ],
+  "items": [
+    {
+      "product_id": "akf_t2_01",
+      "name": "EcoCarbon 400 + Vorfilter-3er-Pack",
+      "mvp": true,
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/akf_t2_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/akf_t2_01_shop_card_trans_QA.webp",
+          "size": [
+            892,
+            631
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/akf_t2_01_tent_active_trans_QA.webp",
+          "size": [
+            1080,
+            613
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/akf_t2_01_tent_off_trans_QA.webp",
+          "size": [
+            827,
+            569
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/akf_t2_01_tent_alt_trans_QA.webp",
+          "size": [
+            827,
+            552
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "akf_t2_02",
+      "name": "ProPellet CTC75 (500 m³/h) + Hygiene-Set",
+      "mvp": true,
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/akf_t2_02__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/akf_t2_02_shop_card_trans_QA.webp",
+          "size": [
+            921,
+            667
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/akf_t2_02_tent_active_trans_QA.webp",
+          "size": [
+            1092,
+            688
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/akf_t2_02_tent_off_trans_QA.webp",
+          "size": [
+            805,
+            497
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/akf_t2_02_tent_alt_trans_QA.webp",
+          "size": [
+            806,
+            491
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "akf_t2_03",
+      "name": "Nachfüll-AKF HydroShield 600",
+      "mvp": true,
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/akf_t2_03__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/akf_t2_03_shop_card_trans_QA.webp",
+          "size": [
+            825,
+            601
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/akf_t2_03_tent_active_trans_QA.webp",
+          "size": [
+            1063,
+            463
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/akf_t2_03_tent_off_trans_QA.webp",
+          "size": [
+            764,
+            463
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/akf_t2_03_tent_alt_trans_QA.webp",
+          "size": [
+            850,
+            502
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ha_t1_01",
+      "name": "3x Einzel-DWC-Eimer Basis (Membranpumpe + Luftsteine)",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ha_t1_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ha_t1_01_shop_card_trans_QA.webp",
+          "size": [
+            449,
+            318
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ha_t1_01_tent_active_trans_QA.webp",
+          "size": [
+            507,
+            231
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ha_t1_01_tent_off_trans_QA.webp",
+          "size": [
+            508,
+            229
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ha_t1_01_tent_alt_trans_QA.webp",
+          "size": [
+            507,
+            275
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ha_t1_02",
+      "name": "3x DWC-Pro Eimer (Silent-Pumpe + Isolierhülle + Reserve-Steine)",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ha_t1_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ha_t1_02_shop_card_trans_QA.webp",
+          "size": [
+            471,
+            330
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ha_t1_02_tent_active_trans_QA.webp",
+          "size": [
+            522,
+            254
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ha_t1_02_tent_off_trans_QA.webp",
+          "size": [
+            522,
+            253
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ha_t1_02_tent_alt_trans_QA.webp",
+          "size": [
+            521,
+            304
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ha_t2_01",
+      "name": "NFT-Fließrinnen-Set (3 Pflanzen, 1 % Gefälle)",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ha_t2_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ha_t2_01_shop_card_trans_QA.webp",
+          "size": [
+            434,
+            330
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ha_t2_01_tent_active_trans_QA.webp",
+          "size": [
+            447,
+            307
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ha_t2_01_tent_off_trans_QA.webp",
+          "size": [
+            447,
+            306
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ha_t2_01_tent_alt_trans_QA.webp",
+          "size": [
+            447,
+            353
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ha_t2_02",
+      "name": "RDWC-3er-System + Externer Kontrolltank + Keramik-Diffusoren",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ha_t2_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ha_t2_02_shop_card_trans_QA.webp",
+          "size": [
+            514,
+            320
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ha_t2_02_tent_active_trans_QA.webp",
+          "size": [
+            518,
+            257
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ha_t2_02_tent_off_trans_QA.webp",
+          "size": [
+            517,
+            258
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ha_t2_02_tent_alt_trans_QA.webp",
+          "size": [
+            517,
+            332
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ha_t2_03",
+      "name": "LPA Niederdruck-Aeroponik-Anlage (inkl. Feinfilter & Ersatzdüsen)",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ha_t2_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ha_t2_03_shop_card_trans_QA.webp",
+          "size": [
+            423,
+            328
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ha_t2_03_tent_active_trans_QA.webp",
+          "size": [
+            442,
+            271
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ha_t2_03_tent_off_trans_QA.webp",
+          "size": [
+            442,
+            271
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ha_t2_03_tent_alt_trans_QA.webp",
+          "size": [
+            441,
+            354
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ha_t3_01",
+      "name": "OxyInject Mikroblasen-Generator + Optische DO-Sonde",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ha_t3_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ha_t3_01_shop_card_trans_QA.webp",
+          "size": [
+            389,
+            369
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ha_t3_01_tent_active_trans_QA.webp",
+          "size": [
+            389,
+            370
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ha_t3_01_tent_off_trans_QA.webp",
+          "size": [
+            389,
+            370
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ha_t3_01_tent_alt_trans_QA.webp",
+          "size": [
+            388,
+            370
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ha_t3_02",
+      "name": "Mini-USV Notstrom + Blasentank + Durchfluss-Alarm",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ha_t3_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ha_t3_02_shop_card_trans_QA.webp",
+          "size": [
+            494,
+            346
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ha_t3_02_tent_active_trans_QA.webp",
+          "size": [
+            487,
+            342
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ha_t3_02_tent_off_trans_QA.webp",
+          "size": [
+            487,
+            342
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ha_t3_02_tent_alt_trans_QA.webp",
+          "size": [
+            487,
+            342
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ha_t3_03",
+      "name": "HPA Hochdruck-Aeroponik 50 µm (Impuls-Controller + Blasentank)",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ha_t3_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ha_t3_03_shop_card_trans_QA.webp",
+          "size": [
+            413,
+            348
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ha_t3_03_tent_active_trans_QA.webp",
+          "size": [
+            420,
+            320
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ha_t3_03_tent_off_trans_QA.webp",
+          "size": [
+            420,
+            320
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ha_t3_03_tent_alt_trans_QA.webp",
+          "size": [
+            420,
+            368
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "hr_t1_01",
+      "name": "Flutwanne DIY 60 L + Blähton 45 L + Wasch-Sieb",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/hr_t1_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/hr_t1_01_shop_card_trans_QA.webp",
+          "size": [
+            495,
+            327
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/hr_t1_01_tent_active_trans_QA.webp",
+          "size": [
+            488,
+            226
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/hr_t1_01_tent_off_trans_QA.webp",
+          "size": [
+            488,
+            226
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/hr_t1_01_tent_alt_trans_QA.webp",
+          "size": [
+            497,
+            290
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "hr_t1_02",
+      "name": "EbbeFlut StartSet 60 L + Digital-Minutentimer + Blähton",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/hr_t1_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/hr_t1_02_shop_card_trans_QA.webp",
+          "size": [
+            431,
+            365
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/hr_t1_02_tent_active_trans_QA.webp",
+          "size": [
+            393,
+            332
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/hr_t1_02_tent_off_trans_QA.webp",
+          "size": [
+            393,
+            332
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/hr_t1_02_tent_alt_trans_QA.webp",
+          "size": [
+            393,
+            332
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "hr_t1_03",
+      "name": "Wohnraum-Auslaufschutz-Set (Notüberlauf + Rückschlag + Wanne)",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/hr_t1_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/hr_t1_03_shop_card_trans_QA.webp",
+          "size": [
+            488,
+            384
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/hr_t1_03_tent_active_trans_QA.webp",
+          "size": [
+            488,
+            372
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/hr_t1_03_tent_off_trans_QA.webp",
+          "size": [
+            488,
+            372
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/hr_t1_03_tent_alt_trans_QA.webp",
+          "size": [
+            488,
+            367
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "hr_t2_01",
+      "name": "3er-Durchfluss-Eimer Rezirkulation (90-L-Tank)",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/hr_t2_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/hr_t2_01_shop_card_trans_QA.webp",
+          "size": [
+            488,
+            306
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/hr_t2_01_tent_active_trans_QA.webp",
+          "size": [
+            503,
+            212
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/hr_t2_01_tent_off_trans_QA.webp",
+          "size": [
+            502,
+            212
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/hr_t2_01_tent_alt_trans_QA.webp",
+          "size": [
+            502,
+            250
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "hr_t2_02",
+      "name": "IsoTank 120 L Rezirkulations-System + Scheibenfilter + Reiniger",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/hr_t2_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/hr_t2_02_shop_card_trans_QA.webp",
+          "size": [
+            347,
+            375
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/hr_t2_02_tent_active_trans_QA.webp",
+          "size": [
+            355,
+            370
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/hr_t2_02_tent_off_trans_QA.webp",
+          "size": [
+            354,
+            370
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/hr_t2_02_tent_alt_trans_QA.webp",
+          "size": [
+            398,
+            372
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "hr_t2_03",
+      "name": "Hybrid-Substrat Blähton-Kokos 1:1 (50 L) + Filtervlies",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/hr_t2_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/hr_t2_03_shop_card_trans_QA.webp",
+          "size": [
+            477,
+            347
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/hr_t2_03_tent_active_trans_QA.webp",
+          "size": [
+            470,
+            183
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/hr_t2_03_tent_off_trans_QA.webp",
+          "size": [
+            470,
+            183
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/hr_t2_03_tent_alt_trans_QA.webp",
+          "size": [
+            489,
+            204
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "hr_t3_01",
+      "name": "MagnetKreisel-Pumpe Extern + Sekundentakt-Ventile",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/hr_t3_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/hr_t3_01_shop_card_trans_QA.webp",
+          "size": [
+            505,
+            302
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/hr_t3_01_tent_active_trans_QA.webp",
+          "size": [
+            518,
+            303
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/hr_t3_01_tent_off_trans_QA.webp",
+          "size": [
+            518,
+            303
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/hr_t3_01_tent_alt_trans_QA.webp",
+          "size": [
+            518,
+            303
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "hr_t3_02",
+      "name": "Zero-Discharge Dual-Tank-Anlage + Inline-UV-C Entkeimer",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/hr_t3_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/hr_t3_02_shop_card_trans_QA.webp",
+          "size": [
+            450,
+            366
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/hr_t3_02_tent_active_trans_QA.webp",
+          "size": [
+            446,
+            334
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/hr_t3_02_tent_off_trans_QA.webp",
+          "size": [
+            446,
+            334
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/hr_t3_02_tent_alt_trans_QA.webp",
+          "size": [
+            446,
+            334
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "hr_t3_03",
+      "name": "Profi-Hybrid-Tisch (Umschaltbar Rezirkulation / Drain-to-Waste)",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/hr_t3_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/hr_t3_03_shop_card_trans_QA.webp",
+          "size": [
+            478,
+            359
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/hr_t3_03_tent_active_trans_QA.webp",
+          "size": [
+            480,
+            369
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/hr_t3_03_tent_off_trans_QA.webp",
+          "size": [
+            480,
+            321
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/hr_t3_03_tent_alt_trans_QA.webp",
+          "size": [
+            480,
+            369
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "led_acc_t1_01",
+      "name": "KlickUhr Mechanisch + Seilzug-Paar",
+      "mvp": true,
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/led_acc_t1_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/led_acc_t1_01_shop_card_trans_QA.webp",
+          "size": [
+            769,
+            598
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/led_acc_t1_01_tent_active_trans_QA.webp",
+          "size": [
+            896,
+            808
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/led_acc_t1_01_tent_off_trans_QA.webp",
+          "size": [
+            903,
+            808
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/led_acc_t1_01_tent_alt_trans_QA.webp",
+          "size": [
+            903,
+            808
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "led_acc_t1_02",
+      "name": "DigiTakt Zeitschaltuhr + Ratschen-Pro",
+      "mvp": true,
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/led_acc_t1_02__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/led_acc_t1_02_shop_card_trans_QA.webp",
+          "size": [
+            845,
+            671
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/led_acc_t1_02_tent_active_trans_QA.webp",
+          "size": [
+            852,
+            613
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/led_acc_t1_02_tent_off_trans_QA.webp",
+          "size": [
+            853,
+            613
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/led_acc_t1_02_tent_alt_trans_QA.webp",
+          "size": [
+            826,
+            613
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "led_t1_01",
+      "name": "FunzelBoard 120W (fix)",
+      "mvp": true,
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/led_t1_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/led_t1_01_shop_card_trans_QA.webp",
+          "size": [
+            948,
+            423
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/led_t1_01_tent_active_trans_QA.webp",
+          "size": [
+            953,
+            237
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/led_t1_01_tent_off_trans_QA.webp",
+          "size": [
+            954,
+            205
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/led_t1_01_tent_alt_trans_QA.webp",
+          "size": [
+            954,
+            311
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "led_t1_02",
+      "name": "FuchsStart 150W (3-Stufen)",
+      "mvp": true,
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/led_t1_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/led_t1_02_shop_card_trans_QA.webp",
+          "size": [
+            976,
+            543
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/led_t1_02_tent_active_trans_QA.webp",
+          "size": [
+            982,
+            475
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/led_t1_02_tent_off_trans_QA.webp",
+          "size": [
+            982,
+            427
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/led_t1_02_tent_alt_trans_QA.webp",
+          "size": [
+            982,
+            453
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "led_t1_03",
+      "name": "MiniSun 150W Stufenlos",
+      "mvp": true,
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/led_t1_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/led_t1_03_shop_card_trans_QA.webp",
+          "size": [
+            936,
+            381
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/led_t1_03_tent_active_trans_QA.webp",
+          "size": [
+            962,
+            339
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/led_t1_03_tent_off_trans_QA.webp",
+          "size": [
+            961,
+            298
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/led_t1_03_tent_alt_trans_QA.webp",
+          "size": [
+            961,
+            335
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "led_t2_01",
+      "name": "QuadPanel 240W Dim",
+      "mvp": true,
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/led_t2_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/led_t2_01_shop_card_trans_QA.webp",
+          "size": [
+            1016,
+            461
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/led_t2_01_tent_active_trans_QA.webp",
+          "size": [
+            1032,
+            380
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/led_t2_01_tent_off_trans_QA.webp",
+          "size": [
+            1032,
+            372
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/led_t2_01_tent_alt_trans_QA.webp",
+          "size": [
+            1032,
+            375
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "led_t2_02",
+      "name": "RasterBar 260W (4-Bar)",
+      "mvp": true,
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/led_t2_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/led_t2_02_shop_card_trans_QA.webp",
+          "size": [
+            1013,
+            451
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/led_t2_02_tent_active_trans_QA.webp",
+          "size": [
+            1018,
+            373
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/led_t2_02_tent_off_trans_QA.webp",
+          "size": [
+            1018,
+            369
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/led_t2_02_tent_alt_trans_QA.webp",
+          "size": [
+            1018,
+            369
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "led_t2_03",
+      "name": "EvoGrid 300W (0-10V Ready)",
+      "mvp": true,
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/led_t2_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/led_t2_03_shop_card_trans_QA.webp",
+          "size": [
+            978,
+            445
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/led_t2_03_tent_active_trans_QA.webp",
+          "size": [
+            978,
+            314
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/led_t2_03_tent_off_trans_QA.webp",
+          "size": [
+            978,
+            311
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/led_t2_03_tent_alt_trans_QA.webp",
+          "size": [
+            978,
+            315
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "led_t3_01",
+      "name": "ApexBar 320W (10 % Blau-Optimum)",
+      "mvp": true,
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/led_t3_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/led_t3_01_shop_card_trans_QA.webp",
+          "size": [
+            1019,
+            586
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/led_t3_01_tent_active_trans_QA.webp",
+          "size": [
+            1018,
+            577
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/led_t3_01_tent_off_trans_QA.webp",
+          "size": [
+            1018,
+            577
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/led_t3_01_tent_alt_trans_QA.webp",
+          "size": [
+            1018,
+            577
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "led_t3_02",
+      "name": "ePAR-Matrix 360W (inkl. 6 % Far-Red)",
+      "mvp": true,
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/led_t3_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/led_t3_02_shop_card_trans_QA.webp",
+          "size": [
+            1044,
+            575
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/led_t3_02_tent_active_trans_QA.webp",
+          "size": [
+            1042,
+            407
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/led_t3_02_tent_off_trans_QA.webp",
+          "size": [
+            1043,
+            398
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/led_t3_02_tent_alt_trans_QA.webp",
+          "size": [
+            1042,
+            398
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "led_t3_03",
+      "name": "PhotonLab 420W Dual-Channel",
+      "mvp": true,
+      "zone": "zone_lamp",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/led_t3_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/led_t3_03_shop_card_trans_QA.webp",
+          "size": [
+            1038,
+            584
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/led_t3_03_tent_active_trans_QA.webp",
+          "size": [
+            1043,
+            463
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/led_t3_03_tent_off_trans_QA.webp",
+          "size": [
+            1042,
+            461
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/led_t3_03_tent_alt_trans_QA.webp",
+          "size": [
+            1043,
+            461
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ls_t1_01",
+      "name": "BioBett Living-Start 50 L",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ls_t1_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ls_t1_01_shop_card_trans_QA.webp",
+          "size": [
+            493,
+            310
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ls_t1_01_tent_active_trans_QA.webp",
+          "size": [
+            466,
+            248
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ls_t1_01_tent_off_trans_QA.webp",
+          "size": [
+            466,
+            248
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ls_t1_01_tent_alt_trans_QA.webp",
+          "size": [
+            494,
+            260
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ls_t1_02",
+      "name": "LebendErde Vollkompost 60 L + Wurmhumus",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ls_t1_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ls_t1_02_shop_card_trans_QA.webp",
+          "size": [
+            389,
+            376
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ls_t1_02_tent_active_trans_QA.webp",
+          "size": [
+            514,
+            176
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ls_t1_02_tent_off_trans_QA.webp",
+          "size": [
+            515,
+            176
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ls_t1_02_tent_alt_trans_QA.webp",
+          "size": [
+            514,
+            179
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ls_t1_03",
+      "name": "3x 30-L-Stofftopf + Hanf-Mulchmatten + Chlor-Aktivkohlebrause",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ls_t1_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ls_t1_03_shop_card_trans_QA.webp",
+          "size": [
+            474,
+            342
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ls_t1_03_tent_active_trans_QA.webp",
+          "size": [
+            514,
+            174
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ls_t1_03_tent_off_trans_QA.webp",
+          "size": [
+            514,
+            174
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ls_t1_03_tent_alt_trans_QA.webp",
+          "size": [
+            521,
+            240
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ls_t1_out_01",
+      "name": "Balkon-Hochbeet 120 L + Sicherungsgitter + Stroh-Mulch",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ls_t1_out_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ls_t1_out_01_shop_card_trans_QA.webp",
+          "size": [
+            412,
+            360
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ls_t1_out_01_tent_active_trans_QA.webp",
+          "size": [
+            398,
+            248
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ls_t1_out_01_tent_off_trans_QA.webp",
+          "size": [
+            398,
+            248
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ls_t1_out_01_tent_alt_trans_QA.webp",
+          "size": [
+            398,
+            321
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ls_t1_out_02",
+      "name": "Lärche-Hochbeet Lock 180 L + Komposter + Hand-Grabegabel",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ls_t1_out_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ls_t1_out_02_shop_card_trans_QA.webp",
+          "size": [
+            479,
+            309
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ls_t1_out_02_tent_active_trans_QA.webp",
+          "size": [
+            481,
+            228
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ls_t1_out_02_tent_off_trans_QA.webp",
+          "size": [
+            477,
+            259
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ls_t1_out_02_tent_alt_trans_QA.webp",
+          "size": [
+            446,
+            295
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ls_t2_01",
+      "name": "No-Till Stoffbeet 100 L + Lavagranulat",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ls_t2_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ls_t2_01_shop_card_trans_QA.webp",
+          "size": [
+            501,
+            351
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ls_t2_01_tent_active_trans_QA.webp",
+          "size": [
+            430,
+            321
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ls_t2_01_tent_off_trans_QA.webp",
+          "size": [
+            430,
+            321
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ls_t2_01_tent_alt_trans_QA.webp",
+          "size": [
+            478,
+            329
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ls_t2_02",
+      "name": "No-Till Pro-Beet 150 L + Analog-Tensiometer",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ls_t2_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ls_t2_02_shop_card_trans_QA.webp",
+          "size": [
+            504,
+            352
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ls_t2_02_tent_active_trans_QA.webp",
+          "size": [
+            428,
+            371
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ls_t2_02_tent_off_trans_QA.webp",
+          "size": [
+            428,
+            371
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ls_t2_02_tent_alt_trans_QA.webp",
+          "size": [
+            482,
+            370
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ls_t2_03",
+      "name": "Gründüngung (Weißklee/Phacelia) + Bentonit/Lava + Dolomitkalk",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ls_t2_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ls_t2_03_shop_card_trans_QA.webp",
+          "size": [
+            395,
+            315
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ls_t2_03_tent_active_trans_QA.webp",
+          "size": [
+            479,
+            210
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ls_t2_03_tent_off_trans_QA.webp",
+          "size": [
+            479,
+            183
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ls_t2_03_tent_alt_trans_QA.webp",
+          "size": [
+            502,
+            289
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ls_t2_04",
+      "name": "Aktiv-Kompost & Pflanzenkohle-Mix 40 L + Starter-Frass",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ls_t2_04__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ls_t2_04_shop_card_trans_QA.webp",
+          "size": [
+            363,
+            341
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ls_t2_04_tent_active_trans_QA.webp",
+          "size": [
+            516,
+            182
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ls_t2_04_tent_off_trans_QA.webp",
+          "size": [
+            516,
+            183
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ls_t2_04_tent_alt_trans_QA.webp",
+          "size": [
+            526,
+            213
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ls_t3_01",
+      "name": "Ko-Kompostierte Pflanzenkohle (Biochar) 20 L + Rein-Mineralmehle",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ls_t3_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ls_t3_01_shop_card_trans_QA.webp",
+          "size": [
+            404,
+            346
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ls_t3_01_tent_active_trans_QA.webp",
+          "size": [
+            518,
+            199
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ls_t3_01_tent_off_trans_QA.webp",
+          "size": [
+            518,
+            199
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ls_t3_01_tent_alt_trans_QA.webp",
+          "size": [
+            520,
+            241
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ls_t3_02",
+      "name": "AeroExtrakt DO-Überwachter Komposttee-Brauer 20 L",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ls_t3_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ls_t3_02_shop_card_trans_QA.webp",
+          "size": [
+            220,
+            369
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ls_t3_02_tent_active_trans_QA.webp",
+          "size": [
+            215,
+            358
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ls_t3_02_tent_off_trans_QA.webp",
+          "size": [
+            215,
+            358
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ls_t3_02_tent_alt_trans_QA.webp",
+          "size": [
+            215,
+            403
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ls_t3_03",
+      "name": "Modulares Premium-No-Till-Hochbeet + Thermokomposter + Sensorik",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ls_t3_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ls_t3_03_shop_card_trans_QA.webp",
+          "size": [
+            507,
+            298
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ls_t3_03_tent_active_trans_QA.webp",
+          "size": [
+            506,
+            227
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ls_t3_03_tent_off_trans_QA.webp",
+          "size": [
+            506,
+            228
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ls_t3_03_tent_alt_trans_QA.webp",
+          "size": [
+            521,
+            254
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "met_t1_01",
+      "name": "KlimaMini Thermo-Hygrometer",
+      "mvp": true,
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/met_t1_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/met_t1_01_shop_card_trans_QA.webp",
+          "size": [
+            716,
+            664
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/met_t1_01_tent_active_trans_QA.webp",
+          "size": [
+            732,
+            627
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/met_t1_01_tent_off_trans_QA.webp",
+          "size": [
+            732,
+            626
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/met_t1_01_tent_alt_trans_QA.webp",
+          "size": [
+            732,
+            626
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "met_t1_02",
+      "name": "DualCheck Digital (Min/Max + pH-Teststreifen)",
+      "mvp": true,
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/met_t1_02__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/met_t1_02_shop_card_trans_QA.webp",
+          "size": [
+            885,
+            703
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/met_t1_02_tent_active_trans_QA.webp",
+          "size": [
+            762,
+            600
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/met_t1_02_tent_off_trans_QA.webp",
+          "size": [
+            762,
+            600
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/met_t1_02_tent_alt_trans_QA.webp",
+          "size": [
+            761,
+            600
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "met_t1_03",
+      "name": "KlimaFunksensor Duo (2 Zonen + Alarm)",
+      "mvp": true,
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/met_t1_03__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/met_t1_03_shop_card_trans_QA.webp",
+          "size": [
+            886,
+            585
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/met_t1_03_tent_active_trans_QA.webp",
+          "size": [
+            902,
+            538
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/met_t1_03_tent_off_trans_QA.webp",
+          "size": [
+            901,
+            538
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/met_t1_03_tent_alt_trans_QA.webp",
+          "size": [
+            902,
+            623
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "met_t2_01",
+      "name": "GelbStift pH/EC Kombi (1-Punkt)",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/met_t2_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/met_t2_01_shop_card_trans_QA.webp",
+          "size": [
+            663,
+            698
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/met_t2_01_tent_active_trans_QA.webp",
+          "size": [
+            285,
+            738
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/met_t2_01_tent_off_trans_QA.webp",
+          "size": [
+            506,
+            727
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/met_t2_01_tent_alt_trans_QA.webp",
+          "size": [
+            846,
+            521
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "met_t2_02",
+      "name": "ProPen pH & EC Set (2-Punkt, ATC, KCl & Puffer)",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/met_t2_02__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/met_t2_02_shop_card_trans_QA.webp",
+          "size": [
+            805,
+            749
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/met_t2_02_tent_active_trans_QA.webp",
+          "size": [
+            757,
+            617
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/met_t2_02_tent_off_trans_QA.webp",
+          "size": [
+            778,
+            423
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/met_t2_02_tent_alt_trans_QA.webp",
+          "size": [
+            801,
+            629
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "met_t2_03",
+      "name": "Lux2PAR Basis-Quantenmeter + Outdoor-Logger",
+      "mvp": true,
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/met_t2_03__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/met_t2_03_shop_card_trans_QA.webp",
+          "size": [
+            611,
+            692
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/met_t2_03_tent_active_trans_QA.webp",
+          "size": [
+            503,
+            770
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/met_t2_03_tent_off_trans_QA.webp",
+          "size": [
+            503,
+            686
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/met_t2_03_tent_alt_trans_QA.webp",
+          "size": [
+            581,
+            686
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "met_t2_04",
+      "name": "Dauer-Tankmonitor (pH/EC/Temp) + Boden-Slurry-Kit",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/met_t2_04__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/met_t2_04_shop_card_trans_QA.webp",
+          "size": [
+            482,
+            360
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/met_t2_04_tent_active_trans_QA.webp",
+          "size": [
+            474,
+            353
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/met_t2_04_tent_off_trans_QA.webp",
+          "size": [
+            474,
+            353
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/met_t2_04_tent_alt_trans_QA.webp",
+          "size": [
+            474,
+            353
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "met_t3_01",
+      "name": "LabBench pH/EC/Temp + Präzisions-Salzwaage",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/met_t3_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/met_t3_01_shop_card_trans_QA.webp",
+          "size": [
+            1010,
+            701
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/met_t3_01_tent_active_trans_QA.webp",
+          "size": [
+            983,
+            587
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/met_t3_01_tent_off_trans_QA.webp",
+          "size": [
+            983,
+            595
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/met_t3_01_tent_alt_trans_QA.webp",
+          "size": [
+            983,
+            595
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "met_t3_02",
+      "name": "IR-LeafTemp + TDR-Substratsonde (VWC/Poren-EC/Temp)",
+      "mvp": true,
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/met_t3_02__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/met_t3_02_shop_card_trans_QA.webp",
+          "size": [
+            743,
+            671
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/met_t3_02_tent_active_trans_QA.webp",
+          "size": [
+            819,
+            683
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/met_t3_02_tent_off_trans_QA.webp",
+          "size": [
+            819,
+            682
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/met_t3_02_tent_alt_trans_QA.webp",
+          "size": [
+            819,
+            682
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "met_t3_03",
+      "name": "Ionen-Photometer + Inline-Sonde (pH/EC/DO/ORP) + Strommesser",
+      "mvp": true,
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/met_t3_03__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/met_t3_03_shop_card_trans_QA.webp",
+          "size": [
+            926,
+            638
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/met_t3_03_tent_active_trans_QA.webp",
+          "size": [
+            917,
+            391
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/met_t3_03_tent_off_trans_QA.webp",
+          "size": [
+            916,
+            391
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/met_t3_03_tent_alt_trans_QA.webp",
+          "size": [
+            917,
+            571
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "met_t3_04",
+      "name": "Outdoor-Wetterstation + Boden- & Schwermetall-Labor-Kit",
+      "mvp": false,
+      "zone": "zone_pole_wall",
+      "anchor": "center_left",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/met_t3_04__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/met_t3_04_shop_card_trans_QA.webp",
+          "size": [
+            423,
+            340
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/met_t3_04_tent_active_trans_QA.webp",
+          "size": [
+            425,
+            340
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/met_t3_04_tent_off_trans_QA.webp",
+          "size": [
+            412,
+            340
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/met_t3_04_tent_alt_trans_QA.webp",
+          "size": [
+            434,
+            339
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t1_01",
+      "name": "Grün&Blüte Duo (2x 500 ml)",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t1_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t1_01_shop_card_trans_QA.webp",
+          "size": [
+            642,
+            639
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t1_01_tent_active_trans_QA.webp",
+          "size": [
+            626,
+            664
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t1_01_tent_off_trans_QA.webp",
+          "size": [
+            625,
+            664
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t1_01_tent_alt_trans_QA.webp",
+          "size": [
+            791,
+            640
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t1_02",
+      "name": "StartKomplett A+B (2x 1 L)",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t1_02__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t1_02_shop_card_trans_QA.webp",
+          "size": [
+            793,
+            699
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t1_02_tent_active_trans_QA.webp",
+          "size": [
+            914,
+            630
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t1_02_tent_off_trans_QA.webp",
+          "size": [
+            913,
+            630
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t1_02_tent_alt_trans_QA.webp",
+          "size": [
+            1013,
+            639
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t1_03",
+      "name": "Outdoor-Langzeit-Pellets (2 kg)",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t1_03__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t1_03_shop_card_trans_QA.webp",
+          "size": [
+            366,
+            336
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t1_03_tent_active_trans_QA.webp",
+          "size": [
+            325,
+            304
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t1_03_tent_off_trans_QA.webp",
+          "size": [
+            367,
+            323
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t1_03_tent_alt_trans_QA.webp",
+          "size": [
+            441,
+            334
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t1_ls_01",
+      "name": "TopDress Bio-Mix (Wurmhumus + Urgesteinsmehl 3 kg)",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t1_ls_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t1_ls_01_shop_card_trans_QA.webp",
+          "size": [
+            416,
+            362
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t1_ls_01_tent_active_trans_QA.webp",
+          "size": [
+            453,
+            313
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t1_ls_01_tent_off_trans_QA.webp",
+          "size": [
+            456,
+            340
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t1_ls_01_tent_alt_trans_QA.webp",
+          "size": [
+            457,
+            331
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t1_ls_02",
+      "name": "Flüssig-Organik Sanft (Veg + Blüte, 2x 1 L)",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t1_ls_02__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t1_ls_02_shop_card_trans_QA.webp",
+          "size": [
+            294,
+            346
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t1_ls_02_tent_active_trans_QA.webp",
+          "size": [
+            394,
+            330
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t1_ls_02_tent_off_trans_QA.webp",
+          "size": [
+            394,
+            330
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t1_ls_02_tent_alt_trans_QA.webp",
+          "size": [
+            434,
+            324
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t1_sl_01",
+      "name": "Kokos & Hydro A+B Basis (2x 1 L) + Pipetten-Set",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t1_sl_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t1_sl_01_shop_card_trans_QA.webp",
+          "size": [
+            390,
+            378
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t1_sl_01_tent_active_trans_QA.webp",
+          "size": [
+            439,
+            332
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t1_sl_01_tent_off_trans_QA.webp",
+          "size": [
+            481,
+            359
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t1_sl_01_tent_alt_trans_QA.webp",
+          "size": [
+            491,
+            343
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t2_01",
+      "name": "Phasen-3-Part + CalMag Basis",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t2_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t2_01_shop_card_trans_QA.webp",
+          "size": [
+            788,
+            677
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t2_01_tent_active_trans_QA.webp",
+          "size": [
+            890,
+            550
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t2_01_tent_off_trans_QA.webp",
+          "size": [
+            966,
+            577
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t2_01_tent_alt_trans_QA.webp",
+          "size": [
+            930,
+            633
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t2_02",
+      "name": "PhasenProfil 3-Part + Einzel-CalMag + Mikro-Fix",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t2_02__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t2_02_shop_card_trans_QA.webp",
+          "size": [
+            884,
+            674
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t2_02_tent_active_trans_QA.webp",
+          "size": [
+            963,
+            548
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t2_02_tent_off_trans_QA.webp",
+          "size": [
+            1026,
+            563
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t2_02_tent_alt_trans_QA.webp",
+          "size": [
+            1020,
+            610
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t2_03",
+      "name": "HydroChelat Pro (Fe-DTPA & pH-Stabilisator)",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t2_03__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t2_03_shop_card_trans_QA.webp",
+          "size": [
+            294,
+            303
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t2_03_tent_active_trans_QA.webp",
+          "size": [
+            402,
+            306
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t2_03_tent_off_trans_QA.webp",
+          "size": [
+            358,
+            315
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t2_03_tent_alt_trans_QA.webp",
+          "size": [
+            444,
+            308
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t2_bio_01",
+      "name": "MykoPlus AMF (Rhizophagus) + PGPR/Trichoderma-Kit",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t2_bio_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t2_bio_01_shop_card_trans_QA.webp",
+          "size": [
+            389,
+            328
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t2_bio_01_tent_active_trans_QA.webp",
+          "size": [
+            406,
+            316
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t2_bio_01_tent_off_trans_QA.webp",
+          "size": [
+            325,
+            304
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t2_bio_01_tent_alt_trans_QA.webp",
+          "size": [
+            433,
+            325
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t2_bio_02",
+      "name": "HydroGuard Bacillus-Stämme (Pythium-Schutz)",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t2_bio_02__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t2_bio_02_shop_card_trans_QA.webp",
+          "size": [
+            339,
+            371
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t2_bio_02_tent_active_trans_QA.webp",
+          "size": [
+            322,
+            355
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t2_bio_02_tent_off_trans_QA.webp",
+          "size": [
+            322,
+            355
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t2_bio_02_tent_alt_trans_QA.webp",
+          "size": [
+            319,
+            344
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t2_org_01",
+      "name": "Organik-Duo Veg/Blüte + Algenkalk + Pflanzenmehle",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t2_org_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t2_org_01_shop_card_trans_QA.webp",
+          "size": [
+            446,
+            304
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t2_org_01_tent_active_trans_QA.webp",
+          "size": [
+            486,
+            271
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t2_org_01_tent_off_trans_QA.webp",
+          "size": [
+            401,
+            315
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t2_org_01_tent_alt_trans_QA.webp",
+          "size": [
+            508,
+            268
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t2_out_01",
+      "name": "Outdoor-CRF Kontrollierte Freisetzung (2,5 kg)",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t2_out_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t2_out_01_shop_card_trans_QA.webp",
+          "size": [
+            412,
+            329
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t2_out_01_tent_active_trans_QA.webp",
+          "size": [
+            379,
+            286
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t2_out_01_tent_off_trans_QA.webp",
+          "size": [
+            379,
+            286
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t2_out_01_tent_alt_trans_QA.webp",
+          "size": [
+            366,
+            393
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t3_01",
+      "name": "Massenbilanz Einzelsalz-Koffer (NO3-/NH4+ getrennt)",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t3_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t3_01_shop_card_trans_QA.webp",
+          "size": [
+            812,
+            771
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t3_01_tent_active_trans_QA.webp",
+          "size": [
+            784,
+            677
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t3_01_tent_off_trans_QA.webp",
+          "size": [
+            784,
+            383
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t3_01_tent_alt_trans_QA.webp",
+          "size": [
+            782,
+            768
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t3_02",
+      "name": "Mono-Silizium K2SiO3 Hochrein + Kalium-Supplement",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t3_02__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t3_02_shop_card_trans_QA.webp",
+          "size": [
+            349,
+            365
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t3_02_tent_active_trans_QA.webp",
+          "size": [
+            373,
+            313
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t3_02_tent_off_trans_QA.webp",
+          "size": [
+            424,
+            350
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t3_02_tent_alt_trans_QA.webp",
+          "size": [
+            481,
+            354
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "nut_t3_03",
+      "name": "Sekundär-Konsortium (AMF-Trockenstress + Endophyten + ISR)",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/nut_t3_03__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/nut_t3_03_shop_card_trans_QA.webp",
+          "size": [
+            367,
+            332
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/nut_t3_03_tent_active_trans_QA.webp",
+          "size": [
+            364,
+            292
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/nut_t3_03_tent_off_trans_QA.webp",
+          "size": [
+            413,
+            305
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/nut_t3_03_tent_alt_trans_QA.webp",
+          "size": [
+            472,
+            297
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "out_care_t2_01",
+      "name": "Regenwasser-Tonne 120 L mit Filter + Schneckenkragen + Netz",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/out_care_t2_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/out_care_t2_01_shop_card_trans_QA.webp",
+          "size": [
+            331,
+            365
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/out_care_t2_01_tent_active_trans_QA.webp",
+          "size": [
+            341,
+            376
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/out_care_t2_01_tent_off_trans_QA.webp",
+          "size": [
+            341,
+            328
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/out_care_t2_01_tent_alt_trans_QA.webp",
+          "size": [
+            380,
+            360
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "out_care_t3_01",
+      "name": "Profi-Spalier & Doppel-Trellis-Rahmen (Outdoor)",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/out_care_t3_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/out_care_t3_01_shop_card_trans_QA.webp",
+          "size": [
+            412,
+            384
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/out_care_t3_01_tent_active_trans_QA.webp",
+          "size": [
+            398,
+            374
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/out_care_t3_01_tent_off_trans_QA.webp",
+          "size": [
+            379,
+            191
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/out_care_t3_01_tent_alt_trans_QA.webp",
+          "size": [
+            400,
+            374
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "out_sh_t2_01",
+      "name": "RegenSchirm UV-Dach (Balkon-Haube)",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/out_sh_t2_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/out_sh_t2_01_shop_card_trans_QA.webp",
+          "size": [
+            431,
+            349
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/out_sh_t2_01_tent_active_trans_QA.webp",
+          "size": [
+            390,
+            337
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/out_sh_t2_01_tent_off_trans_QA.webp",
+          "size": [
+            92,
+            334
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/out_sh_t2_01_tent_alt_trans_QA.webp",
+          "size": [
+            391,
+            337
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "out_sh_t2_02",
+      "name": "PolyCarb Mini-Gewächshaus Lock",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/out_sh_t2_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/out_sh_t2_02_shop_card_trans_QA.webp",
+          "size": [
+            305,
+            374
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/out_sh_t2_02_tent_active_trans_QA.webp",
+          "size": [
+            290,
+            394
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/out_sh_t2_02_tent_off_trans_QA.webp",
+          "size": [
+            298,
+            360
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/out_sh_t2_02_tent_alt_trans_QA.webp",
+          "size": [
+            507,
+            370
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "out_sh_t2_03",
+      "name": "Schattier- & Hagelschutz-Set (35 %)",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/out_sh_t2_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/out_sh_t2_03_shop_card_trans_QA.webp",
+          "size": [
+            477,
+            384
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/out_sh_t2_03_tent_active_trans_QA.webp",
+          "size": [
+            450,
+            356
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/out_sh_t2_03_tent_off_trans_QA.webp",
+          "size": [
+            450,
+            356
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/out_sh_t2_03_tent_alt_trans_QA.webp",
+          "size": [
+            450,
+            357
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "out_sh_t3_01",
+      "name": "Alu-Glas-Balkonhaus mit Firstlüftung",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/out_sh_t3_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/out_sh_t3_01_shop_card_trans_QA.webp",
+          "size": [
+            447,
+            362
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/out_sh_t3_01_tent_active_trans_QA.webp",
+          "size": [
+            426,
+            368
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/out_sh_t3_01_tent_off_trans_QA.webp",
+          "size": [
+            426,
+            334
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/out_sh_t3_01_tent_alt_trans_QA.webp",
+          "size": [
+            426,
+            366
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "out_sh_t3_02",
+      "name": "PollenSchutz-Vlies & Filter-Lüftermodul",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/out_sh_t3_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/out_sh_t3_02_shop_card_trans_QA.webp",
+          "size": [
+            576,
+            432
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/out_sh_t3_02_tent_active_trans_QA.webp",
+          "size": [
+            576,
+            432
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/out_sh_t3_02_tent_off_trans_QA.webp",
+          "size": [
+            576,
+            432
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/out_sh_t3_02_tent_alt_trans_QA.webp",
+          "size": [
+            576,
+            432
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "out_soil_t1_01",
+      "name": "3x 20-L-Outdoor-Kübel + Balkon-Erde 60 L",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/out_soil_t1_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/out_soil_t1_01_shop_card_trans_QA.webp",
+          "size": [
+            410,
+            376
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/out_soil_t1_01_tent_active_trans_QA.webp",
+          "size": [
+            516,
+            183
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/out_soil_t1_01_tent_off_trans_QA.webp",
+          "size": [
+            516,
+            184
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/out_soil_t1_01_tent_alt_trans_QA.webp",
+          "size": [
+            516,
+            194
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "out_soil_t1_02",
+      "name": "3x 25-L-Helltöpfe auf Füßen + Blähton-Drainage + Erde",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/out_soil_t1_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/out_soil_t1_02_shop_card_trans_QA.webp",
+          "size": [
+            482,
+            286
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/out_soil_t1_02_tent_active_trans_QA.webp",
+          "size": [
+            502,
+            208
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/out_soil_t1_02_tent_off_trans_QA.webp",
+          "size": [
+            502,
+            208
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/out_soil_t1_02_tent_alt_trans_QA.webp",
+          "size": [
+            502,
+            216
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "out_soil_t1_03",
+      "name": "Vorzucht-Töpfe + Vlies-Frostschutzhauben (3er) + Stützstäbe",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/out_soil_t1_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/out_soil_t1_03_shop_card_trans_QA.webp",
+          "size": [
+            494,
+            336
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/out_soil_t1_03_tent_active_trans_QA.webp",
+          "size": [
+            481,
+            305
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/out_soil_t1_03_tent_off_trans_QA.webp",
+          "size": [
+            482,
+            214
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/out_soil_t1_03_tent_alt_trans_QA.webp",
+          "size": [
+            506,
+            327
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ph_t1_01",
+      "name": "Ernte-Startpack (Schere + Trockennetz + 30x Lupe)",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ph_t1_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ph_t1_01_shop_card_trans_QA.webp",
+          "size": [
+            901,
+            629
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ph_t1_01_tent_active_trans_QA.webp",
+          "size": [
+            694,
+            820
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ph_t1_01_tent_off_trans_QA.webp",
+          "size": [
+            800,
+            592
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ph_t1_01_tent_alt_trans_QA.webp",
+          "size": [
+            694,
+            822
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ph_t1_02",
+      "name": "SauberSchnitt Comfort (gebogene Schere + Handschuhe + 60x LED-Lupe)",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ph_t1_02__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ph_t1_02_shop_card_trans_QA.webp",
+          "size": [
+            960,
+            667
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ph_t1_02_tent_active_trans_QA.webp",
+          "size": [
+            953,
+            626
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ph_t1_02_tent_off_trans_QA.webp",
+          "size": [
+            883,
+            664
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ph_t1_02_tent_alt_trans_QA.webp",
+          "size": [
+            954,
+            628
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ph_t1_03",
+      "name": "3x Bügelglas + Mini-Hygrometer + Feinwaage (0,1 g)",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ph_t1_03__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ph_t1_03_shop_card_trans_QA.webp",
+          "size": [
+            809,
+            655
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ph_t1_03_tent_active_trans_QA.webp",
+          "size": [
+            1014,
+            568
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ph_t1_03_tent_off_trans_QA.webp",
+          "size": [
+            976,
+            568
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ph_t1_03_tent_alt_trans_QA.webp",
+          "size": [
+            1051,
+            728
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ph_t2_01",
+      "name": "USB-Standmikroskop 200x + Antihaft-Präzisionsschere & Trimmschale",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ph_t2_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ph_t2_01_shop_card_trans_QA.webp",
+          "size": [
+            1011,
+            639
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ph_t2_01_tent_active_trans_QA.webp",
+          "size": [
+            1010,
+            596
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ph_t2_01_tent_off_trans_QA.webp",
+          "size": [
+            995,
+            595
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ph_t2_01_tent_alt_trans_QA.webp",
+          "size": [
+            1010,
+            595
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ph_t2_02",
+      "name": "DryBox 60 (Separates Trockenzelt + Mini-EC-Abluft)",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ph_t2_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ph_t2_02_shop_card_trans_QA.webp",
+          "size": [
+            386,
+            374
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ph_t2_02_tent_active_trans_QA.webp",
+          "size": [
+            341,
+            374
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ph_t2_02_tent_off_trans_QA.webp",
+          "size": [
+            316,
+            374
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ph_t2_02_tent_alt_trans_QA.webp",
+          "size": [
+            316,
+            374
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ph_t2_03",
+      "name": "Violettglas-Set + 2-Wege-Feuchtepuffer (62 %) + Isolierbox-Logger",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ph_t2_03__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ph_t2_03_shop_card_trans_QA.webp",
+          "size": [
+            471,
+            302
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ph_t2_03_tent_active_trans_QA.webp",
+          "size": [
+            494,
+            268
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ph_t2_03_tent_off_trans_QA.webp",
+          "size": [
+            494,
+            180
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ph_t2_03_tent_alt_trans_QA.webp",
+          "size": [
+            494,
+            269
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ph_t3_01",
+      "name": "AquaActiv aw-Meter (Wasseraktivität 0,55-0,65) + Steril-Arbeitskit",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ph_t3_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ph_t3_01_shop_card_trans_QA.webp",
+          "size": [
+            522,
+            331
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ph_t3_01_tent_active_trans_QA.webp",
+          "size": [
+            519,
+            270
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ph_t3_01_tent_off_trans_QA.webp",
+          "size": [
+            518,
+            269
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ph_t3_01_tent_alt_trans_QA.webp",
+          "size": [
+            518,
+            320
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ph_t3_02",
+      "name": "Horden-Präzisions-Trockenregal + VPD-/Taupunkt-Logger",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ph_t3_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ph_t3_02_shop_card_trans_QA.webp",
+          "size": [
+            367,
+            377
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ph_t3_02_tent_active_trans_QA.webp",
+          "size": [
+            354,
+            362
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ph_t3_02_tent_off_trans_QA.webp",
+          "size": [
+            354,
+            362
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ph_t3_02_tent_alt_trans_QA.webp",
+          "size": [
+            434,
+            362
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "ph_t3_03",
+      "name": "BioLock Temperier-Safe + MAP-Stickstoff-Versiegler + 0,01-g-Feuchtewaage",
+      "mvp": true,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/ph_t3_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/ph_t3_03_shop_card_trans_QA.webp",
+          "size": [
+            510,
+            358
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/ph_t3_03_tent_active_trans_QA.webp",
+          "size": [
+            518,
+            327
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/ph_t3_03_tent_off_trans_QA.webp",
+          "size": [
+            518,
+            328
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/ph_t3_03_tent_alt_trans_QA.webp",
+          "size": [
+            518,
+            341
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "sec_t1_01",
+      "name": "KlippSchloss 30",
+      "mvp": true,
+      "zone": "zone_shell",
+      "anchor": "center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/sec_t1_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/sec_t1_01_shop_card_trans_QA.webp",
+          "size": [
+            605,
+            713
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/sec_t1_01_tent_active_trans_QA.webp",
+          "size": [
+            672,
+            642
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/sec_t1_01_tent_off_trans_QA.webp",
+          "size": [
+            672,
+            695
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/sec_t1_01_tent_alt_trans_QA.webp",
+          "size": [
+            672,
+            658
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "sec_t1_02",
+      "name": "SafeZip Doppel-Set",
+      "mvp": true,
+      "zone": "zone_shell",
+      "anchor": "center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/sec_t1_02__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/sec_t1_02_shop_card_trans_QA.webp",
+          "size": [
+            633,
+            655
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/sec_t1_02_tent_active_trans_QA.webp",
+          "size": [
+            948,
+            631
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/sec_t1_02_tent_off_trans_QA.webp",
+          "size": [
+            946,
+            666
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/sec_t1_02_tent_alt_trans_QA.webp",
+          "size": [
+            947,
+            663
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "sec_t1_03",
+      "name": "BioRiegel Stahl-Set",
+      "mvp": true,
+      "zone": "zone_shell",
+      "anchor": "center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/sec_t1_03__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/sec_t1_03_shop_card_trans_QA.webp",
+          "size": [
+            747,
+            654
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/sec_t1_03_tent_active_trans_QA.webp",
+          "size": [
+            950,
+            618
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/sec_t1_03_tent_off_trans_QA.webp",
+          "size": [
+            950,
+            679
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/sec_t1_03_tent_alt_trans_QA.webp",
+          "size": [
+            950,
+            618
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "sec_t1_out_01",
+      "name": "Balkon-Sichtschutz & Gitter-Riegel",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/sec_t1_out_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/sec_t1_out_01_shop_card_trans_QA.webp",
+          "size": [
+            342,
+            355
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/sec_t1_out_01_tent_active_trans_QA.webp",
+          "size": [
+            512,
+            290
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/sec_t1_out_01_tent_off_trans_QA.webp",
+          "size": [
+            513,
+            290
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/sec_t1_out_01_tent_alt_trans_QA.webp",
+          "size": [
+            512,
+            290
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "sec_t1_out_02",
+      "name": "Balkon-Kleingewächshaus Lock",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/sec_t1_out_02__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/sec_t1_out_02_shop_card_trans_QA.webp",
+          "size": [
+            393,
+            352
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/sec_t1_out_02_tent_active_trans_QA.webp",
+          "size": [
+            372,
+            315
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/sec_t1_out_02_tent_off_trans_QA.webp",
+          "size": [
+            374,
+            318
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/sec_t1_out_02_tent_alt_trans_QA.webp",
+          "size": [
+            506,
+            373
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "sec_t1_out_03",
+      "name": "SafeBalcony Alurahmen-Gitter",
+      "mvp": false,
+      "zone": "zone_floor_utility",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/sec_t1_out_03__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/sec_t1_out_03_shop_card_trans_QA.webp",
+          "size": [
+            405,
+            360
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/sec_t1_out_03_tent_active_trans_QA.webp",
+          "size": [
+            392,
+            323
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/sec_t1_out_03_tent_off_trans_QA.webp",
+          "size": [
+            392,
+            335
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/sec_t1_out_03_tent_alt_trans_QA.webp",
+          "size": [
+            441,
+            336
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "shared_duct_kit",
+      "name": "Modularer Abluftschlauch- & Schellen-Baukasten (6 Teile)",
+      "mvp": true,
+      "zone": "zone_ceiling",
+      "anchor": "center",
+      "mode": "grid3x2",
+      "source_sheet": "sprites/equipment/shared_duct_kit__grid3x2__s_NEW.jpg",
+      "frames": {
+        "duct_straight_short": {
+          "file": "sprites/equipment/frames/shared_duct_kit_duct_straight_short_trans_QA.webp",
+          "size": [
+            754,
+            340
+          ]
+        },
+        "duct_straight_long": {
+          "file": "sprites/equipment/frames/shared_duct_kit_duct_straight_long_trans_QA.webp",
+          "size": [
+            906,
+            340
+          ]
+        },
+        "duct_elbow_45": {
+          "file": "sprites/equipment/frames/shared_duct_kit_duct_elbow_45_trans_QA.webp",
+          "size": [
+            729,
+            547
+          ]
+        },
+        "duct_elbow_90": {
+          "file": "sprites/equipment/frames/shared_duct_kit_duct_elbow_90_trans_QA.webp",
+          "size": [
+            551,
+            558
+          ]
+        },
+        "hose_clamp_steel": {
+          "file": "sprites/equipment/frames/shared_duct_kit_hose_clamp_steel_trans_QA.webp",
+          "size": [
+            450,
+            485
+          ]
+        },
+        "tent_wall_flange": {
+          "file": "sprites/equipment/frames/shared_duct_kit_tent_wall_flange_trans_QA.webp",
+          "size": [
+            562,
+            561
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "sl_t1_01",
+      "name": "Kokos-Ziegel Unbuffered (70 L) + 12x Steinwollewürfel",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/sl_t1_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/sl_t1_01_shop_card_trans_QA.webp",
+          "size": [
+            500,
+            348
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/sl_t1_01_tent_active_trans_QA.webp",
+          "size": [
+            524,
+            222
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/sl_t1_01_tent_off_trans_QA.webp",
+          "size": [
+            524,
+            223
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/sl_t1_01_tent_alt_trans_QA.webp",
+          "size": [
+            524,
+            226
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "sl_t1_02",
+      "name": "Buffered-Kokos Sack 50 L (EC < 0,4) + Anzucht-Würfel",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/sl_t1_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/sl_t1_02_shop_card_trans_QA.webp",
+          "size": [
+            455,
+            347
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/sl_t1_02_tent_active_trans_QA.webp",
+          "size": [
+            492,
+            187
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/sl_t1_02_tent_off_trans_QA.webp",
+          "size": [
+            492,
+            186
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/sl_t1_02_tent_alt_trans_QA.webp",
+          "size": [
+            492,
+            194
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "sl_t1_03",
+      "name": "Drain-Auffangwanne 80x80 + Perlit 20 L + CalMag-Pufferbad",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/sl_t1_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/sl_t1_03_shop_card_trans_QA.webp",
+          "size": [
+            511,
+            309
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/sl_t1_03_tent_active_trans_QA.webp",
+          "size": [
+            488,
+            248
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/sl_t1_03_tent_off_trans_QA.webp",
+          "size": [
+            488,
+            248
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/sl_t1_03_tent_alt_trans_QA.webp",
+          "size": [
+            488,
+            262
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "sl_t2_01",
+      "name": "Kokos-Perlit 70/30 Klassiert (50 L)",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/sl_t2_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/sl_t2_01_shop_card_trans_QA.webp",
+          "size": [
+            431,
+            367
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/sl_t2_01_tent_active_trans_QA.webp",
+          "size": [
+            485,
+            198
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/sl_t2_01_tent_off_trans_QA.webp",
+          "size": [
+            486,
+            199
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/sl_t2_01_tent_alt_trans_QA.webp",
+          "size": [
+            486,
+            204
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "sl_t2_02",
+      "name": "Steinwolle-Block-Set 15x15 (6er) + Tropf-Spieße",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/sl_t2_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/sl_t2_02_shop_card_trans_QA.webp",
+          "size": [
+            471,
+            336
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/sl_t2_02_tent_active_trans_QA.webp",
+          "size": [
+            516,
+            239
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/sl_t2_02_tent_off_trans_QA.webp",
+          "size": [
+            516,
+            188
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/sl_t2_02_tent_alt_trans_QA.webp",
+          "size": [
+            516,
+            240
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "sl_t2_03",
+      "name": "Drain-to-Waste Fluttisch 100x60 + Plattformwaage + Extraktor",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/sl_t2_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/sl_t2_03_shop_card_trans_QA.webp",
+          "size": [
+            426,
+            361
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/sl_t2_03_tent_active_trans_QA.webp",
+          "size": [
+            426,
+            307
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/sl_t2_03_tent_off_trans_QA.webp",
+          "size": [
+            426,
+            307
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/sl_t2_03_tent_alt_trans_QA.webp",
+          "size": [
+            426,
+            339
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "sl_t3_01",
+      "name": "Dichte Steinwolle-Slabs (3er) + Crop-Steering-Tisch",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/sl_t3_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/sl_t3_01_shop_card_trans_QA.webp",
+          "size": [
+            498,
+            357
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/sl_t3_01_tent_active_trans_QA.webp",
+          "size": [
+            488,
+            322
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/sl_t3_01_tent_off_trans_QA.webp",
+          "size": [
+            488,
+            295
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/sl_t3_01_tent_alt_trans_QA.webp",
+          "size": [
+            488,
+            323
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "sl_t3_02",
+      "name": "EcoCert Kokos-Slabs (3er, mehrfach nutzbar) + Lysimeter-Plattform",
+      "mvp": false,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/sl_t3_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/sl_t3_02_shop_card_trans_QA.webp",
+          "size": [
+            513,
+            337
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/sl_t3_02_tent_active_trans_QA.webp",
+          "size": [
+            501,
+            285
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/sl_t3_02_tent_off_trans_QA.webp",
+          "size": [
+            502,
+            290
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/sl_t3_02_tent_alt_trans_QA.webp",
+          "size": [
+            502,
+            334
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "soil_t1_01",
+      "name": "3x 11-L-Plastiktopf + Universal-Erde 40 L",
+      "mvp": true,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/soil_t1_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/soil_t1_01_shop_card_trans_QA.webp",
+          "size": [
+            738,
+            726
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/soil_t1_01_tent_active_trans_QA.webp",
+          "size": [
+            980,
+            330
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/soil_t1_01_tent_off_trans_QA.webp",
+          "size": [
+            980,
+            330
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/soil_t1_01_tent_alt_trans_QA.webp",
+          "size": [
+            980,
+            340
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "soil_t1_02",
+      "name": "3x 14-L-Vierkant + LightMix 50 L + Mini-Gewächshaus",
+      "mvp": true,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/soil_t1_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/soil_t1_02_shop_card_trans_QA.webp",
+          "size": [
+            974,
+            625
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/soil_t1_02_tent_active_trans_QA.webp",
+          "size": [
+            948,
+            392
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/soil_t1_02_tent_off_trans_QA.webp",
+          "size": [
+            948,
+            392
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/soil_t1_02_tent_alt_trans_QA.webp",
+          "size": [
+            1034,
+            375
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "soil_t1_03",
+      "name": "3x 15-L-DrainTopf + AllMix Struktur-Erde 50 L",
+      "mvp": true,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/soil_t1_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/soil_t1_03_shop_card_trans_QA.webp",
+          "size": [
+            772,
+            711
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/soil_t1_03_tent_active_trans_QA.webp",
+          "size": [
+            961,
+            372
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/soil_t1_03_tent_off_trans_QA.webp",
+          "size": [
+            960,
+            372
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/soil_t1_03_tent_alt_trans_QA.webp",
+          "size": [
+            961,
+            393
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "soil_t2_01",
+      "name": "3x 15-L-Stofftopf Basic + Perlit 10 L",
+      "mvp": true,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/soil_t2_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/soil_t2_01_shop_card_trans_QA.webp",
+          "size": [
+            969,
+            656
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/soil_t2_01_tent_active_trans_QA.webp",
+          "size": [
+            1034,
+            366
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/soil_t2_01_tent_off_trans_QA.webp",
+          "size": [
+            1034,
+            366
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/soil_t2_01_tent_alt_trans_QA.webp",
+          "size": [
+            1034,
+            383
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "soil_t2_02",
+      "name": "3x 15-L-AirPrune Lochtopf + Bims-Strukturmix",
+      "mvp": true,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/soil_t2_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/soil_t2_02_shop_card_trans_QA.webp",
+          "size": [
+            899,
+            635
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/soil_t2_02_tent_active_trans_QA.webp",
+          "size": [
+            1007,
+            425
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/soil_t2_02_tent_off_trans_QA.webp",
+          "size": [
+            1007,
+            425
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/soil_t2_02_tent_alt_trans_QA.webp",
+          "size": [
+            1018,
+            452
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "soil_t2_03",
+      "name": "3x 20-L-Atmungs-Gewebetopf Pro + Untersetzer-Rost",
+      "mvp": true,
+      "zone": "zone_floor_pots",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/soil_t2_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/soil_t2_03_shop_card_trans_QA.webp",
+          "size": [
+            1000,
+            586
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/soil_t2_03_tent_active_trans_QA.webp",
+          "size": [
+            1047,
+            339
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/soil_t2_03_tent_off_trans_QA.webp",
+          "size": [
+            1048,
+            340
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/soil_t2_03_tent_alt_trans_QA.webp",
+          "size": [
+            1048,
+            420
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "tent_t1_01",
+      "name": "StartBox 80 (80x80x160 cm)",
+      "mvp": true,
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/tent_t1_01__grid2x2__xl_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/tent_t1_01_shop_card_trans_QA.webp",
+          "size": [
+            462,
+            635
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/tent_t1_01_tent_active_trans_QA.webp",
+          "size": [
+            465,
+            628
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/tent_t1_01_tent_off_trans_QA.webp",
+          "size": [
+            466,
+            627
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/tent_t1_01_tent_alt_trans_QA.webp",
+          "size": [
+            465,
+            627
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "tent_t1_02",
+      "name": "EcoGrow 80 (80x80x180 cm)",
+      "mvp": true,
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/tent_t1_02__grid2x2__xl_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/tent_t1_02_shop_card_trans_QA.webp",
+          "size": [
+            371,
+            627
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/tent_t1_02_tent_active_trans_QA.webp",
+          "size": [
+            396,
+            628
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/tent_t1_02_tent_off_trans_QA.webp",
+          "size": [
+            370,
+            628
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/tent_t1_02_tent_alt_trans_QA.webp",
+          "size": [
+            436,
+            628
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "tent_t1_03",
+      "name": "HomeTent 90 (90x90x180 cm)",
+      "mvp": true,
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/tent_t1_03__grid2x2__xl_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/tent_t1_03_shop_card_trans_QA.webp",
+          "size": [
+            464,
+            641
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/tent_t1_03_tent_active_trans_QA.webp",
+          "size": [
+            471,
+            638
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/tent_t1_03_tent_off_trans_QA.webp",
+          "size": [
+            472,
+            638
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/tent_t1_03_tent_alt_trans_QA.webp",
+          "size": [
+            471,
+            637
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "tent_t2_01",
+      "name": "ProLine 100 (100x100x200 cm)",
+      "mvp": true,
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/tent_t2_01__grid2x2__xl_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/tent_t2_01_shop_card_trans_QA.webp",
+          "size": [
+            424,
+            635
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/tent_t2_01_tent_active_trans_QA.webp",
+          "size": [
+            424,
+            628
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/tent_t2_01_tent_off_trans_QA.webp",
+          "size": [
+            424,
+            628
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/tent_t2_01_tent_alt_trans_QA.webp",
+          "size": [
+            424,
+            628
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "tent_t2_02",
+      "name": "AeroShell 100 (inkl. Anti-Unterdruck-Stangen)",
+      "mvp": true,
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/tent_t2_02__grid2x2__xl_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/tent_t2_02_shop_card_trans_QA.webp",
+          "size": [
+            438,
+            635
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/tent_t2_02_tent_active_trans_QA.webp",
+          "size": [
+            470,
+            628
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/tent_t2_02_tent_off_trans_QA.webp",
+          "size": [
+            452,
+            629
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/tent_t2_02_tent_alt_trans_QA.webp",
+          "size": [
+            470,
+            629
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "tent_t2_03",
+      "name": "DualBay 120x60 Panorama",
+      "mvp": true,
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/tent_t2_03__grid2x2__xl_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/tent_t2_03_shop_card_trans_QA.webp",
+          "size": [
+            746,
+            618
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/tent_t2_03_tent_active_trans_QA.webp",
+          "size": [
+            748,
+            561
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/tent_t2_03_tent_off_trans_QA.webp",
+          "size": [
+            748,
+            561
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/tent_t2_03_tent_alt_trans_QA.webp",
+          "size": [
+            748,
+            561
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "tent_t3_01",
+      "name": "IsoVault 120 (Akustik- & Thermowand)",
+      "mvp": true,
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/tent_t3_01__grid2x2__xl_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/tent_t3_01_shop_card_trans_QA.webp",
+          "size": [
+            710,
+            942
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/tent_t3_01_tent_active_trans_QA.webp",
+          "size": [
+            762,
+            934
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/tent_t3_01_tent_off_trans_QA.webp",
+          "size": [
+            762,
+            958
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/tent_t3_01_tent_alt_trans_QA.webp",
+          "size": [
+            762,
+            959
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "tent_t3_02",
+      "name": "LabChamber S3 (Cleanroom-Dichtlippen)",
+      "mvp": true,
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/tent_t3_02__grid2x2__xl_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/tent_t3_02_shop_card_trans_QA.webp",
+          "size": [
+            511,
+            486
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/tent_t3_02_tent_active_trans_QA.webp",
+          "size": [
+            546,
+            480
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/tent_t3_02_tent_off_trans_QA.webp",
+          "size": [
+            545,
+            479
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/tent_t3_02_tent_alt_trans_QA.webp",
+          "size": [
+            844,
+            495
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "tent_t3_03",
+      "name": "StealthSchrank Eiche (Möbel-Growkabine)",
+      "mvp": true,
+      "zone": "zone_shell",
+      "anchor": "bottom_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/tent_t3_03__grid2x2__xl_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/tent_t3_03_shop_card_trans_QA.webp",
+          "size": [
+            607,
+            965
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/tent_t3_03_tent_active_trans_QA.webp",
+          "size": [
+            600,
+            934
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/tent_t3_03_tent_off_trans_QA.webp",
+          "size": [
+            600,
+            934
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/tent_t3_03_tent_alt_trans_QA.webp",
+          "size": [
+            790,
+            971
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "vent_t1_01",
+      "name": "Röhre 180 Basis-Set (AC + AKF + Clip-Fan)",
+      "mvp": true,
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/vent_t1_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/vent_t1_01_shop_card_trans_QA.webp",
+          "size": [
+            866,
+            670
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/vent_t1_01_tent_active_trans_QA.webp",
+          "size": [
+            767,
+            665
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/vent_t1_01_tent_off_trans_QA.webp",
+          "size": [
+            768,
+            668
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/vent_t1_01_tent_alt_trans_QA.webp",
+          "size": [
+            1030,
+            396
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "vent_t1_02",
+      "name": "CleanAir 220 Komplett (2-Stufen + AKF)",
+      "mvp": true,
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/vent_t1_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/vent_t1_02_shop_card_trans_QA.webp",
+          "size": [
+            965,
+            686
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/vent_t1_02_tent_active_trans_QA.webp",
+          "size": [
+            887,
+            590
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/vent_t1_02_tent_off_trans_QA.webp",
+          "size": [
+            738,
+            591
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/vent_t1_02_tent_alt_trans_QA.webp",
+          "size": [
+            1036,
+            423
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "vent_t1_03",
+      "name": "QuietStart 250 (gedämmt + Clip-Fan)",
+      "mvp": true,
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/vent_t1_03__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/vent_t1_03_shop_card_trans_QA.webp",
+          "size": [
+            923,
+            660
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/vent_t1_03_tent_active_trans_QA.webp",
+          "size": [
+            860,
+            714
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/vent_t1_03_tent_off_trans_QA.webp",
+          "size": [
+            861,
+            712
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/vent_t1_03_tent_alt_trans_QA.webp",
+          "size": [
+            1031,
+            340
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "vent_t2_01",
+      "name": "EC-Boost 350 (Thermo-Fühler + 2x Oszillations-Fan)",
+      "mvp": true,
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/vent_t2_01__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/vent_t2_01_shop_card_trans_QA.webp",
+          "size": [
+            838,
+            733
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/vent_t2_01_tent_active_trans_QA.webp",
+          "size": [
+            839,
+            760
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/vent_t2_01_tent_off_trans_QA.webp",
+          "size": [
+            840,
+            760
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/vent_t2_01_tent_alt_trans_QA.webp",
+          "size": [
+            1025,
+            410
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "vent_t2_02",
+      "name": "WhisperEC 400 + 2x Schwenk-Umluft",
+      "mvp": true,
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/vent_t2_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/vent_t2_02_shop_card_trans_QA.webp",
+          "size": [
+            827,
+            656
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/vent_t2_02_tent_active_trans_QA.webp",
+          "size": [
+            835,
+            698
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/vent_t2_02_tent_off_trans_QA.webp",
+          "size": [
+            834,
+            697
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/vent_t2_02_tent_alt_trans_QA.webp",
+          "size": [
+            974,
+            392
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "vent_t2_03",
+      "name": "VPD-Inline 480 (EC + Klima-Sonde)",
+      "mvp": true,
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/vent_t2_03__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/vent_t2_03_shop_card_trans_QA.webp",
+          "size": [
+            851,
+            657
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/vent_t2_03_tent_active_trans_QA.webp",
+          "size": [
+            956,
+            539
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/vent_t2_03_tent_off_trans_QA.webp",
+          "size": [
+            834,
+            540
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/vent_t2_03_tent_alt_trans_QA.webp",
+          "size": [
+            982,
+            540
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "vent_t3_01",
+      "name": "SilentMax EC 680 (Schallgedämmt)",
+      "mvp": true,
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/vent_t3_01__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/vent_t3_01_shop_card_trans_QA.webp",
+          "size": [
+            893,
+            625
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/vent_t3_01_tent_active_trans_QA.webp",
+          "size": [
+            1034,
+            546
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/vent_t3_01_tent_off_trans_QA.webp",
+          "size": [
+            898,
+            546
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/vent_t3_01_tent_alt_trans_QA.webp",
+          "size": [
+            1033,
+            546
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "vent_t3_02",
+      "name": "LaminarFlow Pro Set (EC-Turbine + 2x EC-Balken)",
+      "mvp": true,
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/vent_t3_02__grid2x2__m_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/vent_t3_02_shop_card_trans_QA.webp",
+          "size": [
+            946,
+            571
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/vent_t3_02_tent_active_trans_QA.webp",
+          "size": [
+            976,
+            704
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/vent_t3_02_tent_off_trans_QA.webp",
+          "size": [
+            977,
+            704
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/vent_t3_02_tent_alt_trans_QA.webp",
+          "size": [
+            1035,
+            401
+          ]
+        }
+      }
+    },
+    {
+      "product_id": "vent_t3_03",
+      "name": "CTC80 Industrie-Set + AeroVortex EC",
+      "mvp": true,
+      "zone": "zone_ceiling",
+      "anchor": "top_center",
+      "mode": "grid2x2",
+      "source_sheet": "sprites/equipment/vent_t3_03__grid2x2__s_NEW.jpg",
+      "frames": {
+        "shop_card": {
+          "file": "sprites/equipment/frames/vent_t3_03_shop_card_trans_QA.webp",
+          "size": [
+            981,
+            596
+          ]
+        },
+        "tent_active": {
+          "file": "sprites/equipment/frames/vent_t3_03_tent_active_trans_QA.webp",
+          "size": [
+            1030,
+            422
+          ]
+        },
+        "tent_off": {
+          "file": "sprites/equipment/frames/vent_t3_03_tent_off_trans_QA.webp",
+          "size": [
+            887,
+            424
+          ]
+        },
+        "tent_alt": {
+          "file": "sprites/equipment/frames/vent_t3_03_tent_alt_trans_QA.webp",
+          "size": [
+            1045,
+            542
+          ]
+        }
+      }
+    }
+  ]
+}

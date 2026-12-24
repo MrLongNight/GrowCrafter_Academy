@@ -1,0 +1,741 @@
+{
+  "scene_id": "S08_stadtpark",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "foreground_occlusion_crops": [
+    {
+      "id": "hangout_low_stone_wall",
+      "x": 998,
+      "y": 768,
+      "width": 768,
+      "height": 105
+    },
+    {
+      "id": "lawn_left_foreground_edge",
+      "x": 0,
+      "y": 890,
+      "width": 998,
+      "height": 190
+    }
+  ],
+  "full_layers": {
+    "base": [
+      "stadtpark_cleanplate"
+    ],
+    "time_weather_variants": {
+      "layer": "l0_behind",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "anchor": "top_left",
+      "blend_mode": "normal",
+      "variants": {
+        "day": "sky_day",
+        "evening": "sky_evening",
+        "night": "sky_night",
+        "rain": "sky_rain"
+      }
+    },
+    "fx_presets": {
+      "layer": "l4_fx_light",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "anchor": "top_left",
+      "blend_mode": "screen",
+      "presets": {
+        "park_lamps_dusk_night": {
+          "frames": [
+            "park_lamps_dusk_night"
+          ],
+          "fps": 0,
+          "loop": false,
+          "opacity": 0.85,
+          "condition": "time_of_day == 'evening' || time_of_day == 'night' || lights_on"
+        },
+        "patrol_flashlight": {
+          "frames": [
+            "patrol_flashlight_cone"
+          ],
+          "fps": 0,
+          "loop": false,
+          "opacity": 0.78,
+          "condition": "time_of_day == 'night' && patrol_active"
+        },
+        "park_sunbeams_day": {
+          "frames": [
+            "park_sunbeams_day"
+          ],
+          "fps": 0,
+          "loop": false,
+          "opacity": 0.65,
+          "condition": "time_of_day == 'day' && weather == 'sunny'"
+        },
+        "park_evening_mist": {
+          "frames": [
+            "park_evening_mist"
+          ],
+          "fps": 0,
+          "loop": false,
+          "opacity": 0.55,
+          "condition": "time_of_day == 'evening' || time_of_day == 'night' || weather == 'rain'"
+        },
+        "weather_rain_shared": {
+          "frames": [
+            "rain_overlay"
+          ],
+          "fps": 0,
+          "loop": false,
+          "opacity": 0.8,
+          "condition": "weather == 'rain'"
+        }
+      }
+    }
+  },
+  "clips": {
+    "buddy_alex_idle_look": {
+      "asset_id": "buddy_alex_idle_handover",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "buddy_alex_handover": {
+      "asset_id": "buddy_alex_idle_handover",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": false
+    },
+    "buddy_alex_sit": {
+      "asset_id": "buddy_alex_sit_stealth",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 3,
+      "loop": true
+    },
+    "buddy_alex_stealth_whistle": {
+      "asset_id": "buddy_alex_sit_stealth",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": false
+    },
+    "buddy_alex_walk": {
+      "asset_id": "buddy_alex_walk",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 6,
+      "fps": 7,
+      "loop": true
+    },
+    "buddy_sam_wait_greet": {
+      "asset_id": "buddy_sam_states",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "buddy_sam_handover_stealth": {
+      "asset_id": "buddy_sam_states",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": false
+    },
+    "buddy_sam_sit": {
+      "asset_id": "buddy_sam_sit_walk",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 3,
+      "loop": true
+    },
+    "buddy_sam_walk": {
+      "asset_id": "buddy_sam_sit_walk",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 7,
+      "loop": true
+    },
+    "buddy_marco_nervous_wait": {
+      "asset_id": "buddy_marco_states",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "buddy_marco_handover_escape": {
+      "asset_id": "buddy_marco_states",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 7,
+      "loop": false
+    },
+    "buddy_marco_nervous_sit": {
+      "asset_id": "buddy_marco_sit_run",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "buddy_marco_escape_run": {
+      "asset_id": "buddy_marco_sit_run",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 9,
+      "loop": true
+    },
+    "patrol_officer_walk": {
+      "asset_id": "patrol_officer_walk",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 6,
+      "fps": 7,
+      "loop": true
+    },
+    "patrol_officer_night_walk": {
+      "asset_id": "patrol_officer_night_walk",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 6,
+      "fps": 7,
+      "loop": true
+    },
+    "patrol_officer_inspect_notes": {
+      "asset_id": "patrol_officer_inspect",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "patrol_officer_stop_control": {
+      "asset_id": "patrol_officer_inspect",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": false
+    },
+    "witness_neighbor_walk": {
+      "asset_id": "witness_neighbor_walk",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 6,
+      "fps": 6,
+      "loop": true
+    },
+    "witness_birdwatcher_walk": {
+      "asset_id": "witness_birdwatcher",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 6,
+      "fps": 6,
+      "loop": true
+    },
+    "witness_dogwalker_walk": {
+      "asset_id": "witness_dogwalker_park",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 6,
+      "fps": 7,
+      "loop": true
+    },
+    "ambient_blackbird_fly": {
+      "asset_id": "park_ambient_loops",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "ambient_shrub_wind": {
+      "asset_id": "park_ambient_loops",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "animal_squirrel_run": {
+      "asset_id": "park_animals_squirrel_bird",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 9,
+      "loop": true
+    },
+    "animal_blackbird_peck": {
+      "asset_id": "park_animals_squirrel_bird",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "ambient_falling_leaves": {
+      "asset_id": "park_ambient_leaves_moths",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "ambient_night_moths": {
+      "asset_id": "park_ambient_leaves_moths",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 7,
+      "loop": true
+    },
+    "prop_speaker_pulse": {
+      "asset_id": "hangout_prop_loops",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "prop_backpack_stash": {
+      "asset_id": "hangout_prop_loops",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 7,
+      "loop": false
+    }
+  },
+  "moving_tracks": [
+    {
+      "track_id": "patrol_lane_day",
+      "layer": "l2_dynamic",
+      "start_x": -150,
+      "end_x": 2070,
+      "y": 972,
+      "speed_px_per_sec": 92,
+      "scale": 0.92,
+      "anchor": "bottom_center",
+      "spawn_interval_sec": {
+        "min": 18.0,
+        "max": 32.0
+      },
+      "max_active": 1,
+      "pool": [
+        "clip:patrol_officer_walk"
+      ]
+    },
+    {
+      "track_id": "patrol_lane_night",
+      "layer": "l2_dynamic",
+      "start_x": -150,
+      "end_x": 2070,
+      "y": 972,
+      "speed_px_per_sec": 85,
+      "scale": 0.92,
+      "anchor": "bottom_center",
+      "spawn_interval_sec": {
+        "min": 16.0,
+        "max": 28.0
+      },
+      "max_active": 1,
+      "pool": [
+        "clip:patrol_officer_night_walk"
+      ]
+    },
+    {
+      "track_id": "witness_passersby",
+      "layer": "l2_dynamic",
+      "start_x": -150,
+      "end_x": 2070,
+      "y": 962,
+      "speed_px_per_sec": 74,
+      "scale": 0.88,
+      "anchor": "bottom_center",
+      "spawn_interval_sec": {
+        "min": 11.0,
+        "max": 22.0
+      },
+      "max_active": 2,
+      "pool": [
+        "clip:witness_neighbor_walk",
+        "clip:witness_birdwatcher_walk",
+        "clip:witness_dogwalker_walk"
+      ]
+    },
+    {
+      "track_id": "park_bird_flyby",
+      "layer": "l2_dynamic",
+      "start_x": -100,
+      "end_x": 2020,
+      "y": 295,
+      "speed_px_per_sec": 180,
+      "scale": 0.38,
+      "anchor": "bottom_center",
+      "spawn_interval_sec": {
+        "min": 14.0,
+        "max": 28.0
+      },
+      "max_active": 1,
+      "pool": [
+        "clip:ambient_blackbird_fly"
+      ]
+    },
+    {
+      "track_id": "park_squirrel_run",
+      "layer": "l2_dynamic",
+      "start_x": -80,
+      "end_x": 1020,
+      "y": 835,
+      "speed_px_per_sec": 135,
+      "scale": 0.32,
+      "anchor": "bottom_center",
+      "spawn_interval_sec": {
+        "min": 20.0,
+        "max": 40.0
+      },
+      "max_active": 1,
+      "pool": [
+        "clip:animal_squirrel_run"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "hangout_shelter_optional",
+      "layer": "l2_dynamic",
+      "x": 1420,
+      "y": 828,
+      "scale": 0.95,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.45,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_shelter",
+      "pool": [
+        "cell:hangout_structures_xl:r0_c0",
+        "cell:hangout_structures_xl:r0_c1"
+      ]
+    },
+    {
+      "slot_id": "hangout_bench_main",
+      "layer": "l2_dynamic",
+      "x": 1380,
+      "y": 842,
+      "scale": 0.92,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "random_one",
+      "interaction_id": "sit_hangout_bench",
+      "pool": [
+        "cell:hangout_furniture_m:r0_c0",
+        "cell:hangout_furniture_m:r0_c1"
+      ]
+    },
+    {
+      "slot_id": "hangout_trash_bin",
+      "layer": "l2_dynamic",
+      "x": 1640,
+      "y": 848,
+      "scale": 0.85,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.95,
+      "pick_mode": "fixed",
+      "interaction_id": "inspect_trash_bin",
+      "pool": [
+        "cell:hangout_furniture_m:r0_c2"
+      ]
+    },
+    {
+      "slot_id": "hangout_stone_step",
+      "layer": "l2_dynamic",
+      "x": 1165,
+      "y": 850,
+      "scale": 0.88,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.8,
+      "pick_mode": "fixed",
+      "interaction_id": "inspect_stone_step",
+      "pool": [
+        "cell:hangout_furniture_m:r1_c0"
+      ]
+    },
+    {
+      "slot_id": "park_bike_rack",
+      "layer": "l2_dynamic",
+      "x": 1755,
+      "y": 858,
+      "scale": 0.9,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.85,
+      "pick_mode": "fixed",
+      "interaction_id": "inspect_bike_rack",
+      "pool": [
+        "cell:hangout_furniture_m:r1_c1"
+      ]
+    },
+    {
+      "slot_id": "park_info_board",
+      "layer": "l2_dynamic",
+      "x": 300,
+      "y": 832,
+      "scale": 0.9,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "inspect_park_map",
+      "pool": [
+        "cell:hangout_furniture_m:r1_c2"
+      ]
+    },
+    {
+      "slot_id": "buddy_active_slot",
+      "layer": "l2_dynamic",
+      "x": 1355,
+      "y": 852,
+      "scale": 0.94,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "talk_or_handover_buddy",
+      "pool": [
+        "clip:buddy_alex_idle_look",
+        "clip:buddy_alex_handover",
+        "clip:buddy_alex_sit",
+        "clip:buddy_alex_stealth_whistle",
+        "clip:buddy_alex_walk",
+        "clip:buddy_sam_wait_greet",
+        "clip:buddy_sam_handover_stealth",
+        "clip:buddy_sam_sit",
+        "clip:buddy_sam_walk",
+        "clip:buddy_marco_nervous_wait",
+        "clip:buddy_marco_handover_escape",
+        "clip:buddy_marco_nervous_sit",
+        "clip:buddy_marco_escape_run"
+      ]
+    },
+    {
+      "slot_id": "patrol_inspect_spot",
+      "layer": "l2_dynamic",
+      "x": 1080,
+      "y": 958,
+      "scale": 0.92,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "patrol_check_trigger",
+      "pool": [
+        "clip:patrol_officer_inspect_notes",
+        "clip:patrol_officer_stop_control"
+      ]
+    },
+    {
+      "slot_id": "hangout_handover_prop_bag",
+      "layer": "l2_dynamic",
+      "x": 1445,
+      "y": 838,
+      "scale": 0.55,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.8,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_handover_prop",
+      "pool": [
+        "cell:handover_props_s:r0_c0",
+        "cell:handover_props_s:r0_c1",
+        "cell:handover_props_s:r0_c2",
+        "cell:handover_props_s:r0_c3",
+        "clip:prop_backpack_stash"
+      ]
+    },
+    {
+      "slot_id": "hangout_alibi_prop",
+      "layer": "l2_dynamic",
+      "x": 1275,
+      "y": 836,
+      "scale": 0.52,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.75,
+      "pick_mode": "random_one",
+      "interaction_id": "inspect_alibi_prop",
+      "pool": [
+        "cell:handover_props_s:r1_c0",
+        "cell:handover_props_s:r1_c1",
+        "cell:handover_props_s:r1_c2",
+        "cell:handover_props_s:r1_c3",
+        "clip:prop_speaker_pulse"
+      ]
+    },
+    {
+      "slot_id": "npc_overhead_status_icon",
+      "layer": "l3_occlusion",
+      "x": 1355,
+      "y": 605,
+      "scale": 0.45,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "none",
+      "pool": [
+        "cell:risk_stealth_icons_xs:r0_c0",
+        "cell:risk_stealth_icons_xs:r0_c1",
+        "cell:risk_stealth_icons_xs:r0_c2",
+        "cell:risk_stealth_icons_xs:r0_c3",
+        "cell:risk_stealth_icons_xs:r1_c0",
+        "cell:risk_stealth_icons_xs:r1_c1",
+        "cell:risk_stealth_icons_xs:r1_c2",
+        "cell:risk_stealth_icons_xs:r1_c3",
+        "cell:risk_stealth_icons_xs:r2_c0"
+      ]
+    },
+    {
+      "slot_id": "gravel_ground_detail",
+      "layer": "l2_dynamic",
+      "x": 760,
+      "y": 985,
+      "scale": 0.48,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.65,
+      "pick_mode": "random_one",
+      "interaction_id": "none",
+      "pool": [
+        "cell:risk_stealth_icons_xs:r2_c1",
+        "cell:risk_stealth_icons_xs:r2_c2",
+        "cell:risk_stealth_icons_xs:r2_c3"
+      ]
+    },
+    {
+      "slot_id": "ground_bird_peck_spot",
+      "layer": "l2_dynamic",
+      "x": 580,
+      "y": 875,
+      "scale": 0.34,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.6,
+      "pick_mode": "fixed",
+      "interaction_id": "scare_park_bird",
+      "pool": [
+        "clip:animal_blackbird_peck"
+      ]
+    },
+    {
+      "slot_id": "ambient_shrub_left",
+      "layer": "l2_dynamic",
+      "x": 865,
+      "y": 850,
+      "scale": 0.72,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.85,
+      "pick_mode": "fixed",
+      "interaction_id": "none",
+      "pool": [
+        "clip:ambient_shrub_wind"
+      ]
+    },
+    {
+      "slot_id": "ambient_leaves_drift",
+      "layer": "l3_occlusion",
+      "x": 640,
+      "y": 480,
+      "scale": 0.55,
+      "anchor": "center",
+      "spawn_chance": 0.7,
+      "pick_mode": "fixed",
+      "interaction_id": "none",
+      "pool": [
+        "clip:ambient_falling_leaves"
+      ]
+    },
+    {
+      "slot_id": "modular_cover_tree_left",
+      "layer": "l2_dynamic",
+      "x": 490,
+      "y": 805,
+      "scale": 0.95,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.5,
+      "pick_mode": "random_one",
+      "interaction_id": "none",
+      "pool": [
+        "cell:park_trees_cover_xl:r0_c0",
+        "cell:park_trees_cover_xl:r0_c1",
+        "cell:park_trees_cover_xl:r0_c2"
+      ]
+    },
+    {
+      "slot_id": "fg_park_lamppost_left",
+      "layer": "l3_occlusion",
+      "x": 460,
+      "y": 1030,
+      "scale": 1.0,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "none",
+      "pool": [
+        "cell:park_cover_foreground_xl:r0_c0"
+      ],
+      "fx_coupling": {
+        "cell:park_cover_foreground_xl:r0_c0": [
+          "park_lamps_dusk_night"
+        ]
+      }
+    },
+    {
+      "slot_id": "fg_lamppost_moths_night",
+      "layer": "l3_occlusion",
+      "x": 460,
+      "y": 290,
+      "scale": 0.36,
+      "anchor": "center",
+      "spawn_chance": 0.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "none",
+      "pool": [
+        "clip:ambient_night_moths"
+      ]
+    },
+    {
+      "slot_id": "fg_tree_edge_right",
+      "layer": "l3_occlusion",
+      "x": 1865,
+      "y": 1055,
+      "scale": 1.0,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.9,
+      "pick_mode": "fixed",
+      "interaction_id": "none",
+      "pool": [
+        "cell:park_cover_foreground_xl:r0_c1"
+      ]
+    },
+    {
+      "slot_id": "fg_bush_cover_bottom_left",
+      "layer": "l3_occlusion",
+      "x": 145,
+      "y": 1080,
+      "scale": 0.85,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.8,
+      "pick_mode": "fixed",
+      "interaction_id": "none",
+      "pool": [
+        "cell:park_cover_foreground_xl:r0_c2"
+      ]
+    }
+  ]
+}

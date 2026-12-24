@@ -1,0 +1,770 @@
+{
+  "scene_id": "S10_entsorgung",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "foreground_occlusion_crops": [
+    {
+      "id": "wooden_shelter_roof",
+      "x": 175,
+      "y": 495,
+      "width": 515,
+      "height": 65
+    },
+    {
+      "id": "wooden_shelter_post_left",
+      "x": 198,
+      "y": 540,
+      "width": 42,
+      "height": 282
+    },
+    {
+      "id": "wooden_shelter_post_right",
+      "x": 592,
+      "y": 540,
+      "width": 42,
+      "height": 282
+    }
+  ],
+  "full_layers": {
+    "base": [
+      "01"
+    ],
+    "time_weather_variants": {
+      "layer": "l0_behind",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "anchor": "top_left",
+      "blend_mode": "normal",
+      "variants": {
+        "day": "02",
+        "evening": "S05_stadtstrasse_01:sky_evening",
+        "night": "S05_stadtstrasse_01:sky_night",
+        "rain": "S05_stadtstrasse_01:sky_rain"
+      }
+    },
+    "fx_presets": {
+      "layer": "l4_fx_light",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "anchor": "top_left",
+      "blend_mode": "screen",
+      "presets": {
+        "courtyard_evening_lamp": {
+          "frames": [
+            "10"
+          ],
+          "fps": 1,
+          "loop": true,
+          "opacity": 0.55,
+          "condition": "time_of_day == 'evening' || lights_on"
+        },
+        "courtyard_night_lamp_moonlight": {
+          "frames": [
+            "10"
+          ],
+          "fps": 1,
+          "loop": true,
+          "opacity": 0.85,
+          "condition": "time_of_day == 'night'"
+        }
+      }
+    }
+  },
+  "clips": {
+    "biobin_open_sequence": {
+      "asset_id": "04",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": false
+    },
+    "shredder_work_sequence": {
+      "asset_id": "05",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": false
+    },
+    "shred_particles_fall": {
+      "asset_id": "08",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "courtyard_magpie_hop": {
+      "asset_id": "08",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "metal_gate_open_sequence": {
+      "asset_id": "11",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": false
+    },
+    "blue_paper_bin_open": {
+      "asset_id": "13",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": false
+    },
+    "yellow_recycling_bin_open": {
+      "asset_id": "13",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": false
+    },
+    "composter_warm_steam": {
+      "asset_id": "14",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "garden_bag_leaf_rustle": {
+      "asset_id": "14",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "wall_ivy_sway": {
+      "asset_id": "15",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "hedge_crown_rustle": {
+      "asset_id": "15",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "courtyard_cat_sit_idle": {
+      "asset_id": "16",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "courtyard_cat_walk_right": {
+      "asset_id": "16",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "hedgehog_walk_right": {
+      "asset_id": "17",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "red_squirrel_nibble_idle": {
+      "asset_id": "17",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "rain_puddle_ripples": {
+      "asset_id": "18",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "wind_leaves_gust": {
+      "asset_id": "18",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "wall_lamp_switch_on": {
+      "asset_id": "19",
+      "row": 0,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": false
+    },
+    "garden_butterflies_flutter": {
+      "asset_id": "19",
+      "row": 1,
+      "start_col": 0,
+      "frame_count": 4,
+      "fps": 6,
+      "loop": true
+    }
+  },
+  "moving_tracks": [
+    {
+      "track_id": "track_magpie_hop_courtyard",
+      "layer": "l2_dynamic",
+      "start_x": -80,
+      "end_x": 2000,
+      "y": 965,
+      "speed_px_per_sec": 55,
+      "scale": 0.42,
+      "anchor": "bottom_center",
+      "spawn_interval_sec": {
+        "min": 14,
+        "max": 32
+      },
+      "max_active": 1,
+      "pool": [
+        "clip:courtyard_magpie_hop"
+      ]
+    },
+    {
+      "track_id": "track_cat_walk_wall",
+      "layer": "l2_dynamic",
+      "start_x": 100,
+      "end_x": 1390,
+      "y": 358,
+      "speed_px_per_sec": 48,
+      "scale": 0.48,
+      "anchor": "bottom_center",
+      "spawn_interval_sec": {
+        "min": 22,
+        "max": 48
+      },
+      "max_active": 1,
+      "pool": [
+        "clip:courtyard_cat_walk_right"
+      ]
+    },
+    {
+      "track_id": "track_hedgehog_evening",
+      "layer": "l2_dynamic",
+      "start_x": -70,
+      "end_x": 1990,
+      "y": 830,
+      "speed_px_per_sec": 36,
+      "scale": 0.4,
+      "anchor": "bottom_center",
+      "spawn_interval_sec": {
+        "min": 25,
+        "max": 55
+      },
+      "max_active": 1,
+      "pool": [
+        "clip:hedgehog_walk_right"
+      ]
+    },
+    {
+      "track_id": "track_wind_leaves_gust",
+      "layer": "l2_dynamic",
+      "start_x": -120,
+      "end_x": 2040,
+      "y": 940,
+      "speed_px_per_sec": 115,
+      "scale": 0.62,
+      "anchor": "bottom_center",
+      "spawn_interval_sec": {
+        "min": 10,
+        "max": 24
+      },
+      "max_active": 2,
+      "pool": [
+        "clip:wind_leaves_gust"
+      ]
+    },
+    {
+      "track_id": "track_butterflies_day",
+      "layer": "l2_dynamic",
+      "start_x": -80,
+      "end_x": 2000,
+      "y": 520,
+      "speed_px_per_sec": 42,
+      "scale": 0.45,
+      "anchor": "bottom_center",
+      "spawn_interval_sec": {
+        "min": 16,
+        "max": 36
+      },
+      "max_active": 1,
+      "pool": [
+        "clip:garden_butterflies_flutter"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "slot_wall_lamp",
+      "layer": "l2_dynamic",
+      "x": 460,
+      "y": 435,
+      "scale": 0.34,
+      "anchor": "center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "night_wall_lamp_switch",
+      "pool": [
+        "clip:wall_lamp_switch_on"
+      ],
+      "fx_coupling": {
+        "preset": "courtyard_night_lamp_moonlight",
+        "condition": "time_of_day == 'evening' || time_of_day == 'night' || lights_on"
+      }
+    },
+    {
+      "slot_id": "slot_wall_ivy_anim",
+      "layer": "l2_dynamic",
+      "x": 1235,
+      "y": 345,
+      "scale": 0.58,
+      "anchor": "top_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": null,
+      "pool": [
+        "clip:wall_ivy_sway"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_hedge_crown_left",
+      "layer": "l2_dynamic",
+      "x": 460,
+      "y": 348,
+      "scale": 0.68,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": null,
+      "pool": [
+        "clip:hedge_crown_rustle"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_wall_sign_recycling",
+      "layer": "l2_dynamic",
+      "x": 890,
+      "y": 540,
+      "scale": 0.32,
+      "anchor": "center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "info_recycling_rules",
+      "pool": [
+        "cell:07:r1_c2"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_wall_hose_reel",
+      "layer": "l2_dynamic",
+      "x": 112,
+      "y": 615,
+      "scale": 0.42,
+      "anchor": "center",
+      "spawn_chance": 0.75,
+      "pick_mode": "random_one",
+      "interaction_id": null,
+      "pool": [
+        "cell:20:r0_c3"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_wall_birdhouse",
+      "layer": "l2_dynamic",
+      "x": 795,
+      "y": 495,
+      "scale": 0.36,
+      "anchor": "center",
+      "spawn_chance": 0.65,
+      "pick_mode": "random_one",
+      "interaction_id": null,
+      "pool": [
+        "cell:20:r1_c3"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_wall_cat_sit",
+      "layer": "l2_dynamic",
+      "x": 1020,
+      "y": 356,
+      "scale": 0.46,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.45,
+      "pick_mode": "random_one",
+      "interaction_id": "pet_courtyard_cat",
+      "pool": [
+        "clip:courtyard_cat_sit_idle"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_shelter_roof_squirrel",
+      "layer": "l2_dynamic",
+      "x": 340,
+      "y": 505,
+      "scale": 0.38,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.4,
+      "pick_mode": "random_one",
+      "interaction_id": null,
+      "pool": [
+        "clip:red_squirrel_nibble_idle"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_pillar_sparrow",
+      "layer": "l2_dynamic",
+      "x": 1438,
+      "y": 346,
+      "scale": 0.28,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.55,
+      "pick_mode": "random_one",
+      "interaction_id": null,
+      "pool": [
+        "cell:07:r2_c3"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_courtyard_metal_gate",
+      "layer": "l2_dynamic",
+      "x": 1588,
+      "y": 772,
+      "scale": 0.88,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "courtyard_gate_entry",
+      "pool": [
+        "clip:metal_gate_open_sequence"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_shelter_biobin",
+      "layer": "l2_dynamic",
+      "x": 315,
+      "y": 798,
+      "scale": 0.58,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "kcang_surplus_biobin_disposal",
+      "pool": [
+        "clip:biobin_open_sequence"
+      ],
+      "fx_coupling": {
+        "companion_slot": "slot_biobin_shred_particles",
+        "trigger_event": "on_kcang_surplus_discard_biobin"
+      }
+    },
+    {
+      "slot_id": "slot_biobin_shred_particles",
+      "layer": "l2_dynamic",
+      "x": 315,
+      "y": 635,
+      "scale": 0.45,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.0,
+      "pick_mode": "state_driven",
+      "interaction_id": null,
+      "pool": [
+        "clip:shred_particles_fall"
+      ],
+      "fx_coupling": {
+        "coupled_to_slot": "slot_shelter_biobin",
+        "trigger_event": "on_kcang_surplus_discard_biobin"
+      }
+    },
+    {
+      "slot_id": "slot_shelter_bin_center",
+      "layer": "l2_dynamic",
+      "x": 425,
+      "y": 798,
+      "scale": 0.58,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "recycling_sorting_bins",
+      "pool": [
+        "clip:blue_paper_bin_open",
+        "cell:06:r0_c0",
+        "cell:06:r0_c1"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_shelter_bin_right",
+      "layer": "l2_dynamic",
+      "x": 535,
+      "y": 798,
+      "scale": 0.58,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "recycling_sorting_bins",
+      "pool": [
+        "clip:yellow_recycling_bin_open",
+        "cell:06:r0_c2",
+        "cell:06:r0_c1"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_electric_shredder",
+      "layer": "l2_dynamic",
+      "x": 725,
+      "y": 825,
+      "scale": 0.56,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "kcang_surplus_shredder_destruction",
+      "pool": [
+        "clip:shredder_work_sequence"
+      ],
+      "fx_coupling": {
+        "companion_slot": "slot_greenwaste_container_xl",
+        "trigger_event": "on_kcang_surplus_shred_destroy"
+      }
+    },
+    {
+      "slot_id": "slot_greenwaste_container_xl",
+      "layer": "l2_dynamic",
+      "x": 1120,
+      "y": 815,
+      "scale": 0.72,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "kcang_surplus_container_fill",
+      "pool": [
+        "cell:03:r0_c0",
+        "cell:03:r0_c1"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_composter_station",
+      "layer": "l2_dynamic",
+      "x": 1845,
+      "y": 805,
+      "scale": 0.55,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.9,
+      "pick_mode": "random_one",
+      "interaction_id": "compost_inspect",
+      "pool": [
+        "clip:composter_warm_steam",
+        "cell:06:r1_c2",
+        "cell:12:r1_c0",
+        "cell:12:r1_c1",
+        "cell:12:r1_c2"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_wheelbarrow",
+      "layer": "l2_dynamic",
+      "x": 1475,
+      "y": 905,
+      "scale": 0.58,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.75,
+      "pick_mode": "random_one",
+      "interaction_id": "wheelbarrow_state",
+      "pool": [
+        "cell:12:r0_c0",
+        "cell:12:r0_c1",
+        "cell:12:r0_c2"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_garden_bag_left",
+      "layer": "l2_dynamic",
+      "x": 645,
+      "y": 865,
+      "scale": 0.5,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.85,
+      "pick_mode": "random_one",
+      "interaction_id": null,
+      "pool": [
+        "clip:garden_bag_leaf_rustle",
+        "cell:06:r1_c0",
+        "cell:06:r1_c1"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_yard_crate_or_bags",
+      "layer": "l2_dynamic",
+      "x": 865,
+      "y": 855,
+      "scale": 0.45,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.7,
+      "pick_mode": "random_one",
+      "interaction_id": null,
+      "pool": [
+        "cell:20:r0_c2",
+        "cell:20:r1_c0",
+        "cell:20:r1_c2"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_yard_tools_wall_lean",
+      "layer": "l2_dynamic",
+      "x": 805,
+      "y": 795,
+      "scale": 0.48,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.8,
+      "pick_mode": "random_one",
+      "interaction_id": null,
+      "pool": [
+        "cell:20:r0_c0",
+        "cell:20:r0_c1",
+        "cell:07:r0_c0"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_safety_cone_pickup",
+      "layer": "l2_dynamic",
+      "x": 1690,
+      "y": 855,
+      "scale": 0.44,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.35,
+      "pick_mode": "random_one",
+      "interaction_id": null,
+      "pool": [
+        "cell:20:r1_c1"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_small_prop_left",
+      "layer": "l2_dynamic",
+      "x": 135,
+      "y": 855,
+      "scale": 0.36,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.75,
+      "pick_mode": "random_one",
+      "interaction_id": null,
+      "pool": [
+        "cell:07:r0_c1",
+        "cell:07:r0_c2",
+        "cell:07:r0_c3",
+        "cell:07:r1_c3"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_small_prop_center",
+      "layer": "l2_dynamic",
+      "x": 945,
+      "y": 895,
+      "scale": 0.36,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.65,
+      "pick_mode": "random_one",
+      "interaction_id": null,
+      "pool": [
+        "cell:07:r1_c0",
+        "cell:07:r1_c1",
+        "cell:07:r2_c0",
+        "cell:07:r2_c1"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_rain_puddle_drain",
+      "layer": "l2_dynamic",
+      "x": 1225,
+      "y": 975,
+      "scale": 0.52,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "state_driven",
+      "interaction_id": null,
+      "pool": [
+        "clip:rain_puddle_ripples",
+        "cell:07:r2_c2"
+      ],
+      "fx_coupling": {
+        "condition": "weather == 'rain'"
+      }
+    },
+    {
+      "slot_id": "slot_fg_fence_left",
+      "layer": "l3_occlusion",
+      "x": 70,
+      "y": 1080,
+      "scale": 0.85,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": null,
+      "pool": [
+        "cell:09:r0_c0"
+      ],
+      "fx_coupling": {}
+    },
+    {
+      "slot_id": "slot_fg_shelter_post_right",
+      "layer": "l3_occlusion",
+      "x": 1850,
+      "y": 1080,
+      "scale": 0.85,
+      "anchor": "bottom_center",
+      "spawn_chance": 0.8,
+      "pick_mode": "random_one",
+      "interaction_id": null,
+      "pool": [
+        "cell:09:r0_c1"
+      ],
+      "fx_coupling": {}
+    }
+  ]
+}

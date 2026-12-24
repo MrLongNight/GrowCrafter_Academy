@@ -1,0 +1,520 @@
+{
+  "scene_id": "S10_entsorgung",
+  "canonical_scene_id": "S10_entsorgung",
+  "legacy_slug": "entsorgung",
+  "scene_title": "Entsorgung / Grünschnitt- & Wertstoff-Hof",
+  "project": "GrowCrafter Academy",
+  "aspect_ratio": "16:9",
+  "reference_resolution": "1920x1080",
+  "target_runtime_format": "webp",
+  "total_assets": 18,
+  "layer_counts": {
+    "l0_behind": 1,
+    "l1_base": 1,
+    "l2_dynamic": 14,
+    "l3_occlusion": 1,
+    "l4_fx_light": 1
+  },
+  "shared_dependencies": {
+    "l0_sky_reuse_from": "S05_stadtstrasse_01",
+    "l0_sky_reuse_legacy_slug": "stadt_strasse_01",
+    "l0_sky_reuse_assets": [
+      "game_assets/scenes/S05_stadtstrasse_01/l0_behind/sky_evening__full__raw_NEW.png",
+      "game_assets/scenes/S05_stadtstrasse_01/l0_behind/sky_night__full__raw_NEW.png",
+      "game_assets/scenes/S05_stadtstrasse_01/l0_behind/sky_rain__full__raw_NEW.png"
+    ],
+    "l4_optional_heavy_rain_reuse": "game_assets/scenes/S05_stadtstrasse_01/l4_fx_light/rain_overlay__full__raw_NEW.png"
+  },
+  "gameplay_triggers": {
+    "kcang_surplus_biobin_disposal": {
+      "primary_asset_id": "04",
+      "asset_slug": "biobin_open_loop",
+      "companion_particle_asset_id": "08",
+      "companion_row_group": "shred_particles_fall",
+      "trigger_event": "on_kcang_surplus_discard_biobin",
+      "description": "Direkter Gameplay-Trigger bei KCanG-konformer Vernichtung kleinerer Überschüsse/Pflanzenreste über die Biotonne: spielt die 4-stufige Öffnungssequenz (zu -> 35° -> 90° leer -> umgeklappt mit neutralem Grünschnitt) zusammen mit dem herabrieselnden Schnipsel-Overlay (Bild 08, Row 1) ab."
+    },
+    "kcang_surplus_shredder_destruction": {
+      "primary_asset_id": "05",
+      "asset_slug": "shredder_loop",
+      "companion_container_asset_id": "03",
+      "trigger_event": "on_kcang_surplus_shred_destroy",
+      "description": "Direkter Gameplay-Trigger bei KCanG-konformer Zerkleinerung von Ernte-/Pflanzenüberschüssen im Elektro-Gartenhäcksler: durchläuft Ruhe -> Einwurf mit Vibration -> aktives Häckseln -> gefüllter Mulch-Auffangkorb und schaltet optional den Grünschnitt-Abrollcontainer (Bild 03) von [1] leer auf [2] gefüllt."
+    },
+    "recycling_sorting_bins": {
+      "primary_asset_id": "13",
+      "asset_slug": "recycling_bins_open",
+      "trigger_event": "on_recycling_sort_discard",
+      "description": "Interaktive Deckel-Öffnungssequenzen für die blaue Papiertonne (Row 1) und gelbe Wertstofftonne (Row 2) beim Entsorgen von Kartons, leeren Düngerflaschen oder Plastiktöpfen."
+    },
+    "courtyard_gate_entry": {
+      "primary_asset_id": "11",
+      "asset_slug": "metal_gate_open",
+      "trigger_event": "on_scene_enter_or_pickup_event",
+      "description": "4-stufige Öffnungssequenz des rechten Metall-Hoftors aus Bild 01 für Szenen-Eintritt oder Abhol-/Liefer-Events."
+    },
+    "night_wall_lamp_switch": {
+      "primary_asset_id": "17",
+      "asset_slug": "courtyard_micro_fx_loops",
+      "row_group": "wall_lamp_switch_on",
+      "companion_light_asset_id": "10",
+      "trigger_event": "on_time_of_day_evening_or_night",
+      "description": "Schaltet die Wandlaterne über dem Holz-Unterstand in 4 Phasen ein (aus -> warmes Aufflackern -> hell -> warmes Dauerleuchten) synchron zum Screen-Lichtkegel aus Bild 10."
+    }
+  },
+  "assets": [
+    {
+      "id": "01",
+      "drive_filename": "scenes--S10_entsorgung--l1_base--cleanplate__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l1_base/cleanplate__full__raw_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l1_base/cleanplate__full__raw_NEW.png",
+      "layer": "l1_base",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque_sky_cutout",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "integration_mode": "static_background_with_alpha_cutout",
+      "notes": "Sauberer europäischer Innenhof / Grünschnitt-Sammelstelle in 1-Punkt-Frontalansicht. Oberer Bereich (~24-28 %) flaches Hellblau zum Ausstanzen für Layer 0. Rückwand aus Klinker/Beton mit Heckenkrone, leerer Holz-Tonnenunterstand inkl. unbeleuchteter Wandleuchte links, geschlossenes graues Metall-Hoftor rechts, breite freie Verbundsteinpflaster-Fläche mit kleinem Boden-Regengitter."
+    },
+    {
+      "id": "02",
+      "drive_filename": "scenes--S10_entsorgung--l0_behind--courtyard_sky_day__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l0_behind/courtyard_sky_day__full__raw_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l0_behind/courtyard_sky_day__full__raw_NEW.png",
+      "layer": "l0_behind",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "integration_mode": "static_behind_cutout",
+      "notes": "Klarer Taghimmel über dem Innenhof mit lockeren weißen Wolken und dezenter pastelliger Nachbarhaus-Dachlinie am unteren Rand. Abend-, Nacht- und Regen-Himmel werden direkt aus S05_stadtstrasse_01 wiederverwendet."
+    },
+    {
+      "id": "03",
+      "drive_filename": "scenes--S10_entsorgung--l2_dynamic--greenwaste_container_xl__grid2x1__xl_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/greenwaste_container_xl__grid2x1__xl_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/greenwaste_container_xl__grid2x1__xl_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid2x1",
+      "size_class": "xl",
+      "grid_or_frames": "2x1 (2 states)",
+      "columns": 2,
+      "rows": 1,
+      "frame_count": 2,
+      "background": "chroma_magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "state_toggle_prop",
+      "notes": "Dunkelgrüner kommunaler Grünschnitt-Abrollcontainer mit weißem Blatt-Piktogramm (textfrei), identische Größe & Standlinie: [1] leer/sauber mit geschlossener Klappe, [2] sichtbar gefüllt mit neutralem Garten-Grünschnitt, Zweigen und gehäckseltem Laub."
+    },
+    {
+      "id": "04",
+      "drive_filename": "scenes--S10_entsorgung--l2_dynamic--biobin_open_loop__loop2x2__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/biobin_open_loop__loop2x2__m_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/biobin_open_loop__loop2x2__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop2x2",
+      "size_class": "m",
+      "grid_or_frames": "2x2 (1 sequence x 4 frames)",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "layout": "single_sequence",
+      "fps": 6,
+      "loop": false,
+      "background": "chroma_magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "gameplay_trigger_sequence",
+      "notes": "Direkter Gameplay-Trigger bei KCanG-Überschuss-Vernichtung (Biotonne): braune 120-L-Haus-Biotonne mit Blatt-Symbol auf identischer Standlinie. R1[1] geschlossen, R1[2] Deckel ~35° angehoben, R2[1] Deckel ~90° weit geöffnet (leer), R2[2] Deckel ganz nach hinten umgeklappt mit neutralem frischem Laub/Grünschnitt im Inneren."
+    },
+    {
+      "id": "05",
+      "drive_filename": "scenes--S10_entsorgung--l2_dynamic--shredder_loop__loop2x2__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/shredder_loop__loop2x2__m_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/shredder_loop__loop2x2__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop2x2",
+      "size_class": "m",
+      "grid_or_frames": "2x2 (1 sequence x 4 frames)",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "layout": "single_sequence",
+      "fps": 6,
+      "loop": false,
+      "background": "chroma_magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "gameplay_trigger_sequence",
+      "notes": "Direkter Gameplay-Trigger bei KCanG-Überschuss-Zerkleinerung: kompakter grün-grauer Elektro-Gartenhäcksler mit transparentem Auffangkorb auf identischer Standlinie. R1[1] Ruhezustand leer, R1[2] Laub-/Zweigbündel rutscht in Trichter + leichte Vibration, R2[1] aktives Zerkleinern mit rieselnden Häcksel-Spänen im Korb, R2[2] Auffangkorb gefüllt mit neutralem Mulch-Häcksel, Gerät wieder ruhig."
+    },
+    {
+      "id": "06",
+      "drive_filename": "scenes--S10_entsorgung--l2_dynamic--other_bins_bags_m__grid3x2__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/other_bins_bags_m__grid3x2__m_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/other_bins_bags_m__grid3x2__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "m",
+      "grid_or_frames": "3x2 (6 cells)",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "background": "chroma_magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "on_enter_random_and_slot_props",
+      "notes": "R1 (3 geschlossene Standard-Tonnen): [1] blaue Papier-Tonne, [2] anthrazitfarbene Restmüll-Tonne, [3] gelbe Wertstoff-Tonne. R2 (Grünschnitt & Kompost): [1] offener grüner Pop-up-Gartensack gefüllt mit neutralem Laub/Schnittgut, [2] zugebundener dunkelgrüner Gartensack, [3] kompakter schwarzer Thermo-Komposter (geschlossen)."
+    },
+    {
+      "id": "07",
+      "drive_filename": "scenes--S10_entsorgung--l2_dynamic--courtyard_props_xs__grid4x3__xs_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/courtyard_props_xs__grid4x3__xs_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/courtyard_props_xs__grid4x3__xs_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "size_class": "xs",
+      "grid_or_frames": "4x3 (12 cells)",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "chroma_magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "on_enter_random_small_props",
+      "notes": "12 kleine Hof-Details (~10-35 cm): R1 [1] Straßenbesen, [2] Metall-Kehrschaufel + Handfeger, [3] Arbeitshandschuhe, [4] gefalteter leerer grüner Gartensack; R2 [1] 3 zusammengelegte braune Kartons, [2] kleiner Eimer mit Kaffeesatz/Substratresten, [3] grünes Blatt-Recycling-Hinweisschild (nur Piktogramm), [4] kleine Gießkanne; R3 [1] kleiner Haufen Mulch-Häckselgut, [2] Bündel Holzästchen, [3] flache Regenpfütze (bei Regenwetter), [4] sitzender Spatz."
+    },
+    {
+      "id": "08",
+      "drive_filename": "scenes--S10_entsorgung--l2_dynamic--shred_particles_bird__loop4x2__s_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/shred_particles_bird__loop4x2__s_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/shred_particles_bird__loop4x2__s_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "s",
+      "grid_or_frames": "4x2 (2 loops x 4 frames)",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "layout": "row_groups",
+      "fps": 6,
+      "row_groups": [
+        {
+          "row": 0,
+          "id": "shred_particles_fall",
+          "frames": 4,
+          "loop": true
+        },
+        {
+          "row": 1,
+          "id": "courtyard_magpie_hop",
+          "frames": 4,
+          "loop": true
+        }
+      ],
+      "background": "chroma_magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "fx_and_ambient_loop",
+      "notes": "2 unabhängige 4-Frame-Loops: Row 1 (shred_particles_fall) herabrieselnde grüne Blatt-/Häckselschnipsel als Einwurf-Overlay über Biotonne (Bild 04) oder Container (Bild 03); Row 2 (courtyard_magpie_hop) schwarz-weiße Elster hüpft neugierig 2 Schritte nach rechts und schaut hoch."
+    },
+    {
+      "id": "09",
+      "drive_filename": "scenes--S10_entsorgung--l3_occlusion--courtyard_foreground__grid2x1__xl_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l3_occlusion/courtyard_foreground__grid2x1__xl_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l3_occlusion/courtyard_foreground__grid2x1__xl_NEW.png",
+      "layer": "l3_occlusion",
+      "mode": "grid2x1",
+      "size_class": "xl",
+      "grid_or_frames": "2x1 (2 cells)",
+      "columns": 2,
+      "rows": 1,
+      "frame_count": 2,
+      "background": "chroma_magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "foreground_occlusion_mask",
+      "notes": "Vordergrund-Tiefenrahmen für Layer 3 (per flipX links/rechts einsetzbar): [1] grauer Metall-Hofpfosten mit Stück grünem Gitterzaun, [2] Vorderkante/Eckpfosten eines offenen grauen Hof-Unterstands."
+    },
+    {
+      "id": "10",
+      "drive_filename": "scenes--S10_entsorgung--l4_fx_light--courtyard_light_rain__full__raw_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l4_fx_light/courtyard_light_rain__full__raw_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l4_fx_light/courtyard_light_rain__full__raw_NEW.png",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "grid_or_frames": "1x1",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "pure_black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "integration_mode": "screen_blend_overlay",
+      "notes": "Reines #000000 ohne Chroma-Keying, räumlich exakt auf Bild 01 ausgerichtet: weicher warmweißer Wandleuchten-Lichtkegel links über dem Holz-Tonnenunterstand + dezenter kühler Mondlicht-Schimmer rechts über dem Hof für abendliche/nächtliche Entsorgungsgänge."
+    },
+    {
+      "id": "11",
+      "drive_filename": "scenes--S10_entsorgung--l2_dynamic--metal_gate_open__loop2x2__xl_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/metal_gate_open__loop2x2__xl_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/metal_gate_open__loop2x2__xl_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop2x2",
+      "size_class": "xl",
+      "grid_or_frames": "2x2 (1 sequence x 4 frames)",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "layout": "single_sequence",
+      "fps": 6,
+      "loop": false,
+      "background": "chroma_magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "gameplay_trigger_sequence",
+      "notes": "4-stufige Öffnungssequenz des grauen Metall-Hoftors aus Bild 01 (Scharniere rechts): R1[1] geschlossen, R1[2] ~25° leicht geöffnet, R2[1] ~55° halb offen, R2[2] ~90° weit geöffnet."
+    },
+    {
+      "id": "12",
+      "drive_filename": "scenes--S10_entsorgung--l2_dynamic--wheelbarrow_compost_m__grid3x2__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/wheelbarrow_compost_m__grid3x2__m_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/wheelbarrow_compost_m__grid3x2__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "m",
+      "grid_or_frames": "3x2 (6 cells)",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "background": "chroma_magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "state_toggle_and_visit_variation",
+      "notes": "R1 (Schubkarre in 3 Füllzuständen): [1] leer, [2] gefüllt mit neutralem Grünschnitt/Laub, [3] gefüllt mit dunkler Komposterde. R2 (Komposter-Zustände): [1] schwarzer Thermo-Komposter mit geöffnetem Deckel & Kompost, [2] leerer Holz-Lattenkomposter, [3] gefüllter Holz-Lattenkomposter."
+    },
+    {
+      "id": "13",
+      "drive_filename": "scenes--S10_entsorgung--l2_dynamic--recycling_bins_open__loop4x2__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/recycling_bins_open__loop4x2__m_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/recycling_bins_open__loop4x2__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "m",
+      "grid_or_frames": "4x2 (2 sequences x 4 frames)",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "layout": "row_groups",
+      "fps": 6,
+      "row_groups": [
+        {
+          "row": 0,
+          "id": "blue_paper_bin_open",
+          "frames": 4,
+          "loop": false
+        },
+        {
+          "row": 1,
+          "id": "yellow_recycling_bin_open",
+          "frames": 4,
+          "loop": false
+        }
+      ],
+      "background": "chroma_magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "gameplay_trigger_sequence",
+      "notes": "2 interaktive 4-Frame-Öffnungssequenzen (zu -> 35° -> 90° offen -> umgeklappt gefüllt): Row 1 blaue Papier-Tonne (mit gefalteten Kartons in Frame 4); Row 2 gelbe Wertstoff-Tonne (mit leeren Plastikflaschen & Töpfen in Frame 4)."
+    },
+    {
+      "id": "14",
+      "drive_filename": "scenes--S10_entsorgung--l2_dynamic--compost_steam_mulch__loop4x2__m_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/compost_steam_mulch__loop4x2__m_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/compost_steam_mulch__loop4x2__m_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "m",
+      "grid_or_frames": "4x2 (2 loops x 4 frames)",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "layout": "row_groups",
+      "fps": 5,
+      "row_groups": [
+        {
+          "row": 0,
+          "id": "composter_warm_steam",
+          "frames": 4,
+          "loop": true
+        },
+        {
+          "row": 1,
+          "id": "garden_bag_leaf_rustle",
+          "frames": 4,
+          "loop": true
+        }
+      ],
+      "background": "chroma_magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "ambient_and_trigger_loop",
+      "notes": "2 nahtlose 4-Frame-Loops: Row 1 schwarzer Thermo-Komposter mit sanft aufsteigendem weißem Bio-Kompostdampf (Morgen-/Herbst-Atmosphäre); Row 2 offener grüner Pop-up-Gartensack, in den neutrale grüne Blätter fallen und raschelnd nachsacken."
+    },
+    {
+      "id": "15",
+      "drive_filename": "scenes--S10_entsorgung--l2_dynamic--hedge_ivy_wind__loop4x2__l_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/hedge_ivy_wind__loop4x2__l_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/hedge_ivy_wind__loop4x2__l_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "grid_or_frames": "4x2 (2 loops x 4 frames)",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "layout": "row_groups",
+      "fps": 4,
+      "row_groups": [
+        {
+          "row": 0,
+          "id": "wall_ivy_sway",
+          "frames": 4,
+          "loop": true
+        },
+        {
+          "row": 1,
+          "id": "hedge_crown_rustle",
+          "frames": 4,
+          "loop": true
+        }
+      ],
+      "background": "chroma_magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "top_center",
+      "integration_mode": "ambient_wind_loop",
+      "notes": "2 nahtlose 4-Frame-Wind-Loops passend zur Klinkermauer in Bild 01: Row 1 herabhängende Efeuranken schwingen sanft im Wind; Row 2 grüne Heckenkrone raschelt mit 1-2 kleinen aufflatternden Blättern."
+    },
+    {
+      "id": "16",
+      "drive_filename": "scenes--S10_entsorgung--l2_dynamic--courtyard_wildlife_loops__loop6x4__xs_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops__loop6x4__xs_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/courtyard_wildlife_loops__loop6x4__xs_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "size_class": "xs",
+      "grid_or_frames": "6x4 (4 loops x 6 frames)",
+      "columns": 6,
+      "rows": 4,
+      "frame_count": 24,
+      "layout": "row_groups",
+      "fps": 6,
+      "row_groups": [
+        {
+          "row": 0,
+          "id": "courtyard_cat_sit_idle",
+          "frames": 6,
+          "loop": true
+        },
+        {
+          "row": 1,
+          "id": "courtyard_cat_walk_right",
+          "frames": 6,
+          "loop": true
+        },
+        {
+          "row": 2,
+          "id": "hedgehog_walk_right",
+          "frames": 6,
+          "loop": true
+        },
+        {
+          "row": 3,
+          "id": "red_squirrel_nibble_idle",
+          "frames": 6,
+          "loop": true
+        }
+      ],
+      "background": "chroma_magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "ambient_wildlife_loop",
+      "notes": "Ersetzt alte überdimensionierte 4x2-Sheets 16 & 17 durch 1 kompaktes 6x4-Sheet im echten Kleintier-Maßstab (~20-30 cm, Ziel-Skalierung ~0.85-1.0 ohne Outline-Verlust): R1 Katze sitzend Idle (6f), R2 Katze Laufzyklus rechts (6f), R3 Igel Laufzyklus rechts (6f, Abend/Nacht), R4 Eichhörnchen knabbert Haselnuss (6f, Tag)."
+    },
+    {
+      "id": "17",
+      "drive_filename": "scenes--S10_entsorgung--l2_dynamic--courtyard_micro_fx_loops__loop6x4__xs_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops__loop6x4__xs_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/courtyard_micro_fx_loops__loop6x4__xs_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "loop6x4",
+      "size_class": "xs",
+      "grid_or_frames": "6x4 (3 loops x 6 frames + 6 single particles)",
+      "columns": 6,
+      "rows": 4,
+      "frame_count": 24,
+      "layout": "row_groups",
+      "fps": 6,
+      "row_groups": [
+        {
+          "row": 0,
+          "id": "wall_lamp_switch_on",
+          "frames": 6,
+          "loop": false
+        },
+        {
+          "row": 1,
+          "id": "garden_butterflies_flutter",
+          "frames": 6,
+          "loop": true
+        },
+        {
+          "row": 2,
+          "id": "rain_puddle_ripples",
+          "frames": 6,
+          "loop": true
+        },
+        {
+          "row": 3,
+          "id": "wind_particles_single_xs",
+          "frames": 6,
+          "loop": false
+        }
+      ],
+      "background": "chroma_magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "center",
+      "integration_mode": "time_weather_and_code_particles",
+      "notes": "Ersetzt alte überdimensionierte 4x2-Sheets 18 & 19 durch 1 kompaktes 6x4-Mini-Sheet (~5-25 cm, Ziel-Skalierung ~0.8-1.0): R1 Wandlaterne Einschaltsequenz (6f, ohne Halo ins Magenta), R2 Schmetterlinge Flatter-Loop (6f), R3 Regenpfütze Tropfen-Wellen (6f), R4 6 einzelne rotierbare Wind-Partikel (grünes Blatt, Ahornblatt, Birkenblatt, Zweigstück, Pusteblume, Blattknospe) für Code-Partikel-Tweening."
+    },
+    {
+      "id": "18",
+      "drive_filename": "scenes--S10_entsorgung--l2_dynamic--yard_tools_sorting_s__grid5x2__s_NEW.png",
+      "repo_target_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/yard_tools_sorting_s__grid5x2__s_NEW.png",
+      "repo_path": "game_assets/scenes/S10_entsorgung/l2_dynamic/yard_tools_sorting_s__grid5x2__s_NEW.png",
+      "layer": "l2_dynamic",
+      "mode": "grid5x2",
+      "size_class": "s",
+      "grid_or_frames": "5x2 (10 cells)",
+      "columns": 5,
+      "rows": 2,
+      "frame_count": 10,
+      "background": "chroma_magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "integration_mode": "on_enter_random_yard_props",
+      "notes": "Ersetzt altes 4x2-Sheet 20 durch flächenoptimiertes 5x2-Sheet (10 s-Props ~35-70 cm): R1 [1] Laubrechen, [2] Kompostschaufel, [3] Kiste mit Terrakotta-Töpfen, [4] Gartenschlauch auf Wandrolle, [5] Metall-Kompostsieb; R2 [1] Holz-Tritthocker, [2] Warnpylon, [3] Papier-Gartensack-Stapel, [4] Holz-Vogelhäuschen, [5] verzinkter Garten-Eimer."
+    }
+  ]
+}
