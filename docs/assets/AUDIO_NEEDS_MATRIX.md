@@ -6,7 +6,7 @@
 
 Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map und globale UI-/System-Sounds**. Sie ersetzt die frühere, künstlich auf 14 One-Shots verengte Sicht. Erfasst sind Szenen-Ambiences, Wetter-/Tageszeitvarianten, Geräte-Dauerloops, Animationsereignisse, Spielerinteraktionen, Gameplay-Feedback, TV-/Radio-/Musikmedien und Footsteps. Einträge bleiben auch dann sichtbar, wenn eine Szene aktuell noch keine Assets/Animationen besitzt: dort ist der Bedarf als vorläufiger Szenenvertrag markiert und nicht stillschweigend ausgeschlossen.
 
-**Spaltenvertrag:** exakt sechs Spalten je Sound-Eintrag: `sound_id` | `Typ` (`sfx` / `loop` / `ambience` / `ui` / `music`) | `Szene / Auslöser` | `Prio` (`P0-MVP` / `P1-Polish` / `P2-Nice`) | `Bestand` (`QA vorhanden` / `CC0-Rohkandidat vorhanden` / `fehlt`) | `Quelle/Notiz`.
+**Spaltenvertrag:** exakt sechs Spalten je Sound-Eintrag: `sound_id` | `Typ` (`sfx` / `loop` / `ambience` / `ui` / `music` / `voice` / `media`) | `Szene / Auslöser` | `Prio` (`P0-MVP` / `P1-Polish` / `P2-Nice`) | `Bestand` (`QA vorhanden` / `CC0-Rohkandidat vorhanden` / `fehlt`) | `Quelle/Notiz`.
 
 **Zählregel:** Eine Tabellenzeile ist ein Bedarfs-/Cue-Eintrag, keine einzelne Audiodatei oder Animationsframe. Wiederverwendbare Familien werden szenenübergreifend referenziert, bleiben aber je Szene/Trigger sichtbar. Varianten, Takes, Loop-Stems, Voice-/Musik-Tracks und Runtime-Callsites werden im nächsten Produktions-/Integrationsschritt konkretisiert. Rohkandidaten zählen nicht als QA oder Freigabe.
 
@@ -25,7 +25,8 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 |---|---|---|---|---|---|
 | `s01.ambience.day` | ambience | S01 · Growshop tagsüber: Innenraum, Kundengeräuschbett, Straße gedämpft | P0-MVP | fehlt | Shop-Raumton + leiser Straßenverkehr; Loop-Varianten Tag/Abend/Nacht/Regen nach Zustand. |
 | `s01.ambience.weather` | ambience | S01 · Fenster/Straße: Abend, Nacht, Regen, Schnee | P1-Polish | fehlt | Wetterbett je aktivem Zustand; Regen am Fenster separat layern, keine Licht-FX vertonen. |
-| `s01.traffic.passby` | sfx | S01 · Auto, Transporter, Lastenrad, Roller passieren | P0-MVP | fehlt | Gemeinsame Pass-by-Familien; 4 sichtbare Fahrzeugtypen, Distanzmix. |
+| `s01.traffic.passby` | sfx | S01 · Auto, Transporter, Lastenrad passieren | P0-MVP | fehlt | Gemeinsame Pass-by-Familien; Distanzmix. |
+| `s01.traffic.scooter` | sfx | S01 · Motorroller fährt vorbei (vehicle_scooter) | P0-MVP | fehlt | Eigenständiger kleiner Motor-/Reifen-Pass-by; nicht mit Fahrrad-/Auto-Foley verwechseln. |
 | `s01.traffic.skateboard` | loop | S01 · Skater fährt vorbei | P1-Polish | fehlt | Roll-/Push-Loop mit kurzen Fugenimpulsen; nur während Fahrt. |
 | `s01.pedestrian.foley` | sfx | S01 · Passanten/Dogwalker/Pflanzenwagen: Schritte, Leine, Rollen | P0-MVP | fehlt | Gehschritte + Wagenrollen; Material erst nach Bodenbeleg. |
 | `s01.dwc.loop` | loop | S01 · DWC-Eimer: Wasser-/Luftblasen und Pumpe | P0-MVP | fehlt | Leises Blubbern/Pumpen, zustandsabhängig. |
@@ -35,7 +36,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s01.cat.purr` | loop | S01 · Katze schläft/ruht | P1-Polish | fehlt | Leises Schnurren/Atmen, optional und nicht permanent dominant. |
 | `s01.cat.meow` | sfx | S01 · Katze wacht auf und begrüßt | P1-Polish | fehlt | Miauen bei Wake-/Greet-Event. |
 | `s01.shop.paper` | sfx | S01 · Shopkeeper prüft Klemmbrett/schreibt | P1-Polish | CC0-Rohkandidat vorhanden | foley-paper-slide.wav / foley-paper-touch.wav; Hör-/Lizenzprüfung vor QA. |
-| `s01.shop.voice` | music | S01 · Shopkeeper spricht/erklärt/reagiert | P1-Polish | fehlt | Voice/TTS-Dialogbestand, keine Lippenbewegungs-SFX pro Frame. |
+| `s01.shop.voice` | voice | S01 · Shopkeeper spricht/erklärt/reagiert | P1-Polish | fehlt | Voice/TTS-Dialogbestand, keine Lippenbewegungs-SFX pro Frame. |
 | `s01.door.security` | sfx | S01 · Sicherheits-/Eingangstür, Öffnen/Schließen, Eintrittsgong | P0-MVP | CC0-Rohkandidat vorhanden | props-doorbell.wav / props-shop-bell.wav; Mechanik und Gong getrennt prüfen. |
 | `s01.shop.transaction` | ui | S01 · Produkt kaufen/Inventar-Produkt ausrüsten | P0-MVP | QA vorhanden | ui.confirm_oneshot_QA.ogg / ui.error_oneshot_QA.ogg; generisches Feedback laut Service. |
 | `s02.ambience.cleanroom` | ambience | S02 · Seedshop/Reinraum: Raumton, Lüftung, Hygiene-Schleuse | P0-MVP | fehlt | Leiser Reinraum-/HVAC-Bed; Vorraum/Tresen als akustische Perspektive. |
@@ -56,11 +57,13 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s03.fan.loop` | loop | S03 · Decken-/Tischventilator rotiert | P0-MVP | fehlt | Gemeinsame Ventilatorfamilie, passende Distanz-/Drehzahlvariante. |
 | `s03.plant.rustle` | loop | S03 · Pflanze bewegt sich | P2-Nice | fehlt | Leises Blätterrascheln; Kerzenflackern stumm. |
 | `s03.traffic.window` | ambience | S03 · Auto/Passant hinter Fenster | P0-MVP | fehlt | Entferntes, stark gedämpftes Stadtbett; nicht Einzelpass-by voll laut. |
-| `s03.phone.notification` | ui | S03 · Handy-/Tablet-Ping und sichtbare Vibration | P0-MVP | CC0-Rohkandidat vorhanden | digital-blip-clear.wav als Rohkandidat; Vibrationssummen separat fehlt. |
+| `s03.phone.notification` | ui | S03 · Handy-/Tablet-Ping | P0-MVP | CC0-Rohkandidat vorhanden | digital-blip-clear.wav als Rohkandidat; QA fehlt. |
+| `s03.phone.vibration` | sfx | S03 · Handy/Tablet vibriert sichtbar (battery_phone_notif) | P1-Polish | fehlt | Kurzes mechanisch-elektrisches Vibrationssummen getrennt vom Notification-Ping; nur bei tatsächlichem Vibrations-Event. |
 | `s03.humidifier.loop` | loop | S03 · Luftbefeuchter läuft | P0-MVP | fehlt | Geräte-Hum während Betrieb. |
 | `s03.zombie.sting` | sfx | S03 · Nacht-Zombie am Fenster: Jumpscare-Trigger | P1-Polish | fehlt | Einmaliger Schrecklaut/Sting, nicht an Idle-Animation koppeln. |
 | `s03.tv.boot` | sfx | S03 · TV startet | P1-Polish | fehlt | Kurzer TV-Startton/Jingle. |
-| `s03.tv.program` | music | S03 · TV-Inhalte: Nachrichten/Wetter/Musik/Sport/Sci-Fi/Kochshow/Spiel/Umwelt | P1-Polish | fehlt | Programmspezifischer Medienpool inkl. Sprache/Musik/Atmo; getrennte Rechte/Tracks. |
+| `s03.tv.program` | media | S03 · TV-Inhalte: Nachrichten/Wetter/Musik/Sport/Sci-Fi/Kochshow/Spiel/Umwelt | P1-Polish | fehlt | Programmspezifischer Medienpool inkl. Sprache/Musik/Atmo; getrennte Rechte/Tracks. |
+| `s03.tv.underwater` | media | S03 · TV-Karibik-/Unterwasserprogramm (tv_caribbean) | P1-Polish | fehlt | Eigenständige Wasser-/Unterwasser-Medienatmo, nur bei aktivem Programm; nicht mit Kamin-Loop doppeln. |
 | `s03.fireplace.loop` | loop | S03 · TV-Kaminprogramm / sichtbarer Kamin | P1-Polish | fehlt | Knistern nur wenn Kamininhalt aktiv; nicht gleichzeitig mit anderem TV-Mix doppeln. |
 | `s03.tv.jumpscare` | sfx | S03 · TV-Ring/Geistermädchen-Jumpscare | P1-Polish | fehlt | Eigenständiger Sting nur falls Timing/Charakter vom Zombie-Trigger verschieden. |
 | `s03.phone.open` | ui | S03 · GrowLink-Handy öffnen / Benachrichtigung | P0-MVP | QA vorhanden | ui.confirm für Öffnen; Ping als separater Notification-Cue. |
@@ -96,6 +99,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s05.bin` | sfx | S05 · Metall-Mülleimer klappt (COMEDY_TRASH_BIN_CLANG) | P0-MVP | fehlt | Metallklang, klar synchron zum Deckel-Frame. |
 | `s05.dog` | sfx | S05 · Hund erschrickt/bellt (COMEDY_DOG_BARK_STARTLE) | P0-MVP | fehlt | Bellen synchron zum Startle-Event. |
 | `s05.ball.glass` | sfx | S05 · COMEDY_BALL_WINDOW: Fußballaufprall und Fensterbruch | P1-Polish | fehlt | Zwei getrennte Transienten; nur bei tatsächlichem Event. |
+| `s05.dogpile.contact` | sfx | S05 · Spieler tritt sichtbar in Hundehaufen (interaktives Zustandsbild) | P1-Polish | fehlt | Bedingter Schuh-/Kontakt-Foley ausschließlich beim tatsächlichen Treffer; kein Sound für statisches Prop. |
 | `s05.weather.footing` | loop | S05 · Regenpfütze/Blätter und Wetterbett | P1-Polish | fehlt | Boden-/Wetterloop nur bei aktiver Szene und Zustand. |
 | `s06.ambience.day` | ambience | S06 · Einkaufsstraße Tag/Abend/Nacht | P0-MVP | fehlt | Café-/Shop-/Straßenmix, Perspektive und Tageszeit. |
 | `s06.ambience.weather` | ambience | S06 · Regen/Schnee, Straße und Zebrastreifen | P0-MVP | fehlt | Wettervarianten inkl. Spritz-/Reifenbett. |
@@ -119,8 +123,10 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s08.flashlight` | sfx | S08 · Nachtstreife schaltet Taschenlampe | P1-Polish | fehlt | Klick beim Ein-/Ausschalten; Lichtkegel selbst stumm. |
 | `s08.animals` | sfx | S08 · Eichhörnchen/Vogel/Tauben/Hund in Parksequenzen | P1-Polish | fehlt | Picken, Flügelschlag, Rufe, Pfoten; Shared Nature-/Animal-Familien. |
 | `s08.stealth` | ui | S08 · Stealth-/Risiko-Status wechselt Verdacht/Alarm | P0-MVP | fehlt | Kurze Status-Cues nur bei Stufenwechsel; kein Ton pro Icon/Frame. |
+| `s08.stealth.foley` | sfx | S08 · Buddy duckt sich/bleibt verborgen (buddy_alex_sit_stealth) | P1-Polish | fehlt | Dezentes Gras-/Kleidungsrascheln beim tatsächlichen Bewegungs-Event; getrennt vom UI-Risiko-Cue. |
 | `s08.handover` | sfx | S08 · Buddy-Übergabe-Props: Papier/Gegenstand/Münze | P0-MVP | fehlt | Konkretes Material nach tatsächlichem Handover-Item; kein One-shot pro Prop-Sprite. |
-| `s08.voice` | music | S08 · Buddy-/Zeugen-/Polizei-Dialoge | P1-Polish | fehlt | Voice/TTS-/Dialogbestand; getrennt von Foley. |
+| `s08.voice` | voice | S08 · Buddy-/Zeugen-/Polizei-Dialoge | P1-Polish | fehlt | Voice/TTS-/Dialogbestand; getrennt von Foley. |
+| `s08.witness.binocular` | sfx | S08 · Vogelbeobachter benutzt Fernglas (witness_birdwatcher) | P2-Nice | fehlt | Leises Handling-/Fokussierrad-Foley nur bei sichtbarer Bedienung; Idle-Pose bleibt stumm. |
 | `s09.ambience.warehouse` | ambience | S09 · Job-Lager: Hall, Lüftung, Lagergrundton | P0-MVP | fehlt | Szenenordner aktuell nur .gitkeep; Bedarf aus Job-/Schicht-Interaktion. |
 | `s09.equipment.loop` | loop | S09 · Lagerlüftung/Transport-/Arbeitsgeräte sofern vorhanden | P1-Polish | fehlt | Keine Asset-Belege vorhanden; zu konkretisieren, aber Bedarf explizit erfasst. |
 | `s09.job.start` | ui | S09 · Schicht starten/fortsetzen (job.start_shift) | P0-MVP | QA vorhanden | ui.confirm; Audio-Event im Gameplay-Interaktionsvertrag. |
@@ -166,16 +172,16 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 
 ## Stückzahl-Zusammenfassung
 
-**Cue-/Bedarfszeilen:** 133 gesamt.
+**Cue-/Bedarfszeilen:** 139 gesamt.
 
 | Kennzahl | Anzahl |
 |---|---:|
-| P0-MVP | 77 |
-| P1-Polish | 51 |
-| P2-Nice | 5 |
+| P0-MVP | 78 |
+| P1-Polish | 55 |
+| P2-Nice | 6 |
 | QA vorhanden | 20 |
 | CC0-Rohkandidat vorhanden (ungeprüft) | 10 |
-| Fehlt / muss beschafft oder erzeugt werden | 103 |
+| Fehlt / muss beschafft oder erzeugt werden | 109 |
 | Nutzer-Hörfreigaben | 0 |
 | Runtime-Freigaben | 0 |
 

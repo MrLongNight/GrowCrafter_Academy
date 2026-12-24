@@ -68,7 +68,7 @@
 - **Scope:** `docs/assets/AUDIO_NEEDS_MATRIX.md` (alleinige, vollständige Quelle — darf komplett neu strukturiert werden).
 - **Problem:** Die bisherige Matrix war künstlich auf 14 One-Shots beschränkt und schloss Ambience, Geräte-Loops, Szenen-Animationen, Interaktionen und allgemeine UI-Sounds aus.
 - **Verbindliche Aufgabe:** Vollständige Erfassung S01–S10 + City-Map und globale UI-/Musikbedarfe; pro Eintrag exakt sechs Spalten gemäß Aufgabenvertrag.
-- **Ergebnis:** Vollständige 133 Cue-Zeilen für alle 11 Szenenbereiche plus globale Sounds. Verteilung: 77 P0, 51 P1, 5 P2. In 20 Tabellenzeilen sind vorhandene QA-Dateien zugeordnet (14 eindeutige QA-Dateien); 10 Zeilen verweisen auf bekannte ungeprüfte CC0-Rohkandidaten (10 Dateien); 103 Cue-Zeilen haben keinen QA-/Rohkandidaten-Match. Ambience, Geräte-/Objekt-Loops, Animationen, Interaktionen, Footsteps, TV/Radio/Musik und UI sind aufgenommen. Keine Audio-/Runtime-Dateien geändert.
+- **Ergebnis:** Vollständige 139 Cue-Zeilen für alle 11 Szenenbereiche plus globale Sounds. Verteilung: 78 P0, 55 P1, 6 P2. In 20 Tabellenzeilen sind vorhandene QA-Dateien zugeordnet (14 eindeutige QA-Dateien); 10 Zeilen verweisen auf bekannte ungeprüfte CC0-Rohkandidaten (10 Dateien); 109 Cue-Zeilen haben keinen QA-/Rohkandidaten-Match. Ergänzt wurden explizite Motorroller-, Handy-Vibrations-, Unterwasser-TV-, bedingte Hundehaufen-Kontakt-, Stealth-Foley- und Fernglas-Handling-Cues. Voice und TV-/sonstige Medien sind als eigene Typen von Musik getrennt. Ambience, Geräte-/Objekt-Loops, Animationen, Interaktionen, Footsteps und UI bleiben vollständig enthalten. Keine Audio-/Runtime-Dateien geändert.
 
 ---
 
