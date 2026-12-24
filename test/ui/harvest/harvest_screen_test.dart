@@ -80,10 +80,7 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: ScaffoldMessenger(
             child: Scaffold(
-              body: HarvestScreen(
-                onBack: () {},
-                onPlayAudio: playedCues.add,
-              ),
+              body: HarvestScreen(onBack: () {}, onPlayAudio: playedCues.add),
             ),
           ),
         ),
