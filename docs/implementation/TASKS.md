@@ -98,10 +98,9 @@
 ---
 
 ## P1 · WORLD — Asset-Vertrag für fehlende MVP-Grafiken
-- **Status:** `OPEN` *(Basis: [`docs/world/S01_PIPELINE_FINDINGS.md`](../world/S01_PIPELINE_FINDINGS.md))*
-- **Scope:** `docs/assets/MVP_MISSING_ASSETS_SPEC.md`.
-- **Aufgabe:** Auf Basis des korrigierten `summary.md`/`manifest.json`-Formats eine kompakte, sofort für Gemini nutzbare Import-Spezifikation für (a) **Pflanzenwachstums-Sprites**, (b) **Top-15-Starter-Equipment-Sheets** und (c) **`S10_entsorgung` & `S09_job_lager`** erstellen.
-- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+- **Status:** `DONE`
+- **Scope:** `docs/assets/MVP_MISSING_ASSETS_SPEC.md` (ausschließlich Spezifikation + dieses Status-Update; keine Bild-/Runtime-Dateien).
+- **Ergebnis:** Sofort nutzbarer Gemini-Vertrag für 6 Pflanzensorten × 6 Wachstumszustände, exakt 15 katalog-/mappinggebundene Starter-Equipment-Produkte sowie S09_job_lager und S10_entsorgung erstellt. Kanonisches Manifest-/Summary-Schema, Pfad-/Layer-/Raster-/Sequenzregeln und harte Import-/QA-Gates definiert; bestehende Assets und Gameplay-Daten bleiben unverändert.
 
 ---
 
