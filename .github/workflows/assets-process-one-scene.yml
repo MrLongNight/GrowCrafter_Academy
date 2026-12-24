@@ -9,30 +9,22 @@ on:
   workflow_dispatch:
     inputs:
       asset_source:
-        description: "Import source: one scene, character assets or the global city-map world package"
+        description: "Import source: scene, city_map, growshop_equipment, seedshop_products, plant_growth_strains (19 seeds + 6 clones) or harvest_vessels_ui"
         required: true
         default: scene
         type: choice
         options:
           - scene
-          - characters
           - city_map
-      character_id:
-        description: "Exact character folder to import (used only when asset_source=characters)"
+          - growshop_equipment
+          - seedshop_products
+          - plant_growth_strains
+          - harvest_vessels_ui
+      drive_folder_id:
+        description: "Optional Google Drive folder ID override (required for packages not yet uploaded to Drive)"
         required: false
-        default: C01_character-male
-        type: choice
-        options:
-          - C01_character-male
-          - C02_character-male
-          - C03_character-male
-          - C04_character-male
-          - C05_character-male
-          - C01_character-female
-          - C02_character-female
-          - C03_character-female
-          - C04_character-female
-          - C05_character-female
+        default: ""
+        type: string
       scene_id:
         description: "Registered scene ID (used only when asset_source=scene)"
         required: false
@@ -143,14 +135,18 @@ jobs:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
           RCLONE_REMOTE: ${{ vars.RCLONE_REMOTE || 'gdrive' }}
+          DRIVE_FOLDER_ID_OVERRIDE: ${{ inputs.drive_folder_id }}
         run: |
           set -uo pipefail
           mkdir -p build
           set +e
-          folder_args=(--folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb")
-          if [[ "$SCENE_ID" == "S08_stadtpark" ]]; then
+          if [[ -n "$DRIVE_FOLDER_ID_OVERRIDE" ]]; then
+            folder_args=(--folder-id "$DRIVE_FOLDER_ID_OVERRIDE" --folder-is-scene)
+          elif [[ "$SCENE_ID" == "S08_stadtpark" ]]; then
             # The supplied S08 link points directly to the scene folder, not the shared Drive root.
             folder_args=(--folder-id "1vov9oKKXZAclQNyD7powsxxQa86aBTQY" --folder-is-scene)
+          else
+            folder_args=(--folder-id "1LCEfE12TT5wLepw6aqlqmcrJuBkD3yPb")
           fi
           python tool/assets/sync_drive_transfer.py \
             "${folder_args[@]}" \
@@ -624,8 +620,8 @@ jobs:
           PY
 
 
-  import_characters:
-    if: ${{ inputs.asset_source == 'characters' }}
+  import_asset_package:
+    if: ${{ inputs.asset_source == 'growshop_equipment' || inputs.asset_source == 'seedshop_products' || inputs.asset_source == 'plant_growth_strains' || inputs.asset_source == 'harvest_vessels_ui' }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -643,146 +639,131 @@ jobs:
       - name: Install asset dependencies
         run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
 
-      - name: Test character importer
-        id: test_character_importer
+      - name: Test asset package importer
+        id: test_package_importer
         working-directory: tool/assets
+        run: python -m unittest -v test_import_asset_package
+
+      - name: Resolve package Drive folder
+        id: resolve_package_folder
+        env:
+          PACKAGE_ID: ${{ inputs.asset_source }}
+          DRIVE_FOLDER_ID_OVERRIDE: ${{ inputs.drive_folder_id }}
         run: |
           set -Eeuo pipefail
-          mkdir -p ../../build
-          set +e
-          python -m unittest -v test_sync_character_assets 2>&1 | tee ../../build/character-tests.log
-          test_status=${PIPESTATUS[0]}
-          set -e
-          if [[ "$test_status" -ne 0 ]]; then
-            {
-              echo "## Fehlerursache: Character-Importer-Tests"
-              echo ""
-              echo "**Exitcode:** $test_status"
-              echo ""
-              echo "**Fehlerdetails:**"
-              tail -n 50 ../../build/character-tests.log
-            } >> ../../build/character-failure-diagnosis.md
-            echo "::error title=Character-Importer-Tests fehlgeschlagen::$(grep -E '^(NameError|ImportError|ModuleNotFoundError|AssertionError|ERROR:|FAIL:)' ../../build/character-tests.log | tail -n 1 || tail -n 1 ../../build/character-tests.log)"
-            exit "$test_status"
+          folder_id="$DRIVE_FOLDER_ID_OVERRIDE"
+          if [[ -z "$folder_id" ]]; then
+            folder_id="$(python -c 'import sys; sys.path.insert(0, "tool/assets"); from import_asset_package import PACKAGE_SPECS; print(PACKAGE_SPECS[sys.argv[1]]["drive_folder_id"])' "$PACKAGE_ID")"
           fi
+          echo "folder_id=$folder_id" >> "$GITHUB_OUTPUT"
+          echo "Resolved folder_id='${folder_id:-<none>}' for package=$PACKAGE_ID"
 
-      - name: Download, slice, remove background and export character WebP assets
-        id: download_import_characters
+      - name: Download asset package from Google Drive
+        id: download_package
+        if: ${{ steps.resolve_package_folder.outputs.folder_id != '' }}
         env:
-          CHARACTER_DRIVE_FOLDER_ID: "1iUgH2i9TgAEozKHTK5uWMHa5-fWDTb7E"
+          PACKAGE_DRIVE_FOLDER_ID: ${{ steps.resolve_package_folder.outputs.folder_id }}
+        run: |
+          set -Eeuo pipefail
+          mkdir -p build/package-drive-transfer
+          python - <<'PY'
+          import gdown, os
+          folder_id = os.environ["PACKAGE_DRIVE_FOLDER_ID"]
+          downloaded = gdown.download_folder(
+              url=f"https://drive.google.com/drive/folders/{folder_id}",
+              output="build/package-drive-transfer",
+              quiet=False,
+              use_cookies=True,
+              retries=3,
+          )
+          if not downloaded:
+              raise SystemExit(f"Google Drive folder {folder_id} returned no downloadable files.")
+          print(f"Downloaded {len(downloaded)} Drive entries.")
+          PY
+
+      - name: Validate and import asset package
+        id: import_package
+        env:
+          PACKAGE_ID: ${{ inputs.asset_source }}
           DRY_RUN: ${{ inputs.dry_run }}
-          CHARACTER_ID: ${{ inputs.character_id }}
+          FOLDER_ID: ${{ steps.resolve_package_folder.outputs.folder_id }}
         run: |
           set -Eeuo pipefail
           args=(
-            --folder-id "$CHARACTER_DRIVE_FOLDER_ID"
-            --character-id "$CHARACTER_ID"
+            --package "$PACKAGE_ID"
             --root game_assets
-            --workdir build/character-drive-transfer
-            --report build/character-import-report.json
+            --report build/package-import-report.json
           )
+          if [[ -n "$FOLDER_ID" ]]; then
+            args+=(--source build/package-drive-transfer)
+          fi
           if [[ "$DRY_RUN" == "true" ]]; then
             args+=(--dry-run)
           fi
           mkdir -p build
-          python tool/assets/sync_character_assets.py "${args[@]}" 2>&1 | tee build/character-import.log
+          python tool/assets/import_asset_package.py "${args[@]}" | tee build/package-import.log
 
-      - name: Upload character import report
+      - name: Upload package import report
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: characters-import-${{ github.run_number }}
+          name: package-${{ inputs.asset_source }}-import-${{ github.run_number }}
           path: |
-            build/character-import-report.json
-            build/character-drive-transfer/
-            build/character-qa/
+            build/package-import-report.json
+            build/package-import.log
           if-no-files-found: warn
           retention-days: 14
 
-      - name: Commit only central character assets
-        id: publish_characters
+      - name: Commit imported asset package to main
+        id: publish_package
         if: success() && !cancelled() && inputs.dry_run == false
+        env:
+          PACKAGE_ID: ${{ inputs.asset_source }}
         run: |
           set -Eeuo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A game_assets/sprites/characters/
+          for dir in game_assets/sprites/equipment game_assets/sprites/seedshop game_assets/sprites/pflanzen game_assets/sprites/ernte game_assets/sprites/gefaesse game_assets/sprites/ui; do
+            [[ -d "$dir" ]] && git add -A "$dir/"
+          done
           if git diff --cached --quiet; then
-            echo "Keine Änderungen an game_assets/sprites/characters/."
+            echo "Keine neuen Änderungen für $PACKAGE_ID."
             exit 0
           fi
-          git commit -m "Process character sprite sheets into transparent WebP [skip ci]"
+          git commit -m "Import $PACKAGE_ID asset package [skip ci]"
           git push origin main
 
-      - name: Write character import run summary
+      - name: Write asset package import summary
         if: always()
         env:
-          CHARACTER_ID: ${{ inputs.character_id }}
+          PACKAGE_ID: ${{ inputs.asset_source }}
           DRY_RUN: ${{ inputs.dry_run }}
           JOB_STATUS: ${{ job.status }}
-          TESTS: ${{ steps.test_character_importer.outcome }}
-          IMPORT: ${{ steps.download_import_characters.outcome }}
-          PUBLISH: ${{ steps.publish_characters.outcome }}
+          TESTS: ${{ steps.test_package_importer.outcome }}
+          DOWNLOAD: ${{ steps.download_package.outcome }}
+          IMPORT: ${{ steps.import_package.outcome }}
+          PUBLISH: ${{ steps.publish_package.outcome }}
         run: |
           python - <<'PY'
           import json, os
           from pathlib import Path
-          e = os.environ
-          report_path = Path("build/character-import-report.json")
-          report = {}
-          if report_path.is_file():
-              try:
-                  report = json.loads(report_path.read_text(encoding="utf-8"))
-              except (OSError, ValueError):
-                  pass
+          report_path = Path("build/package-import-report.json")
+          report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.is_file() else {}
           lines = [
-              "## Character Asset Import",
+              f"## Asset Package Import: `{os.environ.get('PACKAGE_ID', '?')}`",
               "",
-              f"**Run-Ergebnis:** {'ERFOLGREICH' if e.get('JOB_STATUS') == 'success' else 'FEHLGESCHLAGEN'}",
-              f"**Ausgewählter Charakter:** `{e.get('CHARACTER_ID', 'nicht gesetzt')}`",
-              f"**Dry-run:** {e.get('DRY_RUN', 'false')}",
-              "",
-              "| Schritt | Ergebnis |",
-              "|---|---|",
-              f"| Unit-Tests | {e.get('TESTS', 'nicht ausgeführt')} |",
-              f"| Download und Import | {e.get('IMPORT', 'nicht ausgeführt')} |",
-              f"| Veröffentlichung auf main | {e.get('PUBLISH', 'nicht ausgeführt')} |",
+              f"**Ergebnis:** {'ERFOLGREICH' if os.environ.get('JOB_STATUS') == 'success' else 'FEHLGESCHLAGEN'}",
+              f"**Status:** `{report.get('status', 'unbekannt')}`",
+              f"**Dry-run:** {os.environ.get('DRY_RUN')}",
+              f"**Assets / Importiert:** {report.get('asset_count', 0)} / {report.get('imported_files', 0)}",
+              f"**Tests / Download / Import / Publish:** {os.environ.get('TESTS')} / {os.environ.get('DOWNLOAD')} / {os.environ.get('IMPORT')} / {os.environ.get('PUBLISH')}",
           ]
-          if report:
-              lines += [
-                  "",
-                  "### Importdetails",
-                  f"- Sheets verarbeitet: {report.get('sheets_processed', 0)}/{report.get('sheets_declared', 0)}",
-                  f"- Einzel-Frames exportiert: {report.get('frames_exported', 0)}",
-                  f"- QA bestanden/fehlgeschlagen: {report.get('qa_passed', 0)}/{report.get('qa_failed', 0)}",
-                  f"- Keying: {report.get('keying_pipeline', 'nicht ausgeführt')}",
-                  f"- Zielformat: {report.get('output_format', 'nicht ausgeführt')}",
-                  f"- Kontaktbogen: {report.get('contact_sheet', 'nicht erstellt')}",
-                  f"- Ziel: `{report.get('destination', 'nicht verfügbar')}`",
-              ]
-          else:
-              diagnosis = Path("build/character-failure-diagnosis.md")
-              test_log = Path("build/character-tests.log")
-              import_log = Path("build/character-import.log")
-              if e.get("TESTS") == "failure":
-                  lines += ["", "**Fehlerursache:** Character-Importer-Tests fehlgeschlagen; Download und Import wurden nicht gestartet."]
-                  if diagnosis.is_file():
-                      lines += ["", "### Konkrete Fehlermeldung", "```text"]
-                      lines += diagnosis.read_text(encoding="utf-8", errors="replace").splitlines()[-55:]
-                      lines += ["```"]
-                  elif test_log.is_file():
-                      lines += ["", "### Test-Log (letzte Zeilen)", "```text"]
-                      lines += test_log.read_text(encoding="utf-8", errors="replace").splitlines()[-45:]
-                      lines += ["```"]
-              elif import_log.is_file():
-                  errors = [line.strip() for line in import_log.read_text(encoding="utf-8", errors="replace").splitlines()
-                            if any(token in line for token in ("NameError:", "ImportError:", "ModuleNotFoundError:", "ValueError:", "RuntimeError:", "FileNotFoundError:", "PermissionError:", "AssertionError:"))]
-                  if errors:
-                      lines += ["", "**Fehlerursache:**", "```text", errors[-1][:700], "```"]
-                  else:
-                      lines += ["", "**Fehlerursache:** Import-Schritt fehlgeschlagen. Letzte Logzeilen:", "```text"]
-                      lines += import_log.read_text(encoding="utf-8", errors="replace").splitlines()[-25:]
-                      lines += ["```"]
+          warnings = report.get("warnings", [])
+          errors = report.get("errors", [])
+          if warnings:
+              lines += ["", "### Hinweise"] + [f"- {w}" for w in warnings[:12]]
+          if errors:
+              lines += ["", "### Fehler"] + [f"- {err}" for err in errors[:12]]
           Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8").write("\n".join(lines) + "\n")
           PY
 

@@ -48,9 +48,18 @@ class SceneRegistryTests(unittest.TestCase):
         self.assertIn("inputs.asset_source == 'scene' ||", workflow)
         self.assertIn("github.event_name == 'push'", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[GPT] S08:')", workflow)
-        self.assertIn("if: ${{ inputs.asset_source == 'characters' }}", workflow)
-        self.assertIn('CHARACTER_DRIVE_FOLDER_ID: "1iUgH2i9TgAEozKHTK5uWMHa5-fWDTb7E"', workflow)
-        self.assertIn("game_assets/sprites/characters/", workflow)
+        self.assertNotIn("inputs.asset_source == 'characters'", workflow)
+        self.assertNotIn("import_characters:", workflow)
+        for source_opt in (
+            "scene",
+            "city_map",
+            "growshop_equipment",
+            "seedshop_products",
+            "plant_growth_strains",
+            "harvest_vessels_ui",
+        ):
+            self.assertIn(f"- {source_opt}", workflow)
+        self.assertIn("import_asset_package:", workflow)
         scene_block = workflow.split("      scene_id:", 1)[1].split("      force_reprocess:", 1)[0]
         options = scene_block.split("        options:", 1)[1]
         self.assertEqual(
