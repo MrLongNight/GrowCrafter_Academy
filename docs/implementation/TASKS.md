@@ -6,6 +6,8 @@
 > - **Genau 1 gesammelter Commit pro Task** (Code + Tests + Status-Update in dieser Datei zusammen).
 > - Strikte `very_good_analysis: 11.1.0`-Konformität, keine neuen Packages, keine Bild-/Audio-Dateien ändern, keine Tests löschen/skippen, keine hartcodierten sichtbaren UI-Strings ohne l10n (`DE`/`EN`) oder begründetes `// l10n-ignore:`.
 > - Strikt innerhalb des eigenen `Scope` bleiben. Nach Erledigung hier `Status: DONE` + 1–2 Zeilen Ergebnis eintragen.
+> - **Keine Nutzer-Fragen in Dateien parken:** Offene Entscheidungen niemals als Fragen-Block in Markdown-Dateien ablegen — die werden ausschließlich im Chat geklärt.
+> - **Audio-Grundsatz (entschieden):** Stil = **realistisch/natürlich**; Quelle = **egal** (CC0 oder generiert, Hauptsache gute Qualität); QA-Hörfreigaben sind **keine Blocker**; Probehören immer **gebündelt pro Szene/Kategorie**.
 
 ---
 
@@ -90,7 +92,18 @@
 
 ---
 
-## P1 · TTS — Backend auf `gabriele-mastrapasqua/qwen3-tts` umstellen (natives `--emotion`/STEER, `--rate`, `--volume`, `--steer-weight`, Inline-Tags)
+## P1 · TTS-A — Spiel-Voice-Katalog (Sprecher, Sätze & Varianten gegen Eintönigkeit)
+- **Status:** `OPEN`
+- **Scope:** `docs/tts/VOICE_LINE_CATALOG.md`.
+- **Aufgabe (anhand des echten Repos/Spiels, keine komplexen Dialoge!):**
+  1. **Spiel prüfen:** Szenen (`S01`–`S10`), `docs/gameplay/INTERACTION_MATRIX.md`, Shops, GrowLink-Warnungen, Tutorial/Prüfungs-Feedback und NPCs durchgehen und festlegen, **wo überhaupt jemand sprechen sollte** (z. B. Growshop-Verkäufer, Seedshop-Berater, Buddy/Park, GrowLink-/System-Warnungen, Tutorial-Stimme).
+  2. **Sätze & Varianten-Anzahl definieren:** Keine komplexen Gespräche — sondern kurze, treffende Spiel-Sätze (Begrüßung, Kauf/Danke, Beratungshinweis, Warnmeldung, Abschied, Event-Reaktion). Für jeden Satz-Typ bewusst **mehrere natürliche Varianten** festlegen (z. B. 5–6 Varianten bei häufigen Shop-Begrüßungen, 3–4 bei Kauf/Beratung, 2–3 bei selteneren Warnungen), damit sich das Spiel nach wenigen Minuten nicht eintönig wiederholt.
+  3. **Kompaktes Tabellen-Format:** Pro Kategorie/Sprecher: `cue_id` | `Szene/Auslöser` | `Sprecher` | `Emotion/Stil` | `Varianten-Anzahl` | `Konkrete DE-Beispielsätze (alle Varianten)` — am Ende **Gesamt-Clipzahl** & geschätzte Generierungszeit. Keine offenen Fragen im Dokument parken.
+- **Ergebnis:** *(hier 1–2 Zeilen eintragen)*
+
+---
+
+## P1 · TTS-B — Backend auf `gabriele-mastrapasqua/qwen3-tts` umstellen (natives `--emotion`/STEER, `--rate`, `--volume`, `--steer-weight`, Inline-Tags)
 - **Status:** `OPEN`
 - **Scope:** `.github/workflows/tts-cpu-engine-build.yml`, `.github/workflows/tts-benchmark-manual.yml`, `.github/workflows/tts-runner-tests.yml`, TTS-Skripte & Tests im Repo, `docs/tts/TTS-05-BENCHMARK.md`.
 - **Ursache:** `Serveurperso/qwentts.cpp` unterstützt kein natives `--emotion`/STEER, `--rate`, `--volume`, `--steer-weight` und kein Inline-Tag-Parsing (`[pause:500ms]`, `[sigh]`, `[huff]`, `[hmm]`). Die reine C-Engine **`gabriele-mastrapasqua/qwen3-tts`** (Pure C + BLAS, AVX2/AVX-512, Linux CPU, kein Python/PyTorch) unterstützt dagegen **alle** diese Features nativ über CLI & HTTP-Server (`/v1/tts` mit `emotion`, `instruct`, `rate`, `volume`, Inline-Markup, 1.7B & 0.6B, 9 CustomVoice-Stimmen inkl. `vivian`/`ryan`/`aiden`/`dylan`, Deutsch).
