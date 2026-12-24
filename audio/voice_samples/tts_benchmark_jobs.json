@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "description": "Qwen3-TTS 1.7B CustomVoice German CPU benchmark, eight isolated axes.",
+  "description": "Qwen3-TTS 1.7B CustomVoice German CPU benchmark using native upstream inference controls.",
   "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
   "language": "German",
-  "emotion_control_note": "Pinned qwentts.cpp has no native emotion/STEER, rate, volume or steer-weight controls. Emotion recipes are passed as English CustomVoice instructions; rate/volume are FFmpeg post-processing; steer_weight is an intensity wording extension. These are not native STEER measurements.",
+  "emotion_control_note": "Emotion is driven by native --emotion STEER; steer_weight, rate, volume and instruct overrides use native CLI flags. Inline tags are parsed by the upstream native composer.",
   "inline_tag_probe": {
     "text": "Willkommen im Growshop. [hmm] Für deine erste Indoor-Kultur empfehle ich leichte Erde.",
-    "result": "The upstream passes text directly to the tokenizer and has no inline-tag parser. Tags are passed through as literal text and may be spoken."
+    "result": "The pinned native upstream composer parses [hmm] as a paralinguistic span; [pause:500ms], [sigh] and [huff] are native inline markup."
   },
   "production_estimate_formula": "production_seconds ~= weighted_RTF * average_audio_duration_seconds * N_clips",
   "jobs": [
     {
-      "id": "a1_quant_q8_0",
+      "id": "a1_quant_int8",
       "axis": "1_quantization",
       "voiceId": "vivian",
       "text": "Willkommen im Growshop. Für deine erste Indoor-Kultur empfehle ich leichte Erde und ein sanftes Startdünger-Programm. Achte auf den pH-Wert, bevor du die Nährlösung anmischst.",
@@ -19,14 +19,13 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
-      "repetition_penalty": 1.05,
-      "emotion_instruction": "bright, radiant joy, light and warm, smiling through every word"
+      "repetition_penalty": 1.05
     },
     {
-      "id": "a1_quant_q4_k_m",
+      "id": "a1_quant_int4",
       "axis": "1_quantization",
       "voiceId": "vivian",
       "text": "Willkommen im Growshop. Für deine erste Indoor-Kultur empfehle ich leichte Erde und ein sanftes Startdünger-Programm. Achte auf den pH-Wert, bevor du die Nährlösung anmischst.",
@@ -34,11 +33,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q4_K_M",
+      "quantization": "INT4",
       "temperature": 0.9,
       "top_k": 50,
-      "repetition_penalty": 1.05,
-      "emotion_instruction": "bright, radiant joy, light and warm, smiling through every word"
+      "repetition_penalty": 1.05
     },
     {
       "id": "a1_quant_bf16",
@@ -52,8 +50,7 @@
       "quantization": "BF16",
       "temperature": 0.9,
       "top_k": 50,
-      "repetition_penalty": 1.05,
-      "emotion_instruction": "bright, radiant joy, light and warm, smiling through every word"
+      "repetition_penalty": 1.05
     },
     {
       "id": "a2_voice_vivian",
@@ -66,7 +63,7 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05
@@ -82,7 +79,7 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05
@@ -98,7 +95,7 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05
@@ -114,7 +111,7 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05
@@ -130,7 +127,7 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05
@@ -146,11 +143,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
-      "repetition_penalty": 1.05,
-      "emotion_instruction": "bright, radiant joy, light and warm, smiling through every word"
+      "repetition_penalty": 1.05
     },
     {
       "id": "a3_anger",
@@ -163,11 +159,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
-      "repetition_penalty": 1.05,
-      "emotion_instruction": "furious, seething, enraged tone, voice sharp and hard, barely holding back the rage"
+      "repetition_penalty": 1.05
     },
     {
       "id": "a3_fear",
@@ -180,11 +175,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
-      "repetition_penalty": 1.05,
-      "emotion_instruction": "frightened, trembling, anxious tone, voice shaky and breathless with dread"
+      "repetition_penalty": 1.05
     },
     {
       "id": "a3_sadness",
@@ -197,11 +191,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
-      "repetition_penalty": 1.05,
-      "emotion_instruction": "sad, sorrowful, gloomy and downcast tone, voice low and heavy, on the verge of tears"
+      "repetition_penalty": 1.05
     },
     {
       "id": "a3_surprise",
@@ -214,11 +207,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
-      "repetition_penalty": 1.05,
-      "emotion_instruction": "sudden astonishment and surprise, gasping and caught off guard"
+      "repetition_penalty": 1.05
     },
     {
       "id": "a4_anger_baseline",
@@ -231,11 +223,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
-      "repetition_penalty": 1.05,
-      "emotion_instruction": "furious, seething, enraged tone, voice sharp and hard, barely holding back the rage"
+      "repetition_penalty": 1.05
     },
     {
       "id": "a4_anger_strong",
@@ -248,11 +239,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05,
-      "emotion_instruction": "furious, seething, enraged tone, voice sharp and hard, barely holding back the rage",
       "instruct_override": "Speak in a furious, seething, enraged tone, voice sharp and hard, barely holding back the rage."
     },
     {
@@ -266,11 +256,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05,
-      "emotion_instruction": "furious, seething, enraged tone, voice sharp and hard, barely holding back the rage",
       "instruct_override": "Speak in an absolutely furious, explosive, screaming rage, voice cracking with violent anger, completely losing control."
     },
     {
@@ -284,11 +273,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05,
-      "emotion_instruction": "furious, seething, enraged tone, voice sharp and hard, barely holding back the rage",
       "instruct_override": "furious and sharp, speaking faster and louder, with hard emphasis, but without shouting or added sounds. Keep every word audible."
     },
     {
@@ -302,11 +290,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.7,
       "top_k": 50,
-      "repetition_penalty": 1.05,
-      "emotion_instruction": "bright, radiant joy, light and warm, smiling through every word"
+      "repetition_penalty": 1.05
     },
     {
       "id": "a5_temperature_0_9",
@@ -319,11 +306,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
-      "repetition_penalty": 1.05,
-      "emotion_instruction": "bright, radiant joy, light and warm, smiling through every word"
+      "repetition_penalty": 1.05
     },
     {
       "id": "a5_temperature_1_1",
@@ -336,11 +322,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 1.1,
       "top_k": 50,
-      "repetition_penalty": 1.05,
-      "emotion_instruction": "bright, radiant joy, light and warm, smiling through every word"
+      "repetition_penalty": 1.05
     },
     {
       "id": "a6_sadness_baseline",
@@ -353,11 +338,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
-      "repetition_penalty": 1.05,
-      "emotion_instruction": "sad, sorrowful, gloomy and downcast tone, voice low and heavy, on the verge of tears"
+      "repetition_penalty": 1.05
     },
     {
       "id": "a6_sadness_rate_085",
@@ -370,11 +354,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05,
-      "emotion_instruction": "sad, sorrowful, gloomy and downcast tone, voice low and heavy, on the verge of tears",
       "rate": 0.85
     },
     {
@@ -388,11 +371,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05,
-      "emotion_instruction": "sad, sorrowful, gloomy and downcast tone, voice low and heavy, on the verge of tears",
       "volume": 0.9
     },
     {
@@ -406,11 +388,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05,
-      "emotion_instruction": "sad, sorrowful, gloomy and downcast tone, voice low and heavy, on the verge of tears",
       "rate": 0.85,
       "volume": 0.9
     },
@@ -425,11 +406,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05,
-      "emotion_instruction": "sad, sorrowful, gloomy and downcast tone, voice low and heavy, on the verge of tears",
       "rate": 0.85,
       "volume": 0.9,
       "steer_weight": 1.2
@@ -445,7 +425,7 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05
@@ -461,7 +441,7 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05
@@ -477,7 +457,7 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05
@@ -493,7 +473,7 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05
@@ -509,7 +489,7 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05,
@@ -528,7 +508,7 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05,
@@ -547,11 +527,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05,
-      "emotion_instruction": "sad, sorrowful, gloomy and downcast tone, voice low and heavy, on the verge of tears",
       "inline_tags": [
         "[sigh]"
       ]
@@ -567,11 +546,10 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05,
-      "emotion_instruction": "furious, seething, enraged tone, voice sharp and hard, barely holding back the rage",
       "inline_tags": [
         "[huff]"
       ]
@@ -587,7 +565,7 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05
@@ -603,7 +581,7 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1
@@ -619,7 +597,7 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.05
@@ -635,7 +613,7 @@
       "output_format": "wav",
       "seed": 42,
       "language": "German",
-      "quantization": "Q8_0",
+      "quantization": "INT8",
       "temperature": 0.9,
       "top_k": 50,
       "repetition_penalty": 1.1
