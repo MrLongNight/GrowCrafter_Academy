@@ -63,6 +63,9 @@ void main() {
     await rootBundle.loadString(
       'game_assets/runtime/data/growshop_equipment_mapping.json',
     );
+    await rootBundle.loadString(
+      'game_assets/sprites/equipment/equipment_frames_index.json',
+    );
     await rootBundle.loadString('game_assets/runtime/data/starter_setup.json');
     await rootBundle.loadString(
       'game_assets/runtime/data/seedshop_catalog.json',
