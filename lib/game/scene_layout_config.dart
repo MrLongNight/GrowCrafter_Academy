@@ -13,6 +13,8 @@ final class SceneLayoutConfig {
     required this.canvasWidth,
     required this.canvasHeight,
     required this.counterOcclusionCrop,
+    List<SceneLayoutOcclusionCrop> foregroundOcclusionCrops =
+        const <SceneLayoutOcclusionCrop>[],
     required Map<String, int> atlasColumns,
     Set<String> excludedAtlasIds = const <String>{},
     required Map<String, SceneLayoutClip> clips,
@@ -25,6 +27,9 @@ final class SceneLayoutConfig {
     required this.fxBlendMode,
   }) : atlasColumns = Map.unmodifiable(atlasColumns),
        excludedAtlasIds = Set.unmodifiable(excludedAtlasIds),
+       foregroundOcclusionCrops = List.unmodifiable(
+         foregroundOcclusionCrops,
+       ),
        clips = Map.unmodifiable(clips),
        movingTracks = List.unmodifiable(movingTracks),
        slots = List.unmodifiable(slots),
@@ -35,6 +40,10 @@ final class SceneLayoutConfig {
   /// Canonical bundled layout path for the Growshop scene.
   static const String assetPath =
       'game_assets/scenes/S01_growshop/S01_growshop_layout.json';
+
+  /// Canonical bundled layout path for the seedshop scene.
+  static const String seedshopAssetPath =
+      'game_assets/scenes/S02_seedshop/S02_seedshop_layout.json';
 
   /// Atlas column counts used to resolve cell references.
   static const Map<String, int> defaultAtlasColumns = <String, int>{
@@ -84,6 +93,9 @@ final class SceneLayoutConfig {
 
   /// Crop bounds for the cleanplate-derived counter occlusion.
   final SceneLayoutRect counterOcclusionCrop;
+
+  /// Foreground crop rectangles used to mask dynamic objects behind scenery.
+  final List<SceneLayoutOcclusionCrop> foregroundOcclusionCrops;
 
   /// Atlas dimensions indexed by source atlas identifier.
   final Map<String, int> atlasColumns;
@@ -194,6 +206,11 @@ final class SceneLayoutConfig {
         width: _asDouble(crop['width'], 490),
         height: _asDouble(crop['height'], 280),
       ),
+      foregroundOcclusionCrops: <SceneLayoutOcclusionCrop>[
+        for (final item in _asList(root['foreground_occlusion_crops']))
+          if (_asMap(item).isNotEmpty)
+            SceneLayoutOcclusionCrop.fromJson(_asMap(item)),
+      ],
       atlasColumns: <String, int>{
         ...defaultAtlasColumns,
         ...inferredAtlasColumns,
@@ -532,6 +549,33 @@ final class SceneLayoutRect {
   final double height;
 }
 
+/// One foreground crop rectangle used for scene occlusion.
+final class SceneLayoutOcclusionCrop {
+  /// Creates a foreground crop rectangle.
+  const SceneLayoutOcclusionCrop({
+    required this.id,
+    required this.rect,
+  });
+
+  /// Stable crop identifier from the layout JSON.
+  final String id;
+
+  /// Crop bounds in reference pixels.
+  final SceneLayoutRect rect;
+
+  /// Parses a foreground crop from the layout JSON.
+  factory SceneLayoutOcclusionCrop.fromJson(Map<String, Object?> json) =>
+      SceneLayoutOcclusionCrop(
+        id: json['id'] is String ? json['id']! as String : '',
+        rect: SceneLayoutRect(
+          x: _asDouble(json['x'], 0),
+          y: _asDouble(json['y'], 0),
+          width: _asDouble(json['width'], 0),
+          height: _asDouble(json['height'], 0),
+        ),
+      );
+}
+
 /// One animation clip declaration.
 final class SceneLayoutClip {
   /// Creates a clip definition.
@@ -718,6 +762,13 @@ final class SceneLayoutSlot {
   /// The runtime manifest does not currently publish size classes, so the
   /// stable scene-slot category is the authoritative fallback.
   String sizeClassFor(String reference) {
+    final canvas = _s02ReferenceCanvas(reference);
+    if (canvas != null) {
+      if (canvas[0] <= 120) return 'xs';
+      if (canvas[0] <= 260) return 'm';
+      if (canvas[0] <= 416) return 'l';
+      return 'xl';
+    }
     if (slotId.startsWith('counter_')) return 'xs';
     if (reference == 'clip:dwc_bucket' ||
         reference == 'clip:clip_fan' ||
@@ -744,6 +795,8 @@ final class SceneLayoutSlot {
 
   /// Maximum authored reference-pixel width for the selected size category.
   double maxSpriteWidthFor(String reference) {
+    final canvas = _s02ReferenceCanvas(reference);
+    if (canvas != null) return canvas[0];
     switch (sizeClassFor(reference)) {
       case 'xs':
         return 95;
@@ -773,6 +826,8 @@ final class SceneLayoutSlot {
 
   /// Maximum authored reference-pixel height for the selected size category.
   double maxSpriteHeightFor(String reference) {
+    final canvas = _s02ReferenceCanvas(reference);
+    if (canvas != null) return canvas[1];
     switch (sizeClassFor(reference)) {
       case 'xs':
         return 95;
@@ -798,6 +853,72 @@ final class SceneLayoutSlot {
       default:
         return 180;
     }
+  }
+
+  List<double>? _s02ReferenceCanvas(String reference) {
+    final normalizedReference = reference.toLowerCase();
+    if (normalizedReference.contains('airlock_door_states') ||
+        normalizedReference.contains('airlock_door_open') ||
+        normalizedReference.contains('led_bars_climate_xl') ||
+        normalizedReference.contains('grow_tables_benches') ||
+        normalizedReference.contains('mother_plants_')) {
+      return const <double>[550, 720];
+    }
+    if (normalizedReference.contains('hygiene_station_m') ||
+        normalizedReference.contains('propagation_domes_m')) {
+      return const <double>[416, 320];
+    }
+    if (normalizedReference.contains('cellar_cat_sequence') ||
+        normalizedReference.contains('cellar_micro_loops') ||
+        normalizedReference.contains('clip_fan_loop') ||
+        normalizedReference.contains('wall_charts_posters') ||
+        normalizedReference.contains('cat_peek_airlock') ||
+        normalizedReference.contains('cat_sleep_eurobox') ||
+        normalizedReference.contains('clip_fan_spin') ||
+        normalizedReference.contains('ultrasonic_humidifier_mist') ||
+        normalizedReference.contains('aero_cloner_bubbles') ||
+        normalizedReference.contains('climate_controller_leds')) {
+      return const <double>[260, 180];
+    }
+    if (normalizedReference.contains('cloning_tools_xs')) {
+      return const <double>[120, 90];
+    }
+
+    if (slotId == 'cellar_airlock_door' ||
+        slotId.startsWith('ceiling_led_bar_') ||
+        slotId == 'ebb_and_flow_mother_table' ||
+        slotId.startsWith('mother_slot_') ||
+        slotId == 'cloning_workbench' ||
+        slotId == 'propagation_shelving_rack' ||
+        slotId == 'nutrient_reservoir_tank' ||
+        slotId == 'furniture_hires_variant_backup') {
+      return const <double>[550, 720];
+    }
+    if (slotId == 'wall_lab_coat_rack' ||
+        slotId == 'wall_hygiene_dispenser' ||
+        slotId == 'wall_utility_sink' ||
+        slotId == 'floor_quarantine_tent' ||
+        slotId == 'floor_ultrasonic_humidifier' ||
+        slotId == 'floor_pedal_trash_bin' ||
+        slotId == 'workbench_propagation_tray' ||
+        slotId == 'workbench_lower_storage' ||
+        slotId.startsWith('rack_tier')) {
+      return const <double>[416, 320];
+    }
+    if (slotId == 'wall_info_chart_upper' ||
+        slotId == 'wall_whiteboard_lower' ||
+        slotId == 'wall_climate_controller' ||
+        slotId == 'clip_fan_left' ||
+        slotId == 'clip_fan_right' ||
+        slotId == 'cat_airlock_threshold') {
+      return const <double>[260, 180];
+    }
+    if (slotId == 'wall_thermo_hygrometer' ||
+        slotId == 'workbench_cloning_tools_left' ||
+        slotId == 'workbench_cloning_tools_right') {
+      return const <double>[120, 90];
+    }
+    return null;
   }
 
   /// Parses an authored slot.

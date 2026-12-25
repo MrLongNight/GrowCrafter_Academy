@@ -100,6 +100,94 @@ void main() {
     });
   });
 
+  group('S02_seedshop layout config', () {
+    test(
+      'parses scene metadata and resolves every pooled runtime reference',
+      () async {
+        final layout = await scene_layout.SceneLayoutConfig.loadFromBundle(
+          scene_layout.SceneLayoutConfig.seedshopAssetPath,
+        );
+        final registry = await AssetRegistry.loadFromBundle();
+
+        expect(layout.sceneId, 'S02_seedshop');
+        expect(layout.slots, hasLength(37));
+        expect(layout.clips, hasLength(7));
+        expect(layout.foregroundOcclusionCrops, hasLength(5));
+        expect(layout.fxPresets, hasLength(4));
+
+        final cellReferences = <String>[];
+        final clipReferences = <String>{};
+        for (final slot in layout.slots) {
+          for (final reference in slot.pool) {
+            if (reference.startsWith('cell:')) {
+              cellReferences.add(reference);
+            } else if (reference.startsWith('clip:')) {
+              clipReferences.add(reference);
+            }
+            final resolved = layout.resolveReference(reference, registry);
+            expect(
+              resolved,
+              isNotEmpty,
+              reason: 'Unresolved S02 reference in ${slot.slotId}: $reference',
+            );
+            for (final entry in resolved) {
+              expect(entry.file, isNotEmpty);
+            }
+          }
+        }
+        expect(cellReferences, hasLength(111));
+        expect(clipReferences, hasLength(7));
+
+        final placements = layout.selectPlacements(
+          registry: registry,
+          seed: 42,
+          demoTentOpen: false,
+        );
+        expect(
+          placements.any(
+            (placement) =>
+                placement.slot.slotId == 'furniture_hires_variant_backup',
+          ),
+          isFalse,
+        );
+
+        final door = layout.slotById('cellar_airlock_door')!;
+        expect(
+          door.maxSpriteWidthFor('cell:airlock_door_states:r0_c0'),
+          550,
+        );
+        expect(
+          door.maxSpriteHeightFor('cell:airlock_door_states:r0_c0'),
+          720,
+        );
+        final hygiene = layout.slotById('wall_lab_coat_rack')!;
+        expect(
+          hygiene.maxSpriteWidthFor('cell:hygiene_station_m:r0_c0'),
+          416,
+        );
+        expect(
+          hygiene.maxSpriteHeightFor('cell:hygiene_station_m:r0_c0'),
+          320,
+        );
+        final cat = layout.slotById('cat_airlock_threshold')!;
+        expect(cat.maxSpriteWidthFor('clip:cat_peek_airlock'), 260);
+        expect(cat.maxSpriteHeightFor('clip:cat_peek_airlock'), 180);
+        final tools = layout.slotById('workbench_cloning_tools_left')!;
+        expect(tools.maxSpriteWidthFor('cell:cloning_tools_xs:r0_c0'), 120);
+        expect(tools.maxSpriteHeightFor('cell:cloning_tools_xs:r0_c0'), 90);
+        final mother = layout.slotById('mother_slot_01')!;
+        expect(
+          mother.maxSpriteWidthFor('cell:mother_plants_set_a:r0_c0'),
+          550,
+        );
+        expect(
+          mother.maxSpriteHeightFor('cell:mother_plants_set_a:r0_c0'),
+          720,
+        );
+      },
+    );
+  });
+
   group('Scene layout metadata', () {
     test(
       'resolves every S02 cell and clip reference from runtime assets',
