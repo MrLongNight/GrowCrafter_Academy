@@ -150,9 +150,8 @@ def _import_quaternius_parts(glb_file):
         and len(o.data.materials) > 0
     ]
 
-    # Compute normalization transform from the imported armature so off-origin
-    # packs (like Adventurer.glb) align identically to Casual.glb.
-    fix_matrix = Matrix.Identity(4)
+    # Determine facing flip from armature before baking pose.
+    rot_z = 0.0
     if arm is not None:
         head_bone = arm.data.bones.get("Head")
         l_arm_bone = arm.data.bones.get("UpperArm.L")
@@ -160,11 +159,6 @@ def _import_quaternius_parts(glb_file):
             head_world = arm.matrix_world @ head_bone.head_local
             l_arm_world = arm.matrix_world @ l_arm_bone.head_local
             rot_z = math.pi if (l_arm_world.x - head_world.x) < 0 else 0.0
-            rot_mat = Matrix.Rotation(rot_z, 4, "Z")
-            rotated_head = rot_mat @ head_world
-            target_head = Vector((0.0, -0.043, 1.587))
-            delta = target_head - rotated_head
-            fix_matrix = Matrix.Translation(delta) @ rot_mat
 
         # Lower T-pose arms down to a relaxed comic standing rest pose before baking.
         bpy.ops.object.select_all(action="DESELECT")
@@ -184,6 +178,7 @@ def _import_quaternius_parts(glb_file):
         bpy.context.view_layer.update()
         bpy.ops.object.mode_set(mode="OBJECT")
 
+    rot_mat = Matrix.Rotation(rot_z, 4, "Z")
     result = {}
     for obj in meshes:
         # Bake posed armature deformation directly into mesh vertices.
@@ -193,8 +188,8 @@ def _import_quaternius_parts(glb_file):
         for mod in list(obj.modifiers):
             if mod.type == "ARMATURE":
                 bpy.ops.object.modifier_apply(modifier=mod.name)
-        # Bake world transform + alignment fix into mesh coordinates.
-        bake_mat = fix_matrix @ obj.matrix_world.copy()
+        # Bake world transform + facing rotation into mesh coordinates.
+        bake_mat = rot_mat @ obj.matrix_world.copy()
         obj.parent = None
         obj.matrix_world = Matrix.Identity(4)
         obj.data.transform(bake_mat)
@@ -237,6 +232,23 @@ def _import_quaternius_parts(glb_file):
         else:
             key = low
         result[key] = obj
+
+    # Normalize the imported character pack to canonical ground (Z=0) and X/Y center
+    # from actual baked mesh geometry so off-origin rigs (e.g. Adventurer) never float.
+    body_parts = [result[k] for k in ("feet", "legs", "body", "head") if k in result]
+    if body_parts:
+        all_coords = [v.co for ob in body_parts for v in ob.data.vertices]
+        min_z = min(p.z for p in all_coords)
+        cx = (min(p.x for p in all_coords) + max(p.x for p in all_coords)) * 0.5
+        if "head" in result and len(result["head"].data.vertices) > 0:
+            head_ys = [v.co.y for v in result["head"].data.vertices]
+            cy = (min(head_ys) + max(head_ys)) * 0.5
+        else:
+            cy = (min(p.y for p in all_coords) + max(p.y for p in all_coords)) * 0.5
+        shift = Matrix.Translation(Vector((-cx, -0.056 - cy, -min_z)))
+        for ob in body_parts:
+            ob.data.transform(shift)
+            ob.data.update()
 
     # Clean up unused imported objects (armature, empties, Icosphere bone shapes).
     keep = set(result.values())

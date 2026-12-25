@@ -771,6 +771,7 @@ class _HumanoidPainter extends CustomPainter {
                   rotated[edge.vB],
                   headBounds,
                   cosine,
+                  sine,
                 )) {
               continue;
             }
@@ -898,13 +899,17 @@ class _HumanoidPainter extends CustomPainter {
     GlbPosition b,
     _HeadFaceBounds bounds,
     double cosine,
+    double sine,
   ) {
     if (cosine < 0.35) return false;
     final midX = (a.x + b.x) * 0.5;
     final midY = (a.y + b.y) * 0.5;
     final midZ = (a.z + b.z) * 0.5;
-    final inFront = midZ > bounds.centerZ + 0.045;
-    final withinCheeks = midX.abs() < bounds.width * 0.36;
+    // Un-rotate into head-local space so front-face filtering works at 3/4 yaw.
+    final localX = midX * cosine - midZ * sine;
+    final localZ = midX * sine + midZ * cosine;
+    final inFront = localZ > bounds.centerZ + 0.045;
+    final withinCheeks = (localX - bounds.centerX).abs() < bounds.width * 0.36;
     final inFaceBand =
         midY >= bounds.eyeY - bounds.height * 0.30 &&
         midY <= bounds.browY + bounds.height * 0.08;
