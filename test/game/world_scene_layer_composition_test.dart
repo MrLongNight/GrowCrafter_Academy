@@ -398,6 +398,22 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const Key('world-stage-l2-patrol')), findsOneWidget);
+    expect(
+      tester.getSize(find.byKey(const Key('world-stage-l2-patrol'))).width,
+      lessThan(130),
+    );
+    expect(
+      tester.getSize(find.byKey(const Key('world-stage-l2-patrol'))).height,
+      lessThan(100),
+    );
+    expect(
+      tester
+          .getSize(
+            find.byKey(const Key('world-stage-l2-park-leaves-moths-1')),
+          )
+          .width,
+      lessThan(100),
+    );
     expect(find.byKey(const Key('world-stage-l2-buddy-alex')), findsOneWidget);
     expect(
       find.byKey(const Key('world-stage-l2-witness-dogwalker')),
