@@ -98,6 +98,64 @@ void main() {
   });
 
   group('Walker movement modes', () {
+    test('interpolates headings along the shortest angular path', () {
+      expect(
+        interpolateYawDegrees(
+          startDegrees: 350,
+          endDegrees: 10,
+          progress: 0.5,
+        ),
+        closeTo(360, 0.0001),
+      );
+      expect(
+        interpolateYawDegrees(
+          startDegrees: 179,
+          endDegrees: -179,
+          progress: 0.5,
+        ),
+        closeTo(180, 0.0001),
+      );
+      expect(
+        interpolateYawDegrees(
+          startDegrees: 10,
+          endDegrees: 20,
+          progress: 2,
+        ),
+        closeTo(20, 0.0001),
+      );
+    });
+
+    testWidgets('shows the destination marker only while walking', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 640,
+              height: 360,
+              child: WalkerCharacter(
+                child: ColoredBox(color: Colors.white),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tapAt(const Offset(300, 310));
+      await tester.pump();
+      expect(
+        find.byKey(const Key('walker-target-indicator')),
+        findsOneWidget,
+      );
+
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(
+        find.byKey(const Key('walker-target-indicator')),
+        findsNothing,
+      );
+    });
+
     testWidgets('clickToActionOnly ignores free-floor taps', (tester) async {
       var footsteps = 0;
       await tester.pumpWidget(

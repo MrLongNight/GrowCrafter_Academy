@@ -15,6 +15,19 @@ double yawDegreesForWalkVector(Offset direction) =>
         ? 0
         : math.atan2(direction.dx, direction.dy) * 180 / math.pi;
 
+/// Interpolates a heading along the shortest angular path.
+double interpolateYawDegrees({
+  required double startDegrees,
+  required double endDegrees,
+  required double progress,
+}) {
+  if (!startDegrees.isFinite || !endDegrees.isFinite || !progress.isFinite) {
+    return startDegrees.isFinite ? startDegrees : 0;
+  }
+  final delta = ((endDegrees - startDegrees + 540) % 360) - 180;
+  return startDegrees + delta * progress.clamp(0.0, 1.0).toDouble();
+}
+
 /// Selects the visible character action for the current movement state.
 String characterAnimationActionFor({
   required bool walking,
@@ -144,6 +157,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
   int _lastFootstepIndex = -1;
   String _currentAction = 'idle';
   double _yawDegrees = 0;
+  double _walkStartYawDegrees = 0;
   double _targetYawDegrees = 0;
   PlayerControlMode _activeControlMode = PlayerControlMode.hybridTap;
   Offset? _joystickCenter;
@@ -184,11 +198,12 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
 
   void _onAnimationTick() {
     if (!_controller.isAnimating) return;
-    final delta = math.atan2(
-      math.sin((_targetYawDegrees - _yawDegrees) * math.pi / 180),
-      math.cos((_targetYawDegrees - _yawDegrees) * math.pi / 180),
+    final progress = Curves.easeInOutCubic.transform(_controller.value);
+    _yawDegrees = interpolateYawDegrees(
+      startDegrees: _walkStartYawDegrees,
+      endDegrees: _targetYawDegrees,
+      progress: progress,
     );
-    _yawDegrees += delta * 0.22 * 180 / math.pi;
     if (widget.onFootstep == null) return;
     final stepIndex = (_controller.value * _walkStepCount)
         .floor()
@@ -250,6 +265,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     _pendingAction = onArrive;
     _pendingInteraction = interaction;
     final direction = target - start;
+    _walkStartYawDegrees = _yawDegrees;
     _targetYawDegrees = direction.distanceSquared == 0
         ? _targetYawDegrees
         : yawDegreesForWalkVector(direction);
@@ -448,12 +464,10 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                               (_joystickDelta.dy + delta.dy).clamp(-28.0, 28.0),
                             );
                             if (delta.distanceSquared > 0) {
-                              _targetYawDegrees = math.atan2(delta.dx, delta.dy) * 180 / math.pi;
-                              final angleDelta = math.atan2(
-                                math.sin((_targetYawDegrees - _yawDegrees) * math.pi / 180),
-                                math.cos((_targetYawDegrees - _yawDegrees) * math.pi / 180),
-                              );
-                              _yawDegrees += angleDelta * 0.22 * 180 / math.pi;
+                              _targetYawDegrees =
+                                  yawDegreesForWalkVector(delta);
+                              _yawDegrees = _targetYawDegrees;
+                              _walkStartYawDegrees = _yawDegrees;
                             }
                           });
                         }
@@ -463,6 +477,36 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                       : null,
                 ),
               ),
+              if (_controller.isAnimating)
+                Positioned(
+                  key: const Key('walker-target-indicator'),
+                  left: _walkEnd.dx * width - 12,
+                  top: _walkEnd.dy * height - 12,
+                  width: 24,
+                  height: 24,
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: const Color(0x443B342D),
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: const Color(0xFFE1B95B),
+                          width: 2,
+                        ),
+                      ),
+                      child: Center(
+                        child: Container(
+                          width: 6,
+                          height: 6,
+                          decoration: const BoxDecoration(
+                            color: Color(0xFFE1B95B),
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               for (final hotspot in widget.hotspots)
                 _buildHotspot(hotspot, width, height),
               Positioned(
