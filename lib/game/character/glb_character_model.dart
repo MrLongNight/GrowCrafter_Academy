@@ -7,6 +7,24 @@ import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+/// Welded edge linking two vertex indices to their adjacent triangle indices.
+class GlbEdgeAdjacency {
+  /// Creates an edge adjacency entry.
+  const GlbEdgeAdjacency(this.vA, this.vB, this.triA, this.triB);
+
+  /// First vertex index of the edge.
+  final int vA;
+
+  /// Second vertex index of the edge.
+  final int vB;
+
+  /// Index of the first incident triangle.
+  final int triA;
+
+  /// Index of the second incident triangle, or `-1` for an open boundary edge.
+  final int triB;
+}
+
 /// One named mesh primitive decoded from a glTF binary character asset.
 class GlbCharacterPrimitive {
   const GlbCharacterPrimitive({
@@ -19,13 +37,23 @@ class GlbCharacterPrimitive {
     required this.skinIndex,
     required this.jointIndices,
     required this.jointWeights,
+    this.edgeAdjacency = const <GlbEdgeAdjacency>[],
     this.materialName,
   });
+
+  /// Guaranteed starter outfit defaults when a save/profile has empty slots.
+  static const Map<String, String> defaultSlotItems = <String, String>{
+    'hair': 'hair_short_messy',
+    'top': 'top_tshirt',
+    'bottom': 'bottom_jeans',
+    'shoes': 'shoes_sneakers',
+  };
 
   final String name;
   final List<GlbPosition> positions;
   final List<int> indices;
   final List<int> outlineIndices;
+  final List<GlbEdgeAdjacency> edgeAdjacency;
   final bool isDefault;
   final int nodeIndex;
   final int? skinIndex;
@@ -56,14 +84,25 @@ class GlbCharacterPrimitive {
     return null;
   }
 
-  /// Whether this layer matches the selected wardrobe item.
+  /// Whether this layer matches the selected wardrobe item (with safe starter defaults).
   bool isVisibleFor(Map<String, String> selectedItems) {
     final slot = wardrobeSlot;
     if (slot == null) return true;
     final selected = selectedItems[slot];
-    return selected == null
-        ? isDefault
-        : name.toLowerCase().contains(selected.toLowerCase());
+    if (selected != null) {
+      return _matchesItemId(name, selected);
+    }
+    if (isDefault) return true;
+    final fallback = defaultSlotItems[slot];
+    return fallback != null && _matchesItemId(name, fallback);
+  }
+
+  static bool _matchesItemId(String meshName, String itemId) {
+    final base = meshName.toLowerCase().replaceFirst(RegExp(r'-\d+$'), '');
+    final target = itemId.toLowerCase();
+    return base == target ||
+        base == 'accessory_$target' ||
+        base == 'hair_$target';
   }
 }
 
@@ -304,6 +343,7 @@ class GlbCharacterModel {
             positions: List.unmodifiable(positions),
             indices: List.unmodifiable(indices),
             outlineIndices: List.unmodifiable(_boundaryEdges(positions, indices)),
+            edgeAdjacency: List.unmodifiable(_edgeAdjacency(positions, indices)),
             isDefault: extras['default'] == true || nodeDefaults[meshIndex] == true,
             nodeIndex: nodeIndex,
             skinIndex: skinIndex,
@@ -604,6 +644,59 @@ class GlbCharacterModel {
           representatives[entry.key]!.$1,
           representatives[entry.key]!.$2,
         ],
+    ];
+  }
+
+  /// Builds welded geometric edge-to-triangle adjacency for silhouette outlines.
+  static List<GlbEdgeAdjacency> _edgeAdjacency(
+    List<GlbPosition> positions,
+    List<int> indices,
+  ) {
+    (int, int, int) positionKey(int index) {
+      final point = positions[index];
+      const precision = 10000;
+      return (
+        (point.x * precision).round(),
+        (point.y * precision).round(),
+        (point.z * precision).round(),
+      );
+    }
+
+    final edges = <((int, int, int), (int, int, int)), (int, int, int, int)>{};
+    final triCount = indices.length ~/ 3;
+    for (var tri = 0; tri < triCount; tri++) {
+      final base = tri * 3;
+      final t0 = indices[base];
+      final t1 = indices[base + 1];
+      final t2 = indices[base + 2];
+      if (t0 < 0 ||
+          t0 >= positions.length ||
+          t1 < 0 ||
+          t1 >= positions.length ||
+          t2 < 0 ||
+          t2 >= positions.length) {
+        continue;
+      }
+      final verts = [t0, t1, t2];
+      for (var e = 0; e < 3; e++) {
+        final first = verts[e];
+        final second = verts[(e + 1) % 3];
+        final firstKey = positionKey(first);
+        final secondKey = positionKey(second);
+        final key = _comparePositionKeys(firstKey, secondKey) <= 0
+            ? (firstKey, secondKey)
+            : (secondKey, firstKey);
+        final existing = edges[key];
+        if (existing == null) {
+          edges[key] = (first, second, tri, -1);
+        } else if (existing.$4 == -1) {
+          edges[key] = (existing.$1, existing.$2, existing.$3, tri);
+        }
+      }
+    }
+    return [
+      for (final entry in edges.values)
+        GlbEdgeAdjacency(entry.$1, entry.$2, entry.$3, entry.$4),
     ];
   }
 

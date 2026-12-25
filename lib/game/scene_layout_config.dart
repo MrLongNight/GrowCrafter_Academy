@@ -761,7 +761,7 @@ final class SceneLayoutSlot {
       case 'xl':
         return switch (slotId) {
           'corner_left_demo_tent' => 340,
-          'shop_glass_door' => 175,
+          'shop_glass_door' => 303,
           'wall_security_camera' => 130,
           'door_frame_person_sensor' => 60,
           _ => 340,
@@ -790,7 +790,7 @@ final class SceneLayoutSlot {
       case 'xl':
         return switch (slotId) {
           'corner_left_demo_tent' => 560,
-          'shop_glass_door' => 400,
+          'shop_glass_door' => 480,
           'wall_security_camera' => 100,
           'door_frame_person_sensor' => 60,
           _ => 560,

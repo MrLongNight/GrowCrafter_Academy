@@ -1,392 +1,1024 @@
 #!/usr/bin/env python3
-"""Build a self-contained, cozy-comic modular humanoid GLB with Blender 4.x."""
-import json, math, os, sys
+"""Build a cozy-comic modular humanoid GLB with Blender 4.x from Quaternius CC0 sources."""
+import json
+import math
 from pathlib import Path
+
 import bpy
-from mathutils import Vector
+from mathutils import Euler, Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC_PATH = ROOT / "tools/character_factory/wardrobe_spec.json"
+CC0_DIR = ROOT / "tools/character_factory/cc0_sources"
 GLB_PATH = ROOT / "game_assets/runtime/characters/modular_humanoid_v1.glb"
 CATALOG_PATH = ROOT / "game_assets/runtime/data/character_wardrobe_catalog.json"
+
+# Canonical bone group mapping from Quaternius's 49/51-bone humanoid rig to our
+# clean 18-bone GrowCrafter humanoid rig (superset of all 16 REQUIRED_BONES).
+QUATERNIUS_TO_CANONICAL_BONE = {
+    "Root": "Hips",
+    "Hips": "Hips",
+    "Abdomen": "Spine",
+    "Torso": "Spine",
+    "Chest": "Chest",
+    "Neck": "Neck",
+    "Head": "Head",
+    "Shoulder.L": "LeftShoulder",
+    "UpperArm.L": "LeftArm",
+    "LowerArm.L": "LeftForearm",
+    "Hand.L": "LeftForearm",
+    "Shoulder.R": "RightShoulder",
+    "UpperArm.R": "RightArm",
+    "LowerArm.R": "RightForearm",
+    "Hand.R": "RightForearm",
+    "UpperLeg.L": "LeftLeg",
+    "LowerLeg.L": "LeftShin",
+    "Foot.L": "LeftFoot",
+    "UpperLeg.R": "RightLeg",
+    "LowerLeg.R": "RightShin",
+    "Foot.R": "RightFoot",
+}
+
+CANONICAL_BONE_DEFS = {
+    "Root": ((0.0, -0.05, 0.0), (0.0, -0.05, 0.12), None),
+    "Hips": ((0.0, -0.05, 0.894), (0.0, -0.045, 1.05), "Root"),
+    "Spine": ((0.0, -0.045, 1.05), (0.0, -0.041, 1.24), "Hips"),
+    "Chest": ((0.0, -0.041, 1.24), (0.0, -0.043, 1.50), "Spine"),
+    "Neck": ((0.0, -0.043, 1.50), (0.0, -0.043, 1.587), "Chest"),
+    "Head": ((0.0, -0.043, 1.587), (0.0, -0.043, 1.86), "Neck"),
+    "LeftShoulder": ((0.090, -0.060, 1.410), (0.153, -0.060, 1.432), "Chest"),
+    "LeftArm": ((0.153, -0.060, 1.432), (0.220, -0.062, 1.260), "LeftShoulder"),
+    "LeftForearm": ((0.220, -0.062, 1.260), (0.285, -0.105, 1.020), "LeftArm"),
+    "RightShoulder": ((-0.090, -0.060, 1.410), (-0.153, -0.060, 1.432), "Chest"),
+    "RightArm": ((-0.153, -0.060, 1.432), (-0.220, -0.062, 1.260), "RightShoulder"),
+    "RightForearm": ((-0.220, -0.062, 1.260), (-0.285, -0.105, 1.020), "RightArm"),
+    "LeftLeg": ((0.121, -0.045, 0.964), (0.121, -0.087, 0.533), "Hips"),
+    "LeftShin": ((0.121, -0.087, 0.533), (0.121, -0.062, 0.080), "LeftLeg"),
+    "LeftFoot": ((0.121, -0.062, 0.080), (0.121, -0.220, 0.020), "LeftShin"),
+    "RightLeg": ((-0.121, -0.045, 0.964), (-0.121, -0.087, 0.533), "Hips"),
+    "RightShin": ((-0.121, -0.087, 0.533), (-0.121, -0.062, 0.080), "RightLeg"),
+    "RightFoot": ((-0.121, -0.062, 0.080), (-0.121, -0.220, 0.020), "RightShin"),
+}
+
+# Material role helpers: Quaternius materials get mapped to semantic material names
+# read by Modular3DCharacterSprite:
+#   - Skin_Default  -> appearance.skinTone
+#   - Face_Ink      -> dark comic ink (#2C221E) for eyes/eyebrows
+#   - Ink_<id>      -> dark comic ink (#2C221E) for glasses/straps/buttons
+#   - Trim_<id>     -> light/contrast accent (shoe soles, undershirts, trim)
+#   - Wardrobe_<id> -> primary slot color (hairColor/topColor/bottomColor/shoeColor/accentColor)
+_MAT_CACHE = {}
+
 
 def clear_scene():
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
-    for datablocks in (bpy.data.meshes, bpy.data.curves, bpy.data.materials, bpy.data.actions, bpy.data.armatures):
+    for datablocks in (
+        bpy.data.meshes,
+        bpy.data.curves,
+        bpy.data.materials,
+        bpy.data.actions,
+        bpy.data.armatures,
+    ):
         for block in list(datablocks):
             if block.users == 0:
                 datablocks.remove(block)
+    _MAT_CACHE.clear()
 
-def material(name, color):
+
+def get_material(name, color):
+    if name in _MAT_CACHE:
+        return _MAT_CACHE[name]
     mat = bpy.data.materials.new(name)
     mat.diffuse_color = (*color, 1.0)
     mat.use_nodes = True
     bs = mat.node_tree.nodes.get("Principled BSDF")
-    bs.inputs["Base Color"].default_value = (*color, 1.0)
-    bs.inputs["Roughness"].default_value = 1.0
-    bs.inputs["Metallic"].default_value = 0.0
+    if bs:
+        bs.inputs["Base Color"].default_value = (*color, 1.0)
+        bs.inputs["Roughness"].default_value = 1.0
+        bs.inputs["Metallic"].default_value = 0.0
+    _MAT_CACHE[name] = mat
     return mat
 
-def make_rig(spec):
+
+def make_rig():
     data = bpy.data.armatures.new("GrowCrafter_Humanoid_Rig")
     rig = bpy.data.objects.new("GrowCrafter_Humanoid_Rig", data)
     bpy.context.collection.objects.link(rig)
     bpy.context.view_layer.objects.active = rig
     rig.select_set(True)
     bpy.ops.object.mode_set(mode="EDIT")
-    bones = {}
-    definitions = {
-      "Root":((0,0,0),(0,0,.12),None),
-      "Hips":((0,0,.88),(0,0,1.08),"Root"),
-      "Spine":((0,0,1.08),(0,0,1.34),"Hips"),
-      "Chest":((0,0,1.34),(0,0,1.58),"Spine"),
-      "Neck":((0,0,1.58),(0,0,1.68),"Chest"),
-      "Head":((0,0,1.68),(0,0,2.02),"Neck"),
-      "LeftShoulder":((-.18,0,1.53),(-.32,0,1.48),"Chest"),
-      "LeftArm":((-.32,0,1.48),(-.40,0,1.22),"LeftShoulder"),
-      "LeftForearm":((-.40,0,1.22),(-.43,0,.99),"LeftArm"),
-      "RightShoulder":((.18,0,1.53),(.32,0,1.48),"Chest"),
-      "RightArm":((.32,0,1.48),(.40,0,1.22),"RightShoulder"),
-      "RightForearm":((.40,0,1.22),(.43,0,.99),"RightArm"),
-      "LeftLeg":((-.12,0,.91),(-.14,0,.38),"Hips"),
-      "LeftFoot":((-.14,0,.38),(-.14,-.20,.12),"LeftLeg"),
-      "RightLeg":((.12,0,.91),(.14,0,.38),"Hips"),
-      "RightFoot":((.14,0,.38),(.14,-.20,.12),"RightLeg")
-    }
-    for name,(head,tail,parent) in definitions.items():
-        bone=data.edit_bones.new(name); bone.head=head; bone.tail=tail
-        if parent: bone.parent=data.edit_bones[parent]
-        bones[name]=bone
+    for name, (head, tail, parent) in CANONICAL_BONE_DEFS.items():
+        bone = data.edit_bones.new(name)
+        bone.head = Vector(head)
+        bone.tail = Vector(tail)
+        if parent:
+            bone.parent = data.edit_bones[parent]
     bpy.ops.object.mode_set(mode="OBJECT")
     rig.select_set(False)
     return rig
 
-def add_sphere(parts, loc, scale, mat, segments=16, rings=12):
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1, location=loc)
-    ob=bpy.context.object; ob.name="part"; ob.scale=scale
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    ob.data.materials.append(mat); parts.append(ob)
 
-def add_cube(parts, loc, scale, mat, bevel=.07):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
-    ob=bpy.context.object; ob.name="part"; ob.dimensions=scale
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    if bevel:
-        safe_bevel=min(bevel,min(scale)*0.20)
-        mod=ob.modifiers.new("Soft rounded comic edges","BEVEL"); mod.width=safe_bevel; mod.segments=3
-        ob.modifiers.new("Weighted corner normals","WEIGHTED_NORMAL")
-        bpy.context.view_layer.objects.active=ob; bpy.ops.object.modifier_apply(modifier=mod.name)
+def _map_quaternius_group(name):
+    if name in QUATERNIUS_TO_CANONICAL_BONE:
+        return QUATERNIUS_TO_CANONICAL_BONE[name]
+    for prefix in ("Index", "Middle", "Ring", "Pinky", "Thumb"):
+        if name.startswith(prefix):
+            return "LeftForearm" if name.endswith(".L") else "RightForearm"
+    return "Chest"
+
+
+def _base_mat_name(mat_name):
+    return mat_name.split(".")[0] if mat_name else ""
+
+
+def _import_quaternius_parts(glb_file):
+    """Import a Quaternius GLB, normalize to canonical pose/coords, return dict of mesh objects."""
+    path = CC0_DIR / glb_file
+    if not path.is_file():
+        return {}
+    before = set(bpy.context.scene.objects)
+    bpy.ops.import_scene.gltf(filepath=str(path))
+    imported = [o for o in bpy.context.scene.objects if o not in before]
+    arm = next((o for o in imported if o.type == "ARMATURE"), None)
+    meshes = [
+        o
+        for o in imported
+        if o.type == "MESH"
+        and not o.name.startswith("Icosphere")
+        and len(o.data.polygons) > 0
+        and len(o.data.materials) > 0
+    ]
+
+    # Compute normalization transform from the imported armature so off-origin
+    # packs (like Adventurer.glb) align identically to Casual.glb.
+    fix_matrix = Matrix.Identity(4)
+    if arm is not None:
+        head_bone = arm.data.bones.get("Head")
+        l_arm_bone = arm.data.bones.get("UpperArm.L")
+        if head_bone and l_arm_bone:
+            head_world = arm.matrix_world @ head_bone.head_local
+            l_arm_world = arm.matrix_world @ l_arm_bone.head_local
+            rot_z = math.pi if (l_arm_world.x - head_world.x) < 0 else 0.0
+            rot_mat = Matrix.Rotation(rot_z, 4, "Z")
+            rotated_head = rot_mat @ head_world
+            target_head = Vector((0.0, -0.043, 1.587))
+            delta = target_head - rotated_head
+            fix_matrix = Matrix.Translation(delta) @ rot_mat
+
+        # Lower T-pose arms down to a natural relaxed standing rest pose before baking!
+        bpy.ops.object.select_all(action="DESELECT")
+        arm.select_set(True)
+        bpy.context.view_layer.objects.active = arm
+        bpy.ops.object.mode_set(mode="POSE")
+        for bname, angles in (
+            ("UpperArm.L", (math.radians(-76), 0.0, 0.0)),
+            ("UpperArm.R", (math.radians(-76), 0.0, 0.0)),
+            ("LowerArm.L", (0.0, 0.0, math.radians(-10))),
+            ("LowerArm.R", (0.0, 0.0, math.radians(10))),
+        ):
+            pb = arm.pose.bones.get(bname)
+            if pb:
+                pb.rotation_mode = "XYZ"
+                pb.rotation_euler = Euler(angles, "XYZ")
+        bpy.context.view_layer.update()
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+    result = {}
+    for obj in meshes:
+        # Bake posed armature deformation directly into mesh vertices.
+        bpy.ops.object.select_all(action="DESELECT")
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        for mod in list(obj.modifiers):
+            if mod.type == "ARMATURE":
+                bpy.ops.object.modifier_apply(modifier=mod.name)
+        # Bake world transform + alignment fix into mesh coordinates.
+        bake_mat = fix_matrix @ obj.matrix_world.copy()
+        obj.parent = None
+        obj.matrix_world = Matrix.Identity(4)
+        obj.data.transform(bake_mat)
+        obj.data.update()
+
+        # Remap Quaternius vertex groups cleanly onto canonical 18-bone names.
+        accum = {}
+        group_names = {g.index: _map_quaternius_group(g.name) for g in obj.vertex_groups}
+        for v in obj.data.vertices:
+            weights = {}
+            for g in v.groups:
+                cname = group_names.get(g.group, "Chest")
+                weights[cname] = weights.get(cname, 0.0) + g.weight
+            accum[v.index] = weights
+        obj.vertex_groups.clear()
+        created = {}
+        for vidx, weights in accum.items():
+            total = sum(weights.values())
+            if total <= 1e-8:
+                continue
+            top4 = sorted(weights.items(), key=lambda kv: kv[1], reverse=True)[:4]
+            top_total = sum(w for _, w in top4)
+            for cname, w in top4:
+                if cname not in created:
+                    created[cname] = obj.vertex_groups.new(name=cname)
+                created[cname].add([vidx], w / top_total, "REPLACE")
+
+        # Identify part key by mesh name suffix (Head, Body, Legs, Pants, Feet, Backpack).
+        low = obj.name.lower()
+        if "backpack" in low:
+            key = "backpack"
+        elif "head" in low:
+            key = "head"
+        elif "body" in low:
+            key = "body"
+        elif "legs" in low or "pants" in low:
+            key = "legs"
+        elif "feet" in low:
+            key = "feet"
+        else:
+            key = low
+        result[key] = obj
+
+    # Clean up unused imported objects (armature, empties, Icosphere bone shapes).
+    keep = set(result.values())
+    for o in imported:
+        if o not in keep:
+            bpy.data.objects.remove(o, do_unlink=True)
+    return result
+
+
+def _clone_filtered_mesh(
+    src_obj,
+    name,
+    material_map,
+    rig,
+    default=False,
+    slot=None,
+    item_id=None,
+    decimate_ratio=None,
+    transform_fn=None,
+    fallback_bone="Chest",
+):
+    """Clone src_obj keeping only polygons whose base material is in material_map."""
+    mesh_copy = src_obj.data.copy()
+    obj = bpy.data.objects.new(name, mesh_copy)
+    bpy.context.collection.objects.link(obj)
+
+    # Copy vertex groups and weights from src_obj.
+    src_names = {g.index: g.name for g in src_obj.vertex_groups}
+    dst_groups = {}
+    for g in src_obj.vertex_groups:
+        dst_groups[g.name] = obj.vertex_groups.new(name=g.name)
+    for v in src_obj.data.vertices:
+        for g in v.groups:
+            gname = src_names.get(g.group)
+            if gname in dst_groups and g.weight > 0:
+                dst_groups[gname].add([v.index], g.weight, "REPLACE")
+
+    # Determine which source material indices to keep and what semantic material they map to.
+    keep_mat_indices = {}
+    for idx, mat in enumerate(obj.data.materials):
+        bname = _base_mat_name(mat.name if mat else "")
+        if bname in material_map:
+            keep_mat_indices[idx] = material_map[bname]
+
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+
+    # Delete polygons not in keep_mat_indices.
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="DESELECT")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for poly in obj.data.polygons:
+        if poly.material_index not in keep_mat_indices:
+            poly.select = True
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.delete(type="FACE")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.delete_loose(use_verts=True, use_edges=True, use_faces=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+    # Remap materials cleanly to semantic materials.
+    new_mats = []
+    new_mat_index_by_name = {}
+    old_to_new_idx = {}
+    for old_idx, (mname, mcolor) in keep_mat_indices.items():
+        if mname not in new_mat_index_by_name:
+            new_mat_index_by_name[mname] = len(new_mats)
+            new_mats.append(get_material(mname, mcolor))
+        old_to_new_idx[old_idx] = new_mat_index_by_name[mname]
+
+    poly_new_indices = [old_to_new_idx.get(p.material_index, 0) for p in obj.data.polygons]
+    obj.data.materials.clear()
+    for m in new_mats:
+        obj.data.materials.append(m)
+    for poly, nidx in zip(obj.data.polygons, poly_new_indices):
+        poly.material_index = nidx
+
+    if transform_fn is not None:
+        for v in obj.data.vertices:
+            v.co = transform_fn(v.co)
+        obj.data.update()
+
+    # Weld vertices and optionally gently decimate to keep mobile Flutter rendering fast.
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.remove_doubles(threshold=1e-4)
+    bpy.ops.mesh.dissolve_degenerate(threshold=1e-6)
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+    if decimate_ratio is not None and 0.15 < decimate_ratio < 0.99 and len(obj.data.polygons) > 120:
+        mod = obj.modifiers.new("Decimate", "DECIMATE")
+        mod.ratio = decimate_ratio
+        mod.use_collapse_triangulate = True
+        mod.delimit = {"MATERIAL"}
+        bpy.ops.object.modifier_apply(modifier=mod.name)
         bpy.ops.object.mode_set(mode="EDIT")
         bpy.ops.mesh.select_all(action="SELECT")
-        bpy.ops.mesh.dissolve_degenerate(threshold=1e-7)
+        bpy.ops.mesh.remove_doubles(threshold=1e-4)
+        bpy.ops.mesh.dissolve_degenerate(threshold=1e-6)
+        bpy.ops.mesh.normals_make_consistent(inside=False)
         bpy.ops.object.mode_set(mode="OBJECT")
-        ob.data.validate(verbose=True,clean_customdata=True)
-    ob.data.materials.append(mat); parts.append(ob)
 
-def add_cylinder(parts, loc, radius, depth, mat, rotation=(0,0,0)):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=radius, depth=depth, location=loc, rotation=rotation)
-    ob=bpy.context.object; ob.name="part"; ob.data.materials.append(mat); parts.append(ob)
+    # Ensure every vertex has non-zero canonical bone weights.
+    if not obj.vertex_groups:
+        g = obj.vertex_groups.new(name=fallback_bone)
+        g.add([v.index for v in obj.data.vertices], 1.0, "REPLACE")
+    else:
+        fb = obj.vertex_groups.get(fallback_bone) or obj.vertex_groups.new(name=fallback_bone)
+        for v in obj.data.vertices:
+            if not v.groups or sum(gr.weight for gr in v.groups) <= 1e-6:
+                fb.add([v.index], 1.0, "REPLACE")
 
-def join_parts(parts, name, rig, bone_name, default=False, slot=None, item_id=None):
-    if not parts: return None
-    ob=parts[0]
-    if len(parts)>1:
+    obj.data.validate(verbose=False, clean_customdata=True)
+    obj.name = name
+    obj.data.name = name
+    mod = obj.modifiers.new("Humanoid skin weights", "ARMATURE")
+    mod.object = rig
+    obj.parent = rig
+    obj["default"] = bool(default)
+    if slot:
+        obj["wardrobeSlot"] = slot
+    if item_id:
+        obj["wardrobeItemId"] = item_id
+    return obj
+
+
+def _make_primitive_mesh(parts_fn, name, rig, bone_name, default=False, slot=None, item_id=None):
+    """Build a small accessory/hat/badge mesh cleanly rigged to bone_name."""
+    parts = parts_fn()
+    obj = parts[0]
+    if len(parts) > 1:
         bpy.ops.object.select_all(action="DESELECT")
-        for part in parts: part.select_set(True)
-        bpy.context.view_layer.objects.active=ob
+        for p in parts:
+            p.select_set(True)
+        bpy.context.view_layer.objects.active = obj
         bpy.ops.object.join()
-    ob.name=name; ob.data.name=name
-    # Weld coincident vertices after joining component meshes.
-    bpy.context.view_layer.objects.active=ob
-    ob.select_set(True)
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.mesh.remove_doubles(threshold=1e-5)
+    bpy.ops.mesh.dissolve_degenerate(threshold=1e-6)
     bpy.ops.mesh.normals_make_consistent(inside=False)
     bpy.ops.object.mode_set(mode="OBJECT")
-    ob.data.validate(verbose=True,clean_customdata=True)
-    # Smoothly blend each vertex across the nearest deform-bone segments.
-    # This avoids hard Z-band assignments and keeps joints from shearing.
-    deform_bones=[b for b in rig.data.bones if b.use_deform and b.name!="Root"]
-    groups={b.name:ob.vertex_groups.new(name=b.name) for b in deform_bones}
-    sigma=.30
-    for vertex in ob.data.vertices:
-        point=ob.matrix_world @ vertex.co
-        influences=[]
-        for bone in deform_bones:
-            start=bone.head_local
-            end=bone.tail_local
-            segment=end-start
-            length_squared=segment.length_squared
-            if length_squared>1e-12:
-                factor=max(0.0,min(1.0,(point-start).dot(segment)/length_squared))
-                nearest=start+segment*factor
-            else:
-                nearest=start
-            distance=(point-nearest).length
-            weight=math.exp(-(distance*distance)/(2.0*sigma*sigma))
-            influences.append((weight,bone.name))
-        influences.sort(reverse=True)
-        strongest=influences[:4]
-        total=sum(weight for weight,_ in strongest)
-        if total<=1e-12:
-            continue
-        for weight,group_name in strongest:
-            normalized=weight/total
-            if normalized>=.015:
-                groups[group_name].add([vertex.index],normalized,"REPLACE")
-    mod=ob.modifiers.new("Humanoid skin weights","ARMATURE"); mod.object=rig
-    ob.parent=rig
-    ob["default"]=bool(default)
-    if slot: ob["wardrobeSlot"]=slot
-    if item_id: ob["wardrobeItemId"]=item_id
-    return ob
+    obj.data.validate(verbose=False, clean_customdata=True)
+    g = obj.vertex_groups.new(name=bone_name)
+    g.add([v.index for v in obj.data.vertices], 1.0, "REPLACE")
+    obj.name = name
+    obj.data.name = name
+    mod = obj.modifiers.new("Humanoid skin weights", "ARMATURE")
+    mod.object = rig
+    obj.parent = rig
+    obj["default"] = bool(default)
+    if slot:
+        obj["wardrobeSlot"] = slot
+    if item_id:
+        obj["wardrobeItemId"] = item_id
+    return obj
 
-def create_body(rig, body_id, skin):
-    parts=[]
-    female=body_id=="body_female"
-    torso_width=.29 if female else .32
-    hip_width=.32 if female else .27
-    add_sphere(parts,(0,0,1.43),(torso_width,.19,.38),skin)
-    add_sphere(parts,(0,0,.94),(hip_width,.18,.18),skin)
-    # Slightly oversized head and readable comic silhouette at game-camera scale.
-    add_sphere(parts,(0,0,1.79),(.235,.205,.265),skin)
-    add_cylinder(parts,(0,0,1.60),.105,.18,skin)
-    # Softly shaped arms and legs, separate geometry but one replaceable body mesh.
-    for side in (-1,1):
-        add_sphere(parts,(side*.37,0,1.43),(.115,.13,.25),skin)
-        add_sphere(parts,(side*.41,-.005,1.16),(.09,.105,.23),skin)
-        add_sphere(parts,(side*.135,0,.72),(.125,.15,.37),skin)
-        add_sphere(parts,(side*.14,-.035,.25),(.13,.22,.12),skin)
-    # Face details are integrated into body mesh; eye/brow material remains comic-dark.
-    dark=material("Face_Ink",(0.12,0.085,0.07))
-    for side in (-1,1):
-        add_sphere(parts,(side*.078,-.181,1.81),(.025,.018,.035),dark,12,8)
-        add_cube(parts,(side*.078,-.179,1.865),(.075,.018,.018),dark,.008)
-    join_parts(parts,body_id,rig,"Chest",True, None, body_id)
 
-def create_item(rig, item):
-    name=item["meshName"]; iid=item["id"]; slot=item["slot"]
-    skin_mat=material("Wardrobe_"+iid,(.48,.57,.45))
-    ink=material("Ink_"+iid,(.16,.12,.10))
-    parts=[]
-    bone="Chest"
-    if slot=="hair":
-        bone="Head"
-        if iid in ("hair_short_messy","hair_bob","hair_curls"):
-            add_sphere(parts,(0,0,1.965),(.225,.205,.15),skin_mat)
-            if iid=="hair_curls":
-                for i in range(9):
-                    a=i*math.tau/9; add_sphere(parts,(math.cos(a)*.19,math.sin(a)*.14,1.91),(.085,.085,.09),skin_mat)
-            if iid=="hair_bob":
-                for x in (-.18,.18): add_sphere(parts,(x,0,1.80),(.07,.17,.19),skin_mat)
-        elif iid=="hair_bun":
-            add_sphere(parts,(0,0,1.97),(.22,.20,.13),skin_mat); add_sphere(parts,(0,.11,2.10),(.10,.10,.10),skin_mat)
-        else:
-            add_sphere(parts,(0,0,2.00),(.235,.21,.10),skin_mat)
-            if "beanie" in iid: add_cylinder(parts,(0,0,2.04),.19,.16,skin_mat)
-            else: add_cube(parts,(0,-.17,1.98),(.32,.23,.035),skin_mat,.06)
-    elif slot=="top":
-        add_sphere(parts,(0,0,1.43),(.335,.205,.38),skin_mat)
-        for side in (-1,1): add_sphere(parts,(side*.34,0,1.43),(.13,.15,.23),skin_mat)
-        if "hoodie" in iid:
-            add_sphere(parts,(0,.12,1.68),(.19,.12,.20),skin_mat)
-        if "jacket" in iid or "flannel" in iid:
-            add_cube(parts,(0,-.205,1.43),(.035,.025,.40),ink,.01)
-        if "apron" in iid:
-            add_cube(parts,(0,-.22,1.30),(.30,.035,.43),skin_mat,.035)
-        if "hydro" in iid or "lab" in iid:
-            add_cube(parts,(0,-.22,1.45),(.16,.025,.16),ink,.015)
-    elif slot=="bottom":
-        for side in (-1,1):
-            height=.28 if "shorts" in iid else .70
-            add_sphere(parts,(side*.14,0,.80-height*.28),(.145,.17,height*.62),skin_mat)
-    elif slot=="shoes":
-        for side in (-1,1):
-            add_sphere(parts,(side*.14,-.08,.16),(.15,.26,.12),skin_mat)
-            if "boots" in iid: add_cylinder(parts,(side*.14,0,.28),.105,.22,skin_mat)
-    elif slot=="accessory":
-        bone="Chest" if "backpack" in iid or "pack" in iid or "satchel" in iid else "Head"
-        if "glasses" in iid:
-            for side in (-1,1): add_cube(parts,(side*.075,-.204,1.81),(.13,.025,.075),ink,.025)
-        else:
-            add_cube(parts,(0,.22,1.34),(.30,.14,.40),skin_mat,.08)
-            add_sphere(parts,(.21,.04,1.12),(.08,.08,.20),skin_mat)
-    elif slot=="chestBadge":
-        add_cylinder(parts,(.22,-.23,1.51),.065,.025,skin_mat,(math.pi/2,0,0))
-    elif slot=="shirtPrint":
-        add_sphere(parts,(0,-.215,1.43),(.09,.025,.13),skin_mat)
-    return join_parts(parts,name,rig,bone,bool(item.get("default",False)),slot,iid)
+def _add_uv_sphere(parts, loc, scale, mat, segs=14, rings=10):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=segs, ring_count=rings, radius=1.0, location=loc)
+    ob = bpy.context.object
+    ob.scale = scale
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    ob.data.materials.append(mat)
+    parts.append(ob)
 
-def import_optional_cc0_sources(rig):
-    """Import, scale-normalize, material-normalize and rig optional CC0 GLBs."""
-    source_dir = ROOT / "tools/character_factory/cc0_sources"
-    if not source_dir.is_dir():
-        print("No optional CC0 source directory; using procedural cozy-comic assets.")
-        return
-    for source in sorted(source_dir.glob("*.glb")):
-        before = set(bpy.context.scene.objects)
-        try:
-            bpy.ops.import_scene.gltf(filepath=str(source))
-            imported = [obj for obj in bpy.context.scene.objects if obj not in before]
-            meshes = [obj for obj in imported if obj.type == "MESH"]
-            if not meshes:
-                raise RuntimeError("GLB contains no mesh objects")
-            world_matrices = {obj: obj.matrix_world.copy() for obj in meshes}
-            world_points = [
-                world_matrices[obj] @ vertex.co
-                for obj in meshes for vertex in obj.data.vertices
-            ]
-            min_x=min(point.x for point in world_points)
-            max_x=max(point.x for point in world_points)
-            min_y=min(point.y for point in world_points)
-            max_y=max(point.y for point in world_points)
-            min_z=min(point.z for point in world_points)
-            max_z=max(point.z for point in world_points)
-            height=max_z-min_z
-            if height <= 1e-5:
-                raise RuntimeError("source mesh has zero height")
-            scale_factor=1.95/height
-            center_x=(min_x+max_x)/2
-            center_y=(min_y+max_y)/2
-            for obj in meshes:
-                matrix=world_matrices[obj]
-                for vertex in obj.data.vertices:
-                    world=matrix @ vertex.co
-                    vertex.co=Vector(((world.x-center_x)*scale_factor,
-                                      (world.y-center_y)*scale_factor,
-                                      (world.z-min_z)*scale_factor))
-                obj.parent=None
-                obj.location=(0,0,0)
-                obj.rotation_euler=(0,0,0)
-                obj.scale=(1,1,1)
-                obj.name="cc0_"+source.stem+"_"+obj.name
-                obj.data.name=obj.name
-                for mat in obj.data.materials:
-                    if mat and mat.use_nodes:
-                        shader=mat.node_tree.nodes.get("Principled BSDF")
-                        if shader:
-                            shader.inputs["Roughness"].default_value=1.0
-                            shader.inputs["Metallic"].default_value=0.0
-                lower=obj.name.lower()
-                bone=("Head" if any(token in lower for token in ("head","hair","face"))
-                      else "LeftArm" if "left_arm" in lower or "arm_l" in lower
-                      else "RightArm" if "right_arm" in lower or "arm_r" in lower
-                      else "LeftLeg" if "left_leg" in lower or "leg_l" in lower
-                      else "RightLeg" if "right_leg" in lower or "leg_r" in lower
-                      else "Chest")
-                group=obj.vertex_groups.new(name=bone)
-                if len(obj.data.vertices):
-                    group.add([v.index for v in obj.data.vertices],1.0,"REPLACE")
-                modifier=obj.modifiers.new("GrowCrafter CC0 rig binding","ARMATURE")
-                modifier.object=rig
-                obj.parent=rig
-            for obj in imported:
-                if obj.type=="ARMATURE":
-                    bpy.data.objects.remove(obj,do_unlink=True)
-            print("Imported and normalized optional CC0 source:",source.name)
-        except Exception as exc:
-            print("WARNING: optional CC0 source skipped:",source.name,exc)
-            for obj in [item for item in bpy.context.scene.objects if item not in before]:
-                bpy.data.objects.remove(obj,do_unlink=True)
+
+def _add_box(parts, loc, dims, mat, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=loc, rotation=rot)
+    ob = bpy.context.object
+    ob.dimensions = dims
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    ob.data.materials.append(mat)
+    parts.append(ob)
+
+
+def _add_cyl(parts, loc, radius, depth, mat, rot=(0, 0, 0), verts=14):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=radius, depth=depth, location=loc, rotation=rot)
+    ob = bpy.context.object
+    ob.data.materials.append(mat)
+    parts.append(ob)
+
 
 def make_animations(rig, names):
-    # Explicit XYZ poses give the clips readable multi-axis joint motion.
-    poses={
-      "idle":{"Spine":(.012,0,.008),"Chest":(.018,0,-.012),"LeftArm":(.015,0,.018),"RightArm":(-.015,0,-.018)},
-      "walk":{"LeftLeg":(.08,.34,.025),"RightLeg":(-.08,-.34,-.025),"LeftArm":(-.10,-.22,.04),"RightArm":(.10,.22,-.04),"Spine":(.025,0,.015),"Chest":(.02,0,-.015)},
-      "run":{"LeftLeg":(.14,.62,.06),"RightLeg":(-.14,-.62,-.06),"LeftArm":(-.18,-.42,.09),"RightArm":(.18,.42,-.09),"Spine":(.06,0,.035),"Chest":(.04,0,-.025)},
-      "inspect":{"RightArm":(.10,-.48,.16),"RightForearm":(-.20,-.38,.08),"Spine":(.04,0,.035),"Neck":(.08,0,.02),"Head":(.04,0,.02)},
-      "wave":{"RightArm":(.08,-1.05,.20),"RightForearm":(-.12,-.72,.12),"RightShoulder":(.04,0,.10),"Spine":(.025,0,-.02)},
-      "water_plant":{"RightArm":(.20,.58,.12),"RightForearm":(-.35,.42,.16),"Spine":(.12,0,.045),"Chest":(.05,0,-.025),"LeftArm":(-.08,-.22,-.04)},
-      "harvest":{"RightArm":(.24,.72,.18),"RightForearm":(-.42,.38,.12),"LeftArm":(-.12,-.32,-.08),"Spine":(.14,0,.05)},
-      "celebrate":{"RightArm":(.12,-1.02,.18),"LeftArm":(-.12,1.02,-.18),"RightForearm":(-.16,-.52,.12),"LeftForearm":(.16,.52,-.12),"Spine":(-.08,0,.025),"Chest":(.05,0,-.025)}
+    """Bake 8 natural humanoid animations starting from the relaxed standing rest pose."""
+    # In Blender edit-bone space for our vertical/slightly-angled bones:
+    # - Local X rotation swings legs/arms forward (+) and backward (-).
+    # - Local Z rotation twists spine/chest/shoulders.
+    # - Local Y rotation rolls/abducts limbs outward/upward.
+    poses = {
+        "idle": {
+            "Spine": (0.012, 0.0, 0.008),
+            "Chest": (0.016, 0.0, -0.010),
+            "Head": (0.018, 0.0, 0.025),
+            "LeftArm": (0.022, 0.0, 0.015),
+            "RightArm": (-0.022, 0.0, -0.015),
+        },
+        "walk": {
+            "LeftLeg": (0.42, 0.0, 0.02),
+            "LeftShin": (-0.28, 0.0, 0.0),
+            "RightLeg": (-0.42, 0.0, -0.02),
+            "RightShin": (0.28, 0.0, 0.0),
+            "LeftArm": (-0.34, 0.0, 0.03),
+            "LeftForearm": (-0.18, 0.0, 0.0),
+            "RightArm": (0.34, 0.0, -0.03),
+            "RightForearm": (0.18, 0.0, 0.0),
+            "Spine": (0.03, 0.0, 0.045),
+            "Chest": (0.02, 0.0, -0.045),
+            "Head": (0.015, 0.0, -0.02),
+        },
+        "run": {
+            "LeftLeg": (0.68, 0.0, 0.04),
+            "LeftShin": (-0.52, 0.0, 0.0),
+            "RightLeg": (-0.68, 0.0, -0.04),
+            "RightShin": (0.52, 0.0, 0.0),
+            "LeftArm": (-0.58, 0.0, 0.06),
+            "LeftForearm": (-0.42, 0.0, 0.0),
+            "RightArm": (0.58, 0.0, -0.06),
+            "RightForearm": (0.42, 0.0, 0.0),
+            "Spine": (0.08, 0.0, 0.07),
+            "Chest": (0.05, 0.0, -0.07),
+        },
+        "inspect": {
+            "RightArm": (-0.62, 0.14, 0.12),
+            "RightForearm": (-0.48, 0.0, 0.08),
+            "Spine": (0.05, 0.0, 0.03),
+            "Neck": (0.08, 0.0, 0.02),
+            "Head": (0.10, 0.0, 0.03),
+        },
+        "wave": {
+            "RightShoulder": (0.0, 0.0, -0.18),
+            "RightArm": (-0.35, 0.0, -1.75),
+            "RightForearm": (-0.15, 0.0, -0.55),
+            "Spine": (0.02, 0.0, -0.03),
+            "Head": (-0.03, 0.0, 0.06),
+        },
+        "water_plant": {
+            "RightArm": (-0.72, 0.12, 0.08),
+            "RightForearm": (-0.45, 0.18, 0.12),
+            "Spine": (0.14, 0.0, 0.04),
+            "Chest": (0.06, 0.0, -0.02),
+            "LeftArm": (-0.18, 0.0, -0.05),
+        },
+        "harvest": {
+            "RightArm": (-0.76, 0.14, 0.14),
+            "RightForearm": (-0.48, 0.0, 0.12),
+            "LeftArm": (-0.68, -0.14, -0.14),
+            "LeftForearm": (-0.42, 0.0, -0.10),
+            "Spine": (0.16, 0.0, 0.03),
+        },
+        "celebrate": {
+            "RightArm": (-0.35, 0.0, -1.95),
+            "LeftArm": (-0.35, 0.0, 1.95),
+            "RightForearm": (-0.20, 0.0, -0.35),
+            "LeftForearm": (-0.20, 0.0, 0.35),
+            "Spine": (-0.06, 0.0, 0.02),
+            "Chest": (0.05, 0.0, -0.02),
+        },
     }
     for name in names:
         if name not in poses:
-            raise ValueError("No multi-axis animation definition for: "+name)
+            raise ValueError("No animation definition for: " + name)
         bpy.ops.object.select_all(action="DESELECT")
         rig.select_set(True)
-        bpy.context.view_layer.objects.active=rig
+        bpy.context.view_layer.objects.active = rig
         bpy.ops.object.mode_set(mode="POSE")
-        for pose_bone in rig.pose.bones:
-            pose_bone.rotation_mode="XYZ"
-            pose_bone.rotation_euler=(0,0,0)
-        bpy.context.scene.frame_start=1
-        bpy.context.scene.frame_end=32
+        for pb in rig.pose.bones:
+            pb.rotation_mode = "XYZ"
+            pb.rotation_euler = (0.0, 0.0, 0.0)
+            pb.location = (0.0, 0.0, 0.0)
+        bpy.context.scene.frame_start = 1
+        bpy.context.scene.frame_end = 32
         rig.animation_data_create()
-        action=bpy.data.actions.new(name)
-        rig.animation_data.action=action
-        for frame in (1,9,17,25,32):
-            phase=(frame-1)/31*math.tau
-            for bone_name,amplitudes in poses[name].items():
-                pose_bone=rig.pose.bones.get(bone_name)
-                if pose_bone is None:
+        action = bpy.data.actions.new(name)
+        rig.animation_data.action = action
+        for frame in (1, 9, 17, 25, 32):
+            phase = (frame - 1) / 31.0 * math.tau
+            for bone_name, amplitudes in poses[name].items():
+                pb = rig.pose.bones.get(bone_name)
+                if pb is None:
                     continue
-                axis_phase=(phase,phase+.55,phase+1.10)
-                for axis,amplitude in enumerate(amplitudes):
-                    if name=="idle":
-                        value=amplitude*math.sin(axis_phase[axis])
-                    elif name in ("wave","celebrate"):
-                        value=amplitude*(.78+.22*math.sin(axis_phase[axis]))
+                for axis, amp in enumerate(amplitudes):
+                    if name in ("wave", "celebrate", "inspect", "water_plant", "harvest"):
+                        # Hold raised/forward pose while oscillating expressively.
+                        wave_mod = 0.80 + 0.20 * math.sin(phase + axis * 0.45)
+                        val = amp * wave_mod
+                    elif bone_name in ("LeftShin", "RightShin"):
+                        # Knee only bends backward during leg swing.
+                        val = abs(amp) * max(0.0, math.sin(phase + (math.pi if bone_name.startswith("Right") else 0.0)))
                     else:
-                        value=amplitude*math.sin(axis_phase[axis])
-                    pose_bone.rotation_euler[axis]=value
-                pose_bone.keyframe_insert(data_path="rotation_euler",frame=frame,group=bone_name)
-            if name=="idle":
-                chest=rig.pose.bones.get("Chest")
-                chest.location.z=.012*math.sin(phase)
-                chest.keyframe_insert(data_path="location",frame=frame,group="Chest")
+                        val = amp * math.sin(phase + axis * 0.35)
+                    pb.rotation_euler[axis] = val
+                pb.keyframe_insert(data_path="rotation_euler", frame=frame, group=bone_name)
+            if name in ("idle", "walk", "run"):
+                hips = rig.pose.bones.get("Hips")
+                if hips:
+                    amp_z = 0.008 if name == "idle" else (0.024 if name == "walk" else 0.042)
+                    hips.location.z = amp_z * abs(math.sin(phase))
+                    hips.keyframe_insert(data_path="location", frame=frame, group="Hips")
         for fcurve in action.fcurves:
-            for key in fcurve.keyframe_points:
-                key.interpolation="BEZIER"
-        action.use_fake_user=True
-        rig.animation_data.action=None
-        track=rig.animation_data.nla_tracks.new()
-        track.name=name
-        strip=track.strips.new(name,1,action)
-        strip.name=name
+            for kp in fcurve.keyframe_points:
+                kp.interpolation = "BEZIER"
+        action.use_fake_user = True
+        rig.animation_data.action = None
+        track = rig.animation_data.nla_tracks.new()
+        track.name = name
+        strip = track.strips.new(name, 1, action)
+        strip.name = name
         bpy.ops.object.mode_set(mode="OBJECT")
 
+
 def build_catalog(spec):
-    catalog={
-      "schemaVersion":1,"style":spec["style"],"bodyTypes":spec["bodyTypes"],
-      "skinTones":spec["skinTones"],"palette":spec["palette"],
-      "slots":["hair","top","bottom","shoes","accessory","chestBadge","shirtPrint"],
-      "bones":spec["rig"]["bones"],"mounts":{"chestBadge":"chest_badge_mount","shirtPrint":"shirt_print_mount","bone":"Chest"},
-      "animations":spec["animations"],
-      "items":spec["items"],"packs":spec["packs"]
+    catalog = {
+        "schemaVersion": 1,
+        "style": spec["style"],
+        "bodyTypes": spec["bodyTypes"],
+        "skinTones": spec["skinTones"],
+        "palette": spec["palette"],
+        "slots": ["hair", "top", "bottom", "shoes", "accessory", "chestBadge", "shirtPrint"],
+        "bones": spec["rig"]["bones"],
+        "mounts": {
+            "chestBadge": "chest_badge_mount",
+            "shirtPrint": "shirt_print_mount",
+            "bone": "Chest",
+        },
+        "animations": spec["animations"],
+        "items": spec["items"],
+        "packs": spec["packs"],
     }
-    CATALOG_PATH.parent.mkdir(parents=True,exist_ok=True)
-    CATALOG_PATH.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    CATALOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    CATALOG_PATH.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
 
 def main():
-    spec=json.loads(SPEC_PATH.read_text(encoding="utf-8"))
-    GLB_PATH.parent.mkdir(parents=True,exist_ok=True)
+    spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
+    GLB_PATH.parent.mkdir(parents=True, exist_ok=True)
     clear_scene()
-    rig=make_rig(spec)
-    skin=material("Skin_Default",(0.76,0.55,0.40))
-    create_body(rig,"body_male",skin)
-    create_body(rig,"body_female",skin)
-    # One shared default base plus selectable wardrobe layers. The renderer
-    # chooses the body variant from the profile and filters named item meshes.
-    for item in spec["items"]: create_item(rig,item)
-    import_optional_cc0_sources(rig)
-    make_animations(rig,spec["animations"])
+    rig = make_rig()
+
+    SKIN = ("Skin_Default", (0.76, 0.55, 0.40))
+    FACE_INK = ("Face_Ink", (0.12, 0.085, 0.07))
+    PRIMARY = (0.48, 0.57, 0.45)
+    TRIM = (0.93, 0.91, 0.87)
+    INK = (0.16, 0.12, 0.10)
+
+    # Import all verified CC0 Quaternius source characters once into temporary staging objects.
+    sources = {
+        "m_casual": _import_quaternius_parts("quaternius_male_casual.glb"),
+        "m_casual2": _import_quaternius_parts("quaternius_male_casual2.glb"),
+        "m_farmer": _import_quaternius_parts("quaternius_male_farmer.glb"),
+        "m_beach": _import_quaternius_parts("quaternius_male_beach.glb"),
+        "m_worker": _import_quaternius_parts("quaternius_male_worker.glb"),
+        "m_punk": _import_quaternius_parts("quaternius_male_punk.glb"),
+        "m_suit": _import_quaternius_parts("quaternius_male_suit.glb"),
+        "m_adv": _import_quaternius_parts("quaternius_male_adventurer.glb"),
+        "f_casual": _import_quaternius_parts("quaternius_female_casual.glb"),
+        "f_suit": _import_quaternius_parts("quaternius_female_suit.glb"),
+    }
+
+    if not sources["m_casual"] or not sources["f_casual"]:
+        raise RuntimeError(f"Missing required Quaternius CC0 sources in {CC0_DIR}")
+
+    exported = []
+
+    # 1. Body heads (male & female) with real face geometry, eyes, and eyebrows.
+    exported.append(
+        _clone_filtered_mesh(
+            sources["m_casual"]["head"],
+            "body_male",
+            {"Skin": SKIN, "Eyebrows": FACE_INK, "Eye": FACE_INK},
+            rig,
+            default=True,
+            item_id="body_male",
+            fallback_bone="Head",
+        )
+    )
+    exported.append(
+        _clone_filtered_mesh(
+            sources["f_casual"]["head"],
+            "body_female",
+            {"Skin": SKIN, "Hair_Brown": FACE_INK, "Brown": FACE_INK},
+            rig,
+            default=True,
+            item_id="body_female",
+            fallback_bone="Head",
+        )
+    )
+
+    # 2. Build every item defined in wardrobe_spec.json from real Quaternius CC0 meshes.
+    items_by_id = {item["id"]: item for item in spec["items"]}
+
+    def build_from_source(item_id, src_key, part_key, mat_map, decimate=0.50, transform_fn=None, fb="Chest"):
+        item = items_by_id[item_id]
+        obj = _clone_filtered_mesh(
+            sources[src_key][part_key],
+            item["meshName"],
+            mat_map,
+            rig,
+            default=bool(item.get("default", False)),
+            slot=item["slot"],
+            item_id=item_id,
+            decimate_ratio=decimate,
+            transform_fn=transform_fn,
+            fallback_bone=fb,
+        )
+        exported.append(obj)
+
+    # --- HAIR & HEADWEAR ---
+    build_from_source(
+        "hair_short_messy",
+        "m_casual",
+        "head",
+        {"Hair": ("Wardrobe_hair_short_messy", PRIMARY)},
+        decimate=0.45,
+        fb="Head",
+    )
+    build_from_source(
+        "hair_bob",
+        "f_casual",
+        "head",
+        {"Hair_Blond": ("Wardrobe_hair_bob", PRIMARY)},
+        decimate=0.38,
+        fb="Head",
+    )
+    build_from_source(
+        "hair_bun",
+        "f_suit",
+        "head",
+        {"Hair_Blond": ("Wardrobe_hair_bun", PRIMARY)},
+        decimate=0.45,
+        fb="Head",
+    )
+    build_from_source(
+        "hair_curls",
+        "m_beach",
+        "head",
+        {"Hair": ("Wardrobe_hair_curls", PRIMARY)},
+        decimate=0.42,
+        fb="Head",
+    )
+    build_from_source(
+        "hat_beanie",
+        "m_worker",
+        "head",
+        {"Worker_Yellow": ("Wardrobe_hat_beanie", PRIMARY)},
+        decimate=0.65,
+        fb="Head",
+    )
+    build_from_source(
+        "hat_cap",
+        "m_farmer",
+        "head",
+        {"Beige": ("Wardrobe_hat_cap", PRIMARY), "Red": ("Trim_hat_cap", TRIM)},
+        decimate=0.70,
+        fb="Head",
+    )
+
+    # --- TOPS (full Quaternius Body: shirt/jacket/apron + real human arms & hands) ---
+    build_from_source(
+        "top_tshirt",
+        "m_casual2",
+        "body",
+        {"LightBrown": ("Wardrobe_top_tshirt", PRIMARY), "Skin": SKIN},
+        decimate=0.42,
+    )
+    build_from_source(
+        "top_hoodie",
+        "m_casual",
+        "body",
+        {"Purple": ("Wardrobe_top_hoodie", PRIMARY), "Skin": SKIN},
+        decimate=0.42,
+    )
+    build_from_source(
+        "top_open_jacket",
+        "m_suit",
+        "body",
+        {
+            "Suit": ("Wardrobe_top_open_jacket", PRIMARY),
+            "White": ("Trim_top_open_jacket", TRIM),
+            "Tie": ("Ink_top_open_jacket", INK),
+            "Skin": SKIN,
+        },
+        decimate=0.42,
+    )
+    build_from_source(
+        "top_flannel",
+        "m_adv",
+        "body",
+        {
+            "Green": ("Wardrobe_top_flannel", PRIMARY),
+            "LightGreen": ("Trim_top_flannel", TRIM),
+            "Skin": SKIN,
+        },
+        decimate=0.42,
+    )
+    build_from_source(
+        "top_longsleeve",
+        "m_casual",
+        "body",
+        {"Purple": ("Wardrobe_top_longsleeve", PRIMARY), "Skin": SKIN},
+        decimate=0.42,
+    )
+    build_from_source(
+        "top_botanist_apron",
+        "m_farmer",
+        "body",
+        {
+            "LightBlue": ("Wardrobe_top_botanist_apron", PRIMARY),
+            "Brown": ("Trim_top_botanist_apron", TRIM),
+            "Beige": ("Ink_top_botanist_apron", INK),
+            "Skin": SKIN,
+        },
+        decimate=0.42,
+    )
+    build_from_source(
+        "top_master_grower_hoodie",
+        "m_casual",
+        "body",
+        {"Purple": ("Wardrobe_top_master_grower_hoodie", PRIMARY), "Skin": SKIN},
+        decimate=0.42,
+    )
+    build_from_source(
+        "top_hydro_shirt",
+        "m_worker",
+        "body",
+        {
+            "Worker_Vest": ("Wardrobe_top_hydro_shirt", PRIMARY),
+            "Worker_Yellow": ("Trim_top_hydro_shirt", TRIM),
+            "LightBrown": ("Ink_top_hydro_shirt", INK),
+            "Skin": SKIN,
+        },
+        decimate=0.42,
+    )
+    build_from_source(
+        "top_urban_lab",
+        "m_punk",
+        "body",
+        {
+            "Black": ("Wardrobe_top_urban_lab", PRIMARY),
+            "White": ("Trim_top_urban_lab", TRIM),
+            "Skin": SKIN,
+        },
+        decimate=0.42,
+    )
+    build_from_source(
+        "top_artisan_gardener",
+        "m_farmer",
+        "body",
+        {
+            "LightBlue": ("Wardrobe_top_artisan_gardener", PRIMARY),
+            "Brown": ("Trim_top_artisan_gardener", TRIM),
+            "Beige": ("Ink_top_artisan_gardener", INK),
+            "Skin": SKIN,
+        },
+        decimate=0.42,
+    )
+
+    # --- BOTTOMS ---
+    build_from_source(
+        "bottom_jeans",
+        "m_casual2",
+        "legs",
+        {"LightBlue": ("Wardrobe_bottom_jeans", PRIMARY)},
+        decimate=0.65,
+        fb="LeftLeg",
+    )
+    build_from_source(
+        "bottom_cargo",
+        "m_worker",
+        "legs",
+        {"Brown": ("Wardrobe_bottom_cargo", PRIMARY), "Brown2": ("Trim_bottom_cargo", TRIM)},
+        decimate=0.65,
+        fb="LeftLeg",
+    )
+    build_from_source(
+        "bottom_shorts",
+        "m_beach",
+        "legs",
+        {"Red_Dark": ("Wardrobe_bottom_shorts", PRIMARY), "White": ("Trim_bottom_shorts", TRIM), "Skin": SKIN},
+        decimate=0.65,
+        fb="LeftLeg",
+    )
+    build_from_source(
+        "bottom_joggers",
+        "m_punk",
+        "legs",
+        {"LightBlue": ("Wardrobe_bottom_joggers", PRIMARY), "Skin": SKIN},
+        decimate=0.65,
+        fb="LeftLeg",
+    )
+    build_from_source(
+        "bottom_urban_cargo",
+        "m_adv",
+        "legs",
+        {"Brown": ("Wardrobe_bottom_urban_cargo", PRIMARY), "Brown2": ("Trim_bottom_urban_cargo", TRIM)},
+        decimate=0.65,
+        fb="LeftLeg",
+    )
+    build_from_source(
+        "bottom_artisan_canvas",
+        "m_farmer",
+        "legs",
+        {"LightBlue": ("Wardrobe_bottom_artisan_canvas", PRIMARY)},
+        decimate=0.65,
+        fb="LeftLeg",
+    )
+
+    # --- SHOES ---
+    build_from_source(
+        "shoes_sneakers",
+        "m_casual",
+        "feet",
+        {"Purple": ("Wardrobe_shoes_sneakers", PRIMARY), "White": ("Trim_shoes_sneakers", TRIM)},
+        decimate=0.75,
+        fb="LeftFoot",
+    )
+    build_from_source(
+        "shoes_boots",
+        "m_farmer",
+        "feet",
+        {"Brown": ("Wardrobe_shoes_boots", PRIMARY), "Brown2": ("Trim_shoes_boots", TRIM)},
+        decimate=0.75,
+        fb="LeftFoot",
+    )
+    build_from_source(
+        "shoes_canvas",
+        "m_casual2",
+        "feet",
+        {"Red_Dark": ("Wardrobe_shoes_canvas", PRIMARY), "White": ("Trim_shoes_canvas", TRIM)},
+        decimate=0.75,
+        fb="LeftFoot",
+    )
+    build_from_source(
+        "shoes_urban_sneakers",
+        "m_punk",
+        "feet",
+        {"Black": ("Wardrobe_shoes_urban_sneakers", PRIMARY), "Skin": SKIN},
+        decimate=0.75,
+        fb="LeftFoot",
+    )
+    build_from_source(
+        "shoes_artisan_boots",
+        "m_worker",
+        "feet",
+        {"Black": ("Wardrobe_shoes_artisan_boots", PRIMARY), "Grey": ("Trim_shoes_artisan_boots", TRIM)},
+        decimate=0.75,
+        fb="LeftFoot",
+    )
+
+    # --- ACCESSORIES ---
+    if "backpack" in sources["m_adv"]:
+        bp_src = sources["m_adv"]["backpack"]
+        bp_pts = [v.co for v in bp_src.data.vertices]
+        bp_min_x, bp_max_x = min(p.x for p in bp_pts), max(p.x for p in bp_pts)
+        bp_min_y, bp_max_y = min(p.y for p in bp_pts), max(p.y for p in bp_pts)
+        bp_min_z, bp_max_z = min(p.z for p in bp_pts), max(p.z for p in bp_pts)
+        bp_cx = (bp_min_x + bp_max_x) * 0.5
+        bp_cy = (bp_min_y + bp_max_y) * 0.5
+        bp_cz = (bp_min_z + bp_max_z) * 0.5
+        bp_h = max(1e-4, bp_max_z - bp_min_z)
+        bp_scale = 0.38 / bp_h
+
+        def fit_backpack(co, sx=1.0, sy=1.0, sz=1.0, dx=0.0, dy=0.14, dz=1.32):
+            return Vector((
+                (co.x - bp_cx) * bp_scale * sx + dx,
+                (co.y - bp_cy) * bp_scale * sy + dy,
+                (co.z - bp_cz) * bp_scale * sz + dz,
+            ))
+
+        for aid in ("acc_backpack", "accessory_urban_pack"):
+            build_from_source(
+                aid,
+                "m_adv",
+                "backpack",
+                {
+                    "Green": ("Wardrobe_" + aid, PRIMARY),
+                    "LightGreen": ("Trim_" + aid, TRIM),
+                    "Brown": ("Ink_" + aid, INK),
+                    "Gold": ("Trim_" + aid, TRIM),
+                },
+                decimate=0.35,
+                transform_fn=fit_backpack,
+                fb="Chest",
+            )
+        build_from_source(
+            "accessory_artisan_satchel",
+            "m_adv",
+            "backpack",
+            {
+                "Green": ("Wardrobe_accessory_artisan_satchel", PRIMARY),
+                "LightGreen": ("Trim_accessory_artisan_satchel", TRIM),
+                "Brown": ("Ink_accessory_artisan_satchel", INK),
+                "Gold": ("Trim_accessory_artisan_satchel", TRIM),
+            },
+            decimate=0.35,
+            transform_fn=lambda co: fit_backpack(co, sx=0.72, sy=0.72, sz=0.72, dx=0.12, dy=0.12, dz=1.18),
+            fb="Chest",
+        )
+
+    # Glasses positioned accurately on Quaternius face eyes (X: ±0.042, Y: -0.165, Z: 1.696).
+    def build_glasses():
+        m = get_material("Ink_acc_glasses", INK)
+        parts = []
+        for side in (-1, 1):
+            _add_box(parts, (side * 0.040, -0.168, 1.696), (0.056, 0.012, 0.032), m)
+        _add_box(parts, (0.0, -0.168, 1.700), (0.026, 0.010, 0.008), m)
+        return parts
+
+    g_item = items_by_id["acc_glasses"]
+    exported.append(
+        _make_primitive_mesh(
+            build_glasses,
+            g_item["meshName"],
+            rig,
+            "Head",
+            default=False,
+            slot="accessory",
+            item_id="acc_glasses",
+        )
+    )
+
+    # Chest badge & shirt print mounts on Quaternius front chest (Y ≈ -0.145, Z ≈ 1.36).
+    for mid, loc, radius in (
+        ("chest_badge_mount", (0.068, -0.150, 1.38), 0.032),
+        ("badge_indoor_basics", (0.068, -0.150, 1.38), 0.034),
+        ("badge_hydro_mastery", (0.068, -0.150, 1.38), 0.034),
+        ("shirt_print_mount", (0.0, -0.152, 1.31), 0.055),
+        ("print_leaf", (0.0, -0.152, 1.31), 0.058),
+    ):
+        item = items_by_id[mid]
+        mat = get_material("Wardrobe_" + mid, PRIMARY)
+        exported.append(
+            _make_primitive_mesh(
+                lambda loc=loc, radius=radius, mat=mat: (
+                    (parts := []),
+                    _add_cyl(parts, loc, radius, 0.010, mat, rot=(math.pi / 2, 0, 0), verts=10),
+                )[0],
+                item["meshName"],
+                rig,
+                "Chest",
+                default=False,
+                slot=item["slot"],
+                item_id=mid,
+            )
+        )
+
+    # Remove all temporary staging Quaternius source meshes before export.
+    exported_set = set(exported)
+    for src_parts in sources.values():
+        for ob in src_parts.values():
+            if ob not in exported_set and ob.name in bpy.data.objects:
+                bpy.data.objects.remove(ob, do_unlink=True)
+
+    make_animations(rig, spec["animations"])
+
     bpy.ops.object.select_all(action="DESELECT")
     rig.select_set(True)
-    for ob in bpy.context.scene.objects:
-        if ob.type=="MESH": ob.select_set(True)
-    bpy.context.view_layer.objects.active=rig
+    for ob in exported:
+        ob.select_set(True)
+    bpy.context.view_layer.objects.active = rig
     bpy.ops.export_scene.gltf(
-      filepath=str(GLB_PATH),export_format="GLB",export_animations=True,
-      export_skins=True,export_morph=False,export_materials="EXPORT",
-      export_apply=True,export_yup=True,export_nla_strips=True,
-      export_nla_strips_merged_animation_name="GrowCrafter"
+        filepath=str(GLB_PATH),
+        export_format="GLB",
+        use_selection=True,
+        export_animations=True,
+        export_skins=True,
+        export_morph=False,
+        export_materials="EXPORT",
+        export_extras=True,
+        export_apply=True,
+        export_yup=True,
+        export_nla_strips=True,
+        export_nla_strips_merged_animation_name="GrowCrafter",
     )
     build_catalog(spec)
-    print("Built",GLB_PATH,"and",CATALOG_PATH)
+    print("Built", GLB_PATH, "and", CATALOG_PATH, f"({len(exported)} meshes)")
 
-if __name__=="__main__":
+
+if __name__ == "__main__":
     main()

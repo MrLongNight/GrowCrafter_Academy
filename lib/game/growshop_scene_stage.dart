@@ -903,6 +903,12 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       final left = stageRect.left + x / layout.canvasWidth * stageRect.width;
       final top =
           stageRect.top + track.y / layout.canvasHeight * stageRect.height;
+      final boxHeight =
+          (track.trackId == 'street_vehicles' ? 210.0 : 280.0) *
+          stageRect.width /
+          layout.canvasWidth *
+          track.scale;
+      final bottomPadOffset = _vehicleBottomPadFraction(entry.file) * boxHeight;
       result.add(
         Positioned(
           left: left,
@@ -915,21 +921,20 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                   stageRect.width /
                   layout.canvasWidth *
                   track.scale,
-              height:
-                  (track.trackId == 'street_vehicles' ? 210.0 : 280.0) *
-                  stageRect.width /
-                  layout.canvasWidth *
-                  track.scale,
+              height: boxHeight,
               child: Align(
                 alignment: Alignment.bottomCenter,
                 child: ExcludeSemantics(
-                  child: Image.asset(
-                    entry.file,
-                    key: Key('s01-l0-track-' + track.trackId),
-                    fit: BoxFit.contain,
-                    alignment: Alignment.bottomCenter,
-                    gaplessPlayback: true,
-                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                  child: Transform.translate(
+                    offset: Offset(0, bottomPadOffset),
+                    child: Image.asset(
+                      entry.file,
+                      key: Key('s01-l0-track-' + track.trackId),
+                      fit: BoxFit.contain,
+                      alignment: Alignment.bottomCenter,
+                      gaplessPlayback: true,
+                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                    ),
                   ),
                 ),
               ),
@@ -939,6 +944,14 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       );
     }
     return result;
+  }
+
+  /// Fraction of sprite height that is empty transparent padding below wheels.
+  /// Measured on the approved 420×320 S01 vehicle frames.
+  static double _vehicleBottomPadFraction(String file) {
+    if (file.contains('vehicle_car_mint_trans_')) return 65 / 320;
+    if (file.contains('vehicle_van_white_trans_')) return 58 / 320;
+    return 0;
   }
 
   Widget? _sceneSkyLayer(String fallbackFile) {
@@ -1494,6 +1507,8 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
     Rect stageRect, {
     required Key key,
     required String reference,
+    BoxFit fit = BoxFit.contain,
+    double opacity = 1,
   }) {
     final layout = widget.layoutConfig!;
     final scale = stageRect.width / layout.canvasWidth * slot.scale;
@@ -1506,6 +1521,16 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       'center' => const Offset(-0.5, -0.5),
       _ => const Offset(-0.5, -1),
     };
+    final image = Image.asset(
+      entry.file,
+      key: key,
+      width: width,
+      height: height,
+      fit: fit,
+      alignment: Alignment.bottomCenter,
+      gaplessPlayback: true,
+      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    );
     return Positioned(
       left: left,
       top: top,
@@ -1517,16 +1542,9 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
           child: Align(
             alignment: Alignment.bottomCenter,
             child: ExcludeSemantics(
-              child: Image.asset(
-                entry.file,
-                key: key,
-                width: width,
-                height: height,
-                fit: BoxFit.contain,
-                alignment: Alignment.bottomCenter,
-                gaplessPlayback: true,
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
-              ),
+              child: opacity >= 1
+                  ? image
+                  : Opacity(opacity: opacity, child: image),
             ),
           ),
         ),
@@ -1551,7 +1569,8 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       );
       if (frames.isEmpty) continue;
       final fps = layout.clips[clipId]?.fps ?? 0;
-      final shouldAnimate = clipId == 'glass_door' ? widget.doorOpen : true;
+      final isDoor = clipId == 'glass_door';
+      final shouldAnimate = isDoor ? widget.doorOpen : true;
       final frameIndex = !shouldAnimate || reducedMotion || fps <= 0
           ? 0
           : (_elapsedMs * fps ~/ 1000) % frames.length;
@@ -1567,6 +1586,8 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
           rect,
           key: key,
           reference: 'clip:' + clipId,
+          fit: isDoor ? BoxFit.fill : BoxFit.contain,
+          opacity: isDoor && !widget.doorOpen ? 0 : 1,
         ),
       );
     }

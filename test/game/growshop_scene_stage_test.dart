@@ -787,13 +787,13 @@ void main() {
         layout
             .slotById('shop_glass_door')!
             .maxSpriteWidthFor('clip:glass_door'),
-        175,
+        303,
       );
       expect(
         layout
             .slotById('shop_glass_door')!
             .maxSpriteHeightFor('clip:glass_door'),
-        400,
+        480,
       );
       expect(layout.slotById('shop_glass_door')!.x, 1662);
       expect(layout.slotById('shop_glass_door')!.y, 856);

@@ -397,6 +397,44 @@ class _HumanoidPainter extends CustomPainter {
     canvas.restore();
   }
 
+  Color _primitiveColor(GlbCharacterPrimitive primitive) {
+    final materialName = primitive.materialName?.toLowerCase() ?? '';
+    if (materialName.startsWith('face_ink') ||
+        materialName.startsWith('ink_')) {
+      return _outline;
+    }
+    if (materialName.startsWith('skin')) {
+      return Color(appearance.skinTone);
+    }
+    if (materialName.startsWith('trim_')) {
+      return switch (primitive.wardrobeSlot) {
+        'shoes' => const Color(0xFFF3EFE6),
+        'top' => Color.lerp(
+          Color(appearance.topColor),
+          const Color(0xFFF6F2E9),
+          0.72,
+        )!,
+        'bottom' => Color.lerp(
+          Color(appearance.bottomColor),
+          const Color(0xFF1F2326),
+          0.32,
+        )!,
+        'hair' => Color(appearance.accentColor),
+        _ => const Color(0xFFE7DFCF),
+      };
+    }
+    return switch (primitive.wardrobeSlot) {
+      'hair' => Color(appearance.hairColor),
+      'top' => Color(appearance.topColor),
+      'bottom' => Color(appearance.bottomColor),
+      'shoes' => Color(appearance.shoeColor),
+      'accessory' ||
+      'chestBadge' ||
+      'shirtPrint' => Color(appearance.accentColor),
+      _ => Color(appearance.skinTone),
+    };
+  }
+
   bool _paintModel(Canvas canvas, Size size, GlbCharacterModel loadedModel) {
     final selected = resolveWardrobeSelection(appearance.selectedItemIds);
     final primitives = loadedModel.primitives
@@ -420,33 +458,44 @@ class _HumanoidPainter extends CustomPainter {
 
     final projectedByPrimitive = <GlbCharacterPrimitive, List<GlbPosition>>{};
     final rotatedByPrimitive = <GlbCharacterPrimitive, List<GlbPosition>>{};
-    final depthByPrimitive = <GlbCharacterPrimitive, double>{};
     final projectedAll = <GlbPosition>[];
     final cosine = math.cos(yaw * math.pi / 180);
     final sine = math.sin(yaw * math.pi / 180);
+    final feminine = appearance.bodyType == CharacterBodyType.female;
     const cameraDistance = 4.0;
     const focalLength = 360.0;
-    const cameraTargetY = 1.0;
+    const cameraTargetY = 0.96;
     for (final primitive in primitives) {
       final posed = loadedModel.posePositions(primitive, action, phase);
       final projected = <GlbPosition>[];
       final rotated = <GlbPosition>[];
-      var depthTotal = 0.0;
-      for (final position in posed) {
-        final rotatedX = position.x * cosine + position.z * sine;
-        final rotatedZ = -position.x * sine + position.z * cosine;
+      final shapeBody =
+          feminine &&
+          (primitive.wardrobeSlot == 'top' ||
+              primitive.wardrobeSlot == 'bottom');
+      for (final raw in posed) {
+        var px = raw.x;
+        final py = raw.y;
+        final pz = raw.z;
+        if (shapeBody) {
+          // Subtle feminine shoulder/waist taper while keeping limb joints aligned.
+          if (py > 1.24 && px.abs() < 0.24) {
+            px *= 0.90;
+          } else if (py >= 0.98 && py <= 1.24) {
+            px *= 0.87;
+          }
+        }
+        final rotatedX = px * cosine + pz * sine;
+        final rotatedZ = -px * sine + pz * cosine;
         final depth = (cameraDistance - rotatedZ).clamp(0.5, 20.0).toDouble();
         final screenX = 50 + rotatedX * focalLength / depth;
-        final screenY =
-            110 - (position.y - cameraTargetY) * focalLength / depth;
-        rotated.add(GlbPosition(rotatedX, position.y, rotatedZ));
+        final screenY = 110 - (py - cameraTargetY) * focalLength / depth;
+        rotated.add(GlbPosition(rotatedX, py, rotatedZ));
         projected.add(GlbPosition(screenX, screenY, depth));
         projectedAll.add(GlbPosition(screenX, screenY, depth));
-        depthTotal += depth;
       }
       projectedByPrimitive[primitive] = projected;
       rotatedByPrimitive[primitive] = rotated;
-      depthByPrimitive[primitive] = depthTotal / projected.length;
     }
     if (projectedAll.isEmpty) return false;
     final minX = projectedAll
@@ -463,7 +512,7 @@ class _HumanoidPainter extends CustomPainter {
         .reduce((a, b) => a > b ? a : b);
     final rangeX = (maxX - minX).clamp(0.0001, double.infinity).toDouble();
     final rangeY = (maxY - minY).clamp(0.0001, double.infinity).toDouble();
-    final fitScale = math.min(64 / rangeX, 192 / rangeY).toDouble();
+    final fitScale = math.min(72 / rangeX, 192 / rangeY).toDouble();
     final offsetX = 50 - (minX + maxX) * 0.5 * fitScale;
     final offsetY = characterGroundOffsetY(maxY: maxY, fitScale: fitScale);
     final scale = math.min(size.width / 100, size.height / 220).toDouble();
@@ -479,9 +528,10 @@ class _HumanoidPainter extends CustomPainter {
       Paint()..color = const Color(0x33000000),
     );
 
-    final drawOrder = [...primitives]
-      ..sort((a, b) => depthByPrimitive[b]!.compareTo(depthByPrimitive[a]!));
-    for (final primitive in drawOrder) {
+    final allTriangles = <_ProjectedTriangle>[];
+    final inkHalfWidth = (0.78 * fitScale).clamp(0.45, 1.05).toDouble();
+
+    for (final primitive in primitives) {
       final projected = projectedByPrimitive[primitive]!;
       final rotated = rotatedByPrimitive[primitive]!;
       final points = <Offset>[
@@ -489,72 +539,95 @@ class _HumanoidPainter extends CustomPainter {
           Offset(point.x * fitScale + offsetX, point.y * fitScale + offsetY),
       ];
       final materialName = primitive.materialName?.toLowerCase() ?? '';
-      final isInk =
-          materialName.startsWith('face_ink') ||
-          materialName.startsWith('ink_');
-      final color = isInk
-          ? _outline
-          : switch (primitive.wardrobeSlot) {
-              'hair' => Color(appearance.hairColor),
-              'top' => Color(appearance.topColor),
-              'bottom' => Color(appearance.bottomColor),
-              'shoes' => Color(appearance.shoeColor),
-              'accessory' ||
-              'chestBadge' ||
-              'shirtPrint' => Color(appearance.accentColor),
-              _ => Color(appearance.skinTone),
-            };
-      final litColor = isInk ? color : Color.lerp(color, Colors.white, 0.12)!;
+      final isFaceInk = materialName.startsWith('face_ink');
+      final isInk = isFaceInk || materialName.startsWith('ink_');
+      final color = _primitiveColor(primitive);
+      final litColor = isInk ? color : Color.lerp(color, Colors.white, 0.10)!;
       final shadeColor = isInk ? color : Color.lerp(color, Colors.black, 0.22)!;
+      // Pull eyes, eyebrows, and glasses slightly forward to prevent Z-fighting.
+      final depthBias = isFaceInk || primitive.name.contains('glasses')
+          ? -0.025
+          : 0.0;
       final indices = primitive.indices;
-      double triangleDepth(int start) =>
-          projected[indices[start]].z +
-          projected[indices[start + 1]].z +
-          projected[indices[start + 2]].z;
-      // Far triangles first, so hidden faces cannot overwrite visible shades.
-      final triangles = <int>[
-        for (var start = 0; start + 2 < indices.length; start += 3) start,
-      ]..sort((a, b) => triangleDepth(b).compareTo(triangleDepth(a)));
-      // Unshared vertices keep each face flat: one of exactly two tones.
-      final facePoints = <Offset>[];
-      final faceColors = <Color>[];
-      for (final start in triangles) {
-        final a = indices[start];
-        final b = indices[start + 1];
-        final c = indices[start + 2];
+      final triCount = indices.length ~/ 3;
+      final frontFacing = List<bool>.filled(triCount, false);
+
+      for (var tri = 0; tri < triCount; tri++) {
+        final base = tri * 3;
+        final a = indices[base];
+        final b = indices[base + 1];
+        final c = indices[base + 2];
+        final pa = points[a];
+        final pb = points[b];
+        final pc = points[c];
+        // In screen coordinates (+X right, +Y down), outward CCW glTF faces have
+        // negative 2D signed area.
+        final cross2d =
+            (pb.dx - pa.dx) * (pc.dy - pa.dy) -
+            (pb.dy - pa.dy) * (pc.dx - pa.dx);
+        final isFront = cross2d < 0;
+        frontFacing[tri] = isFront;
+        if (!isFront) continue;
+        final avgDepth =
+            (projected[a].z + projected[b].z + projected[c].z) / 3 + depthBias;
         final faceColor = isCelLit(rotated[a], rotated[b], rotated[c])
             ? litColor
             : shadeColor;
-        facePoints.addAll([points[a], points[b], points[c]]);
-        faceColors.addAll([faceColor, faceColor, faceColor]);
+        allTriangles.add(_ProjectedTriangle(pa, pb, pc, avgDepth, faceColor));
       }
-      final vertices = ui.Vertices(
-        ui.VertexMode.triangles,
-        facePoints,
-        colors: faceColors,
-      );
-      canvas.drawVertices(vertices, ui.BlendMode.srcOver, Paint());
-      final outline = Path();
-      for (
-        var index = 0;
-        index + 1 < primitive.outlineIndices.length;
-        index += 2
-      ) {
-        final a = points[primitive.outlineIndices[index]];
-        final b = points[primitive.outlineIndices[index + 1]];
-        outline
-          ..moveTo(a.dx, a.dy)
-          ..lineTo(b.dx, b.dy);
+
+      // Emit depth-sorted outer ink ribbons on true front/back silhouette edges.
+      // Placing the ribbon slightly behind the surface (+0.015 depth) prevents
+      // back-side hair/body outlines from ever X-raying through the face.
+      if (!isFaceInk && primitive.edgeAdjacency.isNotEmpty) {
+        for (final edge in primitive.edgeAdjacency) {
+          if (edge.triB < 0 || edge.triA >= triCount || edge.triB >= triCount) {
+            continue;
+          }
+          if (frontFacing[edge.triA] == frontFacing[edge.triB]) continue;
+          final pA = points[edge.vA];
+          final pB = points[edge.vB];
+          final dx = pB.dx - pA.dx;
+          final dy = pB.dy - pA.dy;
+          final len = math.sqrt(dx * dx + dy * dy);
+          if (len < 0.25) continue;
+          final nx = -dy / len * inkHalfWidth;
+          final ny = dx / len * inkHalfWidth;
+          final q0 = Offset(pA.dx + nx, pA.dy + ny);
+          final q1 = Offset(pA.dx - nx, pA.dy - ny);
+          final q2 = Offset(pB.dx - nx, pB.dy - ny);
+          final q3 = Offset(pB.dx + nx, pB.dy + ny);
+          final edgeDepth =
+              (projected[edge.vA].z + projected[edge.vB].z) * 0.5 + 0.015;
+          allTriangles
+            ..add(_ProjectedTriangle(q0, q1, q2, edgeDepth, _outline))
+            ..add(_ProjectedTriangle(q0, q2, q3, edgeDepth, _outline));
+        }
       }
-      canvas.drawPath(
-        outline,
-        Paint()
-          ..color = _outline
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = (1.35 * fitScale).clamp(0.65, 1.8).toDouble()
-          ..strokeJoin = StrokeJoin.round,
+    }
+
+    // Global painter's sort prevents body/clothing clipping across meshes.
+    allTriangles.sort((a, b) => b.depth.compareTo(a.depth));
+    if (allTriangles.isNotEmpty) {
+      final facePoints = <Offset>[];
+      final faceColors = <Color>[];
+      for (final tri in allTriangles) {
+        facePoints
+          ..add(tri.a)
+          ..add(tri.b)
+          ..add(tri.c);
+        faceColors
+          ..add(tri.color)
+          ..add(tri.color)
+          ..add(tri.color);
+      }
+      canvas.drawVertices(
+        ui.Vertices(ui.VertexMode.triangles, facePoints, colors: faceColors),
+        ui.BlendMode.srcOver,
+        Paint(),
       );
     }
+
     _paintSelectedBadge(canvas);
     canvas.restore();
     return true;
@@ -784,4 +857,14 @@ class _HumanoidPainter extends CustomPainter {
       old.yaw != yaw ||
       old.phase != phase ||
       old.model != model;
+}
+
+class _ProjectedTriangle {
+  const _ProjectedTriangle(this.a, this.b, this.c, this.depth, this.color);
+
+  final Offset a;
+  final Offset b;
+  final Offset c;
+  final double depth;
+  final Color color;
 }
