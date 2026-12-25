@@ -162,10 +162,7 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
     return placements;
   }
 
-  Widget _fullLayoutLayer(
-    AssetManifestEntry? entry, {
-    required Key key,
-  }) {
+  Widget _fullLayoutLayer(AssetManifestEntry? entry, {required Key key}) {
     if (entry == null) return const SizedBox.shrink();
     return Positioned.fill(
       child: ExcludeSemantics(
@@ -284,25 +281,15 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
           ? rawFrame.clamp(0, frames.length - 1).toInt()
           : rawFrame % frames.length;
       dynamicLayers.add(
-        _placeLayoutEntry(
-          placement,
-          frames[frameIndex],
-          stageRect,
-        ),
+        _placeLayoutEntry(placement, frames[frameIndex], stageRect),
       );
     }
 
     return Stack(
       fit: StackFit.expand,
       children: [
-        _fullLayoutLayer(
-          showroom,
-          key: const Key('s02-l0-showroom'),
-        ),
-        _fullLayoutLayer(
-          cleanplate,
-          key: const Key('s02-l1-cleanplate'),
-        ),
+        _fullLayoutLayer(showroom, key: const Key('s02-l0-showroom')),
+        _fullLayoutLayer(cleanplate, key: const Key('s02-l1-cleanplate')),
         ...dynamicLayers,
         if (counterCloseup != null && widget.enableCounterHotspot)
           _hotspot(
@@ -634,7 +621,8 @@ class SeedshopSceneForeground extends StatelessWidget {
   ) {
     final cropRect = Rect.fromLTWH(
       stageRect.left + crop.rect.x / layoutConfig.canvasWidth * stageRect.width,
-      stageRect.top + crop.rect.y / layoutConfig.canvasHeight * stageRect.height,
+      stageRect.top +
+          crop.rect.y / layoutConfig.canvasHeight * stageRect.height,
       crop.rect.width / layoutConfig.canvasWidth * stageRect.width,
       crop.rect.height / layoutConfig.canvasHeight * stageRect.height,
     );
@@ -701,17 +689,22 @@ class SeedshopSceneForeground extends StatelessWidget {
         'cleanplate',
         registry,
       );
-      const cropIds = <String>{
-        'mother_table_front',
-        'cloning_workbench_front',
+      const alwaysCropIds = <String>{
         'airlock_door_frame_left',
         'airlock_door_frame_right',
       };
+      const tableCropIds = <String>{
+        'mother_table_front',
+        'cloning_workbench_front',
+      };
       final crops = <Widget>[];
       final footY = playerY;
-      if (footY != null && footY < 0.90 && cleanplate != null) {
+      final showTableOcclusion = footY != null && footY < 0.90;
+      if (cleanplate != null) {
         for (final crop in layoutConfig.foregroundOcclusionCrops) {
-          if (!cropIds.contains(crop.id)) continue;
+          final isAlways = alwaysCropIds.contains(crop.id);
+          final isTable = tableCropIds.contains(crop.id);
+          if (!isAlways && !(isTable && showTableOcclusion)) continue;
           final layer = _cropLayer(crop, cleanplate, stageRect);
           if (layer != null) crops.add(layer);
         }
@@ -719,10 +712,7 @@ class SeedshopSceneForeground extends StatelessWidget {
 
       final fxLayers = <Widget>[];
       if (vegLightsOn) {
-        if (_fxPreset(
-              'veg_led_full_on',
-              const Key('s02-l4-veg-led'),
-            )
+        if (_fxPreset('veg_led_full_on', const Key('s02-l4-veg-led'))
             case final Widget layer) {
           fxLayers.add(layer);
         }

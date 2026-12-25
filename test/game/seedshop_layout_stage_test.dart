@@ -89,10 +89,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('s02-hotspot-toggle-view')));
       await tester.pump();
-      expect(
-        find.byKey(const Key('s02-l0-counter-closeup')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const Key('s02-l0-counter-closeup')), findsOneWidget);
       await tester.tap(find.byKey(const Key('s02-hotspot-toggle-view')));
       await tester.pump();
       expect(find.byKey(const Key('s02-l0-showroom')), findsOneWidget);
@@ -123,10 +120,7 @@ void main() {
       await tester.pump();
 
       expect(find.byKey(const Key('s02-l4-veg-led')), findsOneWidget);
-      expect(
-        find.byKey(const Key('s02-l4-propagation-shelf')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const Key('s02-l4-propagation-shelf')), findsOneWidget);
       expect(find.byKey(const Key('s02-l4-window-spill')), findsOneWidget);
       for (final cropId in const [
         'mother_table_front',
@@ -134,10 +128,7 @@ void main() {
         'airlock_door_frame_left',
         'airlock_door_frame_right',
       ]) {
-        expect(
-          find.byKey(Key('s02-l3-occlusion-$cropId')),
-          findsOneWidget,
-        );
+        expect(find.byKey(Key('s02-l3-occlusion-$cropId')), findsOneWidget);
       }
       expect(tester.takeException(), isNull);
     });
@@ -171,6 +162,14 @@ void main() {
       expect(
         find.byKey(const Key('s02-l3-occlusion-cloning_workbench_front')),
         findsNothing,
+      );
+      expect(
+        find.byKey(const Key('s02-l3-occlusion-airlock_door_frame_left')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const Key('s02-l3-occlusion-airlock_door_frame_right')),
+        findsOneWidget,
       );
     });
 
