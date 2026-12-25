@@ -103,3 +103,49 @@ Das ist kein Produktionsauftrag und keine Aussage, dass die bestehenden Kandidat
 | Runtime-Promotion | 0 |
 
 **Ergebnis:** Es wird keine externe Lösung getestet, solange nicht vorab alle KO-Kriterien nachgewiesen sind. Eine erneute Anbietersuche ist erst sinnvoll, wenn ein Kandidat die fehlenden Nachweise bereits in seinen offiziellen Lizenz-/Technikunterlagen mitbringt.
+
+
+## 7. Korrektur: Quellen-Shortlist für tatsächliche Beschaffung (25.12.2026)
+
+Die frühere Regel aus Abschnitt 1, einen Anbieter wegen eines nicht belegten automatisierten Downloadwegs pauschal auszuschließen, ist für die aktuelle Beschaffungsaufgabe zu streng. Ein manueller Originaldownload ist ausdrücklich zulässig, sofern die konkrete Datei, Lizenz, Abrufquelle und Prüfsumme reproduzierbar dokumentiert werden. Die frühere 10/10-Automationshürde gilt daher **nicht** als generelles Downloadverbot. Sie bleibt nur für einen dauerhaft automatisierten Runner relevant.
+
+### Neue Rechercheergebnisse
+
+| Quelle | Lizenz / Abruf | Relevante Bedarfsfamilien | Vorläufige Entscheidung |
+|---|---|---|---|
+| BVKER – Footsteps Foley Library | Anbieter nennt CC0; 700+ WAV-Dateien; Pack enthält Aufnahmen, One-shots und Ambiences. | Footsteps, Wald-/Naturaufnahmen, Wasser, Türen, Knocks, Foley, Scheren, Klicks. | **Priorität 1 für Natur-/Foley-Beschaffung.** Originalarchiv herunterladen, enthaltene Lizenzdatei sichern, Inhalt katalogisieren und nur cue-passende Dateien auswählen. |
+| Kaino – SFX Library | Anbieter nennt CC0 1.0, kommerzielle Nutzung und WAV-Download; 1.397 Sounds in 21 Kategorien. | Ambience, Footsteps, Creatures, Household/Office, Impacts, Nature/Weather, Interface, Vehicles/Machines, Horror. | **Priorität 2 für gezielte Lückenrecherche.** Metadaten/Tags sind Vorauswahl; die konkrete Klangfarbe muss angehört werden. Nicht automatisch als natürliche Foley-Aufnahme einstufen. |
+| Vinish.dev – Free Sound Effects | Anbieter nennt CC BY 4.0, kommerzielle Nutzung, Bearbeitung, WAV 48 kHz/16-bit und Download ohne Login; eine Bibliotheks-Attribution ist vorgeschrieben. Die Sounds werden laut Anbieter synthetisch per Code erzeugt. | UI, Notifications, Digital, Vehicle, Ambient Loops, Creatures, Water, Weather, Machine-Hums. | **Gezielt für elektronische/UI- und künstliche Medien-Cues prüfen.** Für realistische Foley- und Naturaufnahmen nicht pauschal verwenden. Attribution bei jeder Übernahme mitführen. |
+| Freesound – bereits dokumentierte CC0-Treffer | Lizenz pro Einzelaufnahme; Originaldownload laut bisheriger Recherche mit Login/API-Zugang. | Holz-/Beton-/Laminat-/Kies-Footsteps, Zipper, Saatpflanzen, Wasser auf Erde, Schalter, UI. | **Weiterhin konkrete Einzeldatei-Kandidaten.** Zugang und Lizenz direkt vor Abruf pro Sound prüfen; keine Preview als Original übernehmen. |
+
+### Konkrete Vorauswahl nach Cue-Familie
+
+| Cue-Familie | Erste zu prüfende Quelle | Einschränkung |
+|---|---|---|
+| Holz-/Beton-/Laminat-/Kies-Footsteps | BVKER und die dokumentierten Freesound-CC0-Treffer | Oberfläche und Gangart müssen stimmen; keine Laufaufnahme als Gehschritt ausgeben. |
+| Tür-/Zipper-/Papier-/Stoff-/Glas-Foley | BVKER; vorhandene 180 WAVs als zweiter Screening-Pool | Aktion und Material einzeln hören; ähnlich benannte Sounds sind kein Match. |
+| Wasser-/Tropfen-/Gießgeräusche | BVKER und dokumentierte Freesound-Treffer | Wasser auf Erde von Pool-/Pfützensplash unterscheiden. |
+| Stadt-/Wohnraum-/Natur-Ambience | BVKER; Kaino als zusätzliche CC0-Suche | Perspektive, Loop-Naht und natürliche Klangfarbe prüfen. |
+| Tiere / Kreaturen | BVKER und Kaino | Künstliche Creature-Sounds nicht als reale Tieraufnahme deklarieren. |
+| Fahrzeuge / Geräte / Lüfter | Kaino und Vinish als Kandidaten; zusätzlich passende echte Foley-/Field-Recordings suchen | Synthese-Hums sind kein Ersatz für glaubwürdige Motor-/Lüfteraufnahmen. |
+| UI / Notifications / Digital / Warnungen | Vorhandener Kenney-Bestand zuerst; danach Kaino und Vinish | Vorhandene QA-Dateien und Kandidaten zuerst deduplizieren. |
+| Jumpscares / TV-/Unterwasser-Medien | Kaino/Vinish nur nach konkreter Cue-Prüfung | Musik-/Medienrechte und Klangcharakter separat bewerten. |
+
+### Arbeitsstatus und Import-Gate
+
+- Diese Recherche ist eine **Shortlist**, noch kein Download- oder Hörnachweis.
+- Die 180 WAV-Originale bleiben unverändert im Repository. Die pauschal erzeugten 180 OGG-Kopien wurden entfernt; es gibt keine erneute Massenkonvertierung.
+- Nächster konkreter Schritt ist das Screening der 180 Originaldateien nach Dateiname/Kategorie und anschließendem Anhören der plausiblen Kandidaten. Parallel werden BVKER/Kaino/Vinish nach konkreten Cue-Lücken durchsucht.
+- Nur tatsächlich passende Dateien werden heruntergeladen bzw. aus dem Archiv ausgewählt. Unpassende Kandidaten bleiben außerhalb des kuratierten Bestands.
+- Vor jeder Übernahme werden Originaldatei, Urheber, exakte URL, Lizenztext/-version, Abrufdatum, Originalformat/-dauer/-größe und SHA-256 dokumentiert. Erst danach erfolgt die gezielte QA-Konvertierung.
+- Keine Runtime-Promotion ohne separates Sounddesign-/Integrations-Gate.
+
+### Live-Quellen
+
+- BVKER Footsteps Foley Library: https://bvker.com/foley-sound-effects/
+- Kaino CC0 SFX Library: https://kaino.dev/library/sfx
+- Kaino CC0 1.0 Legal Code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+- Vinish.dev SFX Library: https://vinish.dev/free-sound-effects
+- Vinish.dev Footsteps: https://vinish.dev/free-sound-effects/runs-stairs-and-ladders
+- Vinish.dev Ambient Places: https://vinish.dev/free-sound-effects/ambient-places
+
