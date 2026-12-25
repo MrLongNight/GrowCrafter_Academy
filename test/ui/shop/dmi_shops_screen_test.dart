@@ -378,15 +378,12 @@ void main() {
     final walker = tester.widget<WalkerCharacter>(
       find.byKey(const Key('seedshop-walker')),
     );
-    expect(
-      walker.walkablePolygon,
-      const <Offset>[
-        Offset(0.08, 0.84),
-        Offset(0.92, 0.84),
-        Offset(0.98, 0.98),
-        Offset(0.02, 0.98),
-      ],
-    );
+    expect(walker.walkablePolygon, const <Offset>[
+      Offset(0.08, 0.84),
+      Offset(0.92, 0.84),
+      Offset(0.98, 0.98),
+      Offset(0.02, 0.98),
+    ]);
     expect(walker.initialPosition, const Offset(0.50, 0.92));
     expect(walker.foregroundBuilder, isNotNull);
 
@@ -408,9 +405,14 @@ void main() {
     expect(offersSheet.minChildSize, 0.14);
     expect(offersSheet.maxChildSize, 0.84);
 
+    // Expand the compact offers sheet so offer cards are within the viewport.
+    offersSheet.controller!.jumpTo(0.82);
+    await tester.pumpAndSettle();
+
     // Offer cards expose catalogue-backed breeder and pack details.
     final seedCard = find.byKey(const Key('seedshop-item-seed_t1_01'));
     await tester.ensureVisible(seedCard);
+    await tester.pumpAndSettle();
     await tester.tap(seedCard);
     await tester.pumpAndSettle();
     expect(find.text('Produkt-ID: seed_t1_01'), findsOneWidget);
