@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +13,7 @@ import 'package:growcrafter_academy/core/economy/seedshop_strain_mapping.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
+import 'package:growcrafter_academy/game/scene_layout_config.dart';
 import 'package:growcrafter_academy/game/seedshop_scene_stage.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
@@ -51,6 +53,14 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
   final DraggableScrollableController _offersSheetController =
       DraggableScrollableController();
 
+  late final int _variationSeed;
+
+  @override
+  void initState() {
+    super.initState();
+    _variationSeed = math.Random().nextInt(0x7fffffff);
+  }
+
   @override
   void dispose() {
     _offersSheetController.dispose();
@@ -67,10 +77,22 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
     }
   }
 
-  late final Future<({SeedshopService service, AssetRegistry registry})>
+  late final Future<
+    ({
+      SeedshopService service,
+      AssetRegistry registry,
+      SceneLayoutConfig layoutConfig,
+    })
+  >
   _dataFuture = _loadData();
 
-  Future<({SeedshopService service, AssetRegistry registry})>
+  Future<
+    ({
+      SeedshopService service,
+      AssetRegistry registry,
+      SceneLayoutConfig layoutConfig,
+    })
+  >
   _loadData() async {
     final catalogJson = jsonDecode(
       await rootBundle.loadString(
@@ -83,12 +105,16 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
       ),
     ) as Map<String, Object?>;
     final registry = await AssetRegistry.loadFromBundle();
+    final layoutConfig = await SceneLayoutConfig.loadFromBundle(
+      SceneLayoutConfig.seedshopAssetPath,
+    );
     return (
       service: SeedshopService(
         catalog: ProductCatalog.fromJson(catalogJson),
         mapping: SeedshopStrainMapping.fromJson(mappingJson),
       ),
       registry: registry,
+      layoutConfig: layoutConfig,
     );
   }
 
@@ -191,8 +217,9 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                 if (!snapshot.hasData) {
                   return const Center(child: CircularProgressIndicator());
                 }
-                final service = snapshot.data!.service;
-                final registry = snapshot.data!.registry;
+                final data = snapshot.data!;
+                final service = data.service;
+                final registry = data.registry;
                 final seeds = service.catalog.products
                     .where((p) => p.unitType == 'seeds')
                     .toList();
@@ -208,6 +235,21 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                         aspectRatio: 16 / 9,
                         child: WalkerCharacter(
                           key: const Key('seedshop-walker'),
+                          walkablePolygon: const [
+                            Offset(0.08, 0.84),
+                            Offset(0.92, 0.84),
+                            Offset(0.98, 0.98),
+                            Offset(0.02, 0.98),
+                          ],
+                          initialPosition: const Offset(0.50, 0.92),
+                          foregroundBuilder: (playerY) =>
+                              SeedshopSceneForeground(
+                                registry: registry,
+                                layoutConfig: data.layoutConfig,
+                                variationSeed: _variationSeed,
+                                animate: widget.animateScene,
+                                playerY: playerY,
+                              ),
                           characterLabel: l10n.seedshop_seed_shop_s02,
                           onInteraction: (interaction) =>
                               widget.onGameplayInteraction?.call(interaction) ??
@@ -236,6 +278,8 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                           ],
                           child: SeedshopSceneStage(
                             registry: registry,
+                            layoutConfig: data.layoutConfig,
+                            variationSeed: _variationSeed,
                             animate: widget.animateScene,
                             enableCounterHotspot: false,
                             counterViewLabel:
@@ -248,8 +292,8 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                     ),
                     DraggableScrollableSheet(
                       controller: _offersSheetController,
-                      initialChildSize: 0.40,
-                      minChildSize: 0.22,
+                      initialChildSize: 0.20,
+                      minChildSize: 0.14,
                       maxChildSize: 0.84,
                       builder: (context, scrollController) => Material(
                         elevation: 10,

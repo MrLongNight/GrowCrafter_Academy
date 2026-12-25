@@ -8,6 +8,8 @@ import 'package:growcrafter_academy/core/economy/wallet.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/time/clock.dart';
+import 'package:growcrafter_academy/game/seedshop_scene_stage.dart';
+import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/shop/dmi_growshop_screen.dart';
 import 'package:growcrafter_academy/ui/shop/seedshop_screen.dart';
@@ -372,6 +374,39 @@ void main() {
     await pumpAfterAssets(tester, find.byKey(const Key('s02-seedshop-stage')));
 
     expect(find.byKey(const Key('s02-seedshop-stage')), findsOneWidget);
+
+    final walker = tester.widget<WalkerCharacter>(
+      find.byKey(const Key('seedshop-walker')),
+    );
+    expect(
+      walker.walkablePolygon,
+      const <Offset>[
+        Offset(0.08, 0.84),
+        Offset(0.92, 0.84),
+        Offset(0.98, 0.98),
+        Offset(0.02, 0.98),
+      ],
+    );
+    expect(walker.initialPosition, const Offset(0.50, 0.92));
+    expect(walker.foregroundBuilder, isNotNull);
+
+    final stage = tester.widget<SeedshopSceneStage>(
+      find.byType(SeedshopSceneStage),
+    );
+    expect(stage.layoutConfig?.sceneId, 'S02_seedshop');
+    expect(stage.variationSeed, isNotNull);
+    final foreground = walker.foregroundBuilder!(walker.initialPosition.dy);
+    expect(foreground, isA<SeedshopSceneForeground>());
+    final foregroundStage = foreground as SeedshopSceneForeground;
+    expect(foregroundStage.layoutConfig.sceneId, 'S02_seedshop');
+    expect(foregroundStage.variationSeed, stage.variationSeed);
+
+    final offersSheet = tester.widget<DraggableScrollableSheet>(
+      find.byType(DraggableScrollableSheet),
+    );
+    expect(offersSheet.initialChildSize, 0.20);
+    expect(offersSheet.minChildSize, 0.14);
+    expect(offersSheet.maxChildSize, 0.84);
 
     // Offer cards expose catalogue-backed breeder and pack details.
     final seedCard = find.byKey(const Key('seedshop-item-seed_t1_01'));
