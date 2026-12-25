@@ -166,16 +166,16 @@ def _import_quaternius_parts(glb_file):
             delta = target_head - rotated_head
             fix_matrix = Matrix.Translation(delta) @ rot_mat
 
-        # Lower T-pose arms down to a natural relaxed standing rest pose before baking!
+        # Lower T-pose arms down to a relaxed comic standing rest pose before baking.
         bpy.ops.object.select_all(action="DESELECT")
         arm.select_set(True)
         bpy.context.view_layer.objects.active = arm
         bpy.ops.object.mode_set(mode="POSE")
         for bname, angles in (
-            ("UpperArm.L", (math.radians(-76), 0.0, 0.0)),
-            ("UpperArm.R", (math.radians(-76), 0.0, 0.0)),
-            ("LowerArm.L", (0.0, 0.0, math.radians(-10))),
-            ("LowerArm.R", (0.0, 0.0, math.radians(10))),
+            ("UpperArm.L", (math.radians(-82), 0.0, math.radians(4))),
+            ("UpperArm.R", (math.radians(-82), 0.0, math.radians(-4))),
+            ("LowerArm.L", (math.radians(-8), 0.0, math.radians(-6))),
+            ("LowerArm.R", (math.radians(-8), 0.0, math.radians(6))),
         ):
             pb = arm.pose.bones.get(bname)
             if pb:
@@ -400,11 +400,43 @@ def _make_primitive_mesh(parts_fn, name, rig, bone_name, default=False, slot=Non
     return obj
 
 
-def _add_uv_sphere(parts, loc, scale, mat, segs=14, rings=10):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=segs, ring_count=rings, radius=1.0, location=loc)
+def _add_uv_sphere(parts, loc, scale, mat, segs=14, rings=10, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_uv_sphere_add(
+        segments=segs,
+        ring_count=rings,
+        radius=1.0,
+        location=loc,
+        rotation=rot,
+    )
     ob = bpy.context.object
     ob.scale = scale
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+    ob.data.materials.append(mat)
+    parts.append(ob)
+
+
+def _add_torus(
+    parts,
+    loc,
+    major_radius,
+    minor_radius,
+    scale,
+    mat,
+    rot=(0, 0, 0),
+    major_segs=18,
+    minor_segs=10,
+):
+    bpy.ops.mesh.primitive_torus_add(
+        major_segments=major_segs,
+        minor_segments=minor_segs,
+        major_radius=major_radius,
+        minor_radius=minor_radius,
+        location=loc,
+        rotation=rot,
+    )
+    ob = bpy.context.object
+    ob.scale = scale
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
     ob.data.materials.append(mat)
     parts.append(ob)
 
@@ -682,21 +714,97 @@ def main():
         decimate=0.42,
         fb="Head",
     )
-    build_from_source(
-        "hat_beanie",
-        "m_worker",
-        "head",
-        {"Worker_Yellow": ("Wardrobe_hat_beanie", PRIMARY)},
-        decimate=0.65,
-        fb="Head",
+    # Sculpt a cozy ribbed knit beanie with folded cuff instead of a hard hat.
+    def build_beanie():
+        body_mat = get_material("Wardrobe_hat_beanie", PRIMARY)
+        cuff_mat = get_material("Trim_hat_beanie", TRIM)
+        parts = []
+        _add_uv_sphere(
+            parts,
+            (0.0, -0.044, 1.782),
+            (0.114, 0.124, 0.104),
+            body_mat,
+            segs=18,
+            rings=12,
+            rot=(math.radians(10), 0.0, 0.0),
+        )
+        _add_torus(
+            parts,
+            (0.0, -0.050, 1.745),
+            0.106,
+            0.024,
+            (1.02, 1.12, 1.25),
+            cuff_mat,
+            rot=(math.radians(10), 0.0, 0.0),
+            major_segs=18,
+            minor_segs=10,
+        )
+        _add_uv_sphere(
+            parts,
+            (0.0, -0.026, 1.880),
+            (0.028, 0.028, 0.018),
+            body_mat,
+            segs=12,
+            rings=8,
+        )
+        return parts
+
+    beanie_item = items_by_id["hat_beanie"]
+    exported.append(
+        _make_primitive_mesh(
+            build_beanie,
+            beanie_item["meshName"],
+            rig,
+            "Head",
+            default=bool(beanie_item.get("default", False)),
+            slot=beanie_item["slot"],
+            item_id="hat_beanie",
+        )
     )
-    build_from_source(
-        "hat_cap",
-        "m_farmer",
-        "head",
-        {"Beige": ("Wardrobe_hat_cap", PRIMARY), "Red": ("Trim_hat_cap", TRIM)},
-        decimate=0.70,
-        fb="Head",
+
+    # Sculpt a sleek comic baseball cap with curved front visor.
+    def build_cap():
+        crown_mat = get_material("Wardrobe_hat_cap", PRIMARY)
+        visor_mat = get_material("Trim_hat_cap", TRIM)
+        parts = []
+        _add_uv_sphere(
+            parts,
+            (0.0, -0.048, 1.766),
+            (0.110, 0.120, 0.090),
+            crown_mat,
+            segs=18,
+            rings=12,
+        )
+        _add_uv_sphere(
+            parts,
+            (0.0, -0.148, 1.744),
+            (0.096, 0.072, 0.014),
+            visor_mat,
+            segs=16,
+            rings=8,
+            rot=(math.radians(-10), 0.0, 0.0),
+        )
+        _add_uv_sphere(
+            parts,
+            (0.0, -0.048, 1.856),
+            (0.016, 0.016, 0.010),
+            visor_mat,
+            segs=10,
+            rings=6,
+        )
+        return parts
+
+    cap_item = items_by_id["hat_cap"]
+    exported.append(
+        _make_primitive_mesh(
+            build_cap,
+            cap_item["meshName"],
+            rig,
+            "Head",
+            default=bool(cap_item.get("default", False)),
+            slot=cap_item["slot"],
+            item_id="hat_cap",
+        )
     )
 
     # --- TOPS (full Quaternius Body: shirt/jacket/apron + real human arms & hands) ---
@@ -721,7 +829,8 @@ def main():
         {
             "Suit": ("Wardrobe_top_open_jacket", PRIMARY),
             "White": ("Trim_top_open_jacket", TRIM),
-            "Tie": ("Ink_top_open_jacket", INK),
+            # Blend tie polygons into the cream undershirt for a casual comic jacket.
+            "Tie": ("Trim_top_open_jacket", TRIM),
             "Skin": SKIN,
         },
         decimate=0.42,

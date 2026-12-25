@@ -103,4 +103,34 @@ void main() {
     expect(isCelLit(origin, y, z), isFalse);
     expect(isCelLit(origin, z, y), isTrue);
   });
+
+  test('welds coincident vertices for smooth Ligne-Claire cel shading', () {
+    const positions = [
+      GlbPosition(0, 0, 0),
+      GlbPosition(1, 0, 0),
+      GlbPosition(0, 0, 0.00001),
+      GlbPosition(0, 1, 0),
+    ];
+
+    final (weldedIds, weldedCount) = GlbCharacterModel.weldVerticesForTesting(
+      positions,
+    );
+
+    expect(weldedIds, hasLength(4));
+    expect(weldedCount, 3);
+    expect(weldedIds[0], weldedIds[2]);
+    expect(weldedIds[0], isNot(weldedIds[1]));
+  });
+
+  test(
+    'shows comic face overlay from front through profile and hides behind',
+    () {
+      expect(isComicFaceVisible(0), isTrue);
+      expect(isComicFaceVisible(35), isTrue);
+      expect(isComicFaceVisible(90), isTrue);
+      expect(isComicFaceVisible(-90), isTrue);
+      expect(isComicFaceVisible(150), isFalse);
+      expect(isComicFaceVisible(180), isFalse);
+    },
+  );
 }

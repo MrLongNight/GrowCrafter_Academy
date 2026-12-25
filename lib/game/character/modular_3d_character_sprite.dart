@@ -77,6 +77,11 @@ double characterGroundOffsetY({
   required double fitScale,
 }) => 207 - maxY * fitScale;
 
+/// Whether the 2D comic face overlay is visible for [yawDegrees].
+@visibleForTesting
+bool isComicFaceVisible(double yawDegrees) =>
+    math.cos(yawDegrees * math.pi / 180) > -0.15;
+
 /// Paints the modular humanoid with a projected comic-book 3D silhouette.
 ///
 /// The painter deliberately has a deterministic vector fallback so scenes and
@@ -156,7 +161,8 @@ class _HumanoidPainter extends CustomPainter {
   final double phase;
   final GlbCharacterModel? model;
 
-  static const _outline = Color(0xFF2C221E);
+  static const _outline = Color(0xFF2B211D);
+  static const _seamInk = Color(0xFF3D2F29);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -344,10 +350,65 @@ class _HumanoidPainter extends CustomPainter {
       }
     }
     final facing = math.sin(yaw * math.pi / 180).clamp(-1.0, 1.0).toDouble();
-    final eyeX = 47.0 + facing * 5;
-    final eye = Paint()..color = _outline;
-    canvas.drawCircle(Offset(eyeX, 39), 1.8, eye);
-    canvas.drawCircle(Offset(eyeX + 9, 39), 1.8, eye);
+    final eyeX = 45.5 + facing * 4.5;
+    final blushPaint = Paint()
+      ..color = Color.lerp(
+        Color(appearance.skinTone),
+        const Color(0xFFE07062),
+        0.24,
+      )!;
+    canvas
+      ..drawOval(
+        Rect.fromCenter(center: Offset(eyeX - 1, 45), width: 6, height: 3),
+        blushPaint,
+      )
+      ..drawOval(
+        Rect.fromCenter(center: Offset(eyeX + 12, 45), width: 6, height: 3),
+        blushPaint,
+      );
+    final browPaint = Paint()
+      ..color = Color.lerp(Color(appearance.hairColor), _outline, 0.5)!
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round;
+    final lidPaint = Paint()
+      ..color = _outline
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..strokeCap = StrokeCap.round;
+    for (final cx in [eyeX, eyeX + 11]) {
+      canvas
+        ..drawOval(
+          Rect.fromCenter(center: Offset(cx, 38.5), width: 5.2, height: 5.6),
+          Paint()..color = const Color(0xFFFFFDF9),
+        )
+        ..drawCircle(
+          Offset(cx + facing * 0.6, 38.5),
+          1.8,
+          Paint()..color = _outline,
+        )
+        ..drawCircle(
+          Offset(cx + facing * 0.6 - 0.6, 37.8),
+          0.65,
+          Paint()..color = Colors.white,
+        )
+        ..drawArc(
+          Rect.fromCenter(center: Offset(cx, 38.5), width: 5.6, height: 5.8),
+          math.pi * 1.1,
+          math.pi * 0.8,
+          false,
+          lidPaint,
+        )
+        ..drawLine(Offset(cx - 2.6, 33.4), Offset(cx + 2.6, 33), browPaint);
+    }
+    final nosePath = Path()
+      ..moveTo(eyeX + 5.6, 40.5)
+      ..quadraticBezierTo(eyeX + 6.4, 43.4, eyeX + 5, 44.2);
+    canvas.drawPath(nosePath, lidPaint);
+    final smilePath = Path()
+      ..moveTo(eyeX + 1.8, 48.2)
+      ..quadraticBezierTo(eyeX + 5.5, 51.2, eyeX + 9.2, 48.2);
+    canvas.drawPath(smilePath, lidPaint);
 
     if (hairStyle == 'hat_cap') {
       _shape(
@@ -362,25 +423,29 @@ class _HumanoidPainter extends CustomPainter {
       );
     }
     if (selection['accessory'] == 'acc_glasses') {
+      final lensPaint = Paint()..color = const Color(0x45CFE8F7);
       final glasses = Paint()
         ..color = _outline
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 2;
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          const Rect.fromLTWH(34, 34, 13, 9),
-          const Radius.circular(3),
-        ),
-        glasses,
+        ..strokeWidth = 1.8;
+      final leftLens = RRect.fromRectAndRadius(
+        Rect.fromCenter(center: Offset(eyeX, 38.5), width: 9.6, height: 8.2),
+        const Radius.circular(3),
       );
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          const Rect.fromLTWH(53, 34, 13, 9),
-          const Radius.circular(3),
+      final rightLens = RRect.fromRectAndRadius(
+        Rect.fromCenter(
+          center: Offset(eyeX + 11, 38.5),
+          width: 9.6,
+          height: 8.2,
         ),
-        glasses,
+        const Radius.circular(3),
       );
-      canvas.drawLine(const Offset(47, 38), const Offset(53, 38), glasses);
+      canvas
+        ..drawRRect(leftLens, lensPaint)
+        ..drawRRect(rightLens, lensPaint)
+        ..drawRRect(leftLens, glasses)
+        ..drawRRect(rightLens, glasses)
+        ..drawLine(Offset(eyeX + 4.8, 38), Offset(eyeX + 6.2, 38), glasses);
     }
     if (selection['shirtPrint'] == 'print_leaf') {
       final printPaint = Paint()..color = Color(appearance.accentColor);
@@ -399,28 +464,33 @@ class _HumanoidPainter extends CustomPainter {
 
   Color _primitiveColor(GlbCharacterPrimitive primitive) {
     final materialName = primitive.materialName?.toLowerCase() ?? '';
-    if (materialName.startsWith('face_ink') ||
-        materialName.startsWith('ink_')) {
+    // Keep the open jacket casual over a cream undershirt instead of a formal tie.
+    final treatAsTrim =
+        materialName.startsWith('trim_') ||
+        materialName == 'ink_top_open_jacket';
+    if (!treatAsTrim &&
+        (materialName.startsWith('face_ink') ||
+            materialName.startsWith('ink_'))) {
       return _outline;
     }
     if (materialName.startsWith('skin')) {
       return Color(appearance.skinTone);
     }
-    if (materialName.startsWith('trim_')) {
+    if (treatAsTrim) {
       return switch (primitive.wardrobeSlot) {
-        'shoes' => const Color(0xFFF3EFE6),
+        'shoes' => const Color(0xFFF5F1E8),
         'top' => Color.lerp(
           Color(appearance.topColor),
-          const Color(0xFFF6F2E9),
-          0.72,
+          const Color(0xFFF7F3EA),
+          0.80,
         )!,
         'bottom' => Color.lerp(
           Color(appearance.bottomColor),
-          const Color(0xFF1F2326),
-          0.32,
+          const Color(0xFF252126),
+          0.22,
         )!,
         'hair' => Color(appearance.accentColor),
-        _ => const Color(0xFFE7DFCF),
+        _ => const Color(0xFFE9E1D2),
       };
     }
     return switch (primitive.wardrobeSlot) {
@@ -459,24 +529,48 @@ class _HumanoidPainter extends CustomPainter {
     final projectedByPrimitive = <GlbCharacterPrimitive, List<GlbPosition>>{};
     final rotatedByPrimitive = <GlbCharacterPrimitive, List<GlbPosition>>{};
     final projectedAll = <GlbPosition>[];
+    final headSkinPoints = <GlbPosition>[];
+    final faceAnchorPoints = <GlbPosition>[];
     final cosine = math.cos(yaw * math.pi / 180);
     final sine = math.sin(yaw * math.pi / 180);
     final feminine = appearance.bodyType == CharacterBodyType.female;
     const cameraDistance = 4.0;
     const focalLength = 360.0;
     const cameraTargetY = 0.96;
+
+    GlbPosition projectRaw(double px, double py, double pz) {
+      final rotatedX = px * cosine + pz * sine;
+      final rotatedZ = -px * sine + pz * cosine;
+      final depth = (cameraDistance - rotatedZ).clamp(0.5, 20.0).toDouble();
+      final screenX = 50 + rotatedX * focalLength / depth;
+      final screenY = 110 - (py - cameraTargetY) * focalLength / depth;
+      return GlbPosition(screenX, screenY, depth);
+    }
+
     for (final primitive in primitives) {
       final posed = loadedModel.posePositions(primitive, action, phase);
       final projected = <GlbPosition>[];
       final rotated = <GlbPosition>[];
-      final shapeBody =
-          feminine &&
-          (primitive.wardrobeSlot == 'top' ||
-              primitive.wardrobeSlot == 'bottom');
+      final slot = primitive.wardrobeSlot;
+      final materialName = primitive.materialName?.toLowerCase() ?? '';
+      final isBodyHead = primitive.name.startsWith('body_');
+      final isFaceInk = materialName.startsWith('face_ink');
+      final isGlassesMesh = primitive.name.contains('glasses');
+      final isHeadGroup = isBodyHead || slot == 'hair' || isGlassesMesh;
+      final shapeBody = feminine && (slot == 'top' || slot == 'bottom');
       for (final raw in posed) {
         var px = raw.x;
-        final py = raw.y;
-        final pz = raw.z;
+        var py = raw.y;
+        var pz = raw.z;
+        if (isHeadGroup) {
+          // Subtle comic head-to-body ratio boost (~6.3 heads tall).
+          const pivotY = 1.56;
+          const pivotZ = 0.04;
+          const headBoost = 1.09;
+          px *= headBoost;
+          py = pivotY + (py - pivotY) * headBoost;
+          pz = pivotZ + (pz - pivotZ) * headBoost;
+        }
         if (shapeBody) {
           // Subtle feminine shoulder/waist taper while keeping limb joints aligned.
           if (py > 1.24 && px.abs() < 0.24) {
@@ -485,14 +579,19 @@ class _HumanoidPainter extends CustomPainter {
             px *= 0.87;
           }
         }
+        if (isFaceInk) {
+          faceAnchorPoints.add(GlbPosition(px, py, pz));
+        } else if (isBodyHead && materialName.startsWith('skin')) {
+          headSkinPoints.add(GlbPosition(px, py, pz));
+        }
         final rotatedX = px * cosine + pz * sine;
         final rotatedZ = -px * sine + pz * cosine;
-        final depth = (cameraDistance - rotatedZ).clamp(0.5, 20.0).toDouble();
-        final screenX = 50 + rotatedX * focalLength / depth;
-        final screenY = 110 - (py - cameraTargetY) * focalLength / depth;
+        final proj = projectRaw(px, py, pz);
         rotated.add(GlbPosition(rotatedX, py, rotatedZ));
-        projected.add(GlbPosition(screenX, screenY, depth));
-        projectedAll.add(GlbPosition(screenX, screenY, depth));
+        projected.add(proj);
+        if (!isFaceInk && !isGlassesMesh) {
+          projectedAll.add(proj);
+        }
       }
       projectedByPrimitive[primitive] = projected;
       rotatedByPrimitive[primitive] = rotated;
@@ -524,33 +623,65 @@ class _HumanoidPainter extends CustomPainter {
     canvas.translate(origin.dx, origin.dy);
     canvas.scale(scale);
     canvas.drawOval(
-      const Rect.fromLTWH(17, 207, 66, 10),
-      Paint()..color = const Color(0x33000000),
+      const Rect.fromLTWH(18, 207, 64, 9),
+      Paint()..color = const Color(0x2E2B211D),
     );
 
+    final headBounds = _computeHeadBounds(headSkinPoints, faceAnchorPoints);
     final allTriangles = <_ProjectedTriangle>[];
-    final inkHalfWidth = (0.78 * fitScale).clamp(0.45, 1.05).toDouble();
+    final inkHalfWidth = (1.08 * fitScale).clamp(0.75, 1.30).toDouble();
+    final seamHalfWidth = inkHalfWidth * 0.56;
+    final creaseHalfWidth = inkHalfWidth * 0.36;
+    const lightX = -0.42;
+    const lightY = 0.56;
+    const lightZ = 0.71;
 
     for (final primitive in primitives) {
+      final materialName = primitive.materialName?.toLowerCase() ?? '';
+      // Replace low-poly eye smudges and solid glasses blocks with 2D comic art.
+      if (materialName.startsWith('face_ink') ||
+          primitive.name.contains('glasses')) {
+        continue;
+      }
       final projected = projectedByPrimitive[primitive]!;
       final rotated = rotatedByPrimitive[primitive]!;
       final points = <Offset>[
         for (final point in projected)
           Offset(point.x * fitScale + offsetX, point.y * fitScale + offsetY),
       ];
-      final materialName = primitive.materialName?.toLowerCase() ?? '';
-      final isFaceInk = materialName.startsWith('face_ink');
-      final isInk = isFaceInk || materialName.startsWith('ink_');
+      final isTieAsTrim = materialName == 'ink_top_open_jacket';
+      final isOpenJacketTrim = materialName == 'trim_top_open_jacket';
+      final isInk = materialName.startsWith('ink_') && !isTieAsTrim;
+      final isSkin = materialName.startsWith('skin');
+      final isBodyHead = primitive.name.startsWith('body_');
+      final isHair = primitive.wardrobeSlot == 'hair';
       final color = _primitiveColor(primitive);
-      final litColor = isInk ? color : Color.lerp(color, Colors.white, 0.10)!;
-      final shadeColor = isInk ? color : Color.lerp(color, Colors.black, 0.22)!;
-      // Pull eyes, eyebrows, and glasses slightly forward to prevent Z-fighting.
-      final depthBias = isFaceInk || primitive.name.contains('glasses')
-          ? -0.025
-          : 0.0;
+      final sheenColor = isInk
+          ? color
+          : isHair
+          ? Color.lerp(color, const Color(0xFFFFF4DA), 0.18)!
+          : Color.lerp(color, const Color(0xFFFFFCF5), 0.08)!;
+      final litColor = isInk
+          ? color
+          : Color.lerp(color, const Color(0xFFFFFBF4), 0.03)!;
+      final shadeColor = isInk
+          ? color
+          : isSkin
+          ? Color.lerp(color, const Color(0xFF7C4434), 0.13)!
+          : isHair
+          ? Color.lerp(color, const Color(0xFF2B1F1B), 0.20)!
+          : Color.lerp(color, const Color(0xFF28202B), 0.19)!;
+      final celThreshold = isSkin ? 0.12 : 0.26;
+
       final indices = primitive.indices;
       final triCount = indices.length ~/ 3;
       final frontFacing = List<bool>.filled(triCount, false);
+      final normals = _computeSmoothNormals(
+        rotated,
+        indices,
+        primitive.weldedVertexIds,
+        primitive.weldedVertexCount,
+      );
 
       for (var tri = 0; tri < triCount; tri++) {
         final base = tri * 3;
@@ -568,40 +699,98 @@ class _HumanoidPainter extends CustomPainter {
         final isFront = cross2d < 0;
         frontFacing[tri] = isFront;
         if (!isFront) continue;
-        final avgDepth =
-            (projected[a].z + projected[b].z + projected[c].z) / 3 + depthBias;
-        final faceColor = isCelLit(rotated[a], rotated[b], rotated[c])
+        final avgDepth = (projected[a].z + projected[b].z + projected[c].z) / 3;
+        final dot = _smoothLightDot(
+          normals,
+          primitive.weldedVertexIds,
+          a,
+          b,
+          c,
+          lightX,
+          lightY,
+          lightZ,
+        );
+        final faceColor = isHair && dot >= 0.78
+            ? sheenColor
+            : dot >= celThreshold
             ? litColor
             : shadeColor;
         allTriangles.add(_ProjectedTriangle(pa, pb, pc, avgDepth, faceColor));
       }
 
-      // Emit depth-sorted outer ink ribbons on true front/back silhouette edges.
-      // Placing the ribbon slightly behind the surface (+0.015 depth) prevents
-      // back-side hair/body outlines from ever X-raying through the face.
-      if (!isFaceInk && primitive.edgeAdjacency.isNotEmpty) {
+      void emitInkSegment(
+        int vA,
+        int vB,
+        double halfWidth,
+        double depthBias,
+        Color inkColor,
+      ) {
+        final pA = points[vA];
+        final pB = points[vB];
+        final dx = pB.dx - pA.dx;
+        final dy = pB.dy - pA.dy;
+        final len = math.sqrt(dx * dx + dy * dy);
+        if (len < 0.20) return;
+        final ux = dx / len;
+        final uy = dy / len;
+        final nx = -uy * halfWidth;
+        final ny = ux * halfWidth;
+        // Extend ends slightly so adjacent Ligne-Claire strokes meet without notches.
+        final cap = halfWidth * 0.52;
+        final ax = pA.dx - ux * cap;
+        final ay = pA.dy - uy * cap;
+        final bx = pB.dx + ux * cap;
+        final by = pB.dy + uy * cap;
+        final q0 = Offset(ax + nx, ay + ny);
+        final q1 = Offset(ax - nx, ay - ny);
+        final q2 = Offset(bx - nx, by - ny);
+        final q3 = Offset(bx + nx, by + ny);
+        final edgeDepth = (projected[vA].z + projected[vB].z) * 0.5 + depthBias;
+        allTriangles
+          ..add(_ProjectedTriangle(q0, q1, q2, edgeDepth, inkColor))
+          ..add(_ProjectedTriangle(q0, q2, q3, edgeDepth, inkColor));
+      }
+
+      if (primitive.edgeAdjacency.isNotEmpty) {
+        final drawGarmentSeams =
+            !isSkin && !isHair && !isTieAsTrim && !isOpenJacketTrim;
         for (final edge in primitive.edgeAdjacency) {
-          if (edge.triB < 0 || edge.triA >= triCount || edge.triB >= triCount) {
+          if (edge.triA >= triCount) continue;
+          if (edge.triB < 0) {
+            if (frontFacing[edge.triA] && drawGarmentSeams) {
+              emitInkSegment(edge.vA, edge.vB, seamHalfWidth, -0.008, _outline);
+            }
             continue;
           }
-          if (frontFacing[edge.triA] == frontFacing[edge.triB]) continue;
-          final pA = points[edge.vA];
-          final pB = points[edge.vB];
-          final dx = pB.dx - pA.dx;
-          final dy = pB.dy - pA.dy;
-          final len = math.sqrt(dx * dx + dy * dy);
-          if (len < 0.25) continue;
-          final nx = -dy / len * inkHalfWidth;
-          final ny = dx / len * inkHalfWidth;
-          final q0 = Offset(pA.dx + nx, pA.dy + ny);
-          final q1 = Offset(pA.dx - nx, pA.dy - ny);
-          final q2 = Offset(pB.dx - nx, pB.dy - ny);
-          final q3 = Offset(pB.dx + nx, pB.dy + ny);
-          final edgeDepth =
-              (projected[edge.vA].z + projected[edge.vB].z) * 0.5 + 0.015;
-          allTriangles
-            ..add(_ProjectedTriangle(q0, q1, q2, edgeDepth, _outline))
-            ..add(_ProjectedTriangle(q0, q2, q3, edgeDepth, _outline));
+          if (edge.triB >= triCount) continue;
+          if (frontFacing[edge.triA] != frontFacing[edge.triB]) {
+            if (isBodyHead &&
+                headBounds != null &&
+                _isInteriorFaceSilhouette(
+                  rotated[edge.vA],
+                  rotated[edge.vB],
+                  headBounds,
+                  cosine,
+                )) {
+              continue;
+            }
+            emitInkSegment(edge.vA, edge.vB, inkHalfWidth, 0.015, _outline);
+          } else if (frontFacing[edge.triA] &&
+              frontFacing[edge.triB] &&
+              drawGarmentSeams) {
+            final na = normals.triangleNormals[edge.triA];
+            final nb = normals.triangleNormals[edge.triB];
+            final normalDot = na.x * nb.x + na.y * nb.y + na.z * nb.z;
+            if (normalDot < 0.12) {
+              emitInkSegment(
+                edge.vA,
+                edge.vB,
+                creaseHalfWidth,
+                -0.004,
+                _seamInk,
+              );
+            }
+          }
         }
       }
     }
@@ -628,9 +817,487 @@ class _HumanoidPainter extends CustomPainter {
       );
     }
 
+    if (headBounds != null && isComicFaceVisible(yaw)) {
+      _paintComicFace(
+        canvas: canvas,
+        bounds: headBounds,
+        cosine: cosine,
+        sine: sine,
+        feminine: feminine,
+        hasGlasses: selected['accessory'] == 'acc_glasses',
+        projectToCanvas: (x, y, z) {
+          final p = projectRaw(x, y, z);
+          return Offset(p.x * fitScale + offsetX, p.y * fitScale + offsetY);
+        },
+      );
+    }
+
     _paintSelectedBadge(canvas);
     canvas.restore();
     return true;
+  }
+
+  _HeadFaceBounds? _computeHeadBounds(
+    List<GlbPosition> headSkinPoints,
+    List<GlbPosition> faceAnchorPoints,
+  ) {
+    if (headSkinPoints.isEmpty) return null;
+    var minX = headSkinPoints.first.x;
+    var maxX = headSkinPoints.first.x;
+    var minY = headSkinPoints.first.y;
+    var maxY = headSkinPoints.first.y;
+    var minZ = headSkinPoints.first.z;
+    var maxZ = headSkinPoints.first.z;
+    for (final point in headSkinPoints) {
+      if (point.x < minX) minX = point.x;
+      if (point.x > maxX) maxX = point.x;
+      if (point.y < minY) minY = point.y;
+      if (point.y > maxY) maxY = point.y;
+      if (point.z < minZ) minZ = point.z;
+      if (point.z > maxZ) maxZ = point.z;
+    }
+    final width = (maxX - minX).clamp(0.15, 0.45).toDouble();
+    final height = (maxY - minY).clamp(0.22, 0.55).toDouble();
+    final centerX = (minX + maxX) * 0.5;
+    final centerZ = (minZ + maxZ) * 0.5;
+    double eyeY;
+    double browY;
+    double faceZ;
+    if (faceAnchorPoints.isNotEmpty) {
+      var faceMinY = faceAnchorPoints.first.y;
+      var faceMaxY = faceAnchorPoints.first.y;
+      var faceMaxZ = faceAnchorPoints.first.z;
+      for (final point in faceAnchorPoints) {
+        if (point.y < faceMinY) faceMinY = point.y;
+        if (point.y > faceMaxY) faceMaxY = point.y;
+        if (point.z > faceMaxZ) faceMaxZ = point.z;
+      }
+      eyeY = faceMinY + (faceMaxY - faceMinY) * 0.34;
+      browY = faceMaxY + 0.008;
+      faceZ = faceMaxZ;
+    } else {
+      eyeY = minY + height * 0.54;
+      browY = eyeY + height * 0.11;
+      faceZ = maxZ - 0.015;
+    }
+    return _HeadFaceBounds(
+      centerX: centerX,
+      centerZ: centerZ,
+      width: width,
+      height: height,
+      eyeY: eyeY,
+      browY: browY,
+      faceZ: faceZ,
+    );
+  }
+
+  /// Filters out tiny internal nostril/lip silhouette loops on the front face
+  /// while keeping the crisp outer head, chin, ear, and jawline silhouette.
+  bool _isInteriorFaceSilhouette(
+    GlbPosition a,
+    GlbPosition b,
+    _HeadFaceBounds bounds,
+    double cosine,
+  ) {
+    if (cosine < 0.35) return false;
+    final midX = (a.x + b.x) * 0.5;
+    final midY = (a.y + b.y) * 0.5;
+    final midZ = (a.z + b.z) * 0.5;
+    final inFront = midZ > bounds.centerZ + 0.045;
+    final withinCheeks = midX.abs() < bounds.width * 0.36;
+    final inFaceBand =
+        midY >= bounds.eyeY - bounds.height * 0.30 &&
+        midY <= bounds.browY + bounds.height * 0.08;
+    return inFront && withinCheeks && inFaceBand;
+  }
+
+  void _paintComicFace({
+    required Canvas canvas,
+    required _HeadFaceBounds bounds,
+    required double cosine,
+    required double sine,
+    required bool feminine,
+    required bool hasGlasses,
+    required Offset Function(double x, double y, double z) projectToCanvas,
+  }) {
+    final pTop = projectToCanvas(
+      bounds.centerX,
+      bounds.eyeY + bounds.height * 0.10,
+      bounds.faceZ,
+    );
+    final pBot = projectToCanvas(
+      bounds.centerX,
+      bounds.eyeY - bounds.height * 0.10,
+      bounds.faceZ,
+    );
+    final unit = ((pBot.dy - pTop.dy).abs() / 0.20 * 0.044)
+        .clamp(0.8, 3.2)
+        .toDouble();
+    final eyeSeparation = bounds.width * 0.20;
+    final foreshort = (cosine * 0.80 + 0.26).clamp(0.46, 1.0).toDouble();
+    final thinStroke = (unit * 0.32).clamp(0.55, 1.15).toDouble();
+    final mediumStroke = (unit * 0.44).clamp(0.75, 1.45).toDouble();
+
+    final skinColor = Color(appearance.skinTone);
+    final hairColor = Color(appearance.hairColor);
+    final browPaint = Paint()
+      ..color = Color.lerp(hairColor, _outline, 0.50)!
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = mediumStroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final blushPaint = Paint()
+      ..color = Color.lerp(skinColor, const Color(0xFFE07062), 0.20)!;
+    final scleraPaint = Paint()..color = const Color(0xFFFFFDF9);
+    final irisPaint = Paint()..color = const Color(0xFF36251E);
+    final catchlightPaint = Paint()..color = Colors.white;
+    final lidPaint = Paint()
+      ..color = _outline
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = feminine ? mediumStroke : thinStroke
+      ..strokeCap = StrokeCap.round;
+
+    final happyClosedEyes =
+        action == 'celebrate' && math.sin(phase * math.pi * 2) > 0.25;
+    final eyeCenters = <int, Offset>{};
+
+    for (final side in const [-1, 1]) {
+      final visibility = cosine + side * sine * 0.42;
+      if (visibility < 0.12) continue;
+      final ex = bounds.centerX + side * eyeSeparation;
+      final ez = bounds.faceZ - 0.022;
+      final center = projectToCanvas(ex, bounds.eyeY, ez);
+      eyeCenters[side] = center;
+      final rx = unit * (feminine ? 0.88 : 0.80) * foreshort;
+      final ry = unit * (feminine ? 0.96 : 0.84);
+
+      final blushCenter = projectToCanvas(
+        bounds.centerX + side * eyeSeparation * 1.18,
+        bounds.eyeY - bounds.height * 0.115,
+        ez - 0.006,
+      );
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: blushCenter,
+          width: unit * 1.56 * foreshort,
+          height: unit * 0.84,
+        ),
+        blushPaint,
+      );
+
+      if (happyClosedEyes) {
+        final happyArc = Path()
+          ..moveTo(center.dx - rx, center.dy + ry * 0.18)
+          ..quadraticBezierTo(
+            center.dx,
+            center.dy - ry * 0.72,
+            center.dx + rx,
+            center.dy + ry * 0.18,
+          );
+        canvas.drawPath(happyArc, lidPaint);
+      } else {
+        canvas.drawOval(
+          Rect.fromCenter(center: center, width: rx * 2, height: ry * 2),
+          scleraPaint,
+        );
+        final irx = rx * 0.62;
+        final iry = ry * 0.68;
+        final gazeX = sine * rx * 0.16;
+        final irisCenter = Offset(center.dx + gazeX, center.dy);
+        canvas
+          ..drawOval(
+            Rect.fromCenter(
+              center: irisCenter,
+              width: irx * 2,
+              height: iry * 2,
+            ),
+            irisPaint,
+          )
+          ..drawCircle(
+            Offset(irisCenter.dx - irx * 0.36, irisCenter.dy - iry * 0.34),
+            (unit * 0.24).clamp(0.45, 0.95).toDouble(),
+            catchlightPaint,
+          )
+          ..drawArc(
+            Rect.fromCenter(
+              center: center,
+              width: rx * 2.18,
+              height: ry * 2.14,
+            ),
+            math.pi * 1.08,
+            math.pi * 0.84,
+            false,
+            lidPaint,
+          );
+      }
+
+      final browLift = action == 'wave' || action == 'celebrate' ? 0.005 : 0.0;
+      final browIn = projectToCanvas(
+        ex - side * eyeSeparation * 0.36,
+        bounds.browY - 0.003 + browLift,
+        ez + 0.004,
+      );
+      final browMid = projectToCanvas(
+        ex,
+        bounds.browY + 0.004 + browLift,
+        ez + 0.006,
+      );
+      final browOut = projectToCanvas(
+        ex + side * eyeSeparation * 0.42,
+        bounds.browY - 0.005 + browLift,
+        ez,
+      );
+      final browPath = Path()
+        ..moveTo(browIn.dx, browIn.dy)
+        ..quadraticBezierTo(browMid.dx, browMid.dy, browOut.dx, browOut.dy);
+      canvas.drawPath(browPath, browPaint);
+    }
+
+    // Subtle curved Ligne-Claire nose (profile outline handles pure side views).
+    if (cosine > 0.24) {
+      final nosePaint = Paint()
+        ..color = Color.lerp(skinColor, _outline, 0.72)!
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = thinStroke
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round;
+      final nTop = projectToCanvas(
+        bounds.centerX,
+        bounds.eyeY - bounds.height * 0.03,
+        bounds.faceZ,
+      );
+      final nTip = projectToCanvas(
+        bounds.centerX,
+        bounds.eyeY - bounds.height * 0.105,
+        bounds.faceZ + 0.009,
+      );
+      final nUnder = projectToCanvas(
+        bounds.centerX + (sine >= 0 ? -0.008 : 0.008),
+        bounds.eyeY - bounds.height * 0.125,
+        bounds.faceZ + 0.001,
+      );
+      final nosePath = Path()
+        ..moveTo(nTop.dx, nTop.dy)
+        ..quadraticBezierTo(nTip.dx, nTip.dy, nUnder.dx, nUnder.dy);
+      canvas.drawPath(nosePath, nosePaint);
+    }
+
+    // Expressive comic mouth matching the active character animation.
+    final mouthY = bounds.eyeY - bounds.height * 0.215;
+    final mLeft = projectToCanvas(
+      bounds.centerX - bounds.width * 0.145,
+      mouthY + 0.005,
+      bounds.faceZ - 0.008,
+    );
+    final mMid = projectToCanvas(
+      bounds.centerX,
+      mouthY - 0.005,
+      bounds.faceZ - 0.001,
+    );
+    final mRight = projectToCanvas(
+      bounds.centerX + bounds.width * 0.145,
+      mouthY + 0.005,
+      bounds.faceZ - 0.008,
+    );
+    final mouthStroke = Paint()
+      ..color = _outline
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = mediumStroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    if (action == 'wave' || action == 'celebrate') {
+      final mBot = projectToCanvas(
+        bounds.centerX,
+        mouthY - 0.019,
+        bounds.faceZ - 0.001,
+      );
+      final grin = Path()
+        ..moveTo(mLeft.dx, mLeft.dy)
+        ..quadraticBezierTo(mMid.dx, mMid.dy, mRight.dx, mRight.dy)
+        ..quadraticBezierTo(mBot.dx, mBot.dy, mLeft.dx, mLeft.dy)
+        ..close();
+      canvas
+        ..drawPath(grin, Paint()..color = const Color(0xFFFFFAF6))
+        ..drawPath(grin, mouthStroke..strokeWidth = thinStroke);
+    } else if (action == 'inspect' || action == 'water_plant') {
+      final focusCenter = projectToCanvas(
+        bounds.centerX,
+        mouthY - 0.004,
+        bounds.faceZ - 0.002,
+      );
+      canvas
+        ..drawOval(
+          Rect.fromCenter(
+            center: focusCenter,
+            width: unit * 1.15 * foreshort,
+            height: unit * 0.90,
+          ),
+          Paint()..color = const Color(0xFFD98778),
+        )
+        ..drawOval(
+          Rect.fromCenter(
+            center: focusCenter,
+            width: unit * 1.15 * foreshort,
+            height: unit * 0.90,
+          ),
+          mouthStroke..strokeWidth = thinStroke,
+        );
+    } else {
+      final smile = Path()
+        ..moveTo(mLeft.dx, mLeft.dy)
+        ..quadraticBezierTo(mMid.dx, mMid.dy, mRight.dx, mRight.dy);
+      canvas.drawPath(smile, mouthStroke);
+    }
+
+    if (hasGlasses && eyeCenters.isNotEmpty) {
+      final lensFill = Paint()..color = const Color(0x45CFE8F7);
+      final lensGlint = Paint()
+        ..color = const Color(0xAAFFFFFF)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = thinStroke
+        ..strokeCap = StrokeCap.round;
+      final framePaint = Paint()
+        ..color = _outline
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = mediumStroke
+        ..strokeJoin = StrokeJoin.round;
+      final gw = unit * 1.48 * foreshort;
+      final gh = unit * 1.14;
+      final radius = Radius.circular(unit * 0.36);
+      for (final side in const [-1, 1]) {
+        if (!eyeCenters.containsKey(side)) continue;
+        final gc = projectToCanvas(
+          bounds.centerX + side * eyeSeparation,
+          bounds.eyeY,
+          bounds.faceZ + 0.008,
+        );
+        final lens = RRect.fromRectAndRadius(
+          Rect.fromCenter(center: gc, width: gw * 2, height: gh * 2),
+          radius,
+        );
+        canvas
+          ..drawRRect(lens, lensFill)
+          ..drawLine(
+            Offset(gc.dx - gw * 0.45, gc.dy - gh * 0.48),
+            Offset(gc.dx - gw * 0.12, gc.dy - gh * 0.15),
+            lensGlint,
+          )
+          ..drawRRect(lens, framePaint);
+      }
+      if (cosine > 0.28 &&
+          eyeCenters.containsKey(-1) &&
+          eyeCenters.containsKey(1)) {
+        final gLeft = projectToCanvas(
+          bounds.centerX - eyeSeparation,
+          bounds.eyeY,
+          bounds.faceZ + 0.008,
+        );
+        final gRight = projectToCanvas(
+          bounds.centerX + eyeSeparation,
+          bounds.eyeY,
+          bounds.faceZ + 0.008,
+        );
+        final leftInner = gLeft.dx < gRight.dx ? gLeft.dx + gw : gLeft.dx - gw;
+        final rightInner = gLeft.dx < gRight.dx
+            ? gRight.dx - gw
+            : gRight.dx + gw;
+        canvas.drawLine(
+          Offset(leftInner, (gLeft.dy + gRight.dy) * 0.5 - unit * 0.10),
+          Offset(rightInner, (gLeft.dy + gRight.dy) * 0.5 - unit * 0.10),
+          framePaint,
+        );
+      }
+    }
+  }
+
+  _SmoothNormals _computeSmoothNormals(
+    List<GlbPosition> rotated,
+    List<int> indices,
+    List<int> weldedIds,
+    int weldedCount,
+  ) {
+    final triCount = indices.length ~/ 3;
+    final triNormals = List<GlbPosition>.filled(
+      triCount,
+      const GlbPosition(0, 0, 1),
+    );
+    final useWelded = weldedCount > 0 && weldedIds.length == rotated.length;
+    final count = useWelded ? weldedCount : rotated.length;
+    final accX = List<double>.filled(count, 0);
+    final accY = List<double>.filled(count, 0);
+    final accZ = List<double>.filled(count, 0);
+    for (var tri = 0; tri < triCount; tri++) {
+      final base = tri * 3;
+      final a = indices[base];
+      final b = indices[base + 1];
+      final c = indices[base + 2];
+      final pa = rotated[a];
+      final pb = rotated[b];
+      final pc = rotated[c];
+      final ux = pb.x - pa.x;
+      final uy = pb.y - pa.y;
+      final uz = pb.z - pa.z;
+      final vx = pc.x - pa.x;
+      final vy = pc.y - pa.y;
+      final vz = pc.z - pa.z;
+      final fx = uy * vz - uz * vy;
+      final fy = uz * vx - ux * vz;
+      final fz = ux * vy - uy * vx;
+      final len = math.sqrt(fx * fx + fy * fy + fz * fz);
+      if (len > 1e-9) {
+        triNormals[tri] = GlbPosition(fx / len, fy / len, fz / len);
+      }
+      final wa = useWelded ? weldedIds[a] : a;
+      final wb = useWelded ? weldedIds[b] : b;
+      final wc = useWelded ? weldedIds[c] : c;
+      accX[wa] += fx;
+      accY[wa] += fy;
+      accZ[wa] += fz;
+      accX[wb] += fx;
+      accY[wb] += fy;
+      accZ[wb] += fz;
+      accX[wc] += fx;
+      accY[wc] += fy;
+      accZ[wc] += fz;
+    }
+    final vertexNormals = List<GlbPosition>.generate(count, (index) {
+      final nx = accX[index];
+      final ny = accY[index];
+      final nz = accZ[index];
+      final len = math.sqrt(nx * nx + ny * ny + nz * nz);
+      return len > 1e-9
+          ? GlbPosition(nx / len, ny / len, nz / len)
+          : const GlbPosition(0, 0, 1);
+    }, growable: false);
+    return _SmoothNormals(vertexNormals, triNormals);
+  }
+
+  double _smoothLightDot(
+    _SmoothNormals normals,
+    List<int> weldedIds,
+    int a,
+    int b,
+    int c,
+    double lightX,
+    double lightY,
+    double lightZ,
+  ) {
+    final useWelded =
+        weldedIds.length > a &&
+        weldedIds.length > b &&
+        weldedIds.length > c &&
+        normals.vertexNormals.length > weldedIds[a] &&
+        normals.vertexNormals.length > weldedIds[b] &&
+        normals.vertexNormals.length > weldedIds[c];
+    final na = normals.vertexNormals[useWelded ? weldedIds[a] : a];
+    final nb = normals.vertexNormals[useWelded ? weldedIds[b] : b];
+    final nc = normals.vertexNormals[useWelded ? weldedIds[c] : c];
+    final nx = na.x + nb.x + nc.x;
+    final ny = na.y + nb.y + nc.y;
+    final nz = na.z + nb.z + nc.z;
+    final len = math.sqrt(nx * nx + ny * ny + nz * nz);
+    if (len <= 1e-9) return 0.5;
+    return (lightX * nx + lightY * ny + lightZ * nz) / len;
   }
 
   void _paintSelectedBadge(Canvas canvas) {
@@ -867,4 +1534,31 @@ class _ProjectedTriangle {
   final Offset c;
   final double depth;
   final Color color;
+}
+
+class _HeadFaceBounds {
+  const _HeadFaceBounds({
+    required this.centerX,
+    required this.centerZ,
+    required this.width,
+    required this.height,
+    required this.eyeY,
+    required this.browY,
+    required this.faceZ,
+  });
+
+  final double centerX;
+  final double centerZ;
+  final double width;
+  final double height;
+  final double eyeY;
+  final double browY;
+  final double faceZ;
+}
+
+class _SmoothNormals {
+  const _SmoothNormals(this.vertexNormals, this.triangleNormals);
+
+  final List<GlbPosition> vertexNormals;
+  final List<GlbPosition> triangleNormals;
 }

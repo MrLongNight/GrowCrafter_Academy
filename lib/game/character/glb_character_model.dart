@@ -38,6 +38,8 @@ class GlbCharacterPrimitive {
     required this.jointIndices,
     required this.jointWeights,
     this.edgeAdjacency = const <GlbEdgeAdjacency>[],
+    this.weldedVertexIds = const <int>[],
+    this.weldedVertexCount = 0,
     this.materialName,
   });
 
@@ -54,6 +56,8 @@ class GlbCharacterPrimitive {
   final List<int> indices;
   final List<int> outlineIndices;
   final List<GlbEdgeAdjacency> edgeAdjacency;
+  final List<int> weldedVertexIds;
+  final int weldedVertexCount;
   final bool isDefault;
   final int nodeIndex;
   final int? skinIndex;
@@ -335,6 +339,7 @@ class GlbCharacterModel {
           }
         }
         final extras = _asMap(mesh['extras']);
+        final welded = _weldVertices(positions);
         primitives.add(
           GlbCharacterPrimitive(
             name: rawPrimitives.length == 1
@@ -344,6 +349,8 @@ class GlbCharacterModel {
             indices: List.unmodifiable(indices),
             outlineIndices: List.unmodifiable(_boundaryEdges(positions, indices)),
             edgeAdjacency: List.unmodifiable(_edgeAdjacency(positions, indices)),
+            weldedVertexIds: List.unmodifiable(welded.$1),
+            weldedVertexCount: welded.$2,
             isDefault: extras['default'] == true || nodeDefaults[meshIndex] == true,
             nodeIndex: nodeIndex,
             skinIndex: skinIndex,
@@ -700,6 +707,23 @@ class GlbCharacterModel {
     ];
   }
 
+  /// Groups coincident vertices by quantized position for smooth cel normals.
+  static (List<int>, int) _weldVertices(List<GlbPosition> positions) {
+    const precision = 10000;
+    final idsByKey = <(int, int, int), int>{};
+    final welded = List<int>.filled(positions.length, 0);
+    for (var index = 0; index < positions.length; index++) {
+      final point = positions[index];
+      final key = (
+        (point.x * precision).round(),
+        (point.y * precision).round(),
+        (point.z * precision).round(),
+      );
+      welded[index] = idsByKey.putIfAbsent(key, () => idsByKey.length);
+    }
+    return (welded, idsByKey.length);
+  }
+
   static int _comparePositionKeys(
     (int, int, int) first,
     (int, int, int) second,
@@ -716,6 +740,11 @@ class GlbCharacterModel {
     List<GlbPosition> positions,
     List<int> indices,
   ) => _boundaryEdges(positions, indices);
+
+  /// Test seam for vertex welding used by smooth Ligne-Claire cel shading.
+  @visibleForTesting
+  static (List<int>, int) weldVerticesForTesting(List<GlbPosition> positions) =>
+      _weldVertices(positions);
 
   static List<GlbPosition> _readPositions(
     Map<String, Object?> accessor,
