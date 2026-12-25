@@ -155,12 +155,24 @@ Future<void> _waitForFinder(
     await tester.pump(const Duration(milliseconds: 50));
     if (finder.evaluate().isNotEmpty) {
       await tester.pump(const Duration(milliseconds: 200));
+      final loadingIndicators = find.byType(CircularProgressIndicator);
+      if (loadingIndicators.evaluate().isNotEmpty) {
+        throw TestFailure(
+          'Screenshot readiness check failed: '
+          '${loadingIndicators.evaluate().length} CircularProgressIndicator '
+          'widget(s) remain visible after settling ${finder.description}.',
+        );
+      }
       return;
     }
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 25)),
     );
   }
+  throw TestFailure(
+    'Timed out after ${maxAttempts * 50} ms waiting for '
+    '${finder.description}; refusing to capture an incomplete screenshot.',
+  );
 }
 
 final class _ScreenSpec {

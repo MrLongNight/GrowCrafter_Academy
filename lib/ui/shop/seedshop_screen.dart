@@ -94,20 +94,20 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
     })
   >
   _loadData() async {
-    final catalogJson = jsonDecode(
-      await rootBundle.loadString(
+    final loaded = await Future.wait<Object>([
+      rootBundle.loadString(
         'game_assets/runtime/data/seedshop_catalog.json',
       ),
-    ) as Map<String, Object?>;
-    final mappingJson = jsonDecode(
-      await rootBundle.loadString(
+      rootBundle.loadString(
         'game_assets/runtime/data/seedshop_strain_mapping.json',
       ),
-    ) as Map<String, Object?>;
-    final registry = await AssetRegistry.loadFromBundle();
-    final layoutConfig = await SceneLayoutConfig.loadFromBundle(
-      SceneLayoutConfig.seedshopAssetPath,
-    );
+      AssetRegistry.loadFromBundle(),
+      SceneLayoutConfig.loadFromBundle(SceneLayoutConfig.seedshopAssetPath),
+    ]);
+    final catalogJson = jsonDecode(loaded[0] as String) as Map<String, Object?>;
+    final mappingJson = jsonDecode(loaded[1] as String) as Map<String, Object?>;
+    final registry = loaded[2] as AssetRegistry;
+    final layoutConfig = loaded[3] as SceneLayoutConfig;
     return (
       service: SeedshopService(
         catalog: ProductCatalog.fromJson(catalogJson),
