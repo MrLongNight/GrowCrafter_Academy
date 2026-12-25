@@ -1,0 +1,134 @@
+name: "DEV · Stage A Screen Captures"
+
+# Reusable and on-demand Stage A visual verification workflow.
+# Captures deterministic headless Flutter screenshots (with real AssetRegistry,
+# Roboto/MaterialIcons fonts and realistic viewport profiles) and is pre-wired
+# for future Golden-Diff regression gating via SCREENSHOT_MODE=golden_verify.
+on:
+  workflow_call:
+    inputs:
+      screens:
+        description: "Comma-separated screen IDs or 'all'"
+        required: false
+        type: string
+        default: "all"
+      viewport:
+        description: "Viewport profile: reference_16_9, phone_20_9, or all"
+        required: false
+        type: string
+        default: "reference_16_9"
+      mode:
+        description: "Execution mode: capture, golden_verify, or golden_update"
+        required: false
+        type: string
+        default: "capture"
+      golden_tolerance:
+        description: "Max pixel diff fraction (0.0-1.0) in golden_verify mode"
+        required: false
+        type: string
+        default: "0.005"
+  workflow_dispatch:
+    inputs:
+      screens:
+        description: "Comma-separated screen IDs (e.g. s01_growshop,s02_seedshop) or 'all'"
+        required: false
+        type: string
+        default: "all"
+      viewport:
+        description: "Viewport profile"
+        required: false
+        type: choice
+        default: "reference_16_9"
+        options:
+          - reference_16_9
+          - phone_20_9
+          - all
+      mode:
+        description: "Execution mode (capture = artifacts only; golden_* = future diff tests)"
+        required: false
+        type: choice
+        default: "capture"
+        options:
+          - capture
+          - golden_verify
+          - golden_update
+      golden_tolerance:
+        description: "Max pixel diff fraction (0.0-1.0) in golden_verify mode"
+        required: false
+        type: string
+        default: "0.005"
+
+permissions:
+  contents: read
+
+jobs:
+  capture-screenshots:
+    name: Capture Game Screenshots (${{ inputs.viewport || 'reference_16_9' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SCREENS: ${{ inputs.screens || 'all' }}
+      VIEWPORT: ${{ inputs.viewport || 'reference_16_9' }}
+      SCREENSHOT_MODE: ${{ inputs.mode || 'capture' }}
+      GOLDEN_TOLERANCE: ${{ inputs.golden_tolerance || '0.005' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      - name: Run Stage A screenshot suite
+        timeout-minutes: 10
+        run: |
+          flutter test --no-pub test_screenshots/capture_screens_test.dart \
+            --reporter expanded \
+            --dart-define="SCREENS=${SCREENS}" \
+            --dart-define="VIEWPORT=${VIEWPORT}" \
+            --dart-define="SCREENSHOT_MODE=${SCREENSHOT_MODE}" \
+            --dart-define="GOLDEN_TOLERANCE=${GOLDEN_TOLERANCE}"
+
+      - name: Write screenshot summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### Stage A Game Screenshots"
+            echo ""
+            echo "- **Mode:** \`${SCREENSHOT_MODE}\`"
+            echo "- **Viewport:** \`${VIEWPORT}\`"
+            echo "- **Screens filter:** \`${SCREENS}\`"
+            if [[ -f build/screenshots/manifest.json ]]; then
+              echo ""
+              echo "| Screen | Viewport | Resolution | Path |"
+              echo "|---|---|---|---|"
+              jq -r '.screenshots[] | "| `\(.screenId)` | `\(.viewport)` | \(.widthPx)×\(.heightPx) | `\(.path)` |"' build/screenshots/manifest.json
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload screenshots artifact
+        if: always() && env.SCREENSHOT_MODE == 'capture'
+        uses: actions/upload-artifact@v4
+        with:
+          name: growcrafter-academy-screenshots
+          path: build/screenshots/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload generated goldens artifact
+        if: always() && env.SCREENSHOT_MODE == 'golden_update'
+        uses: actions/upload-artifact@v4
+        with:
+          name: growcrafter-academy-goldens
+          path: test_screenshots/goldens/
+          if-no-files-found: error
+          retention-days: 30

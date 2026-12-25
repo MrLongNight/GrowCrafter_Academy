@@ -11,6 +11,7 @@ on:
       - 'android/**'
       - 'game_assets/**'
       - 'test/**'
+      - 'test_screenshots/**'
       - 'tool/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
@@ -53,6 +54,14 @@ jobs:
   world-scene-tests:
     name: Test · World Scenes
     uses: ./.github/workflows/dev-test-world-scenes.yml
+
+  screenshots:
+    name: Visual · Stage A Screenshots
+    uses: ./.github/workflows/dev-capture-screenshots.yml
+    with:
+      screens: all
+      viewport: reference_16_9
+      mode: capture
 
   android-build:
     name: Build · Android APK
