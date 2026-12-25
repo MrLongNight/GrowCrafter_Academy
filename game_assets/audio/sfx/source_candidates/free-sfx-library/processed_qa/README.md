@@ -1,4 +1,4 @@
-# Aufbereiteter CC0-Free-SFX-WAV-Bestand
+# Aufbereiteter Free-SFX-WAV-Bestand
 
 - Verarbeitete Originale: **180 WAV**
 - Konvertierte QA-Kopien: **180 OGG/Vorbis**

@@ -263,3 +263,14 @@ Dieser Abschnitt hält den tatsächlichen Repository-Bestand fest. Er trennt Roh
 | Runtime-SFX | 0 | Keine Freigabe |
 | Zusätzliche Fußschritte aus Quellenimport | 0 bestätigt | Keine weitere Beschaffung |
 
+
+
+## 13. Technische Aufbereitung der 180 importierten WAV-Rohkandidaten (25.12.2026)
+
+- **Originalbestand:** 180 WAV-Dateien in `sfx-kit/` und `soundkit/sfx/`; sämtliche Originaldateien blieben unverändert.
+- **Technische QA-Kopien:** 180 OGG/Vorbis-Dateien unter `game_assets/audio/sfx/source_candidates/free-sfx-library/processed_qa/`, sortiert nach Quelle und Upstream-Kategorie in 16 Gruppen.
+- **Zielformat:** mono, 44,1 kHz, Vorbis Q5. Keine Stille-Entfernung, kein Gain, keine Kürzung; jede Ausgabe wurde dekodiert geprüft und die Dauerabweichung gegen die WAV-Quelle auf maximal 80 ms begrenzt.
+- **Integrität:** SHA-256 aller 180 WAV-Quellen stimmt mit dem Upstream-Katalog überein; 0 identische SHA-256-Dubletten-Gruppen.
+- **Manifest:** `processed_qa/AUDIO_CANDIDATE_CATALOG.csv` enthält Original- und QA-Pfad, Quellenkategorie, Quell-/Ausgabe-Hash, Dauer, Sample-Rate, Kanalzahl, Codec und Prüfstatus.
+- **Status:** `QA_TECHNICAL` / `UNHEARD_NOT_CUE_MATCHED`. Die Dateien wurden technisch konvertiert, aber nicht angehört, nicht einer `sound_id` zugeordnet und nicht für Runtime freigegeben. Die konkrete Einzeldatei-Lizenz ist vor Runtime-Nutzung weiterhin zu prüfen.
+- **Verarbeitung:** [GitHub Actions Run 51698566381](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/51698566381) · [Ergebnis-Commit 990ca391](https://github.com/MrLongNight/GrowCrafter_Academy/commit/990ca39111a9681c7e33957d7d5e339f0797ddb6).
