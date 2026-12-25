@@ -149,3 +149,25 @@ Die frühere Regel aus Abschnitt 1, einen Anbieter wegen eines nicht belegten au
 - Vinish.dev Footsteps: https://vinish.dev/free-sound-effects/runs-stairs-and-ladders
 - Vinish.dev Ambient Places: https://vinish.dev/free-sound-effects/ambient-places
 
+
+
+## 6. Lokale 180-WAV-Vorauswahl nach Dateibezeichnung (25.12.2026)
+
+Die 180 lokal importierten WAV-Dateien wurden **ausschließlich anhand ihrer Dateinamen und der konkreten Cue-Bedarfe aus `AUDIO_NEEDS_MATRIX.md`** aussortiert. Ergebnis: **58 passende Namenskandidaten bleiben erhalten, 122 nicht benötigte Dateien wurden aus dem lokalen Kandidatenbestand entfernt.** Der vollständige Upstream-`SOURCE_CATALOG.csv` bleibt als Such-/Provenienzindex erhalten. Es wurde keine Hörprüfung behauptet oder durchgeführt.
+
+### Behaltene Namensgruppen
+- Physische Interaktionen: Buch/Seiten, Papier, Stoff, Glas, Reißverschluss, Türgong, Spritzwasser.
+- Mechanik: Schalter und Verriegelung.
+- Telefon: Vibrationsgeräusche.
+- UI/Benachrichtigung: generische Bestätigung, Fehler, Hover/Click und Notification-Töne.
+- Kamera: Shutter/Flash.
+
+### Aussortierte Namensgruppen
+- Nicht benötigte Tastatur-/Typing-Varianten, Münz-/Geldsounds, generische Cinematic-/Impact-/Sparkle-/Whoosh-Effekte, Uhr-/Tonleitern, Telefonklingeln/-tastatur und redundante Notification-Varianten ohne konkreten Cue-Bezug.
+- Holz-Foley wurde nicht behalten: Die Bedarfsmatrix weist für die betroffenen Innenräume Laminat aus; Holz ist nicht als generischer Ersatz freigegeben.
+- Die Auswahl ist eine **Namensvorauswahl**, keine Aussage über Klangqualität, Lizenzfreigabe oder endgültige Runtime-Eignung.
+
+### Ergebnisdateien
+- Lokaler WAV-Bestand: 58 Dateien.
+- Aus dem lokalen Bestand entfernt: 122 Dateien.
+- Keine QA-/OGG-Kopien erzeugt; behaltene WAV-Originale unverändert.

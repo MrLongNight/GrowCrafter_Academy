@@ -272,3 +272,8 @@ Dieser Abschnitt hält den tatsächlichen Repository-Bestand fest. Er trennt Roh
 - Diese Ableitungen waren kein kuratierter Kandidatenbestand und werden vollständig entfernt. Die 180 Original-WAV-Dateien sowie `SOURCE_CATALOG.csv`, `SOURCE.txt` und die Quellen-Lizenzunterlagen bleiben unverändert erhalten.
 - Die Workflow-Automation und das Skript für die pauschale Konvertierung werden entfernt. Künftig erfolgt die Verarbeitung ausschließlich nach fachlicher Auswahl eines konkreten Kandidaten und dokumentierter Cue-Zuordnung.
 - Status: **180 WAV-Rohkandidaten ungeprüft; 0 davon durch diesen Batch als passend bestätigt.** Die 10 in der Bedarfsmatrix genannten CC0-Rohkandidaten bleiben ebenfalls ungeprüft, bis sie einzeln angehört und zugeordnet wurden.
+
+
+## 13. Bereinigung des 180-WAV-Importbestands (25.12.2026)
+
+Die 180 importierten WAV-Dateien wurden anhand der Dateibezeichnungen gegen die konkreten Soundbedarfe der `AUDIO_NEEDS_MATRIX.md` vorsortiert. **58 namensbezogene Kandidaten bleiben im lokalen Quellenordner; 122 nicht benötigte Dateien wurden entfernt.** Es wurden keine Dateien konvertiert oder dupliziert. Der vollständige Upstream-Quellenkatalog bleibt als Index erhalten. Die Vorauswahl ist keine Hör-, Qualitäts- oder Lizenzfreigabe.
