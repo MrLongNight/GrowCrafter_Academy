@@ -21,6 +21,54 @@ void main() {
 
   Future<AssetRegistry> loadRegistry() async => cachedRegistry;
 
+  test('S01 sprite bottom padding matches measured file prefixes', () {
+    expect(s01SpriteBottomPadFraction('cat_sleep_trans_f01.webp'), 24 / 180);
+    expect(
+      s01SpriteBottomPadFraction('cat_wake_greet_trans_f01.webp'),
+      23 / 180,
+    );
+    expect(s01SpriteBottomPadFraction('shelf_set_a_01_trans.webp'), 16 / 180);
+    expect(s01SpriteBottomPadFraction('shelf_set_a_07_trans.webp'), 30 / 180);
+    expect(s01SpriteBottomPadFraction('shelf_set_a_09_trans.webp'), 29 / 180);
+    expect(s01SpriteBottomPadFraction('shelf_set_b_01_trans.webp'), 23 / 180);
+    expect(s01SpriteBottomPadFraction('shelf_set_b_03_trans.webp'), 20 / 180);
+    expect(s01SpriteBottomPadFraction('shelf_set_b_05_trans.webp'), 20 / 180);
+    expect(s01SpriteBottomPadFraction('shelf_set_b_08_trans.webp'), 28 / 180);
+    expect(s01SpriteBottomPadFraction('shelf_set_b_09_trans.webp'), 27 / 180);
+    expect(s01SpriteBottomPadFraction('shelf_set_b_16_trans.webp'), 27 / 180);
+    expect(s01SpriteBottomPadFraction('shelf_set_b_10_trans.webp'), 32 / 180);
+    expect(s01SpriteBottomPadFraction('shelf_set_b_15_trans.webp'), 32 / 180);
+    expect(s01SpriteBottomPadFraction('shelf_set_b_11_trans.webp'), 18 / 180);
+    expect(s01SpriteBottomPadFraction('shelf_set_b_12_trans.webp'), 34 / 180);
+    expect(s01SpriteBottomPadFraction('shelf_set_b_13_trans.webp'), 26 / 180);
+    expect(s01SpriteBottomPadFraction('shelf_set_b_14_trans.webp'), 21 / 180);
+    expect(
+      s01SpriteBottomPadFraction('shopkeeper_upper_idle_trans_f01.webp'),
+      42 / 520,
+    );
+    expect(
+      s01SpriteBottomPadFraction('shopkeeper_upper_talk_trans_f01.webp'),
+      57 / 520,
+    );
+    expect(
+      s01SpriteBottomPadFraction('shopkeeper_upper_explain_trans_f01.webp'),
+      59 / 520,
+    );
+    expect(
+      s01SpriteBottomPadFraction('shopkeeper_upper_react_trans_f01.webp'),
+      80 / 520,
+    );
+    expect(
+      s01SpriteBottomPadFraction('door_security_trans_g02_f01.webp'),
+      146 / 720,
+    );
+    expect(
+      s01SpriteBottomPadFraction('door_security_trans_g03_f01.webp'),
+      195 / 720,
+    );
+    expect(s01SpriteBottomPadFraction('tent_demo_01_trans.webp'), 0.0);
+  });
+
   testWidgets('S01 composes the approved shop asset groups into the room', (
     tester,
   ) async {

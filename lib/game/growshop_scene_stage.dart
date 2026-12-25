@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/scene_layout_config.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
@@ -15,6 +17,41 @@ enum GrowshopCustomerMode { browse, idle }
 
 /// Shopkeeper presentation states selected by the interaction layer.
 enum GrowshopShopkeeperMode { idle, talk, wave, clipboard, explain, react }
+
+/// Returns the measured transparent padding below approved S01 sprites.
+@visibleForTesting
+double s01SpriteBottomPadFraction(String assetFile) {
+  if (assetFile.contains('cat_sleep_trans_')) return 24 / 180;
+  if (assetFile.contains('cat_wake_greet_trans_')) return 23 / 180;
+  if (assetFile.contains('shelf_set_a_01_trans')) return 16 / 180;
+  if (assetFile.contains('shelf_set_a_07_trans')) return 30 / 180;
+  if (assetFile.contains('shelf_set_a_09_trans')) return 29 / 180;
+  if (assetFile.contains('shelf_set_b_01_trans')) return 23 / 180;
+  if (assetFile.contains('shelf_set_b_03_trans') ||
+      assetFile.contains('shelf_set_b_05_trans')) {
+    return 20 / 180;
+  }
+  if (assetFile.contains('shelf_set_b_08_trans')) return 28 / 180;
+  if (assetFile.contains('shelf_set_b_09_trans') ||
+      assetFile.contains('shelf_set_b_16_trans')) {
+    return 27 / 180;
+  }
+  if (assetFile.contains('shelf_set_b_10_trans') ||
+      assetFile.contains('shelf_set_b_15_trans')) {
+    return 32 / 180;
+  }
+  if (assetFile.contains('shelf_set_b_11_trans')) return 18 / 180;
+  if (assetFile.contains('shelf_set_b_12_trans')) return 34 / 180;
+  if (assetFile.contains('shelf_set_b_13_trans')) return 26 / 180;
+  if (assetFile.contains('shelf_set_b_14_trans')) return 21 / 180;
+  if (assetFile.contains('shopkeeper_upper_idle_trans_')) return 42 / 520;
+  if (assetFile.contains('shopkeeper_upper_talk_trans_')) return 57 / 520;
+  if (assetFile.contains('shopkeeper_upper_explain_trans_')) return 59 / 520;
+  if (assetFile.contains('shopkeeper_upper_react_trans_')) return 80 / 520;
+  if (assetFile.contains('door_security_trans_g02_')) return 146 / 720;
+  if (assetFile.contains('door_security_trans_g03_')) return 195 / 720;
+  return 0.0;
+}
 
 /// Runtime composition for S01, driven by approved manifest files.
 class GrowshopSceneStage extends StatefulWidget {
@@ -788,6 +825,23 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       'center' => const Offset(-0.5, -0.5),
       _ => const Offset(-0.5, -1),
     };
+    final bottomPadFraction = s01SpriteBottomPadFraction(entry.file);
+    final image = Image.asset(
+      entry.file,
+      key: key,
+      width: width,
+      height: height,
+      fit: BoxFit.contain,
+      alignment: Alignment.bottomCenter,
+      gaplessPlayback: true,
+      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    );
+    final bottomPaddedImage = bottomPadFraction > 0
+        ? Transform.translate(
+            offset: Offset(0, bottomPadFraction * height),
+            child: image,
+          )
+        : image;
     return Positioned(
       left: left,
       top: top,
@@ -799,16 +853,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
           child: Align(
             alignment: Alignment.bottomCenter,
             child: ExcludeSemantics(
-              child: Image.asset(
-                entry.file,
-                key: key,
-                width: width,
-                height: height,
-                fit: BoxFit.contain,
-                alignment: Alignment.bottomCenter,
-                gaplessPlayback: true,
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
-              ),
+              child: bottomPaddedImage,
             ),
           ),
         ),
@@ -1531,6 +1576,13 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       gaplessPlayback: true,
       errorBuilder: (_, _, _) => const SizedBox.shrink(),
     );
+    final bottomPadFraction = s01SpriteBottomPadFraction(entry.file);
+    final bottomPaddedImage = bottomPadFraction > 0
+        ? Transform.translate(
+            offset: Offset(0, bottomPadFraction * height),
+            child: image,
+          )
+        : image;
     return Positioned(
       left: left,
       top: top,
@@ -1543,8 +1595,8 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
             alignment: Alignment.bottomCenter,
             child: ExcludeSemantics(
               child: opacity >= 1
-                  ? image
-                  : Opacity(opacity: opacity, child: image),
+                  ? bottomPaddedImage
+                  : Opacity(opacity: opacity, child: bottomPaddedImage),
             ),
           ),
         ),
