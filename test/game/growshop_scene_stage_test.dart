@@ -409,6 +409,47 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('S01 door visibility follows its open state', (tester) async {
+    final registry = await loadRegistry();
+    tester.view.physicalSize = const Size(1280, 720);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    Future<void> pumpForeground({required bool doorOpen}) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SizedBox(
+            width: 1280,
+            height: 720,
+            child: GrowshopSceneForeground(
+              registry: registry,
+              hourOfDay: 12,
+              animate: false,
+              doorOpen: doorOpen,
+              layoutConfig: cachedLayout,
+              variationSeed: 7,
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+    }
+
+    final door = find.byKey(const Key('s01-l3-door'));
+    final doorOpacity = find.ancestor(of: door, matching: find.byType(Opacity));
+
+    await pumpForeground(doorOpen: false);
+    expect(door, findsOneWidget);
+    expect(doorOpacity, findsOneWidget);
+    expect(tester.widget<Opacity>(doorOpacity).opacity, 0);
+
+    await pumpForeground(doorOpen: true);
+    expect(door, findsOneWidget);
+    expect(doorOpacity, findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('S01 weather and disco modes select their own approved FX', (
     tester,
   ) async {

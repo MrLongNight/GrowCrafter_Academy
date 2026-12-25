@@ -93,6 +93,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     initialIndex: widget.initialTab.clamp(0, 1),
   );
   String? _selectedCategory;
+  bool _doorOpen = false;
 
   @override
   void initState() {
@@ -105,6 +106,15 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
   void dispose() {
     _tabs.dispose();
     super.dispose();
+  }
+
+  Future<void> _openSeedshopDoor() async {
+    setState(() => _doorOpen = true);
+    if (widget.animateScene) {
+      await Future<void>.delayed(const Duration(milliseconds: 220));
+    }
+    if (!mounted) return;
+    widget.onOpenSeedshop?.call();
   }
 
   Future<_DmiShopData> _loadData() async {
@@ -981,7 +991,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
             sceneId: 'S01_growshop',
             resultId: 'scene.open_seedshop',
           ),
-          onArrive: widget.onOpenSeedshop!,
+          onArrive: _openSeedshopDoor,
         ),
     ];
 
@@ -991,6 +1001,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
         child: WalkerCharacter(
           key: const Key('dmi-growshop-walker'),
           characterLabel: l10n.menu_subtitle,
+          initialPosition: const Offset(0.58, 0.89),
           walkablePolygon: const [
             Offset(0.03, 0.78),
             Offset(0.97, 0.78),
@@ -1004,6 +1015,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
             layoutConfig: data.layoutConfig,
             variationSeed: _variationSeed,
             discoMode: widget.discoMode,
+            doorOpen: _doorOpen,
             playerY: playerY,
           ),
           onInteraction: (interaction) =>
