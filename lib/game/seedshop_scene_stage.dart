@@ -1,10 +1,27 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/rendering.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
+import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
+import 'package:growcrafter_academy/game/scene_layout_config.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// Returns measured transparent padding below approved S02 sprites.
+@visibleForTesting
+double s02SpriteBottomPadFraction(String assetFile) {
+  if (assetFile.contains('grow_tables_benches_2x2_')) return 0.321;
+  if (assetFile.contains('grow_tables_benches_')) return 0.283;
+  if (assetFile.contains('led_bars_climate_xl_')) return 0.314;
+  if (assetFile.contains('mother_plants_giant_woody_wind_')) return 0.222;
+  if (assetFile.contains('mother_plants_set_a_')) return 0.207;
+  if (assetFile.contains('mother_plants_set_b_')) return 0.190;
+  if (assetFile.contains('propagation_domes_m_')) return 0.147;
+  if (assetFile.contains('cellar_cat_sequence_')) return 0.117;
+  return 0.0;
+}
 
 /// Interactive 16:9 visual stage for `S02_seedshop` (`W3.2` / `M9.3`).
 ///
@@ -22,6 +39,11 @@ class SeedshopSceneStage extends StatefulWidget {
     this.onTapCounter,
     this.enableCounterHotspot = true,
     this.animate = true,
+    this.layoutConfig,
+    this.variationSeed,
+    this.airlockOpen = false,
+    this.vegLightsOn = true,
+    this.propagationLightsOn = true,
     super.key,
   });
 
@@ -44,6 +66,21 @@ class SeedshopSceneStage extends StatefulWidget {
   /// Enables periodic sprite-frame playback (disabled when reduced motion).
   final bool animate;
 
+  /// Optional parsed S02 layout for seeded scene composition.
+  final SceneLayoutConfig? layoutConfig;
+
+  /// Per-visit seed; null keeps the legacy composition.
+  final int? variationSeed;
+
+  /// Whether the airlock door is open.
+  final bool airlockOpen;
+
+  /// Whether the vegetation lights are active.
+  final bool vegLightsOn;
+
+  /// Whether the propagation shelf lights are active.
+  final bool propagationLightsOn;
+
   @override
   State<SeedshopSceneStage> createState() => _SeedshopSceneStageState();
 }
@@ -52,6 +89,8 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
   static const _sceneId = 'S02_seedshop';
   Timer? _frameTimer;
   int _frameTick = 0;
+  List<SceneLayoutPlacement>? _cachedLayoutPlacements;
+  String? _layoutPlacementsCacheKey;
   bool _counterCloseup = false;
 
   @override
@@ -63,7 +102,9 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
   @override
   void didUpdateWidget(covariant SeedshopSceneStage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.animate != widget.animate) {
+    if (oldWidget.animate != widget.animate ||
+        (oldWidget.layoutConfig != null && oldWidget.variationSeed != null) !=
+            _usesDataDrivenLayout) {
       _syncTimer();
     }
   }
@@ -77,10 +118,202 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
   void _syncTimer() {
     _frameTimer?.cancel();
     if (!widget.animate) return;
-    _frameTimer = Timer.periodic(const Duration(milliseconds: 240), (_) {
+    final tick = _usesDataDrivenLayout ? 33 : 240;
+    _frameTimer = Timer.periodic(Duration(milliseconds: tick), (_) {
       if (!mounted) return;
       setState(() => _frameTick++);
     });
+  }
+
+  bool get _usesDataDrivenLayout =>
+      widget.layoutConfig != null && widget.variationSeed != null;
+
+  List<SceneLayoutPlacement> _selectedLayoutPlacements() {
+    final layout = widget.layoutConfig!;
+    final cacheKey = <Object>[
+      identityHashCode(layout),
+      identityHashCode(widget.registry),
+      widget.variationSeed!,
+      widget.airlockOpen,
+      widget.vegLightsOn,
+    ].join(':');
+    if (_layoutPlacementsCacheKey == cacheKey &&
+        _cachedLayoutPlacements != null) {
+      return _cachedLayoutPlacements!;
+    }
+    final placements = layout.selectPlacements(
+      registry: widget.registry,
+      seed: widget.variationSeed!,
+      demoTentOpen: false,
+      stateOverrides: <String, String>{
+        'cellar_airlock_door': widget.airlockOpen
+            ? 'clip:airlock_door_open'
+            : 'cell:airlock_door_states:r0_c0',
+        'ceiling_led_bar_left': widget.vegLightsOn
+            ? 'cell:led_bars_climate_xl:r0_c1'
+            : 'cell:led_bars_climate_xl:r0_c0',
+        'ceiling_led_bar_right': widget.vegLightsOn
+            ? 'cell:led_bars_climate_xl:r0_c1'
+            : 'cell:led_bars_climate_xl:r0_c0',
+      },
+    );
+    _layoutPlacementsCacheKey = cacheKey;
+    _cachedLayoutPlacements = placements;
+    return placements;
+  }
+
+  Widget _fullLayoutLayer(
+    AssetManifestEntry? entry, {
+    required Key key,
+  }) {
+    if (entry == null) return const SizedBox.shrink();
+    return Positioned.fill(
+      child: ExcludeSemantics(
+        child: Image.asset(
+          entry.file,
+          key: key,
+          fit: BoxFit.fill,
+          gaplessPlayback: true,
+          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
+      ),
+    );
+  }
+
+  Widget _placeLayoutEntry(
+    SceneLayoutPlacement placement,
+    AssetManifestEntry entry,
+    Rect stageRect,
+  ) {
+    final layout = widget.layoutConfig!;
+    final slot = placement.slot;
+    final scale = stageRect.width / layout.canvasWidth * slot.scale;
+    final width = slot.maxSpriteWidthFor(placement.reference) * scale;
+    final height = slot.maxSpriteHeightFor(placement.reference) * scale;
+    final left = stageRect.left + slot.x / layout.canvasWidth * stageRect.width;
+    final top = stageRect.top + slot.y / layout.canvasHeight * stageRect.height;
+    final alignment = switch (slot.anchor) {
+      'top_left' => const Offset(0, 0),
+      'center' => const Offset(-0.5, -0.5),
+      _ => const Offset(-0.5, -1),
+    };
+    final image = Image.asset(
+      entry.file,
+      key: Key('s02-l2-${slot.slotId}'),
+      width: width,
+      height: height,
+      fit: BoxFit.contain,
+      alignment: Alignment.bottomCenter,
+      gaplessPlayback: true,
+      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    );
+    final bottomPad = s02SpriteBottomPadFraction(entry.file);
+    final paddedImage = bottomPad > 0
+        ? Transform.translate(
+            offset: Offset(0, bottomPad * height),
+            child: image,
+          )
+        : image;
+    return Positioned(
+      left: left,
+      top: top,
+      child: FractionalTranslation(
+        translation: alignment,
+        child: SizedBox(
+          width: width,
+          height: height,
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: ExcludeSemantics(child: paddedImage),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDataDrivenScene(Rect stageRect, bool reducedMotion) {
+    final layout = widget.layoutConfig!;
+    final showroom = layout.resolveTimeWeatherVariant(
+      'default',
+      widget.registry,
+    );
+    final cleanplate = layout.resolveFullLayerAsset(
+      'cleanplate',
+      widget.registry,
+    );
+    final counterCloseup = layout.resolveFullLayerAsset(
+      'commercial_counter_closeup',
+      widget.registry,
+    );
+    if (_counterCloseup && counterCloseup != null) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          _fullLayoutLayer(
+            counterCloseup,
+            key: const Key('s02-l0-counter-closeup'),
+          ),
+          if (widget.enableCounterHotspot)
+            _hotspot(
+              stageRect: stageRect,
+              normalized: const Rect.fromLTWH(0.05, 0.05, 0.90, 0.90),
+              key: const Key('s02-hotspot-toggle-view'),
+              label: widget.cleanroomViewLabel,
+              onTap: _toggleView,
+            ),
+        ],
+      );
+    }
+
+    final placements = _selectedLayoutPlacements();
+    final dynamicLayers = <Widget>[];
+    for (final placement in placements) {
+      if (placement.slot.layer != 'l2_dynamic' || placement.frames.isEmpty) {
+        continue;
+      }
+      final frames = placement.frames;
+      final clipId = placement.reference.startsWith('clip:')
+          ? placement.reference.substring('clip:'.length)
+          : null;
+      final clip = clipId == null ? null : layout.clips[clipId];
+      final fps = placement.fps;
+      final rawFrame = reducedMotion || fps <= 0
+          ? 0
+          : _frameTick * 33 * fps ~/ 1000;
+      final frameIndex = clip != null && !clip.loop
+          ? rawFrame.clamp(0, frames.length - 1).toInt()
+          : rawFrame % frames.length;
+      dynamicLayers.add(
+        _placeLayoutEntry(
+          placement,
+          frames[frameIndex],
+          stageRect,
+        ),
+      );
+    }
+
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        _fullLayoutLayer(
+          showroom,
+          key: const Key('s02-l0-showroom'),
+        ),
+        _fullLayoutLayer(
+          cleanplate,
+          key: const Key('s02-l1-cleanplate'),
+        ),
+        ...dynamicLayers,
+        if (counterCloseup != null && widget.enableCounterHotspot)
+          _hotspot(
+            stageRect: stageRect,
+            normalized: const Rect.fromLTWH(0.34, 0.22, 0.32, 0.42),
+            key: const Key('s02-hotspot-toggle-view'),
+            label: widget.counterViewLabel,
+            onTap: _toggleView,
+          ),
+      ],
+    );
   }
 
   void _toggleView() {
@@ -159,6 +392,9 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
               final stageRect = SceneViewport.fitReferenceRect(
                 constraints.biggest,
               );
+              if (_usesDataDrivenLayout) {
+                return _buildDataDrivenScene(stageRect, reducedMotion);
+              }
               if (_counterCloseup && counterCloseup != null) {
                 return Stack(
                   fit: StackFit.expand,
@@ -350,4 +586,171 @@ class _RenderScreenBlendLayer extends RenderProxyBox {
     super.paint(context, offset);
     context.canvas.restore();
   }
+}
+
+/// Foreground occlusion and L4 lighting for the data-driven seedshop scene.
+class SeedshopSceneForeground extends StatelessWidget {
+  /// Creates the seedshop foreground stack.
+  const SeedshopSceneForeground({
+    required this.registry,
+    required this.layoutConfig,
+    required this.variationSeed,
+    required this.animate,
+    this.airlockOpen = false,
+    this.vegLightsOn = true,
+    this.propagationLightsOn = true,
+    this.playerY,
+    super.key,
+  });
+
+  /// Approved runtime asset registry.
+  final AssetRegistry registry;
+
+  /// Parsed S02 layout metadata.
+  final SceneLayoutConfig layoutConfig;
+
+  /// Per-visit seed shared with the stage.
+  final int variationSeed;
+
+  /// Enables scene animation.
+  final bool animate;
+
+  /// Whether the airlock door is open.
+  final bool airlockOpen;
+
+  /// Whether the vegetation lights are active.
+  final bool vegLightsOn;
+
+  /// Whether the propagation shelf lights are active.
+  final bool propagationLightsOn;
+
+  /// Normalized player-foot Y coordinate.
+  final double? playerY;
+
+  Widget? _cropLayer(
+    SceneLayoutOcclusionCrop crop,
+    AssetManifestEntry cleanplate,
+    Rect stageRect,
+  ) {
+    final cropRect = Rect.fromLTWH(
+      stageRect.left + crop.rect.x / layoutConfig.canvasWidth * stageRect.width,
+      stageRect.top + crop.rect.y / layoutConfig.canvasHeight * stageRect.height,
+      crop.rect.width / layoutConfig.canvasWidth * stageRect.width,
+      crop.rect.height / layoutConfig.canvasHeight * stageRect.height,
+    );
+    return Positioned.fromRect(
+      rect: cropRect,
+      child: ClipRect(
+        key: Key('s02-l3-occlusion-${crop.id}'),
+        child: OverflowBox(
+          alignment: Alignment.topLeft,
+          minWidth: stageRect.width,
+          maxWidth: stageRect.width,
+          minHeight: stageRect.height,
+          maxHeight: stageRect.height,
+          child: Transform.translate(
+            offset: Offset(
+              stageRect.left - cropRect.left,
+              stageRect.top - cropRect.top,
+            ),
+            child: ExcludeSemantics(
+              child: Image.asset(
+                cleanplate.file,
+                width: stageRect.width,
+                height: stageRect.height,
+                fit: BoxFit.fill,
+                gaplessPlayback: true,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget? _fxPreset(String presetId, Key key) {
+    if (layoutConfig.fxLayer != 'l4_fx_light') return null;
+    final preset = layoutConfig.fxPresets[presetId];
+    if (preset == null) return null;
+    final frames = layoutConfig.resolveFxPresetFrames(presetId, registry);
+    if (frames.isEmpty) return null;
+    return Positioned.fill(
+      child: Opacity(
+        opacity: preset.opacity,
+        child: ScreenLightOverlay(
+          child: ExcludeSemantics(
+            child: Image.asset(
+              frames.first.file,
+              key: key,
+              fit: BoxFit.fill,
+              gaplessPlayback: true,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final stageRect = SceneViewport.fitReferenceRect(constraints.biggest);
+      final cleanplate = layoutConfig.resolveFullLayerAsset(
+        'cleanplate',
+        registry,
+      );
+      const cropIds = <String>{
+        'mother_table_front',
+        'cloning_workbench_front',
+        'airlock_door_frame_left',
+        'airlock_door_frame_right',
+      };
+      final crops = <Widget>[];
+      final footY = playerY;
+      if (footY != null && footY < 0.90 && cleanplate != null) {
+        for (final crop in layoutConfig.foregroundOcclusionCrops) {
+          if (!cropIds.contains(crop.id)) continue;
+          final layer = _cropLayer(crop, cleanplate, stageRect);
+          if (layer != null) crops.add(layer);
+        }
+      }
+
+      final fxLayers = <Widget>[];
+      if (vegLightsOn) {
+        if (_fxPreset(
+              'veg_led_full_on',
+              const Key('s02-l4-veg-led'),
+            )
+            case final Widget layer) {
+          fxLayers.add(layer);
+        }
+      }
+      if (propagationLightsOn || !vegLightsOn) {
+        if (_fxPreset(
+              'propagation_shelf_work',
+              const Key('s02-l4-propagation-shelf'),
+            )
+            case final Widget layer) {
+          fxLayers.add(layer);
+        }
+      }
+      final spillPreset = airlockOpen
+          ? 'airlock_open_spill'
+          : 'window_ambient_spill';
+      final spillKey = airlockOpen
+          ? const Key('s02-l4-airlock-spill')
+          : const Key('s02-l4-window-spill');
+      if (_fxPreset(spillPreset, spillKey) case final Widget layer) {
+        fxLayers.add(layer);
+      }
+
+      return Stack(
+        key: const Key('s02-seedshop-foreground'),
+        fit: StackFit.expand,
+        children: [...crops, ...fxLayers],
+      );
+    },
+  );
 }
