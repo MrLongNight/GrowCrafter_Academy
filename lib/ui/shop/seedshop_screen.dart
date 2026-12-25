@@ -205,7 +205,13 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                 AppLocalizations.of(context)!.dmi_growshop_loading_savegame,
               ),
             )
-          : FutureBuilder<({SeedshopService service, AssetRegistry registry})>(
+          : FutureBuilder<
+              ({
+                SeedshopService service,
+                AssetRegistry registry,
+                SceneLayoutConfig layoutConfig,
+              })
+            >(
               future: _dataFuture,
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
