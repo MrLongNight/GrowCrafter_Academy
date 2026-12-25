@@ -171,3 +171,108 @@ Die 180 lokal importierten WAV-Dateien wurden **ausschließlich anhand ihrer Dat
 - Lokaler WAV-Bestand: 58 Dateien.
 - Aus dem lokalen Bestand entfernt: 122 Dateien.
 - Keine QA-/OGG-Kopien erzeugt; behaltene WAV-Originale unverändert.
+
+## 7. Repository-Audit der 58 verbliebenen WAV-Kandidaten (26.12.2026)
+
+### Abgleich und technische Metadaten
+
+Der aktuelle `main`-Tree enthält **genau 58 WAV-Dateien** unter
+`game_assets/audio/sfx/source_candidates/free-sfx-library/`. Alle **58/58**
+Dateipfade besitzen einen passenden Eintrag in `SOURCE_CATALOG.csv` (Upstream-Katalog,
+7.863 Zeilen). Dateiinventar und Katalogzuordnung sind damit vollständig abgeglichen;
+dies ist ausdrücklich **kein Hör- oder Fit-Nachweis**.
+
+- Gesamtgröße der 58 WAVs im Git-Tree: **8.069.776 Byte**.
+- Dauer laut Upstream-Katalog: **0,032–5,500 s** (arithmetisches Mittel 0,675 s).
+- Alle Einträge sind `pcm_s24le` (24-bit PCM), mono oder stereo, mit 44,1 bzw. 48 kHz.
+- Katalog-SHA-256 ist je Datei aufgeführt; die Werte stammen aus dem Upstream-`SOURCE_CATALOG.csv`, nicht aus einer erneuten lokalen Byte-Hashberechnung in diesem Audit.
+- Quellenverteilung:
+- `sfx-kit / everyday-props / 48000 / 1 / pcm_s24le`: 5 Dateien
+- `sfx-kit / foley / 48000 / 1 / pcm_s24le`: 6 Dateien
+- `sfx-kit / mechanical / 48000 / 1 / pcm_s24le`: 4 Dateien
+- `sfx-kit / notifications / 48000 / 1 / pcm_s24le`: 11 Dateien
+- `sfx-kit / phone / 48000 / 1 / pcm_s24le`: 2 Dateien
+- `sfx-kit / swishes-and-zips / 48000 / 2 / pcm_s24le`: 6 Dateien
+- `soundkit / sfx / 48000 / 2 / pcm_s24le`: 1 Dateien
+- `soundkit / sfx / 44100 / 2 / pcm_s24le`: 15 Dateien
+- `soundkit / sfx / 44100 / 1 / pcm_s24le`: 8 Dateien
+
+### Lizenz-/Provenienzbefund
+
+- `SOURCE.txt` nennt `Robj1925/free-sfx-library` als Upstream und verweist auf dessen `LICENSE-NOTES.md`.
+- Die Upstream-Lizenznotizen ordnen die vorhandenen `sfx-kit`-Dateien CC0 1.0 (Wyzowl) und die `soundkit`-Audiodateien CC0 1.0 (Soundza/Original-Creators) zu; sie erklären kommerzielle Nutzung und Bearbeitung.
+- Die in den Upstream-Notizen referenzierten Original-Lizenzdateien unter `licenses/sfx-kit/` und `licenses/soundkit/` sind im aktuellen Repository-Tree **nicht enthalten**. Die Upstream-Erklärung ist recherchiert, die lokalen Original-Lizenzbelege sind damit noch nicht vollständig vendort.
+- Upstream-Lizenznotizen: https://github.com/Robj1925/free-sfx-library/blob/main/LICENSE-NOTES.md
+
+### Vollständiger Dateikatalog
+
+| Datei relativ zu `free-sfx-library/` | Dauer | Format | Rate | Kanäle | Katalog-SHA-256 |
+|---|---:|---|---:|---:|---|
+| `sfx-kit/everyday-props/props-book-close.wav` | 0.203 s | pcm_s24le | 48000 Hz | 1 | `f2b2db6b66b58983ec3b279a6d6ba930e4eedcbe3360f18df3e708cdf00923a6` |
+| `sfx-kit/everyday-props/props-doorbell.wav` | 1.712 s | pcm_s24le | 48000 Hz | 1 | `cefafff280250b93e9b51b53235320cb08f6aa046928d5253761b35e21b0ece1` |
+| `sfx-kit/everyday-props/props-page-turn.wav` | 0.540 s | pcm_s24le | 48000 Hz | 1 | `816a38d1987dbb1cb3ca5a712a74675c819fabeea058f81f18835443a16fa6ef` |
+| `sfx-kit/everyday-props/props-splash.wav` | 0.673 s | pcm_s24le | 48000 Hz | 1 | `88f6f171cda211e2edfee3189c6cc9a7c133029c073e4acc5246c337125a4a37` |
+| `sfx-kit/everyday-props/props-zip.wav` | 0.611 s | pcm_s24le | 48000 Hz | 1 | `8ccc0786a0556bd80c897de10abf528d75c2d6f6851a012e7afa214863340d9f` |
+| `sfx-kit/foley/foley-fabric-slide.wav` | 0.440 s | pcm_s24le | 48000 Hz | 1 | `f84ce9c6e0855d9f8a92cbacd7e8c0a2fb1c4d57fd1a53c66866ffdef4bf4456` |
+| `sfx-kit/foley/foley-fabric-touch.wav` | 0.265 s | pcm_s24le | 48000 Hz | 1 | `b624d47da4c0a331f3f73e04ce81f649ff3c71613f75681b7d00cc2845f3b7e4` |
+| `sfx-kit/foley/foley-glass-slide.wav` | 0.645 s | pcm_s24le | 48000 Hz | 1 | `95527e1401864053520bf41b849be089810de16bb86ed3415d553219baebddd0` |
+| `sfx-kit/foley/foley-glass-touch.wav` | 0.469 s | pcm_s24le | 48000 Hz | 1 | `cf673adf193ee40cceefed956b500212b312397b43cfb18257584d42c8694953` |
+| `sfx-kit/foley/foley-paper-slide.wav` | 0.491 s | pcm_s24le | 48000 Hz | 1 | `5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17` |
+| `sfx-kit/foley/foley-paper-touch.wav` | 0.309 s | pcm_s24le | 48000 Hz | 1 | `37c6dd31840b0910df0f61b5714a8aba916c704a33eee6293a92603cea9e1360` |
+| `sfx-kit/mechanical/mechanical-lock-heavy.wav` | 0.464 s | pcm_s24le | 48000 Hz | 1 | `4293822c820c270ad4ad0d8e291c195a294881f4533e32ce10d99c742ef11ccb` |
+| `sfx-kit/mechanical/mechanical-lock-light.wav` | 0.293 s | pcm_s24le | 48000 Hz | 1 | `6d66a3f19aa65ae1d3edff5bd936935ebb111fb2d4bfd5a119e8e9b4fbdc3fbe` |
+| `sfx-kit/mechanical/mechanical-switch-heavy.wav` | 0.099 s | pcm_s24le | 48000 Hz | 1 | `8efa3f5ffb984eb05f381f39c21d6588c841f13941673657f0648e6511e81e17` |
+| `sfx-kit/mechanical/mechanical-switch-light.wav` | 0.032 s | pcm_s24le | 48000 Hz | 1 | `84efeec4a0cf157aa78169a55fc272b9a1d473932358c0db68d676ac03f6b5f9` |
+| `sfx-kit/notifications/notification-alert-clear.wav` | 0.656 s | pcm_s24le | 48000 Hz | 1 | `3eeef4583e8b0bc7d62e37aa8da5a73d1a49c3640f7deafb88d5ec112b8e03cf` |
+| `sfx-kit/notifications/notification-alert-soft.wav` | 0.458 s | pcm_s24le | 48000 Hz | 1 | `445160a38f200606a963e12a424a39b38e13e617fb18e24f6659011b56332eea` |
+| `sfx-kit/notifications/notification-attention-clear.wav` | 0.548 s | pcm_s24le | 48000 Hz | 1 | `cda9c0855762e8b65bf793023f9ce379f34fb2ad55580da85710a8f94a55e96f` |
+| `sfx-kit/notifications/notification-attention-soft.wav` | 0.328 s | pcm_s24le | 48000 Hz | 1 | `f4d75e08bdcfa6dc9f939cee8a973e2b9a7c96c6ef33d07ffebd20854dbde44a` |
+| `sfx-kit/notifications/notification-error-clear.wav` | 0.904 s | pcm_s24le | 48000 Hz | 1 | `ac35c3c31a1346d51699d02a43f3da19dff7f0177f3c335087700f66ec2d32de` |
+| `sfx-kit/notifications/notification-error-soft.wav` | 0.567 s | pcm_s24le | 48000 Hz | 1 | `a4fbba71503798c6c3f375b41e69d2f4dcf43866a1a29273eaa54a0280c8f339` |
+| `sfx-kit/notifications/notification-message-in-clear.wav` | 0.607 s | pcm_s24le | 48000 Hz | 1 | `56f3cea7149ec69f8aef73c7428533bb3b588d35b8916d4f33d9e1cc8b7c1e3c` |
+| `sfx-kit/notifications/notification-message-in-soft.wav` | 0.423 s | pcm_s24le | 48000 Hz | 1 | `1ded331dcb7a44c658f4f56692ec33eea5820f1c4d0442574e7cd6aea50ed460` |
+| `sfx-kit/notifications/notification-success-chime.wav` | 0.963 s | pcm_s24le | 48000 Hz | 1 | `6ef5c3d646a31b7382049f32011c44f2675cdd2524ab6ffa1c9b54533c49a44e` |
+| `sfx-kit/notifications/notification-success-clear.wav` | 0.606 s | pcm_s24le | 48000 Hz | 1 | `c1d38e500643ab7303beb2cd31c608a87c1b95fadaab339b9358208a5b5f5f99` |
+| `sfx-kit/notifications/notification-success-soft.wav` | 0.530 s | pcm_s24le | 48000 Hz | 1 | `49fa865e894e26a59dea81144844270d532fa899d7eb94f2ac0687af4a66ebc1` |
+| `sfx-kit/phone/phone-vibrate-hand.wav` | 0.344 s | pcm_s24le | 48000 Hz | 1 | `9c528b32672201e6f306ef27a3daf0e91df8fb6c0db1b93b0597ee254471880a` |
+| `sfx-kit/phone/phone-vibrate-table.wav` | 1.115 s | pcm_s24le | 48000 Hz | 1 | `60514d0497144683c6de10a48426970af3e61f3fda1aba8598b4c631ef031c5a` |
+| `sfx-kit/swishes-and-zips/zip-in-hard.wav` | 0.283 s | pcm_s24le | 48000 Hz | 2 | `cc7ac891e6c5859ded16b886445e2891aad0067a8fce5c53e1153c661eccd219` |
+| `sfx-kit/swishes-and-zips/zip-in-medium.wav` | 0.349 s | pcm_s24le | 48000 Hz | 2 | `9df62ced1c90dc50943829c8fdd8e804a7add2d6e92b4b219a586f066dedf559` |
+| `sfx-kit/swishes-and-zips/zip-in-soft.wav` | 0.414 s | pcm_s24le | 48000 Hz | 2 | `6717856c6d9b034cdb741b606060c3ba73b7d029b532fc1b5319870e73507d57` |
+| `sfx-kit/swishes-and-zips/zip-out-hard.wav` | 0.199 s | pcm_s24le | 48000 Hz | 2 | `b6371cca73f522ad52eb70b50e2189b2ef972043cf1617db4355b41f9684439c` |
+| `sfx-kit/swishes-and-zips/zip-out-medium.wav` | 0.256 s | pcm_s24le | 48000 Hz | 2 | `1fdcc8b61338f5523ac7142b0c967b2ec3cd31896812f5b790bd3ecb9306019e` |
+| `sfx-kit/swishes-and-zips/zip-out-soft.wav` | 0.307 s | pcm_s24le | 48000 Hz | 2 | `74afbc5315e43b0e5cb50dc7b3153decf5eca2cf94eddaf0d8138dffde9c917e` |
+| `soundkit/sfx/book-page-flip.wav` | 1.075 s | pcm_s24le | 48000 Hz | 2 | `ce98169c4425bb59e17ce359659cdaa290b6cf82383025585b389a39a342d2e0` |
+| `soundkit/sfx/bright-cloth-swish.wav` | 1.148 s | pcm_s24le | 44100 Hz | 2 | `2c7932887f8e364772d4a2b3272364e3d0da2fedb18f1490cc50866d3d7b1c49` |
+| `soundkit/sfx/bright-notification-chime.wav` | 0.464 s | pcm_s24le | 44100 Hz | 2 | `734ed6e19765e9d9b43a5825a84ac0c69f34a7ed08fa6cce09e30ec7398ada6d` |
+| `soundkit/sfx/bright-ui-hover.wav` | 0.135 s | pcm_s24le | 44100 Hz | 2 | `cc7aa6520a39d14605486b6c5cc9ae63b7e343e3582089f1fee3d8617a192569` |
+| `soundkit/sfx/bubble-pop-ui-tap.wav` | 0.242 s | pcm_s24le | 44100 Hz | 1 | `b980f4523bfb3bca338d992dcc082e874295e5a05871c85d2b1831857c2c3125` |
+| `soundkit/sfx/camera-flash-clicks.wav` | 5.500 s | pcm_s24le | 44100 Hz | 2 | `2aa19b69871f57e7a4d1e04c75a825215a40a7b09b3427137545dba96a574bc4` |
+| `soundkit/sfx/camera-shutter-click.wav` | 5.269 s | pcm_s24le | 44100 Hz | 2 | `02981d8ea8920676d617a2b085a45b238a89eeb1c2b013cfabe60a21f151fd40` |
+| `soundkit/sfx/classic-bleep-error-sound.wav` | 2.000 s | pcm_s24le | 44100 Hz | 1 | `153816f2f8cba72cc0507816b72fb5bc1532be88cb23562d28304e32d43163cf` |
+| `soundkit/sfx/clean-digital-error.wav` | 0.427 s | pcm_s24le | 44100 Hz | 2 | `57286bc0d9a5206d5c34e6f920469cf95860e909d44d8319c909dfce5356a51d` |
+| `soundkit/sfx/computer-error-beep.wav` | 0.310 s | pcm_s24le | 44100 Hz | 2 | `d5cbc44d097d00ae0ca439bc5d5bb3b129ef14ac58aa05115cd4510d3fa18efc` |
+| `soundkit/sfx/confirm-ui-beep.wav` | 0.238 s | pcm_s24le | 44100 Hz | 2 | `8455567858583702bad83d6899408a55ac819861c8de971a9793a2adf6cb3862` |
+| `soundkit/sfx/confirm-ui-chime.wav` | 0.525 s | pcm_s24le | 44100 Hz | 2 | `17ac91295093c121762078352fa89ddd53b7e46de8460926e0e3de29d1889481` |
+| `soundkit/sfx/confirmation-1.wav` | 0.290 s | pcm_s24le | 44100 Hz | 1 | `b4e9c1e130290e7758225ff54801cf14c345e62a0111f8d480f39f1c2a36aa28` |
+| `soundkit/sfx/cover-paper-tear-1.wav` | 1.071 s | pcm_s24le | 44100 Hz | 2 | `9c068251c4e0c7717fa4327a8241b27618a3911a156380ea059d47817b37802e` |
+| `soundkit/sfx/crisp-block-click.wav` | 0.758 s | pcm_s24le | 44100 Hz | 2 | `ee7360028f2785a1c7500cdd3b4c2ef86d570259498e6e60a8f5c565fc36613f` |
+| `soundkit/sfx/cute-ui-confirm.wav` | 0.499 s | pcm_s24le | 44100 Hz | 2 | `247c575d8da493ba293237428eef6ff507c0472150d6957fe745869ff694a029` |
+| `soundkit/sfx/digital-click.wav` | 0.216 s | pcm_s24le | 44100 Hz | 2 | `8ea62e8c963f8a3adb178d200215a97c10bc6bcd321b8363715e077354f87ec0` |
+| `soundkit/sfx/error-1.wav` | 0.165 s | pcm_s24le | 44100 Hz | 2 | `8a41b10fa405553a8c09e3aa9bb59070b354e66162faa375092c67fe6d2b5d27` |
+| `soundkit/sfx/error-5.wav` | 0.187 s | pcm_s24le | 44100 Hz | 1 | `db4e0fe3835919db78f2d26419a1b022c01cab01b74de5fabde81114c07ab524` |
+| `soundkit/sfx/error-beep.wav` | 0.420 s | pcm_s24le | 44100 Hz | 1 | `bf61afa659ebc64b83ab65ccbfed99a8319ce3d8df02393f0399b5de9bb1f313` |
+| `soundkit/sfx/error-notification-tone.wav` | 0.332 s | pcm_s24le | 44100 Hz | 2 | `6d97c93c962dc767054133d58688780d21f42d7c7489866e5d06d2c705e524e6` |
+| `soundkit/sfx/error-wrong-action.wav` | 0.397 s | pcm_s24le | 44100 Hz | 1 | `04f677cba18c7056d14e070c3c4f330f71bc960f0de205a040db4c76eca19f38` |
+| `soundkit/sfx/fast-cloth-swish.wav` | 0.235 s | pcm_s24le | 44100 Hz | 1 | `b6041a30ace4a16451b24b33934829b491d4c84ddd5589546aa43746087613f0` |
+| `soundkit/sfx/glass-3.wav` | 0.124 s | pcm_s24le | 44100 Hz | 1 | `0cac651a9d6afaf10a5416b534afe738dbbb89b5ea36533b349ba0032fc33993` |
+
+### Akustische Prüfung und Produktionsentscheidung
+
+- **Hörprüfung:** für 0/58 Dateien in diesem Audit durchgeführt. Dateiname, Kategorie, Dauer und technische Metadaten belegen keine reale Klangfarbe, Materialität, Aufnahmequalität oder konkrete Cue-Passung.
+- **Sound-ID-Fit:** keine Datei wird allein aufgrund ihres Namens als bestätigter Treffer eingestuft.
+- **Verarbeitung:** keine WAV wurde umbenannt, verändert oder überschrieben; keine QA-OGG wurde erzeugt. Die Kandidaten bleiben unverändert im Quellenarchiv.
+- **Matrix:** der Sechs-Spalten-Vertrag und die Bestandswerte bleiben unverändert; ohne Hör-/Fit-Nachweis wird kein `CC0-Rohkandidat vorhanden` zu `QA vorhanden` hochgestuft.
+- **Freigabe:** kein Runtime- oder Nutzer-Hörfreigabestatus wird vorweggenommen.
+
+**Audit-Ergebnis:** Dateiinventar und Upstream-Metadaten sind vollständig abgeglichen. Die akustische Auswahl sowie die lokale Ablage der Original-Lizenztexte bleiben offen; es wurden keine ungesicherten Audio-Freigaben oder Konvertierungen vorgenommen.
