@@ -947,7 +947,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   }
 
   /// Fraction of sprite height that is empty transparent padding below wheels.
-  /// Measured on the approved 420×320 S01 vehicle frames.
+  /// Measured on the approved 320px-tall S01 vehicle frames.
   static double _vehicleBottomPadFraction(String file) {
     if (file.contains('vehicle_car_mint_trans_')) return 65 / 320;
     if (file.contains('vehicle_van_white_trans_')) return 58 / 320;
