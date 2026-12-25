@@ -19,7 +19,11 @@ jobs:
       - name: Checkout main and imported WAV originals
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+          sparse-checkout: |
+            game_assets/audio/sfx/source_candidates/free-sfx-library
+            tool/assets
+          sparse-checkout-cone-mode: true
 
       - name: Install audio tools
         run: |
