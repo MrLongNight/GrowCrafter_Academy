@@ -2,18 +2,16 @@
 
 > **Chat-Ausgabe:** Im Chat nur kurz (Task-ID, Commit-Hash, 1–2 Zeilen Ergebnis). Alle Details/Probleme hier in die Datei schreiben.
 
+## `CI-01` · `P0` · `REWORK` — 6 rote CI-Widget-Tests tatsächlich beheben
+- **Commit:** `3bc71070` (`--concurrency=1` hat die Fehler nicht gelöst; Run `51912466123` rot).
+- **QM-Befund (exakt reproduziert):**
+  1. `test/game/world_scene_stages_test.dart:165` (`S10 stays locked while indexed artwork awaits approval`): `await AssetRegistry.loadFromBundle();` läuft direkt im `testWidgets` ohne `tester.runAsync(...)` → 10-Minuten-Timeout (`FakeAsync`) auf CI.
+  2. `test/ui/shop/dmi_shops_screen_test.dart` (3 Tests), `test/app/my_app_navigation_test.dart` (`dmi-shop-inventory-tab`) und `test/ui/a11y_audit_test.dart`: finden ihre Stage-/Tab-Keys (`s01-l3-ordering-terminal`, `s02-seedshop-stage`, `dmi-shop-inventory-tab`) nicht — schon ab `619742d4` (`51903918220`) reproduzierbar (auch lokal in 34 s). Prüfen, ob `pumpAfterAssets`/`setUpAll` oder ein Fehler in `DmiGrowshopScreen`/`SeedshopScreen` den Baum blockiert.
+- **Hinweis:** Ohne lokale Flutter-CLI bitte gezielt `tester.runAsync` / Lade-Wartelogik / Diff zu `dmi_shops_screen_test.dart` prüfen; CI bestätigt den Fix.
+
 ## `DEV-02` · `P1` · `IN_PROGRESS` — C01-2D-Altlasten & alte Workflows aufräumen
-- **Scope:** Alte 2D-C01-Sprites, `c01_*.dart`, `.github/workflows/assets-approve-character.yml`, `assets-c01-two-pass-candidates.yml`, `assets-normalize-c01-masters-webp.yml`, ungenutzte Legacy-Screens (`home_screen`/`shop_screen`).
-- **Aufgabe:** Alles noch Referenzierte behalten; vollständig ungenutzte C01-2D-Dateien/Workflows entfernen. Keine `.trigger`-Dateien anfassen.
-- **Audit 2026-12-26:** Keine der konkret genannten Dateien/Komponenten ist nachweislich vollständig unreferenziert. Deshalb wurden keine Dateien gelöscht.
-  - `assets-approve-character.yml` ist in `game_assets/README.md` als Freigabepipeline dokumentiert und verarbeitet Charakterfreigaben.
-  - `assets-c01-two-pass-candidates.yml` wird über die Request-Datei und manuell gestartet; es erzeugt isolierte QA-Kandidaten aus den C01-Mastern.
-  - `assets-normalize-c01-masters-webp.yml` wird über die WebP-Request-Datei gestartet und prüft/konvertiert sieben Master-Sheets.
-  - Alle vier `lib/game/c01_*.dart`-Dateien haben produktive Querverweise untereinander bzw. aus Charakterauswahl und Rig-Editor; zusätzlich bestehen dedizierte Tests.
-  - C01-Quell- und Runtime-Sprites sind über `pubspec.yaml`, Runtime-Manifest und Asset-Werkzeuge eingebunden. Die PNG-Importpaket-Sprites werden vom v3-Rig-Renderer geladen.
-  - `lib/ui/home/home_screen.dart` wird von `academy_shell_screen.dart` und Tests verwendet.
-  - `lib/ui/shop/shop_screen.dart` ist nicht als aktueller App-Einstieg verdrahtet, wird aber durch `test/ui/shop/shop_screen_test.dart` geprüft und in der Datenmodell-Dokumentation referenziert. Daher nicht vollständig ungenutzt.
-- **Blocker:** Der aktuelle Scope benennt aktive Pipelines, Runtime-Assets und getestete Legacy-Komponenten. Vor einer Löschung muss der Scope auf konkrete, tatsächlich verwaiste Dateien eingegrenzt werden.
+- **Scope:** Alte 2D-C01-Sprites, `c01_*.dart`, `.github/workflows/assets-approve-character.yml`, `assets-c01-two-pass-candidates.yml`, `assets-normalize-c01-masters-webp.yml`, `lib/ui/shop/shop_screen.dart`.
+- **Stand (`5e73ff27`):** Audit abgeschlossen — keines der genannten Elemente ist vollständig unreferenziert (`home_screen.dart` aktiv genutzt; alle C01-Workflows & `c01_*.dart` haben aktive Referenzen/Tests). **Wartet auf Scope-Entscheidung des Nutzers im Chat.**
 
 ## `DEV-03` · `P1` · `OPEN` — Stage-A Screenshot für geöffnetes Zelt (`s04_grow_room_open`)
 - **Scope:** `test_screenshots/capture_screens_test.dart`, `test_screenshots/screenshot_harness.dart`.

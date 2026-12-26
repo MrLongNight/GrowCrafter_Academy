@@ -2,9 +2,10 @@
 
 > **Chat-Ausgabe:** Im Chat nur kurz (Task-ID, Commit-Hash, 1–2 Zeilen Ergebnis). Alle Details/Probleme hier in die Datei schreiben.
 
-## `GAME-01` · `P0` · `IN_PROGRESS` — Simulations-Balance-Pass (200-Seed-Re-Run offen)
+## `GAME-01` · `P0` · `IN_PROGRESS` — Simulations-Balance-Pass (frischer CI-Lauf läuft)
+- **Commits:** `945f2a68`, `3c1d14f8`, `676beb4e`
 - **Scope:** `lib/core/sim/**`, `docs/quality/balance_report.md`, `docs/implementation/M3-simulation-status.md`, `test/core/sim/**`.
-- **Stand:** Harness-Bug (`lightOn` + `neglect`) in `945f2a68` behoben. **Noch offen:** Neuen 200-Seed-Lauf über `DEV · Simulation Balance QA` (`dev-qa-simulation-balance.yml`) auswerten und Koeffizienten nur anpassen, falls `perfect > 10 %`, `solid > 25 %` oder `neglect < 80 %`. *(Lokal in VM zu langsam — bitte GitHub-Workflow nutzen.)*
+- **Stand:** Harness trennt jetzt echte Tode von `alive unfinished` (`3c1d14f8`). Frischer 200-Seed-Workflow `DEV · Simulation Balance QA` (`51930619053`) wurde gestartet und läuft auf `3bc71070`. Danach Werte prüfen und Koeffizienten nur bei Bedarf nachjustieren.
 
 ## `GAME-03` · `P1` · `OPEN` — First-5-Minutes-Onboarding (Guided First Grow)
 - **Scope:** `lib/core/state/**`, `lib/ui/game/**`, `lib/l10n/**`, zugehörige Tests unter `test/`.

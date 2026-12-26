@@ -2,8 +2,13 @@
 
 > **Chat-Ausgabe:** Im Chat nur kurz (Task-ID, Commit-Hash, 1–2 Zeilen Ergebnis). Alle Details/Probleme hier in die Datei schreiben.
 
-## `ASSETS-02` · `P1` · `IN_PROGRESS` — S01-Pipeline-Findings in Import-Skripte überführen
+## `ASSETS-02` · `P1` · `REWORK` — S01-Pipeline-Findings in Import-Skripte überführen
+- **Commit:** `14c55d15`
 - **Scope:** `docs/world/S01_PIPELINE_FINDINGS.md` (read-only), `tool/assets/**`.
-- **Aufgabe:** Import-Gates umsetzen (`total_assets == len(items)`, Abweisung veralteter L3-Referenzen, automatische Weißrahmen-Erkennung um Magenta-Sheets vor dem Keying) + Python-Unit-Tests unter `tool/assets/test_*.py`.
+- **QM-Befund:** `PYTHONPATH=tool/assets python3 -m unittest tool/assets/test_s01_pipeline_gates.py -v` → **5 / 6 grün, 1 fehlgeschlagen:**
+  - `test_white_frame_is_trimmed_only_around_magenta_sheet`: `AssertionError: (40, 40) != (36, 36)` — der weiße Außenrahmen wurde in `tool/assets/s01_pipeline_gates.py` nicht entfernt.
+- **Nacharbeit:** Trimm-Logik / Schwellwert in `s01_pipeline_gates.py` prüfen und korrigieren, damit alle 6 Unit-Tests grün laufen.
 
-- **Umsetzung (2026-12-26):** Import-Gates für `total_assets` gegen die kanonische `assets[]`-Länge und veraltete/als superseded deklarierte L3-Dateireferenzen ergänzt. Vor dem Keying werden schmale weiße Export-Rahmen nur dann automatisch entfernt, wenn das innere Sheet als Magenta-Key-Sheet erkannt wird. Regressionstests liegen in `tool/assets/test_s01_pipeline_gates.py`. **Tests:** lokal nicht ausgeführt; Syntax-/Importprüfung und Python-Tests müssen im Repo-Runner bestätigt werden.
+## `ASSETS-03` · `P1` · `OPEN` — `seedshop_products` & `S07_balkon` Dateinamen-Prüfskript vorbereiten
+- **Scope:** `tool/assets/**`.
+- **Aufgabe:** Schlankes Prüfskript + Python-Unit-Test erstellen, das hochgeladene Zeitstempel-Dateinamen (`^\d+\.(jpg|png)$`) sofort meldet und eine klare Soll-vs-Ist-Liste gegen das jeweilige `manifest.json` ausgibt (ohne bestehende Assets zu ändern).
