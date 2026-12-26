@@ -164,6 +164,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
   Offset _joystickDelta = Offset.zero;
   WalkerHotspot? _nearbyHotspot;
   bool _showTargetIndicator = false;
+  bool _walkCompletionHandled = true;
 
   @override
   void initState() {
@@ -218,7 +219,13 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
   }
 
   void _onAnimationStatus(AnimationStatus status) {
-    if (status != AnimationStatus.completed || !mounted) return;
+    if (status != AnimationStatus.completed) return;
+    _completeWalk();
+  }
+
+  void _completeWalk() {
+    if (!mounted || _walkCompletionHandled) return;
+    _walkCompletionHandled = true;
     _finishWalk();
   }
 
@@ -279,6 +286,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     _lastFootstepIndex = -1;
     _pendingAction = onArrive;
     _pendingInteraction = interaction;
+    _walkCompletionHandled = false;
     _currentAction = 'walk';
     _showTargetIndicator = distance > 0;
     final direction = target - start;
@@ -294,11 +302,11 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
         .toInt();
     _controller.duration = Duration(milliseconds: milliseconds);
     if (distance == 0) {
-      _finishWalk();
+      _completeWalk();
       return;
     }
     setState(() {});
-    _controller.forward(from: 0);
+    _controller.forward(from: 0).then((_) => _completeWalk());
   }
 
   void _finishJoystick() {
