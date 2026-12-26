@@ -3,8 +3,71 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/sim/balance/sim_balance_harness.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
+import 'package:growcrafter_academy/core/sim/plant_state.dart';
 
 void main() {
+  test('keeps feminized plants on 12/12 after entering preflower', () {
+    final catalog = StrainCatalog.fromJsonString(
+      File('game_assets/runtime/data/strains.json').readAsStringSync(),
+    );
+    final strain = catalog.availableForMvp.firstWhere(
+      (entry) => entry.id == 'amber_drift',
+    );
+    final plant = PlantState(
+      id: 'preflower-test',
+      strainId: strain.id,
+      phenotype: const {},
+      stage: PlantStage.preflower,
+      ageSimSeconds: 35 * 86400,
+      size: 0.5,
+      moisture: 60,
+      nutrients: 60,
+      health: 100,
+      stress: 0,
+      potSizeLiters: 10,
+      careStats: const {'stageStartedAtSeconds': 30 * 86400},
+    );
+
+    expect(
+      SimBalanceHarness.floweringHoursPerDay(
+        plant: plant,
+        strain: strain,
+      ),
+      12,
+    );
+  });
+
+  test('keeps vegetative feminized plants on 18/6 before transition', () {
+    final catalog = StrainCatalog.fromJsonString(
+      File('game_assets/runtime/data/strains.json').readAsStringSync(),
+    );
+    final strain = catalog.availableForMvp.firstWhere(
+      (entry) => entry.id == 'amber_drift',
+    );
+    final plant = PlantState(
+      id: 'vegetative-test',
+      strainId: strain.id,
+      phenotype: const {},
+      stage: PlantStage.vegetative,
+      ageSimSeconds: 10 * 86400,
+      size: 0.5,
+      moisture: 60,
+      nutrients: 60,
+      health: 100,
+      stress: 0,
+      potSizeLiters: 10,
+      careStats: const {'stageStartedAtSeconds': 0},
+    );
+
+    expect(
+      SimBalanceHarness.floweringHoursPerDay(
+        plant: plant,
+        strain: strain,
+      ),
+      18,
+    );
+  });
+
   test('mini balancing report is formatted and deterministic', () {
     final catalog = StrainCatalog.fromJsonString(
       File('game_assets/runtime/data/strains.json').readAsStringSync(),

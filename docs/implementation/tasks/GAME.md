@@ -2,7 +2,7 @@
 
 > **Chat-Ausgabe:** Im Chat nur kurz (Task-ID, Commit-Hash, 1–2 Zeilen Ergebnis). Alle Details/Probleme hier in die Datei schreiben.
 
-## `GAME-05` · `P1` · `OPEN` — Ursache für `alive unfinished` (123/200 `perfect` nach 150 Tagen) prüfen
+## `GAME-05` · `P1` · `IN_PROGRESS` — Ursache für `alive unfinished` (123/200 `perfect` nach 150 Tagen) prüfen
 - **Ausgangslage:** Run `51930619053` bestätigt alle `GAME-01`-Todesraten (`perfect` 9,5 %, `solid` 11,5 %, `neglect` 100 %). Aber **123/200 `perfect`-Pflanzen** und **118/200 `solid`-Pflanzen** bleiben nach 150 Tagen lebend, aber unreif (`alive unfinished`).
 - **Scope:** `lib/core/sim/**`, `docs/quality/balance_report.md`, `test/core/sim/**`.
 - **Aufgabe:** Prüfen, warum ein Großteil der Seeds in `SimBalanceHarness` nach 150 Tagen nicht `ripe` erreicht (z. B. Blüte-Umschaltung, Photoperiode, Wachstumsrate oder `optimal-care hours = 0.0` bei `perfect`), sauber korrigieren und Unit-Tests ergänzen.

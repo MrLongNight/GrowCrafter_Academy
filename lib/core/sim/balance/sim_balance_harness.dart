@@ -29,6 +29,27 @@ enum BalanceStrategy {
 
 /// Runs complete simulated grows and renders a deterministic Markdown report.
 abstract final class SimBalanceHarness {
+  /// Returns the light schedule used for the current plant phase.
+  ///
+  /// Feminized plants remain on 12/12 after entering [PlantStage.preflower].
+  /// Requiring [PlantStage.vegetative] here would reset them to 18/6 and
+  /// prevent the preflower phase from ever advancing.
+  static double floweringHoursPerDay({
+    required PlantState plant,
+    required StrainDef strain,
+  }) {
+    if (strain.type == StrainType.auto) return 18;
+    if (plant.stage == PlantStage.preflower) return 12;
+    final stageStartedAt = plant.careStats['stageStartedAtSeconds'];
+    final stageAge = plant.ageSimSeconds -
+        (stageStartedAt is int ? stageStartedAt : 0);
+    if (plant.stage == PlantStage.vegetative &&
+        stageAge >= strain.vegRecommendedDays * 86400) {
+      return 12;
+    }
+    return 18;
+  }
+
   /// Simulates [seedCount] independent seeds for every requested strategy.
   static String run({
     required StrainCatalog catalog,
@@ -158,15 +179,10 @@ _simulate({
 
   const maxMinutes = 150 * 24 * 60;
   for (var minute = 0; minute < maxMinutes; minute++) {
-    final stageStartedAt = plant.careStats['stageStartedAtSeconds'];
-    final stageAge =
-        plant.ageSimSeconds - (stageStartedAt is int ? stageStartedAt : 0);
-    final floweringSchedule = strain.type == StrainType.auto
-        ? 18.0
-        : plant.stage == PlantStage.vegetative &&
-              stageAge >= strain.vegRecommendedDays * 86400
-        ? 12.0
-        : 18.0;
+    final floweringSchedule = SimBalanceHarness.floweringHoursPerDay(
+      plant: plant,
+      strain: strain,
+    );
     final hour = (plant.ageSimSeconds ~/ 3600) % 24;
     final lightOn = hour >= 6 && hour < 6 + floweringSchedule;
     final result = PlantSimulation.advanceMinute(
