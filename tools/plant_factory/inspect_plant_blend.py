@@ -349,18 +349,22 @@ def export_probe(output_path, hero_object="", include_objects=None, texture_max_
     # The glTF exporter can then emit compact EXT_mesh_gpu_instancing data.
     bpy.context.view_layer.update()
     depsgraph = bpy.context.evaluated_depsgraph_get()
-    for instance in list(depsgraph.object_instances):
+    particle_instance_records = []
+    for instance in depsgraph.object_instances:
         if not instance.is_instance or not instance.particle_system:
             continue
-        emitter = (
-            bpy.data.objects.get(instance.parent.name)
-            if instance.parent else None
+        emitter_name = instance.parent.name if instance.parent else ""
+        source_name = (
+            instance.instance_object.name if instance.instance_object else ""
         )
-        source_instance = instance.instance_object
-        source = (
-            bpy.data.objects.get(source_instance.name)
-            if source_instance else None
-        )
+        particle_instance_records.append((
+            emitter_name, source_name, instance.matrix_world.copy()
+        ))
+    # Copy only plain Python values before creating objects, because scene edits
+    # invalidate the dependency-graph instance wrappers.
+    for emitter_name, source_name, instance_matrix in particle_instance_records:
+        emitter = bpy.data.objects.get(emitter_name)
+        source = bpy.data.objects.get(source_name)
         if emitter not in allowed or source not in mapping:
             continue
         template = mapping[source]
@@ -375,7 +379,7 @@ def export_probe(output_path, hero_object="", include_objects=None, texture_max_
         duplicate.data = template.data
         scene.collection.objects.link(duplicate)
         duplicate.parent = particle_instance_root
-        duplicate.matrix_world = instance.matrix_world.copy()
+        duplicate.matrix_world = instance_matrix
         particle_instance_copies.append(duplicate)
         particle_instance_counts[emitter.name] = (
             particle_instance_counts.get(emitter.name, 0) + 1
