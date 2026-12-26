@@ -17,4 +17,5 @@
 - **Kurz melden, Details in die Task-Datei:** Gib dem Nutzer im Chat am Ende einer Aufgabe **nur ganz kurze Infos** (Task-ID, Commit-Hash, 1–2 Zeilen Ergebnis/Status). Alle relevanten Details (z. B. Probleme, Blocker, technische Befunde) direkt in deine `tasks/<LANE>.md` schreiben.
 - **Datei bleibt klein:** Sobald Antigravity einen Task mit `DONE (QM)` abnimmt, wird er aus der Lane-Datei **gelöscht** (kein wachsendes Archiv).
 - Statuswerte: `OPEN` → `IN_PROGRESS` → `READY_FOR_QM` → (`REWORK` oder Entfernung nach `DONE (QM)` durch Antigravity).
+- **Screenshots & Android-Tests (Commit-Tag):** Wenn im Task unter `CI-Prüfung (Commit-Tag)` ein Tag steht (z. B. `[ci:screenshots=s02_seedshop]`, `[ci:viewport=phone_20_9]`, `[ci:goldens=s02_seedshop]` oder `[ci:android=03_s02_seedshop]`), dieses Tag direkt in die Commit-Message übernehmen — CI erzeugt dann automatisch das Prüf-Artifact (`growcrafter-academy-screenshots` / `agent-verify-feedback`), ohne manuelles Starten.
 - Keine Nutzer-Fragen in `.md`-Dateien parken — offene Entscheidungen klärt der Nutzer ausschließlich im Chat.
