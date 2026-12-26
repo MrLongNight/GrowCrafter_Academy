@@ -68,6 +68,24 @@ def inspect_object(obj, depsgraph):
         "shape_keys": keys,
         "parent": obj.parent.name if obj.parent else None,
         "animation_data": bool(obj.animation_data),
+        "particle_systems": [
+            {
+                "name": system.name,
+                "settings": system.settings.name if system.settings else None,
+                "count": system.settings.count if system.settings else None,
+                "type": system.settings.type if system.settings else None,
+                "render_type": system.settings.render_type if system.settings else None,
+                "instance_object": (
+                    system.settings.instance_object.name
+                    if system.settings and system.settings.instance_object else None
+                ),
+                "instance_collection": (
+                    system.settings.instance_collection.name
+                    if system.settings and system.settings.instance_collection else None
+                ),
+            }
+            for system in obj.particle_systems
+        ] if obj.type == "MESH" else [],
     }
 
 
@@ -114,6 +132,22 @@ def build_report(source):
                 obj.animation_data and len(obj.animation_data.nla_tracks)
                 for obj in bpy.data.objects
             ),
+            "is_empty": action.is_empty,
+            "layers": [
+                {
+                    "name": layer.name,
+                    "strips": [
+                        {
+                            "type": strip.type,
+                            "frame_start": float(strip.frame_start),
+                            "frame_end": float(strip.frame_end),
+                        }
+                        for strip in layer.strips
+                    ],
+                }
+                for layer in action.layers
+            ] if hasattr(action, "layers") else [],
+        }
         }
         for action in bpy.data.actions
     ]
@@ -248,11 +282,18 @@ def export_probe(output_path, hero_object="", texture_max_edge=1024, decimate_ra
         raise RuntimeError("Hero mesh not found: " + hero_object)
     allowed = set(originals) if hero is None else {hero}
     if hero is not None:
-        for modifier in hero.modifiers:
-            if modifier.type == "ARMATURE" and modifier.object:
-                allowed.add(modifier.object)
-        if hero.parent:
-            allowed.add(hero.parent)
+        pending = [hero]
+        while pending:
+            current = pending.pop()
+            for child in current.children:
+                if child not in allowed:
+                    allowed.add(child)
+                    pending.append(child)
+            if current.parent and current.parent not in allowed:
+                allowed.add(current.parent)
+            for modifier in current.modifiers:
+                if modifier.type == "ARMATURE" and modifier.object:
+                    allowed.add(modifier.object)
     for original in originals:
         if original not in allowed:
             continue
@@ -362,6 +403,8 @@ def main():
     }
     report["probe_notes"] = [
         "Probe export settings: " + json.dumps(report["probe_settings"]),
+        "Particle systems are inventoried in JSON; Blender glTF export does not "
+        "serialize legacy particle-system instancing as native glTF geometry.",
         "Only the requested hero mesh and its armature/parent dependencies "
         "are exported when --hero-object is supplied.",
         "File textures are resized in-memory to the requested maximum edge.",
@@ -405,6 +448,10 @@ def main():
             "| {name} | {type} | {vertices_evaluated} | "
             "{triangles_evaluated} |".format(**obj)
         )
+    lines.extend(["", "## Particle systems", ""])
+    for obj in report["objects"]:
+        for particle in obj.get("particle_systems", []):
+            lines.append("- " + obj["name"] + ": " + json.dumps(particle))
     lines.extend(["", "## Probe exclusions", ""])
     lines.extend("- " + name for name in report["probe_excluded_objects"])
     lines.extend(["", "## Probe decimation", ""])
