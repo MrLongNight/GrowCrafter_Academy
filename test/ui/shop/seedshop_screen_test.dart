@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
@@ -12,7 +11,9 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('keeps the initial walker above the offers sheet', (tester) async {
+  testWidgets(
+    'keeps the initial walker above the offers sheet',
+    (tester) async {
     final initialState = GameState.initial(
       nowUtc: DateTime.utc(2026),
       rng: SeededRng(1),
@@ -51,6 +52,7 @@ void main() {
       find.byKey(const Key('seedshop-offers-sheet')),
     );
     expect(walker.bottom, lessThanOrEqualTo(sheet.top));
-    expect(tester.takeException(), isNull);
-  });
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
