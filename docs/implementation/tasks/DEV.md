@@ -44,5 +44,6 @@
 - **Android:** `io.flutter.embedding.android.EnableFlutterGPU=true` als `<meta-data>` unter `<application>` ergänzt; Impeller bleibt der native Renderer.
 - **Gameplay:** Keine Dateien unter `lib/ui/**` oder `lib/game/**` verändert.
 - **Lockfile:** Auf `flutter_scene` 0.25.1 aufgelöst; die neuen Laufzeit-/Build-Hook-Abhängigkeiten sind im Lockfile ergänzt. Flutter-Mindestversion im Lockfile auf 3.47.6 angehoben.
+- **CI-Fix (Run #243):** `flutter pub get` bestätigte `scene3d 0.25.0` als zusätzliche Abhängigkeit und entfernte die nicht mehr benötigten Einträge `cli_util`, `glob` und `native_toolchain_c`. Die zuvor manuell übernommene Lockfile-Fassung hatte diese Resolver-Differenzen und doppelte Leerzeilen; Lockfile wird exakt an den Resolver-Befund angepasst. QA-/Android-Build-Verifikation läuft danach erneut.
 - **Verifikation:** Android-APK-Build und `[ci:screenshots=s04_grow_room]` nach Commit prüfen; bis zur Prüfung bleibt der Task `IN_PROGRESS`.
 
