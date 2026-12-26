@@ -234,8 +234,12 @@ def export_probe(output_path):
     originals = list(scene.objects)
     pairs, mesh_copies, material_copies = [], [], []
     decimate_ratios = {}
+    excluded_objects = []
     for original in originals:
         if original.type not in {"MESH", "ARMATURE", "EMPTY"}:
+            continue
+        if original.type == "MESH" and original.name.lower() == "terrain":
+            excluded_objects.append(original.name)
             continue
         duplicate = original.copy()
         if original.type == "MESH":
@@ -255,9 +259,7 @@ def export_probe(output_path):
             new.parent = mapping[old.parent]
         new.matrix_world = old.matrix_world.copy()
     for duplicate in mesh_copies:
-        is_terrain = duplicate.name.lower().startswith("terrain")
-        ratio = 0.08 if is_terrain else 0.25
-        decimate_ratios[duplicate.name] = ratio
+        decimate_ratios[duplicate.name] = 0.25
         modifier = duplicate.modifiers.new(
             name="Probe_Decimate", type="DECIMATE"
         )
@@ -303,7 +305,7 @@ def export_probe(output_path):
     for material in material_copies:
         if material.users == 0:
             bpy.data.materials.remove(material)
-    return decimate_ratios
+    return decimate_ratios, excluded_objects
 
 
 def main():
@@ -316,7 +318,9 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=str(source))
     report = build_report(source)
     glb = output / "plant_probe.glb"
-    report["probe_decimate_ratios"] = export_probe(glb)
+    report["probe_decimate_ratios"], report["probe_excluded_objects"] = (
+        export_probe(glb)
+    )
     size = glb.stat().st_size
     report["probe_glb"] = {
         "file": glb.name,
@@ -326,7 +330,9 @@ def main():
         "within_target": 150 * 1024 <= size <= 600 * 1024,
     }
     report["probe_notes"] = [
-        "Copied mesh objects use a 0.25 Decimate ratio; Terrain uses 0.08.",
+        "Copied plant meshes use a 0.25 Decimate ratio.",
+        "The environment Terrain mesh is excluded from the plant-focused GLB; "
+        "it remains fully represented in the source inspection report.",
         "File textures are resized in-memory to a 512px maximum edge.",
         "Legacy diffuse/mix materials are converted on copied materials "
         "to glTF Principled BSDF nodes; packed color and normal images "
@@ -368,6 +374,8 @@ def main():
             "| {name} | {type} | {vertices_evaluated} | "
             "{triangles_evaluated} |".format(**obj)
         )
+    lines.extend(["", "## Probe exclusions", ""])
+    lines.extend("- " + name for name in report["probe_excluded_objects"])
     lines.extend(["", "## Probe decimation", ""])
     for name, ratio in report["probe_decimate_ratios"].items():
         lines.append(f"- {name}: {ratio:.2f}")
