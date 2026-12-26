@@ -1,0 +1,52 @@
+name: "DEV · App-Journey UI-Flow Tests"
+
+# Fast headless UI-Interaction smoke gate (Schicht 1, ~30-45s, no emulator).
+# Covers only currently working screens/flows and grows with each completed feature.
+on:
+  workflow_call:
+    inputs:
+      scenarios:
+        description: "Comma-separated scenario IDs or 'all'"
+        required: false
+        type: string
+        default: "all"
+  workflow_dispatch:
+    inputs:
+      scenarios:
+        description: "Comma-separated scenario IDs or 'all'"
+        required: false
+        type: string
+        default: "all"
+
+permissions:
+  contents: read
+
+jobs:
+  app-journeys:
+    name: App-Journey UI-Flow Smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      - name: Run headless App-Journey UI-Flow tests
+        timeout-minutes: 5
+        env:
+          SCENARIOS: ${{ inputs.scenarios || 'all' }}
+        run: |
+          flutter test --no-pub test_journeys/app_journey_smoke_test.dart \
+            --reporter expanded \
+            --dart-define="SCENARIOS=${SCENARIOS}"

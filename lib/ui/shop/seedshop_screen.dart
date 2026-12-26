@@ -30,6 +30,7 @@ class SeedshopScreen extends ConsumerStatefulWidget {
     this.animateScene = true,
     this.onPlayAudio,
     this.onGameplayInteraction,
+    this.variationSeed,
     super.key,
   });
 
@@ -45,6 +46,9 @@ class SeedshopScreen extends ConsumerStatefulWidget {
   /// Validates and forwards stable gameplay events to the host integration.
   final bool Function(GameplayInteraction interaction)? onGameplayInteraction;
 
+  /// Optional deterministic seed for scene prop variation (tests).
+  final int? variationSeed;
+
   @override
   ConsumerState<SeedshopScreen> createState() => _SeedshopScreenState();
 }
@@ -58,7 +62,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
   @override
   void initState() {
     super.initState();
-    _variationSeed = math.Random().nextInt(0x7fffffff);
+    _variationSeed = widget.variationSeed ?? math.Random().nextInt(0x7fffffff);
   }
 
   @override
@@ -95,9 +99,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
   >
   _loadData() async {
     final loaded = await Future.wait<Object>([
-      rootBundle.loadString(
-        'game_assets/runtime/data/seedshop_catalog.json',
-      ),
+      rootBundle.loadString('game_assets/runtime/data/seedshop_catalog.json'),
       rootBundle.loadString(
         'game_assets/runtime/data/seedshop_strain_mapping.json',
       ),

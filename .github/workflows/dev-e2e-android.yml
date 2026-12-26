@@ -1,0 +1,242 @@
+name: "DEV · Android E2E & Agent Feedback"
+
+# Stage B real-Android UI-Interaction & screenshot verification workflow.
+# Supports both:
+#   - Firebase Test Lab (Spark Free, 0 EUR: 10 virtual + 5 physical runs/day,
+#     strictly NO custom --results-bucket, --timeout 5m, single device)
+#   - GitHub-hosted Android Emulator (0 EUR, unlimited) + automatic fallback
+#     when FTL secrets are not configured or daily Spark quota is exhausted.
+on:
+  workflow_call:
+    inputs:
+      scenarios:
+        description: "Comma-separated scenario IDs (e.g. default_smoke or 03_s02_seedshop)"
+        required: false
+        type: string
+        default: "default_smoke"
+      backend:
+        description: "Android backend: auto, gh_emulator, ftl_virtual, or ftl_physical"
+        required: false
+        type: string
+        default: "auto"
+  workflow_dispatch:
+    inputs:
+      scenarios:
+        description: "Comma-separated scenario IDs (default_smoke, all, or specific IDs)"
+        required: true
+        type: string
+        default: "default_smoke"
+      backend:
+        description: "Android backend (auto prefers FTL Spark when configured, else GH Emulator)"
+        required: false
+        type: choice
+        default: "auto"
+        options:
+          - auto
+          - gh_emulator
+          - ftl_virtual
+          - ftl_physical
+
+permissions:
+  contents: read
+
+jobs:
+  android-e2e:
+    name: Android E2E (${{ inputs.scenarios || 'default_smoke' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      E2E_SCENARIOS: ${{ inputs.scenarios || 'default_smoke' }}
+      REQUESTED_BACKEND: ${{ inputs.backend || 'auto' }}
+      E2E_OUT_DIR: build/android_e2e
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies and generate l10n
+        run: |
+          flutter pub get
+          flutter gen-l10n
+          mkdir -p "${E2E_OUT_DIR}/logs" "${E2E_OUT_DIR}/screenshots"
+
+      - name: Resolve Android execution backend
+        id: resolve_backend
+        shell: bash
+        env:
+          HAS_FTL_PROJECT: ${{ secrets.FIREBASE_PROJECT_ID != '' }}
+          HAS_FTL_SA: ${{ secrets.FIREBASE_TEST_LAB_SA_JSON != '' }}
+        run: |
+          requested="${REQUESTED_BACKEND}"
+          if [[ "$requested" == "gh_emulator" ]]; then
+            echo "use_ftl=false" >> "$GITHUB_OUTPUT"
+            echo "effective_backend=gh_emulator" >> "$GITHUB_OUTPUT"
+            echo "Using GitHub Android Emulator (explicitly requested)."
+            exit 0
+          fi
+
+          if [[ "$HAS_FTL_PROJECT" == "true" && "$HAS_FTL_SA" == "true" ]]; then
+            mode="$requested"
+            if [[ "$mode" == "auto" ]]; then
+              mode="ftl_virtual"
+            fi
+            echo "use_ftl=true" >> "$GITHUB_OUTPUT"
+            echo "effective_backend=${mode}" >> "$GITHUB_OUTPUT"
+            echo "Firebase Test Lab secrets detected; using backend=${mode} (Spark Free guardrails active)."
+          else
+            echo "use_ftl=false" >> "$GITHUB_OUTPUT"
+            echo "effective_backend=gh_emulator" >> "$GITHUB_OUTPUT"
+            echo "Firebase Test Lab secrets not yet configured; falling back to GitHub Android Emulator (0 EUR)."
+          fi
+
+      - name: Build Android instrumentation APKs for Firebase Test Lab
+        if: steps.resolve_backend.outputs.use_ftl == 'true'
+        run: |
+          flutter build apk --debug \
+            --target=integration_test/app_e2e_test.dart \
+            --dart-define="SCENARIOS=${E2E_SCENARIOS}"
+          pushd android >/dev/null
+          ./gradlew app:assembleAndroidTest \
+            -Ptarget=integration_test/app_e2e_test.dart \
+            -Pdart-defines="$(printf 'SCENARIOS=%s' "${E2E_SCENARIOS}" | base64 -w 0)"
+          popd >/dev/null
+
+      - name: Run Firebase Test Lab (Spark Free, 0 EUR guardrails)
+        id: ftl_run
+        if: steps.resolve_backend.outputs.use_ftl == 'true'
+        shell: bash
+        env:
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_TEST_LAB_SA_JSON: ${{ secrets.FIREBASE_TEST_LAB_SA_JSON }}
+          EFFECTIVE_BACKEND: ${{ steps.resolve_backend.outputs.effective_backend }}
+        run: |
+          set +e
+          SA_FILE="${RUNNER_TEMP}/ftl-service-account.json"
+          printf '%s' "${FIREBASE_TEST_LAB_SA_JSON}" > "${SA_FILE}"
+          chmod 600 "${SA_FILE}"
+
+          gcloud auth activate-service-account --key-file="${SA_FILE}" --quiet
+          gcloud config set project "${FIREBASE_PROJECT_ID}" --quiet
+
+          if [[ "${EFFECTIVE_BACKEND}" == "ftl_physical" ]]; then
+            DEVICE_SPEC="model=lynx,version=34,locale=de,orientation=landscape"
+          else
+            DEVICE_SPEC="model=MediumPhone.arm,version=34,locale=de,orientation=landscape"
+          fi
+
+          # Zero-cost Spark guardrails:
+          # - Single device only
+          # - Hard 5-minute timeout
+          # - NO custom --results-bucket (uses free default Spark bucket)
+          gcloud firebase test android run \
+            --type instrumentation \
+            --app build/app/outputs/flutter-apk/app-debug.apk \
+            --test build/app/outputs/apk/androidTest/debug/app-debug-androidTest.apk \
+            --device "${DEVICE_SPEC}" \
+            --timeout 5m \
+            --no-record-video=false \
+            --quiet 2>&1 | tee "${E2E_OUT_DIR}/logs/test_output.log"
+          rc=${PIPESTATUS[0]}
+
+          rm -f "${SA_FILE}"
+          if [[ "$rc" -ne 0 ]] && grep -Eiq "quota|RESOURCE_EXHAUSTED|daily limit" "${E2E_OUT_DIR}/logs/test_output.log"; then
+            echo "::warning::Firebase Test Lab Spark daily quota reached; falling back to GitHub Android Emulator."
+            echo "fallback_emulator=true" >> "$GITHUB_OUTPUT"
+            echo "exit_code=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "fallback_emulator=false" >> "$GITHUB_OUTPUT"
+          echo "exit_code=${rc}" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Run Android E2E on GitHub Android Emulator (0 EUR)
+        id: emulator_run
+        if: steps.resolve_backend.outputs.use_ftl != 'true' || steps.ftl_run.outputs.fallback_emulator == 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: 'yes'
+          E2E_SCENARIOS: ${{ env.E2E_SCENARIOS }}
+          E2E_OUT_DIR: ${{ env.E2E_OUT_DIR }}
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set +e
+            adb shell settings put system accelerometer_rotation 0 || true
+            adb shell settings put system user_rotation 1 || true
+            adb logcat -c || true
+            flutter drive \
+              --driver=test_driver/integration_test.dart \
+              --target=integration_test/app_e2e_test.dart \
+              --dart-define="SCENARIOS=${E2E_SCENARIOS}" \
+              --no-pub 2>&1 | tee "${E2E_OUT_DIR}/logs/test_output.log"
+            rc=${PIPESTATUS[0]}
+            adb logcat -d *:E > "${E2E_OUT_DIR}/logs/logcat_errors.txt" || true
+            echo "${rc}" > "${E2E_OUT_DIR}/logs/exit_code.txt"
+            exit 0
+
+      - name: Build standardized agent-verify-feedback report
+        if: always()
+        shell: bash
+        run: |
+          backend="${{ steps.resolve_backend.outputs.effective_backend }}"
+          rc=0
+          if [[ "${{ steps.resolve_backend.outputs.use_ftl }}" == "true" && "${{ steps.ftl_run.outputs.fallback_emulator }}" != "true" ]]; then
+            rc="${{ steps.ftl_run.outputs.exit_code || 1 }}"
+          else
+            backend="gh_emulator"
+            if [[ -f "${E2E_OUT_DIR}/logs/exit_code.txt" ]]; then
+              rc="$(cat "${E2E_OUT_DIR}/logs/exit_code.txt")"
+            else
+              rc=1
+            fi
+          fi
+          E2E_BACKEND_USED="${backend}" E2E_EXIT_CODE="${rc}" python3 tool/ci/build_e2e_report.py
+
+          {
+            echo "### Stage B Android E2E Feedback"
+            echo ""
+            echo "- **Backend:** \`${backend}\`"
+            echo "- **Scenarios:** \`${E2E_SCENARIOS}\`"
+            echo "- **Exit code:** \`${rc}\`"
+            if [[ -f "${E2E_OUT_DIR}/report.json" ]]; then
+              echo ""
+              echo "| Scenario | Passed | Duration | Screenshots |"
+              echo "|---|---|---|---|"
+              jq -r '.scenarios[] | "| `\(.scenarioId)` | \(.passed) | \(.durationMs)ms | \(.screenshots | join(", ")) |"' "${E2E_OUT_DIR}/report.json"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          echo "final_exit_code=${rc}" >> "$GITHUB_ENV"
+
+      - name: Clean up temporary service account file
+        if: always()
+        run: rm -f "${RUNNER_TEMP}/ftl-service-account.json"
+
+      - name: Upload agent-verify-feedback artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-verify-feedback
+          path: build/android_e2e/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Enforce E2E exit status
+        run: exit "${final_exit_code:-1}"

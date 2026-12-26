@@ -185,6 +185,14 @@ Abhängigkeitsrichtung: `ui/game/app → data → core`. Nie umgekehrt.
 - [ ] docs/architecture/DECISIONS.md aktualisiert (Entscheidungen, TBD-Werte, neue Dependencies)
 - [ ] Commit-Message nach Schema
 
+### 9.1 CI-Special-Schiene per Commit-Tags (auch ohne manuelles Workflow-Triggering)
+
+Normale Commits auf `main` führen nur die betroffenen Default-Schichten aus (0 Min. für Special-Jobs). Für gezieltes Agent-Feedback können optionale Tags direkt in die Commit-Message gesetzt werden (Details: `docs/testing/VISUAL_VERIFICATION_PLAN.md`):
+
+- `[ci:screenshots=<ids>]` (optional `[ci:viewport=reference_16_9|phone_20_9|all]`) → gezielte Stage-A-Screenshots als Artifact `growcrafter-academy-screenshots`
+- `[ci:goldens=<ids>]` → neue Linux-Referenzbilder (`growcrafter-academy-goldens`) nach gewollter Optik-Änderung
+- `[ci:android=<ids>]` (optional `[ci:backend=auto|gh_emulator|ftl_virtual|ftl_physical]`) → echter Android-UI-Interaction-Test + echte Android-Screenshots als Artifact `agent-verify-feedback` (`report.json` + PNGs + Fehlerlog)
+
 ## 10. Wann du STOPPST und fragst
 
 - Rechtlich unklare Inhalte (CanG-Details, Store-Regeln, Marken, Sortennamen)

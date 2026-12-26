@@ -46,11 +46,12 @@ final class ViewportProfile {
     required this.physicalPadding,
   });
 
-  /// Canonical 16:9 landscape reference canvas (D-023: 1920x1080 physical).
+  /// Canonical 16:9 landscape reference canvas (960x540 @ 1x, exact 16:9 ratio
+  /// matching D-023 while keeping committed reference goldens compact in Git).
   static const reference16x9 = ViewportProfile(
     id: 'reference_16_9',
     logicalSize: Size(960, 540),
-    devicePixelRatio: 2,
+    devicePixelRatio: 1,
     physicalPadding: FakeViewPadding.zero,
   );
 
@@ -119,7 +120,11 @@ final class TolerantGoldenFileComparator extends LocalFileComparator {
       result.dispose();
       return true;
     }
-    final error = await generateFailureOutput(result, golden, basedir);
+    final diffBase = Uri.directory(
+      '${Directory.current.path}/build/screenshots/diffs/',
+    );
+    await Directory.fromUri(diffBase).create(recursive: true);
+    final error = await generateFailureOutput(result, golden, diffBase);
     result.dispose();
     throw FlutterError(error);
   }

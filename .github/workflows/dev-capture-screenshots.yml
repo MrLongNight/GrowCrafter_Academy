@@ -1,9 +1,9 @@
-name: "DEV · Stage A Screen Captures"
+name: "DEV · Stage A Screen Captures & Golden-Diff"
 
 # Reusable and on-demand Stage A visual verification workflow.
-# Captures deterministic headless Flutter screenshots (with real AssetRegistry,
-# Roboto/MaterialIcons fonts and realistic viewport profiles) and is pre-wired
-# for future Golden-Diff regression gating via SCREENSHOT_MODE=golden_verify.
+# - mode=golden_verify: Schicht 2 automatic pixel comparison (uploads diffs ONLY on mismatch).
+# - mode=capture: Special-Schiene targeted screenshots (uploads growcrafter-academy-screenshots).
+# - mode=golden_update: Special-Schiene golden regeneration (uploads growcrafter-academy-goldens).
 on:
   workflow_call:
     inputs:
@@ -27,11 +27,21 @@ on:
         required: false
         type: string
         default: "0.005"
+      artifact_name:
+        description: "Optional custom artifact name"
+        required: false
+        type: string
+        default: ""
+      fail_on_diff:
+        description: "When false, Golden-Diff mismatches emit a warning and upload diffs without blocking the build"
+        required: false
+        type: boolean
+        default: true
   workflow_dispatch:
     inputs:
       screens:
         description: "Comma-separated screen IDs (e.g. s01_growshop,s02_seedshop) or 'all'"
-        required: false
+        required: true
         type: string
         default: "all"
       viewport:
@@ -44,7 +54,7 @@ on:
           - phone_20_9
           - all
       mode:
-        description: "Execution mode (capture = artifacts only; golden_* = future diff tests)"
+        description: "Execution mode"
         required: false
         type: choice
         default: "capture"
@@ -63,7 +73,7 @@ permissions:
 
 jobs:
   capture-screenshots:
-    name: Capture Game Screenshots (${{ inputs.viewport || 'reference_16_9' }})
+    name: Visual (${{ inputs.mode || 'capture' }} · ${{ inputs.viewport || 'reference_16_9' }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -71,6 +81,7 @@ jobs:
       VIEWPORT: ${{ inputs.viewport || 'reference_16_9' }}
       SCREENSHOT_MODE: ${{ inputs.mode || 'capture' }}
       GOLDEN_TOLERANCE: ${{ inputs.golden_tolerance || '0.005' }}
+      ARTIFACT_NAME: ${{ inputs.artifact_name || '' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -87,7 +98,9 @@ jobs:
       - name: Generate localizations
         run: flutter gen-l10n
 
-      - name: Run Stage A screenshot suite
+      - name: Run Stage A screenshot / Golden-Diff suite
+        id: visual
+        continue-on-error: ${{ inputs.fail_on_diff == false }}
         timeout-minutes: 10
         run: |
           flutter test --no-pub test_screenshots/capture_screens_test.dart \
@@ -97,16 +110,21 @@ jobs:
             --dart-define="SCREENSHOT_MODE=${SCREENSHOT_MODE}" \
             --dart-define="GOLDEN_TOLERANCE=${GOLDEN_TOLERANCE}"
 
-      - name: Write screenshot summary
+      - name: Emit warning on non-blocking Golden-Diff mismatch
+        if: steps.visual.outcome == 'failure' && inputs.fail_on_diff == false
+        run: |
+          echo "::warning::Golden-Diff detected visual differences (warning mode active). Inspect artifact growcrafter-academy-golden-diffs or refresh goldens via [ci:goldens=<screens>]."
+
+      - name: Write visual summary
         if: always()
         shell: bash
         run: |
           {
-            echo "### Stage A Game Screenshots"
+            echo "### Stage A Visual Check (\`${SCREENSHOT_MODE}\`)"
             echo ""
-            echo "- **Mode:** \`${SCREENSHOT_MODE}\`"
             echo "- **Viewport:** \`${VIEWPORT}\`"
             echo "- **Screens filter:** \`${SCREENS}\`"
+            echo "- **Outcome:** \`${{ steps.visual.outcome }}\`"
             if [[ -f build/screenshots/manifest.json ]]; then
               echo ""
               echo "| Screen | Viewport | Resolution | Path |"
@@ -115,20 +133,29 @@ jobs:
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload screenshots artifact
+      - name: Upload targeted screenshots artifact
         if: always() && env.SCREENSHOT_MODE == 'capture'
         uses: actions/upload-artifact@v4
         with:
-          name: growcrafter-academy-screenshots
+          name: ${{ env.ARTIFACT_NAME != '' && env.ARTIFACT_NAME || 'growcrafter-academy-screenshots' }}
           path: build/screenshots/
           if-no-files-found: error
           retention-days: 30
 
-      - name: Upload generated goldens artifact
+      - name: Upload Golden-Diff failure images
+        if: steps.visual.outcome == 'failure' && env.SCREENSHOT_MODE == 'golden_verify'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ARTIFACT_NAME != '' && env.ARTIFACT_NAME || 'growcrafter-academy-golden-diffs' }}
+          path: build/screenshots/diffs/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload regenerated goldens artifact
         if: always() && env.SCREENSHOT_MODE == 'golden_update'
         uses: actions/upload-artifact@v4
         with:
-          name: growcrafter-academy-goldens
+          name: ${{ env.ARTIFACT_NAME != '' && env.ARTIFACT_NAME || 'growcrafter-academy-goldens' }}
           path: test_screenshots/goldens/
           if-no-files-found: error
           retention-days: 30

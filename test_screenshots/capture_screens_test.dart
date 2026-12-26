@@ -164,7 +164,8 @@ Future<void> _waitForFinder(
         throw TestFailure(
           'Screenshot readiness check failed: '
           '${loadingIndicators.evaluate().length} CircularProgressIndicator '
-          'widget(s) remain visible after settling ${finder.description}.',
+          'widget(s) remain visible after settling '
+          '${finder.describeMatch(Plurality.one)}.',
         );
       }
       stopwatch.stop();
@@ -176,8 +177,14 @@ Future<void> _waitForFinder(
   }
   stopwatch.stop();
   throw TestFailure(
+<<<<<<< Updated upstream
     'Timed out after ${stopwatch.elapsed.inMilliseconds} ms waiting for '
     '${finder.description}; refusing to capture an incomplete screenshot.',
+=======
+    'Timed out after ${maxAttempts * 50} ms waiting for '
+    '${finder.describeMatch(Plurality.one)}; refusing to capture an incomplete '
+    'screenshot.',
+>>>>>>> Stashed changes
   );
 }
 
@@ -246,6 +253,8 @@ void main() {
     _ScreenSpec(
       id: 's01_growshop',
       buildScreen: (_, _) => DmiGrowshopScreen(
+        animateScene: false,
+        variationSeed: 42,
         onBack: () {},
         onOpenMap: () {},
         onOpenGrowLink: () {},
@@ -253,11 +262,12 @@ void main() {
         onOpenSeedshop: () {},
       ),
       settle: (tester) =>
-          _waitForFinder(tester, find.byKey(const Key('growshop-scene-stage'))),
+          _waitForFinder(tester, find.byKey(const Key('s01-growshop-stage'))),
     ),
     _ScreenSpec(
       id: 's02_seedshop',
-      buildScreen: (_, _) => SeedshopScreen(onBack: () {}),
+      buildScreen: (_, _) =>
+          SeedshopScreen(animateScene: false, variationSeed: 42, onBack: () {}),
       settle: (tester) =>
           _waitForFinder(tester, find.byKey(const Key('seedshop-walker'))),
     ),
@@ -395,6 +405,30 @@ void main() {
       rootBundle.loadString('game_assets/runtime/data/starter_setup.json'),
     ]);
     registry = await AssetRegistry.loadFromBundle(rootBundle);
+    await Future.wait([
+      rootBundle.loadString('game_assets/runtime/data/growshop_catalog.json'),
+      rootBundle.loadString(
+        'game_assets/runtime/data/growshop_equipment_mapping.json',
+      ),
+      rootBundle.loadString(
+        'game_assets/sprites/equipment/equipment_frames_index.json',
+      ),
+      rootBundle.loadString('game_assets/runtime/data/starter_setup.json'),
+      rootBundle.loadString('game_assets/runtime/data/seedshop_catalog.json'),
+      rootBundle.loadString(
+        'game_assets/runtime/data/seedshop_strain_mapping.json',
+      ),
+      rootBundle.loadString(
+        'game_assets/scenes/S01_growshop/S01_growshop_layout.json',
+      ),
+      rootBundle.loadString(
+        'game_assets/scenes/S02_seedshop/S02_seedshop_layout.json',
+      ),
+      rootBundle.loadString('game_assets/runtime/data/skill_tree.json'),
+      rootBundle.loadString(
+        'game_assets/runtime/data/character_wardrobe_catalog.json',
+      ),
+    ]);
     l10nDe = lookupAppLocalizations(const Locale('de'));
   });
 

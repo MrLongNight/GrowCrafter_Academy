@@ -1,94 +1,69 @@
-# Visual Verification Plan (Stage A + Stage B)
+# Mehrschicht-CI & Visual Verification Guide
 
-Stand: 2026-12-25 · Siehe auch `docs/architecture/DECISIONS.md` (`D-071`).
+Stand: 2026-12-26 · Entscheidungen: `docs/architecture/DECISIONS.md` (`D-071`, `D-072`).
 
-## Übersicht
+## 1. Aufbau des Mehrschicht-Systems (`.github/workflows/dev-build-pipeline.yml`)
 
-| Stufe | Technik | Realitätsnähe (Android) | Laufzeit | Kosten | Haupteinsatz |
-|---|---|---|---|---|---|
-| **Stufe A (aktiv)** | Headless Flutter Widget-Test-Screenshots (`test_screenshots/`) | Sehr hoch für Asset-Positionen, Größen, Layer, HUD & Overlaps (echte `AssetRegistry`, Roboto/MaterialIcons, Handy-Viewports + `SafeArea`) | ca. 1–2 Min. (parallel im Build-Run) | **0 €** | Vorab-Check im Build-Artifact, KI-Selbstkontrolle beim Asset-Einbau, spätere Golden-Diff-Tests |
-| **Stufe B1 (empfohlen)** | Echte APK im GitHub-Actions-Android-Emulator (`workflow_dispatch`) | **~100 %** (echtes Android-OS, echtes APK, echte Navigation) | ca. 6–12 Min. (nur bei Bedarf) | **0 €** (Public Repo / GH Free Minutes, keine Google-Cloud-APIs) | Endkontrolle auf echtem Android-Stack vor Handy-Installation |
-| **Stufe B2 (nur Übergang bis 09/2027)** | Firebase Test Lab (Spark Free) | **100 %** inkl. echter physischer Geräte | ca. 5–10 Min. (nur bei Bedarf) | **0 €** im Spark-Plan (harte Tageslimits) | Kurzfristiger Real-Device-Check – **Achtung: Shutdown am 30.09.2027!** |
+| Schicht | Job / Workflow | Wann läuft es? | Zweck |
+|---|---|---|---|
+| **Schicht 0** | `scope` (`tool/ci/parse_scope.py`) | Immer (~5 s) | Prüft geänderte Dateien + Commit-Message-Tags (`[ci:...]`) + manuelle Inputs |
+| **Schicht 1** | `qa` (`dev-quality-checks.yml`) | Immer bei Code-Push | Format, Analyze, alle Unit-/Widget-Tests, Core-Coverage, Guardrails |
+| **Schicht 1** | `asset-tests` (`dev-test-asset-tools.yml`) | Nur bei `tool/assets/**` / `game_assets/**` | Python-Asset-Tools & Alpha-Prüfungen |
+| **Schicht 1** | `world-scene-tests` (`dev-test-world-scenes.yml`) | Nur bei `lib/game/**`, `lib/ui/game/**`, Szenen | Szenen-Layer & Stage-Tests |
+| **Schicht 1** | `app-journeys` (`dev-test-app-journeys.yml`) | Nur bei UI-/App-/Data-Änderungen | Schnelle headless UI-Flow-Checks (~30 s, ohne Emulator) |
+| **Schicht 2** | `golden-diff` (`dev-capture-screenshots.yml`) | Nach Schicht 1, nur bei UI-/Asset-Änderung | Automatischer Pixel-Vergleich gegen `test_screenshots/goldens/` (Start: Warnung → später Blocker) |
+| **Schicht 3** | `android-build` (`dev-build-android-apk.yml`) | Erst nach Schicht 1 + 2 | Release-APK bauen & hochladen |
+| **Special** | `special-screenshots` | **Nur** bei Commit-Tag oder manuellem Klick (sonst 0 Min.) | Gezielte Screenshots oder Golden-Update |
+| **Special** | `special-android-e2e` (`dev-e2e-android.yml`) | **Nur** bei Commit-Tag, manuellem Klick oder 1× nachts bei neuen Commits (sonst 0 Min.) | Echte Android-UI-Tests + echte Android-Screenshots (`agent-verify-feedback`) |
 
 ---
 
-## Stufe A – Implementiert & Golden-Diff-vorbereitet
+## 2. Steuerung per Commit-Message-Tag (funktioniert für alle Coding-Agents, auch ChatGPT!)
 
-### Komponenten
-- Harness: `test_screenshots/screenshot_harness.dart`
-- Suite: `test_screenshots/capture_screens_test.dart`
-- Workflow: `.github/workflows/dev-capture-screenshots.yml` (sowohl manuell via `workflow_dispatch` als auch automatisch parallel in `.github/workflows/dev-build-pipeline.yml`)
-- Output-Artifact: `growcrafter-academy-screenshots` (`build/screenshots/<viewport>/<screen>.png` + `manifest.json`)
+Bei normalen Commits ohne Tag bleiben alle Special-Jobs inaktiv (**0 Runner-Minuten**).
+Wenn ein Agent eine optische oder funktionale Rückmeldung braucht, hängt er einfach das passende Tag in die Commit-Message (Betreff oder Body):
 
-### Lokale Nutzung (auch für KI-Agents beim Asset-Einbau)
-```bash
-# Alle Screens im 16:9-Referenz-Canvas (1920x1080, D-023):
-flutter test --no-pub test_screenshots/capture_screens_test.dart
+| Tag | Wirkung | Beispiel |
+|---|---|---|
+| `[ci:screenshots=<ids>]` | Erstellt gezielte Stage-A-Screenshots (Artifact `growcrafter-academy-screenshots`) | `[ci:screenshots=s02_seedshop,s01_growshop]` |
+| `[ci:viewport=<profil>]` | Optionaler Viewport für Screenshots: `reference_16_9` (Default), `phone_20_9`, `all` | `[ci:viewport=phone_20_9]` |
+| `[ci:goldens=<ids>]` | Erzeugt neue Linux-Referenzbilder (Artifact `growcrafter-academy-goldens`) nach gewollter Optik-Änderung | `[ci:goldens=s02_seedshop]` |
+| `[ci:android=<ids>]` | Startet gezielten echten Android-UI-Test + echte Android-Screenshots (Artifact `agent-verify-feedback`) | `[ci:android=03_s02_seedshop]` |
+| `[ci:backend=<ziel>]` | Optionales Android-Backend: `auto` (Default), `gh_emulator`, `ftl_virtual`, `ftl_physical` | `[ci:backend=ftl_virtual]` |
 
-# Nur bestimmte Screens (schnell für gezielte Asset-Checks):
-flutter test --no-pub test_screenshots/capture_screens_test.dart \
-  --dart-define=SCREENS=s01_growshop,s02_seedshop
+### Gültige IDs
+- **Screens (`[ci:screenshots=...]` / `[ci:goldens=...]`):**
+  `all`, `city_map`, `s01_growshop`, `s02_seedshop`, `s03_wohnzimmer`, `s04_grow_room`, `s05_stadtstrasse_01`, `s06_stadtstrasse_02`, `s08_stadtpark`, `academy`, `character_designer`, `settings`
+- **Android-Szenarien (`[ci:android=...]`):**
+  `default_smoke` (`01_city_map`–`04_s03_wohnzimmer`), `all`, `01_city_map`, `02_s01_growshop`, `03_s02_seedshop`, `04_s03_wohnzimmer`, `05_s04_grow_room`, `06_academy`
 
-# Im modernen 20:9-Android-Handy-Profil inkl. Cutout-/Gesture-SafeArea:
-flutter test --no-pub test_screenshots/capture_screens_test.dart \
-  --dart-define=VIEWPORT=phone_20_9
+---
 
-# Beide Viewports gleichzeitig:
-flutter test --no-pub test_screenshots/capture_screens_test.dart \
-  --dart-define=VIEWPORT=all
+## 3. Golden-Diff: Von Warnung auf Blocker umschalten
+
+Im Initialbetrieb läuft `golden-diff` in `.github/workflows/dev-build-pipeline.yml` mit `fail_on_diff: false` (Warnung + Upload von `growcrafter-academy-golden-diffs` bei Abweichung).
+Sobald die ersten Läufe stabil geprüft sind, reicht eine einzige Änderung in `.github/workflows/dev-build-pipeline.yml`:
+
+```yaml
+# Unter jobs.golden-diff.with:
+fail_on_diff: true
 ```
 
-### Vorbereitung für spätere Golden-Diff-Tests (CI-Gate)
-Die Suite unterstützt bereits drei Modi via `--dart-define=SCREENSHOT_MODE=...`:
-1. **`capture` (aktueller Standard):** Schreibt PNGs nach `build/screenshots/` und lädt sie als Artifact hoch. Schlägt nicht bei visuellen Änderungen fehl.
-2. **`golden_update`:** Erzeugt Referenzbilder auf dem Linux-CI-Runner unter `test_screenshots/goldens/<viewport>/<screen>.png` und lädt sie als Artifact `growcrafter-academy-goldens` hoch (wichtig: Referenzbilder immer auf Linux-CI erzeugen, damit Anti-Aliasing identisch ist).
-3. **`golden_verify`:** Vergleicht gerenderte PNGs über `TolerantGoldenFileComparator` (Default `GOLDEN_TOLERANCE=0.005` = 0,5 %) gegen `test_screenshots/goldens/`.
-
-**Aktivierungspfad für später (ohne Umbau der Tests):**
-1. Workflow `DEV · Stage A Screen Captures` einmal manuell mit `mode=golden_update` starten.
-2. Das Artifact `growcrafter-academy-goldens` herunterladen und nach `test_screenshots/goldens/` committen.
-3. In `.github/workflows/dev-build-pipeline.yml` den `screenshots`-Job auf `mode: golden_verify` umstellen (optional zuerst `continue-on-error: true` als Warnung, danach als hartes Gate).
-
 ---
 
-## Stufe B – Planung (Echte APK auf echtem Android, garantiert 0 €)
+## 4. Firebase Test Lab (Spark Free, 0 €) anbinden
 
-### Option B1 (Empfohlen): Manueller GitHub-Actions-Android-Emulator (`workflow_dispatch`)
+Das Workflow-Backend in `.github/workflows/dev-e2e-android.yml` ist bereits komplett vorbereitet und fällt automatisch auf den kostenlosen GitHub-Emulator zurück, solange keine Secrets hinterlegt sind (oder wenn das Spark-Tageslimit voll ist).
 
-**Warum B1 die beste 0-€-Lösung ist:**
-- Nutzt **keine** Google-Cloud-APIs, kein Firebase-Projekt und kein Billing-Konto → **0 € Kostenrisiko**.
-- Bewährtes Muster im Repo: `.github/workflows/dev-test-android-backup-restore.yml` nutzt bereits erfolgreich `reactivecircus/android-emulator-runner` auf `ubuntu-latest` mit KVM.
-- Dauerhaft nutzbar (unabhängig vom Firebase-Test-Lab-Shutdown 2027).
+### Einrichtung in 3 Schritten
+1. In der Firebase Console ein neues **Spark-Projekt** anlegen (Google Analytics aus, **kein Billing-Konto** verknüpfen).
+2. Unter **Projekteinstellungen → Dienstkonten → „Neuen privaten Schlüssel generieren“** die JSON-Datei herunterladen.
+3. In GitHub unter **Settings → Secrets and variables → Actions** zwei Repository-Secrets anlegen:
+   - `FIREBASE_PROJECT_ID` = deine Firebase-Projekt-ID
+   - `FIREBASE_TEST_LAB_SA_JSON` = vollständiger Inhalt der heruntergeladenen JSON-Datei
 
-**Geplante Umsetzung:**
-1. `integration_test` als Dev-Dependency (aus dem Flutter-SDK, keine externe Drittanbieter-Dependency; Eintrag in `DECISIONS.md`).
-2. `integration_test/capture_android_screenshots_test.dart`:
-   - Startet die echte App (`MyApp`) auf dem Emulator.
-   - Navigiert deterministisch durch die gewünschten Screens (filterbar via `--dart-define=SCREENS=...`).
-   - Nutzt `IntegrationTestWidgetsFlutterBinding.takeScreenshot('<screen_id>')` + Driver-Callback (`test_driver/integration_test.dart`), um echte Android-Framebuffers als PNG zu speichern.
-3. Neuer Workflow `.github/workflows/dev-capture-android-screenshots.yml`:
-   - **Nur `workflow_dispatch`** (läuft nie automatisch bei jedem Push, um CI-Laufzeit gering zu halten).
-   - Inputs: `screens` (Default `all`), `api_level` (Default `35`, optional `30` / `36`), `profile` (z. B. `pixel_7`).
-   - Läuft auf `ubuntu-latest` mit `reactivecircus/android-emulator-runner@v2`, `-gpu swiftshader_indirect` (oder `auto`), Landscape-Orientierung.
-   - Lädt echte Android-Screenshots als Artifact `growcrafter-academy-android-screenshots` (30 Tage) hoch.
-
----
-
-### Option B2: Firebase Test Lab (Spark Free) – Kostenanalyse & 2027-Warnung
-
-> **Wichtige Einschränkung (Stand Dezember 2026):**
-> Google hat **Firebase Test Lab abgekündigt**; der Dienst (Konsole & API) wird am **30. September 2027** abgeschaltet.
-> Der Nachfolger **Google Cloud Developer Device Platform (DDP)** verlangt zwingend ein verknüpftes Billing-Konto und bietet **keinen kostenlosen Spark-Tarif** mehr.
-> **Empfehlung:** Keine dauerhafte CI-Strategie auf Firebase Test Lab aufbauen; langfristig auf **Option B1** setzen.
-
-**Falls Firebase Test Lab bis 09/2027 als manueller Real-Device-Check genutzt werden soll (garantiert 0 €):**
-- **Spark-Free-Kontingent (harte Tageslimits, keine Überziehungsgebühren):**
-  - Maximal **10 virtuelle** + **5 physische** Testläufe pro Tag (gesamt 15/Tag).
-  - Nach Erreichen des Tageslimits lehnt die API weitere Läufe einfach ab (kein automatisches Upgrade, keine Kosten).
-- **Zwingende 0-€-Leitplanken:**
-  1. **Kein Billing-Konto verknüpfen** (Projekt bleibt strikt im Spark-Plan).
-  2. **Keinen eigenen Cloud-Storage-Bucket (`--results-bucket`) angeben:** Eigene GCS-Buckets können Speicher-/Egress-Kosten auslösen; der Standard-Test-Lab-Bucket im Spark-Plan bleibt kostenlos.
-  3. **Kein automatischer Push-Trigger:** Ausschließlich `workflow_dispatch` mit maximal 1 Gerät pro Lauf und `--timeout 5m`.
-  4. **APK + Instrumentation-APK:** `flutter build apk --debug` + `./gradlew app:assembleAndroidTest` → `gcloud firebase test android run --type instrumentation ...` (Authentifizierung über Workload Identity Federation oder Service-Account-Secret im GitHub-Repo).
-- **Kostenlose Alternative für manuelle Einzelprüfungen auf echten Geräten:**
-  - **Android Device Streaming (Firebase / Android Studio)** ist *nicht* abgekündigt und bietet im Spark-Plan **30 kostenlose Minuten pro Monat** direkt in Android Studio auf echten Google-Pixel-/Samsung-Geräten.
+### Eingebaute 0-€-Leitplanken
+- Kein `--results-bucket` Flag (nutzt den kostenlosen Spark-Standard-Bucket).
+- Hartes `--timeout 5m`, immer maximal **1 Gerät** pro Lauf.
+- Spark-Limits (10 virtuelle + 5 physische Läufe/Tag) blockieren bei Überschreitung automatisch; der Workflow schaltet dann nahtlos auf `gh_emulator` um.
+- **Hinweis zur Abkündigung (30.09.2027):** Beide Backends führen exakt dieselbe `integration_test/`-Suite aus; nach dem FTL-Shutdown laufen alle Tests ohne Code-Änderung auf `gh_emulator` weiter.

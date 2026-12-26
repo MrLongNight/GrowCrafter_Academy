@@ -1,0 +1,118 @@
+"""Unit tests for Schicht 0 CI scope & Commit-Tag parser."""
+
+from __future__ import annotations
+
+import unittest
+
+from parse_scope import evaluate_scope, parse_commit_tags
+
+
+class ParseScopeTest(unittest.TestCase):
+    def test_logic_only_commit_skips_ui_asset_and_special_layers(self) -> None:
+        decision = evaluate_scope(
+            event_name="push",
+            changed_files=["lib/core/sim/plant_state.dart", "test/core/sim/plant_state_test.dart"],
+            commit_message="[M3] M3.4: adjust nutrient curve",
+        )
+        self.assertTrue(decision.run_qa)
+        self.assertTrue(decision.run_android_build)
+        self.assertFalse(decision.run_asset_tests)
+        self.assertFalse(decision.run_world_scenes)
+        self.assertFalse(decision.run_ui_journey)
+        self.assertFalse(decision.run_golden_diff)
+        self.assertFalse(decision.special_screenshots)
+        self.assertFalse(decision.special_android)
+
+    def test_ui_scene_commit_enables_world_journey_and_golden_diff(self) -> None:
+        decision = evaluate_scope(
+            event_name="push",
+            changed_files=["lib/ui/shop/seedshop_screen.dart", "lib/game/seedshop_scene_stage.dart"],
+            commit_message="[S02] fix seedshop shelf alignment",
+        )
+        self.assertTrue(decision.run_qa)
+        self.assertFalse(decision.run_asset_tests)
+        self.assertTrue(decision.run_world_scenes)
+        self.assertTrue(decision.run_ui_journey)
+        self.assertTrue(decision.run_golden_diff)
+        self.assertFalse(decision.special_screenshots)
+
+    def test_commit_tags_activate_targeted_screenshots_and_android_e2e(self) -> None:
+        msg = (
+            "[S02] adjust shelf layout\n\n"
+            "[ci:screenshots=s02_seedshop,s01_growshop] "
+            "[ci:viewport=phone_20_9] "
+            "[ci:android=03_s02_seedshop] "
+            "[ci:backend=ftl_virtual]"
+        )
+        tags = parse_commit_tags(msg)
+        self.assertEqual(tags["screenshots"], "s02_seedshop,s01_growshop")
+
+        decision = evaluate_scope(
+            event_name="push",
+            changed_files=["lib/ui/shop/seedshop_screen.dart"],
+            commit_message=msg,
+        )
+        self.assertTrue(decision.special_screenshots)
+        self.assertEqual(decision.special_screens, "s02_seedshop,s01_growshop")
+        self.assertEqual(decision.special_screenshot_mode, "capture")
+        self.assertEqual(decision.special_viewport, "phone_20_9")
+        self.assertTrue(decision.special_android)
+        self.assertEqual(decision.special_scenarios, "03_s02_seedshop")
+        self.assertEqual(decision.special_android_backend, "ftl_virtual")
+
+    def test_goldens_commit_tag_sets_golden_update_mode(self) -> None:
+        decision = evaluate_scope(
+            event_name="push",
+            changed_files=["lib/ui/shop/seedshop_screen.dart"],
+            commit_message="[S02] update layout [ci:goldens=s02_seedshop]",
+        )
+        self.assertTrue(decision.special_screenshots)
+        self.assertEqual(decision.special_screenshot_mode, "golden_update")
+        self.assertEqual(decision.special_screens, "s02_seedshop")
+
+    def test_manual_dispatch_requires_screens_when_screenshots_enabled(self) -> None:
+        with self.assertRaises(ValueError):
+            evaluate_scope(
+                event_name="workflow_dispatch",
+                changed_files=[],
+                commit_message="",
+                run_default_pipeline=False,
+                input_enable_screenshots=True,
+                input_screens="",
+            )
+
+    def test_manual_dispatch_requires_scenarios_when_android_enabled(self) -> None:
+        with self.assertRaises(ValueError):
+            evaluate_scope(
+                event_name="workflow_dispatch",
+                changed_files=[],
+                commit_message="",
+                run_default_pipeline=False,
+                input_enable_android_e2e=True,
+                input_scenarios="",
+            )
+
+    def test_rejects_unknown_screen_id(self) -> None:
+        with self.assertRaises(ValueError):
+            evaluate_scope(
+                event_name="push",
+                changed_files=["lib/ui/game/city_map_screen.dart"],
+                commit_message="[UI] test [ci:screenshots=nonexistent_screen]",
+            )
+
+    def test_schedule_event_runs_only_nightly_android_smoke(self) -> None:
+        decision = evaluate_scope(
+            event_name="schedule",
+            changed_files=[],
+            commit_message="",
+        )
+        self.assertFalse(decision.run_qa)
+        self.assertFalse(decision.run_android_build)
+        self.assertFalse(decision.special_screenshots)
+        self.assertTrue(decision.special_android)
+        self.assertEqual(decision.special_scenarios, "default_smoke")
+        self.assertEqual(decision.special_android_backend, "auto")
+
+
+if __name__ == "__main__":
+    unittest.main()

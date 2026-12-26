@@ -39,6 +39,7 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
     this.terminalMode = false,
     this.initialCategory,
     this.discoMode = false,
+    this.variationSeed,
     super.key,
   });
 
@@ -79,6 +80,9 @@ class DmiGrowshopScreen extends ConsumerStatefulWidget {
   /// Enables the Growshop's disco lighting presentation.
   final bool discoMode;
 
+  /// Optional deterministic seed for scene prop and sky variation (tests).
+  final int? variationSeed;
+
   @override
   ConsumerState<DmiGrowshopScreen> createState() => _DmiGrowshopScreenState();
 }
@@ -98,7 +102,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
   @override
   void initState() {
     super.initState();
-    _variationSeed = math.Random().nextInt(0x7fffffff);
+    _variationSeed = widget.variationSeed ?? math.Random().nextInt(0x7fffffff);
     _selectedCategory = widget.initialCategory;
   }
 
