@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
 import 'package:growcrafter_academy/game/character/glb_character_model.dart';
+import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:material_ui/material_ui.dart';
 

@@ -39,6 +39,57 @@ Map<String, String> resolveWardrobeSelection(
   return resolved;
 }
 
+/// Resolves gameplay action IDs to the closest authored Quaternius UAL clip.
+@visibleForTesting
+String resolveCharacterAnimationClip(
+  String actionId,
+  Set<String> availableClips, {
+  double phase = 0,
+}) {
+  final normalizedPhase = phase.isFinite
+      ? phase.clamp(0.0, 1.0).toDouble()
+      : 0.0;
+  final candidates = switch (actionId) {
+    'turn' || 'face_target' => const ['face_target', 'interact'],
+    'interact_reach' || 'use_tool' || 'place' => const ['interact', 'inspect'],
+    'water' || 'water_plant' => const ['water_plant', 'pickup_table'],
+    'plant_seed' || 'pickup_table' => const ['pickup_table', 'interact'],
+    'harvest' || 'fixing_kneeling' => const ['harvest', 'fixing_kneeling'],
+    'celebrate' || 'dance' => const ['celebrate', 'dance'],
+    'wave' => const ['wave', 'idle_talking'],
+    'wait' || 'waiting' || 'idle_talking' => const [
+      'idle_talking',
+      'idle',
+    ],
+    'idle_torch' => const ['idle_torch', 'idle'],
+    'walk_formal' => const ['walk_formal', 'walk'],
+    'jog' || 'run' => const ['jog', 'run', 'walk'],
+    'crouch' || 'crouch_idle' => const ['crouch_idle', 'idle'],
+    'crouch_walk' => const ['crouch_walk', 'walk'],
+    'sit' || 'sit_enter' => const ['sit_enter', 'sit_idle', 'idle'],
+    'sit_idle' || 'sit_talking' => const ['sit_idle', 'sit_talking', 'idle'],
+    'sit_exit' => const ['sit_exit', 'idle'],
+    'pickup' || 'pickup_table' => const ['pickup_table', 'interact'],
+    'fixing' => const ['fixing_kneeling', 'inspect'],
+    'push' || 'carry' => const ['push', 'interact'],
+    'jump' => normalizedPhase < 0.22
+        ? const ['jump_start', 'jump_loop']
+        : normalizedPhase < 0.76
+        ? const ['jump_loop', 'jump_land']
+        : const ['jump_land', 'jump_loop'],
+    'roll' => const ['roll', 'jump_land'],
+    'drive' || 'driving' => const ['driving', 'sit_idle'],
+    'swim' || 'swim_idle' => const ['swim_idle', 'idle'],
+    'swim_fwd' => const ['swim_fwd', 'swim_idle'],
+    _ => [actionId],
+  };
+  for (final candidate in candidates) {
+    if (availableClips.contains(candidate)) return candidate;
+  }
+  if (availableClips.contains('idle')) return 'idle';
+  return availableClips.isEmpty ? actionId : availableClips.first;
+}
+
 /// Chest badge position on the 100x220 painter canvas for [yawDegrees], or
 /// `null` while the chest is turned away from the camera.
 Offset? chestBadgeAnchor(double yawDegrees) {
@@ -548,7 +599,12 @@ class _HumanoidPainter extends CustomPainter {
     }
 
     for (final primitive in primitives) {
-      final posed = loadedModel.posePositions(primitive, action, phase);
+      final clipAction = resolveCharacterAnimationClip(
+        action,
+        loadedModel.animationNames,
+        phase: phase,
+      );
+      final posed = loadedModel.posePositions(primitive, clipAction, phase);
       final projected = <GlbPosition>[];
       final rotated = <GlbPosition>[];
       final slot = primitive.wardrobeSlot;
