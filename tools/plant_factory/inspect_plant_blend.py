@@ -142,10 +142,97 @@ def build_report(source):
     }
 
 
+def make_gltf_material_compatible(material):
+    """Replace legacy diffuse/mix shaders with a glTF Principled material."""
+    if not material.use_nodes or not material.node_tree:
+        return {"material": material.name, "converted": False,
+                "reason": "No node tree"}
+    nodes = material.node_tree.nodes
+    image_nodes = [
+        node for node in nodes
+        if node.type == "TEX_IMAGE" and node.image
+    ]
+    if not image_nodes:
+        return {"material": material.name, "converted": False,
+                "reason": "No image texture nodes"}
+
+    base_node = None
+    for node in image_nodes:
+        for link in node.outputs.get("Color", []).links:
+            if (link.to_node.type == "BSDF_DIFFUSE"
+                    and link.to_socket.name == "Color"):
+                base_node = node
+                break
+        if base_node:
+            break
+    if base_node is None:
+        candidates = [
+            node for node in image_nodes
+            if not any(token in node.image.name.lower()
+                       for token in ("_nrm", "normal", "_spec", "rough"))
+        ]
+        base_node = next(
+            (node for node in candidates
+             if "hempleave" in node.image.name.lower()),
+            candidates[0] if candidates else image_nodes[0],
+        )
+    normal_node = next(
+        (node for node in image_nodes
+         if any(token in node.image.name.lower()
+                for token in ("_nrm", "normal"))),
+        None,
+    )
+
+    base_image = base_node.image
+    normal_image = normal_node.image if normal_node else None
+    nodes.clear()
+    output = nodes.new("ShaderNodeOutputMaterial")
+    output.location = (500, 80)
+    principled = nodes.new("ShaderNodeBsdfPrincipled")
+    principled.location = (220, 80)
+    material.node_tree.links.new(
+        principled.outputs["BSDF"], output.inputs["Surface"]
+    )
+    color_texture = nodes.new("ShaderNodeTexImage")
+    color_texture.image = base_image
+    color_texture.location = (-500, 180)
+    material.node_tree.links.new(
+        color_texture.outputs["Color"],
+        principled.inputs["Base Color"],
+    )
+    if base_image.channels == 4:
+        material.node_tree.links.new(
+            color_texture.outputs["Alpha"],
+            principled.inputs["Alpha"],
+        )
+        if hasattr(material, "surface_render_method"):
+            material.surface_render_method = "DITHERED"
+    if normal_image:
+        normal_texture = nodes.new("ShaderNodeTexImage")
+        normal_texture.image = normal_image
+        normal_texture.location = (-700, -180)
+        normal_texture.image.colorspace_settings.name = "Non-Color"
+        normal_map = nodes.new("ShaderNodeNormalMap")
+        normal_map.location = (-220, -120)
+        material.node_tree.links.new(
+            normal_texture.outputs["Color"], normal_map.inputs["Color"]
+        )
+        material.node_tree.links.new(
+            normal_map.outputs["Normal"], principled.inputs["Normal"]
+        )
+    return {
+        "material": material.name,
+        "converted": True,
+        "base_color_image": base_image.name,
+        "normal_image": normal_image.name if normal_image else None,
+        "alpha_connected": base_image.channels == 4,
+    }
+
+
 def export_probe(output_path):
     scene = bpy.context.scene
     originals = list(scene.objects)
-    pairs, mesh_copies = [], []
+    pairs, mesh_copies, material_copies = [], [], []
     for original in originals:
         if original.type not in {"MESH", "ARMATURE", "EMPTY"}:
             continue
@@ -153,6 +240,12 @@ def export_probe(output_path):
         if original.type == "MESH":
             duplicate.data = original.data.copy()
             mesh_copies.append(duplicate)
+            for slot in duplicate.material_slots:
+                if slot.material:
+                    copied_material = slot.material.copy()
+                    slot.material = copied_material
+                    material_copies.append(copied_material)
+                    make_gltf_material_compatible(copied_material)
         scene.collection.objects.link(duplicate)
         pairs.append((original, duplicate))
     mapping = {old: new for old, new in pairs}
@@ -203,6 +296,9 @@ def export_probe(output_path):
         bpy.data.objects.remove(duplicate, do_unlink=True)
         if data:
             bpy.data.meshes.remove(data, do_unlink=True)
+    for material in material_copies:
+        if material.users == 0:
+            bpy.data.materials.remove(material)
 
 
 def main():
@@ -227,6 +323,9 @@ def main():
     report["probe_notes"] = [
         "Copied mesh objects use a 0.25 Decimate ratio.",
         "File textures are resized in-memory to a 512px maximum edge.",
+        "Legacy diffuse/mix materials are converted on copied materials "
+        "to glTF Principled BSDF nodes; packed color and normal images "
+        "are connected explicitly.",
         "The source blend file is never saved or modified on disk.",
     ]
     (output / "plant_inspection.json").write_text(
