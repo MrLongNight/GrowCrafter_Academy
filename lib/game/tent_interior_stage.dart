@@ -347,23 +347,53 @@ class _TentRoomPainter extends CustomPainter {
       Offset.zero & size,
       Paint()..color = const Color(0xFFE7C69D),
     );
+    final room = Rect.fromLTWH(
+      size.width * .08,
+      size.height * .08,
+      size.width * .84,
+      size.height * .84,
+    );
+    canvas.drawRect(room, Paint()..color = const Color(0xFF202A27));
+    final interior = Rect.fromLTWH(
+      size.width * .12,
+      size.height * .12,
+      size.width * .76,
+      size.height * .76,
+    );
     canvas.drawRect(
-      Rect.fromLTWH(
-        size.width * .08,
-        size.height * .08,
-        size.width * .84,
-        size.height * .84,
-      ),
-      Paint()..color = const Color(0xFF2B2B33),
+      interior,
+      Paint()..color = const Color(0xFF30483D),
     );
     canvas.drawRect(
       Rect.fromLTWH(
-        size.width * .12,
-        size.height * .12,
-        size.width * .76,
-        size.height * .76,
+        interior.left,
+        interior.top,
+        interior.width,
+        interior.height * .13,
       ),
-      Paint()..color = const Color(0xFFC9D1D6),
+      Paint()..color = const Color(0xFF263A32),
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(
+        interior.left,
+        interior.bottom - interior.height * .18,
+        interior.width,
+        interior.height * .18,
+      ),
+      Paint()..color = const Color(0xFF71553D),
+    );
+    final seamPaint = Paint()
+      ..color = const Color(0xFF17251F)
+      ..strokeWidth = 2;
+    canvas.drawLine(
+      Offset(interior.left, interior.top),
+      Offset(interior.left, interior.bottom),
+      seamPaint,
+    );
+    canvas.drawLine(
+      Offset(interior.right, interior.top),
+      Offset(interior.right, interior.bottom),
+      seamPaint,
     );
     if (isOpen) {
       // Dynamic lamp suspension and equipment cabling are drawn by the stage,
@@ -437,12 +467,34 @@ class _TentRoomPainter extends CustomPainter {
         );
       }
     } else {
+      final doorShade = Paint()
+        ..color = const Color(0x33202A27);
+      canvas.drawRect(
+        Rect.fromLTWH(
+          interior.left + interior.width * .04,
+          interior.top + interior.height * .04,
+          interior.width * .92,
+          interior.height * .92,
+        ),
+        doorShade,
+      );
       canvas.drawLine(
         Offset(size.width * .5, size.height * .1),
         Offset(size.width * .5, size.height * .91),
         ink..strokeWidth = 3,
       );
-      canvas.drawCircle(Offset(size.width * .5, size.height * .52), 5, ink);
+      canvas.drawCircle(
+        Offset(size.width * .5, size.height * .52),
+        5,
+        Paint()..color = const Color(0xFFE7C69D),
+      );
+      canvas.drawLine(
+        Offset(size.width * .16, size.height * .78),
+        Offset(size.width * .84, size.height * .78),
+        Paint()
+          ..color = const Color(0x557A9B82)
+          ..strokeWidth = 2,
+      );
     }
   }
 
