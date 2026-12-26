@@ -114,8 +114,10 @@ jobs:
         run: flutter analyze --no-fatal-infos
 
       - name: Run unit and widget tests with coverage
-        timeout-minutes: 15
-        run: flutter test --coverage --reporter expanded
+        # Asset-heavy widget tests compete for the same runner resources.
+        # Serial execution keeps async bundle loads and animation tests stable.
+        timeout-minutes: 30
+        run: flutter test --concurrency=1 --coverage --reporter expanded
 
       - name: Set up Python for coverage and asset tooling
         uses: actions/setup-python@v7
