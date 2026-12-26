@@ -34,3 +34,10 @@
 ## `DEV-04` · `P1` · `OPEN` — `dev-e2e-android.yml` Report-Helfer absichern
 - **Scope:** `tool/ci/build_e2e_report.py`, `tool/ci/test_parse_scope.py`, ggf. neuer Unit-Test `tool/ci/test_build_e2e_report.py`.
 - **Aufgabe:** Kurze Python-Unit-Tests für `build_e2e_report.py` ergänzen (leere/fehlerhafte/grüne Inputs) und sicherstellen, dass `dev-e2e-android.yml` sauber dokumentiert ist.
+
+## `DEV-05` · `P1` · `OPEN` — `flutter_scene` im Android-/CI-Setup vorbereiten
+- **Scope:** `pubspec.yaml`, `pubspec.lock`, `android/app/src/main/AndroidManifest.xml`, ggf. `.github/workflows/**`.
+- **Aufgabe:** `flutter_scene` (`^0.25.0`, Flutter 3.47.6+ / Impeller) sauber als Dependency ergänzen, in `android/app/src/main/AndroidManifest.xml` unter `<application>` den Pflicht-Key `io.flutter.embedding.android.EnableFlutterGPU=true` setzen und prüfen, dass der Android-CI-Build grün durchläuft. **Noch kein** Umbau an Gameplay-Screens (`lib/ui/**`, `lib/game/**`).
+- **Hinweis:** Auf Android wird `--enable-flutter-gpu` per CLI ignoriert (Flutter Issue #186297), der Manifest-Key ist Pflicht.
+- **CI-Prüfung (Commit-Tag):** Android-Build / `[ci:screenshots=s04_grow_room]` prüfen; Ergebnis hier kurz dokumentieren.
+

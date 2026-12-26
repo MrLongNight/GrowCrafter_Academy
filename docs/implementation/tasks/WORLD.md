@@ -20,3 +20,10 @@
 - **Aufgabe:** Anhand von `s04_grow_room.png` (und später `s04_grow_room_open`) die Zelt-Platzierung, HUD-Abstände und Fallback-Karten auf 16:9 & 20:9 prüfen und sichtbare Ausreißer korrigieren.
 - **Zwischenstand:** Vorhandenes 16:9-Golden visuell geprüft. Test-Keys und Viewport-Widget-Test ergänzt; gezielte CI-Aufnahme beider Viewports folgt über Commit-Tags. Noch keine visuelle Freigabe.
 - **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` und `[ci:android=05_s04_grow_room]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
+
+## `WORLD-06` · `P2` · `OPEN` — `flutter_scene` direkt im Growzelt (S04 / S03) einbinden
+- **Abhängig von:** `DEV-05` (`flutter_scene` Android-/CI-Setup grün) und `CHAR-06` / `CHAR-07` (bestes CC0-Pflanzen-GLB in 1024-px-Qualität ausgewählt).
+- **Scope:** `lib/game/tent_interior_stage.dart`, `lib/ui/game/grow_room_screen.dart`, `test/game/tent_interior_stage_test.dart`.
+- **Aufgabe:** Kein extra Test-Screen — das ausgewählte Pflanzen-GLB direkt als transparentes `flutter_scene`-Overlay in der Growzelt-Szene über dem 2D-Hintergrund einbinden (inkl. passender Beleuchtung/Skalierung).
+- **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=s04_grow_room]` und `[ci:android=05_s04_grow_room]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
+
