@@ -1272,18 +1272,67 @@ class _HumanoidPainter extends CustomPainter {
     final lidPaint = Paint()
       ..color = _outline
       ..style = PaintingStyle.stroke
-      ..strokeWidth = feminine ? mediumStroke * 1.05 : mediumStroke * 0.88
-      ..strokeCap = StrokeCap.round;
+      ..strokeWidth = feminine ? mediumStroke * 1.18 : mediumStroke * 1.08
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
     final lowerLidPaint = Paint()
-      ..color = Color.lerp(skinColor, _outline, 0.55)!
+      ..color = Color.lerp(skinColor, _outline, 0.65)!
       ..style = PaintingStyle.stroke
-      ..strokeWidth = thinStroke * 0.75
+      ..strokeWidth = thinStroke * 0.76
+      ..strokeCap = StrokeCap.round;
+    final creasePaint = Paint()
+      ..color = Color.lerp(
+        skinColor,
+        const Color(0xFF7B4634),
+        0.38,
+      )!.withValues(alpha: 0.72)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = (thinStroke * 0.66).clamp(0.45, 0.85).toDouble()
       ..strokeCap = StrokeCap.round;
 
     final expression = comicExpressionForAction(action);
     final happyClosedEyes =
         action == 'celebrate' && math.sin(phase * math.pi * 2) > 0.25;
     final eyeCenters = <int, Offset>{};
+    final mouthY = bounds.eyeY - bounds.height * 0.215;
+
+    // Warm curved chin-cast shadow sitting on the upper neck.
+    if (cosine > 0.15) {
+      final neckLeft = projectToCanvas(
+        bounds.centerX - bounds.width * 0.24,
+        mouthY - bounds.height * 0.145,
+        bounds.centerZ + 0.015,
+      );
+      final neckRight = projectToCanvas(
+        bounds.centerX + bounds.width * 0.24,
+        mouthY - bounds.height * 0.145,
+        bounds.centerZ + 0.015,
+      );
+      final neckBot = projectToCanvas(
+        bounds.centerX,
+        mouthY - bounds.height * 0.225,
+        bounds.centerZ + 0.010,
+      );
+      final neckShadow = Path()
+        ..moveTo(neckLeft.dx, neckLeft.dy)
+        ..quadraticBezierTo(neckBot.dx, neckBot.dy, neckRight.dx, neckRight.dy)
+        ..quadraticBezierTo(
+          (neckLeft.dx + neckRight.dx) * 0.5,
+          (neckLeft.dy + neckRight.dy) * 0.5 + unit * 0.35,
+          neckLeft.dx,
+          neckLeft.dy,
+        )
+        ..close();
+      canvas.drawPath(
+        neckShadow,
+        Paint()
+          ..color = Color.lerp(
+            skinColor,
+            const Color(0xFF7A4432),
+            0.34,
+          )!.withValues(alpha: 0.56),
+      );
+    }
 
     // Subtle European comic inner-ear curve in 3/4 and profile views.
     for (final side in const [-1, 1]) {
@@ -1317,30 +1366,29 @@ class _HumanoidPainter extends CustomPainter {
       }
     }
 
-    // Optional comic stubble (fine warm strokes) or full outlined beard.
-    final mouthY = bounds.eyeY - bounds.height * 0.215;
+    // Optional comic stubble (warm tone + fine vertical ticks) or full beard.
     if (appearance.facialHair == CharacterFacialHair.stubble) {
       final jawLeft = projectToCanvas(
-        bounds.centerX - bounds.width * 0.35,
-        mouthY + bounds.height * 0.045,
-        bounds.faceZ - 0.036,
+        bounds.centerX - bounds.width * 0.36,
+        mouthY + bounds.height * 0.050,
+        bounds.faceZ - 0.038,
       );
       final jawRight = projectToCanvas(
-        bounds.centerX + bounds.width * 0.35,
-        mouthY + bounds.height * 0.045,
-        bounds.faceZ - 0.036,
+        bounds.centerX + bounds.width * 0.36,
+        mouthY + bounds.height * 0.050,
+        bounds.faceZ - 0.038,
       );
       final chin = projectToCanvas(
         bounds.centerX,
-        mouthY - bounds.height * 0.15,
-        bounds.faceZ - 0.012,
+        mouthY - bounds.height * 0.158,
+        bounds.faceZ - 0.010,
       );
       final chinShade = Path()
         ..moveTo(jawLeft.dx, jawLeft.dy)
         ..quadraticBezierTo(chin.dx, chin.dy, jawRight.dx, jawRight.dy)
         ..quadraticBezierTo(
           (jawLeft.dx + jawRight.dx) * 0.5,
-          (jawLeft.dy + jawRight.dy) * 0.5 + unit * 1.15,
+          (jawLeft.dy + jawRight.dy) * 0.5 + unit * 1.05,
           jawLeft.dx,
           jawLeft.dy,
         )
@@ -1351,27 +1399,38 @@ class _HumanoidPainter extends CustomPainter {
           ..color = Color.lerp(
             skinColor,
             hairColor,
-            0.22,
-          )!.withValues(alpha: 0.42),
+            0.24,
+          )!.withValues(alpha: 0.44),
       );
       final tickPaint = Paint()
-        ..color = Color.lerp(hairColor, _outline, 0.42)!.withValues(alpha: 0.65)
+        ..color = Color.lerp(hairColor, _outline, 0.44)!.withValues(alpha: 0.68)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = (thinStroke * 0.65).clamp(0.45, 0.85).toDouble()
+        ..strokeWidth = (thinStroke * 0.58).clamp(0.42, 0.78).toDouble()
         ..strokeCap = StrokeCap.round;
-      final tickLen = (unit * 0.28).clamp(0.55, 1.15).toDouble();
+      final tickLen = (unit * 0.30).clamp(0.55, 1.20).toDouble();
       for (final (fx, fy, fz) in const <(double, double, double)>[
-        (-0.26, -0.01, -0.024),
-        (-0.19, -0.06, -0.017),
-        (-0.11, -0.09, -0.011),
-        (-0.04, -0.105, -0.008),
-        (0.04, -0.105, -0.008),
-        (0.11, -0.09, -0.011),
-        (0.19, -0.06, -0.017),
-        (0.26, -0.01, -0.024),
-        (-0.12, 0.032, -0.008),
-        (0, 0.036, -0.006),
-        (0.12, 0.032, -0.008),
+        (-0.30, 0.015, -0.030),
+        (-0.26, -0.025, -0.024),
+        (-0.21, -0.062, -0.018),
+        (-0.15, -0.088, -0.013),
+        (-0.09, -0.105, -0.010),
+        (-0.03, -0.114, -0.008),
+        (0.03, -0.114, -0.008),
+        (0.09, -0.105, -0.010),
+        (0.15, -0.088, -0.013),
+        (0.21, -0.062, -0.018),
+        (0.26, -0.025, -0.024),
+        (0.30, 0.015, -0.030),
+        (-0.19, -0.018, -0.018),
+        (-0.10, -0.052, -0.010),
+        (0, -0.064, -0.007),
+        (0.10, -0.052, -0.010),
+        (0.19, -0.018, -0.018),
+        (-0.15, 0.036, -0.010),
+        (-0.07, 0.042, -0.006),
+        (0, 0.044, -0.005),
+        (0.07, 0.042, -0.006),
+        (0.15, 0.036, -0.010),
       ]) {
         final visibility = cosine + (fx >= 0 ? 1 : -1) * sine * 0.45;
         if (visibility < 0.12) continue;
@@ -1381,8 +1440,8 @@ class _HumanoidPainter extends CustomPainter {
           bounds.faceZ + fz,
         );
         canvas.drawLine(
-          Offset(dp.dx, dp.dy - tickLen * 0.4),
-          Offset(dp.dx, dp.dy + tickLen * 0.6),
+          Offset(dp.dx, dp.dy - tickLen * 0.45),
+          Offset(dp.dx, dp.dy + tickLen * 0.55),
           tickPaint,
         );
       }
@@ -1443,7 +1502,7 @@ class _HumanoidPainter extends CustomPainter {
         );
     }
 
-    // Friendly horizontal-almond Western comic eyes & shaped filled eyebrows.
+    // Semi-hooded almond European/Western comic eyes & arched filled brows.
     for (final side in const [-1, 1]) {
       final visibility = cosine + side * sine * 0.42;
       if (visibility < 0.12) continue;
@@ -1451,123 +1510,145 @@ class _HumanoidPainter extends CustomPainter {
       final ez = bounds.faceZ - 0.022;
       final center = projectToCanvas(ex, bounds.eyeY, ez);
       eyeCenters[side] = center;
-      final rx = unit * (feminine ? 0.90 : 0.88) * foreshort;
+      final rx = unit * (feminine ? 0.94 : 0.92) * foreshort;
       final ry =
           unit *
-          (feminine ? 0.76 : 0.66) *
-          (expression == ComicFaceExpression.surprised ? 1.24 : 1);
+          (feminine ? 0.68 : 0.58) *
+          (expression == ComicFaceExpression.surprised ? 1.38 : 1);
 
       if (happyClosedEyes) {
         final happyArc = Path()
-          ..moveTo(center.dx - rx, center.dy + ry * 0.18)
+          ..moveTo(center.dx - rx * 0.95, center.dy + ry * 0.18)
           ..quadraticBezierTo(
             center.dx,
-            center.dy - ry * 0.80,
-            center.dx + rx,
+            center.dy - ry * 0.86,
+            center.dx + rx * 0.95,
             center.dy + ry * 0.18,
           );
         canvas.drawPath(happyArc, lidPaint);
       } else {
-        final eyeRect = Rect.fromCenter(
-          center: center,
-          width: rx * 2,
-          height: ry * 2,
-        );
-        canvas.drawOval(eyeRect, scleraPaint);
-        final irisScale = expression == ComicFaceExpression.surprised
-            ? 0.40
-            : 0.54;
-        final ir = math.min(rx, ry) * irisScale * 1.18;
+        final isSurprised = expression == ComicFaceExpression.surprised;
+        final isFocused = expression == ComicFaceExpression.focused;
+        final cornerY = center.dy + ry * (isSurprised ? 0.06 : 0.16);
+        final topCtrlY =
+            center.dy -
+            ry * (isSurprised ? 1.48 : (isFocused && side < 0 ? 0.85 : 1.28));
+        final botCtrlY = center.dy + ry * (isSurprised ? 1.18 : 0.64);
+        final eyePath = Path()
+          ..moveTo(center.dx - rx, cornerY)
+          ..quadraticBezierTo(center.dx, topCtrlY, center.dx + rx, cornerY)
+          ..quadraticBezierTo(center.dx, botCtrlY, center.dx - rx, cornerY)
+          ..close();
+
+        canvas
+          ..drawPath(eyePath, scleraPaint)
+          ..save()
+          ..clipPath(eyePath);
+        final irisScale = isSurprised ? 0.42 : 0.72;
+        final ir = math.min(rx, ry * 1.15) * irisScale;
         final gazeX = sine * rx * 0.18;
-        final irisCenter = Offset(center.dx + gazeX, center.dy + ry * 0.04);
+        final irisCenter = Offset(
+          center.dx + gazeX,
+          center.dy - ry * (isSurprised ? 0.02 : 0.06),
+        );
         canvas
           ..drawCircle(irisCenter, ir, irisPaint)
-          ..drawCircle(irisCenter, ir * 0.58, pupilPaint)
+          ..drawCircle(irisCenter, ir * 0.56, pupilPaint)
           ..drawCircle(
-            Offset(irisCenter.dx - ir * 0.34, irisCenter.dy - ir * 0.36),
-            (unit * 0.17).clamp(0.35, 0.70).toDouble(),
+            Offset(irisCenter.dx - ir * 0.34, irisCenter.dy - ir * 0.34),
+            (unit * 0.15).clamp(0.32, 0.65).toDouble(),
             catchlightPaint,
           )
-          // Crisp upper eyelid curve + delicate lower lid hint.
-          ..drawArc(
-            Rect.fromCenter(
-              center: center,
-              width: rx * 2.12,
-              height: ry * 2.08,
-            ),
-            math.pi * 1.06,
-            math.pi * 0.88,
-            false,
-            lidPaint,
-          )
-          ..drawArc(
-            Rect.fromCenter(
-              center: center,
-              width: rx * 1.92,
-              height: ry * 1.96,
-            ),
-            math.pi * 0.16,
-            math.pi * 0.68,
-            false,
-            lowerLidPaint,
+          ..restore();
+
+        // Bold arched upper eyelid + flatter subtle lower eyelid.
+        final upperLid = Path()
+          ..moveTo(center.dx - rx * 1.06, cornerY + ry * 0.04)
+          ..quadraticBezierTo(
+            center.dx,
+            topCtrlY - ry * 0.06,
+            center.dx + rx * 1.06,
+            cornerY + ry * 0.04,
           );
+        final lowerLid = Path()
+          ..moveTo(center.dx - rx * 0.88, cornerY + ry * 0.08)
+          ..quadraticBezierTo(
+            center.dx,
+            botCtrlY + ry * 0.04,
+            center.dx + rx * 0.88,
+            cornerY + ry * 0.08,
+          );
+        canvas
+          ..drawPath(upperLid, lidPaint)
+          ..drawPath(lowerLid, lowerLidPaint);
+
+        // Signature subtle curved under-eye crease from the close-up sheet.
+        final underCrease = Path()
+          ..moveTo(center.dx - rx * 0.56, center.dy + ry * 0.92)
+          ..quadraticBezierTo(
+            center.dx,
+            center.dy + ry * 1.24,
+            center.dx + rx * 0.56,
+            center.dy + ry * 0.90,
+          );
+        canvas.drawPath(underCrease, creasePaint);
+
         if (feminine) {
-          // Subtle outer Western comic eyelash flick.
           final lashStart = Offset(
-            center.dx + side * rx * 0.92,
-            center.dy - ry * 0.32,
+            center.dx + side * rx * 0.96,
+            cornerY - ry * 0.18,
           );
           final lashEnd = Offset(
             center.dx + side * rx * 1.24,
-            center.dy - ry * 0.58,
+            cornerY - ry * 0.52,
           );
           canvas.drawLine(lashStart, lashEnd, lidPaint);
         }
       }
 
-      // Expressive filled comic eyebrows (signature European/Western cartoon feature).
+      // Cleanly arched filled dark-brown comic eyebrows.
       final (browInOff, browMidOff, browOutOff) = switch (expression) {
-        ComicFaceExpression.grin => (0.004, 0.011, 0.002),
-        ComicFaceExpression.surprised => (0.010, 0.018, 0.008),
+        ComicFaceExpression.grin => (0.005, 0.013, 0.003),
+        ComicFaceExpression.surprised => (0.012, 0.021, 0.010),
         ComicFaceExpression.focused =>
-          side > 0 ? (-0.008, 0, 0.002) : (0.002, 0.009, 0.002),
-        ComicFaceExpression.friendly => (-0.001, 0.006, -0.003),
+          side < 0 ? (-0.007, 0, -0.001) : (0.003, 0.013, 0.004),
+        ComicFaceExpression.friendly => (0.001, 0.009, -0.002),
       };
       final browIn = projectToCanvas(
-        ex - side * eyeSeparation * 0.42,
+        ex - side * eyeSeparation * 0.46,
         bounds.browY + browInOff,
         ez + 0.004,
       );
       final browMid = projectToCanvas(
-        ex,
+        ex + side * eyeSeparation * 0.05,
         bounds.browY + browMidOff,
         ez + 0.006,
       );
       final browOut = projectToCanvas(
-        ex + side * eyeSeparation * 0.46,
+        ex + side * eyeSeparation * 0.52,
         bounds.browY + browOutOff,
         ez,
       );
-      final browThick = unit * (feminine ? 0.34 : 0.46);
+      final browThick = unit * (feminine ? 0.32 : 0.44);
       final browShape = Path()
-        ..moveTo(browIn.dx, browIn.dy - browThick * 0.60)
+        ..moveTo(browIn.dx, browIn.dy - browThick * 0.56)
         ..quadraticBezierTo(
           browMid.dx,
           browMid.dy - browThick * 0.72,
           browOut.dx,
-          browOut.dy - browThick * 0.22,
+          browOut.dy - browThick * 0.18,
         )
         ..quadraticBezierTo(
           browOut.dx,
-          browOut.dy + browThick * 0.32,
+          browOut.dy + browThick * 0.28,
           browMid.dx,
-          browMid.dy + browThick * 0.36,
+          browMid.dy + browThick * 0.34,
         )
         ..quadraticBezierTo(
           browIn.dx,
-          browIn.dy + browThick * 0.52,
+          browIn.dy + browThick * 0.48,
           browIn.dx,
-          browIn.dy - browThick * 0.60,
+          browIn.dy - browThick * 0.56,
         )
         ..close();
       canvas
@@ -1575,77 +1656,95 @@ class _HumanoidPainter extends CustomPainter {
         ..drawPath(browShape, browEdge);
     }
 
-    // Clear Western comic-cartoon nose (bridge + friendly rounded tip + under-curve).
-    if (cosine > 0.22) {
+    // Sculpted Ligne-Claire nose: subtle bridge + rounded U-tip + nostril wings.
+    if (cosine > 0.20) {
       final nosePaint = Paint()
         ..color = _outline
         ..style = PaintingStyle.stroke
-        ..strokeWidth = (thinStroke * 0.95).clamp(0.55, 1.10).toDouble()
+        ..strokeWidth = (thinStroke * 0.96).clamp(0.58, 1.15).toDouble()
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round;
+      final bridgePaint = Paint()
+        ..color = Color.lerp(skinColor, _outline, 0.72)!
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = (thinStroke * 0.80).clamp(0.48, 0.96).toDouble()
+        ..strokeCap = StrokeCap.round;
       final noseShade = Paint()
-        ..color = Color.lerp(skinColor, const Color(0xFF8F513E), 0.26)!;
+        ..color = Color.lerp(
+          skinColor,
+          const Color(0xFF8B4F3B),
+          0.30,
+        )!.withValues(alpha: 0.72);
       final dir = sine >= 0 ? -1 : 1;
-      final nBridge = projectToCanvas(
-        bounds.centerX - dir * bounds.width * 0.018,
-        bounds.eyeY - bounds.height * 0.015,
-        bounds.faceZ,
+      final tipCenter = projectToCanvas(
+        bounds.centerX + sine * bounds.width * 0.022,
+        bounds.eyeY - bounds.height * 0.120,
+        bounds.faceZ + 0.012,
       );
-      final nTip = projectToCanvas(
-        bounds.centerX - dir * bounds.width * 0.036,
-        bounds.eyeY - bounds.height * 0.115,
-        bounds.faceZ + 0.015,
+      final bridgeTop = projectToCanvas(
+        bounds.centerX - dir * bounds.width * 0.044,
+        bounds.eyeY - bounds.height * 0.006,
+        bounds.faceZ + 0.002,
       );
-      final nUnder = projectToCanvas(
-        bounds.centerX + dir * bounds.width * 0.028,
-        bounds.eyeY - bounds.height * 0.132,
-        bounds.faceZ + 0.003,
+      final bridgeBot = projectToCanvas(
+        bounds.centerX - dir * bounds.width * 0.056,
+        bounds.eyeY - bounds.height * 0.098,
+        bounds.faceZ + 0.010,
       );
-      final nWing = projectToCanvas(
-        bounds.centerX + dir * bounds.width * 0.048,
-        bounds.eyeY - bounds.height * 0.114,
-        bounds.faceZ - 0.002,
-      );
-      // Warm soft shadow tuck right under the nose tip.
+      final tipW = unit * 0.56 * foreshort;
+      final tipH = unit * 0.34;
+      // Soft warm shadow tucked under the rounded nose tip.
       canvas.drawOval(
         Rect.fromCenter(
-          center: Offset((nTip.dx + nUnder.dx) * 0.5, nUnder.dy + unit * 0.12),
-          width: unit * 0.95 * foreshort,
-          height: unit * 0.36,
+          center: Offset(tipCenter.dx, tipCenter.dy + tipH * 0.62),
+          width: tipW * 2.25,
+          height: unit * 0.42,
         ),
         noseShade,
       );
-      final nosePath = Path()
-        ..moveTo(nBridge.dx, nBridge.dy)
+      // Clean vertical-slanted bridge line on the shadow side.
+      canvas.drawLine(bridgeTop, bridgeBot, bridgePaint);
+      // Crisp rounded U-shaped nose tip.
+      final uTip = Path()
+        ..moveTo(tipCenter.dx - tipW, tipCenter.dy - tipH * 0.38)
         ..quadraticBezierTo(
-          nTip.dx,
-          nTip.dy + unit * 0.15,
-          nUnder.dx,
-          nUnder.dy,
-        )
-        ..quadraticBezierTo(
-          nWing.dx,
-          nWing.dy + unit * 0.12,
-          nWing.dx,
-          nWing.dy,
+          tipCenter.dx,
+          tipCenter.dy + tipH * 1.05,
+          tipCenter.dx + tipW,
+          tipCenter.dy - tipH * 0.38,
         );
-      canvas.drawPath(nosePath, nosePaint);
+      canvas.drawPath(uTip, nosePaint);
+      // Subtle curved nostril wings hugging each visible side of the tip.
+      for (final side in const [-1, 1]) {
+        if (cosine + side * sine * 0.55 < 0.24) continue;
+        final wx = tipCenter.dx + side * tipW * 1.18;
+        final wy = tipCenter.dy - tipH * 0.20;
+        final wing = Path()
+          ..moveTo(wx - side * unit * 0.06, wy - unit * 0.24)
+          ..quadraticBezierTo(
+            wx + side * unit * 0.18,
+            wy + unit * 0.06,
+            wx - side * unit * 0.14,
+            wy + unit * 0.24,
+          );
+        canvas.drawPath(wing, bridgePaint);
+      }
     }
 
-    // Expressive Western comic mouth + classic lower-lip/chin line tick.
+    // Expressive Western comic mouths + corner dimples + lower-lip shadow.
     final mLeft = projectToCanvas(
-      bounds.centerX - bounds.width * 0.155,
-      mouthY + 0.006,
+      bounds.centerX - bounds.width * 0.172,
+      mouthY + 0.007,
       bounds.faceZ - 0.008,
     );
     final mMid = projectToCanvas(
       bounds.centerX,
-      mouthY - 0.006,
+      mouthY - 0.007,
       bounds.faceZ - 0.001,
     );
     final mRight = projectToCanvas(
-      bounds.centerX + bounds.width * 0.155,
-      mouthY + 0.006,
+      bounds.centerX + bounds.width * 0.172,
+      mouthY + 0.007,
       bounds.faceZ - 0.008,
     );
     final mouthStroke = Paint()
@@ -1653,102 +1752,180 @@ class _HumanoidPainter extends CustomPainter {
           ? const Color(0xFFFFFAF6)
           : _outline
       ..style = PaintingStyle.stroke
-      ..strokeWidth = mediumStroke * 0.92
+      ..strokeWidth = mediumStroke * 0.96
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
+    final dimplePaint = Paint()
+      ..color = Color.lerp(skinColor, _outline, 0.50)!
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = (thinStroke * 0.68).clamp(0.45, 0.85).toDouble()
+      ..strokeCap = StrokeCap.round;
+
     switch (expression) {
       case ComicFaceExpression.grin:
         final mBot = projectToCanvas(
           bounds.centerX,
-          mouthY - 0.022,
+          mouthY - 0.032,
           bounds.faceZ - 0.001,
         );
         final grin = Path()
           ..moveTo(mLeft.dx, mLeft.dy)
           ..quadraticBezierTo(
             mMid.dx,
-            mMid.dy + unit * 0.10,
+            mMid.dy + unit * 0.12,
             mRight.dx,
             mRight.dy,
           )
           ..quadraticBezierTo(mBot.dx, mBot.dy, mLeft.dx, mLeft.dy)
           ..close();
+        final mouthBounds = grin.getBounds();
         canvas
-          ..drawPath(grin, Paint()..color = const Color(0xFFFFFAF6))
+          ..save()
+          ..clipPath(grin)
+          ..drawRect(mouthBounds, Paint()..color = const Color(0xFF5A2524))
+          // Crisp white upper teeth strip along the top of the open grin.
+          ..drawRect(
+            Rect.fromLTWH(
+              mouthBounds.left,
+              mouthBounds.top,
+              mouthBounds.width,
+              mouthBounds.height * 0.46,
+            ),
+            Paint()..color = const Color(0xFFFFFCF7),
+          )
+          // Subtle lower teeth / tongue hint near bottom center.
+          ..drawOval(
+            Rect.fromCenter(
+              center: Offset(mouthBounds.center.dx, mouthBounds.bottom),
+              width: mouthBounds.width * 0.56,
+              height: mouthBounds.height * 0.42,
+            ),
+            Paint()..color = const Color(0xFFC9706A),
+          )
+          ..restore()
           ..drawPath(
             grin,
             Paint()
               ..color = _outline
               ..style = PaintingStyle.stroke
-              ..strokeWidth = thinStroke
+              ..strokeWidth = thinStroke * 1.05
               ..strokeJoin = StrokeJoin.round,
           );
       case ComicFaceExpression.surprised:
         final openCenter = projectToCanvas(
           bounds.centerX,
-          mouthY - 0.006,
+          mouthY - 0.008,
           bounds.faceZ - 0.002,
         );
         final openRect = Rect.fromCenter(
           center: openCenter,
-          width: unit * 1.28 * foreshort,
-          height: unit * 1.02,
+          width: unit * 1.38 * foreshort,
+          height: unit * 1.14,
         );
+        final openPath = Path()..addOval(openRect);
         canvas
-          ..drawOval(openRect, Paint()..color = const Color(0xFFB95D52))
+          ..save()
+          ..clipPath(openPath)
+          ..drawRect(openRect, Paint()..color = const Color(0xFF4E1E1D))
+          ..drawRect(
+            Rect.fromLTWH(
+              openRect.left,
+              openRect.top,
+              openRect.width,
+              openRect.height * 0.28,
+            ),
+            Paint()..color = const Color(0xFFFFFCF7),
+          )
+          ..drawOval(
+            Rect.fromCenter(
+              center: Offset(
+                openRect.center.dx,
+                openRect.bottom - openRect.height * 0.12,
+              ),
+              width: openRect.width * 0.78,
+              height: openRect.height * 0.54,
+            ),
+            Paint()..color = const Color(0xFFC66C66),
+          )
+          ..restore()
           ..drawOval(
             openRect,
             Paint()
               ..color = _outline
               ..style = PaintingStyle.stroke
-              ..strokeWidth = thinStroke,
+              ..strokeWidth = thinStroke * 1.05,
           );
       case ComicFaceExpression.focused:
         final fLeft = projectToCanvas(
-          bounds.centerX - bounds.width * 0.125,
-          mouthY - 0.002,
+          bounds.centerX - bounds.width * 0.138,
+          mouthY - 0.004,
           bounds.faceZ - 0.007,
         );
         final fMid = projectToCanvas(
           bounds.centerX,
-          mouthY - 0.002,
+          mouthY - 0.003,
           bounds.faceZ - 0.001,
         );
         final fRight = projectToCanvas(
-          bounds.centerX + bounds.width * 0.135,
-          mouthY + 0.005,
+          bounds.centerX + bounds.width * 0.148,
+          mouthY + 0.007,
           bounds.faceZ - 0.007,
         );
         final smirk = Path()
           ..moveTo(fLeft.dx, fLeft.dy)
           ..quadraticBezierTo(fMid.dx, fMid.dy, fRight.dx, fRight.dy);
-        canvas.drawPath(smirk, mouthStroke);
+        canvas
+          ..drawPath(smirk, mouthStroke)
+          ..drawLine(
+            Offset(fRight.dx + unit * 0.10, fRight.dy - unit * 0.24),
+            Offset(fRight.dx + unit * 0.24, fRight.dy + unit * 0.14),
+            dimplePaint,
+          );
       case ComicFaceExpression.friendly:
         final smile = Path()
           ..moveTo(mLeft.dx, mLeft.dy)
           ..quadraticBezierTo(mMid.dx, mMid.dy, mRight.dx, mRight.dy);
         canvas.drawPath(smile, mouthStroke);
+        if (appearance.facialHair != CharacterFacialHair.beard) {
+          for (final (pt, side) in [(mLeft, -1), (mRight, 1)]) {
+            canvas.drawLine(
+              Offset(pt.dx + side * unit * 0.14, pt.dy - unit * 0.22),
+              Offset(pt.dx + side * unit * 0.24, pt.dy + unit * 0.14),
+              dimplePaint,
+            );
+          }
+        }
     }
-    // Delicate cartoon lower-lip shadow curve (classic European comic touch).
+    // Centered curved lower-lip shadow stroke (signature detail in mouth sheet).
     if (appearance.facialHair != CharacterFacialHair.beard &&
         expression != ComicFaceExpression.surprised) {
+      final lipY = expression == ComicFaceExpression.grin
+          ? mouthY - 0.038
+          : mouthY - 0.024;
       final lipLeft = projectToCanvas(
-        bounds.centerX - bounds.width * 0.055,
-        mouthY - 0.020,
+        bounds.centerX - bounds.width * 0.058,
+        lipY,
         bounds.faceZ - 0.003,
+      );
+      final lipMid = projectToCanvas(
+        bounds.centerX,
+        lipY - 0.004,
+        bounds.faceZ - 0.001,
       );
       final lipRight = projectToCanvas(
-        bounds.centerX + bounds.width * 0.055,
-        mouthY - 0.020,
+        bounds.centerX + bounds.width * 0.058,
+        lipY,
         bounds.faceZ - 0.003,
       );
-      canvas.drawLine(
-        lipLeft,
-        lipRight,
+      final lipCurve = Path()
+        ..moveTo(lipLeft.dx, lipLeft.dy)
+        ..quadraticBezierTo(lipMid.dx, lipMid.dy, lipRight.dx, lipRight.dy);
+      canvas.drawPath(
+        lipCurve,
         Paint()
-          ..color = Color.lerp(skinColor, _outline, 0.50)!
+          ..color = Color.lerp(skinColor, _outline, 0.55)!
           ..style = PaintingStyle.stroke
-          ..strokeWidth = thinStroke * 0.75
+          ..strokeWidth = thinStroke * 0.82
           ..strokeCap = StrokeCap.round,
       );
     }
