@@ -21,3 +21,11 @@
 ## Lane-Queue · `EMPTY`
 - **Stand:** 2026-12-26. Nach frischem Abruf von `main` enthält diese Datei ausschließlich ASSETS-02 und ASSETS-03; beide stehen auf `READY_FOR_QM`. Es gibt keine `REWORK`-, `IN_PROGRESS`- oder `OPEN`-Aufgabe, die gemäß Lane-Priorität übernommen werden kann.
 - **Nächster Schritt:** Erst eine neue Aufgabe mit Status `OPEN` in dieser Datei eintragen; bis dahin keine Task-Auswahl oder Implementierung erfinden.
+
+
+## `ASSETS-04` · `P0` · `IN_PROGRESS` — Visuelle Szenenprüfung und Placement-Korrektur S01/S02
+- **Auslöser:** Nutzer-Screenshots vom 26.12.2026 zeigen in S01 und S02 deutlich fehlerhafte Größen-/Positionsverhältnisse; Nutzer fordert die tatsächliche CI-Screenshot-Funktion und Korrekturen anhand der Renderings.
+- **Scope:** `lib/game/**`, `game_assets/scenes/S01_growshop/**`, `game_assets/scenes/S02_seedshop/**`, `test_screenshots/**` (nur soweit für gezielte visuelle Verifikation erforderlich).
+- **Pflichtablauf:** Gezielte Stage-A-Screenshots für `s01_growshop,s02_seedshop` per Commit-Tag `[ci:screenshots=s01_growshop,s02_seedshop]` erstellen, Artifact herunterladen und visuell prüfen; nicht nur Widgettests oder Manifestwerte als Sichtprüfung ausgeben. Placement-/Scale-Fehler anhand der gerenderten Screenshots und Asset-Alpha-Bounds korrigieren; danach erneut Screenshots erstellen und Vorher/Nachher vergleichen.
+- **Abnahmekriterium:** Reale Render-Screenshots beider Szenen geprüft; sichtbare Assets stehen an ihren vorgesehenen räumlichen Positionen und in plausibler Größe; Regressionstests grün. Keine Statusfreigabe ohne erneute Sichtkontrolle.
+- **Nutzerreferenzen:** Growshop und Seedshop Screenshots vom 26.12.2026 (Chat-Uploads); dienen als Ist-Zustand, nicht als Golden-Referenz.
