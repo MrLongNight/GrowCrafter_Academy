@@ -75,7 +75,9 @@ def trim_white_frame_from_magenta_sheet(image: Image.Image) -> tuple[Image.Image
         return rgba, False
     white = (rgb.min(axis=2) >= 244) & alpha
     top, bottom, left, right = 0, rgba.height, 0, rgba.width
-    limit = max(1, round(min(rgba.size) * 0.05))
+    # Real S01 exports can carry a 4 px frame around a 44 px sheet.
+    # Allow up to 10% while still requiring near-solid white edge rows.
+    limit = max(1, round(min(rgba.size) * 0.10))
     removed = 0
     for _ in range(limit):
         if top >= bottom - 8 or white[top, left:right].mean() < 0.98:
