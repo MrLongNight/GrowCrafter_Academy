@@ -2,10 +2,10 @@
 
 > **Chat-Ausgabe:** Im Chat nur kurz (Task-ID, Commit-Hash, 1–2 Zeilen Ergebnis). Alle Details/Probleme hier in die Datei schreiben.
 
-## `GAME-01` · `P0` · `IN_PROGRESS` — Simulations-Balance-Pass (frischer CI-Lauf läuft)
-- **Commits:** `945f2a68`, `3c1d14f8`, `676beb4e`
-- **Scope:** `lib/core/sim/**`, `docs/quality/balance_report.md`, `docs/implementation/M3-simulation-status.md`, `test/core/sim/**`.
-- **Stand:** Harness trennt jetzt echte Tode von `alive unfinished` (`3c1d14f8`). Frischer 200-Seed-Workflow `DEV · Simulation Balance QA` (`51930619053`) wurde gestartet und läuft auf `3bc71070`. Danach Werte prüfen und Koeffizienten nur bei Bedarf nachjustieren.
+## `GAME-05` · `P1` · `OPEN` — Ursache für `alive unfinished` (123/200 `perfect` nach 150 Tagen) prüfen
+- **Ausgangslage:** Run `51930619053` bestätigt alle `GAME-01`-Todesraten (`perfect` 9,5 %, `solid` 11,5 %, `neglect` 100 %). Aber **123/200 `perfect`-Pflanzen** und **118/200 `solid`-Pflanzen** bleiben nach 150 Tagen lebend, aber unreif (`alive unfinished`).
+- **Scope:** `lib/core/sim/**`, `docs/quality/balance_report.md`, `test/core/sim/**`.
+- **Aufgabe:** Prüfen, warum ein Großteil der Seeds in `SimBalanceHarness` nach 150 Tagen nicht `ripe` erreicht (z. B. Blüte-Umschaltung, Photoperiode, Wachstumsrate oder `optimal-care hours = 0.0` bei `perfect`), sauber korrigieren und Unit-Tests ergänzen.
 
 ## `GAME-03` · `P1` · `OPEN` — First-5-Minutes-Onboarding (Guided First Grow)
 - **Scope:** `lib/core/state/**`, `lib/ui/game/**`, `lib/l10n/**`, zugehörige Tests unter `test/`.
