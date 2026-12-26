@@ -276,3 +276,20 @@ dies ist ausdrücklich **kein Hör- oder Fit-Nachweis**.
 - **Freigabe:** kein Runtime- oder Nutzer-Hörfreigabestatus wird vorweggenommen.
 
 **Audit-Ergebnis:** Dateiinventar und Upstream-Metadaten sind vollständig abgeglichen. Die akustische Auswahl sowie die lokale Ablage der Original-Lizenztexte bleiben offen; es wurden keine ungesicherten Audio-Freigaben oder Konvertierungen vorgenommen.
+
+
+## 8. Lokal vendorte Lizenzbelege (26.12.2026)
+
+Die im vorigen Audit als fehlend markierten Original-Lizenztexte sind jetzt unverändert aus dem Upstream-Repository übernommen und im Kandidatenarchiv abgelegt:
+
+- `licenses/LICENSE-NOTES.md`: Upstream-Übersicht der Quellen, Rechteinhaber, Lizenztypen und Prüfhinweise.
+- `licenses/sfx-kit/LICENSE`: Original-CC0-1.0-Legal-Code, von Upstream für `sfx-kit` als Lizenzbeleg ausgewiesen (Autor/Quelle laut Lizenznotizen: Wyzowl).
+- `licenses/soundkit/LICENSE-AUDIO`: Originaler Audio-Lizenzhinweis plus CC0-1.0-Legal-Code; gilt laut Text für die SoundKit-Audiodateien und Soundza-eigene Bearbeitungen.
+- `licenses/soundkit/SOURCE.md`: Provenienzbeschreibung der SoundKit-Audios, öffentliche Downloadlinks und Abgrenzung zum separat lizenzierten MIT-Code.
+
+**Snapshot-Provenienz:** Upstream `Robj1925/free-sfx-library`, Branch `main`, Commit `813cc8a0956de622a273504a2d173e1462894e3b`; Abrufdatum 26.12.2026. Die Texte wurden nicht paraphrasiert oder verkürzt. Die Dateien werden als Lizenz-/Quellenbelege vendort, nicht als pauschale juristische Garantie für fremde Rechte.
+
+**Wichtig für die 58 Kandidaten:** Diese Lizenzbelege schließen die zuvor dokumentierte Lücke der lokal fehlenden Upstream-Texte für die beiden tatsächlich verwendeten Quellenfamilien. Sie ersetzen nicht die cue-spezifische Hörprüfung. Der Bestand umfasst `sfx-kit` und `soundkit`; beide sind laut Upstream-Lizenzregister CC0 1.0. Es wurde weiterhin keine Hörprüfung behauptet.
+
+**QA-Verarbeitung:** Die 58 Archivdateien behalten ihre originalen beschreibenden Dateinamen und liegen nicht im vom Prozessor erwarteten `<sound>__oneshot_NEW.wav`-Format. `tool/assets/process_audio.py` scannt ausschließlich `*_NEW`-Quellen. Ohne bestätigte Cue-Zuordnung und eine kontrollierte, deduplizierte Arbeitskopie wäre ein pauschales Umbenennen/Verarbeiten aller 58 Dateien fachlich falsch. Deshalb wurden keine QA-OGGs erzeugt und die sechs Spalten der Bedarfsmatrix nicht verändert. Die nächste Auswahl muss konkrete Sound-IDs und Quellpfade festlegen; QA-Hörproben bleiben gebündelt pro Szene/Kategorie und sind kein Blocker.
+
