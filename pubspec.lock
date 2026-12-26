@@ -10,7 +10,6 @@ packages:
     source: hosted
     version: "4.8.0"
 
-
   args:
     dependency: transitive
     description:
@@ -100,7 +99,6 @@ packages:
     source: hosted
     version: "1.0.0"
 
-
   characters:
     dependency: transitive
     description:
@@ -109,15 +107,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.1"
-  cli_util:
-    dependency: transitive
-    description:
-      name: cli_util
-      sha256: d074d976edc0137e8730a064b22c8e5ea25c7ef7dde32bd94ab736934fb815f5
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.6.2"
-
 
   clock:
     dependency: transitive
@@ -167,7 +156,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.20.0"
-
 
   dbus:
     dependency: transitive
@@ -226,7 +214,6 @@ packages:
     source: hosted
     version: "25.9.23"
 
-
   flutter:
     dependency: "direct main"
     description: flutter
@@ -243,7 +230,6 @@ packages:
     source: sdk
     version: "0.0.0"
 
-
   flutter_gpu_shaders:
     dependency: transitive
     description:
@@ -252,7 +238,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.5.3"
-
 
   flutter_local_notifications:
     dependency: "direct main"
@@ -316,7 +301,6 @@ packages:
     source: hosted
     version: "0.25.1"
 
-
   flutter_svg:
     dependency: "direct main"
     description:
@@ -348,7 +332,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.0"
-
 
   hooks:
     dependency: transitive
@@ -382,7 +365,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.14.0"
-
 
   integration_test:
     dependency: "direct dev"
@@ -501,7 +483,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.19.7"
-
 
   objective_c:
     dependency: transitive
@@ -624,7 +605,6 @@ packages:
     source: hosted
     version: "6.5.4"
 
-
   process:
     dependency: transitive
     description:
@@ -666,7 +646,14 @@ packages:
     source: hosted
     version: "0.5.0"
 
-
+  scene3d:
+    dependency: transitive
+    description:
+      name: scene3d
+      sha256: "358a720aad3960eabe18959f3185249ab458078c68b737e1f686c12c1ede4fb8"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.25.0"
   scene_core:
     dependency: transitive
     description:
@@ -676,7 +663,6 @@ packages:
     source: hosted
     version: "0.25.0"
 
-
   scene_text:
     dependency: transitive
     description:
@@ -685,7 +671,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.1.0"
-
 
   sky_engine:
     dependency: transitive
@@ -884,7 +869,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.4"
-
 
 sdks:
   dart: ">=3.14.2 <4.0.0"
