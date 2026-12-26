@@ -114,9 +114,30 @@ void main() {
           reason: 'Action "$action" must resolve to an authored GLB clip.',
         );
       }
-      expect(resolveCharacterAnimationClip('jump', model.animationNames, phase: 0.1), 'jump_start');
-      expect(resolveCharacterAnimationClip('jump', model.animationNames, phase: 0.5), 'jump_loop');
-      expect(resolveCharacterAnimationClip('jump', model.animationNames, phase: 0.9), 'jump_land');
+      expect(
+        resolveCharacterAnimationClip(
+          'jump',
+          model.animationNames,
+          phase: 0.1,
+        ),
+        'jump_start',
+      );
+      expect(
+        resolveCharacterAnimationClip(
+          'jump',
+          model.animationNames,
+          phase: 0.5,
+        ),
+        'jump_loop',
+      );
+      expect(
+        resolveCharacterAnimationClip(
+          'jump',
+          model.animationNames,
+          phase: 0.9,
+        ),
+        'jump_land',
+      );
       expect(resolveCharacterAnimationClip('water', {'idle'}), 'idle');
       expect(resolveCharacterAnimationClip('unknown', {}), 'unknown');
       for (final action in model.animationNames) {
