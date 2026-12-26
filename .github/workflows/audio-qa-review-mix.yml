@@ -64,16 +64,14 @@ jobs:
           PY
 
       - name: Install FFmpeg and audio processor dependencies
-        if: github.event_name == 'workflow_dispatch'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           python -m pip install -r tool/assets/requirements.txt
 
-      - name: Stage explicitly selected CC0 candidates
-        if: github.event_name == 'workflow_dispatch'
+      - name: Stage curated CC0 candidates
         env:
-          CANDIDATE_MAP: ${{ inputs.candidate_map }}
+          CANDIDATE_MAP: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.candidate_map || '' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -84,10 +82,12 @@ jobs:
           import shutil
           from pathlib import Path
 
-          raw = os.environ["CANDIDATE_MAP"]
-          rows = json.loads(raw)
+          raw = os.environ.get("CANDIDATE_MAP", "").strip()
+          rows = json.loads(raw) if raw else []
+          if not rows:
+              rows = json.loads(Path("docs/assets/audio-candidate-review-map.json").read_text(encoding="utf-8"))
           if not isinstance(rows, list) or not rows:
-              raise SystemExit("candidate_map must be a non-empty JSON array.")
+              raise SystemExit("No CC0 candidates were supplied or configured.")
           source_root = Path(
               "game_assets/audio/sfx/source_candidates/free-sfx-library"
           ).resolve()
@@ -145,7 +145,6 @@ jobs:
           PY
 
       - name: Convert staged audio sources to technical QA OGG
-        if: github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
           set -euo pipefail
@@ -154,7 +153,6 @@ jobs:
             --result-file dist/audio_process_result.json
 
       - name: Build one listening mix per scene/category
-        if: github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
           set -euo pipefail
@@ -173,10 +171,17 @@ jobs:
               concat = work / "concat.txt"
               tracklist = [f"# {group}", ""]
               entries = []
-              for index, track in enumerate(tracks, start=1):
+              available = []
+              for track in tracks:
                   source = folder / track["qa_file"]
-                  if not source.is_file() or source.stat().st_size == 0:
-                      raise SystemExit(f"Missing QA output: {source}")
+                  if source.is_file() and source.stat().st_size > 0:
+                      available.append(track)
+                  else:
+                      tracklist.append(
+                          f"SKIPPED (technical QA failed): {track['sound_id']} | {track['source']}"
+                      )
+              for index, track in enumerate(available, start=1):
+                  source = folder / track["qa_file"]
                   segment = work / f"segment_{index:02d}.wav"
                   subprocess.run([
                       "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error",
@@ -187,7 +192,7 @@ jobs:
                   tracklist.append(
                       f"{index:02d}. {track['sound_id']} | {track['source']}"
                   )
-                  if index < len(tracks):
+                  if index < len(available):
                       silence = work / f"silence_{index:02d}.wav"
                       subprocess.run([
                           "ffmpeg", "-nostdin", "-hide_banner", "-loglevel",
@@ -196,6 +201,12 @@ jobs:
                           "-c:a", "pcm_s16le", str(silence),
                       ], check=True)
                       entries.append(silence)
+              if not entries:
+                  (dist / f"{group}_tracklist.txt").write_text(
+                      "\\n".join(tracklist) + "\\n", encoding="utf-8"
+                  )
+                  print(f"No technically valid candidates for {group}; see tracklist.")
+                  continue
               concat.write_text(
                   "".join(f"file '{item.as_posix()}'\n" for item in entries),
                   encoding="utf-8",
@@ -217,7 +228,6 @@ jobs:
           PY
 
       - name: Upload candidate review mixes and QA reports
-        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: audio-candidate-review-mixes
@@ -228,12 +238,6 @@ jobs:
             game_assets/audio/sfx/_qa_work/**/QA_REPORT.md
           if-no-files-found: error
           retention-days: 14
-
-      - name: Install FFmpeg for existing QA mix
-        if: github.event_name == 'push'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
 
       - name: Build existing QA review audio
         if: github.event_name == 'push'
