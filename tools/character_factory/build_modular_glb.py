@@ -536,8 +536,8 @@ def _find_ual_action(actions, target_name):
         if action.name == target_name:
             return action
     for action in actions:
-        tail = action.name.split("|")[-1]
-        if tail == target_name or tail.split(".")[0] == target_name:
+        tail = action.name.split("|")[-1].split(".")[0]
+        if tail == target_name or tail == f"{target_name}_Rig":
             return action
     return None
 

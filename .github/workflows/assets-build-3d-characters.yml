@@ -49,7 +49,7 @@ jobs:
 
       - name: Generate modular character GLB and wardrobe catalog
         run: |
-          "$HOME/.cache/blender-4.2.21/blender" --background --python tools/character_factory/build_modular_glb.py
+          "$HOME/.cache/blender-4.2.21/blender" --background --python-exit-code 1 --python tools/character_factory/build_modular_glb.py
 
       - name: Validate GLB and wardrobe catalog
         run: python3 tools/character_factory/validate_character_build.py
