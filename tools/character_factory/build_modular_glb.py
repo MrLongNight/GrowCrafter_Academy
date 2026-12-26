@@ -365,58 +365,45 @@ def _import_quaternius_parts(glb_file):
                 wy, wz = -0.105, 1.438
             wrist_centers[side] = (wy, wz)
 
-        # 2. Shorten arms (0.86x beyond shoulder X=0.16) & gently taper forearms.
-        for v in body_ob.data.vertices:
-            ax = abs(v.co.x)
-            if ax > 0.16 and 1.24 <= v.co.z <= 1.58:
-                sign = 1.0 if v.co.x >= 0.0 else -1.0
-                new_ax = 0.16 + (ax - 0.16) * 0.86
-                v.co.x = sign * new_ax
-                if new_ax > 0.28:
-                    wy, wz = wrist_centers[int(sign)]
-                    t = min(1.0, (new_ax - 0.28) / 0.23)
-                    taper = 1.0 - 0.19 * t
-                    v.co.y = wy + (v.co.y - wy) * taper
-                    v.co.z = wz + (v.co.z - wz) * taper
-        body_ob.data.update()
-
-        # 3. Trim spiky Quaternius finger-claw Skin geometry past the wrist (|x| > 0.515)
-        #    while preserving long sleeve cuffs, and gently smooth bare forearms.
+        # 2. Shorten arms (0.86x beyond shoulder X=0.16), gently taper forearms,
+        #    and tuck spiky Quaternius finger vertices smoothly inside the sculpted
+        #    comic palm center so the arm mesh stays 100% watertight & closed
+        #    (preventing normals_make_consistent from ever flipping forearm faces).
         skin_mat_idx = next(
             (i for i, m in enumerate(body_ob.data.materials) if m and _base_mat_name(m.name) == "Skin"),
             None,
         )
         skin_mat = body_ob.data.materials[skin_mat_idx] if skin_mat_idx is not None else None
-        bpy.ops.object.select_all(action="DESELECT")
-        body_ob.select_set(True)
-        bpy.context.view_layer.objects.active = body_ob
-        bpy.ops.object.mode_set(mode="EDIT")
-        bpy.ops.mesh.select_all(action="DESELECT")
-        bpy.ops.object.mode_set(mode="OBJECT")
+        skin_only_verts = set()
         if skin_mat_idx is not None:
+            non_skin_verts = set()
             for poly in body_ob.data.polygons:
-                if poly.material_index != skin_mat_idx:
-                    continue
-                cx_p = sum(body_ob.data.vertices[vi].co.x for vi in poly.vertices) / len(poly.vertices)
-                cz_p = sum(body_ob.data.vertices[vi].co.z for vi in poly.vertices) / len(poly.vertices)
-                if abs(cx_p) > 0.515 and 1.24 <= cz_p <= 1.58:
-                    poly.select = True
-        bpy.ops.object.mode_set(mode="EDIT")
-        bpy.ops.mesh.delete(type="FACE")
-        bpy.ops.mesh.select_all(action="SELECT")
-        bpy.ops.mesh.delete_loose(use_verts=True, use_edges=True, use_faces=False)
-        bpy.ops.mesh.select_all(action="DESELECT")
-        bpy.ops.object.mode_set(mode="OBJECT")
+                if poly.material_index == skin_mat_idx:
+                    skin_only_verts.update(poly.vertices)
+                else:
+                    non_skin_verts.update(poly.vertices)
+            skin_only_verts -= non_skin_verts
 
-        # Gently smooth forearm vertices to eliminate bumpy low-poly arm notches.
         for v in body_ob.data.vertices:
-            if 0.26 <= abs(v.co.x) <= 0.505 and 1.32 <= v.co.z <= 1.54:
-                v.select = True
-        bpy.ops.object.mode_set(mode="EDIT")
-        bpy.ops.mesh.vertices_smooth(factor=0.38, repeat=2)
-        bpy.ops.object.mode_set(mode="OBJECT")
+            ax = abs(v.co.x)
+            if ax > 0.16 and 1.24 <= v.co.z <= 1.58:
+                sign = 1.0 if v.co.x >= 0.0 else -1.0
+                new_ax = 0.16 + (ax - 0.16) * 0.86
+                wy, wz = wrist_centers[int(sign)]
+                if new_ax > 0.515 and v.index in skin_only_verts:
+                    # Tuck old spiky fingers cleanly inside the sculpted comic palm.
+                    palm_c = Vector((sign * 0.535, wy, wz - 0.003))
+                    v.co = palm_c + (Vector((sign * new_ax, v.co.y, v.co.z)) - palm_c) * 0.12
+                else:
+                    v.co.x = sign * new_ax
+                    if new_ax > 0.28:
+                        t = min(1.0, (new_ax - 0.28) / 0.23)
+                        taper = 1.0 - 0.18 * t
+                        v.co.y = wy + (v.co.y - wy) * taper
+                        v.co.z = wz + (v.co.z - wz) * taper
+        body_ob.data.update()
 
-        # 4. Sculpt clean, rounded comic-cartoon hands (palm + softly curved unified
+        # 3. Sculpt clean, rounded comic-cartoon hands (palm + softly curved unified
         #    fingers + distinct friendly thumb) matching the 2D reference sheet.
         if skin_mat is not None:
             hand_objs = []
@@ -430,8 +417,8 @@ def _import_quaternius_parts(glb_file):
                     (side * 0.540, wy, wz - 0.003),
                     (0.042, 0.028, 0.017),
                     skin_mat,
-                    segs=14,
-                    rings=10,
+                    segs=10,
+                    rings=7,
                 )
                 # Unified softly-curled comic fingers segment (no spiky claw gaps).
                 _add_uv_sphere(
@@ -439,8 +426,8 @@ def _import_quaternius_parts(glb_file):
                     (side * 0.578, wy + 0.002, wz - 0.010),
                     (0.036, 0.024, 0.013),
                     skin_mat,
-                    segs=14,
-                    rings=10,
+                    segs=10,
+                    rings=7,
                     rot=(0.0, side * math.radians(14), 0.0),
                 )
                 # Softly curled rounded fingertips lobe.
@@ -449,8 +436,8 @@ def _import_quaternius_parts(glb_file):
                     (side * 0.606, wy + 0.004, wz - 0.021),
                     (0.024, 0.019, 0.011),
                     skin_mat,
-                    segs=12,
-                    rings=8,
+                    segs=8,
+                    rings=6,
                     rot=(0.0, side * math.radians(28), 0.0),
                 )
                 # Distinct friendly rounded comic thumb on the inner-front (-Y) side.
@@ -459,8 +446,8 @@ def _import_quaternius_parts(glb_file):
                     (side * 0.546, wy - 0.028, wz - 0.011),
                     (0.024, 0.014, 0.011),
                     skin_mat,
-                    segs=10,
-                    rings=8,
+                    segs=8,
+                    rings=6,
                     rot=(0.0, side * math.radians(16), side * math.radians(-26)),
                 )
                 _add_uv_sphere(
@@ -468,8 +455,8 @@ def _import_quaternius_parts(glb_file):
                     (side * 0.566, wy - 0.037, wz - 0.020),
                     (0.017, 0.011, 0.009),
                     skin_mat,
-                    segs=10,
-                    rings=6,
+                    segs=8,
+                    rings=5,
                     rot=(0.0, side * math.radians(30), side * math.radians(-14)),
                 )
                 for hp in hparts:

@@ -1272,22 +1272,22 @@ class _HumanoidPainter extends CustomPainter {
     final lidPaint = Paint()
       ..color = _outline
       ..style = PaintingStyle.stroke
-      ..strokeWidth = feminine ? mediumStroke * 1.18 : mediumStroke * 1.08
+      ..strokeWidth = feminine ? mediumStroke * 1.08 : mediumStroke * 0.98
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     final lowerLidPaint = Paint()
-      ..color = Color.lerp(skinColor, _outline, 0.65)!
+      ..color = Color.lerp(skinColor, _outline, 0.62)!
       ..style = PaintingStyle.stroke
-      ..strokeWidth = thinStroke * 0.76
+      ..strokeWidth = thinStroke * 0.72
       ..strokeCap = StrokeCap.round;
     final creasePaint = Paint()
       ..color = Color.lerp(
         skinColor,
         const Color(0xFF7B4634),
-        0.38,
-      )!.withValues(alpha: 0.72)
+        0.34,
+      )!.withValues(alpha: 0.54)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = (thinStroke * 0.66).clamp(0.45, 0.85).toDouble()
+      ..strokeWidth = (thinStroke * 0.60).clamp(0.42, 0.78).toDouble()
       ..strokeCap = StrokeCap.round;
 
     final expression = comicExpressionForAction(action);
@@ -1510,11 +1510,11 @@ class _HumanoidPainter extends CustomPainter {
       final ez = bounds.faceZ - 0.022;
       final center = projectToCanvas(ex, bounds.eyeY, ez);
       eyeCenters[side] = center;
-      final rx = unit * (feminine ? 0.94 : 0.92) * foreshort;
+      final rx = unit * (feminine ? 0.96 : 0.94) * foreshort;
       final ry =
           unit *
-          (feminine ? 0.68 : 0.58) *
-          (expression == ComicFaceExpression.surprised ? 1.38 : 1);
+          (feminine ? 0.84 : 0.76) *
+          (expression == ComicFaceExpression.surprised ? 1.28 : 1);
 
       if (happyClosedEyes) {
         final happyArc = Path()
@@ -1529,11 +1529,11 @@ class _HumanoidPainter extends CustomPainter {
       } else {
         final isSurprised = expression == ComicFaceExpression.surprised;
         final isFocused = expression == ComicFaceExpression.focused;
-        final cornerY = center.dy + ry * (isSurprised ? 0.06 : 0.16);
+        final cornerY = center.dy + ry * (isSurprised ? 0.06 : 0.14);
         final topCtrlY =
             center.dy -
-            ry * (isSurprised ? 1.48 : (isFocused && side < 0 ? 0.85 : 1.28));
-        final botCtrlY = center.dy + ry * (isSurprised ? 1.18 : 0.64);
+            ry * (isSurprised ? 1.42 : (isFocused && side < 0 ? 0.82 : 1.22));
+        final botCtrlY = center.dy + ry * (isSurprised ? 1.15 : 0.70);
         final eyePath = Path()
           ..moveTo(center.dx - rx, cornerY)
           ..quadraticBezierTo(center.dx, topCtrlY, center.dx + rx, cornerY)
@@ -1544,39 +1544,39 @@ class _HumanoidPainter extends CustomPainter {
           ..drawPath(eyePath, scleraPaint)
           ..save()
           ..clipPath(eyePath);
-        final irisScale = isSurprised ? 0.42 : 0.72;
-        final ir = math.min(rx, ry * 1.15) * irisScale;
+        final irisScale = isSurprised ? 0.38 : 0.62;
+        final ir = math.min(rx, ry * 1.05) * irisScale;
         final gazeX = sine * rx * 0.18;
         final irisCenter = Offset(
           center.dx + gazeX,
-          center.dy - ry * (isSurprised ? 0.02 : 0.06),
+          center.dy - ry * (isSurprised ? 0.02 : 0.05),
         );
         canvas
           ..drawCircle(irisCenter, ir, irisPaint)
           ..drawCircle(irisCenter, ir * 0.56, pupilPaint)
           ..drawCircle(
-            Offset(irisCenter.dx - ir * 0.34, irisCenter.dy - ir * 0.34),
-            (unit * 0.15).clamp(0.32, 0.65).toDouble(),
+            Offset(irisCenter.dx - ir * 0.32, irisCenter.dy - ir * 0.32),
+            (unit * 0.16).clamp(0.35, 0.68).toDouble(),
             catchlightPaint,
           )
           ..restore();
 
         // Bold arched upper eyelid + flatter subtle lower eyelid.
         final upperLid = Path()
-          ..moveTo(center.dx - rx * 1.06, cornerY + ry * 0.04)
+          ..moveTo(center.dx - rx * 1.05, cornerY + ry * 0.03)
           ..quadraticBezierTo(
             center.dx,
-            topCtrlY - ry * 0.06,
-            center.dx + rx * 1.06,
-            cornerY + ry * 0.04,
+            topCtrlY - ry * 0.04,
+            center.dx + rx * 1.05,
+            cornerY + ry * 0.03,
           );
         final lowerLid = Path()
-          ..moveTo(center.dx - rx * 0.88, cornerY + ry * 0.08)
+          ..moveTo(center.dx - rx * 0.86, cornerY + ry * 0.06)
           ..quadraticBezierTo(
             center.dx,
-            botCtrlY + ry * 0.04,
-            center.dx + rx * 0.88,
-            cornerY + ry * 0.08,
+            botCtrlY + ry * 0.03,
+            center.dx + rx * 0.86,
+            cornerY + ry * 0.06,
           );
         canvas
           ..drawPath(upperLid, lidPaint)
@@ -1584,12 +1584,12 @@ class _HumanoidPainter extends CustomPainter {
 
         // Signature subtle curved under-eye crease from the close-up sheet.
         final underCrease = Path()
-          ..moveTo(center.dx - rx * 0.56, center.dy + ry * 0.92)
+          ..moveTo(center.dx - rx * 0.54, center.dy + ry * 1.02)
           ..quadraticBezierTo(
             center.dx,
-            center.dy + ry * 1.24,
-            center.dx + rx * 0.56,
-            center.dy + ry * 0.90,
+            center.dy + ry * 1.28,
+            center.dx + rx * 0.54,
+            center.dy + ry * 1.00,
           );
         canvas.drawPath(underCrease, creasePaint);
 
