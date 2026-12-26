@@ -175,7 +175,9 @@ Future<void> waitForE2eFinder(
 
 bool _surfaceConverted = false;
 
-/// Captures a real Android framebuffer screenshot via `takeScreenshot`.
+/// Captures a real Android framebuffer screenshot via `takeScreenshot` and
+/// persists the PNG to app-scoped external storage so Firebase Test Lab can
+/// pull it via `--directories-to-pull`.
 Future<void> takeAndroidScreenshot(
   IntegrationTestWidgetsFlutterBinding binding,
   WidgetTester tester,
@@ -187,7 +189,20 @@ Future<void> takeAndroidScreenshot(
     await tester.pumpAndSettle(const Duration(milliseconds: 200));
   }
   await tester.pump(const Duration(milliseconds: 150));
-  await binding.takeScreenshot(name);
+  final bytes = await binding.takeScreenshot(name);
+  if (!kIsWeb && Platform.isAndroid && bytes.isNotEmpty) {
+    try {
+      final safeName = name.replaceAll(RegExp('[^A-Za-z0-9_/-]'), '_');
+      final file = File(
+        '/sdcard/Android/data/com.mrlongnight.growcrafteracademy/'
+        'files/ftl_screenshots/$safeName.png',
+      );
+      await file.parent.create(recursive: true);
+      await file.writeAsBytes(bytes, flush: true);
+    } on Object catch (error) {
+      debugPrint('FTL screenshot persist skipped for $name: $error');
+    }
+  }
 }
 
 /// Emits a structured JSON marker to test logs so CI builds `report.json`.
