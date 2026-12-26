@@ -53,12 +53,12 @@ CANONICAL_BONE_DEFS = {
     "RightShoulder": ((-0.098, -0.064, 1.395), (-0.153, -0.060, 1.432), "Chest"),
     "RightArm": ((-0.153, -0.060, 1.432), (-0.334, -0.056, 1.432), "RightShoulder"),
     "RightForearm": ((-0.334, -0.056, 1.432), (-0.568, -0.086, 1.432), "RightArm"),
-    "LeftLeg": ((0.121, -0.045, 0.964), (0.121, -0.087, 0.533), "Hips"),
-    "LeftShin": ((0.121, -0.087, 0.533), (0.121, -0.062, 0.080), "LeftLeg"),
-    "LeftFoot": ((0.121, -0.062, 0.080), (0.121, -0.220, 0.020), "LeftShin"),
-    "RightLeg": ((-0.121, -0.045, 0.964), (-0.121, -0.087, 0.533), "Hips"),
-    "RightShin": ((-0.121, -0.087, 0.533), (-0.121, -0.062, 0.080), "RightLeg"),
-    "RightFoot": ((-0.121, -0.062, 0.080), (-0.121, -0.220, 0.020), "RightShin"),
+    "LeftLeg": ((0.098, -0.045, 0.964), (0.098, -0.087, 0.533), "Hips"),
+    "LeftShin": ((0.098, -0.087, 0.533), (0.098, -0.062, 0.080), "LeftLeg"),
+    "LeftFoot": ((0.098, -0.062, 0.080), (0.098, -0.220, 0.020), "LeftShin"),
+    "RightLeg": ((-0.098, -0.045, 0.964), (-0.098, -0.087, 0.533), "Hips"),
+    "RightShin": ((-0.098, -0.087, 0.533), (-0.098, -0.062, 0.080), "RightLeg"),
+    "RightFoot": ((-0.098, -0.062, 0.080), (-0.098, -0.220, 0.020), "RightShin"),
 }
 
 UAL_GLTF_PATH = CC0_DIR / "ual" / "AnimationLibrary_Godot_Standard.gltf"
@@ -331,8 +331,24 @@ def _import_quaternius_parts(glb_file):
             ob.data.transform(shift)
             ob.data.update()
 
-    # Refine oversized Quaternius hands to sleeker comic proportions while
-    # blending smoothly across the wrist seam so sleeve cuffs stay watertight.
+    # Straighten Quaternius's slight outward rest leg splay so legs & shoes
+    # stand straight and hip-width parallel instead of an A-frame stance.
+    for part_key in ("legs", "feet"):
+        if part_key not in result:
+            continue
+        leg_ob = result[part_key]
+        for v in leg_ob.data.vertices:
+            if v.co.z < 0.90 and abs(v.co.x) > 0.025:
+                sign = 1.0 if v.co.x >= 0.0 else -1.0
+                t = max(0.0, min(1.0, (0.90 - v.co.z) / 0.85))
+                inward = 0.023 * t
+                new_ax = max(0.020, abs(v.co.x) - inward)
+                v.co.x = sign * new_ax
+        leg_ob.data.update()
+
+    # Refine oversized Quaternius paddle hands to sleeker comic proportions AND
+    # gently relax/curl fingers inward toward the palm (-Z in T-pose) so hands
+    # rest naturally beside the thighs instead of flaring stiffly outward.
     if "body" in result:
         body_ob = result["body"]
         for v in body_ob.data.vertices:
@@ -341,13 +357,16 @@ def _import_quaternius_parts(glb_file):
                 t = min(1.0, (ax - 0.56) / 0.045)
                 sign = 1.0 if v.co.x >= 0.0 else -1.0
                 pivot = Vector((sign * 0.575, -0.095, 1.437))
-                sx = 1.0 - 0.26 * t
-                syz = 1.0 - 0.28 * t
-                v.co = Vector((
-                    pivot.x + (v.co.x - pivot.x) * sx,
-                    pivot.y + (v.co.y - pivot.y) * syz,
-                    pivot.z + (v.co.z - pivot.z) * syz,
-                ))
+                sx = 1.0 - 0.28 * t
+                sy = 1.0 - 0.32 * t
+                sz = 1.0 - 0.28 * t
+                nx = pivot.x + (v.co.x - pivot.x) * sx
+                ny = pivot.y + (v.co.y - pivot.y) * sy
+                nz = pivot.z + (v.co.z - pivot.z) * sz
+                # Natural relaxed palm-inward wrist & finger curve beyond wrist.
+                finger_t = max(0.0, min(1.0, (abs(nx) - 0.59) / 0.16))
+                nz -= 0.038 * (finger_t ** 1.45)
+                v.co = Vector((nx, ny, nz))
         body_ob.data.update()
 
     # Clean up unused imported objects (armature, empties, Icosphere bone shapes).
@@ -692,8 +711,102 @@ def retarget_ual_animations(rig, names):
         pb.location = (0.0, 0.0, 0.0)
     bpy.ops.object.mode_set(mode="OBJECT")
 
+    def _relaxed_idle_world_delta(dst_name, phase):
+        """Cozy, natural standing pose matching the 2D comic turnaround:
+        straight hip-width parallel legs, relaxed arms beside thighs, soft breath."""
+        breath = math.sin(phase * math.tau)
+        if dst_name == "Spine":
+            return Matrix.Rotation(math.radians(0.8 * breath), 3, "X")
+        if dst_name == "Chest":
+            return Matrix.Rotation(math.radians(1.2 * breath), 3, "X")
+        if dst_name == "Head":
+            return (
+                Matrix.Rotation(math.radians(1.4 * breath), 3, "Z")
+                @ Matrix.Rotation(math.radians(-0.8 * breath), 3, "X")
+            )
+        if dst_name == "LeftShoulder":
+            return Matrix.Rotation(math.radians(3.5), 3, "Y")
+        if dst_name == "RightShoulder":
+            return Matrix.Rotation(math.radians(-3.5), 3, "Y")
+        if dst_name == "LeftArm":
+            return (
+                Matrix.Rotation(math.radians(-3.0), 3, "X")
+                @ Matrix.Rotation(math.radians(80.5 + 1.0 * breath), 3, "Y")
+            )
+        if dst_name == "RightArm":
+            return (
+                Matrix.Rotation(math.radians(-3.0), 3, "X")
+                @ Matrix.Rotation(math.radians(-80.5 - 1.0 * breath), 3, "Y")
+            )
+        if dst_name == "LeftForearm":
+            return (
+                Matrix.Rotation(math.radians(-10.0), 3, "X")
+                @ Matrix.Rotation(math.radians(86.0 + 0.8 * breath), 3, "Y")
+            )
+        if dst_name == "RightForearm":
+            return (
+                Matrix.Rotation(math.radians(-10.0), 3, "X")
+                @ Matrix.Rotation(math.radians(-86.0 - 0.8 * breath), 3, "Y")
+            )
+        if dst_name == "LeftFoot":
+            return Matrix.Rotation(math.radians(5.0), 3, "Z")
+        if dst_name == "RightFoot":
+            return Matrix.Rotation(math.radians(-5.0), 3, "Z")
+        return Matrix.Identity(3)
+
     retargeted_count = 0
     for out_name in names:
+        if out_name == "idle":
+            dst_action = bpy.data.actions.new(out_name)
+            rig.animation_data.action = dst_action
+            prev_quats = {}
+            num_samples = 16
+            for i in range(num_samples):
+                phase = i / (num_samples - 1)
+                dst_frame = 1.0 + i * 2.0
+                dst_world_rot = {}
+                for _, dst_name in UAL_RETARGET_ORDER:
+                    dst_pb = rig.pose.bones.get(dst_name)
+                    if dst_pb is None or dst_name not in dst_rest:
+                        continue
+                    r_delta = _relaxed_idle_world_delta(dst_name, phase)
+                    t_target_world = (r_delta @ dst_rest[dst_name]).normalized()
+                    dst_world_rot[dst_name] = t_target_world
+
+                    parent_bone = rig.data.bones[dst_name].parent
+                    if parent_bone is not None and parent_bone.name in dst_world_rot:
+                        p_pose_world = dst_world_rot[parent_bone.name]
+                        p_rest_world = dst_rest[parent_bone.name]
+                    else:
+                        p_pose_world = Matrix.Identity(3)
+                        p_rest_world = Matrix.Identity(3)
+
+                    rest_rel = p_rest_world.inverted() @ dst_rest[dst_name]
+                    pose_local_rot = (p_pose_world @ rest_rel).inverted() @ t_target_world
+                    q = pose_local_rot.to_quaternion().normalized()
+                    prev = prev_quats.get(dst_name)
+                    if prev is not None and q.dot(prev) < 0.0:
+                        q = -q
+                    prev_quats[dst_name] = q.copy()
+                    dst_pb.rotation_mode = "QUATERNION"
+                    dst_pb.rotation_quaternion = q
+                    dst_pb.keyframe_insert(
+                        data_path="rotation_quaternion",
+                        frame=dst_frame,
+                        group=dst_name,
+                    )
+            for fcurve in dst_action.fcurves:
+                for kp in fcurve.keyframe_points:
+                    kp.interpolation = "LINEAR"
+            dst_action.use_fake_user = True
+            rig.animation_data.action = None
+            track = rig.animation_data.nla_tracks.new()
+            track.name = out_name
+            strip = track.strips.new(out_name, 1, dst_action)
+            strip.name = out_name
+            retargeted_count += 1
+            continue
+
         ual_name = UAL_CLIP_MAP.get(out_name)
         if not ual_name:
             raise ValueError("No UAL clip mapping for animation: " + out_name)
@@ -1020,87 +1133,13 @@ def main():
         exported.append(obj)
 
     # --- HAIR & HEADWEAR ---
-    # Sculpt soft, rounded side-swept Western comic-cartoon hair (replacing spiky anime hair).
-    def build_short_comic_hair():
-        hair_mat = get_material("Wardrobe_hair_short_messy", PRIMARY)
-        parts = []
-        # Full rounded crown cap.
-        _add_uv_sphere(
-            parts,
-            (0.0, -0.042, 1.758),
-            (0.113, 0.122, 0.092),
-            hair_mat,
-            segs=18,
-            rings=12,
-        )
-        # Soft back & nape volume curving cleanly behind the ears.
-        _add_uv_sphere(
-            parts,
-            (0.0, -0.012, 1.698),
-            (0.105, 0.102, 0.076),
-            hair_mat,
-            segs=16,
-            rings=10,
-        )
-        # Swept comic front wave / quiff (above forehead, well clear of eyebrows).
-        _add_uv_sphere(
-            parts,
-            (-0.014, -0.104, 1.804),
-            (0.090, 0.066, 0.052),
-            hair_mat,
-            segs=16,
-            rings=10,
-            rot=(math.radians(-10), math.radians(-10), math.radians(10)),
-        )
-        _add_uv_sphere(
-            parts,
-            (0.048, -0.116, 1.786),
-            (0.058, 0.044, 0.038),
-            hair_mat,
-            segs=14,
-            rings=8,
-            rot=(math.radians(-8), math.radians(16), math.radians(-12)),
-        )
-        _add_uv_sphere(
-            parts,
-            (-0.070, -0.102, 1.770),
-            (0.044, 0.046, 0.038),
-            hair_mat,
-            segs=14,
-            rings=8,
-            rot=(0.0, math.radians(-18), math.radians(12)),
-        )
-        # Neat sideburns & temple locks framing the face.
-        for side in (-1, 1):
-            _add_uv_sphere(
-                parts,
-                (side * 0.097, -0.072, 1.720),
-                (0.025, 0.042, 0.046),
-                hair_mat,
-                segs=12,
-                rings=8,
-            )
-            _add_uv_sphere(
-                parts,
-                (side * 0.092, -0.042, 1.680),
-                (0.024, 0.040, 0.044),
-                hair_mat,
-                segs=12,
-                rings=8,
-            )
-        return parts
-
-    short_hair_item = items_by_id["hair_short_messy"]
-    exported.append(
-        _make_primitive_mesh(
-            build_short_comic_hair,
-            short_hair_item["meshName"],
-            rig,
-            "Head",
-            default=bool(short_hair_item.get("default", False)),
-            slot=short_hair_item["slot"],
-            item_id="hair_short_messy",
-        )
+    build_from_source(
+        "hair_short_messy",
+        "m_casual",
+        "head",
+        {"Hair": ("Wardrobe_hair_short_messy", PRIMARY)},
+        decimate=0.45,
+        fb="Head",
     )
     build_from_source(
         "hair_bob",

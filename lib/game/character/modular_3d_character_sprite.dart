@@ -730,6 +730,11 @@ class _HumanoidPainter extends CustomPainter {
       return GlbPosition(screenX, screenY, depth);
     }
 
+    final posedByPrimitive = <GlbCharacterPrimitive, List<GlbPosition>>{};
+    var hipAnchorY = 1.02;
+    var hasHipAnchor = false;
+    var neckAnchorY = 1.56;
+    var hasNeckAnchor = false;
     for (final primitive in primitives) {
       final clipAction = resolveCharacterAnimationClip(
         action,
@@ -737,6 +742,35 @@ class _HumanoidPainter extends CustomPainter {
         phase: phase,
       );
       final posed = loadedModel.posePositions(primitive, clipAction, phase);
+      posedByPrimitive[primitive] = posed;
+      final slot = primitive.wardrobeSlot;
+      if (slot == 'bottom' && posed.isNotEmpty) {
+        for (final p in posed) {
+          if (!hasHipAnchor || p.y > hipAnchorY) {
+            hipAnchorY = p.y;
+            hasHipAnchor = true;
+          }
+        }
+      } else if (primitive.name.startsWith('body_') &&
+          (primitive.materialName?.toLowerCase().startsWith('skin') ?? false) &&
+          posed.isNotEmpty) {
+        for (final p in posed) {
+          if (!hasNeckAnchor || p.y < neckAnchorY) {
+            neckAnchorY = p.y;
+            hasNeckAnchor = true;
+          }
+        }
+      }
+    }
+    if (!hasNeckAnchor || neckAnchorY <= hipAnchorY + 0.20) {
+      neckAnchorY = hipAnchorY + 0.54;
+    }
+    const legLengthScale = 0.80;
+    const torsoLengthScale = 1.06;
+    final neckShiftY = (neckAnchorY - hipAnchorY) * (torsoLengthScale - 1);
+
+    for (final primitive in primitives) {
+      final posed = posedByPrimitive[primitive]!;
       final projected = <GlbPosition>[];
       final rotated = <GlbPosition>[];
       final slot = primitive.wardrobeSlot;
@@ -745,35 +779,37 @@ class _HumanoidPainter extends CustomPainter {
       final isFaceInk = materialName.startsWith('face_ink');
       final isGlassesMesh = primitive.name.contains('glasses');
       final isHeadGroup = isBodyHead || slot == 'hair' || isGlassesMesh;
+      final isLegGroup = slot == 'bottom' || slot == 'shoes';
       final shapeBody = feminine && (slot == 'top' || slot == 'bottom');
       for (final raw in posed) {
         var px = raw.x;
         var py = raw.y;
         var pz = raw.z;
         if (isHeadGroup) {
-          // Cozy Western comic-cartoon head proportion (~5.5 heads tall).
-          const pivotY = 1.55;
+          // Cozy Western comic-cartoon head proportion (~5.2 heads tall).
+          const headBoost = 1.14;
           const pivotZ = 0.04;
-          const headBoost = 1.16;
           px *= headBoost * 1.03;
-          py = pivotY + (py - pivotY) * headBoost;
+          py = neckAnchorY + neckShiftY + (py - neckAnchorY) * headBoost;
           pz = pivotZ + (pz - pivotZ) * headBoost;
-        }
-        if (py < 1.02) {
-          // Gently shorten lanky leg stretch for grounded cartoon proportions.
-          py = 1.02 - (1.02 - py) * 0.94;
+        } else if (isLegGroup) {
+          // Shorten overly long Quaternius legs (~20%) to grounded cartoon ratio.
+          py = hipAnchorY - (hipAnchorY - py) * legLengthScale;
+        } else if (py > hipAnchorY) {
+          // Slightly lengthen torso while keeping hanging forearms undistorted.
+          py = hipAnchorY + (py - hipAnchorY) * torsoLengthScale;
         }
         if (shapeBody) {
           // Subtle feminine shoulder/waist taper while keeping limb joints aligned.
-          if (py > 1.24 && px.abs() < 0.24) {
+          if (py > hipAnchorY + 0.22 && px.abs() < 0.24) {
             px *= 0.91;
-          } else if (py >= 0.98 && py <= 1.24) {
+          } else if (py >= hipAnchorY - 0.04 && py <= hipAnchorY + 0.22) {
             px *= 0.88;
           }
         } else if (slot == 'top' || slot == 'bottom') {
           // Relaxed casual comic clothing drape on torso and trouser legs.
           if (px.abs() < 0.24) {
-            px *= 1.05;
+            px *= 1.04;
           }
           pz *= 1.04;
         }
