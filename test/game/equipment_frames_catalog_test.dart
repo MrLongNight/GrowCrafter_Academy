@@ -55,8 +55,31 @@ void main() {
         isNull,
       );
       for (final variant in EquipmentFrameVariant.values) {
-        expect(frames.frameFor('out_sh_t3_02', variant), isNull);
+        expect(frames.frameFor('out_sh_t3_02', variant), isNotNull);
       }
+
+      final unkeyed = EquipmentFramesCatalog.fromJson({
+        'keyer_notes': ['demo_item/shop_card: UNKEYED (manual QA needed)'],
+        'items': [
+          {
+            'product_id': 'demo_item',
+            'name': 'Demo item',
+            'mvp': false,
+            'zone': 'zone_floor_utility',
+            'anchor': 'bottom_center',
+            'frames': {
+              'shop_card': {
+                'file': 'sprites/equipment/frames/demo_item_shop_card.webp',
+                'size': [64, 64],
+              },
+            },
+          },
+        ],
+      });
+      expect(
+        unkeyed.frameFor('demo_item', EquipmentFrameVariant.shopCard),
+        isNull,
+      );
     },
   );
 

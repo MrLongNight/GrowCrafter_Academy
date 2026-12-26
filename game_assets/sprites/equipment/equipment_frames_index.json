@@ -3,12 +3,7 @@
   "status": "qa_pending_review",
   "source_sheets": 128,
   "generated_webp_count": 514,
-  "keyer_notes": [
-    "out_sh_t3_02/shop_card: UNKEYED (manual QA needed)",
-    "out_sh_t3_02/tent_active: UNKEYED (manual QA needed)",
-    "out_sh_t3_02/tent_off: UNKEYED (manual QA needed)",
-    "out_sh_t3_02/tent_alt: UNKEYED (manual QA needed)"
-  ],
+  "keyer_notes": [],
   "items": [
     {
       "product_id": "akf_t2_01",
@@ -2986,29 +2981,29 @@
         "shop_card": {
           "file": "sprites/equipment/frames/out_sh_t3_02_shop_card_trans_QA.webp",
           "size": [
-            576,
-            432
+            410,
+            355
           ]
         },
         "tent_active": {
           "file": "sprites/equipment/frames/out_sh_t3_02_tent_active_trans_QA.webp",
           "size": [
-            576,
-            432
+            475,
+            346
           ]
         },
         "tent_off": {
           "file": "sprites/equipment/frames/out_sh_t3_02_tent_off_trans_QA.webp",
           "size": [
-            576,
-            432
+            429,
+            345
           ]
         },
         "tent_alt": {
           "file": "sprites/equipment/frames/out_sh_t3_02_tent_alt_trans_QA.webp",
           "size": [
-            576,
-            432
+            466,
+            344
           ]
         }
       }
