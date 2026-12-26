@@ -80,6 +80,7 @@ jobs:
         shell: bash
         env:
           SOURCE_NAME: ${{ matrix.filename }}
+          HERO_OBJECT: ${{ matrix.hero_object }}
         run: |
           set -euo pipefail
           /opt/blender/blender --background --python-exit-code 1 \
