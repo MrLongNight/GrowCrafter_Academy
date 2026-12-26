@@ -350,6 +350,7 @@ def export_probe(output_path, hero_object="", include_objects=None, texture_max_
     bpy.context.view_layer.update()
     depsgraph = bpy.context.evaluated_depsgraph_get()
     particle_instance_records = []
+    processed_particle_templates = set()
     for instance in depsgraph.object_instances:
         if not instance.is_instance or not instance.particle_system:
             continue
@@ -370,6 +371,15 @@ def export_probe(output_path, hero_object="", include_objects=None, texture_max_
         template = mapping[source]
         if template.type != "MESH":
             continue
+        if source not in processed_particle_templates:
+            if template.modifiers:
+                bpy.ops.object.select_all(action="DESELECT")
+                template.select_set(True)
+                bpy.context.view_layer.objects.active = template
+                for modifier in list(template.modifiers):
+                    bpy.ops.object.modifier_apply(modifier=modifier.name)
+                template.select_set(False)
+            processed_particle_templates.add(source)
         if particle_instance_root is None:
             particle_instance_root = bpy.data.objects.new(
                 "ParticleInstances", None
