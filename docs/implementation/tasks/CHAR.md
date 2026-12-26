@@ -31,7 +31,7 @@
   3. Kurz prüfen, warum `windAction` `frame_start=0.0, frame_end=0.0` liefert (NLA-Strip / Driver / Keyframe-Modifier?), und das Ergebnis im Markdown-Bericht festhalten.
 - **Wichtig:** Keine 16–66 MB `.blend`-Dateien ins Git-Repo committen! Kein Umbau an `lib/` oder `android/`.
 
-## `CHAR-07` · `P2` · `IN_PROGRESS` — Weitere 3D-Pflanzenmodelle (`sativa_plant_mods.blend`, `sativa_plant_fixed.blend`) per Blender-Action auswerten
+## `CHAR-07` · `P2` · `READY_FOR_QM` — Weitere 3D-Pflanzenmodelle (`sativa_plant_mods.blend`, `sativa_plant_fixed.blend`) per Blender-Action auswerten
 - **Scope:** `.github/workflows/char-06-inspect-hemp-plant.yml`, `tools/plant_factory/inspect_plant_blend.py` (ohne Roh-`.blend` ins Git zu committen!).
 - **Quellen (gleicher Google-Drive-Ordner `1oMDRlh3lT0jID0uW-rYg5fuGXAXGVZG_`):**
   - `sativa_plant_mods.blend` (33,1 MB, File-ID `1Rxvz6Gyy0cv1sQPjFz8S2qp1XZX_I0DT`)
