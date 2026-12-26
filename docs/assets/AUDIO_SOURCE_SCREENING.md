@@ -317,3 +317,29 @@ Die verbleibenden Kandidaten aus den genannten Familien (insbesondere UI-/Notifi
 
 **Nächster technischer Schritt:** Aus dieser Vorauswahl nur eindeutige Takes als deduplizierte `*_NEW.wav`-Arbeitskopien bereitstellen, über `process_audio.py` technisch prüfen und die resultierenden QA-Takes je Szene/Kategorie in einer Sammel-Hörprobe mit Tracklist bündeln. Mehrdeutige Zuordnungen bleiben Rohkandidaten statt künstlich bestätigt zu werden.
 
+
+## 10. QA-Verarbeitung per Workflow vorbereitet (26.12.2026)
+
+Eine lokale Binärverarbeitung über `process_audio.py` ist in dieser Chat-Umgebung nicht ausführbar. Statt WAVs ohne bestätigte Auswahl umzubenennen oder QA-OGGs zu behaupten, wurde `.github/workflows/audio-qa-review-mix.yml` um einen expliziten `workflow_dispatch`-Pfad erweitert.
+
+- Der Dispatch verlangt eine JSON-Liste mit `scene`, `category`, `sound_id`, `source` (relativ zu `source_candidates/free-sfx-library/`) und optional `kind` (derzeit nur `oneshot`).
+- Der Workflow akzeptiert ausschließlich vorhandene WAV-Dateien innerhalb des CC0-Kandidatenarchivs, validiert Pfade und IDs und kopiert sie in einen isolierten temporären `_qa_work`-Ordner. Archivdateien werden nicht umbenannt oder überschrieben.
+- `process_audio.py` erzeugt dort technische QA-OGGs und QA-Berichte. Anschließend wird **je Szene/Kategorie genau eine Sammel-Hörprobe** mit Tracklist gebaut und als 14-Tage-Artefakt bereitgestellt.
+- Ein technischer QA-Status ist keine akustische oder Runtime-Freigabe. Die Matrix erhält erst nach erfolgreicher Verarbeitung und fachlicher Auswahl einen QA-Status.
+
+Beispiel für einen gezielten Dispatch (nur ein Kandidat; die Auswahl ist vor dem Start fachlich zu bestätigen):
+
+```json
+[
+  {
+    "scene": "s04",
+    "category": "mechanics",
+    "sound_id": "s04.tent.switch",
+    "source": "sfx-kit/mechanical/mechanical-switch-light.wav",
+    "kind": "oneshot"
+  }
+]
+```
+
+Der Workflow wurde im Repository vorbereitet, aber in diesem Commit nicht ausgelöst. Daher existieren aus diesem Schritt noch keine neuen QA-OGGs oder Hörproben; alle 58 Kandidaten bleiben Rohmaterial. Die Auswahl/Verarbeitung und Matrixpflege bleiben offen.
+

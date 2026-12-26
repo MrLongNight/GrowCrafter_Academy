@@ -7,6 +7,12 @@ on:
       - ".github/workflows/audio-qa-review-mix.yml"
       - "game_assets/audio/sfx/*_QA.ogg"
   workflow_dispatch:
+    inputs:
+      candidate_map:
+        description: "JSON array: scene, category, sound_id, source (relative to free-sfx-library), kind=oneshot"
+        required: true
+        type: string
+        default: "[]"
 
 permissions:
   contents: read
@@ -14,16 +20,184 @@ permissions:
 jobs:
   build-review-mix:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install FFmpeg
+      - name: Install FFmpeg and audio processor dependencies
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install -r tool/assets/requirements.txt
+
+      - name: Stage explicitly selected CC0 candidates
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          CANDIDATE_MAP: ${{ inputs.candidate_map }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import shutil
+          from pathlib import Path
+
+          raw = os.environ["CANDIDATE_MAP"]
+          rows = json.loads(raw)
+          if not isinstance(rows, list) or not rows:
+              raise SystemExit("candidate_map must be a non-empty JSON array.")
+          source_root = Path(
+              "game_assets/audio/sfx/source_candidates/free-sfx-library"
+          ).resolve()
+          stage_root = Path("game_assets/audio/sfx/_qa_work").resolve()
+          stage_root.mkdir(parents=True, exist_ok=True)
+          groups = {}
+          seen_ids = set()
+          for row in rows:
+              if not isinstance(row, dict):
+                  raise SystemExit("Every candidate must be a JSON object.")
+              scene = str(row.get("scene", "")).lower()
+              category = str(row.get("category", "")).lower()
+              sound_id = str(row.get("sound_id", "")).lower()
+              source_rel = str(row.get("source", "")).replace("\\", "/")
+              kind = str(row.get("kind", "oneshot")).lower()
+              for value, label in ((scene, "scene"), (category, "category")):
+                  if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", value):
+                      raise SystemExit(f"Invalid {label}: {value!r}")
+              if not re.fullmatch(r"[a-z0-9][a-z0-9_.-]*", sound_id):
+                  raise SystemExit(f"Invalid sound_id: {sound_id!r}")
+              if kind != "oneshot":
+                  raise SystemExit("This review workflow currently accepts kind=oneshot only.")
+              if sound_id in seen_ids:
+                  raise SystemExit(f"Duplicate sound_id: {sound_id}")
+              seen_ids.add(sound_id)
+              relative = Path(source_rel)
+              if relative.is_absolute() or ".." in relative.parts:
+                  raise SystemExit(f"Unsafe source path: {source_rel}")
+              source = (source_root / relative).resolve()
+              if source_root not in source.parents or not source.is_file():
+                  raise SystemExit(f"Candidate source not found in archive: {source_rel}")
+              if source.suffix.lower() != ".wav":
+                  raise SystemExit(f"Only WAV candidates are accepted: {source_rel}")
+              group = f"{scene}_{category}"
+              folder = stage_root / group
+              folder.mkdir(parents=True, exist_ok=True)
+              stem = re.sub(r"[^a-z0-9_]+", "_", sound_id).strip("_")
+              destination = folder / f"{stem}__oneshot_NEW.wav"
+              if destination.exists():
+                  raise SystemExit(f"Duplicate staged output: {destination}")
+              shutil.copy2(source, destination)
+              groups.setdefault(group, []).append({
+                  "sound_id": sound_id,
+                  "source": source_rel,
+                  "staged": str(destination.relative_to(stage_root)),
+                  "qa_file": f"{stem}_oneshot_QA.ogg",
+              })
+          Path("dist").mkdir(exist_ok=True)
+          Path("dist/candidate_groups.json").write_text(
+              json.dumps(groups, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8",
+          )
+          print(f"Staged {len(seen_ids)} candidate(s) in {len(groups)} scene/category group(s).")
+          PY
+
+      - name: Convert staged WAVs to technical QA OGG
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=tool/assets python tool/assets/process_audio.py \
+            --root game_assets/audio/sfx/_qa_work \
+            --result-file dist/audio_process_result.json
+
+      - name: Build one listening mix per scene/category
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          root = Path("game_assets/audio/sfx/_qa_work")
+          dist = Path("dist")
+          groups = json.loads((dist / "candidate_groups.json").read_text(encoding="utf-8"))
+          for group, tracks in sorted(groups.items()):
+              folder = root / group
+              work = Path("/tmp/audio-review") / group
+              work.mkdir(parents=True, exist_ok=True)
+              concat = work / "concat.txt"
+              tracklist = [f"# {group}", ""]
+              entries = []
+              for index, track in enumerate(tracks, start=1):
+                  source = folder / track["qa_file"]
+                  if not source.is_file() or source.stat().st_size == 0:
+                      raise SystemExit(f"Missing QA output: {source}")
+                  segment = work / f"segment_{index:02d}.wav"
+                  subprocess.run([
+                      "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error",
+                      "-y", "-i", str(source), "-ar", "44100", "-ac", "1",
+                      "-c:a", "pcm_s16le", str(segment),
+                  ], check=True)
+                  entries.append(segment)
+                  tracklist.append(
+                      f"{index:02d}. {track['sound_id']} | {track['source']}"
+                  )
+                  if index < len(tracks):
+                      silence = work / f"silence_{index:02d}.wav"
+                      subprocess.run([
+                          "ffmpeg", "-nostdin", "-hide_banner", "-loglevel",
+                          "error", "-y", "-f", "lavfi", "-i",
+                          "anullsrc=r=44100:cl=mono", "-t", "2",
+                          "-c:a", "pcm_s16le", str(silence),
+                      ], check=True)
+                      entries.append(silence)
+              concat.write_text(
+                  "".join(f"file '{item.as_posix()}'\n" for item in entries),
+                  encoding="utf-8",
+              )
+              output = dist / f"{group}_review.mp3"
+              subprocess.run([
+                  "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error",
+                  "-y", "-f", "concat", "-safe", "0", "-i", str(concat),
+                  "-c:a", "libmp3lame", "-q:a", "2",
+                  "-metadata", f"title=GrowCrafter Academy - {group}",
+                  "-metadata",
+                  "comment=Technical QA candidates; not approved for runtime",
+                  str(output),
+              ], check=True)
+              (dist / f"{group}_tracklist.txt").write_text(
+                  "\n".join(tracklist) + "\n", encoding="utf-8"
+              )
+              print(f"Created {output}")
+          PY
+
+      - name: Upload candidate review mixes and QA reports
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-candidate-review-mixes
+          path: |
+            dist/*_review.mp3
+            dist/*_tracklist.txt
+            dist/audio_process_result.json
+            game_assets/audio/sfx/_qa_work/**/QA_REPORT.md
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Install FFmpeg for existing QA mix
+        if: github.event_name == 'push'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
 
-      - name: Build one continuous review audio
+      - name: Build existing QA review audio
+        if: github.event_name == 'push'
         shell: bash
         run: |
           set -euo pipefail
@@ -64,7 +238,8 @@ jobs:
           ffmpeg -nostdin -hide_banner -loglevel error -y -f concat -safe 0 -i /tmp/audio-review/concat.txt -c:a libmp3lame -q:a 2 -metadata title="GrowCrafter Academy - SFX QA Review" -metadata comment="14 QA sounds, 2 seconds pause between sounds; not user-approved for runtime" dist/audio-qa-review-mix.mp3
           test -s dist/audio-qa-review-mix.mp3
 
-      - name: Upload listening review
+      - name: Upload existing QA listening review
+        if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
         with:
           name: audio-qa-review-mix
