@@ -298,6 +298,40 @@ void main() {
     },
   );
 
+
+  testWidgets('plays a short talking-idle gesture after floor movement', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 640,
+            height: 360,
+            child: WalkerCharacter(
+              walkDuration: Duration(milliseconds: 200),
+              child: ColoredBox(color: Colors.white),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tapAt(const Offset(160, 310));
+    await tester.pump(const Duration(milliseconds: 250));
+
+    var sprite = tester.widget<Modular3DCharacterSprite>(
+      find.byType(Modular3DCharacterSprite),
+    );
+    expect(sprite.animationActionId, 'idle_talking');
+
+    await tester.pump(const Duration(milliseconds: 1700));
+    sprite = tester.widget<Modular3DCharacterSprite>(
+      find.byType(Modular3DCharacterSprite),
+    );
+    expect(sprite.animationActionId, 'idle');
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('floor taps do not trigger an action without a hotspot', (
     tester,
   ) async {

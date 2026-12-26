@@ -7,9 +7,12 @@
 - **Ergebnis:** Stage-A-Growshop-Golden geprüft. Außenkonturen sind bei kleinen Rendergrößen kräftiger; der Bodenschatten skaliert mit der projizierten Figurbreite und bleibt am festen Bodenanker. Regressionstests decken Konturgrenzen, Schattenbreite und Bodenanker ab.
 - **CI-Prüfung (Commit-Tag):** Bei Nacharbeit Commit-Message um `[ci:screenshots=character_designer,s01_growshop]` und/oder `[ci:android=02_s01_growshop]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
 
-## `CHAR-05` · `P2` · `OPEN` — Emote-/Idle-Varianz in Szenen einbinden
+## `CHAR-05` · `P2` · `READY_FOR_QM` — Emote-/Idle-Varianz in Szenen einbinden
 - **Scope:** `lib/game/walker_character.dart`, `lib/game/character/**`, `test/game/**`.
-- **Aufgabe:** Vorhandene retargetete UAL-Clips dezent für ruhige Idle-Variationen / Ankunftsgesten nach Interaktionen nutzen, ohne die Steuerung zu stören.
+- **Ergebnis:** Normale Floor-Tap-Ankünfte spielen einmalig `idle_talking`.
+- Danach kehrt die Figur automatisch zu `idle` zurück.
+- Interaktionsanimationen behalten Vorrang und werden zurückgesetzt.
+- Regressionstest prüft Start und Rückkehr der Ankunftsgeste.
 - **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=s01_growshop,s08_stadtpark]` und/oder `[ci:android=02_s01_growshop]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
 
 ## `CHAR-06` · `P2` · `OPEN` — CC0-3D-Cannabis-Pflanze (`hemp_bs.blend`) per Blender-Action auswerten

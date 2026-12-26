@@ -178,7 +178,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     _actionController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1600),
-    );
+    )..addStatusListener(_onActionStatus);
   }
 
   @override
@@ -187,7 +187,9 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
       ..removeListener(_onAnimationTick)
       ..removeStatusListener(_onAnimationStatus)
       ..dispose();
-    _actionController.dispose();
+    _actionController
+      ..removeStatusListener(_onActionStatus)
+      ..dispose();
     super.dispose();
   }
 
@@ -220,6 +222,12 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     _finishWalk();
   }
 
+  void _onActionStatus(AnimationStatus status) {
+    if (status != AnimationStatus.completed || !mounted) return;
+    if (_controller.isAnimating || _currentAction == 'idle') return;
+    setState(() => _currentAction = 'idle');
+  }
+
   void _finishWalk() {
     _position = _walkEnd;
     _showTargetIndicator = false;
@@ -243,7 +251,9 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
       _currentAction = interaction.characterAnimationActionId ?? 'inspect';
       _actionController.forward(from: 0);
     } else {
-      _currentAction = 'idle';
+      // A restrained talking-idle gives ordinary arrivals a little life.
+      _currentAction = 'idle_talking';
+      _actionController.forward(from: 0);
     }
     setState(() => _speechBubble = null);
     action?.call();
