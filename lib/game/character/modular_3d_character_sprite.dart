@@ -59,10 +59,7 @@ String resolveCharacterAnimationClip(
     'harvest' || 'fixing_kneeling' => const ['harvest', 'fixing_kneeling'],
     'celebrate' || 'dance' => const ['celebrate', 'dance'],
     'wave' => const ['wave', 'idle_talking'],
-    'wait' || 'waiting' || 'idle_talking' => const [
-      'idle_talking',
-      'idle',
-    ],
+    'wait' || 'waiting' || 'idle_talking' => const ['idle_talking', 'idle'],
     'idle_torch' => const ['idle_torch', 'idle'],
     'walk_formal' => const ['walk_formal', 'walk'],
     'jog' || 'run' => const ['jog', 'run', 'walk'],
@@ -74,11 +71,12 @@ String resolveCharacterAnimationClip(
     'pickup' || 'pickup_table' => const ['pickup_table', 'interact'],
     'fixing' => const ['fixing_kneeling', 'inspect'],
     'push' || 'carry' => const ['push', 'interact'],
-    'jump' => normalizedPhase < 0.22
-        ? const ['jump_start', 'jump_loop']
-        : normalizedPhase < 0.76
-        ? const ['jump_loop', 'jump_land']
-        : const ['jump_land', 'jump_loop'],
+    'jump' =>
+      normalizedPhase < 0.22
+          ? const ['jump_start', 'jump_loop']
+          : normalizedPhase < 0.76
+          ? const ['jump_loop', 'jump_land']
+          : const ['jump_land', 'jump_loop'],
     'roll' => const ['roll', 'jump_land'],
     'drive' || 'driving' => const ['driving', 'sit_idle'],
     'swim' || 'swim_idle' => const ['swim_idle', 'idle'],
@@ -232,10 +230,10 @@ class _Modular3DCharacterSpriteState extends State<Modular3DCharacterSprite> {
   static Future<ui.Image?> _buildComicInkAtlas() async {
     try {
       final recorder = ui.PictureRecorder();
-      final canvas = Canvas(recorder, const Rect.fromLTWH(0, 0, 512, 256));
+      final canvas = Canvas(recorder, const Rect.fromLTWH(0, 0, 640, 256));
       _paintComicInkAtlas(canvas);
       final picture = recorder.endRecording();
-      final image = await picture.toImage(512, 256);
+      final image = await picture.toImage(640, 256);
       picture.dispose();
       _cachedInkAtlas = image;
       return image;
@@ -669,11 +667,10 @@ class _HumanoidPainter extends CustomPainter {
     final slot = primitive.wardrobeSlot;
     if (slot == 'top') {
       if (materialName.startsWith('trim_')) return (0, 0);
-      if (name.contains('open_jacket') ||
-          name.contains('flannel') ||
-          name.contains('urban_lab')) {
-        return (2, 0);
+      if (name.contains('open_jacket') || name.contains('urban_lab')) {
+        return (4, 1);
       }
+      if (name.contains('flannel')) return (2, 0);
       if (name.contains('hoodie')) return (3, 0);
       if (name.contains('apron') ||
           name.contains('gardener') ||
@@ -682,7 +679,9 @@ class _HumanoidPainter extends CustomPainter {
       }
       return (3, 1);
     }
-    if (slot == 'bottom') return (0, 1);
+    if (slot == 'bottom') {
+      return name.contains('cargo') ? (0, 1) : (4, 0);
+    }
     if (slot == 'shoes') {
       return materialName.startsWith('trim_') ? (0, 0) : (1, 1);
     }
@@ -2035,13 +2034,13 @@ class _SmoothNormals {
   final List<GlbPosition> triangleNormals;
 }
 
-/// Paints the 512x256 (4x2 tiles of 128x128) Ligne-Claire comic ink atlas.
+/// Paints the 640x256 (5x2 tiles of 128x128) Ligne-Claire comic ink atlas.
 ///
 /// The background is pure white so `BlendMode.modulate` preserves exact cel
 /// colors while multiplying crisp warm-ink garment details onto every outfit.
 void _paintComicInkAtlas(Canvas canvas) {
   canvas.drawRect(
-    const Rect.fromLTWH(0, 0, 512, 256),
+    const Rect.fromLTWH(0, 0, 640, 256),
     Paint()..color = const Color(0xFFFFFFFF),
   );
 
@@ -2089,13 +2088,13 @@ void _paintComicInkAtlas(Canvas canvas) {
   // Tile (0, 0): Pure white (skin, hair, outline strips, plain mounts).
 
   // Tile (1, 0): Ribbed knit beanie crown & folded cuff.
-  for (final u in const [0.06, 0.19, 0.31, 0.44, 0.56, 0.69, 0.81, 0.94]) {
-    seg(1, 0, u, 0.10, u, 0.68, fineInk);
-    seg(1, 0, u, 0.68, u, 0.99, boldInk);
+  for (final u in const [0.10, 0.22, 0.34, 0.46, 0.58, 0.70, 0.82, 0.94]) {
+    seg(1, 0, u, 0.12, u, 0.62, softFold);
+    seg(1, 0, u, 0.62, u, 0.98, fineInk);
   }
-  seg(1, 0, 0, 0.68, 1, 0.68, boldInk);
+  seg(1, 0, 0, 0.62, 1, 0.62, boldInk);
 
-  // Tile (2, 0): Overshirt / Flannel / Open Jacket (front + back + sleeves).
+  // Tile (2, 0): Overshirt / Flannel (front + back + sleeves).
   // Front collar lapels & center button placket with 4 comic buttons.
   seg(2, 0, 0.16, 0.05, 0.25, 0.18, boldInk);
   seg(2, 0, 0.34, 0.05, 0.25, 0.18, boldInk);
@@ -2166,23 +2165,36 @@ void _paintComicInkAtlas(Canvas canvas) {
   seg(3, 0, 0.89, 0.81, 0.89, 0.98, boldInk);
   seg(3, 0, 0.73, 0.84, 0.75, 0.94, softFold);
 
-  // Tile (0, 1): Cargo & Jeans (waistband, fly, pockets, cargo flaps, knees, cuffs).
+  // Tile (4, 0): Clean Jeans & Casual Trousers (no cargo boxes).
+  seg(4, 0, 0.04, 0.08, 0.46, 0.08, boldInk);
+  seg(4, 0, 0.25, 0.08, 0.25, 0.24, boldInk);
+  seg(4, 0, 0.25, 0.24, 0.275, 0.22, fineInk);
+  seg(4, 0, 0.09, 0.09, 0.16, 0.20, fineInk);
+  seg(4, 0, 0.41, 0.09, 0.34, 0.20, fineInk);
+  seg(4, 0, 0.11, 0.55, 0.19, 0.57, softFold);
+  seg(4, 0, 0.31, 0.57, 0.39, 0.55, softFold);
+  seg(4, 0, 0.05, 0.91, 0.45, 0.91, boldInk);
+  seg(4, 0, 0.54, 0.08, 0.96, 0.08, boldInk);
+  seg(4, 0, 0.75, 0.08, 0.75, 0.30, fineInk);
+  box(4, 0, 0.58, 0.14, 0.12, 0.15, fineInk);
+  box(4, 0, 0.80, 0.14, 0.12, 0.15, fineInk);
+  seg(4, 0, 0.62, 0.57, 0.69, 0.59, softFold);
+  seg(4, 0, 0.81, 0.59, 0.88, 0.57, softFold);
+  seg(4, 0, 0.55, 0.91, 0.95, 0.91, boldInk);
+
+  // Tile (0, 1): Cargo Pants (waistband, fly, pockets, cargo flaps, knees, cuffs).
   seg(0, 1, 0.04, 0.08, 0.46, 0.08, boldInk);
   seg(0, 1, 0.25, 0.08, 0.25, 0.24, boldInk);
   seg(0, 1, 0.25, 0.24, 0.275, 0.22, fineInk);
-  // Front hip pockets.
   seg(0, 1, 0.09, 0.09, 0.15, 0.19, fineInk);
   seg(0, 1, 0.41, 0.09, 0.35, 0.19, fineInk);
-  // Side cargo pockets with flaps.
   box(0, 1, 0.06, 0.35, 0.09, 0.15, fineInk);
   seg(0, 1, 0.06, 0.39, 0.15, 0.39, boldInk);
   box(0, 1, 0.35, 0.35, 0.09, 0.15, fineInk);
   seg(0, 1, 0.35, 0.39, 0.44, 0.39, boldInk);
-  // Subtle knee creases & ankle cuffs.
   seg(0, 1, 0.11, 0.56, 0.19, 0.58, softFold);
   seg(0, 1, 0.31, 0.58, 0.39, 0.56, softFold);
   seg(0, 1, 0.05, 0.91, 0.45, 0.91, boldInk);
-  // Back waistband, back pockets, back creases, cuff.
   seg(0, 1, 0.54, 0.08, 0.96, 0.08, boldInk);
   seg(0, 1, 0.75, 0.08, 0.75, 0.30, fineInk);
   box(0, 1, 0.58, 0.14, 0.12, 0.15, fineInk);
@@ -2236,4 +2248,14 @@ void _paintComicInkAtlas(Canvas canvas) {
   seg(3, 1, 0.06, 0.92, 0.44, 0.92, fineInk);
   seg(3, 1, 0.58, 0.72, 0.92, 0.72, fineInk);
   seg(3, 1, 0.88, 0.81, 0.88, 0.98, fineInk);
+
+  // Tile (4, 1): Open Jacket / Urban Coat (clean lapels & lower welt pockets).
+  seg(4, 1, 0.15, 0.08, 0.19, 0.38, boldInk);
+  seg(4, 1, 0.35, 0.08, 0.31, 0.38, boldInk);
+  seg(4, 1, 0.09, 0.66, 0.19, 0.69, boldInk);
+  seg(4, 1, 0.41, 0.66, 0.31, 0.69, boldInk);
+  seg(4, 1, 0.06, 0.91, 0.44, 0.91, fineInk);
+  seg(4, 1, 0.56, 0.22, 0.94, 0.22, fineInk);
+  seg(4, 1, 0.58, 0.73, 0.92, 0.73, fineInk);
+  seg(4, 1, 0.90, 0.81, 0.90, 0.98, boldInk);
 }

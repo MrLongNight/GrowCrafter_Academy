@@ -295,10 +295,29 @@ def _import_quaternius_parts(glb_file):
             key = low
         result[key] = obj
 
-    # Normalize the imported character pack to canonical ground (Z=0) and X/Y center
-    # from actual baked mesh geometry so off-origin rigs (e.g. Adventurer) never float.
+    # Ensure every imported pack faces forward (-Y, Left* on +X, Right* on -X)
+    # even when source armature bone names differ (e.g. Adventurer pack).
     body_parts = [result[k] for k in ("feet", "legs", "body", "head") if k in result]
     if body_parts:
+        left_xs = []
+        right_xs = []
+        for ob in body_parts:
+            g_map = {g.index: g.name for g in ob.vertex_groups}
+            for v in ob.data.vertices:
+                for g in v.groups:
+                    if g.weight < 0.5:
+                        continue
+                    gname = g_map.get(g.group, "")
+                    if gname in ("LeftArm", "LeftForearm", "LeftLeg"):
+                        left_xs.append(v.co.x)
+                    elif gname in ("RightArm", "RightForearm", "RightLeg"):
+                        right_xs.append(v.co.x)
+        if left_xs and right_xs and (sum(left_xs) / len(left_xs)) < (sum(right_xs) / len(right_xs)):
+            flip_z = Matrix.Rotation(math.pi, 4, "Z")
+            for ob in body_parts:
+                ob.data.transform(flip_z)
+                ob.data.update()
+
         all_coords = [v.co for ob in body_parts for v in ob.data.vertices]
         min_z = min(p.z for p in all_coords)
         cx = (min(p.x for p in all_coords) + max(p.x for p in all_coords)) * 0.5
