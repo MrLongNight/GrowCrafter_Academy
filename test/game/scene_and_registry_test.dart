@@ -77,6 +77,23 @@ void main() {
       expect(parkCleanplate!.isApproved, isTrue);
     });
 
+    test('indexes all S10 WebPs as pending and bundles their files', () async {
+      final registry = await AssetRegistry.loadFromBundle();
+      final pending = registry.pendingEntriesForScene('S10_entsorgung');
+      expect(pending, hasLength(133));
+      expect(registry.entriesForScene('S10_entsorgung'), isEmpty);
+      expect(
+        pending.every((entry) => entry.status == 'qa_pending_review'),
+        isTrue,
+      );
+
+      final assetManifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+      final bundledPaths = assetManifest.listAssets().toSet();
+      for (final entry in pending) {
+        expect(bundledPaths, contains(entry.file));
+      }
+    });
+
     test('bundles every approved scene asset and the city map artwork', () async {
       final assetManifest = await AssetManifest.loadFromAssetBundle(rootBundle);
       final bundledPaths = assetManifest.listAssets().toSet();

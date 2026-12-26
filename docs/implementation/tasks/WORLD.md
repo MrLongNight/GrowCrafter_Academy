@@ -9,6 +9,6 @@
 - **Scope:** `lib/game/seedshop_scene_stage.dart`, `lib/ui/shop/seedshop_screen.dart`, `game_assets/scenes/S02_seedshop/S02_seedshop_layout.json`, `test/game/**`, `test/ui/shop/**`.
 - **Aufgabe:** Proportionen, Tür-Occlusion, Walker-Polygon und Überlappung des Offers-Sheets mit den Hotspots prüfen und korrigieren.
 
-## `WORLD-03` · `P1` · `OPEN` — `S10_entsorgung` (133 importierte WebPs) an Runtime anbinden
+## `WORLD-03` · `P1` · `READY_FOR_QM` — `S10_entsorgung` (133 importierte WebPs) an Runtime anbinden
 - **Scope:** `game_assets/scenes/S10_entsorgung/**` (read-only), `lib/game/scene_manager.dart`, `pubspec.yaml`, `test/game/**`.
-- **Aufgabe:** Fehlende Einbindung der 133 `S10_entsorgung`-WebPs inkl. `S10_processed_index.json` in `AssetRegistry` / `WorldStageScreen` ergänzen (Szene bleibt gemäß Unlock-Regel gesperrt bis Entsorgungsbedarf).
+- **Aufgabe:** 133 WebPs und `S10_processed_index.json` in `AssetRegistry` / `WorldStageScreen` einbinden. Assets bleiben `qa_pending_review`; die Szene bleibt gemäß Unlock-Regel gesperrt bis Entsorgungsbedarf.

@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 
-/// One approved runtime asset entry from `game_assets/runtime/manifest.json` (schema v3).
+/// One indexed scene/runtime asset entry from the scene or runtime manifests.
 final class AssetManifestEntry {
   /// Creates a runtime asset entry.
   const AssetManifestEntry({
@@ -48,7 +48,7 @@ final class AssetManifestEntry {
   /// Flutter bundle asset path (for example `game_assets/runtime/scenes/S01_growshop/...`).
   final String file;
 
-  /// Approval status (`approved` or `stale`).
+  /// Approval status; non-approved indexed artwork stays unavailable.
   final String status;
 
   /// Asset role (`scene`, `sprite`, `audio`).
@@ -96,20 +96,20 @@ final class AssetManifestEntry {
   /// Whether this entry is approved for runtime display.
   bool get isApproved => status == 'approved' && file.isNotEmpty;
 
-  /// Scene identifier extracted from `game_assets/runtime/scenes/<sceneId>/...`, if any.
+  /// Scene identifier extracted from runtime or source scene asset paths.
   String? get sceneId {
     final segments = file.split('/');
     if (segments.length >= 4 &&
         segments[0] == 'game_assets' &&
-        segments[1] == 'runtime' &&
-        segments[2] == 'scenes') {
-      return segments[3];
+        ((segments[1] == 'runtime' && segments[2] == 'scenes') ||
+            segments[1] == 'scenes')) {
+      return segments[segments[1] == 'runtime' ? 3 : 2];
     }
     return null;
   }
 }
 
-/// Read-only runtime registry backed by `game_assets/runtime/manifest.json` (`M9.2`).
+/// Read-only registry for approved runtime and pending indexed scene assets.
 ///
 /// Provides safe lookup with deterministic missing-asset fallback so scenes
 /// whose Gemini artwork has not yet been imported never crash the app.
@@ -121,7 +121,7 @@ final class AssetRegistry {
   }) : entries = List.unmodifiable(entries),
        _byFile = {for (final entry in entries) entry.file: entry};
 
-  /// Empty fallback registry used when `game_assets/runtime/manifest.json` is absent.
+  /// Empty fallback registry used when runtime assets are unavailable.
   static final AssetRegistry empty = AssetRegistry(
     schemaVersion: 3,
     entries: const [],
@@ -150,14 +150,51 @@ final class AssetRegistry {
     return AssetRegistry(schemaVersion: schemaVersion, entries: parsed);
   }
 
-  /// Loads `game_assets/runtime/manifest.json` from [bundle], falling back to [empty].
+  /// Loads approved runtime assets and indexed S10 artwork awaiting QA.
   static Future<AssetRegistry> loadFromBundle([AssetBundle? bundle]) async {
     final source = bundle ?? rootBundle;
+    AssetRegistry runtime;
     try {
       final raw = await source.loadString('game_assets/runtime/manifest.json');
-      return AssetRegistry.fromJsonString(raw);
+      runtime = AssetRegistry.fromJsonString(raw);
     } on Object {
-      return AssetRegistry.empty;
+      runtime = AssetRegistry.empty;
+    }
+
+    try {
+      final raw = await source.loadString(
+        'game_assets/scenes/S10_entsorgung/S10_processed_index.json',
+      );
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map<String, Object?> ||
+          decoded['scene_id'] != 'S10_entsorgung' ||
+          decoded['frames'] is! List) {
+        return runtime;
+      }
+      final pending = <AssetManifestEntry>[];
+      for (final item in decoded['frames'] as List) {
+        if (item is! Map<String, Object?>) continue;
+        final relativeFile = item['file'];
+        if (relativeFile is! String || !relativeFile.endsWith('.webp')) {
+          continue;
+        }
+        pending.add(
+          AssetManifestEntry(
+            id: 's10_${relativeFile.split('/').last}',
+            file: 'game_assets/$relativeFile',
+            status: 'qa_pending_review',
+            role: 'scene',
+            sha256: '',
+            layer: item['layer'] as String?,
+          ),
+        );
+      }
+      return AssetRegistry(
+        schemaVersion: runtime.schemaVersion,
+        entries: [...runtime.entries, ...pending],
+      );
+    } on Object {
+      return runtime;
     }
   }
 
@@ -179,6 +216,11 @@ final class AssetRegistry {
   /// Returns all approved entries belonging to [sceneId].
   List<AssetManifestEntry> entriesForScene(String sceneId) => entries
       .where((entry) => entry.isApproved && entry.sceneId == sceneId)
+      .toList(growable: false);
+
+  /// Returns indexed but not yet approved entries belonging to [sceneId].
+  List<AssetManifestEntry> pendingEntriesForScene(String sceneId) => entries
+      .where((entry) => !entry.isApproved && entry.sceneId == sceneId)
       .toList(growable: false);
 
   /// Returns all approved entries for [sceneId] in [layer].

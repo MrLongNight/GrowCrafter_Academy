@@ -135,6 +135,13 @@ flutter:
     - game_assets/runtime/audio/equipment/
     - game_assets/runtime/audio/music/
     - game_assets/runtime/audio/sfx/
+    # S10 artwork is bundled for QA indexing but remains locked until approval.
+    - game_assets/scenes/S10_entsorgung/S10_processed_index.json
+    - game_assets/scenes/S10_entsorgung/l0_behind/
+    - game_assets/scenes/S10_entsorgung/l1_base/
+    - game_assets/scenes/S10_entsorgung/l2_dynamic/
+    - game_assets/scenes/S10_entsorgung/l3_occlusion/
+    - game_assets/scenes/S10_entsorgung/l4_fx_light/
     - game_assets/logo/growcrafter_logo1_icon.svg
     - game_assets/logo/growcrafter_logo2_full.svg
     # Runtime media is approved-only: WebP images and OGG Vorbis audio; legacy drafts are never bundled.

@@ -159,6 +159,49 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('S10 stays locked while indexed artwork awaits approval', (
+    tester,
+  ) async {
+    final registry = await AssetRegistry.loadFromBundle();
+    expect(
+      registry.pendingEntriesForScene('S10_entsorgung'),
+      hasLength(133),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SizedBox(
+          width: 960,
+          height: 540,
+          child: WorldStageScreen(
+            registry: registry,
+            scene: SceneId.s10Entsorgung,
+            coins: 0,
+            nowUtc: DateTime.utc(2026, 12, 16, 12),
+            speedLabel: '1×',
+            labels: _labels(),
+            onNavigate: (_) {},
+            onOpenAcademy: () {},
+            onOpenJournal: () {},
+            onOpenBackpack: () {},
+            onOpenGrowLink: () {},
+            onOpenSettings: () {},
+            canDisposeSurplus: false,
+            onDisposeSurplus: () {},
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byKey(const Key('world-stage-unavailable')), findsOneWidget);
+    expect(find.byKey(const Key('world-stage-cleanplate')), findsNothing);
+    expect(
+      find.byKey(const ValueKey<String>('walker-hotspot-dispose-surplus')),
+      findsNothing,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('world scenes use a safe comic fallback without approved art', (
     tester,
   ) async {
