@@ -245,6 +245,7 @@ void main() {
         onSelect: (_) {},
       ),
     ),
+    // WORLD-05: Capture S01 independently before correcting its authored asset placement.
     _ScreenSpec(
       id: 's01_growshop',
       buildScreen: (_, _) => DmiGrowshopScreen(
