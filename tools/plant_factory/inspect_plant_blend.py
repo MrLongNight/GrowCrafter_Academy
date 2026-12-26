@@ -255,7 +255,8 @@ def export_probe(output_path):
             new.parent = mapping[old.parent]
         new.matrix_world = old.matrix_world.copy()
     for duplicate in mesh_copies:
-        ratio = 0.08 if duplicate.name.lower() == "terrain" else 0.25
+        is_terrain = duplicate.name.lower().startswith("terrain")
+        ratio = 0.08 if is_terrain else 0.25
         decimate_ratios[duplicate.name] = ratio
         modifier = duplicate.modifiers.new(
             name="Probe_Decimate", type="DECIMATE"
