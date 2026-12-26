@@ -53,8 +53,72 @@ void main() {
           'water_plant',
           'harvest',
           'celebrate',
+          'idle_talking',
+          'idle_torch',
+          'walk_formal',
+          'jog',
+          'crouch_idle',
+          'crouch_walk',
+          'sit_enter',
+          'sit_idle',
+          'sit_talking',
+          'sit_exit',
+          'interact',
+          'pickup_table',
+          'fixing_kneeling',
+          'push',
+          'dance',
+          'jump_start',
+          'jump_loop',
+          'jump_land',
+          'roll',
+          'driving',
+          'swim_idle',
+          'swim_fwd',
         ]),
       );
+      for (final action in [
+        'turn',
+        'face_target',
+        'interact_reach',
+        'use_tool',
+        'water',
+        'plant_seed',
+        'harvest',
+        'celebrate',
+        'wave',
+        'waiting',
+        'walk_formal',
+        'run',
+        'crouch',
+        'crouch_walk',
+        'sit',
+        'sit_talking',
+        'sit_exit',
+        'pickup',
+        'fixing',
+        'carry',
+        'jump',
+        'roll',
+        'drive',
+        'swim',
+        'swim_fwd',
+      ]) {
+        final resolved = resolveCharacterAnimationClip(
+          action,
+          model.animationNames,
+        );
+        expect(
+          model.animationNames.contains(resolved),
+          isTrue,
+          reason: 'Action "$action" must resolve to an authored GLB clip.',
+        );
+      }
+      expect(resolveCharacterAnimationClip('jump', model.animationNames, phase: 0.1), 'jump_start');
+      expect(resolveCharacterAnimationClip('jump', model.animationNames, phase: 0.5), 'jump_loop');
+      expect(resolveCharacterAnimationClip('jump', model.animationNames, phase: 0.9), 'jump_land');
+      expect(resolveCharacterAnimationClip('water', {'idle'}), 'idle');
+      expect(resolveCharacterAnimationClip('unknown', {}), 'unknown');
       for (final action in model.animationNames) {
         final pose = model.posePositions(skinnedBody, action, 0.37);
         expect(pose, hasLength(skinnedBody.positions.length));
