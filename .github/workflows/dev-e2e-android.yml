@@ -174,6 +174,11 @@ jobs:
               grep -E ' E |FlutterError|EXCEPTION|RenderFlex' "$logcat_file" | tail -n 200 > "${E2E_OUT_DIR}/logs/logcat_errors.txt" || true
               grep -F 'E2E_RESULT_JSON:' "$logcat_file" >> "${E2E_OUT_DIR}/logs/test_output.log" || true
             fi
+            video_file="$(find "${E2E_OUT_DIR}/ftl_raw" -type f -name 'video.mp4' | head -n1 || true)"
+            if [[ -n "$video_file" ]]; then
+              cp "$video_file" "${E2E_OUT_DIR}/video.mp4"
+            fi
+            rm -rf "${E2E_OUT_DIR}/ftl_raw"
           fi
 
           rm -f "${SA_FILE}"

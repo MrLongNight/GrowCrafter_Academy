@@ -17,6 +17,7 @@ import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/theme/academy_theme.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
 
 /// Fixed UTC timestamp for reproducible Android E2E runs.
 final DateTime e2eFixedNowUtc = DateTime.utc(2026, 12, 16, 12);
@@ -192,11 +193,12 @@ Future<void> takeAndroidScreenshot(
   final bytes = await binding.takeScreenshot(name);
   if (!kIsWeb && Platform.isAndroid && bytes.isNotEmpty) {
     try {
+      final externalDir = await getExternalStorageDirectory();
+      if (externalDir == null) {
+        return;
+      }
       final safeName = name.replaceAll(RegExp('[^A-Za-z0-9_/-]'), '_');
-      final file = File(
-        '/sdcard/Android/data/com.mrlongnight.growcrafteracademy/'
-        'files/ftl_screenshots/$safeName.png',
-      );
+      final file = File('${externalDir.path}/ftl_screenshots/$safeName.png');
       await file.parent.create(recursive: true);
       await file.writeAsBytes(bytes, flush: true);
     } on Object catch (error) {
