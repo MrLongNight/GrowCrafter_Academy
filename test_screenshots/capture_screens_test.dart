@@ -177,14 +177,9 @@ Future<void> _waitForFinder(
   }
   stopwatch.stop();
   throw TestFailure(
-<<<<<<< Updated upstream
     'Timed out after ${stopwatch.elapsed.inMilliseconds} ms waiting for '
-    '${finder.description}; refusing to capture an incomplete screenshot.',
-=======
-    'Timed out after ${maxAttempts * 50} ms waiting for '
     '${finder.describeMatch(Plurality.one)}; refusing to capture an incomplete '
     'screenshot.',
->>>>>>> Stashed changes
   );
 }
 
@@ -439,14 +434,18 @@ void main() {
   testWidgets('screenshot readiness enforces a wall-clock timeout', (
     tester,
   ) async {
-    await expectLater(
-      _waitForFinder(
+    TestFailure? caught;
+    try {
+      await _waitForFinder(
         tester,
         find.byKey(const Key('screenshot-readiness-never-present')),
         timeout: const Duration(milliseconds: 100),
-      ),
-      throwsA(isA<TestFailure>()),
-    );
+      );
+    } on TestFailure catch (error) {
+      caught = error;
+    }
+    expect(caught, isNotNull);
+    expect(caught!.message, contains('Timed out'));
   });
 
   for (final viewport in viewports) {
