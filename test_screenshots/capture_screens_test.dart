@@ -149,9 +149,10 @@ WorldStageLabels _worldLabels(AppLocalizations l10n) => WorldStageLabels(
 Future<void> _waitForFinder(
   WidgetTester tester,
   Finder finder, {
-  int maxAttempts = 60,
+  Duration timeout = const Duration(seconds: 10),
 }) async {
-  for (var attempt = 0; attempt < maxAttempts; attempt++) {
+  final stopwatch = Stopwatch()..start();
+  while (stopwatch.elapsed < timeout) {
     await tester.pump(const Duration(milliseconds: 50));
     if (stopwatch.elapsed >= timeout) {
       break;
@@ -166,14 +167,16 @@ Future<void> _waitForFinder(
           'widget(s) remain visible after settling ${finder.description}.',
         );
       }
+      stopwatch.stop();
       return;
     }
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 25)),
     );
   }
+  stopwatch.stop();
   throw TestFailure(
-    'Timed out after ${maxAttempts * 50} ms waiting for '
+    'Timed out after ${stopwatch.elapsed.inMilliseconds} ms waiting for '
     '${finder.description}; refusing to capture an incomplete screenshot.',
   );
 }
@@ -330,7 +333,7 @@ void main() {
       settle: (tester) => _waitForFinder(
         tester,
         find.byKey(const Key('wardrobe-character-stage')),
-        maxAttempts: 100,
+        timeout: const Duration(seconds: 10),
       ),
     ),
     _ScreenSpec(
@@ -372,12 +375,45 @@ void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await loadFlutterSdkFonts();
+    await Future.wait<String>([
+      rootBundle.loadString('game_assets/runtime/data/growshop_catalog.json'),
+      rootBundle.loadString(
+        'game_assets/runtime/data/growshop_equipment_mapping.json',
+      ),
+      rootBundle.loadString(
+        'game_assets/sprites/equipment/equipment_frames_index.json',
+      ),
+      rootBundle.loadString('game_assets/runtime/data/seedshop_catalog.json'),
+      rootBundle.loadString(
+        'game_assets/runtime/data/seedshop_strain_mapping.json',
+      ),
+      rootBundle.loadString(
+        'game_assets/scenes/S01_growshop/S01_growshop_layout.json',
+      ),
+      rootBundle.loadString(
+        'game_assets/scenes/S02_seedshop/S02_seedshop_layout.json',
+      ),
+      rootBundle.loadString('game_assets/runtime/data/starter_setup.json'),
+    ]);
     registry = await AssetRegistry.loadFromBundle(rootBundle);
     l10nDe = lookupAppLocalizations(const Locale('de'));
   });
 
   tearDownAll(() async {
     await writeScreenshotManifest(records, mode: mode);
+  });
+
+  testWidgets('screenshot readiness enforces a wall-clock timeout', (
+    tester,
+  ) async {
+    await expectLater(
+      _waitForFinder(
+        tester,
+        find.byKey(const Key('screenshot-readiness-never-present')),
+        timeout: const Duration(milliseconds: 100),
+      ),
+      throwsA(isA<TestFailure>()),
+    );
   });
 
   for (final viewport in viewports) {
