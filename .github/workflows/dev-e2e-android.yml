@@ -71,6 +71,9 @@ jobs:
           flutter gen-l10n
           mkdir -p "${E2E_OUT_DIR}/logs" "${E2E_OUT_DIR}/screenshots"
 
+      - name: Test Android E2E report helper
+        run: python3 -m unittest discover -s tool/ci -p 'test_build_e2e_report.py' -v
+
       - name: Resolve Android execution backend
         id: resolve_backend
         shell: bash

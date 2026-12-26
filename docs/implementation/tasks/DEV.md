@@ -36,7 +36,7 @@
 - **Scope:** `tool/ci/build_e2e_report.py`, neuer Unit-Test `tool/ci/test_build_e2e_report.py` und `.github/workflows/dev-e2e-android.yml`.
 - **Umsetzung:** Unit-Tests für leere Eingaben, fehlerhafte JSON-Marker/nicht-objektförmige JSON-Werte sowie einen grünen Szenario-Report mit Screenshot-Erkennung ergänzt. Der Report-Helfer ignoriert ungültige Marker und behandelt einen ungültigen `E2E_EXIT_CODE` sicher als Fehlercode 1, damit das Diagnose-Artifact trotzdem geschrieben wird.
 - **Workflow-Dokumentation:** Am Report-Schritt festgehalten, dass Diagnosedaten auch nach fehlgeschlagenen E2E-Läufen erzeugt werden und der abschließende Schritt den Runner-Exit-Code durchsetzt.
-- **Verifikation:** CI-Ausführung der neuen Python-Unit-Tests steht nach Commit noch aus; bis zum grünen Lauf bleibt der Task `IN_PROGRESS`.
+- **CI-Test:** `dev-e2e-android.yml` führt `python3 -m unittest discover -s tool/ci -p 'test_build_e2e_report.py' -v` jetzt vor der Android-Ausführung aus. Der dedizierte Workflow-Lauf steht noch aus; bis zum grünen Lauf bleibt der Task `IN_PROGRESS`.
 
 ## `DEV-05` · `P1` · `IN_PROGRESS` — `flutter_scene` im Android-/CI-Setup vorbereiten
 - **Scope:** `pubspec.yaml`, `pubspec.lock`, `android/app/src/main/AndroidManifest.xml`, Android-CI.
