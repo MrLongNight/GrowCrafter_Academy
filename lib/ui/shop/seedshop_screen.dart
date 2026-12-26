@@ -244,12 +244,12 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                         child: WalkerCharacter(
                           key: const Key('seedshop-walker'),
                           walkablePolygon: const [
-                            Offset(0.08, 0.84),
-                            Offset(0.92, 0.84),
-                            Offset(0.98, 0.98),
-                            Offset(0.02, 0.98),
+                            Offset(0.08, 0.68),
+                            Offset(0.92, 0.68),
+                            Offset(0.98, 0.78),
+                            Offset(0.02, 0.78),
                           ],
-                          initialPosition: const Offset(0.50, 0.92),
+                          initialPosition: const Offset(0.50, 0.76),
                           foregroundBuilder: (playerY) =>
                               SeedshopSceneForeground(
                                 registry: registry,
@@ -271,7 +271,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                                 0.32,
                                 0.42,
                               ),
-                              destination: const Offset(0.50, 0.88),
+                              destination: const Offset(0.50, 0.76),
                               label: l10n
                                   .seedshop_viewing_window_switch_to_counter,
                               interaction: const GameplayInteraction(
@@ -304,6 +304,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                       minChildSize: 0.14,
                       maxChildSize: 0.84,
                       builder: (context, scrollController) => Material(
+                        key: const Key('seedshop-offers-sheet'),
                         elevation: 10,
                         color: Theme.of(context).colorScheme.surface,
                         borderRadius: const BorderRadius.vertical(
