@@ -27,16 +27,19 @@ jobs:
             filename: "hemp_bs.blend"
             archive: true
             hero_object: "HempBush1"
+            include_object: "HempAnimated"
           - key: sativa_plant_mods
             drive_id: "1Rxvz6Gyy0cv1sQPjFz8S2qp1XZX_I0DT"
             filename: "sativa_plant_mods.blend"
             archive: false
             hero_object: "stem.001"
+            include_object: ""
           - key: sativa_plant_fixed
             drive_id: "1k-Q57k2zoNv4yE7zh9dvvJgf8PThefYI"
             filename: "sativa_plant_fixed.blend"
             archive: false
             hero_object: "sativa_plant"
+            include_object: ""
     steps:
       - name: Checkout inspection tools
         uses: actions/checkout@v4
@@ -81,14 +84,19 @@ jobs:
         env:
           SOURCE_NAME: ${{ matrix.filename }}
           HERO_OBJECT: ${{ matrix.hero_object }}
+          INCLUDE_OBJECT: ${{ matrix.include_object }}
         run: |
           set -euo pipefail
+          EXTRA_ARGS=()
+          if [[ -n "$INCLUDE_OBJECT" ]]; then
+            EXTRA_ARGS+=(--include-object "$INCLUDE_OBJECT")
+          fi
           /opt/blender/blender --background --python-exit-code 1 \
             --python tools/plant_factory/inspect_plant_blend.py -- \
             --blend /tmp/plant-source/source.blend \
             --output "inspection-output/${{ matrix.key }}" \
             --texture-max-edge 1024 --decimate-ratio 1.0 \
-            --hero-object "$HERO_OBJECT"
+            --hero-object "$HERO_OBJECT" "${EXTRA_ARGS[@]}"
 
       - name: Upload source report and GLB
         uses: actions/upload-artifact@v4
