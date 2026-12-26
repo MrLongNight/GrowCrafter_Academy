@@ -248,3 +248,5 @@ jobs:
       scenarios: ${{ needs.scope.outputs.special_scenarios }}
       backend: ${{ needs.scope.outputs.special_android_backend }}
     secrets: inherit
+
+# ASSETS-04 visual audit: targeted screenshots are requested via commit-message tags.
