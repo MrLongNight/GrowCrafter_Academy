@@ -29,10 +29,7 @@ void main() {
     );
 
     expect(
-      SimBalanceHarness.floweringHoursPerDay(
-        plant: plant,
-        strain: strain,
-      ),
+      SimBalanceHarness.floweringHoursPerDay(plant: plant, strain: strain),
       12,
     );
   });
@@ -60,10 +57,7 @@ void main() {
     );
 
     expect(
-      SimBalanceHarness.floweringHoursPerDay(
-        plant: plant,
-        strain: strain,
-      ),
+      SimBalanceHarness.floweringHoursPerDay(plant: plant, strain: strain),
       18,
     );
   });

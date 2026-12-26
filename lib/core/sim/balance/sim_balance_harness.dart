@@ -41,8 +41,8 @@ abstract final class SimBalanceHarness {
     if (strain.type == StrainType.auto) return 18;
     if (plant.stage == PlantStage.preflower) return 12;
     final stageStartedAt = plant.careStats['stageStartedAtSeconds'];
-    final stageAge = plant.ageSimSeconds -
-        (stageStartedAt is int ? stageStartedAt : 0);
+    final stageAge =
+        plant.ageSimSeconds - (stageStartedAt is int ? stageStartedAt : 0);
     if (plant.stage == PlantStage.vegetative &&
         stageAge >= strain.vegRecommendedDays * 86400) {
       return 12;
@@ -121,7 +121,7 @@ abstract final class SimBalanceHarness {
       'The coefficients remain provisional until this report is reviewed and',
       'confirmed in docs/architecture/DECISIONS.md.',
       '',
-    ].join('\n');
+    ].join('\\n');
   }
 }
 
