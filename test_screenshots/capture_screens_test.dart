@@ -67,7 +67,7 @@ GameState _buildRepresentativeState() {
       completedUnitIds: const {'U_T1_01', 'U_T1_02'},
     ),
     room: initial.room.copyWith(
-      tent: 'grow_tent',
+      tent: 'tent_t1_01',
       equipment: EquipmentSetup(
         items: {
           'watering_can': EquipmentItemState(
@@ -75,23 +75,60 @@ GameState _buildRepresentativeState() {
             type: 'watering_can',
             tier: 'basic',
           ),
+          'lamp': EquipmentItemState(
+            id: 'lamp',
+            type: 'led_lamp',
+            tier: 'tier_1',
+            attributes: const {
+              'sourceProductId': 'led_t1_01',
+              'distanceCentimeters': 30,
+            },
+          ),
+          'exhaust': EquipmentItemState(
+            id: 'exhaust',
+            type: 'exhaust_fan',
+            tier: 'tier_1',
+            attributes: const {'sourceProductId': 'vent_t1_01', 'speed': 0.8},
+          ),
+          'carbon_filter': EquipmentItemState(
+            id: 'carbon_filter',
+            type: 'carbon_filter',
+            tier: 'tier_1',
+            attributes: const {'sourceProductId': 'vent_t1_01'},
+          ),
+          'circulation': EquipmentItemState(
+            id: 'circulation',
+            type: 'circulation_fan',
+            tier: 'tier_1',
+            attributes: const {'sourceProductId': 'vent_t1_01'},
+          ),
+          'measurement': EquipmentItemState(
+            id: 'measurement',
+            type: 'thermo_hygrometer',
+            tier: 'tier_1',
+            attributes: const {'sourceProductId': 'met_t1_01'},
+          ),
           'timer': EquipmentItemState(
             id: 'timer',
             type: 'timer',
-            tier: 'basic',
-            attributes: const {'onHour': 6, 'offHour': 0},
+            tier: 'tier_1',
+            attributes: const {
+              'sourceProductId': 'led_acc_t1_01',
+              'onHour': 6,
+              'offHour': 0,
+            },
           ),
-          'led_lamp': EquipmentItemState(
-            id: 'led_lamp',
-            type: 'led_lamp',
-            tier: 'basic',
-            attributes: const {'distanceCentimeters': 30},
+          'security': EquipmentItemState(
+            id: 'security',
+            type: 'security_lock',
+            tier: 'tier_1',
+            attributes: const {'sourceProductId': 'sec_t1_01'},
           ),
-          'exhaust_fan': EquipmentItemState(
-            id: 'exhaust_fan',
-            type: 'exhaust_fan',
-            tier: 'basic',
-            attributes: const {'speed': 0.8},
+          'pot_1': EquipmentItemState(
+            id: 'pot_1',
+            type: 'fabric_pot',
+            tier: 'tier_1',
+            attributes: const {'sourceProductId': 'soil_t1_01'},
           ),
         },
       ),
@@ -289,6 +326,20 @@ void main() {
     _ScreenSpec(
       id: 's04_grow_room',
       buildScreen: (_, _) => GrowRoomScreen(onOpenHarvest: () {}),
+    ),
+    _ScreenSpec(
+      id: 's04_grow_room_open',
+      buildScreen: (_, _) => GrowRoomScreen(onOpenHarvest: () {}),
+      settle: (tester) async {
+        await _waitForFinder(tester, find.byKey(const Key('tent-open')));
+        await tester.tap(find.byKey(const Key('tent-open')));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 650));
+        await _waitForFinder(
+          tester,
+          find.byKey(const Key('tent-zone-floorPots')),
+        );
+      },
     ),
     _ScreenSpec(
       id: 's05_stadtstrasse_01',

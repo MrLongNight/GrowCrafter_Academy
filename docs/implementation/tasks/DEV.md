@@ -26,10 +26,11 @@
   3. Erst nach Referenzsuche und grünen CI-/Visual-QA-Läufen alte C01-2D-Dateien, ungenutzte Pipeline-Workflows/-Skripte und `shop_screen.dart` samt Legacy-Dokumentation entfernen.
 - **Sicherheitsbefund:** Keine der untersuchten Gruppen ist aktuell gefahrlos als unreferenziert löschbar. Insbesondere sind C01-2D-Renderer, Test-/Editorpfade, Asset-Tooling und die Shop-Legacytests weiterhin direkt referenziert.
 
-## `DEV-03` · `P1` · `OPEN` — Stage-A Screenshot für geöffnetes Zelt (`s04_grow_room_open`)
+## `DEV-03` · `P1` · `IN_PROGRESS` — Stage-A Screenshot für geöffnetes Zelt (`s04_grow_room_open`)
 - **Scope:** `test_screenshots/capture_screens_test.dart`, `test_screenshots/screenshot_harness.dart`.
-- **Aufgabe:** Zusätzlichen Screen `s04_grow_room_open` (Zelt per Tap auf `tent-open` geöffnet, mit Starter-Equipment) ergänzen, damit die Equipment-Frames im Zelt visuell prüfbar sind.
-- **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=s04_grow_room,s04_grow_room_open]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
+- **Umsetzung:** Zusätzlichen Screen `s04_grow_room_open` ergänzt. Der Capture-Test öffnet das Zelt über `tent-open`, wartet auf die abgeschlossene 550-ms-Annäherungsanimation und prüft das sichtbare Pflanzen-Zonen-Target vor dem Screenshot.
+- **Starter-Equipment:** Repräsentativer State verwendet jetzt die kanonischen Produkt-IDs aus `starter_setup.json` und `growshop_equipment_mapping.json` (Zelt, LED, Abluftset, Messgerät, Timer, Sicherheit und Topf/Erde) als `sourceProductId`, damit die Equipment-Frames tatsächlich aufgelöst werden.
+- **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=s04_grow_room,s04_grow_room_open]` ergänzen; Ergebnis-Artifact prüfen. Erst nach erfolgreichem Screenshot-Lauf auf `READY_FOR_QM` setzen.
 
 ## `DEV-04` · `P1` · `OPEN` — `dev-e2e-android.yml` Report-Helfer absichern
 - **Scope:** `tool/ci/build_e2e_report.py`, `tool/ci/test_parse_scope.py`, ggf. neuer Unit-Test `tool/ci/test_build_e2e_report.py`.
