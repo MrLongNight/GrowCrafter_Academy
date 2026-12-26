@@ -374,21 +374,24 @@ def main() -> int:
             for key, value in outputs.items():
                 fh.write(f"{key}={value}\n")
 
+    def _badge(flag: str) -> str:
+        return "🟢 Aktiv" if flag == "true" else "⏭️ Übersprungen (0 Min.)"
+
     summary_lines = [
-        "### Schicht 0 · Scope & Commit-Tag-Entscheidung",
+        "### 🧭 Schicht 0 · CI-Ablaufplan für diesen Run",
         "",
-        "| Baustein | Status | Details |",
+        "| Schicht / Baustein | Status | Details |",
         "|---|---|---|",
-        f"| QA (Unit/Widget/Coverage/Guardrails) | `{outputs['run_qa']}` | Pflicht-Gate |",
-        f"| Asset-Tool-Tests | `{outputs['run_asset_tests']}` | Pfad-gefiltert |",
-        f"| World-Scene-Tests | `{outputs['run_world_scenes']}` | Pfad-gefiltert |",
-        f"| App-Journey UI-Flow | `{outputs['run_ui_journey']}` | Headless UI-Smoke |",
-        f"| Golden-Diff (Schicht 2) | `{outputs['run_golden_diff']}` | Pixel-Vergleich |",
-        f"| Android Release APK (Schicht 3) | `{outputs['run_android_build']}` | Nach Schicht 1+2 |",
-        f"| Special · Screenshots | `{outputs['special_screenshots']}` | "
-        f"screens=`{outputs['special_screens'] or '-'}` · mode=`{outputs['special_screenshot_mode']}` · viewport=`{outputs['special_viewport']}` |",
-        f"| Special · Android E2E | `{outputs['special_android']}` | "
-        f"scenarios=`{outputs['special_scenarios'] or '-'}` · backend=`{outputs['special_android_backend']}` |",
+        f"| **Schicht 1** · QA (Unit/Widget, Coverage, Guardrails) | {_badge(outputs['run_qa'])} | Pflicht-Gate |",
+        f"| **Schicht 1** · App-Journey UI-Flow | {_badge(outputs['run_ui_journey'])} | Headless UI-Smoke |",
+        f"| **Schicht 1** · World-Scene-Tests | {_badge(outputs['run_world_scenes'])} | Szenen-Layer |",
+        f"| **Schicht 1** · Asset-Tool-Tests | {_badge(outputs['run_asset_tests'])} | Python-Asset-Tools |",
+        f"| **Schicht 2** · Visual Golden-Diff | {_badge(outputs['run_golden_diff'])} | Pixel-Vergleich (Warnung → Blocker) |",
+        f"| **Schicht 3** · Android Release APK | {_badge(outputs['run_android_build'])} | Nach Schicht 1 + 2 |",
+        f"| **Special** · Gezielte Screenshots / Goldens | {_badge(outputs['special_screenshots'])} | "
+        f"`{outputs['special_screens'] or '-'}` · `{outputs['special_screenshot_mode']}` · `{outputs['special_viewport']}` |",
+        f"| **Special** · Android E2E | {_badge(outputs['special_android'])} | "
+        f"`{outputs['special_scenarios'] or '-'}` · `{outputs['special_android_backend']}` |",
     ]
     summary_text = "\n".join(summary_lines) + "\n"
     print(summary_text)

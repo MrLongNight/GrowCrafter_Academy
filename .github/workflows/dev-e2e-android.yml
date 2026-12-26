@@ -51,10 +51,10 @@ jobs:
       E2E_OUT_DIR: build/android_e2e
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
@@ -97,7 +97,7 @@ jobs:
           else
             echo "use_ftl=false" >> "$GITHUB_OUTPUT"
             echo "effective_backend=gh_emulator" >> "$GITHUB_OUTPUT"
-            echo "Firebase Test Lab secrets not yet configured; falling back to GitHub Android Emulator (0 EUR)."
+            echo "Firebase Test Lab secrets not configured; falling back to GitHub Android Emulator (0 EUR)."
           fi
 
       - name: Build Android instrumentation APKs for Firebase Test Lab
@@ -145,9 +145,22 @@ jobs:
             --test build/app/outputs/apk/androidTest/debug/app-debug-androidTest.apk \
             --device "${DEVICE_SPEC}" \
             --timeout 5m \
-            --no-record-video=false \
             --quiet 2>&1 | tee "${E2E_OUT_DIR}/logs/test_output.log"
           rc=${PIPESTATUS[0]}
+
+          # Best-effort download of logcat and screenshots from FTL's default results folder.
+          gcs_dir="$(grep -Eo 'gs://[^ ]+' "${E2E_OUT_DIR}/logs/test_output.log" | head -n1 || true)"
+          if [[ -n "$gcs_dir" ]]; then
+            echo "Downloading FTL outputs from ${gcs_dir}..."
+            mkdir -p "${E2E_OUT_DIR}/ftl_raw"
+            gcloud storage cp -r "${gcs_dir}**" "${E2E_OUT_DIR}/ftl_raw/" >/dev/null 2>&1 || true
+            find "${E2E_OUT_DIR}/ftl_raw" -type f -name '*.png' -exec cp {} "${E2E_OUT_DIR}/screenshots/" \; || true
+            logcat_file="$(find "${E2E_OUT_DIR}/ftl_raw" -type f -name 'logcat' | head -n1 || true)"
+            if [[ -n "$logcat_file" ]]; then
+              grep -E ' E |FlutterError|EXCEPTION|RenderFlex' "$logcat_file" | tail -n 200 > "${E2E_OUT_DIR}/logs/logcat_errors.txt" || true
+              grep -F 'E2E_RESULT_JSON:' "$logcat_file" >> "${E2E_OUT_DIR}/logs/test_output.log" || true
+            fi
+          fi
 
           rm -f "${SA_FILE}"
           if [[ "$rc" -ne 0 ]] && grep -Eiq "quota|RESOURCE_EXHAUSTED|daily limit" "${E2E_OUT_DIR}/logs/test_output.log"; then
@@ -209,17 +222,19 @@ jobs:
           fi
           E2E_BACKEND_USED="${backend}" E2E_EXIT_CODE="${rc}" python3 tool/ci/build_e2e_report.py
 
+          icon="✅"
+          if [[ "$rc" != "0" ]]; then
+            icon="❌"
+          fi
           {
-            echo "### Stage B Android E2E Feedback"
+            echo "### ${icon} Stage B · Android E2E Feedback"
             echo ""
-            echo "- **Backend:** \`${backend}\`"
-            echo "- **Scenarios:** \`${E2E_SCENARIOS}\`"
-            echo "- **Exit code:** \`${rc}\`"
+            echo "- **Backend:** \`${backend}\` · **Szenarien:** \`${E2E_SCENARIOS}\` · **Exit-Code:** \`${rc}\`"
             if [[ -f "${E2E_OUT_DIR}/report.json" ]]; then
               echo ""
-              echo "| Scenario | Passed | Duration | Screenshots |"
+              echo "| Szenario | Status | Dauer | Screenshots |"
               echo "|---|---|---|---|"
-              jq -r '.scenarios[] | "| `\(.scenarioId)` | \(.passed) | \(.durationMs)ms | \(.screenshots | join(", ")) |"' "${E2E_OUT_DIR}/report.json"
+              jq -r '.scenarios[] | "| `\(.scenarioId)` | \(if .passed then "✅ OK" else "❌ FAIL" end) | \(.durationMs) ms | \(.screenshots | join(", ")) |"' "${E2E_OUT_DIR}/report.json"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -231,7 +246,7 @@ jobs:
 
       - name: Upload agent-verify-feedback artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: agent-verify-feedback
           path: build/android_e2e/

@@ -84,7 +84,7 @@ jobs:
       ARTIFACT_NAME: ${{ inputs.artifact_name || '' }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -119,15 +119,18 @@ jobs:
         if: always()
         shell: bash
         run: |
+          outcome="${{ steps.visual.outcome }}"
+          icon="✅"
+          if [[ "$outcome" != "success" ]]; then
+            icon="⚠️"
+          fi
           {
-            echo "### Stage A Visual Check (\`${SCREENSHOT_MODE}\`)"
+            echo "### ${icon} Visual Check · \`${SCREENSHOT_MODE}\`"
             echo ""
-            echo "- **Viewport:** \`${VIEWPORT}\`"
-            echo "- **Screens filter:** \`${SCREENS}\`"
-            echo "- **Outcome:** \`${{ steps.visual.outcome }}\`"
+            echo "- **Viewport:** \`${VIEWPORT}\` · **Filter:** \`${SCREENS}\` · **Ergebnis:** \`${outcome}\`"
             if [[ -f build/screenshots/manifest.json ]]; then
               echo ""
-              echo "| Screen | Viewport | Resolution | Path |"
+              echo "| Screen | Viewport | Auflösung | Datei |"
               echo "|---|---|---|---|"
               jq -r '.screenshots[] | "| `\(.screenId)` | `\(.viewport)` | \(.widthPx)×\(.heightPx) | `\(.path)` |"' build/screenshots/manifest.json
             fi
@@ -135,7 +138,7 @@ jobs:
 
       - name: Upload targeted screenshots artifact
         if: always() && env.SCREENSHOT_MODE == 'capture'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.ARTIFACT_NAME != '' && env.ARTIFACT_NAME || 'growcrafter-academy-screenshots' }}
           path: build/screenshots/
@@ -144,7 +147,7 @@ jobs:
 
       - name: Upload Golden-Diff failure images
         if: steps.visual.outcome == 'failure' && env.SCREENSHOT_MODE == 'golden_verify'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.ARTIFACT_NAME != '' && env.ARTIFACT_NAME || 'growcrafter-academy-golden-diffs' }}
           path: build/screenshots/diffs/
@@ -153,7 +156,7 @@ jobs:
 
       - name: Upload regenerated goldens artifact
         if: always() && env.SCREENSHOT_MODE == 'golden_update'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.ARTIFACT_NAME != '' && env.ARTIFACT_NAME || 'growcrafter-academy-goldens' }}
           path: test_screenshots/goldens/
