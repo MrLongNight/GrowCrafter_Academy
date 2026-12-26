@@ -277,6 +277,9 @@ def export_probe(output_path, hero_object="", include_objects=None, texture_max_
     scene = bpy.context.scene
     originals = list(scene.objects)
     pairs, mesh_copies, material_copies = [], [], []
+    particle_instance_copies = []
+    particle_instance_counts = {}
+    particle_instance_root = None
     decimate_ratios = {}
     excluded_objects = []
     hero = bpy.data.objects.get(hero_object) if hero_object else None
@@ -341,6 +344,43 @@ def export_probe(output_path, hero_object="", include_objects=None, texture_max_
         if old.parent in mapping:
             new.parent = mapping[old.parent]
         new.matrix_world = old.matrix_world.copy()
+
+    # Bake legacy particle object instances as shared-mesh children of one Empty.
+    # The glTF exporter can then emit compact EXT_mesh_gpu_instancing data.
+    bpy.context.view_layer.update()
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    for instance in list(depsgraph.object_instances):
+        if not instance.is_instance or not instance.particle_system:
+            continue
+        emitter = (
+            bpy.data.objects.get(instance.parent.name)
+            if instance.parent else None
+        )
+        source_instance = instance.instance_object
+        source = (
+            bpy.data.objects.get(source_instance.name)
+            if source_instance else None
+        )
+        if emitter not in allowed or source not in mapping:
+            continue
+        template = mapping[source]
+        if template.type != "MESH":
+            continue
+        if particle_instance_root is None:
+            particle_instance_root = bpy.data.objects.new(
+                "ParticleInstances", None
+            )
+            scene.collection.objects.link(particle_instance_root)
+        duplicate = template.copy()
+        duplicate.data = template.data
+        scene.collection.objects.link(duplicate)
+        duplicate.parent = particle_instance_root
+        duplicate.matrix_world = instance.matrix_world.copy()
+        particle_instance_copies.append(duplicate)
+        particle_instance_counts[emitter.name] = (
+            particle_instance_counts.get(emitter.name, 0) + 1
+        )
+
     for duplicate in mesh_copies:
         decimate_ratios[duplicate.name] = decimate_ratio
         if decimate_ratio < 0.999:
@@ -367,6 +407,10 @@ def export_probe(output_path, hero_object="", include_objects=None, texture_max_
     bpy.ops.object.select_all(action="DESELECT")
     for _, duplicate in pairs:
         duplicate.select_set(True)
+    if particle_instance_root is not None:
+        particle_instance_root.select_set(True)
+    for duplicate in particle_instance_copies:
+        duplicate.select_set(True)
     bpy.context.view_layer.objects.active = (
         mesh_copies[0] if mesh_copies else None
     )
@@ -380,16 +424,24 @@ def export_probe(output_path, hero_object="", include_objects=None, texture_max_
         export_materials="EXPORT",
         export_image_format="AUTO",
         export_apply=True,
+        export_gpu_instances=True,
     )
-    for old, duplicate in reversed(pairs):
-        data = duplicate.data if duplicate.type == "MESH" else None
+    mesh_data_to_cleanup = []
+    all_duplicates = [duplicate for _, duplicate in pairs]
+    all_duplicates.extend(particle_instance_copies)
+    if particle_instance_root is not None:
+        all_duplicates.append(particle_instance_root)
+    for duplicate in reversed(all_duplicates):
+        if duplicate.type == "MESH" and duplicate.data:
+            mesh_data_to_cleanup.append(duplicate.data)
         bpy.data.objects.remove(duplicate, do_unlink=True)
-        if data:
-            bpy.data.meshes.remove(data, do_unlink=True)
+    for mesh_data in set(mesh_data_to_cleanup):
+        if mesh_data.users == 0:
+            bpy.data.meshes.remove(mesh_data, do_unlink=True)
     for material in material_copies:
         if material.users == 0:
             bpy.data.materials.remove(material)
-    return decimate_ratios, excluded_objects
+    return decimate_ratios, excluded_objects, particle_instance_counts
 
 
 def main():
@@ -402,8 +454,11 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=str(source))
     report = build_report(source)
     glb = output / "plant_probe.glb"
-    report["probe_decimate_ratios"], report["probe_excluded_objects"] = (
-        export_probe(
+    (
+        report["probe_decimate_ratios"],
+        report["probe_excluded_objects"],
+        report["probe_particle_instance_counts"],
+    ) = export_probe(
             glb,
             hero_object=args.hero_object,
             texture_max_edge=args.texture_max_edge,
@@ -427,8 +482,8 @@ def main():
     }
     report["probe_notes"] = [
         "Probe export settings: " + json.dumps(report["probe_settings"]),
-        "Particle systems are inventoried in JSON; Blender glTF export does not "
-        "serialize legacy particle-system instancing as native glTF geometry.",
+        "Legacy particle object instances are baked to shared-mesh GPU instances "
+        "for glTF export; per-emitter counts are recorded in the JSON report.",
         "Only the requested hero mesh and its armature/parent dependencies "
         "are exported when --hero-object is supplied.",
         "File textures are resized in-memory to the requested maximum edge.",
@@ -476,6 +531,9 @@ def main():
     for obj in report["objects"]:
         for particle in obj.get("particle_systems", []):
             lines.append("- " + obj["name"] + ": " + json.dumps(particle))
+    lines.extend(["", "## Exported particle instances", ""])
+    for name, count in report["probe_particle_instance_counts"].items():
+        lines.append(f"- {name}: {count}")
     lines.extend(["", "## Probe exclusions", ""])
     lines.extend("- " + name for name in report["probe_excluded_objects"])
     lines.extend(["", "## Probe decimation", ""])
