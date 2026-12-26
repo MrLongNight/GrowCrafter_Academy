@@ -310,6 +310,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                     return FutureBuilder<EquipmentFramesCatalog>(
                       future: _equipmentFramesFuture,
                       builder: (context, framesSnapshot) => TentInteriorStage(
+                        key: const Key('grow-room-tent-stage'),
                         plantCount: plants.length,
                         equipmentProductIds: installed,
                         equipmentMappingsBySlot: mappings,
@@ -389,6 +390,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                     child: Align(
                       alignment: Alignment.bottomCenter,
                       child: SizedBox(
+                        key: const Key('grow-room-status-panel'),
                         height: MediaQuery.sizeOf(context).height * 0.28,
                         child: Container(
                           width: double.infinity,
