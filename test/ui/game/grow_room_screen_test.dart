@@ -186,7 +186,7 @@ void main() {
           tester
               .getSize(find.byKey(const Key('grow-room-status-panel')))
               .height,
-          closeTo(size.height * 0.28, 0.1),
+          closeTo((size.height * 0.22).clamp(112.0, 200.0), 0.1),
         );
         expect(tester.takeException(), isNull);
       }
