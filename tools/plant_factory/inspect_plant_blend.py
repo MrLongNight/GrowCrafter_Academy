@@ -148,7 +148,6 @@ def build_report(source):
                 for layer in action.layers
             ] if hasattr(action, "layers") else [],
         }
-        }
         for action in bpy.data.actions
     ]
     return {
