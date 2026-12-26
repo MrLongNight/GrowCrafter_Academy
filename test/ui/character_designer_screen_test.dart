@@ -70,6 +70,27 @@ void main() {
     expect(saved?.bodyType, CharacterBodyType.female);
   });
 
+
+  testWidgets('keeps every wardrobe category fully visible', (tester) async {
+    tester.view.physicalSize = const Size(1280, 720);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(const ProviderScope(
+      child: MaterialApp(home: CharacterDesignerScreen()),
+    ));
+    await _waitForDesigner(tester);
+    for (var index = 0; index < 5; index++) {
+      final category = find.byKey(Key('wardrobe-category-$index'));
+      expect(category, findsOneWidget);
+      expect(tester.getRect(category).isEmpty, isFalse);
+      expect(tester.getRect(category).right, lessThanOrEqualTo(1280));
+    }
+    await tester.tap(find.byKey(const Key('wardrobe-category-4')));
+    await tester.pumpAndSettle();
+    expect(find.text('Akademie-Abzeichen'), findsOneWidget);
+  });
+
   testWidgets('previews a locked course badge without saving it', (tester) async {
     tester.view.physicalSize = const Size(1280, 720);
     tester.view.devicePixelRatio = 1;

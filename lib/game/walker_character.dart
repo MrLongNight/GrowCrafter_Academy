@@ -163,6 +163,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
   Offset? _joystickCenter;
   Offset _joystickDelta = Offset.zero;
   WalkerHotspot? _nearbyHotspot;
+  bool _showTargetIndicator = false;
 
   @override
   void initState() {
@@ -221,6 +222,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
 
   void _finishWalk() {
     _position = _walkEnd;
+    _showTargetIndicator = false;
     if (widget.onFootstep != null && _lastFootstepIndex < _walkStepCount - 1) {
       _lastFootstepIndex = _walkStepCount - 1;
       widget.onFootstep!.call();
@@ -264,6 +266,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     _lastFootstepIndex = -1;
     _pendingAction = onArrive;
     _pendingInteraction = interaction;
+    _showTargetIndicator = distance > 0;
     final direction = target - start;
     _walkStartYawDegrees = _yawDegrees;
     _targetYawDegrees = direction.distanceSquared == 0
@@ -299,6 +302,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     setState(() {
       _joystickCenter = null;
       _joystickDelta = Offset.zero;
+      _showTargetIndicator = false;
       _nearbyHotspot = nearbyHotspot;
       _currentAction = 'idle';
     });
@@ -444,6 +448,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                             _joystickCenter = details.localPosition;
                             _joystickDelta = Offset.zero;
                             _nearbyHotspot = null;
+                            _showTargetIndicator = false;
                             _currentAction = 'walk';
                           });
                         }
@@ -477,13 +482,13 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                       : null,
                 ),
               ),
-              if (_controller.isAnimating)
+              if (_showTargetIndicator)
                 Positioned(
                   key: const Key('walker-target-indicator'),
-                  left: _walkEnd.dx * width - 12,
-                  top: _walkEnd.dy * height - 12,
-                  width: 24,
-                  height: 24,
+                  left: _walkEnd.dx * width - 16,
+                  top: _walkEnd.dy * height - 16,
+                  width: 32,
+                  height: 32,
                   child: IgnorePointer(
                     child: DecoratedBox(
                       decoration: BoxDecoration(
@@ -491,12 +496,12 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: const Color(0xFFE1B95B),
-                          width: 2,
+                          width: 3,
                         ),
                       ),
                       child: Center(
                         child: Container(
-                          width: 6,
+                          width: 8,
                           height: 6,
                           decoration: const BoxDecoration(
                             color: Color(0xFFE1B95B),

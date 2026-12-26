@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
+import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
 import 'package:growcrafter_academy/ui/game/world_stage_screen.dart';
 import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
@@ -316,4 +317,70 @@ void main() {
     expect(find.byType(WalkerCharacter), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+  testWidgets('control modes show only relevant movement affordances', (
+    tester,
+  ) async {
+    const size = Size(640, 360);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: size.width,
+            height: size.height,
+            child: WalkerCharacter(
+              controlMode: PlayerControlMode.clickToActionOnly,
+              child: ColoredBox(color: Colors.white),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tapAt(const Offset(160, 310));
+    await tester.pump(const Duration(milliseconds: 80));
+    expect(find.byKey(const Key('walker-target-indicator')), findsNothing);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: size.width,
+            height: size.height,
+            child: WalkerCharacter(
+              controlMode: PlayerControlMode.hybridTap,
+              child: ColoredBox(color: Colors.white),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tapAt(const Offset(160, 310));
+    await tester.pump(const Duration(milliseconds: 80));
+    expect(find.byKey(const Key('walker-target-indicator')), findsOneWidget);
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: size.width,
+            height: size.height,
+            child: WalkerCharacter(
+              controlMode: PlayerControlMode.floatingJoystick,
+              child: ColoredBox(color: Colors.white),
+            ),
+          ),
+        ),
+      ),
+    );
+    final stage = find.byKey(const Key('walker-character-stack'));
+    final gesture = await tester.startGesture(tester.getCenter(stage));
+    await tester.pump(const Duration(milliseconds: 60));
+    expect(find.byKey(const Key('walker-floating-joystick')), findsOneWidget);
+    expect(find.byKey(const Key('walker-target-indicator')), findsNothing);
+    await gesture.moveBy(const Offset(24, 8));
+    await tester.pump(const Duration(milliseconds: 60));
+    await gesture.up();
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+  });
+
 }
