@@ -1020,13 +1020,87 @@ def main():
         exported.append(obj)
 
     # --- HAIR & HEADWEAR ---
-    build_from_source(
-        "hair_short_messy",
-        "m_casual",
-        "head",
-        {"Hair": ("Wardrobe_hair_short_messy", PRIMARY)},
-        decimate=0.45,
-        fb="Head",
+    # Sculpt soft, rounded side-swept Western comic-cartoon hair (replacing spiky anime hair).
+    def build_short_comic_hair():
+        hair_mat = get_material("Wardrobe_hair_short_messy", PRIMARY)
+        parts = []
+        # Full rounded crown cap.
+        _add_uv_sphere(
+            parts,
+            (0.0, -0.042, 1.758),
+            (0.113, 0.122, 0.092),
+            hair_mat,
+            segs=18,
+            rings=12,
+        )
+        # Soft back & nape volume curving cleanly behind the ears.
+        _add_uv_sphere(
+            parts,
+            (0.0, -0.012, 1.698),
+            (0.105, 0.102, 0.076),
+            hair_mat,
+            segs=16,
+            rings=10,
+        )
+        # Swept comic front wave / quiff (above forehead, well clear of eyebrows).
+        _add_uv_sphere(
+            parts,
+            (-0.014, -0.104, 1.804),
+            (0.090, 0.066, 0.052),
+            hair_mat,
+            segs=16,
+            rings=10,
+            rot=(math.radians(-10), math.radians(-10), math.radians(10)),
+        )
+        _add_uv_sphere(
+            parts,
+            (0.048, -0.116, 1.786),
+            (0.058, 0.044, 0.038),
+            hair_mat,
+            segs=14,
+            rings=8,
+            rot=(math.radians(-8), math.radians(16), math.radians(-12)),
+        )
+        _add_uv_sphere(
+            parts,
+            (-0.070, -0.102, 1.770),
+            (0.044, 0.046, 0.038),
+            hair_mat,
+            segs=14,
+            rings=8,
+            rot=(0.0, math.radians(-18), math.radians(12)),
+        )
+        # Neat sideburns & temple locks framing the face.
+        for side in (-1, 1):
+            _add_uv_sphere(
+                parts,
+                (side * 0.097, -0.072, 1.720),
+                (0.025, 0.042, 0.046),
+                hair_mat,
+                segs=12,
+                rings=8,
+            )
+            _add_uv_sphere(
+                parts,
+                (side * 0.092, -0.042, 1.680),
+                (0.024, 0.040, 0.044),
+                hair_mat,
+                segs=12,
+                rings=8,
+            )
+        return parts
+
+    short_hair_item = items_by_id["hair_short_messy"]
+    exported.append(
+        _make_primitive_mesh(
+            build_short_comic_hair,
+            short_hair_item["meshName"],
+            rig,
+            "Head",
+            default=bool(short_hair_item.get("default", False)),
+            slot=short_hair_item["slot"],
+            item_id="hair_short_messy",
+        )
     )
     build_from_source(
         "hair_bob",

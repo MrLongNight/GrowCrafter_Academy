@@ -230,10 +230,10 @@ class _Modular3DCharacterSpriteState extends State<Modular3DCharacterSprite> {
   static Future<ui.Image?> _buildComicInkAtlas() async {
     try {
       final recorder = ui.PictureRecorder();
-      final canvas = Canvas(recorder, const Rect.fromLTWH(0, 0, 640, 256));
+      final canvas = Canvas(recorder, const Rect.fromLTWH(0, 0, 1280, 512));
       _paintComicInkAtlas(canvas);
       final picture = recorder.endRecording();
-      final image = await picture.toImage(640, 256);
+      final image = await picture.toImage(1280, 512);
       picture.dispose();
       _cachedInkAtlas = image;
       return image;
@@ -751,21 +751,31 @@ class _HumanoidPainter extends CustomPainter {
         var py = raw.y;
         var pz = raw.z;
         if (isHeadGroup) {
-          // Subtle comic head-to-body ratio boost (~6.3 heads tall).
-          const pivotY = 1.56;
+          // Cozy Western comic-cartoon head proportion (~5.5 heads tall).
+          const pivotY = 1.55;
           const pivotZ = 0.04;
-          const headBoost = 1.09;
-          px *= headBoost;
+          const headBoost = 1.16;
+          px *= headBoost * 1.03;
           py = pivotY + (py - pivotY) * headBoost;
           pz = pivotZ + (pz - pivotZ) * headBoost;
+        }
+        if (py < 1.02) {
+          // Gently shorten lanky leg stretch for grounded cartoon proportions.
+          py = 1.02 - (1.02 - py) * 0.94;
         }
         if (shapeBody) {
           // Subtle feminine shoulder/waist taper while keeping limb joints aligned.
           if (py > 1.24 && px.abs() < 0.24) {
-            px *= 0.90;
+            px *= 0.91;
           } else if (py >= 0.98 && py <= 1.24) {
-            px *= 0.87;
+            px *= 0.88;
           }
+        } else if (slot == 'top' || slot == 'bottom') {
+          // Relaxed casual comic clothing drape on torso and trouser legs.
+          if (px.abs() < 0.24) {
+            px *= 1.05;
+          }
+          pz *= 1.04;
         }
         if (isFaceInk) {
           faceAnchorPoints.add(GlbPosition(px, py, pz));
@@ -799,7 +809,7 @@ class _HumanoidPainter extends CustomPainter {
         .reduce((a, b) => a > b ? a : b);
     final rangeX = (maxX - minX).clamp(0.0001, double.infinity).toDouble();
     final rangeY = (maxY - minY).clamp(0.0001, double.infinity).toDouble();
-    final fitScale = math.min(72 / rangeX, 192 / rangeY).toDouble();
+    final fitScale = math.min(74 / rangeX, 192 / rangeY).toDouble();
     final offsetX = 50 - (minX + maxX) * 0.5 * fitScale;
     final offsetY = characterGroundOffsetY(maxY: maxY, fitScale: fitScale);
     final scale = math.min(size.width / 100, size.height / 220).toDouble();
@@ -817,13 +827,14 @@ class _HumanoidPainter extends CustomPainter {
 
     final headBounds = _computeHeadBounds(headSkinPoints, faceAnchorPoints);
     final allTriangles = <_ProjectedTriangle>[];
-    final inkHalfWidth = (1.08 * fitScale).clamp(0.75, 1.30).toDouble();
-    final seamHalfWidth = inkHalfWidth * 0.56;
-    final creaseHalfWidth = inkHalfWidth * 0.36;
+    // Clean, even medium-fine European comic ink contour weight.
+    final inkHalfWidth = (0.78 * fitScale).clamp(0.56, 0.96).toDouble();
+    final seamHalfWidth = inkHalfWidth * 0.52;
+    final creaseHalfWidth = inkHalfWidth * 0.30;
     const lightX = -0.42;
     const lightY = 0.56;
     const lightZ = 0.71;
-    const blankUv = Offset(64, 64);
+    const blankUv = Offset(128, 128);
 
     for (final primitive in primitives) {
       final materialName = primitive.materialName?.toLowerCase() ?? '';
@@ -844,8 +855,8 @@ class _HumanoidPainter extends CustomPainter {
         if (!hasUvs) return blankUv;
         final (u, v) = primitive.uvs[vertexIndex];
         return Offset(
-          tile.$1 * 128 + u.clamp(0.01, 0.99) * 128,
-          tile.$2 * 128 + v.clamp(0.01, 0.99) * 128,
+          tile.$1 * 256 + u.clamp(0.01, 0.99) * 256,
+          tile.$2 * 256 + v.clamp(0.01, 0.99) * 256,
         );
       }
 
@@ -859,22 +870,18 @@ class _HumanoidPainter extends CustomPainter {
           !materialName.startsWith('wardrobe_hat_') &&
           !materialName.startsWith('trim_hat_');
       final color = _primitiveColor(primitive);
-      final sheenColor = isInk
-          ? color
-          : isHair
-          ? Color.lerp(color, const Color(0xFFFFF4DA), 0.18)!
-          : Color.lerp(color, const Color(0xFFFFFCF5), 0.08)!;
+      // Warm matte European comic cel tones (no anime specular streaks).
       final litColor = isInk
           ? color
-          : Color.lerp(color, const Color(0xFFFFFBF4), 0.03)!;
+          : Color.lerp(color, const Color(0xFFFFFAF0), 0.04)!;
       final shadeColor = isInk
           ? color
           : isSkin
-          ? Color.lerp(color, const Color(0xFF7C4434), 0.13)!
+          ? Color.lerp(color, const Color(0xFF8F513E), 0.11)!
           : isHair
-          ? Color.lerp(color, const Color(0xFF2B1F1B), 0.20)!
-          : Color.lerp(color, const Color(0xFF28202B), 0.19)!;
-      final celThreshold = isSkin ? 0.12 : 0.26;
+          ? Color.lerp(color, const Color(0xFF33221A), 0.16)!
+          : Color.lerp(color, const Color(0xFF3B2820), 0.14)!;
+      final celThreshold = isSkin ? 0.10 : 0.22;
 
       final indices = primitive.indices;
       final triCount = indices.length ~/ 3;
@@ -913,11 +920,7 @@ class _HumanoidPainter extends CustomPainter {
           lightY,
           lightZ,
         );
-        final faceColor = isHair && dot >= 0.78
-            ? sheenColor
-            : dot >= celThreshold
-            ? litColor
-            : shadeColor;
+        final faceColor = dot >= celThreshold ? litColor : shadeColor;
         allTriangles.add(
           _ProjectedTriangle(
             pa,
@@ -949,8 +952,8 @@ class _HumanoidPainter extends CustomPainter {
         final uy = dy / len;
         final nx = -uy * halfWidth;
         final ny = ux * halfWidth;
-        // Extend ends slightly so adjacent Ligne-Claire strokes meet without notches.
-        final cap = halfWidth * 0.52;
+        // Extend ends slightly so adjacent Ligne-Claire strokes meet cleanly.
+        final cap = halfWidth * 0.58;
         final ax = pA.dx - ux * cap;
         final ay = pA.dy - uy * cap;
         final bx = pB.dx + ux * cap;
@@ -1018,7 +1021,7 @@ class _HumanoidPainter extends CustomPainter {
             final na = normals.triangleNormals[edge.triA];
             final nb = normals.triangleNormals[edge.triB];
             final normalDot = na.x * nb.x + na.y * nb.y + na.z * nb.z;
-            if (normalDot < 0.12) {
+            if (normalDot < 0.08) {
               emitInkSegment(
                 edge.vA,
                 edge.vB,
@@ -1063,18 +1066,21 @@ class _HumanoidPainter extends CustomPainter {
           ),
           ui.BlendMode.modulate,
           Paint()
+            ..isAntiAlias = true
+            ..filterQuality = FilterQuality.medium
             ..shader = ui.ImageShader(
               atlas,
               TileMode.clamp,
               TileMode.clamp,
               _identityMatrix,
+              filterQuality: FilterQuality.medium,
             ),
         );
       } else {
         canvas.drawVertices(
           ui.Vertices(ui.VertexMode.triangles, facePoints, colors: faceColors),
           ui.BlendMode.srcOver,
-          Paint(),
+          Paint()..isAntiAlias = true,
         );
       }
     }
@@ -1206,21 +1212,25 @@ class _HumanoidPainter extends CustomPainter {
 
     final skinColor = Color(appearance.skinTone);
     final hairColor = Color(appearance.hairColor);
-    final browPaint = Paint()
-      ..color = Color.lerp(hairColor, _outline, 0.50)!
+    final browFill = Paint()..color = Color.lerp(hairColor, _outline, 0.32)!;
+    final browEdge = Paint()
+      ..color = _outline
       ..style = PaintingStyle.stroke
-      ..strokeWidth = mediumStroke
-      ..strokeCap = StrokeCap.round
+      ..strokeWidth = (thinStroke * 0.72).clamp(0.45, 0.90).toDouble()
       ..strokeJoin = StrokeJoin.round;
-    final blushPaint = Paint()
-      ..color = Color.lerp(skinColor, const Color(0xFFE07062), 0.20)!;
     final scleraPaint = Paint()..color = const Color(0xFFFFFDF9);
-    final irisPaint = Paint()..color = const Color(0xFF36251E);
-    final catchlightPaint = Paint()..color = Colors.white;
+    final irisPaint = Paint()..color = const Color(0xFF3A2820);
+    final pupilPaint = Paint()..color = _outline;
+    final catchlightPaint = Paint()..color = const Color(0xEEFFFFFF);
     final lidPaint = Paint()
       ..color = _outline
       ..style = PaintingStyle.stroke
-      ..strokeWidth = feminine ? mediumStroke : thinStroke
+      ..strokeWidth = feminine ? mediumStroke * 1.05 : mediumStroke * 0.88
+      ..strokeCap = StrokeCap.round;
+    final lowerLidPaint = Paint()
+      ..color = Color.lerp(skinColor, _outline, 0.55)!
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = thinStroke * 0.75
       ..strokeCap = StrokeCap.round;
 
     final expression = comicExpressionForAction(action);
@@ -1228,7 +1238,7 @@ class _HumanoidPainter extends CustomPainter {
         action == 'celebrate' && math.sin(phase * math.pi * 2) > 0.25;
     final eyeCenters = <int, Offset>{};
 
-    // Subtle Ligne-Claire inner-ear detail when turned to 3/4 or profile view.
+    // Subtle European comic inner-ear curve in 3/4 and profile views.
     for (final side in const [-1, 1]) {
       final earFacing = -side * sine;
       if (earFacing > 0.28) {
@@ -1260,22 +1270,22 @@ class _HumanoidPainter extends CustomPainter {
       }
     }
 
-    // Optional comic stubble or full outlined beard along jaw, chin, and upper lip.
+    // Optional comic stubble (fine warm strokes) or full outlined beard.
     final mouthY = bounds.eyeY - bounds.height * 0.215;
     if (appearance.facialHair == CharacterFacialHair.stubble) {
       final jawLeft = projectToCanvas(
-        bounds.centerX - bounds.width * 0.34,
-        mouthY + bounds.height * 0.04,
+        bounds.centerX - bounds.width * 0.35,
+        mouthY + bounds.height * 0.045,
         bounds.faceZ - 0.036,
       );
       final jawRight = projectToCanvas(
-        bounds.centerX + bounds.width * 0.34,
-        mouthY + bounds.height * 0.04,
+        bounds.centerX + bounds.width * 0.35,
+        mouthY + bounds.height * 0.045,
         bounds.faceZ - 0.036,
       );
       final chin = projectToCanvas(
         bounds.centerX,
-        mouthY - bounds.height * 0.145,
+        mouthY - bounds.height * 0.15,
         bounds.faceZ - 0.012,
       );
       final chinShade = Path()
@@ -1283,7 +1293,7 @@ class _HumanoidPainter extends CustomPainter {
         ..quadraticBezierTo(chin.dx, chin.dy, jawRight.dx, jawRight.dy)
         ..quadraticBezierTo(
           (jawLeft.dx + jawRight.dx) * 0.5,
-          (jawLeft.dy + jawRight.dy) * 0.5 + unit * 1.1,
+          (jawLeft.dy + jawRight.dy) * 0.5 + unit * 1.15,
           jawLeft.dx,
           jawLeft.dy,
         )
@@ -1295,25 +1305,26 @@ class _HumanoidPainter extends CustomPainter {
             skinColor,
             hairColor,
             0.22,
-          )!.withValues(alpha: 0.48),
+          )!.withValues(alpha: 0.42),
       );
-      final dotPaint = Paint()
-        ..color = Color.lerp(
-          hairColor,
-          _outline,
-          0.45,
-        )!.withValues(alpha: 0.72);
-      final dotRadius = (unit * 0.14).clamp(0.32, 0.65).toDouble();
+      final tickPaint = Paint()
+        ..color = Color.lerp(hairColor, _outline, 0.42)!.withValues(alpha: 0.65)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = (thinStroke * 0.65).clamp(0.45, 0.85).toDouble()
+        ..strokeCap = StrokeCap.round;
+      final tickLen = (unit * 0.28).clamp(0.55, 1.15).toDouble();
       for (final (fx, fy, fz) in const <(double, double, double)>[
-        (-0.24, -0.02, -0.024),
-        (-0.16, -0.07, -0.016),
-        (-0.07, -0.095, -0.010),
-        (0, -0.10, -0.008),
-        (0.07, -0.095, -0.010),
-        (0.16, -0.07, -0.016),
-        (0.24, -0.02, -0.024),
-        (-0.11, 0.035, -0.008),
-        (0.11, 0.035, -0.008),
+        (-0.26, -0.01, -0.024),
+        (-0.19, -0.06, -0.017),
+        (-0.11, -0.09, -0.011),
+        (-0.04, -0.105, -0.008),
+        (0.04, -0.105, -0.008),
+        (0.11, -0.09, -0.011),
+        (0.19, -0.06, -0.017),
+        (0.26, -0.01, -0.024),
+        (-0.12, 0.032, -0.008),
+        (0, 0.036, -0.006),
+        (0.12, 0.032, -0.008),
       ]) {
         final visibility = cosine + (fx >= 0 ? 1 : -1) * sine * 0.45;
         if (visibility < 0.12) continue;
@@ -1322,7 +1333,11 @@ class _HumanoidPainter extends CustomPainter {
           mouthY + bounds.height * fy,
           bounds.faceZ + fz,
         );
-        canvas.drawCircle(dp, dotRadius, dotPaint);
+        canvas.drawLine(
+          Offset(dp.dx, dp.dy - tickLen * 0.4),
+          Offset(dp.dx, dp.dy + tickLen * 0.6),
+          tickPaint,
+        );
       }
     } else if (appearance.facialHair == CharacterFacialHair.beard) {
       final bLeftTop = projectToCanvas(
@@ -1381,6 +1396,7 @@ class _HumanoidPainter extends CustomPainter {
         );
     }
 
+    // Friendly horizontal-almond Western comic eyes & shaped filled eyebrows.
     for (final side in const [-1, 1]) {
       final visibility = cosine + side * sine * 0.42;
       if (visibility < 0.12) continue;
@@ -1388,84 +1404,90 @@ class _HumanoidPainter extends CustomPainter {
       final ez = bounds.faceZ - 0.022;
       final center = projectToCanvas(ex, bounds.eyeY, ez);
       eyeCenters[side] = center;
-      final rx = unit * (feminine ? 0.88 : 0.80) * foreshort;
+      final rx = unit * (feminine ? 0.90 : 0.88) * foreshort;
       final ry =
           unit *
-          (feminine ? 0.96 : 0.84) *
-          (expression == ComicFaceExpression.surprised ? 1.16 : 1);
-
-      final blushCenter = projectToCanvas(
-        bounds.centerX + side * eyeSeparation * 1.18,
-        bounds.eyeY - bounds.height * 0.115,
-        ez - 0.006,
-      );
-      canvas.drawOval(
-        Rect.fromCenter(
-          center: blushCenter,
-          width: unit * 1.56 * foreshort,
-          height: unit * 0.84,
-        ),
-        blushPaint,
-      );
+          (feminine ? 0.76 : 0.66) *
+          (expression == ComicFaceExpression.surprised ? 1.24 : 1);
 
       if (happyClosedEyes) {
         final happyArc = Path()
           ..moveTo(center.dx - rx, center.dy + ry * 0.18)
           ..quadraticBezierTo(
             center.dx,
-            center.dy - ry * 0.72,
+            center.dy - ry * 0.80,
             center.dx + rx,
             center.dy + ry * 0.18,
           );
         canvas.drawPath(happyArc, lidPaint);
       } else {
-        canvas.drawOval(
-          Rect.fromCenter(center: center, width: rx * 2, height: ry * 2),
-          scleraPaint,
+        final eyeRect = Rect.fromCenter(
+          center: center,
+          width: rx * 2,
+          height: ry * 2,
         );
+        canvas.drawOval(eyeRect, scleraPaint);
         final irisScale = expression == ComicFaceExpression.surprised
-            ? 0.54
-            : 0.64;
-        final irx = rx * irisScale;
-        final iry = ry * (irisScale + 0.04);
-        final gazeX = sine * rx * 0.16;
-        final irisCenter = Offset(center.dx + gazeX, center.dy);
+            ? 0.40
+            : 0.54;
+        final ir = math.min(rx, ry) * irisScale * 1.18;
+        final gazeX = sine * rx * 0.18;
+        final irisCenter = Offset(center.dx + gazeX, center.dy + ry * 0.04);
         canvas
-          ..drawOval(
-            Rect.fromCenter(
-              center: irisCenter,
-              width: irx * 2,
-              height: iry * 2,
-            ),
-            irisPaint,
-          )
+          ..drawCircle(irisCenter, ir, irisPaint)
+          ..drawCircle(irisCenter, ir * 0.58, pupilPaint)
           ..drawCircle(
-            Offset(irisCenter.dx - irx * 0.36, irisCenter.dy - iry * 0.34),
-            (unit * 0.24).clamp(0.45, 0.95).toDouble(),
+            Offset(irisCenter.dx - ir * 0.34, irisCenter.dy - ir * 0.36),
+            (unit * 0.17).clamp(0.35, 0.70).toDouble(),
             catchlightPaint,
+          )
+          // Crisp upper eyelid curve + delicate lower lid hint.
+          ..drawArc(
+            Rect.fromCenter(
+              center: center,
+              width: rx * 2.12,
+              height: ry * 2.08,
+            ),
+            math.pi * 1.06,
+            math.pi * 0.88,
+            false,
+            lidPaint,
           )
           ..drawArc(
             Rect.fromCenter(
               center: center,
-              width: rx * 2.18,
-              height: ry * 2.14,
+              width: rx * 1.92,
+              height: ry * 1.96,
             ),
-            math.pi * 1.08,
-            math.pi * 0.84,
+            math.pi * 0.16,
+            math.pi * 0.68,
             false,
-            lidPaint,
+            lowerLidPaint,
           );
+        if (feminine) {
+          // Subtle outer Western comic eyelash flick.
+          final lashStart = Offset(
+            center.dx + side * rx * 0.92,
+            center.dy - ry * 0.32,
+          );
+          final lashEnd = Offset(
+            center.dx + side * rx * 1.24,
+            center.dy - ry * 0.58,
+          );
+          canvas.drawLine(lashStart, lashEnd, lidPaint);
+        }
       }
 
+      // Expressive filled comic eyebrows (signature European/Western cartoon feature).
       final (browInOff, browMidOff, browOutOff) = switch (expression) {
-        ComicFaceExpression.grin => (0.003, 0.010, 0.001),
-        ComicFaceExpression.surprised => (0.008, 0.016, 0.006),
+        ComicFaceExpression.grin => (0.004, 0.011, 0.002),
+        ComicFaceExpression.surprised => (0.010, 0.018, 0.008),
         ComicFaceExpression.focused =>
-          side > 0 ? (-0.008, -0.001, 0.001) : (0.001, 0.008, 0.002),
-        ComicFaceExpression.friendly => (-0.003, 0.004, -0.005),
+          side > 0 ? (-0.008, 0, 0.002) : (0.002, 0.009, 0.002),
+        ComicFaceExpression.friendly => (-0.001, 0.006, -0.003),
       };
       final browIn = projectToCanvas(
-        ex - side * eyeSeparation * 0.36,
+        ex - side * eyeSeparation * 0.42,
         bounds.browY + browInOff,
         ez + 0.004,
       );
@@ -1475,59 +1497,108 @@ class _HumanoidPainter extends CustomPainter {
         ez + 0.006,
       );
       final browOut = projectToCanvas(
-        ex + side * eyeSeparation * 0.42,
+        ex + side * eyeSeparation * 0.46,
         bounds.browY + browOutOff,
         ez,
       );
-      final browPath = Path()
-        ..moveTo(browIn.dx, browIn.dy)
-        ..quadraticBezierTo(browMid.dx, browMid.dy, browOut.dx, browOut.dy);
-      canvas.drawPath(browPath, browPaint);
+      final browThick = unit * (feminine ? 0.34 : 0.46);
+      final browShape = Path()
+        ..moveTo(browIn.dx, browIn.dy - browThick * 0.60)
+        ..quadraticBezierTo(
+          browMid.dx,
+          browMid.dy - browThick * 0.72,
+          browOut.dx,
+          browOut.dy - browThick * 0.22,
+        )
+        ..quadraticBezierTo(
+          browOut.dx,
+          browOut.dy + browThick * 0.32,
+          browMid.dx,
+          browMid.dy + browThick * 0.36,
+        )
+        ..quadraticBezierTo(
+          browIn.dx,
+          browIn.dy + browThick * 0.52,
+          browIn.dx,
+          browIn.dy - browThick * 0.60,
+        )
+        ..close();
+      canvas
+        ..drawPath(browShape, browFill)
+        ..drawPath(browShape, browEdge);
     }
 
-    // Subtle curved Ligne-Claire nose (profile outline handles pure side views).
-    if (cosine > 0.24) {
+    // Clear Western comic-cartoon nose (bridge + friendly rounded tip + under-curve).
+    if (cosine > 0.22) {
       final nosePaint = Paint()
-        ..color = Color.lerp(skinColor, _outline, 0.72)!
+        ..color = _outline
         ..style = PaintingStyle.stroke
-        ..strokeWidth = thinStroke
+        ..strokeWidth = (thinStroke * 0.95).clamp(0.55, 1.10).toDouble()
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round;
-      final nTop = projectToCanvas(
-        bounds.centerX,
-        bounds.eyeY - bounds.height * 0.03,
+      final noseShade = Paint()
+        ..color = Color.lerp(skinColor, const Color(0xFF8F513E), 0.26)!;
+      final dir = sine >= 0 ? -1 : 1;
+      final nBridge = projectToCanvas(
+        bounds.centerX - dir * bounds.width * 0.018,
+        bounds.eyeY - bounds.height * 0.015,
         bounds.faceZ,
       );
       final nTip = projectToCanvas(
-        bounds.centerX,
-        bounds.eyeY - bounds.height * 0.105,
-        bounds.faceZ + 0.009,
+        bounds.centerX - dir * bounds.width * 0.036,
+        bounds.eyeY - bounds.height * 0.115,
+        bounds.faceZ + 0.015,
       );
       final nUnder = projectToCanvas(
-        bounds.centerX + (sine >= 0 ? -0.008 : 0.008),
-        bounds.eyeY - bounds.height * 0.125,
-        bounds.faceZ + 0.001,
+        bounds.centerX + dir * bounds.width * 0.028,
+        bounds.eyeY - bounds.height * 0.132,
+        bounds.faceZ + 0.003,
+      );
+      final nWing = projectToCanvas(
+        bounds.centerX + dir * bounds.width * 0.048,
+        bounds.eyeY - bounds.height * 0.114,
+        bounds.faceZ - 0.002,
+      );
+      // Warm soft shadow tuck right under the nose tip.
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset((nTip.dx + nUnder.dx) * 0.5, nUnder.dy + unit * 0.12),
+          width: unit * 0.95 * foreshort,
+          height: unit * 0.36,
+        ),
+        noseShade,
       );
       final nosePath = Path()
-        ..moveTo(nTop.dx, nTop.dy)
-        ..quadraticBezierTo(nTip.dx, nTip.dy, nUnder.dx, nUnder.dy);
+        ..moveTo(nBridge.dx, nBridge.dy)
+        ..quadraticBezierTo(
+          nTip.dx,
+          nTip.dy + unit * 0.15,
+          nUnder.dx,
+          nUnder.dy,
+        )
+        ..quadraticBezierTo(
+          nWing.dx,
+          nWing.dy + unit * 0.12,
+          nWing.dx,
+          nWing.dy,
+        );
       canvas.drawPath(nosePath, nosePaint);
     }
 
-    // Expressive comic mouth matching all 4 Franco-Belgian turnaround moods.
+    // Expressive Western comic mouth + classic lower-lip/chin line tick.
     final mLeft = projectToCanvas(
-      bounds.centerX - bounds.width * 0.145,
-      mouthY + 0.005,
+      bounds.centerX - bounds.width * 0.155,
+      mouthY + 0.006,
       bounds.faceZ - 0.008,
     );
     final mMid = projectToCanvas(
       bounds.centerX,
-      mouthY - 0.005,
+      mouthY - 0.006,
       bounds.faceZ - 0.001,
     );
     final mRight = projectToCanvas(
-      bounds.centerX + bounds.width * 0.145,
-      mouthY + 0.005,
+      bounds.centerX + bounds.width * 0.155,
+      mouthY + 0.006,
       bounds.faceZ - 0.008,
     );
     final mouthStroke = Paint()
@@ -1535,19 +1606,24 @@ class _HumanoidPainter extends CustomPainter {
           ? const Color(0xFFFFFAF6)
           : _outline
       ..style = PaintingStyle.stroke
-      ..strokeWidth = mediumStroke
+      ..strokeWidth = mediumStroke * 0.92
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     switch (expression) {
       case ComicFaceExpression.grin:
         final mBot = projectToCanvas(
           bounds.centerX,
-          mouthY - 0.020,
+          mouthY - 0.022,
           bounds.faceZ - 0.001,
         );
         final grin = Path()
           ..moveTo(mLeft.dx, mLeft.dy)
-          ..quadraticBezierTo(mMid.dx, mMid.dy, mRight.dx, mRight.dy)
+          ..quadraticBezierTo(
+            mMid.dx,
+            mMid.dy + unit * 0.10,
+            mRight.dx,
+            mRight.dy,
+          )
           ..quadraticBezierTo(mBot.dx, mBot.dy, mLeft.dx, mLeft.dy)
           ..close();
         canvas
@@ -1563,16 +1639,16 @@ class _HumanoidPainter extends CustomPainter {
       case ComicFaceExpression.surprised:
         final openCenter = projectToCanvas(
           bounds.centerX,
-          mouthY - 0.005,
+          mouthY - 0.006,
           bounds.faceZ - 0.002,
         );
         final openRect = Rect.fromCenter(
           center: openCenter,
-          width: unit * 1.24 * foreshort,
-          height: unit * 1.10,
+          width: unit * 1.28 * foreshort,
+          height: unit * 1.02,
         );
         canvas
-          ..drawOval(openRect, Paint()..color = const Color(0xFFC96E62))
+          ..drawOval(openRect, Paint()..color = const Color(0xFFB95D52))
           ..drawOval(
             openRect,
             Paint()
@@ -1583,7 +1659,7 @@ class _HumanoidPainter extends CustomPainter {
       case ComicFaceExpression.focused:
         final fLeft = projectToCanvas(
           bounds.centerX - bounds.width * 0.125,
-          mouthY - 0.001,
+          mouthY - 0.002,
           bounds.faceZ - 0.007,
         );
         final fMid = projectToCanvas(
@@ -1593,7 +1669,7 @@ class _HumanoidPainter extends CustomPainter {
         );
         final fRight = projectToCanvas(
           bounds.centerX + bounds.width * 0.135,
-          mouthY + 0.004,
+          mouthY + 0.005,
           bounds.faceZ - 0.007,
         );
         final smirk = Path()
@@ -1605,6 +1681,29 @@ class _HumanoidPainter extends CustomPainter {
           ..moveTo(mLeft.dx, mLeft.dy)
           ..quadraticBezierTo(mMid.dx, mMid.dy, mRight.dx, mRight.dy);
         canvas.drawPath(smile, mouthStroke);
+    }
+    // Delicate cartoon lower-lip shadow curve (classic European comic touch).
+    if (appearance.facialHair != CharacterFacialHair.beard &&
+        expression != ComicFaceExpression.surprised) {
+      final lipLeft = projectToCanvas(
+        bounds.centerX - bounds.width * 0.055,
+        mouthY - 0.020,
+        bounds.faceZ - 0.003,
+      );
+      final lipRight = projectToCanvas(
+        bounds.centerX + bounds.width * 0.055,
+        mouthY - 0.020,
+        bounds.faceZ - 0.003,
+      );
+      canvas.drawLine(
+        lipLeft,
+        lipRight,
+        Paint()
+          ..color = Color.lerp(skinColor, _outline, 0.50)!
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = thinStroke * 0.75
+          ..strokeCap = StrokeCap.round,
+      );
     }
 
     if (hasGlasses && eyeCenters.isNotEmpty) {
@@ -2034,37 +2133,42 @@ class _SmoothNormals {
   final List<GlbPosition> triangleNormals;
 }
 
-/// Paints the 640x256 (5x2 tiles of 128x128) Ligne-Claire comic ink atlas.
+/// Paints the 1280x512 (5x2 tiles of 256x256) European comic-cartoon ink atlas.
 ///
 /// The background is pure white so `BlendMode.modulate` preserves exact cel
 /// colors while multiplying crisp warm-ink garment details onto every outfit.
 void _paintComicInkAtlas(Canvas canvas) {
   canvas.drawRect(
-    const Rect.fromLTWH(0, 0, 640, 256),
+    const Rect.fromLTWH(0, 0, 1280, 512),
     Paint()..color = const Color(0xFFFFFFFF),
   );
 
   final boldInk = Paint()
     ..color = const Color(0xFF2B211D)
+    ..isAntiAlias = true
     ..style = PaintingStyle.stroke
-    ..strokeWidth = 2.6
+    ..strokeWidth = 3.2
     ..strokeCap = StrokeCap.round
     ..strokeJoin = StrokeJoin.round;
   final fineInk = Paint()
-    ..color = const Color(0xFF5A4E48)
+    ..color = const Color(0xFF554741)
+    ..isAntiAlias = true
     ..style = PaintingStyle.stroke
-    ..strokeWidth = 1.9
+    ..strokeWidth = 2.2
     ..strokeCap = StrokeCap.round
     ..strokeJoin = StrokeJoin.round;
   final softFold = Paint()
-    ..color = const Color(0xFF7B7069)
+    ..color = const Color(0xFF7A6D66)
+    ..isAntiAlias = true
     ..style = PaintingStyle.stroke
-    ..strokeWidth = 1.6
+    ..strokeWidth = 1.7
     ..strokeCap = StrokeCap.round;
-  final dotFill = Paint()..color = const Color(0xFF2B211D);
+  final dotFill = Paint()
+    ..color = const Color(0xFF2B211D)
+    ..isAntiAlias = true;
 
   Offset tilePt(int col, int row, double u, double v) =>
-      Offset(col * 128 + u * 128, row * 128 + v * 128);
+      Offset(col * 256 + u * 256, row * 256 + v * 256);
 
   void seg(
     int col,
@@ -2080,7 +2184,7 @@ void _paintComicInkAtlas(Canvas canvas) {
 
   void box(int col, int row, double u, double v, double w, double h, Paint p) {
     canvas.drawRect(
-      Rect.fromLTWH(col * 128 + u * 128, row * 128 + v * 128, w * 128, h * 128),
+      Rect.fromLTWH(col * 256 + u * 256, row * 256 + v * 256, w * 256, h * 256),
       p,
     );
   }
@@ -2095,14 +2199,12 @@ void _paintComicInkAtlas(Canvas canvas) {
   seg(1, 0, 0, 0.62, 1, 0.62, boldInk);
 
   // Tile (2, 0): Overshirt / Flannel (front + back + sleeves).
-  // Front collar lapels & center button placket with 4 comic buttons.
   seg(2, 0, 0.16, 0.05, 0.25, 0.18, boldInk);
   seg(2, 0, 0.34, 0.05, 0.25, 0.18, boldInk);
   seg(2, 0, 0.25, 0.17, 0.25, 0.94, boldInk);
   for (final v in const [0.28, 0.46, 0.64, 0.82]) {
-    canvas.drawCircle(tilePt(2, 0, 0.272, v), 2.1, dotFill);
+    canvas.drawCircle(tilePt(2, 0, 0.272, v), 2.8, dotFill);
   }
-  // Two buttoned chest pockets with angled flaps.
   for (final pu in const [0.10, 0.29]) {
     box(2, 0, pu, 0.26, 0.11, 0.16, fineInk);
     final flap = Path()
@@ -2117,17 +2219,15 @@ void _paintComicInkAtlas(Canvas canvas) {
       );
     canvas
       ..drawPath(flap, boldInk)
-      ..drawCircle(tilePt(2, 0, pu + 0.055, 0.305), 1.6, dotFill);
+      ..drawCircle(tilePt(2, 0, pu + 0.055, 0.305), 2.2, dotFill);
   }
   seg(2, 0, 0.06, 0.92, 0.44, 0.92, fineInk);
-  seg(2, 0, 0.11, 0.62, 0.18, 0.66, softFold);
-  seg(2, 0, 0.39, 0.68, 0.32, 0.72, softFold);
-  // Back shoulder yoke & gentle fabric fold.
+  seg(2, 0, 0.11, 0.62, 0.19, 0.67, softFold);
+  seg(2, 0, 0.39, 0.67, 0.31, 0.72, softFold);
   seg(2, 0, 0.56, 0.20, 0.94, 0.20, fineInk);
   seg(2, 0, 0.75, 0.20, 0.75, 0.31, softFold);
   seg(2, 0, 0.58, 0.73, 0.92, 0.73, fineInk);
-  // Sleeve strip: elbow crease & wrist cuff.
-  seg(2, 0, 0.74, 0.83, 0.76, 0.95, softFold);
+  seg(2, 0, 0.72, 0.84, 0.77, 0.95, softFold);
   seg(2, 0, 0.90, 0.81, 0.90, 0.98, boldInk);
 
   // Tile (3, 0): Hoodie (drawstrings, kangaroo pocket, ribbed waist & cuffs).
@@ -2140,13 +2240,11 @@ void _paintComicInkAtlas(Canvas canvas) {
       tilePt(3, 0, 0.34, 0.08).dy,
     );
   canvas.drawPath(hoodCollar, boldInk);
-  // Hoodie drawstrings + aglet tips.
   seg(3, 0, 0.215, 0.16, 0.210, 0.43, boldInk);
   seg(3, 0, 0.285, 0.16, 0.290, 0.43, boldInk);
   canvas
-    ..drawCircle(tilePt(3, 0, 0.210, 0.44), 2, dotFill)
-    ..drawCircle(tilePt(3, 0, 0.290, 0.44), 2, dotFill);
-  // Kangaroo pocket.
+    ..drawCircle(tilePt(3, 0, 0.210, 0.44), 2.8, dotFill)
+    ..drawCircle(tilePt(3, 0, 0.290, 0.44), 2.8, dotFill);
   final kangaroo = Path()
     ..moveTo(tilePt(3, 0, 0.14, 0.59).dx, tilePt(3, 0, 0.14, 0.59).dy)
     ..lineTo(tilePt(3, 0, 0.36, 0.59).dx, tilePt(3, 0, 0.36, 0.59).dy)
@@ -2156,23 +2254,24 @@ void _paintComicInkAtlas(Canvas canvas) {
   canvas.drawPath(kangaroo, boldInk);
   seg(3, 0, 0.14, 0.59, 0.10, 0.76, fineInk);
   seg(3, 0, 0.36, 0.59, 0.40, 0.76, fineInk);
-  // Ribbed waist hem & back seam + sleeve cuff.
   seg(3, 0, 0.05, 0.87, 0.45, 0.87, boldInk);
   for (final u in const [0.10, 0.18, 0.25, 0.32, 0.40]) {
     seg(3, 0, u, 0.87, u, 0.96, softFold);
   }
   seg(3, 0, 0.58, 0.71, 0.92, 0.71, fineInk);
   seg(3, 0, 0.89, 0.81, 0.89, 0.98, boldInk);
-  seg(3, 0, 0.73, 0.84, 0.75, 0.94, softFold);
+  seg(3, 0, 0.73, 0.84, 0.76, 0.94, softFold);
 
-  // Tile (4, 0): Clean Jeans & Casual Trousers (no cargo boxes).
+  // Tile (4, 0): Clean Jeans & Casual Trousers (natural comic drape folds).
   seg(4, 0, 0.04, 0.08, 0.46, 0.08, boldInk);
   seg(4, 0, 0.25, 0.08, 0.25, 0.24, boldInk);
   seg(4, 0, 0.25, 0.24, 0.275, 0.22, fineInk);
   seg(4, 0, 0.09, 0.09, 0.16, 0.20, fineInk);
   seg(4, 0, 0.41, 0.09, 0.34, 0.20, fineInk);
-  seg(4, 0, 0.11, 0.55, 0.19, 0.57, softFold);
-  seg(4, 0, 0.31, 0.57, 0.39, 0.55, softFold);
+  seg(4, 0, 0.10, 0.54, 0.19, 0.57, softFold);
+  seg(4, 0, 0.13, 0.60, 0.18, 0.61, softFold);
+  seg(4, 0, 0.31, 0.57, 0.40, 0.54, softFold);
+  seg(4, 0, 0.32, 0.61, 0.37, 0.60, softFold);
   seg(4, 0, 0.05, 0.91, 0.45, 0.91, boldInk);
   seg(4, 0, 0.54, 0.08, 0.96, 0.08, boldInk);
   seg(4, 0, 0.75, 0.08, 0.75, 0.30, fineInk);
@@ -2208,8 +2307,8 @@ void _paintComicInkAtlas(Canvas canvas) {
   seg(1, 1, 0.65, 0.24, 0.65, 0.66, fineInk);
   for (final v in const [0.30, 0.41, 0.52, 0.62]) {
     canvas
-      ..drawCircle(tilePt(1, 1, 0.36, v), 2, dotFill)
-      ..drawCircle(tilePt(1, 1, 0.64, v), 2, dotFill);
+      ..drawCircle(tilePt(1, 1, 0.36, v), 2.8, dotFill)
+      ..drawCircle(tilePt(1, 1, 0.64, v), 2.8, dotFill);
     seg(1, 1, 0.36, v, 0.64, v + 0.07, boldInk);
     seg(1, 1, 0.64, v, 0.36, v + 0.07, boldInk);
   }
@@ -2243,8 +2342,8 @@ void _paintComicInkAtlas(Canvas canvas) {
       tilePt(3, 1, 0.34, 0.06).dy,
     );
   canvas.drawPath(crewNeck, boldInk);
-  seg(3, 1, 0.10, 0.34, 0.17, 0.39, softFold);
-  seg(3, 1, 0.39, 0.62, 0.31, 0.67, softFold);
+  seg(3, 1, 0.10, 0.36, 0.18, 0.41, softFold);
+  seg(3, 1, 0.39, 0.64, 0.30, 0.69, softFold);
   seg(3, 1, 0.06, 0.92, 0.44, 0.92, fineInk);
   seg(3, 1, 0.58, 0.72, 0.92, 0.72, fineInk);
   seg(3, 1, 0.88, 0.81, 0.88, 0.98, fineInk);
