@@ -31,4 +31,18 @@
   3. Kurz prüfen, warum `windAction` `frame_start=0.0, frame_end=0.0` liefert (NLA-Strip / Driver / Keyframe-Modifier?), und das Ergebnis im Markdown-Bericht festhalten.
 - **Wichtig:** Keine 16–66 MB `.blend`-Dateien ins Git-Repo committen! Kein Umbau an `lib/` oder `android/`.
 
+## `CHAR-07` · `P2` · `OPEN` — Weitere 3D-Pflanzenmodelle (`sativa_plant_mods.blend`, `sativa_plant_fixed.blend`) per Blender-Action auswerten
+- **Scope:** `.github/workflows/char-06-inspect-hemp-plant.yml`, `tools/plant_factory/inspect_plant_blend.py` (ohne Roh-`.blend` ins Git zu committen!).
+- **Quellen (gleicher Google-Drive-Ordner `1oMDRlh3lT0jID0uW-rYg5fuGXAXGVZG_`):**
+  - `sativa_plant_mods.blend` (33,1 MB, File-ID `1Rxvz6Gyy0cv1sQPjFz8S2qp1XZX_I0DT`)
+  - `sativa_plant_fixed.blend` (65,9 MB, File-ID `1k-Q57k2zoNv4yE7zh9dvvJgf8PThefYI`)
+- **Aufgabe:** Dieselbe Blender-Action (erweitert um direkte `.blend`-Drive-IDs neben `.zip`) auf beide Dateien laufen lassen und im Markdown-/JSON-Bericht direkt mit `hemp_bs.blend` vergleichen:
+  1. Objekte, Vertices/Dreiecke pro Objekt & gesamt (mit/ohne Terrain/Dummies).
+  2. Materialien, Shader-Nodes, eingebettete/externe Texturen & Auflösungen.
+  3. Rig/Armature, Shape-Keys, Modifier und eingebettete Animationen (inkl. realer Frame-Range).
+  4. Vereinfachte Einzelpflanzen-Test-GLB (max. 512 px Texturen) → reale Dateigröße vs. Zielkorridor **150–600 KB**.
+  5. Kurze Empfehlung, welche der 3 Quellen (`hemp_bs`, `sativa_plant_mods`, `sativa_plant_fixed`) sich als Basis für `flutter_scene` auf Android am besten eignet.
+- **Wichtig:** Keine Roh-`.blend`-Dateien ins Repo committen! Kein Umbau an `lib/` oder `android/`.
+
+
 
