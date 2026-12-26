@@ -26,7 +26,7 @@ jobs:
             drive_id: "1kvoVZsbrScWqA7Tl3ecvf2hOjRSf89xw"
             filename: "hemp_bs.blend"
             archive: true
-            hero_object: "tree"
+            hero_object: "HempBush1"
           - key: sativa_plant_mods
             drive_id: "1Rxvz6Gyy0cv1sQPjFz8S2qp1XZX_I0DT"
             filename: "sativa_plant_mods.blend"
