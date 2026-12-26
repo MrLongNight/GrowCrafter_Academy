@@ -459,12 +459,11 @@ def main():
         report["probe_excluded_objects"],
         report["probe_particle_instance_counts"],
     ) = export_probe(
-            glb,
-            hero_object=args.hero_object,
-            texture_max_edge=args.texture_max_edge,
-            include_objects=args.include_object,
-            decimate_ratio=args.decimate_ratio,
-        )
+        glb,
+        hero_object=args.hero_object,
+        include_objects=args.include_object,
+        texture_max_edge=args.texture_max_edge,
+        decimate_ratio=args.decimate_ratio,
     )
     report["probe_settings"] = {
         "hero_object": args.hero_object or "all exportable objects",
