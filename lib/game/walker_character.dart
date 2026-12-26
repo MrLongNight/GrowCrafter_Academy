@@ -245,7 +245,10 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
           (widget.onInteraction?.call(interaction) ?? true);
       if (!accepted) {
         widget.onInteractionBlocked?.call(interaction);
-        setState(() => _speechBubble = null);
+        setState(() {
+          _speechBubble = null;
+          _currentAction = 'idle';
+        });
         return;
       }
       _currentAction = interaction.characterAnimationActionId ?? 'inspect';
@@ -276,6 +279,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
     _lastFootstepIndex = -1;
     _pendingAction = onArrive;
     _pendingInteraction = interaction;
+    _currentAction = 'walk';
     _showTargetIndicator = distance > 0;
     final direction = target - start;
     _walkStartYawDegrees = _yawDegrees;
@@ -541,7 +545,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                         child: Modular3DCharacterSprite(
                           appearance: appearance,
                           animationActionId: characterAnimationActionFor(
-                            walking: _controller.isAnimating,
+                            walking: _currentAction == 'walk',
                             idleAction: _currentAction,
                           ),
                           yawDegrees: _yawDegrees,
