@@ -223,6 +223,8 @@ jobs:
             echo "${rc}" > "${E2E_OUT_DIR}/logs/exit_code.txt"
             exit 0
 
+      # Always publish diagnostics, even after a failed E2E run. The report helper
+      # ignores malformed/non-object result markers; the final step enforces rc.
       - name: Build standardized agent-verify-feedback report
         if: always()
         shell: bash

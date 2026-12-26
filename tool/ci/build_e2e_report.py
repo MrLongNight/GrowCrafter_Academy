@@ -9,24 +9,35 @@ import sys
 from pathlib import Path
 
 
+def _read_exit_code() -> int:
+    try:
+        return int(os.environ.get("E2E_EXIT_CODE", "0"))
+    except ValueError:
+        # A malformed runner result must not prevent the feedback artifact.
+        return 1
+
+
 def main() -> int:
     out_dir = Path(os.environ.get("E2E_OUT_DIR", "build/android_e2e"))
     log_path = out_dir / "logs" / "test_output.log"
     backend = os.environ.get("E2E_BACKEND_USED", "gh_emulator")
     scenarios_filter = os.environ.get("E2E_SCENARIOS", "default_smoke")
-    exit_code = int(os.environ.get("E2E_EXIT_CODE", "0"))
+    exit_code = _read_exit_code()
 
     results: list[dict[str, object]] = []
     if log_path.exists():
         for line in log_path.read_text(encoding="utf-8", errors="replace").splitlines():
             marker = "E2E_RESULT_JSON:"
             idx = line.find(marker)
-            if idx != -1:
-                raw = line[idx + len(marker) :].strip()
-                try:
-                    results.append(json.loads(raw))
-                except json.JSONDecodeError:
-                    pass
+            if idx == -1:
+                continue
+            raw = line[idx + len(marker) :].strip()
+            try:
+                result = json.loads(raw)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(result, dict):
+                results.append(result)
 
     screenshots_root = out_dir / "screenshots"
     discovered_shots = (

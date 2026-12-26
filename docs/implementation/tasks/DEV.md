@@ -32,9 +32,11 @@
 - **Starter-Equipment:** Repräsentativer State verwendet jetzt die kanonischen Produkt-IDs aus `starter_setup.json` und `growshop_equipment_mapping.json` (Zelt, LED, Abluftset, Messgerät, Timer, Sicherheit und Topf/Erde) als `sourceProductId`, damit die Equipment-Frames tatsächlich aufgelöst werden.
 - **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=s04_grow_room,s04_grow_room_open]` ergänzen; Ergebnis-Artifact prüfen. Erst nach erfolgreichem Screenshot-Lauf auf `READY_FOR_QM` setzen.
 
-## `DEV-04` · `P1` · `OPEN` — `dev-e2e-android.yml` Report-Helfer absichern
-- **Scope:** `tool/ci/build_e2e_report.py`, `tool/ci/test_parse_scope.py`, ggf. neuer Unit-Test `tool/ci/test_build_e2e_report.py`.
-- **Aufgabe:** Kurze Python-Unit-Tests für `build_e2e_report.py` ergänzen (leere/fehlerhafte/grüne Inputs) und sicherstellen, dass `dev-e2e-android.yml` sauber dokumentiert ist.
+## `DEV-04` · `P1` · `IN_PROGRESS` — `dev-e2e-android.yml` Report-Helfer absichern
+- **Scope:** `tool/ci/build_e2e_report.py`, neuer Unit-Test `tool/ci/test_build_e2e_report.py` und `.github/workflows/dev-e2e-android.yml`.
+- **Umsetzung:** Unit-Tests für leere Eingaben, fehlerhafte JSON-Marker/nicht-objektförmige JSON-Werte sowie einen grünen Szenario-Report mit Screenshot-Erkennung ergänzt. Der Report-Helfer ignoriert ungültige Marker und behandelt einen ungültigen `E2E_EXIT_CODE` sicher als Fehlercode 1, damit das Diagnose-Artifact trotzdem geschrieben wird.
+- **Workflow-Dokumentation:** Am Report-Schritt festgehalten, dass Diagnosedaten auch nach fehlgeschlagenen E2E-Läufen erzeugt werden und der abschließende Schritt den Runner-Exit-Code durchsetzt.
+- **Verifikation:** CI-Ausführung der neuen Python-Unit-Tests steht nach Commit noch aus; bis zum grünen Lauf bleibt der Task `IN_PROGRESS`.
 
 ## `DEV-05` · `P1` · `OPEN` — `flutter_scene` im Android-/CI-Setup vorbereiten
 - **Scope:** `pubspec.yaml`, `pubspec.lock`, `android/app/src/main/AndroidManifest.xml`, ggf. `.github/workflows/**`.
