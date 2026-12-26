@@ -36,6 +36,7 @@
 - **Quellen (gleicher Google-Drive-Ordner `1oMDRlh3lT0jID0uW-rYg5fuGXAXGVZG_`):**
   - `sativa_plant_mods.blend` (33,1 MB, File-ID `1Rxvz6Gyy0cv1sQPjFz8S2qp1XZX_I0DT`)
   - `sativa_plant_fixed.blend` (65,9 MB, File-ID `1k-Q57k2zoNv4yE7zh9dvvJgf8PThefYI`)
+- **Status / Umsetzung:** CHAR-06 wurde auf Wunsch zurückgestellt; keine weitere Optimierung der bisherigen 150–600-KB-Probe. Neue Vergleichs-Workflow-Datei `.github/workflows/char-07-compare-plant-sources.yml` lädt alle drei Quellen parallel (ZIP für hemp, direkte .blend-Dateien für beide Sativa-Quellen) und startet dieselbe Blender-Action mit 1024-px-Texturen und Decimate 1.0. Der Exporter unterstützt jetzt zusätzlich Hero-Objekt-Filter, konfigurierbare Texturgröße und Decimate-Rate; die Action-Auswertung ergänzt Keyframe-Punktzahl und NLA-Track-Prüfung. Commit: `40a317995de9f2f90ea535d0849a713e1e2f593c`. Erster Vergleichsrun: [52012987151](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/52012987151) — Ergebnisberichte/GLBs noch zu prüfen.
 - **Aufgabe:** Dieselbe Blender-Action (erweitert um direkte `.blend`-Drive-IDs neben `.zip`, `unzip` für `.blend` überspringen) auf beide Dateien laufen lassen und im Markdown-/JSON-Bericht direkt mit `hemp_bs.blend` vergleichen:
   1. Objekte, Vertices/Dreiecke pro Objekt & gesamt (mit/ohne Terrain/Dummies).
   2. Materialien, Shader-Nodes, eingebettete/externe Texturen & Auflösungen.
