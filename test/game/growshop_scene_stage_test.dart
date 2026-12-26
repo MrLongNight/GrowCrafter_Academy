@@ -21,6 +21,18 @@ void main() {
 
   Future<AssetRegistry> loadRegistry() async => cachedRegistry;
 
+  test('S01 exterior traffic uses distant street perspective scale', () {
+    final vehicles = cachedLayout.movingTracks.singleWhere(
+      (track) => track.trackId == 'street_vehicles',
+    );
+    final pedestrians = cachedLayout.movingTracks.singleWhere(
+      (track) => track.trackId == 'sidewalk_pedestrians',
+    );
+
+    expect(vehicles.scale, 0.62);
+    expect(pedestrians.scale, 0.58);
+  });
+
   test('S01 sprite bottom padding matches measured file prefixes', () {
     expect(s01SpriteBottomPadFraction('cat_sleep_trans_f01.webp'), 24 / 180);
     expect(

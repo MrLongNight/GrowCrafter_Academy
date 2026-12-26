@@ -12,7 +12,9 @@
 ## `WORLD-05` · `P0` · `REWORK` — S01 Growshop: vorhandene Assets anhand Screenshot korrigieren
 - **Scope:** `lib/game/growshop_scene_stage.dart`, `lib/ui/shop/dmi_growshop_screen.dart`, `game_assets/scenes/S01_growshop/S01_growshop_layout.json`, `test/game/**`, `test/ui/shop/**`.
 - **Ablauf:** Zuerst aktuellen S01-Screenshot aufnehmen und visuell prüfen. Danach die konkret sichtbaren Fehlplatzierungen, Größen- und Occlusion-Fehler beheben; nicht pauschal neue Assets suchen oder ersetzen. Anschließend erneut Screenshot aufnehmen und prüfen. Erst danach S02, S03, S05, S06 und S08 einzeln in derselben Reihenfolge bearbeiten.
-- **Status:** REWORK begonnen; Screenshot-Aufnahme für S01 angefordert, visuelle Prüfung steht aus.
+- **Screenshot-Befund:** In 16:9 und 20:9 sind die Außenverkehr-Sprites im Fenster unverhältnismäßig groß für die Gebäudeperspektive; Fahrrad/Passanten dominieren die Fensteröffnungen.
+- **Korrektur:** `street_vehicles.scale` von `0.78` auf `0.62` und `sidewalk_pedestrians.scale` von `0.74` auf `0.58` reduziert. Regressionstest sichert beide Layoutwerte.
+- **Status:** REWORK; Korrektur committed, erneute Screenshot-Prüfung in beiden Viewports erforderlich.
 - **CI-Prüfung (Commit-Tag):** `[ci:screenshots=s01_growshop]` `[ci:viewport=all]`.
 
 ## `WORLD-04` · `P1` · `IN_PROGRESS` — S04 Grow-Room / Zelt-Ansicht visuell prüfen

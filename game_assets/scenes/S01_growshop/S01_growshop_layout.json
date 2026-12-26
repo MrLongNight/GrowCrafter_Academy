@@ -390,7 +390,7 @@
       "end_x": 1900,
       "y": 738,
       "speed_px_per_sec": 195,
-      "scale": 0.78,
+      "scale": 0.62,
       "anchor": "bottom_center",
       "spawn_interval_sec": {
         "min": 9,
@@ -411,7 +411,7 @@
       "end_x": 1870,
       "y": 756,
       "speed_px_per_sec": 68,
-      "scale": 0.74,
+      "scale": 0.58,
       "anchor": "bottom_center",
       "spawn_interval_sec": {
         "min": 7,
