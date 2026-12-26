@@ -20,7 +20,9 @@
 ## `WORLD-04` · `P1` · `IN_PROGRESS` — S04 Grow-Room / Zelt-Ansicht visuell prüfen
 - **Scope:** `lib/game/tent_interior_stage.dart`, `lib/ui/game/grow_room_screen.dart`, `test/game/tent_interior_stage_test.dart`.
 - **Aufgabe:** Anhand von `s04_grow_room.png` (und später `s04_grow_room_open`) die Zelt-Platzierung, HUD-Abstände und Fallback-Karten auf 16:9 & 20:9 prüfen und sichtbare Ausreißer korrigieren.
-- **Zwischenstand:** Vorhandenes 16:9-Golden visuell geprüft. Test-Keys und Viewport-Widget-Test ergänzt; gezielte CI-Aufnahme beider Viewports folgt über Commit-Tags. Noch keine visuelle Freigabe.
+- **Screenshot-Befund (16:9 & 20:9):** Die geschlossene Zeltfläche war nahezu vollständig flachgrau; im 20:9-Viewport kollidierte die rechte HUD-Gruppe optisch mit der Pflanzenanzahl. Das Tagebuch beanspruchte pauschal 28 % der Bildschirmhöhe und verdeckte dadurch unnötig viel Szenenfläche.
+- **Korrektur:** HUD-Titel ist jetzt flexibel mit Ellipsis, Aktionsbuttons nutzen kompakte Dichte und die Pflanzenanzahl bleibt begrenzt in einer eigenen flexiblen Spalte. Tagebuchhöhe ist responsiv auf 22 % (112–200 px) begrenzt. Der prozedurale Zelt-Fallback erhielt dunklere Innenwände, sichtbare Stoff-/Bodenflächen, Kanten und Reißverschlussdetails statt einer leeren grauen Fläche.
+- **Regression:** Viewport-Test für die neue Tagebuchhöhe angepasst. CI-Screenshot- und Android-Aufnahmen laufen; finale visuelle Freigabe erst nach Prüfung der neuen Artefakte.
 - **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` und `[ci:android=05_s04_grow_room]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
 
 ## `WORLD-06` · `P2` · `OPEN` — `flutter_scene` direkt im Growzelt (S04 / S03) einbinden
