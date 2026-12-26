@@ -595,6 +595,9 @@ def main():
     lines.extend(["", "## Rig and animation", ""])
     lines.append("- Armatures: " + json.dumps(report["armatures"]))
     lines.append("- Actions: " + json.dumps(report["actions"]))
+    lines.extend(["", "## Animated object bindings", ""])
+    for item in report["animated_objects"]:
+        lines.append("- " + item["name"] + ": " + json.dumps(item))
     lines.extend(["", "## Materials and textures", ""])
     for material in report["materials"]:
         lines.append("### " + material["name"])
