@@ -40,6 +40,7 @@ class GlbCharacterPrimitive {
     this.edgeAdjacency = const <GlbEdgeAdjacency>[],
     this.weldedVertexIds = const <int>[],
     this.weldedVertexCount = 0,
+    this.uvs = const <(double, double)>[],
     this.materialName,
   });
 
@@ -58,6 +59,8 @@ class GlbCharacterPrimitive {
   final List<GlbEdgeAdjacency> edgeAdjacency;
   final List<int> weldedVertexIds;
   final int weldedVertexCount;
+  /// Per-vertex glTF `TEXCOORD_0` UV coordinates, or empty when absent.
+  final List<(double, double)> uvs;
   final bool isDefault;
   final int nodeIndex;
   final int? skinIndex;
@@ -318,14 +321,23 @@ class GlbCharacterModel {
                 rawIndices < accessors.length
             ? _readIndices(_asMap(accessors[rawIndices]), views, binary)
             : List<int>.generate(positions.length, (index) => index);
-        final jointsIndex = _asMap(primitive['attributes'])['JOINTS_0'];
-        final weightsIndex = _asMap(primitive['attributes'])['WEIGHTS_0'];
+        final jointsIndex = attributes['JOINTS_0'];
+        final weightsIndex = attributes['WEIGHTS_0'];
+        final uvIndex = attributes['TEXCOORD_0'];
         final jointIndices = jointsIndex is int && jointsIndex >= 0 && jointsIndex < accessors.length
             ? _readJoints(_asMap(accessors[jointsIndex]), views, binary)
             : const <List<int>>[];
         final jointWeights = weightsIndex is int && weightsIndex >= 0 && weightsIndex < accessors.length
             ? _readWeights(_asMap(accessors[weightsIndex]), views, binary)
             : const <List<double>>[];
+        final rawUvs = uvIndex is int && uvIndex >= 0 && uvIndex < accessors.length
+            ? _readVectors(_asMap(accessors[uvIndex]), 2, views, binary)
+            : const <List<double>>[];
+        final uvs = rawUvs.length == positions.length
+            ? List<(double, double)>.unmodifiable([
+                for (final row in rawUvs) (row[0], row[1]),
+              ])
+            : const <(double, double)>[];
         if (indices.length < 3) continue;
 
         String? materialName;
@@ -351,6 +363,7 @@ class GlbCharacterModel {
             edgeAdjacency: List.unmodifiable(_edgeAdjacency(positions, indices)),
             weldedVertexIds: List.unmodifiable(welded.$1),
             weldedVertexCount: welded.$2,
+            uvs: uvs,
             isDefault: extras['default'] == true || nodeDefaults[meshIndex] == true,
             nodeIndex: nodeIndex,
             skinIndex: skinIndex,

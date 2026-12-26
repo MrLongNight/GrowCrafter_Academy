@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
 import 'package:growcrafter_academy/game/character/glb_character_model.dart';
 import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
 
@@ -133,4 +134,47 @@ void main() {
       expect(isComicFaceVisible(180), isFalse);
     },
   );
+
+  test(
+    'reads TEXCOORD_0 garment UVs matching primitive vertex counts',
+    () async {
+      final model = await GlbCharacterModel.load(bundle: _CountingBundle());
+      final topPrimitives = model.primitives.where(
+        (primitive) => primitive.wardrobeSlot == 'top',
+      );
+
+      expect(topPrimitives, isNotEmpty);
+      expect(
+        topPrimitives.any(
+          (primitive) =>
+              primitive.uvs.isNotEmpty &&
+              primitive.uvs.length == primitive.positions.length,
+        ),
+        isTrue,
+      );
+    },
+  );
+
+  test('round-trips facialHair in CharacterAppearanceProfile JSON', () {
+    const profile = CharacterAppearanceProfile(
+      facialHair: CharacterFacialHair.stubble,
+    );
+    final restored = CharacterAppearanceProfile.fromJson(profile.toJson());
+    final legacy = CharacterAppearanceProfile.fromJson(const {
+      'bodyType': 'female',
+    });
+
+    expect(restored.facialHair, CharacterFacialHair.stubble);
+    expect(legacy.facialHair, CharacterFacialHair.none);
+  });
+
+  test('maps animations onto all four Ligne-Claire facial expressions', () {
+    expect(comicExpressionForAction('idle'), ComicFaceExpression.friendly);
+    expect(comicExpressionForAction('inspect'), ComicFaceExpression.focused);
+    expect(
+      comicExpressionForAction('jump_loop'),
+      ComicFaceExpression.surprised,
+    );
+    expect(comicExpressionForAction('celebrate'), ComicFaceExpression.grin);
+  });
 }

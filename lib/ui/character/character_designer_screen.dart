@@ -363,6 +363,16 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
     }),
   );
 
+  Widget _facialHairChip(String label, CharacterFacialHair style) => ChoiceChip(
+    key: Key('wardrobe-facial-hair-${style.name}'),
+    label: Text(label),
+    selected: _preview.facialHair == style,
+    onSelected: (_) => setState(() {
+      _preview = _preview.copyWith(facialHair: style);
+      _draft = _draft.copyWith(facialHair: style);
+    }),
+  );
+
   Widget _categoryContent() {
     if(_category==0) return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       // l10n-ignore: Wardrobe designer UI string pending ARB extraction
@@ -377,10 +387,29 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
     ]);
     const slots=[<String>{},{'hair'},{'top'},{'bottom','shoes'},{'accessory','chestBadge','shirtPrint'}];
     final items=_catalogList('items').where((item)=>slots[_category].contains(item['slot'])&&_isListed(item));
+    final selectedHair = _preview.selectedItemIds[WardrobeSlot.hair] ?? '';
     return Column(crossAxisAlignment:CrossAxisAlignment.stretch,children:[
       if(_category==1)...[
         // l10n-ignore: Wardrobe designer UI string pending ARB extraction
-        const Text('Haar- und Mützenfarbe'),_palette('hair',_colors)],
+        const Text('Haar- und Mützenfarbe'),_palette('hair',_colors),
+        if (selectedHair.startsWith('hat_')) ...[
+          const SizedBox(height: 8),
+          // l10n-ignore: Wardrobe designer UI string pending ARB extraction
+          const Text('Mützenfarbe'),
+          _palette('accent', _colors),
+        ],
+        const SizedBox(height: 10),
+        // l10n-ignore: Wardrobe designer UI string pending ARB extraction
+        const Text('Bart'),
+        Wrap(spacing: 8, children: [
+          // l10n-ignore: Wardrobe designer UI string pending ARB extraction
+          _facialHairChip('Kein Bart', CharacterFacialHair.none),
+          // l10n-ignore: Wardrobe designer UI string pending ARB extraction
+          _facialHairChip('3-Tage-Bart', CharacterFacialHair.stubble),
+          // l10n-ignore: Wardrobe designer UI string pending ARB extraction
+          _facialHairChip('Vollbart', CharacterFacialHair.beard),
+        ]),
+      ],
       if(_category==2)...[
         // l10n-ignore: Wardrobe designer UI string pending ARB extraction
         const Text('Oberteilfarbe'),_palette('top',_colors)],

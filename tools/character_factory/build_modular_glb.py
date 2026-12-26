@@ -312,12 +312,86 @@ def _import_quaternius_parts(glb_file):
             ob.data.transform(shift)
             ob.data.update()
 
+    # Refine oversized Quaternius hands to sleeker comic proportions while
+    # blending smoothly across the wrist seam so sleeve cuffs stay watertight.
+    if "body" in result:
+        body_ob = result["body"]
+        for v in body_ob.data.vertices:
+            ax = abs(v.co.x)
+            if ax > 0.56 and 1.28 <= v.co.z <= 1.56:
+                t = min(1.0, (ax - 0.56) / 0.045)
+                sign = 1.0 if v.co.x >= 0.0 else -1.0
+                pivot = Vector((sign * 0.575, -0.095, 1.437))
+                sx = 1.0 - 0.26 * t
+                syz = 1.0 - 0.28 * t
+                v.co = Vector((
+                    pivot.x + (v.co.x - pivot.x) * sx,
+                    pivot.y + (v.co.y - pivot.y) * syz,
+                    pivot.z + (v.co.z - pivot.z) * syz,
+                ))
+        body_ob.data.update()
+
     # Clean up unused imported objects (armature, empties, Icosphere bone shapes).
     keep = set(result.values())
     for o in imported:
         if o not in keep:
             bpy.data.objects.remove(o, do_unlink=True)
     return result
+
+
+def _assign_comic_uvs(obj, slot, item_id=None):
+    """Assign deterministic garment UVs aligned with the Dart Comic Ink Atlas.
+
+    Blender's glTF exporter flips V (`v_gltf = 1.0 - v_blender`), so storing
+    `(u, 1.0 - v_top)` produces top-down `(u, v_top)` coordinates in GLB.
+    """
+    mesh = obj.data
+    if not mesh.polygons:
+        return
+    if not mesh.uv_layers:
+        mesh.uv_layers.new(name="UVMap")
+    uv_layer = mesh.uv_layers.active.data
+    verts = mesh.vertices
+
+    def clamp01(val, lo=0.02, hi=0.98):
+        return max(lo, min(hi, val))
+
+    for poly in mesh.polygons:
+        loop_indices = poly.loop_indices
+        pts = [verts[mesh.loops[li].vertex_index].co for li in loop_indices]
+        cx = sum(p.x for p in pts) / len(pts)
+        cy = sum(p.y for p in pts) / len(pts)
+
+        for li, p in zip(loop_indices, pts):
+            if slot == "top":
+                if abs(cx) > 0.22:
+                    arm_t = clamp01((abs(p.x) - 0.22) / 0.36, 0.0, 1.0)
+                    u = 0.54 + 0.42 * arm_t
+                    v_top = 0.82 + 0.14 * clamp01((1.50 - p.z) / 0.14, 0.0, 1.0)
+                elif cy <= -0.02:
+                    u = 0.04 + 0.42 * clamp01((p.x + 0.21) / 0.42, 0.0, 1.0)
+                    v_top = clamp01((1.56 - p.z) / 0.56)
+                else:
+                    u = 0.54 + 0.42 * clamp01((p.x + 0.21) / 0.42, 0.0, 1.0)
+                    v_top = clamp01((1.56 - p.z) / 0.56, 0.02, 0.78)
+            elif slot == "bottom":
+                if cy <= -0.03:
+                    u = 0.04 + 0.42 * clamp01((p.x + 0.19) / 0.38, 0.0, 1.0)
+                else:
+                    u = 0.54 + 0.42 * clamp01((p.x + 0.19) / 0.38, 0.0, 1.0)
+                v_top = clamp01((1.04 - p.z) / 0.90)
+            elif slot == "shoes":
+                foot_cx = 0.10 if cx >= 0.0 else -0.10
+                u = clamp01(0.50 + (p.x - foot_cx) / 0.16, 0.04, 0.96)
+                v_top = clamp01((0.02 - p.y) / 0.30, 0.04, 0.96)
+            elif item_id == "hat_beanie":
+                angle = math.atan2(p.x, -(p.y + 0.044))
+                u = clamp01(abs(angle) / math.pi, 0.01, 0.99)
+                v_top = clamp01((1.90 - p.z) / 0.19)
+            else:
+                u = 0.5
+                v_top = 0.5
+            uv_layer[li].uv = (u, 1.0 - v_top)
 
 
 def _clone_filtered_mesh(
@@ -425,6 +499,7 @@ def _clone_filtered_mesh(
             if not v.groups or sum(gr.weight for gr in v.groups) <= 1e-6:
                 fb.add([v.index], 1.0, "REPLACE")
 
+    _assign_comic_uvs(obj, slot, item_id)
     obj.data.validate(verbose=False, clean_customdata=True)
     obj.name = name
     obj.data.name = name
@@ -458,6 +533,7 @@ def _make_primitive_mesh(parts_fn, name, rig, bone_name, default=False, slot=Non
     bpy.ops.mesh.dissolve_degenerate(threshold=1e-6)
     bpy.ops.mesh.normals_make_consistent(inside=False)
     bpy.ops.object.mode_set(mode="OBJECT")
+    _assign_comic_uvs(obj, slot, item_id)
     obj.data.validate(verbose=False, clean_customdata=True)
     g = obj.vertex_groups.new(name=bone_name)
     g.add([v.index for v in obj.data.vertices], 1.0, "REPLACE")
@@ -957,39 +1033,100 @@ def main():
         decimate=0.42,
         fb="Head",
     )
-    # Sculpt a cozy ribbed knit beanie with folded cuff instead of a hard hat.
+    def _add_under_hat_hair(parts, hair_mat):
+        """Sculpt tousled bangs, temple locks, and nape hair peeking under hats."""
+        # Full nape & back hair framing the lower skull.
+        _add_uv_sphere(
+            parts,
+            (0.0, -0.016, 1.696),
+            (0.104, 0.100, 0.072),
+            hair_mat,
+            segs=14,
+            rings=10,
+        )
+        # Left & right temple / ear-framing locks.
+        for side in (-1, 1):
+            _add_uv_sphere(
+                parts,
+                (side * 0.095, -0.076, 1.716),
+                (0.030, 0.044, 0.040),
+                hair_mat,
+                segs=10,
+                rings=8,
+                rot=(0.0, side * math.radians(14), 0.0),
+            )
+            _add_uv_sphere(
+                parts,
+                (side * 0.090, -0.042, 1.678),
+                (0.028, 0.042, 0.044),
+                hair_mat,
+                segs=10,
+                rings=8,
+            )
+        # Soft comic front hair locks peeking just below the cuff/rim (well above brows).
+        _add_uv_sphere(
+            parts,
+            (-0.052, -0.140, 1.742),
+            (0.036, 0.022, 0.017),
+            hair_mat,
+            segs=10,
+            rings=6,
+            rot=(0.0, math.radians(-12), math.radians(16)),
+        )
+        _add_uv_sphere(
+            parts,
+            (0.014, -0.146, 1.745),
+            (0.044, 0.022, 0.016),
+            hair_mat,
+            segs=10,
+            rings=6,
+            rot=(0.0, math.radians(8), math.radians(-8)),
+        )
+        _add_uv_sphere(
+            parts,
+            (0.064, -0.136, 1.739),
+            (0.032, 0.022, 0.017),
+            hair_mat,
+            segs=10,
+            rings=6,
+            rot=(0.0, math.radians(14), math.radians(-18)),
+        )
+
+    # Sculpt a cozy ribbed knit beanie with folded cuff and hair peeking out.
     def build_beanie():
         body_mat = get_material("Wardrobe_hat_beanie", PRIMARY)
         cuff_mat = get_material("Trim_hat_beanie", TRIM)
+        hair_mat = get_material("Hair_Under_hat_beanie", INK)
         parts = []
         _add_uv_sphere(
             parts,
-            (0.0, -0.044, 1.782),
-            (0.114, 0.124, 0.104),
+            (0.0, -0.036, 1.794),
+            (0.114, 0.124, 0.106),
             body_mat,
             segs=18,
             rings=12,
-            rot=(math.radians(10), 0.0, 0.0),
+            rot=(math.radians(-10), 0.0, 0.0),
         )
         _add_torus(
             parts,
-            (0.0, -0.050, 1.745),
+            (0.0, -0.044, 1.756),
             0.106,
             0.024,
-            (1.02, 1.12, 1.25),
+            (1.02, 1.12, 1.24),
             cuff_mat,
-            rot=(math.radians(10), 0.0, 0.0),
+            rot=(math.radians(-10), 0.0, 0.0),
             major_segs=18,
             minor_segs=10,
         )
         _add_uv_sphere(
             parts,
-            (0.0, -0.026, 1.880),
+            (0.0, -0.016, 1.890),
             (0.028, 0.028, 0.018),
             body_mat,
             segs=12,
             rings=8,
         )
+        _add_under_hat_hair(parts, hair_mat)
         return parts
 
     beanie_item = items_by_id["hat_beanie"]
@@ -1005,14 +1142,15 @@ def main():
         )
     )
 
-    # Sculpt a sleek comic baseball cap with curved front visor.
+    # Sculpt a sleek comic baseball cap with curved front visor and hair peeking out.
     def build_cap():
         crown_mat = get_material("Wardrobe_hat_cap", PRIMARY)
         visor_mat = get_material("Trim_hat_cap", TRIM)
+        hair_mat = get_material("Hair_Under_hat_cap", INK)
         parts = []
         _add_uv_sphere(
             parts,
-            (0.0, -0.048, 1.766),
+            (0.0, -0.046, 1.772),
             (0.110, 0.120, 0.090),
             crown_mat,
             segs=18,
@@ -1020,7 +1158,7 @@ def main():
         )
         _add_uv_sphere(
             parts,
-            (0.0, -0.148, 1.744),
+            (0.0, -0.148, 1.750),
             (0.096, 0.072, 0.014),
             visor_mat,
             segs=16,
@@ -1029,12 +1167,13 @@ def main():
         )
         _add_uv_sphere(
             parts,
-            (0.0, -0.048, 1.856),
+            (0.0, -0.046, 1.862),
             (0.016, 0.016, 0.010),
             visor_mat,
             segs=10,
             rings=6,
         )
+        _add_under_hat_hair(parts, hair_mat)
         return parts
 
     cap_item = items_by_id["hat_cap"]
@@ -1089,12 +1228,24 @@ def main():
         },
         decimate=0.42,
     )
+
+    def _flatten_hood_to_crewneck(co):
+        """Flatten the back hoodie bump so top_longsleeve reads as a crewneck."""
+        if co.y > 0.035 and co.z > 1.38 and abs(co.x) < 0.16:
+            return Vector((
+                co.x * 0.94,
+                0.035 + (co.y - 0.035) * 0.22,
+                min(co.z, 1.485),
+            ))
+        return co
+
     build_from_source(
         "top_longsleeve",
         "m_casual",
         "body",
         {"Purple": ("Wardrobe_top_longsleeve", PRIMARY), "Skin": SKIN},
         decimate=0.42,
+        transform_fn=_flatten_hood_to_crewneck,
     )
     build_from_source(
         "top_botanist_apron",
@@ -1278,20 +1429,47 @@ def main():
                 transform_fn=fit_backpack,
                 fb="Chest",
             )
-        build_from_source(
-            "accessory_artisan_satchel",
-            "m_adv",
-            "backpack",
-            {
-                "Green": ("Wardrobe_accessory_artisan_satchel", PRIMARY),
-                "LightGreen": ("Trim_accessory_artisan_satchel", TRIM),
-                "Brown": ("Ink_accessory_artisan_satchel", INK),
-                "Gold": ("Trim_accessory_artisan_satchel", TRIM),
-            },
-            decimate=0.35,
-            transform_fn=lambda co: fit_backpack(co, sx=0.72, sy=0.72, sz=0.72, dx=0.12, dy=0.12, dz=1.18),
-            fb="Chest",
+
+    # Sculpt a cozy crossbody messenger satchel hanging cleanly at the right hip.
+    def build_satchel():
+        body_mat = get_material("Wardrobe_accessory_artisan_satchel", PRIMARY)
+        flap_mat = get_material("Trim_accessory_artisan_satchel", TRIM)
+        strap_mat = get_material("Ink_accessory_artisan_satchel", INK)
+        parts = []
+        # Satchel body & front flap at right hip.
+        _add_box(parts, (-0.215, -0.015, 0.945), (0.085, 0.210, 0.205), body_mat, rot=(0.0, math.radians(-6), 0.0))
+        _add_box(parts, (-0.252, -0.015, 0.985), (0.024, 0.214, 0.115), flap_mat, rot=(0.0, math.radians(-6), 0.0))
+        _add_box(parts, (-0.264, -0.015, 0.935), (0.016, 0.044, 0.028), strap_mat)
+        # Front crossbody strap rising from hip to left shoulder.
+        _add_box(
+            parts,
+            (-0.025, -0.142, 1.255),
+            (0.032, 0.016, 0.56),
+            strap_mat,
+            rot=(math.radians(-6), math.radians(-30), 0.0),
         )
+        # Back crossbody strap completing the loop.
+        _add_box(
+            parts,
+            (-0.025, 0.095, 1.255),
+            (0.032, 0.016, 0.56),
+            strap_mat,
+            rot=(math.radians(6), math.radians(-30), 0.0),
+        )
+        return parts
+
+    satchel_item = items_by_id["accessory_artisan_satchel"]
+    exported.append(
+        _make_primitive_mesh(
+            build_satchel,
+            satchel_item["meshName"],
+            rig,
+            "Chest",
+            default=bool(satchel_item.get("default", False)),
+            slot=satchel_item["slot"],
+            item_id="accessory_artisan_satchel",
+        )
+    )
 
     # Glasses positioned accurately on Quaternius face eyes (X: ±0.042, Y: -0.165, Z: 1.696).
     def build_glasses():

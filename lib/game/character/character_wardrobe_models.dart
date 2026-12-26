@@ -25,6 +25,18 @@ enum CharacterBodyType {
   female,
 }
 
+/// Optional facial hair overlay rendered on the 2D comic face.
+enum CharacterFacialHair {
+  /// Clean-shaven face.
+  none,
+
+  /// Light comic stubble along jaw and chin.
+  stubble,
+
+  /// Full outlined comic beard.
+  beard,
+}
+
 /// Independently replaceable character equipment layers.
 enum WardrobeSlot {
   /// Hair mesh.
@@ -96,6 +108,7 @@ class UnlockRequirement {
 class CharacterAppearanceProfile {
   const CharacterAppearanceProfile({
     this.bodyType = CharacterBodyType.male,
+    this.facialHair = CharacterFacialHair.none,
     this.selectedItemIds = const {},
     this.skinTone = 0xFFE0AE8A,
     this.hairColor = 0xFF493329,
@@ -108,6 +121,8 @@ class CharacterAppearanceProfile {
 
   /// Body silhouette variant.
   final CharacterBodyType bodyType;
+  /// Optional comic facial hair overlay style.
+  final CharacterFacialHair facialHair;
   /// Selected item ID per wardrobe slot.
   final Map<WardrobeSlot, String> selectedItemIds;
   /// Skin palette color in ARGB.
@@ -128,6 +143,7 @@ class CharacterAppearanceProfile {
   /// Returns a copy with selected fields replaced.
   CharacterAppearanceProfile copyWith({
     CharacterBodyType? bodyType,
+    CharacterFacialHair? facialHair,
     Map<WardrobeSlot, String>? selectedItemIds,
     int? skinTone,
     int? hairColor,
@@ -139,6 +155,7 @@ class CharacterAppearanceProfile {
     bool clearChestBadge = false,
   }) => CharacterAppearanceProfile(
     bodyType: bodyType ?? this.bodyType,
+    facialHair: facialHair ?? this.facialHair,
     selectedItemIds: Map.unmodifiable(selectedItemIds ?? this.selectedItemIds),
     skinTone: skinTone ?? this.skinTone,
     hairColor: hairColor ?? this.hairColor,
@@ -152,6 +169,7 @@ class CharacterAppearanceProfile {
   /// Serializes this appearance to JSON-compatible values.
   Map<String, Object?> toJson() => {
     'bodyType': bodyType.name,
+    'facialHair': facialHair.name,
     'selectedItemIds': {
       for (final entry in selectedItemIds.entries)
         entry.key.name: entry.value,
@@ -183,6 +201,10 @@ class CharacterAppearanceProfile {
       bodyType: CharacterBodyType.values.firstWhere(
         (e) => e.name == json['bodyType'],
         orElse: () => CharacterBodyType.male,
+      ),
+      facialHair: CharacterFacialHair.values.firstWhere(
+        (e) => e.name == json['facialHair'],
+        orElse: () => CharacterFacialHair.none,
       ),
       selectedItemIds: Map.unmodifiable(slots),
       skinTone: color('skinTone', 0xFFE0AE8A),
