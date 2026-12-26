@@ -21,3 +21,12 @@ All `.glb` files in this directory originate from the **Quaternius Ultimate Modu
 - `quaternius_male_adventurer.glb` (`modular_men/Adventurer.glb`)
 - `quaternius_female_casual.glb` (`modular_women/Casual.glb`)
 - `quaternius_female_suit.glb` (`modular_women/Suit.glb`)
+
+## Quaternius Universal Animation Library [Standard] (`CC0-1.0`)
+- **Author:** Quaternius (Tomás Laulhé) & Gonzalo Furnier
+- **Official pack page:** https://quaternius.com/packs/universalanimationlibrary.html (and https://quaternius.itch.io/universal-animation-library)
+- **License:** CC0 1.0 Universal (Public Domain Dedication) — https://creativecommons.org/publicdomain/zero/1.0/
+- **Mirror verified:** `J-Ponzo/gltf-universal-animation-library` (Standard FREE glTF distribution, 2025-06-10 CC0 release)
+- **Included files:**
+  - `ual/AnimationLibrary_Godot_Standard.gltf`
+  - `ual/AnimationLibrary_Godot_Standard.bin`

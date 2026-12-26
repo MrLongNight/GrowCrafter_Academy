@@ -417,30 +417,39 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
     ),
   ]);
 
+  static const _animationLabels = <String, String>{
+    'idle': 'Idle',
+    'walk': 'Gehen',
+    'run': 'Laufen',
+    'inspect': 'Untersuchen',
+    'wave': 'Winken',
+    'water_plant': 'Gießen',
+    'harvest': 'Ernten',
+    'celebrate': 'Jubeln',
+    'idle_talking': 'Reden',
+    'walk_formal': 'Schlendern',
+    'jog': 'Joggen',
+    'sit_idle': 'Sitzen',
+    'sit_talking': 'Sitz-Talk',
+    'crouch_idle': 'Hocken',
+    'crouch_walk': 'Schleichen',
+    'interact': 'Interagieren',
+    'pickup_table': 'Aufheben',
+    'fixing_kneeling': 'Knien',
+    'push': 'Schieben',
+    'dance': 'Tanzen',
+    'jump_loop': 'Springen',
+    'driving': 'Fahren',
+  };
+
   List<Widget> _animationChips() => [
-    for(final action in const [
-      'idle',
-      'walk',
-      'run',
-      'inspect',
-      'wave',
-      'water_plant',
-      'harvest',
-      'celebrate',
-    ])
+    for (final entry in _animationLabels.entries)
       ChoiceChip(
-        key:Key('wardrobe-animation-$action'),
-        label:Text(switch(action){
-          'idle'=>'Idle',
-          'walk'=>'Gehen',
-          'run'=>'Laufen',
-          'inspect'=>'Untersuchen',
-          'wave'=>'Winken',
-          'water_plant'=>'Gießen',
-          'harvest'=>'Ernten',
-          _=>'Jubeln',
-        }),
-        selected:_action==action,onSelected:(_)=>_playAction(action),
+        key: Key('wardrobe-animation-${entry.key}'),
+        // l10n-ignore: Wardrobe animation chip label pending ARB extraction
+        label: Text(entry.value),
+        selected: _action == entry.key,
+        onSelected: (_) => _playAction(entry.key),
       ),
   ];
 
@@ -486,8 +495,13 @@ class _CharacterDesignerScreenState extends ConsumerState<CharacterDesignerScree
                   ),
                 ),
               )),
-              if(compact) SingleChildScrollView(scrollDirection:Axis.horizontal,child:Row(spacing:4,children:_animationChips()))
-              else Wrap(spacing:4,alignment:WrapAlignment.center,children:_animationChips()),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(spacing: 4, children: _animationChips()),
+                ),
+              ),
               if(_previewOnly!=null) const Padding(padding:EdgeInsets.all(4),child:
                 // l10n-ignore: Wardrobe designer UI string pending ARB extraction
                 Text('Nur Vorschau – nicht gespeichert')),

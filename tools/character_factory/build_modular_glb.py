@@ -41,23 +41,84 @@ QUATERNIUS_TO_CANONICAL_BONE = {
 
 CANONICAL_BONE_DEFS = {
     "Root": ((0.0, -0.05, 0.0), (0.0, -0.05, 0.12), None),
-    "Hips": ((0.0, -0.05, 0.894), (0.0, -0.045, 1.05), "Root"),
+    "Hips": ((0.0, -0.060, 0.894), (0.0, -0.045, 1.05), "Root"),
     "Spine": ((0.0, -0.045, 1.05), (0.0, -0.041, 1.24), "Hips"),
     "Chest": ((0.0, -0.041, 1.24), (0.0, -0.043, 1.50), "Spine"),
     "Neck": ((0.0, -0.043, 1.50), (0.0, -0.043, 1.587), "Chest"),
     "Head": ((0.0, -0.043, 1.587), (0.0, -0.043, 1.86), "Neck"),
-    "LeftShoulder": ((0.090, -0.060, 1.410), (0.153, -0.060, 1.432), "Chest"),
-    "LeftArm": ((0.153, -0.060, 1.432), (0.220, -0.062, 1.260), "LeftShoulder"),
-    "LeftForearm": ((0.220, -0.062, 1.260), (0.285, -0.105, 1.020), "LeftArm"),
-    "RightShoulder": ((-0.090, -0.060, 1.410), (-0.153, -0.060, 1.432), "Chest"),
-    "RightArm": ((-0.153, -0.060, 1.432), (-0.220, -0.062, 1.260), "RightShoulder"),
-    "RightForearm": ((-0.220, -0.062, 1.260), (-0.285, -0.105, 1.020), "RightArm"),
+    # Native T-pose arm joints matching both Quaternius Modular packs and UAL.
+    "LeftShoulder": ((0.098, -0.064, 1.395), (0.153, -0.060, 1.432), "Chest"),
+    "LeftArm": ((0.153, -0.060, 1.432), (0.334, -0.056, 1.432), "LeftShoulder"),
+    "LeftForearm": ((0.334, -0.056, 1.432), (0.568, -0.086, 1.432), "LeftArm"),
+    "RightShoulder": ((-0.098, -0.064, 1.395), (-0.153, -0.060, 1.432), "Chest"),
+    "RightArm": ((-0.153, -0.060, 1.432), (-0.334, -0.056, 1.432), "RightShoulder"),
+    "RightForearm": ((-0.334, -0.056, 1.432), (-0.568, -0.086, 1.432), "RightArm"),
     "LeftLeg": ((0.121, -0.045, 0.964), (0.121, -0.087, 0.533), "Hips"),
     "LeftShin": ((0.121, -0.087, 0.533), (0.121, -0.062, 0.080), "LeftLeg"),
     "LeftFoot": ((0.121, -0.062, 0.080), (0.121, -0.220, 0.020), "LeftShin"),
     "RightLeg": ((-0.121, -0.045, 0.964), (-0.121, -0.087, 0.533), "Hips"),
     "RightShin": ((-0.121, -0.087, 0.533), (-0.121, -0.062, 0.080), "RightLeg"),
     "RightFoot": ((-0.121, -0.062, 0.080), (-0.121, -0.220, 0.020), "RightShin"),
+}
+
+UAL_GLTF_PATH = CC0_DIR / "ual" / "AnimationLibrary_Godot_Standard.gltf"
+
+# Parent-to-child retargeting order from Quaternius Universal Animation Library
+# (Rigify DEF-* skeleton) onto GrowCrafter_Humanoid_Rig.
+UAL_RETARGET_ORDER = (
+    ("DEF-hips", "Hips"),
+    ("DEF-spine.001", "Spine"),
+    ("DEF-spine.003", "Chest"),
+    ("DEF-neck", "Neck"),
+    ("DEF-head", "Head"),
+    ("DEF-shoulder.L", "LeftShoulder"),
+    ("DEF-upper_arm.L", "LeftArm"),
+    ("DEF-forearm.L", "LeftForearm"),
+    ("DEF-shoulder.R", "RightShoulder"),
+    ("DEF-upper_arm.R", "RightArm"),
+    ("DEF-forearm.R", "RightForearm"),
+    ("DEF-thigh.L", "LeftLeg"),
+    ("DEF-shin.L", "LeftShin"),
+    ("DEF-foot.L", "LeftFoot"),
+    ("DEF-thigh.R", "RightLeg"),
+    ("DEF-shin.R", "RightShin"),
+    ("DEF-foot.R", "RightFoot"),
+)
+
+# Maps each exported GrowCrafter clip ID to its source Quaternius UAL clip name.
+UAL_CLIP_MAP = {
+    # 8 core gameplay action aliases
+    "idle": "Idle_Loop",
+    "walk": "Walk_Loop",
+    "run": "Sprint_Loop",
+    "inspect": "Interact",
+    "wave": "Idle_Talking_Loop",
+    "water_plant": "PickUp_Table",
+    "harvest": "Fixing_Kneeling",
+    "celebrate": "Dance_Loop",
+    # Extended everyday / social / locomotion UAL clips
+    "idle_talking": "Idle_Talking_Loop",
+    "idle_torch": "Idle_Torch_Loop",
+    "walk_formal": "Walk_Formal_Loop",
+    "jog": "Jog_Fwd_Loop",
+    "crouch_idle": "Crouch_Idle_Loop",
+    "crouch_walk": "Crouch_Fwd_Loop",
+    "sit_enter": "Sitting_Enter",
+    "sit_idle": "Sitting_Idle_Loop",
+    "sit_talking": "Sitting_Talking_Loop",
+    "sit_exit": "Sitting_Exit",
+    "interact": "Interact",
+    "pickup_table": "PickUp_Table",
+    "fixing_kneeling": "Fixing_Kneeling",
+    "push": "Push_Loop",
+    "dance": "Dance_Loop",
+    "jump_start": "Jump_Start",
+    "jump_loop": "Jump_Loop",
+    "jump_land": "Jump_Land",
+    "roll": "Roll",
+    "driving": "Driving_Loop",
+    "swim_idle": "Swim_Idle_Loop",
+    "swim_fwd": "Swim_Fwd_Loop",
 }
 
 # Material role helpers: Quaternius materials get mapped to semantic material names
@@ -160,23 +221,24 @@ def _import_quaternius_parts(glb_file):
             l_arm_world = arm.matrix_world @ l_arm_bone.head_local
             rot_z = math.pi if (l_arm_world.x - head_world.x) < 0 else 0.0
 
-        # Lower T-pose arms down to a relaxed comic standing rest pose before baking.
-        bpy.ops.object.select_all(action="DESELECT")
-        arm.select_set(True)
-        bpy.context.view_layer.objects.active = arm
-        bpy.ops.object.mode_set(mode="POSE")
-        for bname, angles in (
-            ("UpperArm.L", (math.radians(-82), 0.0, math.radians(4))),
-            ("UpperArm.R", (math.radians(-82), 0.0, math.radians(-4))),
-            ("LowerArm.L", (math.radians(-8), 0.0, math.radians(-6))),
-            ("LowerArm.R", (math.radians(-8), 0.0, math.radians(6))),
-        ):
-            pb = arm.pose.bones.get(bname)
-            if pb:
-                pb.rotation_mode = "XYZ"
-                pb.rotation_euler = Euler(angles, "XYZ")
-        bpy.context.view_layer.update()
-        bpy.ops.object.mode_set(mode="OBJECT")
+        if not UAL_GLTF_PATH.is_file():
+            # Fallback only when UAL is absent: bake a relaxed standing pose.
+            bpy.ops.object.select_all(action="DESELECT")
+            arm.select_set(True)
+            bpy.context.view_layer.objects.active = arm
+            bpy.ops.object.mode_set(mode="POSE")
+            for bname, angles in (
+                ("UpperArm.L", (math.radians(-82), 0.0, math.radians(4))),
+                ("UpperArm.R", (math.radians(-82), 0.0, math.radians(-4))),
+                ("LowerArm.L", (math.radians(-8), 0.0, math.radians(-6))),
+                ("LowerArm.R", (math.radians(-8), 0.0, math.radians(6))),
+            ):
+                pb = arm.pose.bones.get(bname)
+                if pb:
+                    pb.rotation_mode = "XYZ"
+                    pb.rotation_euler = Euler(angles, "XYZ")
+            bpy.context.view_layer.update()
+            bpy.ops.object.mode_set(mode="OBJECT")
 
     rot_mat = Matrix.Rotation(rot_z, 4, "Z")
     result = {}
@@ -467,6 +529,175 @@ def _add_cyl(parts, loc, radius, depth, mat, rot=(0, 0, 0), verts=14):
     ob = bpy.context.object
     ob.data.materials.append(mat)
     parts.append(ob)
+
+
+def _find_ual_action(actions, target_name):
+    for action in actions:
+        if action.name == target_name:
+            return action
+    for action in actions:
+        tail = action.name.split("|")[-1]
+        if tail == target_name or tail.split(".")[0] == target_name:
+            return action
+    return None
+
+
+def retarget_ual_animations(rig, names):
+    """Retarget Quaternius CC0 Universal Animation Library clips onto rig."""
+    before_objs = set(bpy.context.scene.objects)
+    before_actions = set(bpy.data.actions)
+    bpy.ops.import_scene.gltf(filepath=str(UAL_GLTF_PATH))
+    imported_objs = [o for o in bpy.context.scene.objects if o not in before_objs]
+    imported_actions = [a for a in bpy.data.actions if a not in before_actions]
+    ual_arm = next((o for o in imported_objs if o.type == "ARMATURE"), None)
+    if ual_arm is None or not imported_actions:
+        raise RuntimeError(f"Failed to import armature/actions from {UAL_GLTF_PATH}")
+
+    # Align UAL facing to match GrowCrafter_Humanoid_Rig (-Y forward, +X left).
+    ual_rot_z = 0.0
+    head_bone = ual_arm.data.bones.get("DEF-head")
+    l_arm_bone = ual_arm.data.bones.get("DEF-upper_arm.L")
+    if head_bone and l_arm_bone:
+        head_w = ual_arm.matrix_world @ head_bone.head_local
+        l_arm_w = ual_arm.matrix_world @ l_arm_bone.head_local
+        if (l_arm_w.x - head_w.x) < 0:
+            ual_rot_z = math.pi
+    ual_rot_mat = Matrix.Rotation(ual_rot_z, 3, "Z")
+    ual_world_rot = ual_rot_mat @ ual_arm.matrix_world.to_3x3().normalized()
+
+    src_rest = {}
+    for src_name, _ in UAL_RETARGET_ORDER:
+        sb = ual_arm.data.bones.get(src_name)
+        if sb is not None:
+            src_rest[src_name] = (ual_world_rot @ sb.matrix_local.to_3x3()).normalized()
+
+    dst_rest = {}
+    for _, dst_name in UAL_RETARGET_ORDER:
+        db = rig.data.bones.get(dst_name)
+        if db is not None:
+            dst_rest[dst_name] = db.matrix_local.to_3x3().normalized()
+
+    hips_src_bone = ual_arm.data.bones.get("DEF-hips")
+    hips_src_rest_z = (
+        (ual_arm.matrix_world @ hips_src_bone.head_local).z
+        if hips_src_bone is not None
+        else 0.917
+    )
+
+    ual_arm.animation_data_create()
+    rig.animation_data_create()
+
+    bpy.ops.object.select_all(action="DESELECT")
+    rig.select_set(True)
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="POSE")
+    for pb in rig.pose.bones:
+        pb.rotation_mode = "QUATERNION"
+        pb.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+        pb.location = (0.0, 0.0, 0.0)
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+    retargeted_count = 0
+    for out_name in names:
+        ual_name = UAL_CLIP_MAP.get(out_name)
+        if not ual_name:
+            raise ValueError("No UAL clip mapping for animation: " + out_name)
+        src_action = _find_ual_action(imported_actions, ual_name)
+        if src_action is None:
+            available = sorted(a.name for a in imported_actions)
+            raise ValueError(
+                f"UAL clip '{ual_name}' for '{out_name}' not found. Available: {available[:12]}"
+            )
+
+        ual_arm.animation_data.action = src_action
+        f_start, f_end = src_action.frame_range
+        span = max(1.0, float(f_end - f_start))
+        # Sample up to 24 evenly spaced frames to keep curves smooth and GLB lean.
+        num_samples = max(6, min(24, int(round(span)) + 1))
+        sample_frames = [
+            f_start + span * (i / (num_samples - 1)) for i in range(num_samples)
+        ]
+
+        dst_action = bpy.data.actions.new(out_name)
+        rig.animation_data.action = dst_action
+        prev_quats = {}
+
+        for idx, src_f in enumerate(sample_frames):
+            base_f = int(math.floor(src_f))
+            bpy.context.scene.frame_set(base_f, subframe=src_f - base_f)
+            bpy.context.view_layer.update()
+            dst_frame = 1.0 + (src_f - f_start)
+            dst_world_rot = {}
+
+            for src_name, dst_name in UAL_RETARGET_ORDER:
+                src_pb = ual_arm.pose.bones.get(src_name)
+                dst_pb = rig.pose.bones.get(dst_name)
+                if (
+                    src_pb is None
+                    or dst_pb is None
+                    or src_name not in src_rest
+                    or dst_name not in dst_rest
+                ):
+                    continue
+                s_pose = (ual_world_rot @ src_pb.matrix.to_3x3()).normalized()
+                r_delta = s_pose @ src_rest[src_name].inverted()
+                t_target_world = (r_delta @ dst_rest[dst_name]).normalized()
+                dst_world_rot[dst_name] = t_target_world
+
+                parent_bone = rig.data.bones[dst_name].parent
+                if parent_bone is not None and parent_bone.name in dst_world_rot:
+                    p_pose_world = dst_world_rot[parent_bone.name]
+                    p_rest_world = dst_rest[parent_bone.name]
+                else:
+                    p_pose_world = Matrix.Identity(3)
+                    p_rest_world = Matrix.Identity(3)
+
+                rest_rel = p_rest_world.inverted() @ dst_rest[dst_name]
+                pose_local_rot = (p_pose_world @ rest_rel).inverted() @ t_target_world
+                q = pose_local_rot.to_quaternion().normalized()
+                prev = prev_quats.get(dst_name)
+                if prev is not None and q.dot(prev) < 0.0:
+                    q = -q
+                prev_quats[dst_name] = q.copy()
+                dst_pb.rotation_mode = "QUATERNION"
+                dst_pb.rotation_quaternion = q
+                dst_pb.keyframe_insert(
+                    data_path="rotation_quaternion",
+                    frame=dst_frame,
+                    group=dst_name,
+                )
+
+                if dst_name == "Hips":
+                    hips_pose_world = ual_arm.matrix_world @ src_pb.matrix.translation
+                    dz = hips_pose_world.z - hips_src_rest_z
+                    local_t = dst_rest["Hips"].inverted() @ Vector((0.0, 0.0, dz))
+                    dst_pb.location = local_t
+                    dst_pb.keyframe_insert(
+                        data_path="location",
+                        frame=dst_frame,
+                        group=dst_name,
+                    )
+
+        for fcurve in dst_action.fcurves:
+            for kp in fcurve.keyframe_points:
+                kp.interpolation = "LINEAR"
+        dst_action.use_fake_user = True
+        rig.animation_data.action = None
+        track = rig.animation_data.nla_tracks.new()
+        track.name = out_name
+        strip = track.strips.new(out_name, 1, dst_action)
+        strip.name = out_name
+        retargeted_count += 1
+
+    # Remove imported UAL staging armature, meshes, and source actions.
+    ual_arm.animation_data.action = None
+    for ob in imported_objs:
+        if ob.name in bpy.data.objects:
+            bpy.data.objects.remove(ob, do_unlink=True)
+    for act in imported_actions:
+        if act.name in bpy.data.actions:
+            bpy.data.actions.remove(act, do_unlink=True)
+    print(f"Retargeted {retargeted_count} animations from Quaternius CC0 UAL.")
 
 
 def make_animations(rig, names):
@@ -1116,7 +1347,10 @@ def main():
             if ob not in exported_set and ob.name in bpy.data.objects:
                 bpy.data.objects.remove(ob, do_unlink=True)
 
-    make_animations(rig, spec["animations"])
+    if UAL_GLTF_PATH.is_file():
+        retarget_ual_animations(rig, spec["animations"])
+    else:
+        make_animations(rig, spec["animations"])
 
     bpy.ops.object.select_all(action="DESELECT")
     rig.select_set(True)
