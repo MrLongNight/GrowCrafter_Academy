@@ -153,6 +153,9 @@ Future<void> _waitForFinder(
 }) async {
   for (var attempt = 0; attempt < maxAttempts; attempt++) {
     await tester.pump(const Duration(milliseconds: 50));
+    if (stopwatch.elapsed >= timeout) {
+      break;
+    }
     if (finder.evaluate().isNotEmpty) {
       await tester.pump(const Duration(milliseconds: 200));
       final loadingIndicators = find.byType(CircularProgressIndicator);
