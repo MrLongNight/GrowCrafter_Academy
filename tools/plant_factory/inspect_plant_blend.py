@@ -129,6 +129,18 @@ def build_report(source):
             "frame_end": float(action.frame_range[1]),
             "fcurves": len(action.fcurves),
             "keyframe_points": sum(len(fc.keyframe_points) for fc in action.fcurves),
+            "sampled_points": sum(len(fc.sampled_points) for fc in action.fcurves),
+            "fcurve_modifiers": [
+                {
+                    "curve": fc.data_path,
+                    "type": modifier.type,
+                    "name": modifier.name,
+                }
+                for fc in action.fcurves for modifier in fc.modifiers
+            ],
+            "fcurve_data_paths": sorted({
+                fc.data_path for fc in action.fcurves
+            }),
             "has_nla_tracks": any(
                 obj.animation_data and len(obj.animation_data.nla_tracks)
                 for obj in bpy.data.objects
@@ -175,6 +187,34 @@ def build_report(source):
         "images": images,
         "armatures": armatures,
         "actions": actions,
+        "animated_objects": [
+            {
+                "name": obj.name,
+                "active_action": (
+                    obj.animation_data.action.name
+                    if obj.animation_data and obj.animation_data.action else None
+                ),
+                "driver_count": (
+                    len(obj.animation_data.drivers) if obj.animation_data else 0
+                ),
+                "nla_tracks": [
+                    {
+                        "name": track.name,
+                        "strips": [
+                            {
+                                "name": strip.name,
+                                "frame_start": float(strip.frame_start),
+                                "frame_end": float(strip.frame_end),
+                                "action": strip.action.name if strip.action else None,
+                            }
+                            for strip in track.strips
+                        ],
+                    }
+                    for track in obj.animation_data.nla_tracks
+                ] if obj.animation_data else [],
+            }
+            for obj in bpy.data.objects if obj.animation_data
+        ],
         "shape_key_objects": [
             obj["name"] for obj in meshes if obj["shape_keys"]
         ],
