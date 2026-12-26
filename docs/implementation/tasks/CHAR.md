@@ -1,10 +1,11 @@
 # Lane `CHAR` — 3D-Charakter & Steuerung
 
-## `CHAR-02` · `P1` · `READY_FOR_QM` — 30 neue Quaternius-UAL-Animationen an Spielaktionen anbinden
-- **Commits:** `2ee0ffc5`, `2fffc989`, `da870da0` *(CI `51881751650` läuft noch)*
-- **Scope:** `lib/game/character/**`, `lib/game/walker_character.dart`, `test/game/modular_3d_character_phase_a_test.dart`.
+> **Chat-Ausgabe:** Im Chat nur kurz (Task-ID, Commit-Hash, 1–2 Zeilen Ergebnis). Alle Details/Probleme hier in die Datei schreiben.
 
-## `CHAR-03` · `P1` · `READY_FOR_QM` — Kleiderschrank- & Touch-Steuerungs-Feinschliff
-- **Commits:** Wird mit der Implementierung ergänzt.
-- **Scope:** `lib/ui/character/character_designer_screen.dart`, `lib/game/walker_character.dart`, `test/game/**`, `test/ui/character_designer_screen_test.dart`.
-- **Ergebnis:** Kategorien bleiben vollständig lesbar; Zielindikator erscheint nur bei Tap-/Hotspot-Wegpunkten und ist besser erkennbar. Alle drei Steuerungsmodi sind durch Widget-Tests abgedeckt.
+## `CHAR-04` · `P1` · `OPEN` — 3D-Comic-Stil (`3c47bf2f`) visuell gegen Goldens prüfen
+- **Scope:** `lib/game/character/modular_3d_character_sprite.dart`, `tools/character_factory/build_modular_glb.py`, `test/game/**`.
+- **Aufgabe:** Nach dem Umstieg auf den warmen Western-Comic-Stil (`3c47bf2f` / `074eee65`) Gesichts-Silhouette, Outlines, Kleidungskanten und Bodenanker auf den neuesten Stage-A-Screenshots prüfen; Ausreißer gezielt korrigieren.
+
+## `CHAR-05` · `P2` · `OPEN` — Emote-/Idle-Varianz in Szenen einbinden
+- **Scope:** `lib/game/walker_character.dart`, `lib/game/character/**`, `test/game/**`.
+- **Aufgabe:** Vorhandene retargetete UAL-Clips dezent für ruhige Idle-Variationen / Ankunftsgesten nach Interaktionen nutzen, ohne die Steuerung zu stören.

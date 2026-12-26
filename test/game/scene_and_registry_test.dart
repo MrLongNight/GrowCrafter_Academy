@@ -169,23 +169,11 @@ void main() {
         );
 
         final door = layout.slotById('cellar_airlock_door')!;
-        expect(
-          door.maxSpriteWidthFor('cell:airlock_door_states:r0_c0'),
-          550,
-        );
-        expect(
-          door.maxSpriteHeightFor('cell:airlock_door_states:r0_c0'),
-          720,
-        );
+        expect(door.maxSpriteWidthFor('cell:airlock_door_states:r0_c0'), 550);
+        expect(door.maxSpriteHeightFor('cell:airlock_door_states:r0_c0'), 720);
         final hygiene = layout.slotById('wall_lab_coat_rack')!;
-        expect(
-          hygiene.maxSpriteWidthFor('cell:hygiene_station_m:r0_c0'),
-          416,
-        );
-        expect(
-          hygiene.maxSpriteHeightFor('cell:hygiene_station_m:r0_c0'),
-          320,
-        );
+        expect(hygiene.maxSpriteWidthFor('cell:hygiene_station_m:r0_c0'), 416);
+        expect(hygiene.maxSpriteHeightFor('cell:hygiene_station_m:r0_c0'), 320);
         final cat = layout.slotById('cat_airlock_threshold')!;
         expect(cat.maxSpriteWidthFor('clip:cat_peek_airlock'), 260);
         expect(cat.maxSpriteHeightFor('clip:cat_peek_airlock'), 180);
@@ -193,10 +181,7 @@ void main() {
         expect(tools.maxSpriteWidthFor('cell:cloning_tools_xs:r0_c0'), 120);
         expect(tools.maxSpriteHeightFor('cell:cloning_tools_xs:r0_c0'), 90);
         final mother = layout.slotById('mother_slot_01')!;
-        expect(
-          mother.maxSpriteWidthFor('cell:mother_plants_set_a:r0_c0'),
-          550,
-        );
+        expect(mother.maxSpriteWidthFor('cell:mother_plants_set_a:r0_c0'), 550);
         expect(
           mother.maxSpriteHeightFor('cell:mother_plants_set_a:r0_c0'),
           720,

@@ -163,10 +163,7 @@ void main() {
     tester,
   ) async {
     final registry = await AssetRegistry.loadFromBundle();
-    expect(
-      registry.pendingEntriesForScene('S10_entsorgung'),
-      hasLength(133),
-    );
+    expect(registry.pendingEntriesForScene('S10_entsorgung'), hasLength(133));
 
     await tester.pumpWidget(
       MaterialApp(

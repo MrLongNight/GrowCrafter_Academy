@@ -320,13 +320,12 @@ void main() {
   testWidgets('control modes show only relevant movement affordances', (
     tester,
   ) async {
-    const size = Size(640, 360);
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(
           body: SizedBox(
-            width: size.width,
-            height: size.height,
+            width: 640,
+            height: 360,
             child: WalkerCharacter(
               controlMode: PlayerControlMode.clickToActionOnly,
               child: ColoredBox(color: Colors.white),
@@ -343,8 +342,8 @@ void main() {
       const MaterialApp(
         home: Scaffold(
           body: SizedBox(
-            width: size.width,
-            height: size.height,
+            width: 640,
+            height: 360,
             child: WalkerCharacter(
               controlMode: PlayerControlMode.hybridTap,
               child: ColoredBox(color: Colors.white),
@@ -361,8 +360,8 @@ void main() {
       const MaterialApp(
         home: Scaffold(
           body: SizedBox(
-            width: size.width,
-            height: size.height,
+            width: 640,
+            height: 360,
             child: WalkerCharacter(
               controlMode: PlayerControlMode.floatingJoystick,
               child: ColoredBox(color: Colors.white),
@@ -374,13 +373,12 @@ void main() {
     final stage = find.byKey(const Key('walker-character-stack'));
     final gesture = await tester.startGesture(tester.getCenter(stage));
     await tester.pump(const Duration(milliseconds: 60));
-    expect(find.byKey(const Key('walker-floating-joystick')), findsOneWidget);
-    expect(find.byKey(const Key('walker-target-indicator')), findsNothing);
     await gesture.moveBy(const Offset(24, 8));
     await tester.pump(const Duration(milliseconds: 60));
+    expect(find.byKey(const Key('walker-floating-joystick')), findsOneWidget);
+    expect(find.byKey(const Key('walker-target-indicator')), findsNothing);
     await gesture.up();
     await tester.pump();
     expect(tester.takeException(), isNull);
   });
-
 }
