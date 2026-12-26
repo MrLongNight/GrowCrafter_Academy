@@ -1,10 +1,6 @@
 name: "CHAR · Inspect CC0 hemp plant blend"
 
 on:
-  push:
-    paths:
-      - "tools/plant_factory/inspect_plant_blend.py"
-      - ".github/workflows/char-06-inspect-hemp-plant.yml"
   workflow_dispatch:
     inputs:
       drive_file_id:
