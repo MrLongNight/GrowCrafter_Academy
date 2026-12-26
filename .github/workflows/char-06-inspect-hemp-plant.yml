@@ -40,7 +40,7 @@ jobs:
           set -euo pipefail
           python -m pip install --disable-pip-version-check gdown
           mkdir -p /tmp/plant-source inspection-output
-          gdown --id "$DRIVE_FILE_ID" \
+          gdown "$DRIVE_FILE_ID" \
             --output /tmp/plant-source/source.zip
           unzip -l /tmp/plant-source/source.zip
           unzip -q /tmp/plant-source/source.zip \
