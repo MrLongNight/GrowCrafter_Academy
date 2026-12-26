@@ -15,6 +15,9 @@ def arguments():
     parser = argparse.ArgumentParser()
     parser.add_argument("--blend", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--hero-object", default="")
+    parser.add_argument("--texture-max-edge", type=int, default=1024)
+    parser.add_argument("--decimate-ratio", type=float, default=1.0)
     return parser.parse_args(argv)
 
 
@@ -106,6 +109,11 @@ def build_report(source):
             "frame_start": float(action.frame_range[0]),
             "frame_end": float(action.frame_range[1]),
             "fcurves": len(action.fcurves),
+            "keyframe_points": sum(len(fc.keyframe_points) for fc in action.fcurves),
+            "has_nla_tracks": any(
+                obj.animation_data and len(obj.animation_data.nla_tracks)
+                for obj in bpy.data.objects
+            ),
         }
         for action in bpy.data.actions
     ]
@@ -229,13 +237,25 @@ def make_gltf_material_compatible(material):
     }
 
 
-def export_probe(output_path):
+def export_probe(output_path, hero_object="", texture_max_edge=1024, decimate_ratio=1.0):
     scene = bpy.context.scene
     originals = list(scene.objects)
     pairs, mesh_copies, material_copies = [], [], []
     decimate_ratios = {}
     excluded_objects = []
+    hero = bpy.data.objects.get(hero_object) if hero_object else None
+    if hero_object and (hero is None or hero.type != "MESH"):
+        raise RuntimeError("Hero mesh not found: " + hero_object)
+    allowed = set(originals) if hero is None else {hero}
+    if hero is not None:
+        for modifier in hero.modifiers:
+            if modifier.type == "ARMATURE" and modifier.object:
+                allowed.add(modifier.object)
+        if hero.parent:
+            allowed.add(hero.parent)
     for original in originals:
+        if original not in allowed:
+            continue
         if original.type not in {"MESH", "ARMATURE", "EMPTY"}:
             continue
         if original.type == "MESH" and original.name.lower() == "terrain":
@@ -259,23 +279,24 @@ def export_probe(output_path):
             new.parent = mapping[old.parent]
         new.matrix_world = old.matrix_world.copy()
     for duplicate in mesh_copies:
-        decimate_ratios[duplicate.name] = 0.25
-        modifier = duplicate.modifiers.new(
-            name="Probe_Decimate", type="DECIMATE"
-        )
-        modifier.ratio = ratio
-        bpy.context.view_layer.objects.active = duplicate
-        duplicate.select_set(True)
-        try:
-            bpy.ops.object.modifier_apply(modifier=modifier.name)
-        except RuntimeError:
-            duplicate.modifiers.remove(modifier)
-        duplicate.select_set(False)
+        decimate_ratios[duplicate.name] = decimate_ratio
+        if decimate_ratio < 0.999:
+            modifier = duplicate.modifiers.new(
+                name="Probe_Decimate", type="DECIMATE"
+            )
+            modifier.ratio = decimate_ratio
+            bpy.context.view_layer.objects.active = duplicate
+            duplicate.select_set(True)
+            try:
+                bpy.ops.object.modifier_apply(modifier=modifier.name)
+            except RuntimeError:
+                duplicate.modifiers.remove(modifier)
+            duplicate.select_set(False)
     for image in bpy.data.images:
         width, height = image.size
         longest = max(width, height)
-        if image.source == "FILE" and longest > 512:
-            scale = 512 / longest
+        if image.source == "FILE" and longest > texture_max_edge:
+            scale = texture_max_edge / longest
             image.scale(
                 max(1, int(width * scale)),
                 max(1, int(height * scale)),
@@ -319,8 +340,18 @@ def main():
     report = build_report(source)
     glb = output / "plant_probe.glb"
     report["probe_decimate_ratios"], report["probe_excluded_objects"] = (
-        export_probe(glb)
+        export_probe(
+            glb,
+            hero_object=args.hero_object,
+            texture_max_edge=args.texture_max_edge,
+            decimate_ratio=args.decimate_ratio,
+        )
     )
+    report["probe_settings"] = {
+        "hero_object": args.hero_object or "all exportable objects",
+        "texture_max_edge": args.texture_max_edge,
+        "decimate_ratio": args.decimate_ratio,
+    }
     size = glb.stat().st_size
     report["probe_glb"] = {
         "file": glb.name,
@@ -330,10 +361,10 @@ def main():
         "within_target": 150 * 1024 <= size <= 600 * 1024,
     }
     report["probe_notes"] = [
-        "Copied plant meshes use a 0.25 Decimate ratio.",
-        "The environment Terrain mesh is excluded from the plant-focused GLB; "
-        "it remains fully represented in the source inspection report.",
-        "File textures are resized in-memory to a 512px maximum edge.",
+        "Probe export settings: " + json.dumps(report["probe_settings"]),
+        "Only the requested hero mesh and its armature/parent dependencies "
+        "are exported when --hero-object is supplied.",
+        "File textures are resized in-memory to the requested maximum edge.",
         "Legacy diffuse/mix materials are converted on copied materials "
         "to glTF Principled BSDF nodes; packed color and normal images "
         "are connected explicitly.",
