@@ -43,5 +43,6 @@
 - **Dependency:** `flutter_scene: ^0.25.0` ergänzt. Der Resolver muss Version 0.25.1 wählen: 0.25.0 verlangt Flutter 3.50, 0.25.1 unterstützt Flutter 3.47.6+ und passt damit zur bestehenden Toolchain.
 - **Android:** `io.flutter.embedding.android.EnableFlutterGPU=true` als `<meta-data>` unter `<application>` ergänzt; Impeller bleibt der native Renderer.
 - **Gameplay:** Keine Dateien unter `lib/ui/**` oder `lib/game/**` verändert.
-- **Verifikation/Restarbeit:** `pubspec.lock` muss mit Flutter 3.47.6+ neu aufgelöst und committed werden; danach Android-APK-Build sowie `[ci:screenshots=s04_grow_room]` prüfen. Bis dahin bleibt der Task `IN_PROGRESS`.
+- **Lockfile:** Auf `flutter_scene` 0.25.1 aufgelöst; die neuen Laufzeit-/Build-Hook-Abhängigkeiten sind im Lockfile ergänzt. Flutter-Mindestversion im Lockfile auf 3.47.6 angehoben.
+- **Verifikation:** Android-APK-Build und `[ci:screenshots=s04_grow_room]` nach Commit prüfen; bis zur Prüfung bleibt der Task `IN_PROGRESS`.
 
