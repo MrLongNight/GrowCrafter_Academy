@@ -1,0 +1,83 @@
+name: "CHAR · Inspect CC0 hemp plant blend"
+
+on:
+  workflow_dispatch:
+    inputs:
+      drive_file_id:
+        description: "Google Drive file ID for the source ZIP"
+        required: true
+        default: "1kvoVZsbrScWqA7Tl3ecvf2hOjRSf89xw"
+        type: string
+      blend_path:
+        description: "Blend file path inside the ZIP"
+        required: true
+        default: "hemp_bs.blend"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: char-06-plant-inspection
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout inspection tools
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download source archive from Google Drive
+        shell: bash
+        env:
+          DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
+          BLEND_PATH: ${{ inputs.blend_path }}
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check gdown
+          mkdir -p /tmp/plant-source inspection-output
+          gdown --id "$DRIVE_FILE_ID" \
+            --output /tmp/plant-source/source.zip
+          unzip -l /tmp/plant-source/source.zip
+          unzip -q /tmp/plant-source/source.zip \
+            -d /tmp/plant-source/unpacked
+          BLEND_NAME="$(basename "$BLEND_PATH")"
+          SOURCE_FILE="$(find /tmp/plant-source/unpacked \
+            -type f -name "$BLEND_NAME" -print -quit)"
+          test -n "$SOURCE_FILE"
+          cp "$SOURCE_FILE" /tmp/plant-source/source.blend
+          echo "Source bytes: $(stat -c '%s' /tmp/plant-source/source.blend)"
+
+      - name: Install Blender 4.2.21
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 \
+            https://mirror.blender.org/release/Blender4.2/blender-4.2.21-linux-x64.tar.xz \
+            -o /tmp/blender.tar.xz
+          mkdir -p /opt/blender
+          tar -xJf /tmp/blender.tar.xz --strip-components=1 \
+            -C /opt/blender
+          /opt/blender/blender --background --version
+
+      - name: Inspect source and export simplified GLB probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          /opt/blender/blender --background \
+            --python-exit-code 1 \
+            --python tools/plant_factory/inspect_plant_blend.py \
+            -- --blend /tmp/plant-source/source.blend \
+            --output inspection-output
+
+      - name: Upload inspection report and GLB probe
+        uses: actions/upload-artifact@v4
+        with:
+          name: char-06-hemp-plant-inspection
+          path: inspection-output/
+          if-no-files-found: error
+          retention-days: 30
