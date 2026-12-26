@@ -9,6 +9,7 @@ import numpy as np
 from scipy import ndimage
 from typing import Any
 from asset_selection import resolve_asset_selection
+from s01_pipeline_gates import trim_white_frame_from_magenta_sheet
 from two_pass_keyer import (
     _border_connected,
     _connected_to_seeds,
@@ -690,6 +691,12 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
     name,mode,size=info["name"],info["mode"],info["size"]
     warning_sink=warning_sink if warning_sink is not None else []
     raw=Image.open(source).convert("RGBA")
+    if mode in {"grid", "loop", "trans", "fulltrans"}:
+        raw, trimmed_white_frame = trim_white_frame_from_magenta_sheet(raw)
+        if trimmed_white_frame:
+            warning_sink.append(
+                "Automatically removed a narrow white export frame around the magenta sheet before keying."
+            )
     integration=integration_override if integration_override is not None else (_scene_integration_metadata(source,root) if root is not None else None)
     resolved=integration.get("integration_resolved",{}) if isinstance(integration,dict) else {}
     if not isinstance(resolved,dict):

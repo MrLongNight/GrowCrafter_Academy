@@ -12,6 +12,7 @@ from typing import Any
 
 from scene_spec import compile_scene_spec
 from scene_registry import validate_scene_id
+from s01_pipeline_gates import validate_l3_references, validate_manifest_counts
 
 
 def _safe_scene(value: Any) -> str:
@@ -359,6 +360,9 @@ def import_scene_documents(
                 raise ValueError(f"Scene {scene}: manifest must contain a non-empty assets array")
             if any(not isinstance(item, dict) for item in entries):
                 raise ValueError(f"Scene {scene}: every assets entry must be an object")
+
+            validate_manifest_counts(data, entries)
+            validate_l3_references(data, entries)
 
             targets = [_target(item, scene) for item in entries]
             target_keys = [PurePosixPath(target).with_suffix("").as_posix().casefold() for target in targets]
