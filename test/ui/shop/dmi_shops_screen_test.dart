@@ -21,7 +21,9 @@ void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await rootBundle.loadString('game_assets/runtime/manifest.json');
-    await rootBundle.loadString('game_assets/scenes/S10_entsorgung/S10_processed_index.json');
+    await rootBundle.loadString(
+      'game_assets/scenes/S10_entsorgung/S10_processed_index.json',
+    );
     await rootBundle.loadString(
       'game_assets/runtime/data/growshop_catalog.json',
     );
@@ -379,12 +381,15 @@ void main() {
     final walker = tester.widget<WalkerCharacter>(
       find.byKey(const Key('seedshop-walker')),
     );
-    expect(walker.walkablePolygon, const <Offset>[
-      Offset(0.08, 0.68),
-      Offset(0.92, 0.68),
-      Offset(0.98, 0.78),
-      Offset(0.02, 0.78),
-    ]);
+    expect(
+      walker.walkablePolygon,
+      const <Offset>[
+        Offset(0.08, 0.68),
+        Offset(0.92, 0.68),
+        Offset(0.98, 0.78),
+        Offset(0.02, 0.78),
+      ],
+    );
     expect(walker.initialPosition, const Offset(0.50, 0.76));
     expect(walker.foregroundBuilder, isNotNull);
 
