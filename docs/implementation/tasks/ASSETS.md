@@ -16,3 +16,8 @@
 - **Aufruf:** `python tool/assets/audit_manifest_filenames.py --asset-dir <ORDNER> [--manifest <PFAD>]`; ohne `--manifest` wird `<ORDNER>/manifest.json` verwendet. Exit-Code 1 signalisiert Abweichungen, 2 einen ungültigen Aufruf/ein ungültiges Manifest. Es werden keine Assets verändert.
 - **Tests:** 6 Unit-Tests für exakten Match, Zeitstempel-Dateinamen, Soll-/Ist-Abweichungen, Regex-Grenzen, fehlende Manifest-Dateinamen und ungültige Manifest-Struktur lokal erfolgreich ausgeführt; `py_compile` erfolgreich. Die Testdatei wurde in die explizite DEV-Asset-Tooling-Testliste aufgenommen.
 - **Hinweis zur Datenlage:** Im aktuellen Repository gibt es noch keinen Ordner `seedshop_products` und unter `game_assets/scenes/S07_balkon` liegt derzeit nur die Verzeichnisstruktur mit `.gitkeep`; daher wurden keine echten Uploads gegen reale Manifeste ausgewertet. Das Prüfskript ist für beide Ordner nutzbar, sobald Manifest und Uploads vorhanden sind.
+
+
+## Lane-Queue · `EMPTY`
+- **Stand:** 2026-12-26. Nach frischem Abruf von `main` enthält diese Datei ausschließlich ASSETS-02 und ASSETS-03; beide stehen auf `READY_FOR_QM`. Es gibt keine `REWORK`-, `IN_PROGRESS`- oder `OPEN`-Aufgabe, die gemäß Lane-Priorität übernommen werden kann.
+- **Nächster Schritt:** Erst eine neue Aufgabe mit Status `OPEN` in dieser Datei eintragen; bis dahin keine Task-Auswahl oder Implementierung erfinden.
