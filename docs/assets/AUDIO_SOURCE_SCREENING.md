@@ -364,3 +364,11 @@ nicht den neuen `workflow_dispatch`-Pfad. Erst ein erfolgreicher manueller
 Lauf erzeugt QA-OGGs und Hörproben. Danach bleiben akustische Auswahl,
 Matrix-Freigabe und Runtime-Promotion getrennte Entscheidungen.
 
+
+### 10.2 Quellenpfade technisch gegengeprüft (26.12.2026)
+
+Die 12 Einträge aus `audio-candidate-review-map.json` wurden erneut gegen den aktuellen Git-Baum des Kandidatenarchivs geprüft: **12/12 Quelldateien vorhanden**, keine fehlenden Pfade. Zusätzlich sind **12/12 Sound-IDs** in `AUDIO_NEEDS_MATRIX.md` auffindbar. Die Auswahl umfasst weiterhin 11 Szene/Kategorie-Gruppen.
+
+Diese Prüfung bestätigt ausschließlich Dateiexistenz und Matrix-Referenzierbarkeit. Sie bestätigt weder den akustischen Inhalt noch die Eignung für den jeweiligen Trigger. Es wurden keine WAV-Dateien abgespielt, keine QA-OGGs erzeugt und keine Hörproben gebaut.
+
+Der vorhandene grüne Run `51905533810` ist weiterhin ein `push`-Run (nicht `workflow_dispatch`). Über die hier verfügbare GitHub-Verbindung steht keine Workflow-Dispatch-Aktion zur Verfügung; deshalb wurde kein manueller Lauf behauptet oder ausgelöst. Nächster Schritt bleibt der tatsächliche Dispatch der vollständigen Review-Auswahl, danach die getrennte fachliche Auswahl und Matrixpflege.
