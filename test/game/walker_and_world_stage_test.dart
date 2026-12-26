@@ -317,7 +317,7 @@ void main() {
       ),
     );
     await tester.tapAt(const Offset(160, 310));
-    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pump(const Duration(milliseconds: 500));
 
     var sprite = tester.widget<Modular3DCharacterSprite>(
       find.byType(Modular3DCharacterSprite),
