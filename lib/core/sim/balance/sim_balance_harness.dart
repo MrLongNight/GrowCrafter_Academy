@@ -104,7 +104,13 @@ abstract final class SimBalanceHarness {
   }
 }
 
-({bool completed, bool died, int durationSeconds, double health, int optimalSeconds})
+({
+  bool completed,
+  bool died,
+  int durationSeconds,
+  double health,
+  int optimalSeconds,
+})
 _simulate({
   required StrainDef strain,
   required int seed,
