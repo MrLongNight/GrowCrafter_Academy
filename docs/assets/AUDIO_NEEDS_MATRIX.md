@@ -41,7 +41,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s01.shop.transaction` | ui | S01 · Produkt kaufen/Inventar-Produkt ausrüsten | P0-MVP | QA vorhanden | ui.confirm_oneshot_QA.ogg / ui.error_oneshot_QA.ogg; generisches Feedback laut Service. |
 | `s02.ambience.cleanroom` | ambience | S02 · Seedshop/Reinraum: Raumton, Lüftung, Hygiene-Schleuse | P0-MVP | fehlt | Leiser Reinraum-/HVAC-Bed; Vorraum/Tresen als akustische Perspektive. |
 | `s02.airlock.door` | sfx | S02 · Schleusentür öffnet/schließt und dichtet ab | P0-MVP | CC0-Rohkandidat vorhanden | props-doorbell.wav nur prüfen, voraussichtlich Mechanik-Eigenproduktion; 4 Türzustände = ein Ereignis. |
-| `s02.airlock.lock` | ui | S02 · Schleuse verriegelt/freigegeben | P1-Polish | fehlt | Kurzer Beep nur bei tatsächlichem Lock-State, kein Loop. |
+| `s02.airlock.lock` | ui | S02 · Schleuse verriegelt/freigegeben | P1-Polish | CC0-Rohkandidat vorhanden | `mechanical-lock-light.wav` / `mechanical-lock-heavy.wav` als Mechanik-Kandidaten; Beep nur bei tatsächlichem Lock-State, kein Loop. |
 | `s02.fan.loop` | loop | S02 · Clip-Fan / Pflanzenwind-Frames | P0-MVP | fehlt | Ventilator-/Luftstrom-Loop, shared mit anderen Lüftern; Windbewegung allein nicht mehrfach zählen. |
 | `s02.humidifier.loop` | loop | S02 · Luftbefeuchter in cellar_micro_loops | P0-MVP | fehlt | Geräte-Hum bei aktivem Betrieb. |
 | `s02.aerocloner.loop` | loop | S02 · Aero-Kloner blubbert in cellar_micro_loops | P0-MVP | fehlt | Wasser-/Luftblasenloop; gegen DWC klanglich variieren, nicht stumm auslassen. |
@@ -58,7 +58,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s03.plant.rustle` | loop | S03 · Pflanze bewegt sich | P2-Nice | fehlt | Leises Blätterrascheln; Kerzenflackern stumm. |
 | `s03.traffic.window` | ambience | S03 · Auto/Passant hinter Fenster | P0-MVP | fehlt | Entferntes, stark gedämpftes Stadtbett; nicht Einzelpass-by voll laut. |
 | `s03.phone.notification` | ui | S03 · Handy-/Tablet-Ping | P0-MVP | CC0-Rohkandidat vorhanden | digital-blip-clear.wav als Rohkandidat; QA fehlt. |
-| `s03.phone.vibration` | sfx | S03 · Handy/Tablet vibriert sichtbar (battery_phone_notif) | P1-Polish | fehlt | Kurzes mechanisch-elektrisches Vibrationssummen getrennt vom Notification-Ping; nur bei tatsächlichem Vibrations-Event. |
+| `s03.phone.vibration` | sfx | S03 · Handy/Tablet vibriert sichtbar (battery_phone_notif) | P1-Polish | CC0-Rohkandidat vorhanden | `phone-vibrate-hand.wav` / `phone-vibrate-table.wav`; mechanisch-elektrisches Vibrationssummen getrennt vom Notification-Ping; nur bei tatsächlichem Vibrations-Event. |
 | `s03.humidifier.loop` | loop | S03 · Luftbefeuchter läuft | P0-MVP | fehlt | Geräte-Hum während Betrieb. |
 | `s03.zombie.sting` | sfx | S03 · Nacht-Zombie am Fenster: Jumpscare-Trigger | P1-Polish | fehlt | Einmaliger Schrecklaut/Sting, nicht an Idle-Animation koppeln. |
 | `s03.tv.boot` | sfx | S03 · TV startet | P1-Polish | fehlt | Kurzer TV-Startton/Jingle. |
@@ -67,7 +67,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s03.fireplace.loop` | loop | S03 · TV-Kaminprogramm / sichtbarer Kamin | P1-Polish | fehlt | Knistern nur wenn Kamininhalt aktiv; nicht gleichzeitig mit anderem TV-Mix doppeln. |
 | `s03.tv.jumpscare` | sfx | S03 · TV-Ring/Geistermädchen-Jumpscare | P1-Polish | fehlt | Eigenständiger Sting nur falls Timing/Charakter vom Zombie-Trigger verschieden. |
 | `s03.phone.open` | ui | S03 · GrowLink-Handy öffnen / Benachrichtigung | P0-MVP | QA vorhanden | ui.confirm für Öffnen; Ping als separater Notification-Cue. |
-| `s03.journal.open` | ui | S03 · Journal/Notebook öffnen, Papier umblättern | P0-MVP | CC0-Rohkandidat vorhanden | paper_flip aus Interaktionsmatrix; foley-paper-slide/touch Rohkandidaten prüfen. |
+| `s03.journal.open` | ui | S03 · Journal/Notebook öffnen, Papier umblättern | P0-MVP | CC0-Rohkandidat vorhanden | `book-page-flip.wav`, `props-page-turn.wav`, `foley-paper-slide.wav` / `foley-paper-touch.wav`; Paper-Flip getrennt prüfen. |
 | `s03.world.doors` | sfx | S03 · Schlafzimmertür/Wohnungsausgang | P1-Polish | fehlt | Nur Tür-Foley wenn sichtbare Türanimation tatsächlich abgespielt wird; reine Navigation stumm. |
 | `s04.ambience.bedroom` | ambience | S04 · Schlafzimmer Tag/Abend/Nacht, Fensterhof | P0-MVP | fehlt | Ruhiger Innenraum, zeitliche Varianten; Vorhangbewegung nicht als eigener Dauerton. |
 | `s04.ambience.tent` | ambience | S04 · Growzelt-Innenraum Grundbett | P0-MVP | fehlt | Leises geschlossenes Zelt-/Raumtonbett; nach Innen-/Außenansicht mischen. |
@@ -78,7 +78,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s04.zipper.close` | sfx | S04 · Growzelt schließen | P0-MVP | QA vorhanden | tent_zipper_close_short/long_oneshot_QA.ogg; zwei Längen. |
 | `s04.tent.fan.loop` | loop | S04 · Umluft-Luftstrom im Zelt | P0-MVP | fehlt | Ventilator-/Luftstromloop, getrennt vom einmaligen Fan-Schalter. |
 | `s04.tent.drip` | loop | S04 · Kondenswasser tropft / Drain-Pfütze | P1-Polish | CC0-Rohkandidat vorhanden | props-drip.wav als Rohkandidat; nur bei sichtbarem Tropfenereignis, QA fehlt. |
-| `s04.tent.switch` | sfx | S04 · Lichtschalter / Lampen an-aus | P0-MVP | fehlt | Kurzer mechanischer Klick bei sichtbarer Bedienung; Licht-Overlays selbst stumm. |
+| `s04.tent.switch` | sfx | S04 · Lichtschalter / Lampen an-aus | P0-MVP | CC0-Rohkandidat vorhanden | `mechanical-switch-light.wav` / `mechanical-switch-heavy.wav`; Klick bei sichtbarer Bedienung, Licht-Overlays selbst stumm. |
 | `s04.seed.plant` | sfx | S04 · Saat pflanzen | P0-MVP | QA vorhanden | plant_seed_oneshot_QA.ogg. |
 | `s04.water` | sfx | S04 · Gießen | P0-MVP | QA vorhanden | water_splash_oneshot_QA.ogg. |
 | `s04.feed` | sfx | S04 · Düngen / Dosieren | P0-MVP | fehlt | Generisches ui.confirm deckt Erfolg; Dosier-/Flaschen-Foley als eigener sichtbarer Vorgang. |
@@ -86,7 +86,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s04.fan.switch` | sfx | S04 · Lüftergeschwindigkeit ändern | P0-MVP | QA vorhanden | fan_switch_oneshot_QA.ogg; für Zuluft/Exhaust nur wiederverwenden wenn Bedienart passt. |
 | `s04.equipment.loop` | loop | S04 · Zuluft/Abluft, Umluft, DWC-/Pumpe, Luftbefeuchter | P0-MVP | fehlt | Pro realem aktivem Gerät Loop; gemeinsame Ventilatorfamilie mit getrennten Mix-Varianten. |
 | `s04.tent.klappe` | sfx | S04 · Zuluftklappe/Kabel/Seilzug/SCROG-Netz bedienen | P1-Polish | fehlt | Je physischer Interaktion passendes Mechanik-/Stoff-Foley, nicht für statische States. |
-| `s04.curing.jar` | sfx | S04 · Curing-Glas öffnen/schließen/lüften | P1-Polish | CC0-Rohkandidat vorhanden | foley-glass-touch.wav als Rohkandidat; Deckel-/Glaspassung prüfen. |
+| `s04.curing.jar` | sfx | S04 · Curing-Glas öffnen/schließen/lüften | P1-Polish | CC0-Rohkandidat vorhanden | `foley-glass-touch.wav` / `foley-glass-slide.wav`; Deckel-/Glaspassung prüfen. |
 | `s04.curing.workflow` | ui | S04/HarvestScreen · Curing starten/abschließen, Ernte einlagern | P0-MVP | QA vorhanden | ui.confirm für Erfolg, ui.error für Ablehnung; bekannte Runtime-Integrationslücke separat. |
 | `s04.disposal` | ui | S04/HarvestScreen · Überschuss/verdorbene Ernte entsorgen | P0-MVP | QA vorhanden | ui.confirm / ui.error; kein neuer One-shot erforderlich. |
 | `s05.ambience.day` | ambience | S05 · Wohnstraße Tag/Abend/Nacht | P0-MVP | fehlt | Straßenbett mit entfernter Stadt, Vögeln und Nachbarschaft. |
@@ -153,7 +153,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `global.academy.pass` | ui | Global · Prüfung bestanden/nicht bestanden | P0-MVP | QA vorhanden | level_up_oneshot_QA.ogg für Level-up/Erfolg; ui.error für Ablehnung nur soweit semantisch passend. |
 | `global.progress.unlock` | ui | Global · Level-up/Freischaltung | P0-MVP | QA vorhanden | level_up_oneshot_QA.ogg; Freischaltung ggf. kurzer Zusatzton erst nach Hörprüfung. |
 | `global.wardrobe` | ui | Global · Kleiderschrank-/Charakter-Outfit-Wechsel | P1-Polish | fehlt | Kurzes Equip/cloth feedback; kein Sound je Vorschau-Frame. |
-| `global.camera.scan` | ui | Global · Foto/Scan/Bestätigung | P1-Polish | fehlt | Shutter/Scan-beep bei tatsächlichem Aufnahme-/Scan-Event. |
+| `global.camera.scan` | ui | Global · Foto/Scan/Bestätigung | P1-Polish | CC0-Rohkandidat vorhanden | `camera-shutter-click.wav` / `camera-flash-clicks.wav`; Shutter/Scan-Beep nur bei tatsächlichem Aufnahme-/Scan-Event. |
 | `global.music.menu` | music | Global · Hauptmenü / Academy-Start | P1-Polish | fehlt | Optionale kurze Theme-/Loop-Musik, separat regelbar. |
 | `global.music.radio` | music | S01 Shopradio / S03 Wohnzimmer-TV-Musik / S08 Park-Radio falls aktiviert | P2-Nice | fehlt | Optionale Musik-/Radio-Inhalte, Trackliste und Rechte separat; keine SFX-Zählung. |
 | `global.music.game` | music | Global · Gameplay-Grundmusik / City-Map | P2-Nice | fehlt | Optionale adaptive Musik, mute/volume settings berücksichtigen. |

@@ -293,3 +293,27 @@ Die im vorigen Audit als fehlend markierten Original-Lizenztexte sind jetzt unve
 
 **QA-Verarbeitung:** Die 58 Archivdateien behalten ihre originalen beschreibenden Dateinamen und liegen nicht im vom Prozessor erwarteten `<sound>__oneshot_NEW.wav`-Format. `tool/assets/process_audio.py` scannt ausschließlich `*_NEW`-Quellen. Ohne bestätigte Cue-Zuordnung und eine kontrollierte, deduplizierte Arbeitskopie wäre ein pauschales Umbenennen/Verarbeiten aller 58 Dateien fachlich falsch. Deshalb wurden keine QA-OGGs erzeugt und die sechs Spalten der Bedarfsmatrix nicht verändert. Die nächste Auswahl muss konkrete Sound-IDs und Quellpfade festlegen; QA-Hörproben bleiben gebündelt pro Szene/Kategorie und sind kein Blocker.
 
+
+## 9. Sound-ID-Zuordnung der 58 WAV-Kandidaten (26.12.2026)
+
+Die folgende Zuordnung ist ein **Dateinamen-/Kategorievorschlag**, keine akustische Bestätigung. Sie macht Kandidaten für die QA-Auswahl auffindbar, ohne eine nicht erfolgte Hörprüfung vorzutäuschen. Die Originaldateien bleiben unverändert im Quellenarchiv; kein Rohkandidat wird durch diese Tabelle zu einem QA- oder Runtime-Asset.
+
+| Vorgesehene Sound-ID | Kandidatenpfade relativ zu `source_candidates/free-sfx-library/` | Begründung / Grenze |
+|---|---|---|
+| `s01.shop.paper`, `s03.journal.open`, `s06.bag.spill` | `sfx-kit/foley/foley-paper-slide.wav`, `sfx-kit/foley/foley-paper-touch.wav`, `soundkit/sfx/book-page-flip.wav`, `sfx-kit/everyday-props/props-page-turn.wav`, `soundkit/sfx/cover-paper-tear-1.wav` | Papier-/Seitenaktionen laut Dateiname; Journal-Flip und Papierhandling getrennt bewerten. |
+| `s01.door.security`, `s06.shop.door` | `sfx-kit/everyday-props/props-doorbell.wav` | Nur Gong/Klingel-Kandidat; Türmechanik ist damit nicht abgedeckt. |
+| `s04.zipper.open`, `s04.zipper.close` | `sfx-kit/swishes-and-zips/zip-in-hard.wav`, `zip-in-medium.wav`, `zip-in-soft.wav`, `zip-out-hard.wav`, `zip-out-medium.wav`, `zip-out-soft.wav`, `sfx-kit/everyday-props/props-zip.wav` | Zipper-Familie laut Quelle; Zuordnung in Öffnen/Schließen sowie Längenvariante muss beim gebündelten Anhören entschieden werden. |
+| `s02.airlock.lock` | `sfx-kit/mechanical/mechanical-lock-light.wav`, `mechanical-lock-heavy.wav` | Mechanische Verriegelungskandidaten; Schleusen-/Dichtungscharakter nicht belegt. |
+| `s04.tent.switch` | `sfx-kit/mechanical/mechanical-switch-light.wav`, `mechanical-switch-heavy.wav` | Mechanische Schalterkandidaten; nur sichtbaren Schaltvorgang vertonen. |
+| `s03.phone.vibration` | `sfx-kit/phone/phone-vibrate-hand.wav`, `phone-vibrate-table.wav` | Zwei Kontakt-/Auflagevarianten laut Dateiname; passende Spielsituation auswählen. |
+| `s04.curing.jar`, `s05.ball.glass` | `sfx-kit/foley/foley-glass-touch.wav`, `foley-glass-slide.wav`, `soundkit/sfx/glass-3.wav` | Handling-/Kontaktkandidaten; Glasbruch ist durch diese Namen nicht nachgewiesen. |
+| `global.notification`, `s03.phone.notification` | `sfx-kit/notifications/notification-message-in-clear.wav`, `notification-message-in-soft.wav`, `notification-success-chime.wav`, `notification-success-clear.wav`, `notification-success-soft.wav`, `soundkit/sfx/bright-notification-chime.wav` | Benachrichtigungs-/Erfolgsfamilie; semantische Eignung und Lautheit erst im Mix vergleichen. |
+| `global.alarm.warning`, `global.alarm.critical`, `global.ui.error` | `sfx-kit/notifications/notification-alert-clear.wav`, `notification-alert-soft.wav`, `notification-attention-clear.wav`, `notification-attention-soft.wav`, `notification-error-clear.wav`, `notification-error-soft.wav`, plus `soundkit/sfx/classic-bleep-error-sound.wav`, `clean-digital-error.wav`, `computer-error-beep.wav`, `error-1.wav`, `error-5.wav`, `error-beep.wav`, `error-notification-tone.wav`, `error-wrong-action.wav` | Kandidaten nach Warnstufe/Fehlersemantik bündeln; bestehende QA-UI-Fehler nicht ungeprüft duplizieren. |
+| `global.ui.button`, `global.ui.tab` | `soundkit/sfx/bright-ui-hover.wav`, `bubble-pop-ui-tap.wav`, `crisp-block-click.wav`, `digital-click.wav`, `confirm-ui-beep.wav`, `confirm-ui-chime.wav`, `confirmation-1.wav`, `cute-ui-confirm.wav` | UI-Klick-/Confirm-Kandidaten; keine parallele Runtime-Nutzung ohne UX-Abgrenzung zu bestehenden QA-Cues. |
+| `global.camera.scan` | `soundkit/sfx/camera-shutter-click.wav`, `camera-flash-clicks.wav` | Shutter-/Flash-Kandidaten; die langen Dateien können mehrere Klicks enthalten und müssen getrimmt/gehört werden. |
+| Noch keiner Sound-ID verbindlich zugeordnet | `sfx-kit/everyday-props/props-book-close.wav`, `props-splash.wav`, `soundkit/sfx/bright-cloth-swish.wav`, `fast-cloth-swish.wav` | Potenzielles Buch-/Wasser-/Stoff-Foley; konkrete Szene/Materialaktion nicht allein aus dem Namen ableitbar. |
+
+Die verbleibenden Kandidaten aus den genannten Familien (insbesondere UI-/Notification-Varianten) sind alternative Takes derselben groben Kategorie und keine zusätzlichen Sound-IDs. Kein Kandidat wird allein durch diese Namenszuordnung als Treffer bestätigt. Die gebündelten Hörproben bleiben **nicht blockierend**; sie dienen der späteren Auswahl und Freigabe. Technische QA-Konvertierung darf einen Kandidatenstatus nicht als Nutzer-Hörfreigabe oder Runtime-Freigabe ausgeben.
+
+**Nächster technischer Schritt:** Aus dieser Vorauswahl nur eindeutige Takes als deduplizierte `*_NEW.wav`-Arbeitskopien bereitstellen, über `process_audio.py` technisch prüfen und die resultierenden QA-Takes je Szene/Kategorie in einer Sammel-Hörprobe mit Tracklist bündeln. Mehrdeutige Zuordnungen bleiben Rohkandidaten statt künstlich bestätigt zu werden.
+
