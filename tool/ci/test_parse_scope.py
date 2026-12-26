@@ -92,6 +92,15 @@ class ParseScopeTest(unittest.TestCase):
                 input_scenarios="",
             )
 
+    def test_open_grow_room_screen_is_a_known_capture_target(self) -> None:
+        decision = evaluate_scope(
+            event_name="push",
+            changed_files=["test_screenshots/capture_screens_test.dart"],
+            commit_message="[DEV-03] open tent [ci:screenshots=s04_grow_room_open]",
+        )
+        self.assertTrue(decision.special_screenshots)
+        self.assertEqual(decision.special_screens, "s04_grow_room_open")
+
     def test_rejects_unknown_screen_id(self) -> None:
         with self.assertRaises(ValueError):
             evaluate_scope(

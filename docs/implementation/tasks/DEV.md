@@ -30,7 +30,7 @@
 - **Scope:** `test_screenshots/capture_screens_test.dart`, `test_screenshots/screenshot_harness.dart`.
 - **Umsetzung:** Zusätzlichen Screen `s04_grow_room_open` ergänzt. Der Capture-Test öffnet das Zelt über `tent-open`, wartet auf die abgeschlossene 550-ms-Annäherungsanimation und prüft das sichtbare Pflanzen-Zonen-Target vor dem Screenshot.
 - **Starter-Equipment:** Repräsentativer State verwendet jetzt die kanonischen Produkt-IDs aus `starter_setup.json` und `growshop_equipment_mapping.json` (Zelt, LED, Abluftset, Messgerät, Timer, Sicherheit und Topf/Erde) als `sourceProductId`, damit die Equipment-Frames tatsächlich aufgelöst werden.
-- **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=s04_grow_room,s04_grow_room_open]` ergänzen; Ergebnis-Artifact prüfen. Erst nach erfolgreichem Screenshot-Lauf auf `READY_FOR_QM` setzen.
+- **CI-Prüfung (Commit-Tag):** Der Scope-Parser kennt jetzt auch `s04_grow_room_open`; der Capture-Lauf wird mit `[ci:screenshots=s04_grow_room_open]` gestartet. Ergebnis-Artifact prüfen. Erst nach erfolgreichem Screenshot-Lauf auf `READY_FOR_QM` setzen.
 
 ## `DEV-04` · `P1` · `IN_PROGRESS` — `dev-e2e-android.yml` Report-Helfer absichern
 - **Scope:** `tool/ci/build_e2e_report.py`, neuer Unit-Test `tool/ci/test_build_e2e_report.py` und `.github/workflows/dev-e2e-android.yml`.

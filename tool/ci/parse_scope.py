@@ -20,6 +20,7 @@ KNOWN_SCREENS = (
     "s02_seedshop",
     "s03_wohnzimmer",
     "s04_grow_room",
+    "s04_grow_room_open",
     "s05_stadtstrasse_01",
     "s06_stadtstrasse_02",
     "s08_stadtpark",
