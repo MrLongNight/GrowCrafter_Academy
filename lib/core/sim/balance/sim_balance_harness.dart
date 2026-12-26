@@ -46,6 +46,7 @@ abstract final class SimBalanceHarness {
     for (final strategy in strategies) {
       var completed = 0;
       var deaths = 0;
+      var aliveUnfinished = 0;
       var totalDurationSeconds = 0;
       var totalHealth = 0.0;
       var totalOptimalSeconds = 0;
@@ -59,8 +60,10 @@ abstract final class SimBalanceHarness {
         if (sample.completed) {
           completed++;
           totalDurationSeconds += sample.durationSeconds;
-        } else {
+        } else if (sample.died) {
           deaths++;
+        } else {
+          aliveUnfinished++;
         }
         totalHealth += sample.health;
         totalOptimalSeconds += sample.optimalSeconds;
@@ -74,6 +77,7 @@ abstract final class SimBalanceHarness {
       rows.add(
         '| ${strategy.name} | $seedCount | $completed | '
         '${(deaths / seedCount * 100).toStringAsFixed(1)}% | '
+        '$aliveUnfinished | '
         '${averageDays.toStringAsFixed(1)} | '
         '${averageHealth.toStringAsFixed(1)} | '
         '${averageOptimalHours.toStringAsFixed(1)} |',
@@ -81,7 +85,8 @@ abstract final class SimBalanceHarness {
     }
 
     const strategyHeader =
-        '| Strategy | Seeds | Completed | Death rate | Avg. days | '
+        '| Strategy | Seeds | Completed | Death rate | Alive unfinished | '
+        'Avg. days | '
         'Avg. final health | Avg. optimal-care hours |';
     return [
       '# Simulation balance report',
@@ -99,7 +104,7 @@ abstract final class SimBalanceHarness {
   }
 }
 
-({bool completed, int durationSeconds, double health, int optimalSeconds})
+({bool completed, bool died, int durationSeconds, double health, int optimalSeconds})
 _simulate({
   required StrainDef strain,
   required int seed,
@@ -206,6 +211,7 @@ _simulate({
       .fold<int>(0, (total, entry) => total + (entry.value! as int));
   return (
     completed: completed,
+    died: plant.health <= 0 || plant.rootHealth <= 0,
     durationSeconds: plant.ageSimSeconds,
     health: plant.health,
     optimalSeconds: optimalSeconds,

@@ -25,6 +25,7 @@ void main() {
     expect(first, contains('# Simulation balance report'));
     expect(first, contains('| perfect | 5 |'));
     expect(first, contains('Death rate'));
+    expect(first, contains('Alive unfinished'));
   });
 
   test('runs all six strategies against the same seed catalogue', () {
