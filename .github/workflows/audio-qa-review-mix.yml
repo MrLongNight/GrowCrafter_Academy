@@ -25,6 +25,44 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Validate curated CC0 candidate map
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          root = Path("game_assets/audio/sfx/source_candidates/free-sfx-library").resolve()
+          rows = json.loads(Path("docs/assets/audio-candidate-review-map.json").read_text(encoding="utf-8"))
+          seen = set()
+          for row in rows:
+              scene = str(row.get("scene", "")).lower()
+              category = str(row.get("category", "")).lower()
+              sound_id = str(row.get("sound_id", "")).lower()
+              kind = str(row.get("kind", "oneshot")).lower()
+              source_rel = str(row.get("source", "")).replace("\\", "/")
+              if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", scene):
+                  raise SystemExit(f"Invalid scene: {scene}")
+              if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", category):
+                  raise SystemExit(f"Invalid category: {category}")
+              if not re.fullmatch(r"[a-z0-9][a-z0-9_.-]*", sound_id) or sound_id in seen:
+                  raise SystemExit(f"Invalid or duplicate sound_id: {sound_id}")
+              seen.add(sound_id)
+              if kind not in {"oneshot", "loop", "track"}:
+                  raise SystemExit(f"Invalid kind for {sound_id}: {kind}")
+              relative = Path(source_rel)
+              if relative.is_absolute() or ".." in relative.parts:
+                  raise SystemExit(f"Unsafe source path: {source_rel}")
+              source = (root / relative).resolve()
+              if root not in source.parents or not source.is_file():
+                  raise SystemExit(f"Missing candidate source for {sound_id}: {source_rel}")
+              if source.suffix.lower() not in {".wav", ".mp3", ".ogg", ".m4a", ".flac"}:
+                  raise SystemExit(f"Unsupported source format for {sound_id}: {source_rel}")
+          print(f"Validated {len(rows)} curated candidates and source files.")
+          PY
+
       - name: Install FFmpeg and audio processor dependencies
         if: github.event_name == 'workflow_dispatch'
         run: |
@@ -70,8 +108,8 @@ jobs:
                       raise SystemExit(f"Invalid {label}: {value!r}")
               if not re.fullmatch(r"[a-z0-9][a-z0-9_.-]*", sound_id):
                   raise SystemExit(f"Invalid sound_id: {sound_id!r}")
-              if kind != "oneshot":
-                  raise SystemExit("This review workflow currently accepts kind=oneshot only.")
+              if kind not in {"oneshot", "loop", "track"}:
+                  raise SystemExit("kind must be oneshot, loop or track.")
               if sound_id in seen_ids:
                   raise SystemExit(f"Duplicate sound_id: {sound_id}")
               seen_ids.add(sound_id)
@@ -81,8 +119,8 @@ jobs:
               source = (source_root / relative).resolve()
               if source_root not in source.parents or not source.is_file():
                   raise SystemExit(f"Candidate source not found in archive: {source_rel}")
-              if source.suffix.lower() != ".wav":
-                  raise SystemExit(f"Only WAV candidates are accepted: {source_rel}")
+              if source.suffix.lower() not in {".wav", ".mp3", ".ogg", ".m4a", ".flac"}:
+                  raise SystemExit(f"Unsupported audio source format: {source_rel}")
               group = f"{scene}_{category}"
               folder = stage_root / group
               folder.mkdir(parents=True, exist_ok=True)
