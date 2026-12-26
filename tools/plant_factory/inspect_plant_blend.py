@@ -16,6 +16,7 @@ def arguments():
     parser.add_argument("--blend", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--hero-object", default="")
+    parser.add_argument("--include-object", action="append", default=[])
     parser.add_argument("--texture-max-edge", type=int, default=1024)
     parser.add_argument("--decimate-ratio", type=float, default=1.0)
     return parser.parse_args(argv)
@@ -272,7 +273,7 @@ def make_gltf_material_compatible(material):
     }
 
 
-def export_probe(output_path, hero_object="", texture_max_edge=1024, decimate_ratio=1.0):
+def export_probe(output_path, hero_object="", include_objects=None, texture_max_edge=1024, decimate_ratio=1.0):
     scene = bpy.context.scene
     originals = list(scene.objects)
     pairs, mesh_copies, material_copies = [], [], []
@@ -282,8 +283,15 @@ def export_probe(output_path, hero_object="", texture_max_edge=1024, decimate_ra
     if hero_object and (hero is None or hero.type != "MESH"):
         raise RuntimeError("Hero mesh not found: " + hero_object)
     allowed = set(originals) if hero is None else {hero}
-    if hero is not None:
-        pending = [hero]
+    pending = [hero] if hero is not None else []
+    for object_name in include_objects or []:
+        extra = bpy.data.objects.get(object_name)
+        if extra is None:
+            raise RuntimeError("Additional export object not found: " + object_name)
+        if extra not in allowed:
+            allowed.add(extra)
+            pending.append(extra)
+    if hero is not None or include_objects:
         while pending:
             current = pending.pop()
             for child in current.children:
@@ -399,11 +407,13 @@ def main():
             glb,
             hero_object=args.hero_object,
             texture_max_edge=args.texture_max_edge,
+            include_objects=args.include_object,
             decimate_ratio=args.decimate_ratio,
         )
     )
     report["probe_settings"] = {
         "hero_object": args.hero_object or "all exportable objects",
+        "include_objects": args.include_object,
         "texture_max_edge": args.texture_max_edge,
         "decimate_ratio": args.decimate_ratio,
     }
