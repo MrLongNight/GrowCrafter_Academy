@@ -381,6 +381,30 @@ void main() {
     },
   );
 
+  test('dark periods do not add insufficient-light stress', () {
+    final initial = plant();
+    final dark = PlantSimulation.advanceMinute(
+      plant: initial,
+      strain: strain,
+      climate: climate,
+      lightFactor: 0,
+      lightHoursPerDay: 18,
+      lightOn: false,
+      rng: SeededRng(42),
+    );
+    final incorrectlyLit = PlantSimulation.advanceMinute(
+      plant: initial,
+      strain: strain,
+      climate: climate,
+      lightFactor: 0,
+      lightHoursPerDay: 18,
+      lightOn: true,
+      rng: SeededRng(42),
+    );
+
+    expect(dark.plant.stress, lessThan(incorrectlyLit.plant.stress));
+  });
+
   test('rejects invalid light conditions and leaves ripe plants unchanged', () {
     expect(
       () => PlantSimulation.advanceMinute(

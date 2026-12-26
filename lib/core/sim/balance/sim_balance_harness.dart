@@ -165,6 +165,7 @@ _simulate({
       lightFactor: lightOn ? 1 : 0,
       lightHoursPerDay: floweringSchedule,
       rng: rng,
+      lightOn: lightOn,
     );
     plant = result.plant;
     switch (strategy) {
@@ -178,6 +179,7 @@ _simulate({
           plant = plant.copyWith(nutrients: 55);
         }
       case BalanceStrategy.neglect:
+        break;
       case BalanceStrategy.overwater:
         plant = plant.copyWith(moisture: 100);
       case BalanceStrategy.highHumidity:
