@@ -129,7 +129,7 @@
     "scene": "s05",
     "category": "ambience",
     "sound_id": "s05.ambience.weather",
-    "source": "lavender-cc0-sfx-loops/rain.ogg",
+    "source": "lavender-cc0-sounds/30-cc0-sfx-loops/rain.ogg",
     "kind": "loop"
   },
   {
