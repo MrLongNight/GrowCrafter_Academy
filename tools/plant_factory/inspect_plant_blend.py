@@ -132,7 +132,9 @@ def build_report(source):
                 obj.animation_data and len(obj.animation_data.nla_tracks)
                 for obj in bpy.data.objects
             ),
-            "is_empty": action.is_empty,
+            "has_keyframe_data": sum(
+                len(fc.keyframe_points) for fc in action.fcurves
+            ) > 0,
             "layers": [
                 {
                     "name": layer.name,
