@@ -162,7 +162,9 @@ void main() {
   testWidgets('S10 stays locked while indexed artwork awaits approval', (
     tester,
   ) async {
-    final registry = await AssetRegistry.loadFromBundle();
+    final registry = (await tester.runAsync(
+      () => AssetRegistry.loadFromBundle(),
+    ))!;
     expect(registry.pendingEntriesForScene('S10_entsorgung'), hasLength(133));
 
     await tester.pumpWidget(

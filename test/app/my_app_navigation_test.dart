@@ -13,6 +13,7 @@ void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await rootBundle.loadString('game_assets/runtime/manifest.json');
+    await rootBundle.loadString('game_assets/scenes/S10_entsorgung/S10_processed_index.json');
     await rootBundle.loadString(
       'game_assets/runtime/data/growshop_catalog.json',
     );
