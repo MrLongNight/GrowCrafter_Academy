@@ -343,3 +343,19 @@ Beispiel für einen gezielten Dispatch (nur ein Kandidat; die Auswahl ist vor de
 
 Der Workflow wurde im Repository vorbereitet, aber in diesem Commit nicht ausgelöst. Daher existieren aus diesem Schritt noch keine neuen QA-OGGs oder Hörproben; alle 58 Kandidaten bleiben Rohmaterial. Die Auswahl/Verarbeitung und Matrixpflege bleiben offen.
 
+### 10.1 Konkrete Startauswahl für den gebündelten Kandidaten-Review
+
+Die Datei `docs/assets/audio-candidate-review-map.json` enthält eine kleine,
+deterministische Startauswahl aus den in Abschnitt 9 dokumentierten
+Dateinamen-Mappings. Sie ist ausschließlich ein **Review-Input**: Die
+Sound-IDs bleiben vorläufig, Alternativ-Takes und Mehrdeutigkeiten sind
+bewusst nicht als Treffer bestätigt. Die Auswahl ist auf eindeutige,
+dateinamensnahe One-shots begrenzt und erzeugt Sammelproben je
+Szene/Kategorie; sie ist keine Runtime-Zuordnung.
+
+Der Dispatch wurde in dieser Änderung **nicht** ausgeführt. Die grüne
+Push-Ausführung `51905533810` prüfte nur den bestehenden 14-Dateien-Mix,
+nicht den neuen `workflow_dispatch`-Pfad. Erst ein erfolgreicher manueller
+Lauf erzeugt QA-OGGs und Hörproben. Danach bleiben akustische Auswahl,
+Matrix-Freigabe und Runtime-Promotion getrennte Entscheidungen.
+

@@ -1,0 +1,121 @@
+[
+  {
+    "scene": "s01",
+    "category": "foley",
+    "sound_id": "s01.shop.paper",
+    "source": "sfx-kit/foley/foley-paper-slide.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s03",
+    "category": "foley",
+    "sound_id": "s03.journal.open",
+    "source": "soundkit/sfx/book-page-flip.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s06",
+    "category": "foley",
+    "sound_id": "s06.bag.spill",
+    "source": "sfx-kit/foley/foley-paper-touch.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s01",
+    "category": "props",
+    "sound_id": "s01.door.security",
+    "source": "sfx-kit/everyday-props/props-doorbell.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s04",
+    "category": "mechanics",
+    "sound_id": "s04.tent.switch",
+    "source": "sfx-kit/mechanical/mechanical-switch-light.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s02",
+    "category": "mechanics",
+    "sound_id": "s02.airlock.lock",
+    "source": "sfx-kit/mechanical/mechanical-lock-light.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s04",
+    "category": "foley",
+    "sound_id": "s04.zipper.open",
+    "source": "sfx-kit/swishes-and-zips/zip-in-medium.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s04",
+    "category": "foley",
+    "sound_id": "s04.zipper.close",
+    "source": "sfx-kit/swishes-and-zips/zip-out-medium.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s03",
+    "category": "phone",
+    "sound_id": "s03.phone.vibration",
+    "source": "sfx-kit/phone/phone-vibrate-table.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s04",
+    "category": "foley",
+    "sound_id": "s04.curing.jar",
+    "source": "sfx-kit/foley/foley-glass-touch.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s05",
+    "category": "foley",
+    "sound_id": "s05.ball.glass",
+    "source": "soundkit/sfx/glass-3.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "global",
+    "category": "notifications",
+    "sound_id": "global.notification",
+    "source": "sfx-kit/notifications/notification-message-in-clear.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "global",
+    "category": "alarms",
+    "sound_id": "global.alarm.warning",
+    "source": "sfx-kit/notifications/notification-alert-soft.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "global",
+    "category": "alarms",
+    "sound_id": "global.alarm.critical",
+    "source": "sfx-kit/notifications/notification-alert-clear.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "global",
+    "category": "ui",
+    "sound_id": "global.ui.error",
+    "source": "sfx-kit/notifications/notification-error-clear.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "global",
+    "category": "ui",
+    "sound_id": "global.ui.button",
+    "source": "soundkit/sfx/digital-click.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "global",
+    "category": "camera",
+    "sound_id": "global.camera.scan",
+    "source": "soundkit/sfx/camera-shutter-click.wav",
+    "kind": "oneshot"
+  }
+]
