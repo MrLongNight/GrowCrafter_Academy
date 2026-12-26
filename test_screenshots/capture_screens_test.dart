@@ -333,7 +333,6 @@ void main() {
       settle: (tester) => _waitForFinder(
         tester,
         find.byKey(const Key('wardrobe-character-stage')),
-        timeout: const Duration(seconds: 10),
       ),
     ),
     _ScreenSpec(
