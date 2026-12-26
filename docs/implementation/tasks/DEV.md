@@ -2,13 +2,29 @@
 
 > **Chat-Ausgabe:** Im Chat nur kurz (Task-ID, Commit-Hash, 1–2 Zeilen Ergebnis). Alle Details/Probleme hier in die Datei schreiben.
 
-## `DEV-02` · `P1` · `OPEN` — C01-2D-Altlasten: Entkopplungs- & Entfernungsplan liefern (nichts löschen!)
-- **Scope:** Alte 2D-C01-Sprites, `lib/game/c01_*.dart`, `.github/workflows/assets-approve-character.yml`, `assets-c01-two-pass-candidates.yml`, `assets-normalize-c01-masters-webp.yml`, `lib/ui/shop/shop_screen.dart` *(Dokumentation/Analyse — **keine Dateien löschen**, keine `.trigger`-Dateien anfassen)*.
-- **Stand (`5e73ff27`):** Erst-Audit bestätigt: alle genannten Dateien haben noch aktive Referenzen/Tests.
-- **Aufgabe (Vorarbeit für spätere Entfernung durch Antigravity):**
-  1. Konkrete Referenzen tabellarisch **direkt hier in `DEV.md`** auflisten: `Datei/Gruppe | Aktive Caller (Code, Tests, pubspec.yaml, Docs, Workflows) | Nötige Vorarbeit zum Entkoppeln`.
-  2. Sichere Entfernungsreihenfolge in 2–3 kleinen Schritten notieren.
-  3. Kurz abschließen und `READY_FOR_QM` setzen — **kein Löschen in diesem Task**.
+## `DEV-02` · `P1` · `READY_FOR_QM` — C01-2D-Altlasten: Entkopplungs- & Entfernungsplan liefern (nichts löschen!)
+- **Scope:** Alte 2D-C01-Sprites, `lib/game/c01_*.dart`, `.github/workflows/assets-approve-character.yml`, `assets-c01-two-pass-candidates.yml`, `assets-normalize-c01-masters-webp.yml`, `lib/ui/shop/shop_screen.dart` (Dokumentation/Analyse — **keine Dateien löschen**, keine `.trigger`-Dateien anfassen).
+- **Ergebnis:** Referenz-Audit abgeschlossen. In diesem Task wurden keine Produktionsdateien, Assets oder Workflows verändert/gelöscht.
+
+| Datei / Gruppe | Aktive Caller / Referenzen | Nötige Vorarbeit zum Entkoppeln |
+| --- | --- | --- |
+| `lib/game/c01_animation.dart` | `lib/game/c01_character_sprite.dart`; `test/game/c01_animation_test.dart` | Animationen und Action-API auf den Zielrenderer migrieren; Tests auf Zielrenderer umstellen. |
+| `lib/game/c01_character_sprite.dart` | `lib/ui/onboarding/character_selection_screen.dart`, `lib/ui/onboarding/c01_rig_editor_panel.dart`; `test/game/c01_animation_test.dart`, `test/ui/onboarding/character_selection_screen_test.dart` | Character-Selection-Preview und Rig-Editor auf freigegebenen Ersatzrenderer umstellen; Animation-/Preview-Tests migrieren. |
+| `lib/game/c01_character_rig_v3_widget.dart` | `lib/game/c01_character_sprite.dart`; `test/game/c01_character_rig_v3_test.dart` | V3-Rig-Assembly aus dem Sprite-Wrapper lösen oder vollständig auf Zielrenderer migrieren; Rig-Tests übertragen. |
+| `lib/game/c01_rig_geometry.dart` | `lib/game/c01_character_rig_v3_widget.dart`, `lib/ui/onboarding/c01_rig_editor_panel.dart`; `test/game/c01_rig_geometry_test.dart`, `test/game/c01_character_rig_v3_test.dart` | Editor- und Renderer-Geometrie-API ersetzen; Solver-/Pivot-Regressionstests migrieren. |
+| C01-2D-Quellmasters, QA-/OK-Frames, Manifeste und Metadaten unter `game_assets/sprites/characters/C01_character-male/` | C01-Manifest und `assets_meta.json`; `tool/assets/convert_c01_masters_to_webp.py`, `tool/assets/process_game_assets.py`, `tool/assets/measure_c01_alpha_bounds.py`, `tool/assets/build_c01_reference_grid.py`; Runtime-Manifest und Character-Preview | Erst nach Renderer-Migration und Ersatz-Asset-Abnahme die Asset-IDs/Manifest-Einträge ablösen; anschließend Referenzen in Tooling und QA prüfen. |
+| C01-Importpaket `game_assets/C01_character-male_import_package/` | `pubspec.yaml` bindet Rig-JSON und Sprite-Unterordner ein; `test/game/c01_character_rig_v3_test.dart`, `test/ui/debug/c01_rig_editor_screen_test.dart`, `test/ui/onboarding/character_selection_screen_test.dart` lesen Paketdateien | Paket erst nach Migration der Rig-Konfiguration und aller dateibasierten Tests aus `pubspec.yaml` entfernen. |
+| `.github/workflows/assets-approve-character.yml` | Push-Trigger auf `game_assets/approval_requests/characters/*.json`; ruft `tool/assets/promote_character_assets.py` auf und aktualisiert freigegebene Character-Assets/Runtime-Manifest; dokumentiert in `game_assets/README.md` | Approval-Request-Erzeugung und Promotion-Verantwortung auf den neuen Asset-Release-Prozess übertragen; danach Trigger und Dokumentation gemeinsam entfernen. |
+| `.github/workflows/assets-c01-two-pass-candidates.yml` | Push-Trigger auf `tool/assets/requests/C01_TWO_PASS_CANDIDATES.request` sowie manueller `workflow_dispatch`; nutzt C01-WebP-Masters, Two-Pass-Keying, Diagnose-/Vergleichs- und Kalibrierungsskripte | Falls C01-2D entfällt, Candidate-QA und Kalibrierungsnachweise archivieren oder durch den neuen Charakter-Asset-QA-Prozess ersetzen; erst dann Workflow und Request entkoppeln. |
+| `.github/workflows/assets-normalize-c01-masters-webp.yml` | Push-Trigger auf `tool/assets/requests/C01_WEBP_CONVERSION.request`; ruft `tool/assets/convert_c01_masters_to_webp.py` und `tool/assets/test_convert_c01_masters_to_webp.py` auf | WebP-Master-Konvertierung in den kanonischen Importprozess überführen; Request-Trigger und dedizierten Workflow erst nach erfolgreichem Ersatzlauf entfernen. |
+| `lib/ui/shop/shop_screen.dart` | Direkter Widget-Caller in `test/ui/shop/shop_screen_test.dart`; weitere Referenzen in `test/ui/a11y_audit_test.dart`, `test/ui/shop/dmi_shops_screen_test.dart`, `integration_test/app_e2e_test.dart`, `test_journeys/app_journey_smoke_test.dart`, `test_screenshots/capture_screens_test.dart` sowie Architektur-/Implementierungs-/Audio-Dokumentation. Kein Import in `lib/app/my_app.dart`; damit derzeit kein App-Einstiegspunkt. | Legacy-Shop-Tests und Screenshot-/Journey-Prüfungen auf Grow-/Seedshop-Flows umstellen; Dokumentationsverweise aktualisieren. Erst nach grünen Ersatztests die Klasse und Datei entfernen. |
+
+- **Querschnitt:** `pubspec.yaml` bündelt weiterhin `game_assets/runtime/sprites/characters/C01_character-male/`, `game_assets/runtime/characters/C01_character-male/` sowie Rig-JSON und Sprite-Unterordner des C01-Importpakets. Diese Bundle-Einträge sind vor jeder Asset-Entfernung zu migrieren.
+- **Sichere Entfernungsreihenfolge:**
+  1. Zielrenderer/Character-Preview und Shop-Ersatzpfade produktiv integrieren; Tests, Onboarding, Rig-Editor, Screenshots und Journeys vollständig auf die Ersatzpfade migrieren.
+  2. Ersatz-Assets inklusive Runtime-Manifest freigeben; C01-Import-/Approval-/Candidate-/Normalizer-Prozess auf den neuen Pipelinepfad umstellen und die zugehörigen Request-Trigger sowie `pubspec.yaml`-Einträge aktualisieren.
+  3. Erst nach Referenzsuche und grünen CI-/Visual-QA-Läufen alte C01-2D-Dateien, ungenutzte Pipeline-Workflows/-Skripte und `shop_screen.dart` samt Legacy-Dokumentation entfernen.
+- **Sicherheitsbefund:** Keine der untersuchten Gruppen ist aktuell gefahrlos als unreferenziert löschbar. Insbesondere sind C01-2D-Renderer, Test-/Editorpfade, Asset-Tooling und die Shop-Legacytests weiterhin direkt referenziert.
 
 ## `DEV-03` · `P1` · `OPEN` — Stage-A Screenshot für geöffnetes Zelt (`s04_grow_room_open`)
 - **Scope:** `test_screenshots/capture_screens_test.dart`, `test_screenshots/screenshot_harness.dart`.
