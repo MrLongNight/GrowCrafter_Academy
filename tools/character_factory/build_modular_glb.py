@@ -46,13 +46,13 @@ CANONICAL_BONE_DEFS = {
     "Chest": ((0.0, -0.041, 1.24), (0.0, -0.043, 1.50), "Spine"),
     "Neck": ((0.0, -0.043, 1.50), (0.0, -0.043, 1.587), "Chest"),
     "Head": ((0.0, -0.043, 1.587), (0.0, -0.043, 1.86), "Neck"),
-    # Native T-pose arm joints scaled to cozy comic-cartoon arm length.
+    # Native T-pose arm joints matching both Quaternius Modular packs and UAL.
     "LeftShoulder": ((0.098, -0.064, 1.395), (0.153, -0.060, 1.432), "Chest"),
-    "LeftArm": ((0.153, -0.060, 1.432), (0.310, -0.056, 1.432), "LeftShoulder"),
-    "LeftForearm": ((0.310, -0.056, 1.432), (0.511, -0.086, 1.432), "LeftArm"),
+    "LeftArm": ((0.153, -0.060, 1.432), (0.334, -0.056, 1.432), "LeftShoulder"),
+    "LeftForearm": ((0.334, -0.056, 1.432), (0.568, -0.086, 1.432), "LeftArm"),
     "RightShoulder": ((-0.098, -0.064, 1.395), (-0.153, -0.060, 1.432), "Chest"),
-    "RightArm": ((-0.153, -0.060, 1.432), (-0.310, -0.056, 1.432), "RightShoulder"),
-    "RightForearm": ((-0.310, -0.056, 1.432), (-0.511, -0.086, 1.432), "RightArm"),
+    "RightArm": ((-0.153, -0.060, 1.432), (-0.334, -0.056, 1.432), "RightShoulder"),
+    "RightForearm": ((-0.334, -0.056, 1.432), (-0.568, -0.086, 1.432), "RightArm"),
     "LeftLeg": ((0.098, -0.045, 0.964), (0.098, -0.087, 0.533), "Hips"),
     "LeftShin": ((0.098, -0.087, 0.533), (0.098, -0.062, 0.080), "LeftLeg"),
     "LeftFoot": ((0.098, -0.062, 0.080), (0.098, -0.220, 0.020), "LeftShin"),
@@ -346,29 +346,49 @@ def _import_quaternius_parts(glb_file):
                 v.co.x = sign * new_ax
         leg_ob.data.update()
 
-    # Shorten arms by 14%, gracefully taper & smooth bare forearms, and replace
-    # Quaternius's spiky 5-prong claw hands with clean sculpted comic-cartoon hands.
+    # Keep natural full arm length while eliminating Quaternius's bulky "Popeye"
+    # forearm swell (making forearms clearly slimmer than upper arms & body on
+    # both bare skin and long sleeves) and attaching slender sculpted comic hands.
     if "body" in result:
         body_ob = result["body"]
-        # 1. Measure pack-specific wrist centerline per side before shortening.
+        # 1. Sample smooth local arm centerline (cy, cz) along X in 8 bins per side.
+        arm_bins = (0.24, 0.29, 0.34, 0.39, 0.44, 0.49, 0.54, 0.582)
+        arm_profiles = {}
         wrist_centers = {}
         for side in (-1, 1):
-            w_pts = [
-                v.co
-                for v in body_ob.data.vertices
-                if 0.54 <= side * v.co.x <= 0.59 and 1.28 <= v.co.z <= 1.56
-            ]
-            if w_pts:
-                wy = sum(p.y for p in w_pts) / len(w_pts)
-                wz = sum(p.z for p in w_pts) / len(w_pts)
-            else:
-                wy, wz = -0.105, 1.438
-            wrist_centers[side] = (wy, wz)
+            prof = []
+            fallback_y, fallback_z = -0.095, 1.438
+            for bx in arm_bins:
+                b_pts = [
+                    v.co
+                    for v in body_ob.data.vertices
+                    if bx - 0.026 <= side * v.co.x <= bx + 0.026 and 1.26 <= v.co.z <= 1.58
+                ]
+                if len(b_pts) >= 4:
+                    cy = 0.5 * (min(p.y for p in b_pts) + max(p.y for p in b_pts))
+                    cz = 0.5 * (min(p.z for p in b_pts) + max(p.z for p in b_pts))
+                    fallback_y, fallback_z = cy, cz
+                else:
+                    cy, cz = fallback_y, fallback_z
+                prof.append((bx, cy, cz))
+            arm_profiles[side] = prof
+            wrist_centers[side] = (prof[-1][1], prof[-1][2])
 
-        # 2. Shorten arms (0.86x beyond shoulder X=0.16), gently taper forearms,
-        #    and tuck spiky Quaternius finger vertices smoothly inside the sculpted
-        #    comic palm center so the arm mesh stays 100% watertight & closed
-        #    (preventing normals_make_consistent from ever flipping forearm faces).
+        def _arm_center(side, ax):
+            prof = arm_profiles[side]
+            if ax <= prof[0][0]:
+                return prof[0][1], prof[0][2]
+            if ax >= prof[-1][0]:
+                return prof[-1][1], prof[-1][2]
+            for i in range(len(prof) - 1):
+                x0, y0, z0 = prof[i]
+                x1, y1, z1 = prof[i + 1]
+                if x0 <= ax <= x1:
+                    f = (ax - x0) / max(1e-5, x1 - x0)
+                    return y0 + (y1 - y0) * f, z0 + (z1 - z0) * f
+            return prof[-1][1], prof[-1][2]
+
+        # 2. Identify bare-skin vertices vs cloth/shared sleeve vertices.
         skin_mat_idx = next(
             (i for i, m in enumerate(body_ob.data.materials) if m and _base_mat_name(m.name) == "Skin"),
             None,
@@ -384,80 +404,118 @@ def _import_quaternius_parts(glb_file):
                     non_skin_verts.update(poly.vertices)
             skin_only_verts -= non_skin_verts
 
+        # 3. Reshape forearms monotonically thinner than upper arms (watertight,
+        #    full natural X length preserved) and tuck old spiky fingers inside palm.
         for v in body_ob.data.vertices:
             ax = abs(v.co.x)
-            if ax > 0.16 and 1.24 <= v.co.z <= 1.58:
-                sign = 1.0 if v.co.x >= 0.0 else -1.0
-                new_ax = 0.16 + (ax - 0.16) * 0.86
-                wy, wz = wrist_centers[int(sign)]
-                if new_ax > 0.515 and v.index in skin_only_verts:
-                    # Tuck old spiky fingers cleanly inside the sculpted comic palm.
-                    palm_c = Vector((sign * 0.535, wy, wz - 0.003))
-                    v.co = palm_c + (Vector((sign * new_ax, v.co.y, v.co.z)) - palm_c) * 0.12
+            if ax > 0.23 and 1.24 <= v.co.z <= 1.58:
+                sign = 1 if v.co.x >= 0.0 else -1
+                wy, wz = wrist_centers[sign]
+                if ax > 0.590 and v.index in skin_only_verts:
+                    # Tuck old spiky Quaternius fingers cleanly inside the comic palm.
+                    palm_c = Vector((sign * 0.608, wy, wz - 0.002))
+                    v.co = palm_c + (v.co - palm_c) * 0.12
+                    continue
+
+                cy, cz = _arm_center(sign, ax)
+                dy = v.co.y - cy
+                dz = v.co.z - cz
+                r = math.hypot(dy, dz)
+                if r < 1e-5:
+                    continue
+
+                if v.index in skin_only_verts and ax >= 0.275:
+                    # Bare upper-arm -> elbow -> forearm -> wrist: sleek tapered comic tube.
+                    t = max(0.0, min(1.0, (ax - 0.275) / (0.585 - 0.275)))
+                    u = t ** 0.72
+                    ry_t = 0.0290 * (1.0 - u) + 0.0155 * u
+                    rz_t = 0.0270 * (1.0 - u) + 0.0142 * u
+                    theta = math.atan2(dz, dy)
+                    ey = math.cos(theta) * ry_t
+                    ez = math.sin(theta) * rz_t
+                    # Blend 85% smooth comic ellipse + 15% scaled original, capped to target.
+                    ny = ey * 0.85 + dy * 0.50 * 0.15
+                    nz = ez * 0.85 + dz * 0.50 * 0.15
+                    ell = math.hypot(ny / ry_t, nz / rz_t)
+                    if ell > 1.0:
+                        ny /= ell
+                        nz /= ell
+                    v.co.y = cy + ny
+                    v.co.z = cz + nz
                 else:
-                    v.co.x = sign * new_ax
-                    if new_ax > 0.28:
-                        t = min(1.0, (new_ax - 0.28) / 0.23)
-                        taper = 1.0 - 0.18 * t
-                        v.co.y = wy + (v.co.y - wy) * taper
-                        v.co.z = wz + (v.co.z - wz) * taper
+                    # Clothed sleeves & cuffs: taper cleanly from upper sleeve to slim cuff.
+                    t_c = max(0.0, min(1.0, (ax - 0.23) / (0.585 - 0.23)))
+                    u_c = t_c ** 0.78
+                    ry_c = 0.0440 * (1.0 - u_c) + 0.0225 * u_c
+                    rz_c = 0.0430 * (1.0 - u_c) + 0.0215 * u_c
+                    slim = 1.0 - 0.20 * u_c
+                    ny = dy * slim
+                    nz = dz * slim
+                    ell = math.hypot(ny / ry_c, nz / rz_c)
+                    if ell > 1.0:
+                        ny /= ell
+                        nz /= ell
+                    v.co.y = cy + ny
+                    v.co.z = cz + nz
         body_ob.data.update()
 
-        # 3. Sculpt clean, rounded comic-cartoon hands (palm + softly curved unified
-        #    fingers + distinct friendly thumb) matching the 2D reference sheet.
+        # 4. Sculpt slender, natural-reach comic hands at the true wrist (X=0.585..0.748)
+        #    with 40° natural pronation so both thumb and curved fingers read clearly
+        #    in Frontal, 3/4, and Profile views.
         if skin_mat is not None:
             hand_objs = []
             for side in (-1, 1):
                 wy, wz = wrist_centers[side]
                 bone_name = "LeftForearm" if side > 0 else "RightForearm"
                 hparts = []
-                # Smooth wrist-to-palm bridge & rounded palm.
+                # Slender palm bridging smoothly from the slimmed wrist.
                 _add_uv_sphere(
                     hparts,
-                    (side * 0.540, wy, wz - 0.003),
-                    (0.042, 0.028, 0.017),
+                    (side * 0.622, wy + 0.002, wz - 0.002),
+                    (0.042, 0.021, 0.0135),
                     skin_mat,
                     segs=10,
                     rings=7,
+                    rot=(0.0, side * math.radians(5), 0.0),
                 )
-                # Unified softly-curled comic fingers segment (no spiky claw gaps).
+                # Unified softly-curved comic mid-fingers.
                 _add_uv_sphere(
                     hparts,
-                    (side * 0.578, wy + 0.002, wz - 0.010),
-                    (0.036, 0.024, 0.013),
+                    (side * 0.677, wy + 0.005, wz - 0.010),
+                    (0.038, 0.0185, 0.0110),
                     skin_mat,
                     segs=10,
                     rings=7,
                     rot=(0.0, side * math.radians(14), 0.0),
                 )
-                # Softly curled rounded fingertips lobe.
+                # Tapered rounded comic fingertips curving gently toward the thigh.
                 _add_uv_sphere(
                     hparts,
-                    (side * 0.606, wy + 0.004, wz - 0.021),
-                    (0.024, 0.019, 0.011),
+                    (side * 0.722, wy + 0.006, wz - 0.022),
+                    (0.028, 0.0145, 0.0088),
                     skin_mat,
                     segs=8,
                     rings=6,
-                    rot=(0.0, side * math.radians(28), 0.0),
+                    rot=(0.0, side * math.radians(25), 0.0),
                 )
-                # Distinct friendly rounded comic thumb on the inner-front (-Y) side.
+                # Distinct slender comic thumb angled 40° inward-and-forward.
                 _add_uv_sphere(
                     hparts,
-                    (side * 0.546, wy - 0.028, wz - 0.011),
-                    (0.024, 0.014, 0.011),
+                    (side * 0.622, wy - 0.017, wz - 0.014),
+                    (0.025, 0.0095, 0.0090),
                     skin_mat,
                     segs=8,
                     rings=6,
-                    rot=(0.0, side * math.radians(16), side * math.radians(-26)),
+                    rot=(math.radians(18), side * math.radians(24), side * math.radians(-24)),
                 )
                 _add_uv_sphere(
                     hparts,
-                    (side * 0.566, wy - 0.037, wz - 0.020),
-                    (0.017, 0.011, 0.009),
+                    (side * 0.654, wy - 0.026, wz - 0.024),
+                    (0.022, 0.0080, 0.0078),
                     skin_mat,
                     segs=8,
                     rings=5,
-                    rot=(0.0, side * math.radians(30), side * math.radians(-14)),
+                    rot=(math.radians(10), side * math.radians(28), side * math.radians(-14)),
                 )
                 for hp in hparts:
                     vg = hp.vertex_groups.new(name=bone_name)
@@ -506,7 +564,7 @@ def _assign_comic_uvs(obj, slot, item_id=None):
         for li, p in zip(loop_indices, pts):
             if slot == "top":
                 if abs(cx) > 0.22:
-                    arm_t = clamp01((abs(p.x) - 0.22) / 0.29, 0.0, 1.0)
+                    arm_t = clamp01((abs(p.x) - 0.22) / 0.36, 0.0, 1.0)
                     u = 0.54 + 0.42 * arm_t
                     v_top = 0.82 + 0.14 * clamp01((1.50 - p.z) / 0.14, 0.0, 1.0)
                 elif cy <= -0.02:
