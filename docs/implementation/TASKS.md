@@ -18,13 +18,13 @@
 
 ## Lane `DEV` — CI, Visual-QA & Repo-Hygiene (ChatGPT)
 
-### `DEV-01` · `P0` · `OPEN` — Screenshot-Harness härten & S02-Ladebug fixen
+### `DEV-01` · `P0` · `REWORK` — Screenshot-Harness härten & S02-Ladebug fixen
 - **Scope:** `lib/ui/shop/seedshop_screen.dart`, `test_screenshots/capture_screens_test.dart`, `test_screenshots/screenshot_harness.dart`.
-- **Problem:** In CI Run `#173` (`51844112114`) zeigt `s02_seedshop.png` (27 KB) nur den `CircularProgressIndicator`. `_waitForFinder()` bricht nach ~1,5 s still ab, ohne Fehler zu werfen, und fotografiert den Spinner.
-- **Aufgabe:**
-  1. In `SeedshopScreen._loadData()` unabhängige Asset-Ladevorgänge per `Future.wait` parallelisieren (und in `capture_screens_test.dart` bei Bedarf vorwärmen).
-  2. `_waitForFinder()` so härten, dass bei Timeout ein harter Testfehler geworfen wird **und** nach `settle` geprüft wird, dass kein `CircularProgressIndicator` mehr sichtbar ist.
-  3. Verifizieren, dass `s02_seedshop` die echte S02-Szene rendert (nicht den Spinner).
+- **Problem:** In CI Run `#173` (`51844112114`) zeigt `s02_seedshop.png` (27 KB) nur den `CircularProgressIndicator`.
+- **QM-Befund (`0b40f0b8`, CI `51869895048`):** Parallelisierung (`Future.wait`) und harter Fehler bei Spinner/Timeout sind gut — **aber** `60 × 25 ms` reale Wartezeit sind nur **~1,5 s** (die Fehlermeldung zeigt fälschlich `3000 ms`). Deshalb laufen in der CI jetzt **beide** Screens (`s01_growshop` und `s02_seedshop`) in den Timeout.
+- **Nacharbeit:**
+  1. In `test_screenshots/capture_screens_test.dart` (`setUpAll`) die großen JSONs vorwärmen (analog `dmi_shops_screen_test.dart`: `growshop_catalog.json`, `growshop_equipment_mapping.json`, `equipment_frames_index.json`, `seedshop_catalog.json`, `seedshop_strain_mapping.json`, `S01_growshop_layout.json`, `S02_seedshop_layout.json`, `starter_setup.json`) **und** in `_waitForFinder()` ein echtes `Stopwatch`-Timeout (z. B. `10 s` Wall-Time) statt `maxAttempts * 50` verwenden.
+  2. Prüfen, dass `Visual · Stage A Screenshots` komplett grün durchläuft und echte `s01_growshop.png` / `s02_seedshop.png` (> 500 KB) erzeugt.
 
 ### `DEV-02` · `P1` · `OPEN` — C01-2D-Altlasten & alte Workflows aufräumen
 - **Scope:** Alte 2D-C01-Sprites, `c01_*.dart`, 3 alte C01-Workflows (`.github/workflows/assets-approve-character.yml`, `assets-c01-two-pass-candidates.yml`, `assets-normalize-c01-masters-webp.yml`), `.github/workflows/dev-build-pipeline.yml`, ggf. ungenutzte Legacy-Screens (`home_screen`/`shop_screen`).
@@ -69,10 +69,11 @@
 - **Aufgabe:**
   1. Sobald `DEV-01` einen echten S02-Screenshot liefert: Proportionen, Tür-Occlusion, Walker-Polygon und Überlappung des kompakten Offers-Sheets mit den Hotspots prüfen und ggf. korrigieren.
 
-### `WORLD-02` · `P1` · `OPEN` — S03/S04/S08 Szenen-Feinschliff (Walkable, Occlusion, Animation)
-- **Scope:** `lib/game/world_stage_screen.dart` / `lib/ui/game/world_stage_screen.dart`, `lib/game/tent_interior_stage.dart`, `game_assets/scenes/S08_stadtpark/S08_stadtpark_layout.json`, zugehörige Tests unter `test/game/**`.
-- **Aufgabe:**
-  1. Anhand der Stage-A-Screenshots (`s03_wohnzimmer`, `s04_grow_room`, `s08_stadtpark`) Bodenanker, Walkable-Polygone, HUD-Abstände und vorhandene Layer-Animationen prüfen und sichtbare Ausreißer korrigieren.
+### `WORLD-02` · `P1` · `REWORK` — S03/S04/S08 Szenen-Feinschliff (Walkable, Occlusion, Animation)
+- **Scope:** `lib/game/world_scene_stages.dart`, `lib/ui/game/world_stage_screen.dart`, `lib/game/tent_interior_stage.dart`, `game_assets/scenes/S08_stadtpark/S08_stadtpark_layout.json`, zugehörige Tests unter `test/game/**`.
+- **QM-Befund (`3075ee72`, CI `51869895048`):**
+  1. `dart format` schlägt fehl in `test/game/world_scene_layer_composition_test.dart`.
+  2. Test `S08 composes L2 and L3 layers` schlägt fehl: `world-stage-l2-patrol` height ist **`102.0`** (`0.34 × 300 px`), Assertion erwartet **`< 100`**. Assertion auf realistischen Wert (z. B. `<= 110`) oder Sprite-Höhe anpassen + Datei formatieren.
 
 ### `WORLD-03` · `P1` · `OPEN` — `S10_entsorgung` (133 importierte WebPs) für Runtime vorbereiten
 - **Scope:** `game_assets/scenes/S10_entsorgung/**` (read-only), `lib/game/scene_manager.dart`, `pubspec.yaml`, zugehörige Tests unter `test/game/**`.
@@ -102,9 +103,9 @@
 
 ### `AUDIO-01` · `P0` · `IN_PROGRESS` — 58 vorsortierte WAV-Kandidaten final prüfen & verarbeiten
 - **Scope:** `docs/assets/AUDIO_SOURCE_SCREENING.md`, `docs/assets/AUDIO_NEEDS_MATRIX.md` (6-Spalten-Vertrag unverändert), `game_assets/audio/source_candidates/**`, `game_assets/audio/sfx/**`.
-- **Stand (25.12.2026):** 180 WAVs wurden auf 58 namensbezogene Kandidaten ausgedünnt (122 entfernt), pauschale OGG-Ableitungen bereinigt.
+- **Stand (26.12.2026):** Metadata-/Provenienz-Audit (`cdecbad8`) fertig: alle **58/58 WAVs** gegen `SOURCE_CATALOG.csv` gematcht. **Noch offen:** lokale Lizenztexte (`licenses/sfx-kit/`, `licenses/soundkit/`) ergänzen, passende Treffer via `process_audio.py` als QA-OGG ableiten und `AUDIO_NEEDS_MATRIX.md` aktualisieren.
 - **Aufgabe:**
-  1. Die 58 verbliebenen Kandidaten gegen konkrete `sound_id`-Zeilen auf Fit, Lizenz/Provenienz und Qualität prüfen; bestätigte Treffer über `process_audio.py` als QA-OGG ableiten und in der Matrix dokumentieren.
+  1. Fehlende Lizenzbelege vendorn (oder dokumentieren), bestätigte Kandidaten gegen konkrete `sound_id`-Zeilen in `AUDIO_NEEDS_MATRIX.md` zuordnen und über `process_audio.py` als QA-OGG erzeugen.
 
 ### `AUDIO-02` · `P0` · `OPEN` — Fehlende P0-Cue-Familien beschaffen & gebündelte Hörproben bauen
 - **Scope:** `docs/assets/AUDIO_ASSET_ACQUISITION_PLAN.md`, `docs/assets/FREESOUND_SOURCES.md`, `docs/assets/AUDIO_NEEDS_MATRIX.md`, `game_assets/audio/**`.
@@ -114,12 +115,17 @@
 
 ---
 
-## Lane `CHAR` — 3D-Charakter & Steuerung (ChatGPT — bei Bedarf)
+## Lane `CHAR` — 3D-Charakter & Steuerung (ChatGPT)
 
-### `CHAR-01` · `P1` · `OPEN` — 3D-Pose, Bodenanker & Steuerungs-Feinschliff gegen Screenshots prüfen
-- **Scope:** `lib/game/character/**`, `lib/game/walker_character.dart`, `test/game/**`.
+### `CHAR-02` · `P1` · `OPEN` — 30 neue Quaternius-UAL-Animationen an Spielaktionen anbinden
+- **Scope:** `lib/game/character/**`, `lib/game/walker_character.dart`, `lib/game/gameplay_interaction.dart`, zugehörige Tests unter `test/game/**`.
 - **Aufgabe:**
-  1. Anhand der Stage-A-Screenshots (`character_designer.png`, `s01_growshop.png`, `s03_wohnzimmer.png`, `s08_stadtpark.png`) 3/4-Silhouette, Schatten-Bodenkontakt und Lauf-/Zielindikator prüfen; kleinere Ausreißer gezielt korrigieren + Tests grün halten.
+  1. Prüfen, welche der 30 neuen retargeteten Clips in `modular_humanoid_v1.glb` (`739a9be9` / `f79d9648`) sinnvoll auf echte Spielmomente (`idle`, `walk`, `run`, `inspect`, `water_plant`, `celebrate`, Warten/Interaktion) gemappt werden können, und fehlende Übergänge sauber verdrahten.
+
+### `CHAR-03` · `P1` · `OPEN` — Kleiderschrank- & Touch-Steuerungs-Feinschliff
+- **Scope:** `lib/ui/character/character_designer_screen.dart`, `lib/game/walker_character.dart`, `test/game/**`.
+- **Aufgabe:**
+  1. Anhand der neuesten Stage-A-Screenshots (`character_designer.png`) und der 3 Steuerungsmodi (`hybridTap`, `clickToActionOnly`, `floatingJoystick`) Proportionen, Lesbarkeit und Zielindikator-Verhalten prüfen und verfeinern.
 
 ---
 
@@ -134,4 +140,5 @@
 - **Runde 1 (`95e6bab`, `4b2ece5`, `cdfb003`, `5642cff`, `778e852`):** `DONE (QM)` — GLB-Cache/Cel-Shading, `InteractionController`, S08 spielbar, Basis-Audio-Matrix, TTS-Benchmark `#180`.
 - **Runde 2 (`7d09a2f`, `bebe577`, `05a8129`, `f5fbe8f`, `7ade01c`, `6cd13ab`, `378fa1f`, `6fa08a6`):** `DONE (QM)` — 3D-Renderer/Blender-Upgrade, S01 auf 100 % + `S01_PIPELINE_FINDINGS.md`, 139-Cue-Audio-Matrix, Audio-RMS/Harvest/Footstep-Fixes, Voice-Katalog, natives `qwen3-tts`-Backend, `MVP_MISSING_ASSETS_SPEC.md`.
 - **Asset-Import & Wiring (`68878bf`, `f5db0d6`, `8c1e415`, `dec6054`, `c2c668f`, `d8d1632`):** `DONE (QM)` — 128 Equipment-Sheets → 514 WebP-Frames, `S10_entsorgung` (133 WebP), `S08_stadtpark_layout.json`, Equipment-Frames an Shop & Zelt angebunden.
-- **25.12. Batch (`3c350a7`, `49b08a3`, `abd86ff`, `b5cb349`, `8286357`, `ce08e7e`):** `DONE (QM)` — Quaternius-CC0-Charaktere + 2D-Ligne-Claire-Stil, S01 Bottom-Edge-Alignment, S02 datengetriebenes Layout + Offers-Sheet, Stage-A-Screenshot-Workflow (`DEV · Build Pipeline` `51844112114` komplett grün; S02-Screenshot-Spinner folgt in `DEV-01`).
+- **25.12. Batch (`3c350a7`, `49b08a3`, `abd86ff`, `b5cb349`, `8286357`, `ce08e7e`):** `DONE (QM)` — Quaternius-CC0-Charaktere + 2D-Ligne-Claire-Stil, S01 Bottom-Edge-Alignment, S02 datengetriebenes Layout + Offers-Sheet, Stage-A-Screenshot-Workflow (`DEV · Build Pipeline` `51844112114` komplett grün).
+- **26.12. `CHAR-01` & UAL (`90d7d52c`, `739a9be9`, `0025b7f0`, `f79d9648`):** `DONE (QM)` — weiche kürzeste Drehung (`interpolateYawDegrees`) + `walker-target-indicator` (alle `CHAR-01`-Tests grün); Quaternius CC0 Universal Animation Library (30 retargetete Clips), `ASSETS · Build 3D Characters` (`51869895114`) grün, `modular_humanoid_v1.glb` neu gebaut.
