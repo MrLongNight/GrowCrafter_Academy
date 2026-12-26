@@ -15,7 +15,7 @@
 - Regressionstest prüft Start und Rückkehr der Ankunftsgeste.
 - **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=s01_growshop,s08_stadtpark]` und/oder `[ci:android=02_s01_growshop]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
 
-## `CHAR-06` · `P2` · `IN_PROGRESS` — CC0-3D-Cannabis-Pflanze (`hemp_bs.blend`) per Blender-Action auswerten
+## `CHAR-06` · `P2` · `DEFERRED` — CC0-3D-Cannabis-Pflanze (`hemp_bs.blend`) per Blender-Action auswerten
 - **Scope:** `.github/workflows/char-06-inspect-hemp-plant.yml`, `tools/plant_factory/inspect_plant_blend.py` (ohne Roh-`.blend` ins Git zu committen!).
 - **Quelle (Google Drive, NICHT ins Repo legen):** `https://drive.google.com/drive/folders/1oMDRlh3lT0jID0uW-rYg5fuGXAXGVZG_`
   - `Hemp Weed Cannabis Sativa.zip` (16,4 MB, File-ID `1kvoVZsbrScWqA7Tl3ecvf2hOjRSf89xw`) → enthält `hemp_bs.blend` (21,5 MB) + `84220 - LICENSE.html` (**CC0 1.0** bestätigt).
@@ -31,7 +31,7 @@
   3. Kurz prüfen, warum `windAction` `frame_start=0.0, frame_end=0.0` liefert (NLA-Strip / Driver / Keyframe-Modifier?), und das Ergebnis im Markdown-Bericht festhalten.
 - **Wichtig:** Keine 16–66 MB `.blend`-Dateien ins Git-Repo committen! Kein Umbau an `lib/` oder `android/`.
 
-## `CHAR-07` · `P2` · `OPEN` — Weitere 3D-Pflanzenmodelle (`sativa_plant_mods.blend`, `sativa_plant_fixed.blend`) per Blender-Action auswerten
+## `CHAR-07` · `P2` · `IN_PROGRESS` — Weitere 3D-Pflanzenmodelle (`sativa_plant_mods.blend`, `sativa_plant_fixed.blend`) per Blender-Action auswerten
 - **Scope:** `.github/workflows/char-06-inspect-hemp-plant.yml`, `tools/plant_factory/inspect_plant_blend.py` (ohne Roh-`.blend` ins Git zu committen!).
 - **Quellen (gleicher Google-Drive-Ordner `1oMDRlh3lT0jID0uW-rYg5fuGXAXGVZG_`):**
   - `sativa_plant_mods.blend` (33,1 MB, File-ID `1Rxvz6Gyy0cv1sQPjFz8S2qp1XZX_I0DT`)
