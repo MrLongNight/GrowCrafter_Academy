@@ -350,18 +350,23 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                         icon: const Icon(Icons.arrow_back),
                       ),
                       const SizedBox(width: 12),
-                      Text(
-                        localizations.grow_room_screen_title,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 1.6,
+                      Expanded(
+                        child: Text(
+                          localizations.grow_room_screen_title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.6,
+                          ),
                         ),
                       ),
-                      const Spacer(),
+                      const SizedBox(width: 8),
                       IconButton.filledTonal(
                         key: const Key('grow-open-growlink'),
                         tooltip: 'GrowLink',
+                        visualDensity: VisualDensity.compact,
                         onPressed: game == null
                             ? null
                             : () => _openGrowLink(game),
@@ -371,16 +376,23 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                         IconButton.filledTonal(
                           key: const Key('grow-open-harvest'),
                           tooltip: localizations.harvest_screen_title,
+                          visualDensity: VisualDensity.compact,
                           onPressed: widget.onOpenHarvest,
                           icon: const Icon(Icons.inventory_2_outlined),
                         ),
-                      Text(
-                        localizations.grow_room_screen_plant_count(
-                          plants.length,
-                        ),
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          localizations.grow_room_screen_plant_count(
+                            plants.length,
+                          ),
+                          maxLines: 1,
+                          textAlign: TextAlign.end,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ],
@@ -391,7 +403,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       alignment: Alignment.bottomCenter,
                       child: SizedBox(
                         key: const Key('grow-room-status-panel'),
-                        height: MediaQuery.sizeOf(context).height * 0.28,
+                        height: (MediaQuery.sizeOf(context).height * 0.22).clamp(112.0, 200.0),
                         child: Container(
                           width: double.infinity,
                           decoration: BoxDecoration(
