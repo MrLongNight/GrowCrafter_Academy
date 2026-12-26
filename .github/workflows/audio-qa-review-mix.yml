@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       candidate_map:
-        description: "JSON array: scene, category, sound_id, source (relative to free-sfx-library), kind=oneshot"
+        description: "JSON array: scene, category, sound_id, source (relative to free-sfx-library), kind=oneshot|loop|track"
         required: true
         type: string
         default: "[]"
@@ -87,7 +87,7 @@ jobs:
               folder = stage_root / group
               folder.mkdir(parents=True, exist_ok=True)
               stem = re.sub(r"[^a-z0-9_]+", "_", sound_id).strip("_")
-              destination = folder / f"{stem}__oneshot_NEW.wav"
+              destination = folder / f"{stem}__{kind}_NEW{source.suffix.lower()}"
               if destination.exists():
                   raise SystemExit(f"Duplicate staged output: {destination}")
               shutil.copy2(source, destination)
@@ -95,7 +95,8 @@ jobs:
                   "sound_id": sound_id,
                   "source": source_rel,
                   "staged": str(destination.relative_to(stage_root)),
-                  "qa_file": f"{stem}_oneshot_QA.ogg",
+                  "kind": kind,
+                  "qa_file": f"{stem}_{kind}_QA.ogg",
               })
           Path("dist").mkdir(exist_ok=True)
           Path("dist/candidate_groups.json").write_text(
@@ -105,7 +106,7 @@ jobs:
           print(f"Staged {len(seen_ids)} candidate(s) in {len(groups)} scene/category group(s).")
           PY
 
-      - name: Convert staged WAVs to technical QA OGG
+      - name: Convert staged audio sources to technical QA OGG
         if: github.event_name == 'workflow_dispatch'
         shell: bash
         run: |

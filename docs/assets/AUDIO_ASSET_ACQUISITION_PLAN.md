@@ -1,7 +1,7 @@
 # AUDIO-02 — Beschaffungsplan für fehlende P0-Cue-Familien
 
 **Stand:** 26.12.2026  
-**Status:** Beschaffung vorbereitet; noch keine neuen Audiodateien importiert oder QA-freigegeben.
+**Status:** 17 zusätzliche CC0-Originaldateien importiert; 12 Cue-Verweise für den gebündelten Review vorbereitet. Noch keine neuen Dateien akustisch freigegeben.
 
 ## Ausgangslage
 
@@ -114,6 +114,10 @@ Bestehende Kandidaten und Lizenzhinweise bleiben in `FREESOUND_SOURCES.md`. Vor 
 - `global.alarm.warning` — Warnstatuswechsel
 - `global.alarm.critical` — kritischer Alarmstatuswechsel
 
+## Bereits importierte CC0-Kandidaten (26.12.2026)
+
+17 Originaldateien aus `free-sfx-library` sind jetzt im Projektarchiv vorhanden. Sie umfassen Stadt-/Innenraum-Ambiences, Wind-/Wasser-/Regen-/Pumpen-Loops, Fußschritte auf Gras/Beton sowie Papier- und Tier-One-shots. Einzeldateien, Quellpfade, Dauer, Format und SHA-256 stehen in `AUDIO_CC0_IMPORTS.md`; die originalen CC0-Lizenzbelege liegen neben dem Kandidatenarchiv. 12 davon sind in `audio-candidate-review-map.json` für die gebündelte technische Verarbeitung referenziert.
+
 ## Verarbeitungs- und Freigaberegeln
 
 1. **Nur Originaldateien** übernehmen; pro Datei Quelle, Titel, Urheber, exakte URL, Lizenz/Version, Abrufdatum, Originalformat, Sample-Rate, Bit-Tiefe, Kanäle, Dauer, Dateigröße und SHA-256 dokumentieren.
@@ -125,6 +129,6 @@ Bestehende Kandidaten und Lizenzhinweise bleiben in `FREESOUND_SOURCES.md`. Vor 
 
 ## Workflow-Kompatibilität / offene Technik
 
-`.github/workflows/audio-qa-review-mix.yml` akzeptiert aktuell nur `kind=oneshot` und WAV-Dateien aus dem vorhandenen `free-sfx-library`-Archiv. Es kann deshalb **nicht** direkt die hier benötigten Ambience- und Loop-Dateien oder externe Quellen verarbeiten. Vor der ersten externen Beschaffungsrunde muss der Workflow um einen sicheren, explizit kuratierten Importpfad erweitert werden oder die externen Originale müssen kontrolliert in den vorhandenen QA-Prozess übernommen werden. Keine externen Dateien in das bestehende Archiv kopieren und keine Matrix-Cue-Status ohne QA-Ergebnis ändern.
+`.github/workflows/audio-qa-review-mix.yml` akzeptiert nun explizit kuratierte Kandidaten als `oneshot`, `loop` oder `track` in WAV/MP3/OGG/M4A/FLAC aus dem lokalen CC0-Kandidatenarchiv. `process_audio.py` prüft Loops auf Grenzsprünge; Tracks werden als längere Hörproben verarbeitet. Keine Matrix-Cue-Status ohne QA-Ergebnis ändern.
 
-**Aktueller Stand:** Recherche-Shortlist und 51-Cue-Backlog dokumentiert. In diesem Schritt wurden keine Audiodateien heruntergeladen, abgespielt, konvertiert oder in Runtime übernommen. Es existieren daher noch keine neuen QA-OGGs oder Sammel-Hörproben.
+**Aktueller Stand:** 17 CC0-Originaldateien sind im Quellarchiv. Der erweiterte Workflow und die 12er Review-Auswahl sind vorbereitet; der tatsächliche Workflow-Dispatch und die akustische Prüfung stehen als nächster Verarbeitungsschritt aus. Keine Runtime-Promotion erfolgt.

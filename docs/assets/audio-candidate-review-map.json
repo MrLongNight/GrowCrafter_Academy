@@ -82,5 +82,89 @@
     "sound_id": "global.camera.scan",
     "source": "soundkit/sfx/camera-shutter-click.wav",
     "kind": "oneshot"
+  },
+  {
+    "scene": "city",
+    "category": "ambience",
+    "sound_id": "city.ambience.day",
+    "source": "redeclipse-ambience/city_15.ogg",
+    "kind": "track"
+  },
+  {
+    "scene": "city",
+    "category": "ambience",
+    "sound_id": "city.ambience.night",
+    "source": "redeclipse-ambience/city_16.ogg",
+    "kind": "track"
+  },
+  {
+    "scene": "s03",
+    "category": "ambience",
+    "sound_id": "s03.ambience.livingroom",
+    "source": "barty-motion-graphics/ambience/fs-329533-room-tone-in-an-apartment-livi.ogg",
+    "kind": "track"
+  },
+  {
+    "scene": "s04",
+    "category": "ambience",
+    "sound_id": "s04.ambience.bedroom",
+    "source": "barty-motion-graphics/ambience/fs-329569-roomtone-bedroom-yew.ogg",
+    "kind": "track"
+  },
+  {
+    "scene": "s01",
+    "category": "equipment",
+    "sound_id": "s01.dwc.loop",
+    "source": "lavender-cc0-sounds/30-cc0-sfx-loops/pump_01.ogg",
+    "kind": "loop"
+  },
+  {
+    "scene": "s02",
+    "category": "equipment",
+    "sound_id": "s02.aerocloner.loop",
+    "source": "lavender-cc0-sounds/30-cc0-sfx-loops/pump_02.ogg",
+    "kind": "loop"
+  },
+  {
+    "scene": "s05",
+    "category": "ambience",
+    "sound_id": "s05.ambience.weather",
+    "source": "lavender-cc0-sfx-loops/rain.ogg",
+    "kind": "loop"
+  },
+  {
+    "scene": "s08",
+    "category": "ambience",
+    "sound_id": "s08.ambience.night",
+    "source": "redeclipse-ambience/eerie_wind.ogg",
+    "kind": "track"
+  },
+  {
+    "scene": "s08",
+    "category": "foley",
+    "sound_id": "s08.buddy.foley",
+    "source": "lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_grass_000.ogg",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s06",
+    "category": "foley",
+    "sound_id": "s06.pedestrians",
+    "source": "lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_concrete_000.ogg",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s05",
+    "category": "foley",
+    "sound_id": "s05.dog",
+    "source": "lavender-cc0-sounds/80-CC0-creature-SFX/barking_01.ogg",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s08",
+    "category": "foley",
+    "sound_id": "s08.handover",
+    "source": "lavender-cc0-sounds/100-CC0-SFX/paper_01.ogg",
+    "kind": "oneshot"
   }
 ]
