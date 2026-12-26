@@ -58,6 +58,8 @@ void main() {
 
         expect(catalog.starterSetupTotal, 457);
         expect(catalog.starterSetupTotal, lessThanOrEqualTo(startingCoins));
+        expect(startingCoins - catalog.starterSetupTotal, 43);
+        expect(catalog.itemById('amber_drift_seed_pack')?.basePrice, 15);
       },
     );
 

@@ -4,7 +4,7 @@
 - **Commit:** `945f2a68` *(CI `51881791515` läuft noch; Antigravity prüft `dart run tool/sim_balance.dart` lokal)*
 - **Scope:** `lib/core/sim/**`, `docs/quality/balance_report.md`, `docs/implementation/M3-simulation-status.md`, `test/core/sim/**`.
 
-## `GAME-02` · `P1` · `OPEN` — Economy- & Spieltempo-Balance prüfen
+## `GAME-02` · `P1` · `READY_FOR_QM` — Economy- & Spieltempo-Balance geprüft
 - **Scope:** `game_assets/runtime/data/starter_setup.json`, `lib/core/economy/**`, `docs/quality/balance_report.md`, `test/core/economy/**`.
 - **Aufgabe:** Start-Coins, Starter-Setup-Kosten, Samenpreise, Job-Verdienst und Ernte-Belohnung durchrechnen (erster Durchlauf ohne Sackgasse finanzierbar?). Engpässe beheben + Unit-Tests.
 

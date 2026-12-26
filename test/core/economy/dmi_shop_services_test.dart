@@ -70,6 +70,47 @@ void main() {
   });
 
   test(
+    'starter setup leaves enough coins for the first playable seed pack',
+    () {
+      final now = DateTime.utc(2026, 12, 16, 10);
+      var state = GameState.initial(nowUtc: now, rng: SeededRng(31));
+      state = state.copyWith(
+        academyProgress: AcademyProgressService.unlockMvpCoreEntry(
+          tree: tree,
+          progress: state.academyProgress,
+        ).progress,
+      );
+
+      for (final item in starterSetup.items) {
+        for (var index = 0; index < item.quantity; index++) {
+          final result = growshop.purchase(
+            state: state,
+            productId: item.productId,
+            occurredAtUtc: now,
+          );
+          expect(result.succeeded, isTrue, reason: item.productId);
+          state = result.state;
+        }
+      }
+      expect(state.wallet.coins, 183);
+
+      final firstSeed = seedshop.purchase(
+        state: state,
+        productId: 'seed_t1_01',
+        occurredAtUtc: now.add(const Duration(seconds: 1)),
+      );
+      expect(firstSeed.succeeded, isTrue);
+      expect(firstSeed.state.wallet.coins, 167);
+      expect(
+        parseInventory(firstSeed.state.inventory)
+            .singleWhere((entry) => entry.itemId == 'seed_t1_01')
+            .remainingUnits,
+        3,
+      );
+    },
+  );
+
+  test(
     'Growshop enforces D-061/D-063/D-066, multi-slot bundles and 3 pots',
     () {
       final now = DateTime.utc(2026, 12, 16, 10);
