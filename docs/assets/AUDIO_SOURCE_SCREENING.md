@@ -345,13 +345,18 @@ Der Workflow wurde im Repository vorbereitet, aber in diesem Commit nicht ausgel
 
 ### 10.1 Konkrete Startauswahl für den gebündelten Kandidaten-Review
 
-Die Datei `docs/assets/audio-candidate-review-map.json` enthält eine kleine,
-deterministische Startauswahl aus den in Abschnitt 9 dokumentierten
-Dateinamen-Mappings. Sie ist ausschließlich ein **Review-Input**: Die
-Sound-IDs bleiben vorläufig, Alternativ-Takes und Mehrdeutigkeiten sind
-bewusst nicht als Treffer bestätigt. Die Auswahl ist auf eindeutige,
-dateinamensnahe One-shots begrenzt und erzeugt Sammelproben je
-Szene/Kategorie; sie ist keine Runtime-Zuordnung.
+Die Datei `docs/assets/audio-candidate-review-map.json` enthält eine
+gezielte Startauswahl von 12 Kandidaten für 11 Szene/Kategorie-Gruppen.
+Alle 12 `sound_id`-Werte wurden gegen die Bedarfsmatrix geprüft; alle
+Quellpfade stammen aus dem 58er-Katalog. Bereits mit QA belegte Cues
+(`s04.zipper.open/close`, `global.ui.button/error`) wurden aus der Auswahl
+entfernt, damit keine unnötigen Ersatz-Takes verarbeitet werden.
+
+Die Liste ist ausschließlich ein **Review-Input**: Sound-IDs bleiben
+vorläufig, und dateinamensnahe Zuordnungen sind keine akustische Bestätigung.
+Ein Kandidat für einen zusammengesetzten Cue (z. B. Tüteninhalt/Glas) deckt
+nicht automatisch alle Teilereignisse ab. Die Auswahl erzeugt Sammelproben
+je Szene/Kategorie; sie ist keine Runtime-Zuordnung.
 
 Der Dispatch wurde in dieser Änderung **nicht** ausgeführt. Die grüne
 Push-Ausführung `51905533810` prüfte nur den bestehenden 14-Dateien-Mix,

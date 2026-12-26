@@ -42,20 +42,6 @@
     "kind": "oneshot"
   },
   {
-    "scene": "s04",
-    "category": "foley",
-    "sound_id": "s04.zipper.open",
-    "source": "sfx-kit/swishes-and-zips/zip-in-medium.wav",
-    "kind": "oneshot"
-  },
-  {
-    "scene": "s04",
-    "category": "foley",
-    "sound_id": "s04.zipper.close",
-    "source": "sfx-kit/swishes-and-zips/zip-out-medium.wav",
-    "kind": "oneshot"
-  },
-  {
     "scene": "s03",
     "category": "phone",
     "sound_id": "s03.phone.vibration",
@@ -67,13 +53,6 @@
     "category": "foley",
     "sound_id": "s04.curing.jar",
     "source": "sfx-kit/foley/foley-glass-touch.wav",
-    "kind": "oneshot"
-  },
-  {
-    "scene": "s05",
-    "category": "foley",
-    "sound_id": "s05.ball.glass",
-    "source": "soundkit/sfx/glass-3.wav",
     "kind": "oneshot"
   },
   {
@@ -95,20 +74,6 @@
     "category": "alarms",
     "sound_id": "global.alarm.critical",
     "source": "sfx-kit/notifications/notification-alert-clear.wav",
-    "kind": "oneshot"
-  },
-  {
-    "scene": "global",
-    "category": "ui",
-    "sound_id": "global.ui.error",
-    "source": "sfx-kit/notifications/notification-error-clear.wav",
-    "kind": "oneshot"
-  },
-  {
-    "scene": "global",
-    "category": "ui",
-    "sound_id": "global.ui.button",
-    "source": "soundkit/sfx/digital-click.wav",
     "kind": "oneshot"
   },
   {
