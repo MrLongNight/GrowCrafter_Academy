@@ -233,6 +233,7 @@ def export_probe(output_path):
     scene = bpy.context.scene
     originals = list(scene.objects)
     pairs, mesh_copies, material_copies = [], [], []
+    decimate_ratios = {}
     for original in originals:
         if original.type not in {"MESH", "ARMATURE", "EMPTY"}:
             continue
@@ -254,10 +255,12 @@ def export_probe(output_path):
             new.parent = mapping[old.parent]
         new.matrix_world = old.matrix_world.copy()
     for duplicate in mesh_copies:
+        ratio = 0.08 if duplicate.name.lower() == "terrain" else 0.25
+        decimate_ratios[duplicate.name] = ratio
         modifier = duplicate.modifiers.new(
             name="Probe_Decimate", type="DECIMATE"
         )
-        modifier.ratio = 0.25
+        modifier.ratio = ratio
         bpy.context.view_layer.objects.active = duplicate
         duplicate.select_set(True)
         try:
@@ -299,6 +302,7 @@ def export_probe(output_path):
     for material in material_copies:
         if material.users == 0:
             bpy.data.materials.remove(material)
+    return decimate_ratios
 
 
 def main():
@@ -311,7 +315,7 @@ def main():
     bpy.ops.wm.open_mainfile(filepath=str(source))
     report = build_report(source)
     glb = output / "plant_probe.glb"
-    export_probe(glb)
+    report["probe_decimate_ratios"] = export_probe(glb)
     size = glb.stat().st_size
     report["probe_glb"] = {
         "file": glb.name,
@@ -321,7 +325,7 @@ def main():
         "within_target": 150 * 1024 <= size <= 600 * 1024,
     }
     report["probe_notes"] = [
-        "Copied mesh objects use a 0.25 Decimate ratio.",
+        "Copied mesh objects use a 0.25 Decimate ratio; Terrain uses 0.08.",
         "File textures are resized in-memory to a 512px maximum edge.",
         "Legacy diffuse/mix materials are converted on copied materials "
         "to glTF Principled BSDF nodes; packed color and normal images "
@@ -363,6 +367,9 @@ def main():
             "| {name} | {type} | {vertices_evaluated} | "
             "{triangles_evaluated} |".format(**obj)
         )
+    lines.extend(["", "## Probe decimation", ""])
+    for name, ratio in report["probe_decimate_ratios"].items():
+        lines.append(f"- {name}: {ratio:.2f}")
     lines.extend(["", "## Rig and animation", ""])
     lines.append("- Armatures: " + json.dumps(report["armatures"]))
     lines.append("- Actions: " + json.dumps(report["actions"]))
