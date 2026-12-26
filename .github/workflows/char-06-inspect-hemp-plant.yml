@@ -38,10 +38,12 @@ jobs:
       - name: Download source archive from Google Drive
         shell: bash
         env:
-          DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
-          BLEND_PATH: ${{ inputs.blend_path }}
+          DRIVE_FILE_ID: ${{ inputs.drive_file_id || '1kvoVZsbrScWqA7Tl3ecvf2hOjRSf89xw' }}
+          BLEND_PATH: ${{ inputs.blend_path || 'hemp_bs.blend' }}
         run: |
           set -euo pipefail
+          test -n "$DRIVE_FILE_ID"
+          test -n "$BLEND_PATH"
           python -m pip install --disable-pip-version-check gdown
           mkdir -p /tmp/plant-source inspection-output
           gdown "$DRIVE_FILE_ID" \
