@@ -1,0 +1,93 @@
+name: "CHAR · Compare CC0 cannabis plant sources"
+
+on:
+  push:
+    paths:
+      - "tools/plant_factory/inspect_plant_blend.py"
+      - ".github/workflows/char-07-compare-plant-sources.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: char-07-plant-source-comparison
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: hemp_bs
+            drive_id: "1kvoVZsbrScWqA7Tl3ecvf2hOjRSf89xw"
+            filename: "hemp_bs.blend"
+            archive: true
+          - key: sativa_plant_mods
+            drive_id: "1Rxvz6Gyy0cv1sQPjFz8S2qp1XZX_I0DT"
+            filename: "sativa_plant_mods.blend"
+            archive: false
+          - key: sativa_plant_fixed
+            drive_id: "1k-Q57k2zoNv4yE7zh9dvvJgf8PThefYI"
+            filename: "sativa_plant_fixed.blend"
+            archive: false
+    steps:
+      - name: Checkout inspection tools
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download source from Google Drive
+        shell: bash
+        env:
+          DRIVE_FILE_ID: ${{ matrix.drive_id }}
+          SOURCE_NAME: ${{ matrix.filename }}
+          IS_ARCHIVE: ${{ matrix.archive }}
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check gdown
+          mkdir -p /tmp/plant-source inspection-output/${{ matrix.key }}
+          if [[ "$IS_ARCHIVE" == "true" ]]; then
+            gdown "$DRIVE_FILE_ID" --output /tmp/plant-source/source.zip
+            unzip -q /tmp/plant-source/source.zip -d /tmp/plant-source/unpacked
+            SOURCE_FILE="$(find /tmp/plant-source/unpacked -type f -name "$SOURCE_NAME" -print -quit)"
+            test -n "$SOURCE_FILE"
+            cp "$SOURCE_FILE" /tmp/plant-source/source.blend
+          else
+            gdown "$DRIVE_FILE_ID" --output "/tmp/plant-source/$SOURCE_NAME"
+            cp "/tmp/plant-source/$SOURCE_NAME" /tmp/plant-source/source.blend
+          fi
+          test -s /tmp/plant-source/source.blend
+          echo "Downloaded $SOURCE_NAME: $(stat -c '%s' /tmp/plant-source/source.blend) bytes"
+
+      - name: Install Blender 4.2.21
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://mirror.blender.org/release/Blender4.2/blender-4.2.21-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          mkdir -p /opt/blender
+          tar -xJf /tmp/blender.tar.xz --strip-components=1 -C /opt/blender
+          /opt/blender/blender --background --version
+
+      - name: Inspect source and export 1024px full-quality probe
+        shell: bash
+        env:
+          SOURCE_NAME: ${{ matrix.filename }}
+        run: |
+          set -euo pipefail
+          /opt/blender/blender --background --python-exit-code 1 \
+            --python tools/plant_factory/inspect_plant_blend.py -- \
+            --blend /tmp/plant-source/source.blend \
+            --output "inspection-output/${{ matrix.key }}" \
+            --texture-max-edge 1024 --decimate-ratio 1.0
+
+      - name: Upload source report and GLB
+        uses: actions/upload-artifact@v4
+        with:
+          name: char-07-${{ matrix.key }}-inspection
+          path: inspection-output/${{ matrix.key }}/
+          if-no-files-found: error
+          retention-days: 30
