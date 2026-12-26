@@ -128,6 +128,16 @@ double characterGroundOffsetY({
   required double fitScale,
 }) => 207 - maxY * fitScale;
 
+/// Keeps the contact shadow proportional to the projected character width.
+@visibleForTesting
+double characterGroundShadowWidth(double projectedWidth) =>
+    (projectedWidth * 0.72).clamp(48.0, 72.0).toDouble();
+
+/// Keeps the outer ink contour readable at small and large render scales.
+@visibleForTesting
+double characterOutlineHalfWidth(double fitScale) =>
+    (0.86 * fitScale).clamp(0.62, 1.04).toDouble();
+
 /// Whether the 2D comic face overlay is visible for [yawDegrees].
 @visibleForTesting
 bool isComicFaceVisible(double yawDegrees) =>
@@ -856,15 +866,16 @@ class _HumanoidPainter extends CustomPainter {
     canvas.save();
     canvas.translate(origin.dx, origin.dy);
     canvas.scale(scale);
+    final shadowWidth = characterGroundShadowWidth(rangeX * fitScale);
     canvas.drawOval(
-      const Rect.fromLTWH(18, 207, 64, 9),
-      Paint()..color = const Color(0x2E2B211D),
+      Rect.fromLTWH(50 - shadowWidth / 2, 202.5, shadowWidth, 9),
+      Paint()..color = const Color(0x382B211D),
     );
 
     final headBounds = _computeHeadBounds(headSkinPoints, faceAnchorPoints);
     final allTriangles = <_ProjectedTriangle>[];
     // Clean, even medium-fine European comic ink contour weight.
-    final inkHalfWidth = (0.78 * fitScale).clamp(0.56, 0.96).toDouble();
+    final inkHalfWidth = characterOutlineHalfWidth(fitScale);
     final seamHalfWidth = inkHalfWidth * 0.52;
     final creaseHalfWidth = inkHalfWidth * 0.30;
     const lightX = -0.42;

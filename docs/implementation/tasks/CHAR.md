@@ -2,9 +2,9 @@
 
 > **Chat-Ausgabe:** Im Chat nur kurz (Task-ID, Commit-Hash, 1–2 Zeilen Ergebnis). Alle Details/Probleme hier in die Datei schreiben.
 
-## `CHAR-04` · `P1` · `OPEN` — 3D-Comic-Stil (`3c47bf2f`) visuell gegen Goldens prüfen
+## `CHAR-04` · `P1` · `READY_FOR_QM` — 3D-Comic-Stil (`3c47bf2f`) visuell gegen Goldens prüfen
 - **Scope:** `lib/game/character/modular_3d_character_sprite.dart`, `tools/character_factory/build_modular_glb.py`, `test/game/**`.
-- **Aufgabe:** Nach dem Umstieg auf den warmen Western-Comic-Stil (`3c47bf2f` / `074eee65`) Gesichts-Silhouette, Outlines, Kleidungskanten und Bodenanker auf den neuesten Stage-A-Screenshots prüfen; Ausreißer gezielt korrigieren.
+- **Ergebnis:** Stage-A-Growshop-Golden geprüft. Außenkonturen sind bei kleinen Rendergrößen kräftiger; der Bodenschatten skaliert mit der projizierten Figurbreite und bleibt am festen Bodenanker. Regressionstests decken Konturgrenzen, Schattenbreite und Bodenanker ab.
 
 ## `CHAR-05` · `P2` · `OPEN` — Emote-/Idle-Varianz in Szenen einbinden
 - **Scope:** `lib/game/walker_character.dart`, `lib/game/character/**`, `test/game/**`.

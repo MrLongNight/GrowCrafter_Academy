@@ -11,6 +11,31 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+
+  group('Western comic character rendering geometry', () {
+    test('contact shadow follows character width and stays bounded', () {
+      expect(characterGroundShadowWidth(20), 48);
+      expect(characterGroundShadowWidth(80), closeTo(57.6, 0.0001));
+      expect(characterGroundShadowWidth(200), 72);
+    });
+
+    test('outer contour remains legible across render scales', () {
+      expect(characterOutlineHalfWidth(0.5), 0.62);
+      expect(characterOutlineHalfWidth(1), closeTo(0.86, 0.0001));
+      expect(characterOutlineHalfWidth(2), 1.04);
+    });
+
+    test('lowest projected vertex is anchored to the ground baseline', () {
+      for (final fitScale in [24.0, 64.0, 120.0]) {
+        final offset = characterGroundOffsetY(
+          maxY: 2.4,
+          fitScale: fitScale,
+        );
+        expect(offset + 2.4 * fitScale, closeTo(207, 0.0001));
+      }
+    });
+  });
+
   group('Bundled modular character GLB', () {
     test('loads the starter mesh and its named action clips', () async {
       final model = await GlbCharacterModel.load();
