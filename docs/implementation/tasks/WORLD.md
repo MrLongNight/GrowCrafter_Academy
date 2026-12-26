@@ -7,7 +7,9 @@
 - **Scope:** `lib/game/seedshop_scene_stage.dart`, `lib/ui/shop/seedshop_screen.dart`, `game_assets/scenes/S02_seedshop/S02_seedshop_layout.json`, `test/game/**`, `test/ui/shop/**`.
 - **Aufgabe:** Proportionen, Tür-Occlusion, Walker-Polygon und Überlappung des Offers-Sheets mit den Hotspots prüfen und korrigieren.
 - **Umsetzung:** Walker-Laufbereich und Spawn-/Hotspot-Ziel auf den sichtbaren Bodenstreifen oberhalb des initialen Offers-Sheets begrenzt. Widget-Test prüft, dass die Walker-Figur beim initialen Sheet-Zustand vollständig oberhalb der Sheet-Kante bleibt.
+- **CI-Prüfung (Commit-Tag):** Bei Nacharbeit Commit-Message um `[ci:screenshots=s02_seedshop]` und `[ci:android=03_s02_seedshop]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
 
 ## `WORLD-04` · `P1` · `OPEN` — S04 Grow-Room / Zelt-Ansicht visuell prüfen
 - **Scope:** `lib/game/tent_interior_stage.dart`, `lib/ui/game/grow_room_screen.dart`, `test/game/tent_interior_stage_test.dart`.
 - **Aufgabe:** Anhand von `s04_grow_room.png` (und später `s04_grow_room_open`) die Zelt-Platzierung, HUD-Abstände und Fallback-Karten auf 16:9 & 20:9 prüfen und sichtbare Ausreißer korrigieren.
+- **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` und `[ci:android=05_s04_grow_room]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
