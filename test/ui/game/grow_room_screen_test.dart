@@ -160,37 +160,40 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('keeps the tent stage and status panel visible on both viewports', (
-    tester,
-  ) async {
-    for (final size in [const Size(960, 540), const Size(1000, 450)]) {
-      tester.view.physicalSize = size;
-      tester.view.devicePixelRatio = 1;
-      await tester.pumpWidget(
-        const ProviderScope(
-          child: MaterialApp(
-            localizationsDelegates: [
-              ...GlobalMaterialLocalizations.delegates,
-              AppLocalizations.delegate,
-            ],
-            supportedLocales: AppLocalizations.supportedLocales,
-            locale: Locale('de'),
-            home: GrowRoomScreen(),
+  testWidgets(
+    'keeps the tent stage and status panel visible on both viewports',
+    (tester) async {
+      for (final size in [const Size(960, 540), const Size(1000, 450)]) {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        await tester.pumpWidget(
+          const ProviderScope(
+            child: MaterialApp(
+              localizationsDelegates: [
+                ...GlobalMaterialLocalizations.delegates,
+                AppLocalizations.delegate,
+              ],
+              supportedLocales: AppLocalizations.supportedLocales,
+              locale: Locale('de'),
+              home: GrowRoomScreen(),
+            ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('grow-room-tent-stage')), findsOneWidget);
-      expect(find.byKey(const Key('grow-room-status-panel')), findsOneWidget);
-      expect(
-        tester.getSize(find.byKey(const Key('grow-room-status-panel'))).height,
-        closeTo(size.height * 0.28, 0.1),
-      );
-      expect(tester.takeException(), isNull);
-    }
-    tester.view.resetPhysicalSize();
-    tester.view.resetDevicePixelRatio();
-  });
+        );
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('grow-room-tent-stage')), findsOneWidget);
+        expect(find.byKey(const Key('grow-room-status-panel')), findsOneWidget);
+        expect(
+          tester
+              .getSize(find.byKey(const Key('grow-room-status-panel')))
+              .height,
+          closeTo(size.height * 0.28, 0.1),
+        );
+        expect(tester.takeException(), isNull);
+      }
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    },
+  );
 
   testWidgets('shows plant metrics and waters through PlayerActions', (
     tester,
