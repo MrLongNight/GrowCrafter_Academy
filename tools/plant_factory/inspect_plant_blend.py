@@ -295,6 +295,19 @@ def export_probe(output_path, hero_object="", texture_max_edge=1024, decimate_ra
             for modifier in current.modifiers:
                 if modifier.type == "ARMATURE" and modifier.object:
                     allowed.add(modifier.object)
+            if current.type == "MESH":
+                for particle_system in current.particle_systems:
+                    settings = particle_system.settings
+                    if settings and settings.instance_object:
+                        instance = settings.instance_object
+                        if instance not in allowed:
+                            allowed.add(instance)
+                            pending.append(instance)
+                    if settings and settings.instance_collection:
+                        for instance in settings.instance_collection.objects:
+                            if instance not in allowed:
+                                allowed.add(instance)
+                                pending.append(instance)
     for original in originals:
         if original not in allowed:
             continue
