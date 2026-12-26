@@ -38,9 +38,10 @@
 - **Workflow-Dokumentation:** Am Report-Schritt festgehalten, dass Diagnosedaten auch nach fehlgeschlagenen E2E-Läufen erzeugt werden und der abschließende Schritt den Runner-Exit-Code durchsetzt.
 - **Verifikation:** CI-Ausführung der neuen Python-Unit-Tests steht nach Commit noch aus; bis zum grünen Lauf bleibt der Task `IN_PROGRESS`.
 
-## `DEV-05` · `P1` · `OPEN` — `flutter_scene` im Android-/CI-Setup vorbereiten
-- **Scope:** `pubspec.yaml`, `pubspec.lock`, `android/app/src/main/AndroidManifest.xml`, ggf. `.github/workflows/**`.
-- **Aufgabe:** `flutter_scene` (`^0.25.0`, Flutter 3.47.6+ / Impeller) sauber als Dependency ergänzen, in `android/app/src/main/AndroidManifest.xml` unter `<application>` den Pflicht-Key `io.flutter.embedding.android.EnableFlutterGPU=true` setzen und prüfen, dass der Android-CI-Build grün durchläuft. **Noch kein** Umbau an Gameplay-Screens (`lib/ui/**`, `lib/game/**`).
-- **Hinweis:** Auf Android wird `--enable-flutter-gpu` per CLI ignoriert (Flutter Issue #186297), der Manifest-Key ist Pflicht.
-- **CI-Prüfung (Commit-Tag):** Android-Build / `[ci:screenshots=s04_grow_room]` prüfen; Ergebnis hier kurz dokumentieren.
+## `DEV-05` · `P1` · `IN_PROGRESS` — `flutter_scene` im Android-/CI-Setup vorbereiten
+- **Scope:** `pubspec.yaml`, `pubspec.lock`, `android/app/src/main/AndroidManifest.xml`, Android-CI.
+- **Dependency:** `flutter_scene: ^0.25.0` ergänzt. Der Resolver muss Version 0.25.1 wählen: 0.25.0 verlangt Flutter 3.50, 0.25.1 unterstützt Flutter 3.47.6+ und passt damit zur bestehenden Toolchain.
+- **Android:** `io.flutter.embedding.android.EnableFlutterGPU=true` als `<meta-data>` unter `<application>` ergänzt; Impeller bleibt der native Renderer.
+- **Gameplay:** Keine Dateien unter `lib/ui/**` oder `lib/game/**` verändert.
+- **Verifikation/Restarbeit:** `pubspec.lock` muss mit Flutter 3.47.6+ neu aufgelöst und committed werden; danach Android-APK-Build sowie `[ci:screenshots=s04_grow_room]` prüfen. Bis dahin bleibt der Task `IN_PROGRESS`.
 
