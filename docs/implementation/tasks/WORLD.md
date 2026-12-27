@@ -10,7 +10,7 @@
 - **QM-Prüfung:** Szene, Tür-/Tisch-Occlusion, Walker-Laufpolygon und initiale Offers-Sheet-Kante werden mit frischen 16:9- und 20:9-Screenshots sowie Android-E2E geprüft. Freigabe erst nach Sichtprüfung der Artefakte.
 - **CI-Prüfung (Commit-Tag):** `[ci:screenshots=s02_seedshop]` `[ci:viewport=all]` `[ci:android=03_s02_seedshop]`.
 
-## `WORLD-05` · `P0` · `REWORK` — S01 Growshop: vorhandene Assets anhand Screenshot korrigieren
+## `WORLD-05` · `P0` · `DONE` — S01 Growshop: vorhandene Assets anhand Screenshot korrigieren
 - **Scope:** `lib/game/growshop_scene_stage.dart`, `lib/ui/shop/dmi_growshop_screen.dart`, `game_assets/scenes/S01_growshop/S01_growshop_layout.json`, `test/game/**`, `test/ui/shop/**`.
 - **Ablauf:** Zuerst aktuellen S01-Screenshot aufnehmen und visuell prüfen. Danach die konkret sichtbaren Fehlplatzierungen, Größen- und Occlusion-Fehler beheben; nicht pauschal neue Assets suchen oder ersetzen. Anschließend erneut Screenshot aufnehmen und prüfen. Erst danach S02, S03, S05, S06 und S08 einzeln in derselben Reihenfolge bearbeiten.
 - **Screenshot-Befund:** In 16:9 und 20:9 sind die Außenverkehr-Sprites im Fenster unverhältnismäßig groß für die Gebäudeperspektive; Fahrrad/Passanten dominieren die Fensteröffnungen.
