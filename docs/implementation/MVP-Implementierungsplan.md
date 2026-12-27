@@ -1,6 +1,6 @@
 # GrowCrafter Academy — Projektplanung (Master-Überblick)
 
-**Stand:** 26.12.2026 · **Task-Steuerung:** [`TASKS.md`](TASKS.md) → eigene Datei pro Lane unter [`tasks/`](tasks/)
+**Stand:** 28.12.2026 · **Task-Steuerung:** [`TASKS.md`](TASKS.md) → eigene Datei pro Lane unter [`tasks/`](tasks/)
 
 > **Ziel:** Ein spielbares **2D-Adult-Comic-Lernspiel** im 16:9-Querformat (DE/EN, echtes Life-Sim-Gefühl, **0 % Pay-to-Win**, rein kosmetische IAPs) — reif für den **Google Play Store Release 1.0**.
 
@@ -9,6 +9,10 @@
 ## 1. Verbindliche Leitplanken
 - **Datenmodell:** `skill_tree.json`, `growshop_catalog.json`, `seedshop_catalog.json`, `growshop_equipment_mapping.json`. MVP-Kerntracks: **T1** (Erde & Indoor), **T8** (Genetik/Samen, ohne Klone), **T9** (Ernte/Trocknung/Curing).
 - **Stil & Format:** 16:9-Querformat (Hochformat nur eBook-Lesemodus). 2D-Adult-Comic (`#3B2A20` Outlines, Cel-Shading). 3D-Toon-Charakter auf Quaternius-CC0-Basis im 2D-Ligne-Claire-Stil (`Modular3DCharacterSprite`).
+- **Szenenprinzip:** Bestehende 2D-Szenen-Hintergründe, Props und UI-Assets bleiben erhalten. 3D-Elemente werden gezielt mit den 2D-Assets kombiniert; keine pauschale Umstellung der Szenen auf 3D.
+- **3D-Rendering:** `flutter_scene` ist derzeit eine zu prüfende technische Option, noch keine freigegebene gemeinsame 3D-Engine. Zuerst In-Game-Test, Stabilitäts-/Performanceprüfung und visuelle Freigabe. Erst danach darf eine gemeinsame Rendering-Schicht für Charaktere, Pflanzen und weitere geeignete 3D-Elemente ausgerollt werden.
+- **Charaktere:** Austausch der bisherigen 3D-Charaktermodelle ist vorgesehen, aber es ist noch kein konkretes Ersatzmodell ausgewählt. Stiltreue zu den bestehenden 2D-Assets und In-Game-Sichtprüfung sind Entscheidungskriterien.
+- **Pflanzen:** Die drei untersuchten Cannabis-3D-Modelle sind Kandidaten. Sie müssen im tatsächlichen Spiel integriert und visuell geprüft werden; technische Exportdaten allein bestimmen nicht die Auswahl.
 - **Realismus:** Pflanzenstatus nur im geöffneten Zelt; Fernwerte/Alarme nur mit Smart-Grow-Controller (`GrowLink`).
 - **Workflow:** Direkt auf `main`, **keine PRs**, 1 gesammelter Commit mit `[<TASK-ID>]` pro Task. ChatGPT hat **keine lokale Flutter/Dart-CLI** — Tests/Format/Analyze prüft GitHub CI / Antigravity. Erledigte Tasks (`DONE (QM)`) werden aus den Lane-Dateien gelöscht.
 
@@ -30,7 +34,39 @@
 
 ---
 
-## 3. Phasen bis Release 1.0
+## 3. 3D-Rendering-Roadmap (neue verbindliche Reihenfolge)
+
+Die Roadmap trennt technische Erprobung, Modellentscheidungen und spätere Skalierung. Ein Pilot ist keine Freigabe für einen flächendeckenden Einsatz.
+
+### Phase A — `flutter_scene` testen, bevor eine Engine-Entscheidung fällt
+1. `DEV-05`: Android-/CI-Testpfad und isolierten In-Game-Pilot stabilisieren.
+2. `DEV-06`: technische Testmatrix, Laufzeit-/Lifecycle-/Performance-Tests und echte In-Game-Visual-QA durchführen.
+3. Bestehende 2D-Szenenassets bleiben während der gesamten Testphase unverändert erhalten und sichtbar.
+4. Ergebnis muss eine dokumentierte Empfehlung sein: freigeben, nacharbeiten oder verwerfen. Die Freigabe erteilt der Nutzer nach Prüfung der tatsächlichen Spielansicht.
+
+### Phase B — 3D-Charaktermodelle visuell neu bewerten
+1. `CHAR-08`: passende Modellkandidaten anhand der 2D-Art-Direction suchen und vergleichbar vorbereiten.
+2. Noch keine Modellwahl vorwegnehmen. Auswahl erfolgt erst nach In-Game-Sichtprüfung durch den Nutzer.
+3. `CHAR-09` bleibt bis zur Modellentscheidung und flutter_scene-Freigabe blockiert.
+
+### Phase C — Cannabis-3D-Modelle im laufenden Spiel prüfen
+1. `CHAR-07` liefert technische Vergleichsdaten, aber keine visuelle Endauswahl.
+2. `WORLD-06`: alle drei Kandidaten (`hemp_bs`, `sativa_plant_mods`, `sativa_plant_fixed`) im tatsächlichen Growzelt-Spielscreen als Pilot integrieren.
+3. Bestehende 2D-Zelt-/Szenenassets bleiben als Hintergrund und Komposition erhalten.
+4. Nutzer beurteilt Aussehen und Anpassungsbedarf anhand echter Android-In-Game-Aufnahmen. Modellfreigabe bleibt offen bis zur Sichtprüfung.
+
+### Phase D — Gemeinsame 3D-Rendering-Schicht ausbauen (gesperrt bis Phase A freigegeben)
+1. `WORLD-07`: Architektur und wiederverwendbare 3D-Render-Schicht für geeignete Weltobjekte.
+2. Nur 3D-Elemente migrieren, die tatsächlich davon profitieren; 2D-Hintergründe/Assets bleiben erhalten.
+
+### Phase E — Weitere Szenen schrittweise anbinden (gesperrt bis Phase A freigegeben)
+1. `WORLD-08`: geeignete 3D-Elemente pro Szene einzeln integrieren und im echten Spiel prüfen.
+2. `CHAR-09`: ausgewähltes Charaktermodell erst nach Modellfreigabe und Renderer-Freigabe integrieren.
+3. Keine globale Migration oder Ersetzung der 2D-Szenen.
+
+---
+
+## 4. Phasen bis Release 1.0
 1. **Phase 1 — Spielbarer Kern-Loop am Handy:** `DEV-01`, `GAME-01`, `WORLD-01`, `WORLD-02`, `AUDIO-01`/`02` + erste Ladung Pflanzenwachstums-Sprites & T1-Kursinhalte.
 2. **Phase 2 — Kompletter MVP-Inhalt:** `ASSETS-01`/`02`, `WORLD-03` (`S10`), `DEV-02`/`03`, `GAME-02`/`03`, `CHAR-02`/`03`, Tracks T8/T9 + fehlende Gemini-Grafiken, TTS-Entscheidung.
 3. **Phase 3 — Monetarisierung & Store-Vorbereitung:** Play Billing, `.aab`/Signing, App-Größen-Check (PAD), Crash-Reporting, Recht/DSGVO, Store-Listing.
@@ -39,7 +75,7 @@
 
 ---
 
-## 4. Offene Nutzer-Lieferungen *(Hörproben sind KEINE Blocker)*
+## 5. Offene Nutzer-Lieferungen *(Hörproben sind KEINE Blocker)*
 - **P0 · Kurse & Fragenpools (Gemini):** DE/EN für **T1, T8, T9** nach `game_assets/runtime/content/`.
 - **P1 · Fehlende Grafiken (Gemini):** Pflanzenwachstums-Sequenzen (`sprites/pflanzen/`), Ernte/UI, `S09_job_lager`-Bilder, 21 `sem*`-Equipment-Sheets, 9 `clone_*`-Sheets, lesbare Dateinamen für `seedshop_products` & `S07_balkon`.
 - **Optional · Probehören:** Gebündelte Audio-Sammelprobe pro Szene/Kategorie · TTS-Benchmark `#180` bzw. nativer `qwen3-tts`-Lauf (`confirm_generation=true`).
