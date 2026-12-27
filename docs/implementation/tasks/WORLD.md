@@ -6,8 +6,8 @@
 - **Voraussetzung erfüllt:** `DEV-01` ist `DONE (QM)` (echtes `s02_seedshop.png` liegt als Golden unter `test_screenshots/goldens/reference_16_9/` vor).
 - **Scope:** `lib/game/seedshop_scene_stage.dart`, `lib/ui/shop/seedshop_screen.dart`, `game_assets/scenes/S02_seedshop/S02_seedshop_layout.json`, `test/game/**`, `test/ui/shop/**`.
 - **Aufgabe:** Proportionen, Tür-Occlusion, Walker-Polygon und Überlappung des Offers-Sheets mit den Hotspots prüfen und korrigieren.
-- **Umsetzung:** Walker-Laufbereich und Spawn-/Hotspot-Ziel auf den sichtbaren Bodenstreifen oberhalb des initialen Offers-Sheets begrenzt. Widget-Test prüft, dass die Walker-Figur beim initialen Sheet-Zustand vollständig oberhalb der Sheet-Kante bleibt.
-- **QM-Prüfung:** Szene, Tür-/Tisch-Occlusion, Walker-Laufpolygon und initiale Offers-Sheet-Kante werden mit frischen 16:9- und 20:9-Screenshots sowie Android-E2E geprüft. Freigabe erst nach Sichtprüfung der Artefakte.
+- **Umsetzung:** Walker-Laufbereich und Spawn-/Hotspot-Ziel auf den sichtbaren Bodenstreifen oberhalb des initialen Offers-Sheets begrenzt. Widget-Test prüft jetzt die Walker-/Sheet-Kante sowie die Tür- und Tisch-Occlusion in 16:9 (960×540) und 20:9 (2402×1082).
+- **QM-Prüfung:** Neue viewportübergreifende Regression committed (`170a563c`). Frische 16:9-/20:9-Screenshots und Android-E2E bleiben bis zur CI-Artefaktprüfung offen; Freigabe erst nach Sichtprüfung.
 - **CI-Prüfung (Commit-Tag):** `[ci:screenshots=s02_seedshop]` `[ci:viewport=all]` `[ci:android=03_s02_seedshop]`.
 
 ## `WORLD-05` · `P0` · `DONE` — S01 Growshop: vorhandene Assets anhand Screenshot korrigieren
