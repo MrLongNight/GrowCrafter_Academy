@@ -66,6 +66,15 @@ Die Roadmap trennt technische Erprobung, Modellentscheidungen und spätere Skali
 
 ---
 
+
+### Lane-Aufträge für die Spezialisten
+- **DEV:** `DEV-05`/`DEV-06` — technische Eignung, Stabilität, Performance und In-Game-Freigabe von `flutter_scene`.
+- **CHAR:** `CHAR-08`/`CHAR-09` — visuelle Suche und spätere Integration eines erst noch auszuwählenden Charaktermodells.
+- **WORLD:** `WORLD-06`/`WORLD-07`/`WORLD-08` — Pflanzen-Pilot im bestehenden 2D-Growzelt; spätere 3D-Erweiterung nur nach Freigabe.
+- **ASSETS:** `ASSETS-05` — drei Pflanzenkandidaten samt GLB-Validierung, Importdaten und Lizenz-Provenienz für den In-Game-Vergleich vorbereiten.
+- **GAME:** `GAME-06` — sicherstellen, dass Simulation, Interaktionen, Savegames und 2D-Fallbacks durch den 3D-Pilot unverändert funktionieren.
+- **AUDIO:** `AUDIO-03` — Audio-Lifecycle und bestehende Cue-Zuordnungen während des Piloten auf Regressionen prüfen; keine unnötige 3D-Audio-Umstellung.
+
 ## 4. Phasen bis Release 1.0
 1. **Phase 1 — Spielbarer Kern-Loop am Handy:** `DEV-01`, `GAME-01`, `WORLD-01`, `WORLD-02`, `AUDIO-01`/`02` + erste Ladung Pflanzenwachstums-Sprites & T1-Kursinhalte.
 2. **Phase 2 — Kompletter MVP-Inhalt:** `ASSETS-01`/`02`, `WORLD-03` (`S10`), `DEV-02`/`03`, `GAME-02`/`03`, `CHAR-02`/`03`, Tracks T8/T9 + fehlende Gemini-Grafiken, TTS-Entscheidung.
