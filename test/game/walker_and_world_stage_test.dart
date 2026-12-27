@@ -317,6 +317,8 @@ void main() {
       ),
     );
     await tester.tapAt(const Offset(160, 310));
+    // Start the ticker on its first frame before advancing simulated time.
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
     var sprite = tester.widget<Modular3DCharacterSprite>(
