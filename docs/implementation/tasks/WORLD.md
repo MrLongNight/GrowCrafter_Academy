@@ -26,9 +26,23 @@
 - **Regression:** Viewport-Test für die neue Tagebuchhöhe angepasst. CI-Screenshot- und Android-Aufnahmen laufen; finale visuelle Freigabe erst nach Prüfung der neuen Artefakte.
 - **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` und `[ci:android=05_s04_grow_room]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
 
-## `WORLD-06` · `P2` · `OPEN` — `flutter_scene` direkt im Growzelt (S04 / S03) einbinden
-- **Abhängig von:** `DEV-05` (`flutter_scene` Android-/CI-Setup grün) und `CHAR-06` / `CHAR-07` (bestes CC0-Pflanzen-GLB in 1024-px-Qualität ausgewählt).
-- **Scope:** `lib/game/tent_interior_stage.dart`, `lib/ui/game/grow_room_screen.dart`, `test/game/tent_interior_stage_test.dart`.
-- **Aufgabe:** Kein extra Test-Screen — das ausgewählte Pflanzen-GLB direkt als transparentes `flutter_scene`-Overlay in der Growzelt-Szene über dem 2D-Hintergrund einbinden (inkl. passender Beleuchtung/Skalierung).
-- **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=s04_grow_room]` und `[ci:android=05_s04_grow_room]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
+## `WORLD-06` · `P1` · `OPEN` — Cannabis-3D-Modelle als In-Game-Pilot im Growzelt integrieren
+- **Ziel:** Die vorhandenen Cannabis-3D-Modellkandidaten müssen im tatsächlich laufenden Spiel sichtbar werden, damit der Nutzer Optik und Eignung beurteilen kann. Das ist zunächst ein **Pilot/Test**, keine endgültige Auswahl und keine Freigabe von `flutter_scene` als Engine.
+- **Abhängigkeit:** `DEV-05` muss den isolierten Android-Testpfad bereitstellen. Die technische Prüfung darf parallel zur Pflanzenintegration laufen; die gemeinsame Engine-Freigabe erfolgt erst nach DEV-06 und Nutzer-Sichtprüfung.
+- **Scope:** `lib/game/tent_interior_stage.dart`, `lib/ui/game/grow_room_screen.dart`, `test/game/tent_interior_stage_test.dart`, Pflanzen-GLB-Import-/Asset-Pipeline.
+- **Umsetzung:** Alle drei vorhandenen Kandidaten (`hemp_bs`, `sativa_plant_mods`, `sativa_plant_fixed`) als vergleichbare Testvarianten integrieren. Wenn nicht gleichzeitig performant darstellbar, einzeln über einen reproduzierbaren Dev-/Test-Schalter umschaltbar machen. Keine Vorabauswahl nur aufgrund der bisherigen technischen Empfehlung.
+- **Szenenkomposition:** Bestehende 2D-Growzelt-/Szenenassets bleiben vollständig erhalten. 3D-Pflanzen werden als räumlich korrekt positionierte Layer/Objekte in die bestehende 2D-Szene komponiert. Keine Ersetzung des 2D-Hintergrunds durch eine 3D-Raumszene.
+- **In-Game-Sichtprüfung:** Tatsächliche App auf Android starten und alle Kandidaten in der Growzeltansicht prüfen. 16:9 und 20:9; geschlossene/geöffnete Zeltansicht, Maßstab, Bodenanker, Perspektive, Blattdetails, Transparenz/Alpha, Materialfarben, Licht/Schatten, Animation/Wind, Überlagerung mit 2D-Assets und Performance dokumentieren. Screenshots/Video aus dem laufenden Spiel beilegen.
+- **Ergebnis:** Für jeden Kandidaten Nutzer-Sichtbefund und Liste erforderlicher Anpassungen festhalten (Geometrie, Texturen, Alpha, Rig/Animation, Beleuchtung, Skalierung oder Export). Status erst nach echter Sichtprüfung auf `READY_FOR_QM` setzen. Modellwahl bleibt beim Nutzer.
+
+## `WORLD-07` · `P2` · `BLOCKED` — Gemeinsame 3D-Rendering-Schicht auf weitere Weltobjekte/Szenen ausweiten
+- **Freigabe-Gate:** Erst nach technischer und visueller Nutzerfreigabe von `flutter_scene` über `DEV-05`/`DEV-06`.
+- **Ziel:** Gemeinsame 3D-Render-Infrastruktur für weitere geeignete 3D-Objekte und ausgewählte Szenenbestandteile nutzen (z. B. Pflanzen, Ausstattung, Interaktionsobjekte, Raumdetails).
+- **Leitplanke:** 2D-Szenen-Hintergründe, 2D-Props und vorhandene 2D-Artworks bleiben Standard und werden nicht pauschal ersetzt. Nur dort 3D ergänzen, wo es visuell und technisch einen belegbaren Mehrwert bringt.
+- **Aufgabe:** Nach Freigabe Architektur, wiederverwendbare Viewports/Scene-Hosts, Kamera-/Transform-Konventionen, Asset-Lifecycle und Zusammenspiel mit Flame dokumentieren und schrittweise umsetzen.
+
+## `WORLD-08` · `P2` · `BLOCKED` — Weitere Szenen kontrolliert an die freigegebene 3D-Schicht anbinden
+- **Freigabe-Gate:** Erst nach `DEV-05`/`DEV-06` und separater Planung pro Szene.
+- **Aufgabe:** Nur geeignete 3D-Elemente ergänzen; bestehende 2D-Hintergründe und Szenenassets erhalten. Jede Szene einzeln im tatsächlichen Spiel prüfen, statt eine globale Migration auszuführen.
+- **Abnahme:** 16:9/20:9, Layering/Occlusion, Interaktionen, Performance und Fallback bei nicht verfügbarer 3D-Unterstützung mit realen In-Game-Aufnahmen verifizieren.
 
