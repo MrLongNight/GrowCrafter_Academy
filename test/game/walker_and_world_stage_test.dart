@@ -298,7 +298,6 @@ void main() {
     },
   );
 
-
   testWidgets('plays a short talking-idle gesture after floor movement', (
     tester,
   ) async {
