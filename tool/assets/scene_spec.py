@@ -406,7 +406,7 @@ def compile_scene_spec(
         # original manifest value intact; integration_resolved stores the canonical value.
         if isinstance(effective_background, str):
             legacy_backgrounds = {
-                "chroma_magenta_#FF00FF": "magenta_#FF00FF",
+                "chroma_magenta_#ff00ff": "magenta_#FF00FF",
                 "pure_black_#000000": "black_#000000",
             }
             normalized_background = legacy_backgrounds.get(
