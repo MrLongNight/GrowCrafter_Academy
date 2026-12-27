@@ -7,9 +7,10 @@
 - **Scope:** `lib/core/sim/**`, `docs/quality/balance_report.md`, `test/core/sim/**`.
 - **Aufgabe:** Prüfen, warum ein Großteil der Seeds in `SimBalanceHarness` nach 150 Tagen nicht `ripe` erreicht (z. B. Blüte-Umschaltung, Photoperiode, Wachstumsrate oder `optimal-care hours = 0.0` bei `perfect`), sauber korrigieren und Unit-Tests ergänzen.
 
-## `GAME-03` · `P1` · `OPEN` — First-5-Minutes-Onboarding (Guided First Grow)
+## `GAME-03` · `P1` · `IN_PROGRESS` — First-5-Minutes-Onboarding (Guided First Grow)
 - **Scope:** `lib/core/state/**`, `lib/ui/game/**`, `lib/l10n/**`, zugehörige Tests unter `test/`.
-- **Aufgabe:** Schlanke, nicht-blockierende Onboarding-Checkliste (Samen kaufen → Zelt öffnen → Pflanze starten → erste Pflege → erster Kurs) mit DE/EN-l10n und Savegame-Status.
+- **Umsetzung:** Nicht-blockierende, ausblendbare 5-Schritte-Checkliste im World-HUD ergänzt; Schritte sind manuell abhakbar und werden unter `progress.firstGrowChecklist` im Savegame gespeichert. Labels verwenden vorhandene DE/EN-Lokalisierungen.
+- **Verifikation:** Widget-/Savegame-Tests und CI-Screenshots laufen nach Commit; bleibt bis zum grünen Lauf `IN_PROGRESS`.
 - **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=city_map,s04_grow_room]` und/oder `[ci:android=01_city_map,05_s04_grow_room]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
 
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Automatisierungs-Feedback & Alarme prüfen

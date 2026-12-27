@@ -4,6 +4,7 @@ import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:growcrafter_academy/game/world_scene_stages.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
+import 'package:growcrafter_academy/ui/game/first_grow_checklist.dart';
 import 'package:growcrafter_academy/ui/comic/comic_speech_bubble.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -42,6 +43,9 @@ final class WorldStageLabels {
     required this.disposalStation,
     required this.assetFallback,
     this.weather = 'Weather',
+    required this.firstGrowTitle,
+    required this.firstGrowSteps,
+    required this.firstGrowHide,
   });
 
   /// Localized title by scene identifier.
@@ -106,6 +110,9 @@ final class WorldStageLabels {
 
   /// Weather control label.
   final String weather;
+  final String firstGrowTitle;
+  final List<String> firstGrowSteps;
+  final String firstGrowHide;
 }
 
 /// Full-screen 16:9 home world with tap-to-walk and a compact diegetic HUD.
@@ -134,6 +141,10 @@ class WorldStageScreen extends StatefulWidget {
     this.shiftStatusLabel,
     this.isRaining = false,
     this.onToggleRain,
+    this.firstGrowCompleted = const [false, false, false, false, false],
+    this.onFirstGrowToggle,
+    this.onFirstGrowHide,
+    this.showFirstGrowChecklist = true,
     super.key,
   });
 
@@ -202,6 +213,10 @@ class WorldStageScreen extends StatefulWidget {
 
   /// Toggles the shared world weather state.
   final VoidCallback? onToggleRain;
+  final List<bool> firstGrowCompleted;
+  final ValueChanged<int>? onFirstGrowToggle;
+  final VoidCallback? onFirstGrowHide;
+  final bool showFirstGrowChecklist;
 
   @override
   State<WorldStageScreen> createState() => _WorldStageScreenState();
@@ -421,6 +436,22 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                 ),
               ),
             ),
+            if (widget.showFirstGrowChecklist &&
+                widget.onFirstGrowToggle != null &&
+                widget.onFirstGrowHide != null)
+              Positioned(
+                right: 10,
+                top: 76,
+                width: 280,
+                child: FirstGrowChecklist(
+                  title: widget.labels.firstGrowTitle,
+                  steps: widget.labels.firstGrowSteps,
+                  completed: widget.firstGrowCompleted,
+                  hideLabel: widget.labels.firstGrowHide,
+                  onToggle: widget.onFirstGrowToggle!,
+                  onHide: widget.onFirstGrowHide!,
+                ),
+              ),
             if (widget.scene == SceneId.s09JobLager &&
                 widget.shiftStatusLabel != null)
               Positioned(

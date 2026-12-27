@@ -595,6 +595,56 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       ..scheduleSave();
   }
 
+  List<bool> _firstGrowCompleted(GameState? game) {
+    final raw = game?.progress['firstGrowChecklist'];
+    final values = raw is Map ? raw['completed'] : null;
+    return List<bool>.generate(
+      5,
+      (index) => values is List && index < values.length
+          ? values[index] == true
+          : false,
+    );
+  }
+
+  bool _firstGrowDismissed(GameState? game) {
+    final raw = game?.progress['firstGrowChecklist'];
+    return raw is Map && raw['dismissed'] == true;
+  }
+
+  void _updateFirstGrowChecklist({int? toggleIndex, bool dismiss = false}) {
+    final session = ref.read(gameSessionProvider.notifier);
+    final current = session.currentState;
+    if (current == null) return;
+    final progress = Map<String, Object?>.from(current.progress);
+    final raw = progress['firstGrowChecklist'];
+    final checklist = raw is Map
+        ? Map<String, Object?>.from(raw)
+        : <String, Object?>{};
+    final rawCompleted = checklist['completed'];
+    final completed = List<bool>.generate(
+      5,
+      (index) => rawCompleted is List &&
+              index < rawCompleted.length &&
+              rawCompleted[index] == true,
+    );
+    if (toggleIndex != null && toggleIndex >= 0 && toggleIndex < 5) {
+      completed[toggleIndex] = !completed[toggleIndex];
+    }
+    checklist
+      ..['completed'] = completed
+      ..['dismissed'] = dismiss || checklist['dismissed'] == true;
+    progress['firstGrowChecklist'] = checklist;
+    session
+      ..currentState = current.copyWith(progress: progress)
+      ..scheduleSave();
+  }
+
+  void _toggleFirstGrowStep(int index) =>
+      _updateFirstGrowChecklist(toggleIndex: index);
+
+  void _dismissFirstGrowChecklist() =>
+      _updateFirstGrowChecklist(dismiss: true);
+
   Widget _buildRoute(_AppRoute route) => switch (route) {
     _AppRoute.sceneTransition => SceneTransitionScreen(
       registry: _assetRegistry,
@@ -646,8 +696,21 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
             disposalStation: l10n.world_scene_disposal_station,
             assetFallback: l10n.world_hud_asset_fallback,
             weather: l10n.world_hud_weather,
+            firstGrowTitle: l10n.academy_nav_learning,
+            firstGrowSteps: [
+              l10n.dmi_growshop_door_go_to_seed_shop,
+              l10n.world_scene_bedroom,
+              l10n.grow_room_plant,
+              l10n.death_report_watering,
+              l10n.academy_nav_learning,
+            ],
+            firstGrowHide: l10n.age_gate_back,
           ),
           isRaining: _isWorldRaining,
+          firstGrowCompleted: _firstGrowCompleted(game),
+          showFirstGrowChecklist: !_firstGrowDismissed(game),
+          onFirstGrowToggle: _toggleFirstGrowStep,
+          onFirstGrowHide: _dismissFirstGrowChecklist,
           onToggleRain: () =>
               setState(() => _isWorldRaining = !_isWorldRaining),
           onOpenMap: () {
