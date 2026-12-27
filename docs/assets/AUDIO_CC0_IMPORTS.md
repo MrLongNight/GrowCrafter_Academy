@@ -27,3 +27,16 @@ Alle folgenden Originaldateien wurden aus dem Upstream-Repository übernommen. D
 | `lavender-cc0-sounds/80-CC0-creature-SFX/barking_02.ogg` | 0.459 s | Vorbis / 48 kHz / 2 | `d0222abeebea1616996b58af320c5b08d48fd68e13d9ba85104fd64d9f8e22ba` |
 
 Die Review-Map ergänzt 12 vorläufige Cue-Verweise. Weitere Take-Dateien im Archiv sind zusätzliche Auswahlkandidaten. Ambience-/Roomtone-Dateien sind als `track`, Loop-Dateien als `loop` und einzelne Ereignisse als `oneshot` markiert. Alle Zuordnungen bleiben vorläufig bis zur akustischen Prüfung.
+
+## Ergänzende Importe aus dem bestehenden Upstream-Katalog
+
+| Lokaler Kandidatenpfad | Dauer | Format / Rate / Kanäle | SHA-256 |
+|---|---:|---|---|
+| `soundkit/sfx/confirm-ui-beep.wav` | 0.238 s | PCM 24-bit / 44100 Hz / 2 ch | `8455567858583702bad83d6899408a55ac819861c8de971a9793a2adf6cb3862` |
+| `soundkit/sfx/error-notification-tone.wav` | 0.332 s | PCM 24-bit / 44100 Hz / 2 ch | `6d97c93c962dc767054133d58688780d21f42d7c7489866e5d06d2c705e524e6` |
+| `soundkit/sfx/paper-crumple.wav` | 1.231 s | PCM 24-bit / 96000 Hz / 2 ch | `bbf0e4ea6f6b294f046786db1265ae678b1cdccab494237eb3d909e95c42d4c0` |
+| `sfx-kit/money/money-coin-drop.wav` | 0.681 s | PCM 24-bit / 48000 Hz / 1 ch | `618325d7d3a72b17a5768c43bc7dc85087abcd10e0450106e19bc34ca601e579` |
+| `sfx-kit/interface/click-toggle-on-medium.wav` | 0.034 s | PCM 24-bit / 48000 Hz / 1 ch | `18e1a177e69d9a6884a5fee9654525f50627dce62adeb86c214ddf37bb0f6f55` |
+| `sfx-kit/interface/click-toggle-off-medium.wav` | 0.051 s | PCM 24-bit / 48000 Hz / 1 ch | `39a4bea830b740a426a7930073ee001ab83a426a081585760b96493645cba8c2` |
+| `sfx-kit/mechanical/mechanical-switch-heavy.wav` | 0.099 s | PCM 24-bit / 48000 Hz / 1 ch | `8efa3f5ffb984eb05f381f39c21d6588c841f13941673657f0648e6511e81e17` |
+| `soundkit/sfx/cash-register-closing.wav` | 1.884 s | PCM 24-bit / 44100 Hz / 2 ch | `ce379a8fc472db5e0f661b4af7427eb99d66b66706c7d495420a794d4160eb5e` |

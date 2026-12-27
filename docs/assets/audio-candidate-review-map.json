@@ -166,5 +166,61 @@
     "sound_id": "s08.handover",
     "source": "lavender-cc0-sounds/100-CC0-SFX/paper_01.ogg",
     "kind": "oneshot"
+  },
+  {
+    "scene": "s03",
+    "category": "ui",
+    "sound_id": "s03.phone.notification",
+    "source": "soundkit/sfx/confirm-ui-beep.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "global",
+    "category": "alarms",
+    "sound_id": "global.alarm.critical",
+    "source": "soundkit/sfx/error-notification-tone.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s08",
+    "category": "foley",
+    "sound_id": "s08.handover",
+    "source": "soundkit/sfx/paper-crumple.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s08",
+    "category": "foley",
+    "sound_id": "s08.handover",
+    "source": "sfx-kit/money/money-coin-drop.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "global",
+    "category": "ui",
+    "sound_id": "global.ui.panel",
+    "source": "sfx-kit/interface/click-toggle-on-medium.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "global",
+    "category": "ui",
+    "sound_id": "global.ui.panel",
+    "source": "sfx-kit/interface/click-toggle-off-medium.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s04",
+    "category": "mechanics",
+    "sound_id": "s04.tent.switch",
+    "source": "sfx-kit/mechanical/mechanical-switch-heavy.wav",
+    "kind": "oneshot"
+  },
+  {
+    "scene": "s01",
+    "category": "ui",
+    "sound_id": "s01.shop.transaction",
+    "source": "soundkit/sfx/cash-register-closing.wav",
+    "kind": "oneshot"
   }
 ]

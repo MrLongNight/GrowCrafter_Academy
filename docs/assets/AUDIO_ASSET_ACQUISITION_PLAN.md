@@ -116,7 +116,7 @@ Bestehende Kandidaten und Lizenzhinweise bleiben in `FREESOUND_SOURCES.md`. Vor 
 
 ## Bereits importierte CC0-Kandidaten (26.12.2026)
 
-17 Originaldateien aus `free-sfx-library` sind jetzt im Projektarchiv vorhanden. Sie umfassen Stadt-/Innenraum-Ambiences, Wind-/Wasser-/Regen-/Pumpen-Loops, Fußschritte auf Gras/Beton sowie Papier- und Tier-One-shots. Einzeldateien, Quellpfade, Dauer, Format und SHA-256 stehen in `AUDIO_CC0_IMPORTS.md`; die originalen CC0-Lizenzbelege liegen neben dem Kandidatenarchiv. 12 davon sind in `audio-candidate-review-map.json` für die gebündelte technische Verarbeitung referenziert.
+25 Originaldateien aus `free-sfx-library` sind jetzt im Projektarchiv vorhanden. Sie umfassen Stadt-/Innenraum-Ambiences, Wind-/Wasser-/Regen-/Pumpen-Loops, Fußschritte auf Gras/Beton sowie Papier- und Tier-One-shots. Einzeldateien, Quellpfade, Dauer, Format und SHA-256 stehen in `AUDIO_CC0_IMPORTS.md`; die originalen CC0-Lizenzbelege liegen neben dem Kandidatenarchiv. 20 davon sind in `audio-candidate-review-map.json` für die gebündelte technische Verarbeitung referenziert.
 
 ## Verarbeitungs- und Freigaberegeln
 
@@ -131,4 +131,4 @@ Bestehende Kandidaten und Lizenzhinweise bleiben in `FREESOUND_SOURCES.md`. Vor 
 
 `.github/workflows/audio-qa-review-mix.yml` akzeptiert nun explizit kuratierte Kandidaten als `oneshot`, `loop` oder `track` in WAV/MP3/OGG/M4A/FLAC aus dem lokalen CC0-Kandidatenarchiv. `process_audio.py` prüft Loops auf Grenzsprünge; Tracks werden als längere Hörproben verarbeitet. Keine Matrix-Cue-Status ohne QA-Ergebnis ändern.
 
-**Aktueller Stand:** 17 CC0-Originaldateien sind im Quellarchiv. Der erweiterte Workflow und die 12er Review-Auswahl sind vorbereitet; der tatsächliche Workflow-Dispatch und die akustische Prüfung stehen als nächster Verarbeitungsschritt aus. Keine Runtime-Promotion erfolgt.
+**Aktueller Stand:** 25 CC0-Originaldateien sind im Quellarchiv. Push-Workflow `52182589257` ist grün; er hat die 24 bestehenden Kandidaten technisch verarbeitet und gebündelte Review-Artefakte erzeugt. Die acht ergänzenden Kandidaten erweitern UI-, Alarm-, Papier-, Münz- und Schalterauswahl. Keine akustische Nutzerfreigabe und keine Runtime-Promotion erfolgt.
