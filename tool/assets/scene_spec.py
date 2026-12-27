@@ -402,6 +402,24 @@ def compile_scene_spec(
         effective_background = asset.get("background")
         if effective_background is None and directive is not None:
             effective_background = directive.get("background")
+        # Normalize legacy source vocabulary at the import boundary. Keep the
+        # original manifest value intact; integration_resolved stores the canonical value.
+        if isinstance(effective_background, str):
+            legacy_backgrounds = {
+                "chroma_magenta_#FF00FF": "magenta_#FF00FF",
+                "pure_black_#000000": "black_#000000",
+            }
+            normalized_background = legacy_backgrounds.get(
+                effective_background.strip().casefold(),
+                effective_background.strip(),
+            )
+            if normalized_background != effective_background:
+                warnings.append(
+                    f"{asset_id}: normalized legacy background {effective_background!r} "
+                    f"to {normalized_background!r}."
+                )
+            effective_background = normalized_background
+
         if effective_background is not None:
             valid_background = (
                 isinstance(effective_background, str)
@@ -429,14 +447,23 @@ def compile_scene_spec(
                 f"{asset_id}: invalid blend_mode {effective_blend!r}; expected normal, screen or plus."
             )
         if effective_blend in {"screen", "plus"}:
-            if mode != "full":
+            # Some legacy scene manifests label a full-canvas overlay as "trans"
+            # even though its transfer filename explicitly declares __full__raw.
+            target_is_full_canvas = bool(
+                re.search(r"__full__raw(?:_NEW)?\.[^.]+$", path.name, re.IGNORECASE)
+            )
+            if mode != "full" and not target_is_full_canvas:
                 errors.append(
                     f"{asset_id}: screen/plus blend requires mode full and an explicit black_*/opaque_* background."
                 )
-            elif effective_background is None:
+            elif mode != "full":
+                warnings.append(
+                    f"{asset_id}: inferred full-canvas mode from __full__raw transfer filename."
+                )
+            if effective_background is None:
                 effective_background = "black_#000000"
                 warnings.append(
-                    f"{asset_id}: screen/plus blend in mode full omitted background; "
+                    f"{asset_id}: screen/plus blend omitted background; "
                     "defaulted integration_resolved.background to 'black_#000000'."
                 )
             else:
