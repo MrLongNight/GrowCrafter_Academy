@@ -43,9 +43,15 @@ final class WorldStageLabels {
     required this.disposalStation,
     required this.assetFallback,
     this.weather = 'Weather',
-    required this.firstGrowTitle,
-    required this.firstGrowSteps,
-    required this.firstGrowHide,
+    this.firstGrowTitle = 'Guided first grow',
+    this.firstGrowSteps = const [
+      'Buy seeds',
+      'Open the grow tent',
+      'Start a plant',
+      'Perform first care',
+      'Start an Academy course',
+    ],
+    this.firstGrowHide = 'Hide',
   });
 
   /// Localized title by scene identifier.
