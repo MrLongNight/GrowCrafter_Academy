@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:growcrafter_academy/core/automation/smart_monitor_capabilities.dart';
 import 'package:growcrafter_academy/core/automation/smart_monitor_config.dart';
 import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
@@ -58,7 +56,6 @@ final class SmartMonitorEvaluator {
 
     final readings = _readings(
       profile: profile,
-      equipment: equipment,
       remoteReadings: remoteReadings,
     );
     final events = <SmartAlertEvent>[];
@@ -212,38 +209,3 @@ Map<SmartTelemetryChannel, double> _readings({
   return values;
 }
 
-bool _equipmentFlag(EquipmentSetup equipment, List<String> keys) {
-  for (final item in equipment.items.values) {
-    for (final key in keys) {
-      if (item.attributes[key] == true) return true;
-    }
-  }
-  return false;
-}
-
-bool _equipmentFlagEquals(EquipmentSetup equipment, String key, bool expected) {
-  for (final item in equipment.items.values) {
-    if (item.attributes[key] == expected) return true;
-  }
-  return false;
-}
-
-double? _equipmentNumber(EquipmentSetup equipment, List<String> keys) {
-  for (final item in equipment.items.values) {
-    for (final key in keys) {
-      final value = item.attributes[key];
-      if (value is num && value.toDouble().isFinite) return value.toDouble();
-    }
-  }
-  return null;
-}
-
-double? _plantNumber(List<PlantState> plants, List<String> keys) {
-  for (final plant in plants) {
-    for (final key in keys) {
-      final value = plant.additionalFields[key];
-      if (value is num && value.toDouble().isFinite) return value.toDouble();
-    }
-  }
-  return null;
-}

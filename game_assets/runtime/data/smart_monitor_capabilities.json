@@ -42,7 +42,9 @@
         "roomRelativeHumidityPercent",
         "vpdKpa",
         "lightStatus",
-        "fanStatus"
+        "fanStatus",
+        "lightCycleAnomaly",
+        "fanFailure"
       ],
       "alarm_channels": [
         "tempHigh",
@@ -131,6 +133,8 @@
         "vpdKpa",
         "lightStatus",
         "fanStatus",
+        "lightCycleAnomaly",
+        "fanFailure",
         "substrateMoisturePercent",
         "ph",
         "ec",

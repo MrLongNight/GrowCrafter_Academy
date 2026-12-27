@@ -6,9 +6,7 @@ import 'package:growcrafter_academy/core/automation/smart_monitor_capabilities.d
 import 'package:growcrafter_academy/core/automation/smart_monitor_config.dart';
 import 'package:growcrafter_academy/core/automation/smart_monitor_evaluator.dart';
 import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
-import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
 import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
-import 'package:growcrafter_academy/core/sim/plant_state.dart';
 
 Map<String, Object?> _capabilitiesJson() => jsonDecode(
   File('game_assets/runtime/data/smart_monitor_capabilities.json')
@@ -31,13 +29,6 @@ EquipmentSetup _equipment(
 
 RoomClimate _room() =>
     const RoomClimate(temperatureCelsius: 22, relativeHumidityPercent: 55);
-
-TentClimate _tent({double temperature = 29, double humidity = 75}) =>
-    TentClimate(
-      temperatureCelsius: temperature,
-      relativeHumidityPercent: humidity,
-      airExchangeEffectiveness: 0.5,
-    );
 
 void main() {
   late SmartMonitorCapabilities capabilities;
@@ -235,22 +226,6 @@ void main() {
             attributes: const {'co2Ppm': 1800},
           ),
         },
-      );
-      final plant = PlantState(
-        id: 'plant-1',
-        strainId: 'legacy_unknown',
-        phenotype: const {},
-        stage: PlantStage.vegetative,
-        ageSimSeconds: 0,
-        size: 1,
-        moisture: 18,
-        nutrients: 50,
-        health: 100,
-        stress: 0,
-        potSizeLiters: 10,
-        substratePh: 7.1,
-        careStats: const {},
-        additionalFields: const {'leafTemperatureCelsius': 35},
       );
       final config = SmartMonitorConfig(
         rules: [

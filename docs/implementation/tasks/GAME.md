@@ -16,7 +16,7 @@
 ## `GAME-04` · `P1` · `IN_PROGRESS` — Smart-Grow-Automatisierungs-Feedback & Alarme prüfen
 - **Scope:** `lib/core/automation/**`, `lib/ui/game/**`, `test/core/automation/**`.
 - **Befund:** Der Alert-Evaluator verwendete bisher simulierte Zelt-/Pflanzenwerte als vermeintliche Remote-Telemetrie. Dadurch konnten Smart Alerts auch ohne vorhandene GrowLink-Messdaten ausgelöst werden.
-- **Korrektur:** Der Evaluator akzeptiert Messwerte jetzt ausschließlich über `room.additionalFields.remoteTelemetry`; lokale Simulationswerte und Geräte-Attribute werden nicht mehr als Remote-Messwerte interpretiert. Ein fehlender/leerer GrowLink-Feed erzeugt keine Remote-Alarme. Power-Outage wird aus dem expliziten Remote-Feld `powerAvailable` abgeleitet.
+- **Korrektur:** Der Evaluator akzeptiert Messwerte jetzt ausschließlich über `room.additionalFields.remoteTelemetry`; lokale Simulationswerte und Geräte-Attribute werden nicht mehr als Remote-Messwerte interpretiert. Ein fehlender/leerer GrowLink-Feed erzeugt keine Remote-Alarme. Power-Outage wird aus dem expliziten Remote-Feld `powerAvailable` abgeleitet. Controller-Fehlerkanäle `lightCycleAnomaly` und `fanFailure` sind als explizite Telemetrie-Felder im Capability-Katalog ausgewiesen.
 - **Tests:** Fälle für fehlenden GrowLink-Feed, echte Remote-Messwerte, Cooldown, Ruhezeiten und die unterstützten Alarmkanäle ergänzt/angepasst.
 - **Offen:** Zeitschaltuhr-Feedback, Offline-Fortschrittsmeldungen und UI-Verständlichkeit separat prüfen; Task bleibt bis zur vollständigen Prüfung `IN_PROGRESS`.
 
