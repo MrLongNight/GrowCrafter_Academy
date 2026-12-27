@@ -48,13 +48,18 @@
   - Empfehlung für `flutter_scene` auf Android: **`hemp_bs` als Basis** – einziger Kandidat im 0,5–2-MB-Hero-Korridor mit 83-Bone-Rig, GLB-Animation und instanzierter Blattgeometrie. `sativa_plant_mods` ist die statische Alternative, aber größer und ohne Rig; `sativa_plant_fixed` ist am schwersten.
   - `windAction`-Ursache geklärt: 166 F-Curves, 0 Keyframe-Punkte, 0 Sampled Points, keine NLA-Tracks und 0 Driver. Die Kurven besitzen stattdessen `FNGENERATOR`-Modifier (Built-In Function); die Action ist prozedural/generatorbasiert. `frame_range=0–0` entsteht, weil keine Keyframe-Punkte den Bereich definieren. Der glTF-Exporter sampelt die Generator-Kurven trotzdem und erzeugt 249 Animations-Channels. Damit ist der Null-Frame-Bereich kein fehlender NLA-Strip und kein fehlender Driver.
   - Commits: `40a317995de9f2f90ea535d0849a713e1e2f593c`, `c5dc62241bbbc1aad9125a41fb85a9335883b48d`, `f4c354fbf1e6dacfa1fe0d81adea95326816a850`, `1ed46ab84e62d33bfba4041489199601360816b7`, `b41fb94f7506cfdfc811f344ca15e6c9c3875b94`, `2e634d879fb3b42f550daf2fcc701b8ba729360d`, `a54879bac3ab9cf9051f7d3746b2eace24f62238`, `4ff97ad80282043371ac1605c4984564a95dc487`, `ca7c771ddefe6d0377c68b0b684c04789b90627c`, `683694d529d4b8ac7ee67b4abfcf8dc65448970b`, `a2a6a5471cfc49207879aa7608f55a791723fe23`, `f999d807aa6ebd7f4ceb7091e0138fdbbd96e08b`. Abschließender Diagnose-Run [52014387815](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/52014387815) grün; alle drei Reports/GLBs als Artefakte hochgeladen und geprüft. CHAR-07 ist für QM bereit.
-- **Aufgabe:** Dieselbe Blender-Action (erweitert um direkte `.blend`-Drive-IDs neben `.zip`, `unzip` für `.blend` überspringen) auf beide Dateien laufen lassen und im Markdown-/JSON-Bericht direkt mit `hemp_bs.blend` vergleichen:
-  1. Objekte, Vertices/Dreiecke pro Objekt & gesamt (mit/ohne Terrain/Dummies).
-  2. Materialien, Shader-Nodes, eingebettete/externe Texturen & Auflösungen.
-  3. Rig/Armature, Shape-Keys, Modifier und eingebettete Animationen (inkl. realer Frame-Range).
-  4. Qualitäts-Test-GLB der Einzelpflanze (kein aggressives Decimate, **1024 px** Texturen; optional 512 px zum Vergleich) → reale Dateigröße vs. **~0,5–2 MB** für eine Hero-Pflanze.
-  5. Kurze Empfehlung, welche der 3 Quellen (`hemp_bs`, `sativa_plant_mods`, `sativa_plant_fixed`) sich als Basis für `flutter_scene` auf Android am besten eignet.
-- **Wichtig:** Keine Roh-`.blend`-Dateien ins Repo committen! Kein Umbau an `lib/` oder `android/`.
+- **Wichtige Einordnung:** Die technische Empfehlung `hemp_bs` ist nur eine Kandidaten-Empfehlung. Sie ist **keine visuelle Auswahl oder Freigabe**. Alle drei Modelle bleiben bis zur In-Game-Sichtprüfung Kandidaten.
 
+## `CHAR-08` · `P1` · `OPEN` — Bessere 3D-Charaktermodelle im Stil der 2D-Assets evaluieren
+- **Ausgangslage:** Die bisherigen 3D-Charaktermodelle sollen durch optisch bessere Modelle ersetzt werden, deren Proportionen, Silhouette, Materialien, Farben und Comic-Anmutung zu den bestehenden 2D-Assets passen. Ein konkretes Modell wurde vom Nutzer ausdrücklich noch nicht ausgewählt.
+- **Aufgabe:** Bestehende Charakterdarstellung als visuelle Referenz dokumentieren; geeignete Modellkandidaten recherchieren/prüfen und eine vergleichbare In-Game-Testdarstellung vorbereiten. Kandidaten nicht allein nach Polygonzahl oder technischer Qualität auswählen.
+- **Bewertung:** Stiltreue zu 2D-Hintergründen, Silhouette/Lesbarkeit in typischer Spielgröße, Gesicht und Ausdruck, Kleidung/Modularität, Rig/Animation, Material-/Outline-Kompatibilität, Lizenz/Provenienz, Performance.
+- **In-Game-QM:** Kandidaten in einer realen Spielszene vor den vorhandenen 2D-Szenenassets darstellen. 16:9 und 20:9 prüfen; Nutzer entscheidet anhand der tatsächlichen Spielansicht. Keine Blender-Preview als Ersatz.
+- **Abgrenzung:** Bis zur Auswahl bleiben bestehende Charaktermodelle und Renderer unverändert. Kein bestimmtes GLB als gesetzt behandeln.
 
+## `CHAR-09` · `P2` · `BLOCKED` — Ausgewähltes Charaktermodell in gemeinsame 3D-Rendering-Schicht migrieren
+- **Abhängig von:** Nutzerfreigabe eines konkreten Charaktermodells aus CHAR-08 **und** Freigabe von `flutter_scene` durch DEV-05/DEV-06.
+- **Aufgabe:** Erst nach beiden Freigaben ausgewähltes Modell, Rig, Animationen, modulare Kleidung und Interaktionszustände in die freigegebene gemeinsame 3D-Rendering-Schicht integrieren.
+- **Wichtig:** Die 2D-Szenenhintergründe, Props und UI bleiben erhalten. Keine globale 2D-zu-3D-Migration.
+- **Abnahme:** In-Game-Sichtprüfung in mehreren Szenen und Viewports; Animation, Skalierung, Occlusion, Beleuchtung, Performance und Lifecycle prüfen.
 
