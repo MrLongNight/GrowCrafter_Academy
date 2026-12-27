@@ -447,23 +447,14 @@ def compile_scene_spec(
                 f"{asset_id}: invalid blend_mode {effective_blend!r}; expected normal, screen or plus."
             )
         if effective_blend in {"screen", "plus"}:
-            # Some legacy scene manifests label a full-canvas overlay as "trans"
-            # even though its transfer filename explicitly declares __full__raw.
-            target_is_full_canvas = bool(
-                re.search(r"__full__raw(?:_NEW)?\.[^.]+$", path.name, re.IGNORECASE)
-            )
-            if mode != "full" and not target_is_full_canvas:
+            if mode != "full":
                 errors.append(
                     f"{asset_id}: screen/plus blend requires mode full and an explicit black_*/opaque_* background."
                 )
-            elif mode != "full":
-                warnings.append(
-                    f"{asset_id}: inferred full-canvas mode from __full__raw transfer filename."
-                )
-            if effective_background is None:
+            elif effective_background is None:
                 effective_background = "black_#000000"
                 warnings.append(
-                    f"{asset_id}: screen/plus blend omitted background; "
+                    f"{asset_id}: screen/plus blend in mode full omitted background; "
                     "defaulted integration_resolved.background to 'black_#000000'."
                 )
             else:
