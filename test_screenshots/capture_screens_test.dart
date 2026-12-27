@@ -339,6 +339,8 @@ void main() {
           tester,
           find.byKey(const Key('tent-zone-floorPots')),
         );
+        expect(find.byKey(const Key('tent-open')), findsNothing);
+        expect(find.byKey(const Key('tent-zone-floorPots')), findsOneWidget);
       },
     ),
     _ScreenSpec(
