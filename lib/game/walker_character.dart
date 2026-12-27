@@ -258,14 +258,18 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
         });
         return;
       }
-      _currentAction = interaction.characterAnimationActionId ?? 'inspect';
-      _actionController.forward(from: 0);
+      setState(() {
+        _speechBubble = null;
+        _currentAction = interaction.characterAnimationActionId ?? 'inspect';
+      });
     } else {
       // A restrained talking-idle gives ordinary arrivals a little life.
-      _currentAction = 'idle_talking';
-      _actionController.forward(from: 0);
+      setState(() {
+        _speechBubble = null;
+        _currentAction = 'idle_talking';
+      });
     }
-    setState(() => _speechBubble = null);
+    _actionController.forward(from: 0);
     action?.call();
   }
 
