@@ -12,3 +12,12 @@
 - **Weiterarbeit:** Task bleibt `IN_PROGRESS`. Keine willkürliche Änderung an Slot-Koordinaten oder Skalierungen, solange die tatsächlichen CI-Renderings nicht vorliegen. Nächster notwendiger Schritt ist, den Screenshot-Tag über einen Actions-auslösenden Push auszuführen und das Artefakt zu prüfen; anschließend S01/S02 iterativ korrigieren und erneut capturen.
 - **Abnahmekriterium:** Reale Render-Screenshots beider Szenen geprüft; sichtbare Assets stehen an ihren vorgesehenen räumlichen Positionen und in plausibler Größe; Regressionstests grün. Keine Statusfreigabe ohne erneute Sichtkontrolle.
 - **Nutzerreferenzen:** Growshop und Seedshop Screenshots vom 26.12.2026 (Chat-Uploads); dienen als Ist-Zustand, nicht als Golden-Referenz.
+
+## `ASSETS-05` · `P1` · `OPEN` — Cannabis-GLB-Kandidaten für den In-Game-Vergleich assetseitig vorbereiten
+- **Abhängigkeit:** Arbeitet parallel zu `DEV-05` und liefert die Asset-Grundlage für `WORLD-06`; keine Engine-Freigabe voraussetzen.
+- **Scope:** `game_assets/**`, `tools/plant_factory/**`, Asset-Manifeste/Import-Gates und zugehörige Tests.
+- **Aufgabe:** Die drei vorhandenen Kandidaten `hemp_bs`, `sativa_plant_mods` und `sativa_plant_fixed` als getrennte, eindeutig benannte Test-Assets bereitstellen. Originalquellen unverändert archivieren; abgeleitete GLBs, Texturen, Lizenznachweise und Exportparameter sauber zuordnen.
+- **Prüfen:** GLB-Validität, Mesh-/Materialzuordnung, Texturpfade, Alpha-Modus der Blätter, Normals, Skalierung/Einheiten, Pivot/Bodenanker, Achsenorientierung, Rig/Animation, Instancing-Kompatibilität und Dateigröße. Keine Kandidaten allein aufgrund technischer Kennzahlen aussortieren.
+- **Lizenz/Provenienz:** CC0-Belege und Quellenmetadaten pro Kandidat mitführen; keine externen Studio-Light-/Preview-Abhängigkeiten in Runtime-Assets.
+- **Wichtig:** Keine finale visuelle Optimierung oder Modellauswahl vor der In-Game-Sichtprüfung. Varianten für notwendige Korrekturen getrennt halten, damit der Nutzer Original und Anpassung vergleichen kann.
+- **Abnahme:** Alle drei Kandidaten lassen sich reproduzierbar importieren und im Asset-Manifest auflösen; Import-/Validierungsbericht liegt vor. Tatsächliche Darstellung und Freigabe erfolgen in `WORLD-06`.
