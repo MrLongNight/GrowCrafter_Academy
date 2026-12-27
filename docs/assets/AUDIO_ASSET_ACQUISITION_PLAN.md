@@ -1,7 +1,7 @@
 # AUDIO-02 — Beschaffungsplan für fehlende P0-Cue-Familien
 
 **Stand:** 26.12.2026  
-**Status:** 17 zusätzliche CC0-Originaldateien importiert; 12 Cue-Verweise für den gebündelten Review vorbereitet. Noch keine neuen Dateien akustisch freigegeben.
+**Status:** 25 zusätzliche CC0-Originaldateien importiert; 20 neue Cue-Verweise ergänzt (32 insgesamt). Technische Sammelhörproben wurden erfolgreich erzeugt; akustische Eignung und Runtime-Freigabe bleiben offen.
 
 ## Ausgangslage
 
