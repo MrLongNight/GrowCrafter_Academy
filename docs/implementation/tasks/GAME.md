@@ -17,3 +17,11 @@
 - **Scope:** `lib/core/automation/**`, `lib/ui/game/**`, `test/core/automation/**`.
 - **Aufgabe:** Zeitschaltuhr-, VPD-/Feuchtigkeits-Alarm- und Offline-Fortschritts-Meldungen auf Verständlichkeit prüfen (Realismus-Regel: Fernwerte nur mit `GrowLink`!) und Lücken mit Tests schließen.
 - **CI-Prüfung (Commit-Tag):** Bei UI-Änderungen Commit-Message um `[ci:screenshots=s04_grow_room]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
+
+## `GAME-06` · `P1` · `OPEN` — Gameplay- und Savegame-Regression für 3D-Pflanzenpilot absichern
+- **Abhängigkeit:** Vorbereitung parallel zu `WORLD-06`; In-Game-Abnahme erst mit lauffähigem Pflanzenpilot.
+- **Scope:** `lib/core/sim/**`, `lib/core/state/**`, `lib/ui/game/**`, `test/core/**`, `test/game/**`.
+- **Aufgabe:** Sicherstellen, dass die 3D-Darstellung ausschließlich die Visualisierung ergänzt und keine bestehende Pflanzen-Simulation, Wachstumsphasen, Statuswerte, Interaktionen, Inventar-/Zeltlogik oder Savegames verändert. Bestehende 2D-Fallbacks müssen verfügbar bleiben.
+- **Prüfungen:** Pflanzenzustände und Entwicklungsphasen korrekt auf 3D-Modelle abbilden; mehrere Pflanzen/Slots; Pflanzenwechsel und Szenenwechsel; Speichern/Laden; geschlossene/geöffnete Zeltansicht; Fallback bei deaktiviertem oder fehlgeschlagenem 3D-Renderer.
+- **Leitplanke:** Keine Gameplay-Mechanik in `flutter_scene` verlagern. Flame/Core bleiben für Simulation, Interaktionen und Zustandsverwaltung verantwortlich.
+- **Abnahme:** Regressionstests grün und gleiche Gameplay-Ergebnisse mit 3D-Pilot aktiviert/deaktiviert. Keine Freigabe der gemeinsamen Engine vor DEV-05/06.
