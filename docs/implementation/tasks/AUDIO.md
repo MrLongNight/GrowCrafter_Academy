@@ -10,7 +10,9 @@
 ## `AUDIO-02` · `P0` · `IN_PROGRESS` — Fehlende P0-Cue-Familien beschaffen & gebündelte Hörproben bauen
 - **Scope:** `docs/assets/AUDIO_ASSET_ACQUISITION_PLAN.md`, `docs/assets/FREESOUND_SOURCES.md`, `docs/assets/AUDIO_NEEDS_MATRIX.md`, `game_assets/audio/**`.
 - **Aufgabe:** Verbleibende P0-Cue-Familien beschaffen (CC0 zuerst, sonst dokumentiertes CC-BY). Danach pro Szene/Kategorie je **eine gebündelte Sammel-Hörprobe** über `audio-qa-review-mix.yml` erzeugen.
-- **Startbefund (26.12.2026):** 51 P0-Cue-Zeilen stehen noch auf `fehlt` (17 Ambience, 17 SFX/Foley, 12 Loops, 5 UI). Beschaffungsplan und Prioritäten: `docs/assets/AUDIO_ASSET_ACQUISITION_PLAN.md`. AUDIO-01 bleibt parallel `IN_PROGRESS`; dessen Kandidaten-Dispatch ist noch offen.
+- **Startbefund (26.12.2026):** 51 P0-Cue-Zeilen standen auf `fehlt` (17 Ambience, 17 SFX/Foley, 12 Loops, 5 UI). Beschaffungsplan und Prioritäten: `docs/assets/AUDIO_ASSET_ACQUISITION_PLAN.md`.
+- **Fortschritt (28.12.2026):** 25 zusätzliche CC0-Originaldateien aus dem Upstream-Kandidatenarchiv importiert, Lizenzbelege vorhanden, 20 zusätzliche Cue-Verweise ergänzt (32 Review-Einträge insgesamt). Workflow-Lauf `52182589257` erfolgreich: 24 bisher kuratierte Kandidaten technisch verarbeitet und gebündelte Review-Artefakte erzeugt. Die acht neuen Dateien warten auf den nächsten technischen Review-Lauf. Keine akustische Nutzerfreigabe oder Runtime-Promotion behauptet.
+- **Weiter offen:** übrige P0-Cue-Familien beschaffen, technische QA/Review für die neuen Kandidaten ausführen und danach akustisch passende Treffer einzeln beurteilen. AUDIO-01 bleibt parallel `IN_PROGRESS`.
 
 ## `AUDIO-03` · `P2` · `OPEN` — Audio-Regression beim 3D-Pflanzenpilot prüfen
 - **Abhängigkeit:** Testvorbereitung parallel zu `DEV-05`; Laufzeitprüfung gemeinsam mit `WORLD-06`. Kein Umbau der Audio-Engine aufgrund des 3D-Piloten.
