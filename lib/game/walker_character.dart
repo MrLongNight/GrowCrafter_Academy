@@ -310,7 +310,15 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
       return;
     }
     setState(() {});
-    _controller.forward(from: 0).then((_) => _completeWalk());
+    _controller.forward(from: 0).then((_) {
+      _completeWalk();
+      // Keep the rendered action in sync with the completed movement even if
+      // the status listener and ticker future settle in the same frame.
+      if (mounted && _currentAction == 'walk') {
+        setState(() => _currentAction = 'idle_talking');
+        _actionController.forward(from: 0);
+      }
+    });
   }
 
   void _finishJoystick() {
