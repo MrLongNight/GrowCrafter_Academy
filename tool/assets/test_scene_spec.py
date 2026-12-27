@@ -318,5 +318,33 @@ class SceneSpecResolutionTests(unittest.TestCase):
         self.assertTrue(any("screen/plus blend" in error.lower() for error in result["errors"]))
 
 
+    def test_legacy_chroma_magenta_background_is_normalized_at_import_boundary(self):
+        manifest = self._manifest(layout="row_groups", background="chroma_magenta_#FF00FF")
+        result = compile_scene_spec(manifest, "# Guide")
+        self.assertFalse(result["errors"])
+        self.assertEqual(
+            result["assets"][0]["integration_resolved"]["background"],
+            "magenta_#FF00FF",
+        )
+        self.assertTrue(any("normalized legacy background" in warning for warning in result["warnings"]))
+
+    def test_legacy_pure_black_full_canvas_screen_overlay_is_normalized(self):
+        manifest = {
+            "scene": "S03_wohnzimmer",
+            "assets": [{
+                "id": "hall_lights",
+                "repo_path": "game_assets/scenes/S03_wohnzimmer/l4_fx_light/hall_lights__full__raw_NEW.png",
+                "mode": "trans",
+                "blend_mode": "screen",
+                "background": "pure_black_#000000",
+            }],
+        }
+        result = compile_scene_spec(manifest, "# Guide")
+        self.assertFalse(result["errors"])
+        record = result["assets"][0]
+        self.assertEqual(record["integration_resolved"]["background"], "black_#000000")
+        self.assertTrue(any("inferred full-canvas mode" in warning for warning in result["warnings"]))
+
+
 if __name__ == "__main__":
     unittest.main()
