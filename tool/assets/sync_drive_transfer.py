@@ -957,6 +957,36 @@ def validate_scene_document_pair(manifest_path: Path, summary_path: Path, scene_
         raise ValueError(f"{scene_id} inventory mismatch: JSON={len(manifest_names)}, Markdown=0, missing={sorted(manifest_names)}, extra=[]")
     return len(assets)
 
+def validate_scene_documents_with_repo_fallback(
+    manifest_path: Path,
+    summary_path: Path,
+    repository_scene_dir: str | Path,
+    scene_id: str,
+) -> tuple[int, bool]:
+    """Use the committed guide only when its manifest is byte-identical to the Drive manifest."""
+    try:
+        return validate_scene_document_pair(manifest_path, summary_path, scene_id), False
+    except ValueError as drive_error:
+        repository_scene_dir = Path(repository_scene_dir)
+        repository_manifest = repository_scene_dir / f"{scene_id}_manifest.json"
+        repository_summary = repository_scene_dir / f"{scene_id}_summary.md"
+        if not repository_manifest.is_file() or not repository_summary.is_file():
+            raise drive_error
+        if repository_manifest.read_bytes() != Path(manifest_path).read_bytes():
+            raise drive_error
+        try:
+            inventory_count = validate_scene_document_pair(
+                repository_manifest, repository_summary, scene_id
+            )
+        except ValueError as repository_error:
+            raise ValueError(
+                f"{drive_error}; committed repository document pair is also invalid: "
+                f"{repository_error}"
+            ) from repository_error
+        shutil.copy2(repository_summary, summary_path)
+        return inventory_count, True
+
+
 def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
                   workdir: str | Path = "build/drive-transfer", timestamp: str | None = None,
                   qa_dir: str | Path = "build/asset-qa", scene_id: str | None = None,
@@ -981,17 +1011,6 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
     )
     if scene_id is not None:
         _ensure_scene_summary(work, scene_id)
-    # Preserve the exact scene download in the QA artifact when a scene-scoped
-    # transfer is run in GitHub Actions. This makes manifest/source mismatches
-    # diagnosable without importing unverified files into runtime directories.
-    if scene_id is not None and os.getenv("GITHUB_ACTIONS") == "true":
-        snapshot_root = Path(qa_dir) / "scene_source_snapshot" / scene_id
-        for source_file in sorted(p for p in work.rglob("*") if p.is_file()):
-            relative = source_file.relative_to(work)
-            snapshot_file = snapshot_root / relative
-            snapshot_file.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source_file, snapshot_file)
-        print(f"Saved scene source snapshot for QA: {snapshot_root}")
     if downloaded <= 0:
         raise RuntimeError(
             "Drive sync downloaded no files; refusing to import partial or stale transfer contents."
@@ -1002,8 +1021,25 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
         guides = [p for p in work.rglob("*.md") if p.is_file() and p.name.lower().startswith(scene_id.lower()) and ("summary" in p.name.lower() or "guide" in p.name.lower())]
         if len(manifests) != 1 or len(guides) != 1:
             raise RuntimeError(f"Drive transfer for {scene_id} is incomplete or ambiguous/missing docs: manifests={[p.name for p in manifests]}, guides={[p.name for p in guides]}; refusing import.")
-        inventory_count = validate_scene_document_pair(manifests[0], guides[0], scene_id)
+        inventory_count, used_repository_guide = validate_scene_documents_with_repo_fallback(
+            manifests[0], guides[0], root / "scenes" / scene_id, scene_id
+        )
+        if used_repository_guide:
+            print(
+                f"::warning::Drive summary for {scene_id} was stale; using the committed "
+                "repository summary because its manifest is byte-identical to the Drive manifest."
+            )
         print(f"Validated {scene_id} inventory: {inventory_count} assets in JSON and Markdown.")
+    # Snapshot only after the validated document pair has been selected, so QA
+    # captures the exact pair that the importer will consume.
+    if scene_id is not None and os.getenv("GITHUB_ACTIONS") == "true":
+        snapshot_root = Path(qa_dir) / "scene_source_snapshot" / scene_id
+        for source_file in sorted(p for p in work.rglob("*") if p.is_file()):
+            relative = source_file.relative_to(work)
+            snapshot_file = snapshot_root / relative
+            snapshot_file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source_file, snapshot_file)
+        print(f"Saved validated scene source snapshot for QA: {snapshot_root}")
     stamp = timestamp or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     manifest_map, batch = _manifest(work, root / "transfer_mapping.json", scene_id)
     repository_mapping_path = root / "transfer_mapping.json"

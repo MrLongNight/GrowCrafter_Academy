@@ -198,6 +198,52 @@ class ManifestSummaryFallbackTests(unittest.TestCase):
                 (root / f"scenes/{scene_id}/l2_dynamic/props__grid2x1__m_NEW.png").is_file()
             )
 
+    def test_scene_sync_uses_committed_summary_when_drive_summary_is_stale_and_manifest_matches(self):
+        import sync_drive_transfer
+
+        scene_id = "S10_entsorgung"
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            root = base / "game_assets"
+            repo_scene = root / "scenes" / scene_id
+            repo_scene.mkdir(parents=True)
+            work = base / "drive-transfer" / scene_id
+            work.mkdir(parents=True)
+            assets = [
+                {"id": "one", "repo_path": f"game_assets/scenes/{scene_id}/l1_base/one__full__raw_NEW.png"},
+                {"id": "two", "repo_path": f"game_assets/scenes/{scene_id}/l2_dynamic/two__grid2x1__m_NEW.png"},
+            ]
+            manifest_data = {"scene_id": scene_id, "assets": assets}
+            manifest_bytes = json.dumps(manifest_data).encode("utf-8")
+            (repo_scene / f"{scene_id}_manifest.json").write_bytes(manifest_bytes)
+            (work / f"{scene_id}_manifest.json").write_bytes(manifest_bytes)
+            canonical = (
+                "| Nr. | Datei |\\n|---:|---|\\n"
+                "| 01 | one__full__raw_NEW.png |\\n"
+                "| 02 | two__grid2x1__m_NEW.png |\\n"
+            )
+            stale = "| Datei |\\n|---|\\n| one__full__raw_NEW.png |\\n"
+            (repo_scene / f"{scene_id}_summary.md").write_text(canonical, encoding="utf-8")
+            downloaded_summary = work / f"{scene_id}_summary.md"
+            downloaded_summary.write_text(stale, encoding="utf-8")
+
+            count, used_repository_guide = sync_drive_transfer.validate_scene_documents_with_repo_fallback(
+                work / f"{scene_id}_manifest.json",
+                downloaded_summary,
+                repo_scene,
+                scene_id,
+            )
+
+            self.assertEqual(count, 2)
+            self.assertTrue(used_repository_guide)
+            self.assertEqual(downloaded_summary.read_text(encoding="utf-8"), canonical)
+            self.assertEqual(
+                validate_scene_document_pair(
+                    work / f"{scene_id}_manifest.json", downloaded_summary, scene_id
+                ),
+                2,
+            )
+
     def test_manifest_summary_fallback_rejects_targets_outside_the_scene(self):
         scene_id = "S05_stadtstrasse_01"
         manifest = {
