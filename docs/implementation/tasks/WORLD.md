@@ -2,12 +2,13 @@
 
 > **Chat-Ausgabe:** Im Chat nur kurz (Task-ID, Commit-Hash, 1–2 Zeilen Ergebnis). Alle Details/Probleme hier in die Datei schreiben.
 
-## `WORLD-01` · `P0` · `READY_FOR_QM` — S02 Seedshop visuell feinschleifen
+## `WORLD-01` · `P0` · `IN_PROGRESS` — S02 Seedshop visuell feinschleifen
 - **Voraussetzung erfüllt:** `DEV-01` ist `DONE (QM)` (echtes `s02_seedshop.png` liegt als Golden unter `test_screenshots/goldens/reference_16_9/` vor).
 - **Scope:** `lib/game/seedshop_scene_stage.dart`, `lib/ui/shop/seedshop_screen.dart`, `game_assets/scenes/S02_seedshop/S02_seedshop_layout.json`, `test/game/**`, `test/ui/shop/**`.
 - **Aufgabe:** Proportionen, Tür-Occlusion, Walker-Polygon und Überlappung des Offers-Sheets mit den Hotspots prüfen und korrigieren.
 - **Umsetzung:** Walker-Laufbereich und Spawn-/Hotspot-Ziel auf den sichtbaren Bodenstreifen oberhalb des initialen Offers-Sheets begrenzt. Widget-Test prüft, dass die Walker-Figur beim initialen Sheet-Zustand vollständig oberhalb der Sheet-Kante bleibt.
-- **CI-Prüfung (Commit-Tag):** Bei Nacharbeit Commit-Message um `[ci:screenshots=s02_seedshop]` und `[ci:android=03_s02_seedshop]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
+- **QM-Prüfung:** Szene, Tür-/Tisch-Occlusion, Walker-Laufpolygon und initiale Offers-Sheet-Kante werden mit frischen 16:9- und 20:9-Screenshots sowie Android-E2E geprüft. Freigabe erst nach Sichtprüfung der Artefakte.
+- **CI-Prüfung (Commit-Tag):** `[ci:screenshots=s02_seedshop]` `[ci:viewport=all]` `[ci:android=03_s02_seedshop]`.
 
 ## `WORLD-05` · `P0` · `REWORK` — S01 Growshop: vorhandene Assets anhand Screenshot korrigieren
 - **Scope:** `lib/game/growshop_scene_stage.dart`, `lib/ui/shop/dmi_growshop_screen.dart`, `game_assets/scenes/S01_growshop/S01_growshop_layout.json`, `test/game/**`, `test/ui/shop/**`.
