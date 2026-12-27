@@ -3,9 +3,7 @@ import 'dart:math' as math;
 import 'package:growcrafter_academy/core/automation/smart_monitor_capabilities.dart';
 import 'package:growcrafter_academy/core/automation/smart_monitor_config.dart';
 import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
-import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
 import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
-import 'package:growcrafter_academy/core/sim/plant_state.dart';
 
 /// One deterministic alert emitted by Smart Monitor.
 final class SmartAlertEvent {
@@ -47,8 +45,7 @@ final class SmartMonitorEvaluator {
     required DateTime nowUtc,
     required EquipmentSetup equipment,
     required RoomClimate roomClimate,
-    required TentClimate tentClimate,
-    required List<PlantState> plants,
+    required Map<String, Object?> remoteReadings,
     required SmartMonitorConfig config,
     Map<SmartTelemetryChannel, DateTime> lastFiredAt = const {},
   }) {
@@ -62,8 +59,7 @@ final class SmartMonitorEvaluator {
     final readings = _readings(
       profile: profile,
       equipment: equipment,
-      tentClimate: tentClimate,
-      plants: plants,
+      remoteReadings: remoteReadings,
     );
     final events = <SmartAlertEvent>[];
     for (final rule in config.rules) {
@@ -161,70 +157,56 @@ double _defaultMaximum(SmartTelemetryChannel channel) => switch (channel) {
 
 Map<SmartTelemetryChannel, double> _readings({
   required SmartMonitorCapabilityProfile profile,
-  required EquipmentSetup equipment,
-  required TentClimate tentClimate,
-  required List<PlantState> plants,
+  required Map<String, Object?> remoteReadings,
 }) {
   final values = <SmartTelemetryChannel, double>{};
-  bool supports(String field) => profile.remoteChannels.contains(field);
-  if (supports('temperatureCelsius')) {
-    values[SmartTelemetryChannel.tempHigh] = tentClimate.temperatureCelsius;
-    values[SmartTelemetryChannel.tempLow] = tentClimate.temperatureCelsius;
+  double? number(String field) {
+    if (!profile.remoteChannels.contains(field)) return null;
+    final value = remoteReadings[field];
+    if (value is! num || !value.toDouble().isFinite) return null;
+    return value.toDouble();
   }
-  if (supports('relativeHumidityPercent')) {
-    values[SmartTelemetryChannel.humidityHigh] =
-        tentClimate.relativeHumidityPercent;
-    values[SmartTelemetryChannel.humidityLow] =
-        tentClimate.relativeHumidityPercent;
+
+  final temperature = number('temperatureCelsius');
+  if (temperature != null) {
+    values[SmartTelemetryChannel.tempHigh] = temperature;
+    values[SmartTelemetryChannel.tempLow] = temperature;
   }
-  if (supports('vpdKpa')) {
-    final saturation =
-        0.6108 *
-        math.exp(
-          (17.27 * tentClimate.temperatureCelsius) /
-              (tentClimate.temperatureCelsius + 237.3),
-        );
-    final vpd = saturation * (1 - tentClimate.relativeHumidityPercent / 100);
-    values[SmartTelemetryChannel.vpdOutOfRange] = vpd;
+  final humidity = number('relativeHumidityPercent');
+  if (humidity != null) {
+    values[SmartTelemetryChannel.humidityHigh] = humidity;
+    values[SmartTelemetryChannel.humidityLow] = humidity;
   }
-  if (supports('lightStatus') &&
-      _equipmentFlag(equipment, const ['lightCycleAnomaly'])) {
-    values[SmartTelemetryChannel.lightCycleAnomaly] = 1;
+  final vpd = number('vpdKpa');
+  if (vpd != null) values[SmartTelemetryChannel.vpdOutOfRange] = vpd;
+
+  final lightAnomaly = number('lightCycleAnomaly');
+  if (lightAnomaly != null && lightAnomaly > 0) {
+    values[SmartTelemetryChannel.lightCycleAnomaly] = lightAnomaly;
   }
-  if (supports('fanStatus') &&
-      _equipmentFlag(equipment, const ['fanFailure', 'failed'])) {
-    values[SmartTelemetryChannel.fanFailure] = 1;
+  final fanFailure = number('fanFailure');
+  if (fanFailure != null && fanFailure > 0) {
+    values[SmartTelemetryChannel.fanFailure] = fanFailure;
   }
-  if (supports('substrateMoisturePercent') && plants.isNotEmpty) {
-    values[SmartTelemetryChannel.substrateMoistureLow] = plants
-        .map((plant) => plant.moisture)
-        .reduce((a, b) => a < b ? a : b);
+  final moisture = number('substrateMoisturePercent');
+  if (moisture != null) {
+    values[SmartTelemetryChannel.substrateMoistureLow] = moisture;
   }
-  if (supports('ph') && plants.isNotEmpty) {
-    values[SmartTelemetryChannel.phDrift] =
-        plants.map((plant) => plant.substratePh).reduce((a, b) => a + b) /
-        plants.length;
+  final ph = number('ph');
+  if (ph != null) values[SmartTelemetryChannel.phDrift] = ph;
+  final ec = number('ec');
+  if (ec != null) values[SmartTelemetryChannel.ecDrift] = ec;
+  final leafTemperature = number('leafTemperatureCelsius');
+  if (leafTemperature != null) {
+    values[SmartTelemetryChannel.leafTempAlert] = leafTemperature;
   }
-  if (supports('ec')) {
-    final reading = _equipmentNumber(equipment, const ['substrateEc', 'ec']);
-    if (reading != null) values[SmartTelemetryChannel.ecDrift] = reading;
-  }
-  if (supports('leafTemperatureCelsius')) {
-    final reading = _plantNumber(plants, const [
-      'leafTemperatureCelsius',
-      'leafTempCelsius',
-    ]);
-    if (reading != null) values[SmartTelemetryChannel.leafTempAlert] = reading;
-  }
-  if (supports('co2Ppm')) {
-    final reading = _equipmentNumber(equipment, const ['co2Ppm']);
-    if (reading != null) values[SmartTelemetryChannel.co2Warning] = reading;
-  }
-  if (supports('powerAvailable') &&
-      _equipmentFlag(equipment, const ['powerOutage'])) {
-    values[SmartTelemetryChannel.powerOutage] = 1;
-  } else if (supports('powerAvailable') &&
-      _equipmentFlagEquals(equipment, 'powerAvailable', false)) {
+  final co2 = number('co2Ppm');
+  if (co2 != null) values[SmartTelemetryChannel.co2Warning] = co2;
+
+  final powerAvailable = remoteReadings['powerAvailable'];
+  final outage = remoteReadings['powerOutage'];
+  if (profile.remoteChannels.contains('powerAvailable') &&
+      (powerAvailable == false || outage == true || outage == 1)) {
     values[SmartTelemetryChannel.powerOutage] = 1;
   }
   return values;

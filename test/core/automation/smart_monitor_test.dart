@@ -48,6 +48,27 @@ void main() {
     evaluator = SmartMonitorEvaluator(capabilities: capabilities);
   });
 
+  test('simulated climate cannot trigger remote alerts without GrowLink data', () {
+    final events = evaluator.evaluate(
+      nowUtc: DateTime.utc(2026, 12, 16, 12),
+      equipment: _equipment('met_t1_03'),
+      roomClimate: _room(),
+      remoteReadings: const {},
+      config: SmartMonitorConfig(
+        rules: [
+          SmartAlertRule(
+            channel: SmartTelemetryChannel.tempHigh,
+            enabled: true,
+            maxThreshold: 25,
+          ),
+        ],
+        quietHoursStartHour: 0,
+        quietHoursEndHour: 0,
+      ),
+    );
+    expect(events, isEmpty);
+  });
+
   test('local-only meters never create a remote feed or an alert', () {
     final config = SmartMonitorConfig(
       rules: [
@@ -64,8 +85,7 @@ void main() {
       nowUtc: DateTime.utc(2026, 12, 16, 12),
       equipment: _equipment('met_t1_01'),
       roomClimate: _room(),
-      tentClimate: _tent(),
-      plants: const [],
+      remoteReadings: const {},
       config: config,
     );
 
@@ -99,8 +119,10 @@ void main() {
       nowUtc: now,
       equipment: equipment,
       roomClimate: _room(),
-      tentClimate: _tent(),
-      plants: const [],
+      remoteReadings: const {
+        'temperatureCelsius': 29,
+        'relativeHumidityPercent': 75,
+      },
       config: config,
     );
     expect(events.map((event) => event.channel), [
@@ -111,8 +133,10 @@ void main() {
       nowUtc: now,
       equipment: equipment,
       roomClimate: _room(),
-      tentClimate: _tent(),
-      plants: const [],
+      remoteReadings: const {
+        'temperatureCelsius': 29,
+        'relativeHumidityPercent': 75,
+      },
       config: config,
       lastFiredAt: {
         SmartTelemetryChannel.tempHigh: now.subtract(
@@ -126,8 +150,10 @@ void main() {
       nowUtc: DateTime.utc(2026, 12, 16, 23),
       equipment: equipment,
       roomClimate: _room(),
-      tentClimate: _tent(),
-      plants: const [],
+      remoteReadings: const {
+        'temperatureCelsius': 29,
+        'relativeHumidityPercent': 75,
+      },
       config: config,
     );
     expect(quiet, isEmpty);
@@ -179,8 +205,10 @@ void main() {
       nowUtc: DateTime.utc(2026, 12, 16, 12),
       equipment: equipment,
       roomClimate: _room(),
-      tentClimate: _tent(),
-      plants: const [],
+      remoteReadings: const {
+        'fanFailure': 1,
+        'lightCycleAnomaly': 1,
+      },
       config: config,
     );
     expect(events.map((event) => event.channel).toSet(), {
@@ -261,8 +289,13 @@ void main() {
         nowUtc: DateTime.utc(2026, 12, 16, 12),
         equipment: equipment,
         roomClimate: _room(),
-        tentClimate: _tent(),
-        plants: [plant],
+        remoteReadings: const {
+          'substrateMoisturePercent': 18,
+          'ph': 7.1,
+          'ec': 3.2,
+          'leafTemperatureCelsius': 35,
+          'co2Ppm': 1800,
+        },
         config: config,
       );
       expect(events.map((event) => event.channel).toSet(), {
@@ -293,8 +326,7 @@ void main() {
         attributes: const {'powerAvailable': true},
       ),
       roomClimate: _room(),
-      tentClimate: _tent(),
-      plants: const [],
+      remoteReadings: const {'powerAvailable': true},
       config: config,
     );
     final offline = evaluator.evaluate(
@@ -304,8 +336,7 @@ void main() {
         attributes: const {'powerAvailable': false},
       ),
       roomClimate: _room(),
-      tentClimate: _tent(),
-      plants: const [],
+      remoteReadings: const {'powerAvailable': false},
       config: config,
     );
     expect(online, isEmpty);

@@ -1196,14 +1196,10 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     if (evaluator == null || !(_reminders?.smartAlertsEnabled ?? false)) {
       return;
     }
-    final rawClimate = state.room.additionalFields['tentClimate'];
-    if (rawClimate is! Map) return;
-    final TentClimate tentClimate;
-    try {
-      tentClimate = TentClimate.fromJson(Map<String, Object?>.from(rawClimate));
-    } on FormatException {
-      return;
-    }
+    final rawReadings = state.room.additionalFields['remoteTelemetry'];
+    if (rawReadings is! Map) return;
+    final remoteReadings = Map<String, Object?>.from(rawReadings);
+    if (remoteReadings.isEmpty) return;
     final nowUtc = SimClock.fromState(state.sim).simNow;
     final roomClimate = RoomClimate.at(
       baseline: state.room.environment,
@@ -1213,8 +1209,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       nowUtc: nowUtc,
       equipment: state.room.equipment,
       roomClimate: roomClimate,
-      tentClimate: tentClimate,
-      plants: state.plants,
+      remoteReadings: remoteReadings,
       config: state.smartMonitor,
       lastFiredAt: _smartAlertLastFiredAt,
     );

@@ -13,10 +13,12 @@
 - **Verifikation:** Widget-/Savegame-Tests und CI-Screenshots laufen nach Commit; bleibt bis zum grünen Lauf `IN_PROGRESS`.
 - **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=city_map,s04_grow_room]` und/oder `[ci:android=01_city_map,05_s04_grow_room]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
 
-## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Automatisierungs-Feedback & Alarme prüfen
+## `GAME-04` · `P1` · `IN_PROGRESS` — Smart-Grow-Automatisierungs-Feedback & Alarme prüfen
 - **Scope:** `lib/core/automation/**`, `lib/ui/game/**`, `test/core/automation/**`.
-- **Aufgabe:** Zeitschaltuhr-, VPD-/Feuchtigkeits-Alarm- und Offline-Fortschritts-Meldungen auf Verständlichkeit prüfen (Realismus-Regel: Fernwerte nur mit `GrowLink`!) und Lücken mit Tests schließen.
-- **CI-Prüfung (Commit-Tag):** Bei UI-Änderungen Commit-Message um `[ci:screenshots=s04_grow_room]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
+- **Befund:** Der Alert-Evaluator verwendete bisher simulierte Zelt-/Pflanzenwerte als vermeintliche Remote-Telemetrie. Dadurch konnten Smart Alerts auch ohne vorhandene GrowLink-Messdaten ausgelöst werden.
+- **Korrektur:** Der Evaluator akzeptiert Messwerte jetzt ausschließlich über `room.additionalFields.remoteTelemetry`; lokale Simulationswerte und Geräte-Attribute werden nicht mehr als Remote-Messwerte interpretiert. Ein fehlender/leerer GrowLink-Feed erzeugt keine Remote-Alarme. Power-Outage wird aus dem expliziten Remote-Feld `powerAvailable` abgeleitet.
+- **Tests:** Fälle für fehlenden GrowLink-Feed, echte Remote-Messwerte, Cooldown, Ruhezeiten und die unterstützten Alarmkanäle ergänzt/angepasst.
+- **Offen:** Zeitschaltuhr-Feedback, Offline-Fortschrittsmeldungen und UI-Verständlichkeit separat prüfen; Task bleibt bis zur vollständigen Prüfung `IN_PROGRESS`.
 
 ## `GAME-06` · `P1` · `OPEN` — Gameplay- und Savegame-Regression für 3D-Pflanzenpilot absichern
 - **Abhängigkeit:** Vorbereitung parallel zu `WORLD-06`; In-Game-Abnahme erst mit lauffähigem Pflanzenpilot.
