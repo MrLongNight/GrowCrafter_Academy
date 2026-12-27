@@ -67,6 +67,7 @@ No weighted aggregate score should override a clear failure in style fidelity or
 ## 4. In-game comparison presentation
 
 - Use the existing Character Designer capture as the first controlled comparison surface (`character_designer` screenshot scenario).
+- Baseline capture requested from current main via the tagged documentation commit; candidate comparison captures follow after the candidate assets are prepared.
 - Keep existing 2D scene backgrounds and props untouched; do not replace the 2D world with a 3D scene.
 - Render baseline and each candidate at the same camera, scale, pose, outfit colors and light direction.
 - Required views: three-quarter gameplay view, front portrait and side view; include idle, walk and one interaction pose.
