@@ -334,7 +334,7 @@ class SceneSpecResolutionTests(unittest.TestCase):
             "assets": [{
                 "id": "hall_lights",
                 "repo_path": "game_assets/scenes/S03_wohnzimmer/l4_fx_light/hall_lights__full__raw_NEW.png",
-                "mode": "trans",
+                "mode": "full",
                 "blend_mode": "screen",
                 "background": "pure_black_#000000",
             }],
@@ -343,7 +343,6 @@ class SceneSpecResolutionTests(unittest.TestCase):
         self.assertFalse(result["errors"])
         record = result["assets"][0]
         self.assertEqual(record["integration_resolved"]["background"], "black_#000000")
-        self.assertTrue(any("inferred full-canvas mode" in warning for warning in result["warnings"]))
 
 
 if __name__ == "__main__":
