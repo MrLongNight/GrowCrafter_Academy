@@ -86,6 +86,127 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertEqual(fitted[0].getchannel("A").getbbox(), (0, 30, 120, 90))
         self.assertEqual(fitted[1].getchannel("A").getbbox(), (30, 30, 90, 90))
 
+    def test_generic_grid_pipeline_uses_bottom_anchor_in_every_registered_scene(self):
+        scene_ids = (
+            "S01_growshop",
+            "S02_seedshop",
+            "S03_wohnzimmer",
+            "S04_schlafzimmer_growzelt",
+            "S05_stadtstrasse_01",
+            "S06_stadtstrasse_02",
+            "S07_balkon",
+            "S08_stadtpark",
+            "S09_job_lager",
+            "S10_entsorgung",
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            for scene_id in scene_ids:
+                folder = root / "scenes" / scene_id / "l2_dynamic"
+                folder.mkdir(parents=True)
+                source = folder / "leaf__grid2x1__xs_NEW.png"
+                sheet = Image.new("RGB", (80, 40), (255, 0, 255))
+                draw = ImageDraw.Draw(sheet)
+                draw.rectangle((4, 4, 25, 30), fill=(40, 120, 60))
+                draw.rectangle((45, 8, 70, 30), fill=(40, 120, 60))
+                sheet.save(source)
+
+                planned = _plan(
+                    source,
+                    parse_source_name(source),
+                    root,
+                    [],
+                    "legacy",
+                    [],
+                )
+
+                self.assertEqual(len(planned), 2, scene_id)
+                self.assertTrue(
+                    all(item[2] == "bottom_center" for item in planned),
+                    scene_id,
+                )
+                for item in planned:
+                    self.assertEqual(item[0].size, (120, 90), scene_id)
+                    bounds = item[0].getchannel("A").getbbox()
+                    self.assertIsNotNone(bounds, scene_id)
+                    self.assertEqual(bounds[3], 90, scene_id)
+
+    def test_full_layer_render_path_remains_unchanged(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            source = folder / "cleanplate__full__raw_NEW.png"
+            Image.new("RGB", (640, 360), (55, 75, 95)).save(source)
+
+            planned = _plan(
+                source,
+                parse_source_name(source),
+                folder,
+                [],
+                "legacy",
+                [],
+            )
+
+            self.assertEqual(len(planned), 1)
+            image, stem, anchor, offset, _ = planned[0]
+            self.assertEqual(stem, "cleanplate_full")
+            self.assertEqual(image.size, (1920, 1080))
+            self.assertEqual(anchor, "center")
+            self.assertEqual(offset, (0, 0))
+            self.assertEqual(image.getpixel((960, 540)), (55, 75, 95, 255))
+
+    def test_declared_wind_group_fails_closed_when_one_sheet_is_missing(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            folder = root / "scenes" / "S02_seedshop" / "l2_dynamic"
+            folder.mkdir(parents=True)
+            asset_ids = [
+                f"mother_plants_giant_woody_wind_f{frame}"
+                for frame in range(1, 7)
+            ]
+            for asset_id in asset_ids[:-1]:
+                sheet = Image.new("RGB", (120, 80), (255, 0, 255))
+                ImageDraw.Draw(sheet).rectangle(
+                    (5, 5, 25, 65), fill=(45, 135, 55)
+                )
+                sheet.save(folder / f"{asset_id}__grid3x2__xs_NEW.png")
+            scene_folder = folder.parent
+            (scene_folder / "ASSET_MANIFEST.json").write_text(
+                json.dumps({
+                    "wind_animation_groups": {
+                        "mother_plants_giant_woody_loop": {
+                            "ordered_asset_ids": asset_ids,
+                        },
+                    },
+                }),
+                encoding="utf-8",
+            )
+            (scene_folder / "ASSET_IMPORT_INDEX.json").write_text(
+                json.dumps({
+                    "assets": [
+                        {
+                            "id": asset_id,
+                            "repo_target_path": (
+                                f"game_assets/scenes/S02_seedshop/l2_dynamic/"
+                                f"{asset_id}__grid3x2__xs_NEW.png"
+                            ),
+                        }
+                        for asset_id in asset_ids
+                    ],
+                }),
+                encoding="utf-8",
+            )
+            source = folder / f"{asset_ids[0]}__grid3x2__xs_NEW.png"
+
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                _plan(
+                    source,
+                    parse_source_name(source),
+                    root,
+                    [],
+                    "legacy",
+                    [],
+                )
+
     def test_declared_wind_sheets_share_cell_crop_and_scale(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "game_assets"
