@@ -1,27 +1,12 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/rendering.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
 import 'package:growcrafter_academy/game/scene_layout_config.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:material_ui/material_ui.dart';
-
-/// Returns measured transparent padding below approved S02 sprites.
-@visibleForTesting
-double s02SpriteBottomPadFraction(String assetFile) {
-  if (assetFile.contains('grow_tables_benches_2x2_')) return 0.321;
-  if (assetFile.contains('grow_tables_benches_')) return 0.283;
-  if (assetFile.contains('led_bars_climate_xl_')) return 0.314;
-  if (assetFile.contains('mother_plants_giant_woody_wind_')) return 0.222;
-  if (assetFile.contains('mother_plants_set_a_')) return 0.207;
-  if (assetFile.contains('mother_plants_set_b_')) return 0.190;
-  if (assetFile.contains('propagation_domes_m_')) return 0.147;
-  if (assetFile.contains('cellar_cat_sequence_')) return 0.117;
-  return 0.0;
-}
 
 /// Interactive 16:9 visual stage for `S02_seedshop` (`W3.2` / `M9.3`).
 ///
@@ -204,13 +189,6 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
       gaplessPlayback: true,
       errorBuilder: (_, _, _) => const SizedBox.shrink(),
     );
-    final bottomPad = s02SpriteBottomPadFraction(entry.file);
-    final paddedImage = bottomPad > 0
-        ? Transform.translate(
-            offset: Offset(0, bottomPad * height),
-            child: image,
-          )
-        : image;
     return Positioned(
       left: left,
       top: top,
@@ -221,7 +199,7 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
           height: height,
           child: Align(
             alignment: Alignment.bottomCenter,
-            child: ExcludeSemantics(child: paddedImage),
+            child: ExcludeSemantics(child: image),
           ),
         ),
       ),

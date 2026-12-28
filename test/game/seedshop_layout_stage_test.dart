@@ -200,43 +200,5 @@ void main() {
     });
   });
 
-  group('s02SpriteBottomPadFraction', () {
-    test('returns measured values for the supported sprite families', () {
-      expect(
-        s02SpriteBottomPadFraction('grow_tables_benches_2x2_01_trans.webp'),
-        0.321,
-      );
-      expect(
-        s02SpriteBottomPadFraction('grow_tables_benches_01_trans.webp'),
-        0.283,
-      );
-      expect(
-        s02SpriteBottomPadFraction('led_bars_climate_xl_01_trans.webp'),
-        0.314,
-      );
-      expect(
-        s02SpriteBottomPadFraction(
-          'mother_plants_giant_woody_wind_f1_01_trans.webp',
-        ),
-        0.222,
-      );
-      expect(
-        s02SpriteBottomPadFraction('mother_plants_set_a_01_trans.webp'),
-        0.207,
-      );
-      expect(
-        s02SpriteBottomPadFraction('mother_plants_set_b_01_trans.webp'),
-        0.190,
-      );
-      expect(
-        s02SpriteBottomPadFraction('propagation_domes_m_01_trans.webp'),
-        0.147,
-      );
-      expect(
-        s02SpriteBottomPadFraction('cellar_cat_sequence_01_trans.webp'),
-        0.117,
-      );
-      expect(s02SpriteBottomPadFraction('unmodified_sprite.webp'), 0.0);
-    });
-  });
+
 }
