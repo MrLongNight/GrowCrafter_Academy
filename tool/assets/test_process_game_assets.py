@@ -76,6 +76,37 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertEqual(fitted.size, (120, 90))
         self.assertEqual(fitted.getchannel("A").getbbox(), (0, 15, 120, 75))
 
+    def test_saved_asset_metadata_records_visible_alpha_geometry(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            source = folder / "prop__trans__xs_NEW.png"
+            image = Image.new("RGBA", (120, 90), (0, 0, 0, 0))
+            ImageDraw.Draw(image).rectangle(
+                (30, 10, 89, 79), fill=(40, 120, 60, 255)
+            )
+
+            output, record = _save(
+                image,
+                source,
+                "prop_trans",
+                "xs",
+                "bottom_center",
+                (0, 0),
+                1,
+                False,
+                check_key_halo=False,
+                require_transparency=True,
+            )
+
+            self.assertTrue(output.is_file())
+            self.assertEqual(record["visible_bounds"], [30, 10, 90, 80])
+            self.assertEqual(record["visible_width_px"], 60)
+            self.assertEqual(record["visible_height_px"], 70)
+            self.assertEqual(record["visible_width_ratio"], 0.5)
+            self.assertEqual(record["visible_height_ratio"], round(70 / 90, 6))
+            self.assertEqual(record["visible_bottom_gap_px"], 10)
+            self.assertEqual(record["visible_center_offset_x_px"], 0.0)
+
     def test_grid_cells_use_one_sheet_scale_and_bottom_center_anchor(self):
         wide = Image.new("RGBA", (80, 40), (40, 120, 60, 255))
         narrow = Image.new("RGBA", (40, 40), (40, 120, 60, 255))
