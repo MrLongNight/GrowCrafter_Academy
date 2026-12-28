@@ -174,18 +174,20 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
     final height = slot.maxSpriteHeightFor(placement.reference) * scale;
     final left = stageRect.left + slot.x / layout.canvasWidth * stageRect.width;
     final top = stageRect.top + slot.y / layout.canvasHeight * stageRect.height;
-    final alignment = switch (slot.anchor) {
-      'top_left' => const Offset(0, 0),
-      'center' => const Offset(-0.5, -0.5),
-      _ => const Offset(-0.5, -1),
-    };
+    // The asset's manifest anchor is its actual pivot. Use the same
+    // alignment both inside the slot canvas and when positioning that canvas.
+    final assetAlignment = entry.placementAlignment;
+    final translation = Offset(
+      -(assetAlignment.x + 1) / 2,
+      -(assetAlignment.y + 1) / 2,
+    );
     final image = Image.asset(
       entry.file,
       key: Key('s02-l2-${slot.slotId}'),
       width: width,
       height: height,
       fit: BoxFit.contain,
-      alignment: Alignment.bottomCenter,
+      alignment: assetAlignment,
       gaplessPlayback: true,
       errorBuilder: (_, _, _) => const SizedBox.shrink(),
     );
@@ -193,12 +195,12 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
       left: left,
       top: top,
       child: FractionalTranslation(
-        translation: alignment,
+        translation: translation,
         child: SizedBox(
           width: width,
           height: height,
           child: Align(
-            alignment: Alignment.bottomCenter,
+            alignment: assetAlignment,
             child: ExcludeSemantics(child: image),
           ),
         ),
