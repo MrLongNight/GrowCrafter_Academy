@@ -1,6 +1,16 @@
 name: "ASSETS-08 · S02 forced reprocess & visual review"
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/assets-08-s02-review.yml"
+      - "tool/assets/process_game_assets.py"
+      - "tool/assets/plan_game_assets.py"
+      - "tool/assets/test_process_game_assets.py"
+      - "tool/assets/sync_ok_to_runtime.py"
+      - "lib/game/seedshop_scene_stage.dart"
+      - "game_assets/scenes/S02_seedshop/S02_seedshop_layout.json"
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened]
@@ -22,11 +32,11 @@ concurrency:
 
 jobs:
   s02-review:
-    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.title, 'ASSETS-08') }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'push' || contains(github.event.pull_request.title, 'ASSETS-08') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - name: Checkout review branch with base history
