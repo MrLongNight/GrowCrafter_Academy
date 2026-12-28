@@ -1087,10 +1087,12 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
                 if target:
                     fitted_width = max(1, round(crop.width * shared_scale))
                     fitted_height = max(1, round(crop.height * shared_scale))
-                    fitted = crop.resize(
-                        (fitted_width, fitted_height),
-                        Image.Resampling.LANCZOS,
-                    )
+                    fitted = crop.convert("RGBA")
+                    if fitted.size != (fitted_width, fitted_height):
+                        fitted = fitted.resize(
+                            (fitted_width, fitted_height),
+                            Image.Resampling.LANCZOS,
+                        )
                     final = Image.new("RGBA", target, (0, 0, 0, 0))
                     final.alpha_composite(
                         fitted,
