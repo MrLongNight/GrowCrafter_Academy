@@ -231,7 +231,7 @@ class GameAssetPipelineTests(unittest.TestCase):
 
             self.assertEqual(len(planned), 2)
             for image, _, anchor, _, _ in planned:
-                self.assertEqual(anchor, "center")
+                self.assertEqual(anchor, "top_left")
                 bounds = image.getchannel("A").getbbox()
                 self.assertIsNotNone(bounds)
                 self.assertAlmostEqual((bounds[0] + bounds[2]) / 2, 60, delta=1)
