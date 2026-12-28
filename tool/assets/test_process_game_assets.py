@@ -106,6 +106,8 @@ class GameAssetPipelineTests(unittest.TestCase):
             self.assertEqual(record["visible_height_ratio"], round(70 / 90, 6))
             self.assertEqual(record["visible_bottom_gap_px"], 10)
             self.assertEqual(record["visible_center_offset_x_px"], 0.0)
+            self.assertEqual(record["applied_scale"], 1.0)
+            self.assertEqual(record["native_size"], [120, 90])
 
     def test_grid_cells_use_one_sheet_scale_and_bottom_center_anchor(self):
         wide = Image.new("RGBA", (80, 40), (40, 120, 60, 255))
