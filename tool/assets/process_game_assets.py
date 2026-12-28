@@ -808,7 +808,7 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
         if family_paths:
             family_keyed_cells = []
             family_bounds = []
-            common_cell_size = None
+            common_cell_sizes = [None] * (info["cols"] * info["rows"])
             current_index = None
             source_path = Path(source).resolve()
 
@@ -871,14 +871,15 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
                             f"Declared animation group {family_path.name} "
                             f"contains an empty cell at index {cell_index + 1}."
                         )
-                    if common_cell_size is None:
-                        common_cell_size = keyed.size
-                    elif keyed.size != common_cell_size:
+                    expected_cell_size = common_cell_sizes[cell_index]
+                    if expected_cell_size is None:
+                        common_cell_sizes[cell_index] = keyed.size
+                    elif keyed.size != expected_cell_size:
                         raise ValueError(
-                            "Declared animation group sheets must have identical "
-                            f"cell geometry; {family_path.name} cell "
-                            f"{cell_index + 1} is {keyed.size}, expected "
-                            f"{common_cell_size}."
+                            "Declared animation group sheets must keep matching "
+                            "geometry at each corresponding cell; "
+                            f"{family_path.name} cell {cell_index + 1} is "
+                            f"{keyed.size}, expected {expected_cell_size}."
                         )
                     keyed_cells.append(keyed)
                     bounds.append(bbox)
@@ -897,12 +898,13 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
                 ]
                 left = max(0, min(box[0] for box in cell_bounds) - 4)
                 top = max(0, min(box[1] for box in cell_bounds) - 4)
+                cell_width, cell_height = common_cell_sizes[cell_index]
                 right = min(
-                    common_cell_size[0],
+                    cell_width,
                     max(box[2] for box in cell_bounds) + 4,
                 )
                 bottom = min(
-                    common_cell_size[1],
+                    cell_height,
                     max(box[3] for box in cell_bounds) + 4,
                 )
                 shared_crop_boxes.append((left, top, right, bottom))

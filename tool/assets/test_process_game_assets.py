@@ -217,7 +217,7 @@ class GameAssetPipelineTests(unittest.TestCase):
                 for frame in range(1, 7)
             ]
             for frame_number, asset_id in enumerate(asset_ids, start=1):
-                sheet = Image.new("RGB", (120, 80), (255, 0, 255))
+                sheet = Image.new("RGB", (121, 80), (255, 0, 255))
                 draw = ImageDraw.Draw(sheet)
                 shift = frame_number - 1
                 for row in range(2):
@@ -229,6 +229,18 @@ class GameAssetPipelineTests(unittest.TestCase):
                             fill=(45, 135, 55),
                         )
                 sheet.save(folder / f"{asset_id}__grid3x2__xs_NEW.png")
+
+            sample_sheet = Image.open(
+                folder / f"{asset_ids[0]}__grid3x2__xs_NEW.png"
+            )
+            sample_cells = process_game_assets.slice_sheet(
+                sample_sheet, 3, 2, background="magenta_#FF00FF"
+            )
+            self.assertGreater(
+                len({cell.size for cell in sample_cells}),
+                1,
+                "The fixture must exercise variable widths across grid columns.",
+            )
 
             scene_folder = folder.parent
             (scene_folder / "ASSET_MANIFEST.json").write_text(
