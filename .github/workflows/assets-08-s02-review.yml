@@ -1,0 +1,299 @@
+name: "ASSETS-08 · S02 forced reprocess & visual review"
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - ".github/workflows/assets-08-s02-review.yml"
+      - "tool/assets/process_game_assets.py"
+      - "tool/assets/plan_game_assets.py"
+      - "tool/assets/sync_ok_to_runtime.py"
+      - "lib/game/seedshop_scene_stage.dart"
+      - "game_assets/scenes/S02_seedshop/S02_seedshop_layout.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assets-08-s02-review-\${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  s02-review:
+    if: \${{ github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.title, 'ASSETS-08') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BASE_SHA: \${{ github.event.pull_request.base.sha || github.sha }}
+      HEAD_SHA: \${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Checkout review branch with base history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install asset dependencies
+        run: python -m pip install --disable-pip-version-check -r tool/assets/requirements.txt
+
+      - name: Record protected S02 documents
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          scene = Path("game_assets/scenes/S02_seedshop")
+          protected = []
+          for path in sorted(p for p in scene.rglob("*") if p.is_file()):
+              name = path.name.casefold()
+              if (
+                  name in {"asset_manifest.json", "asset_import_index.json", "integration_guide.md"}
+                  or "summary" in name
+                  or name.endswith("_layout.json")
+              ):
+                  protected.append({
+                      "path": path.as_posix(),
+                      "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                  })
+          Path("build").mkdir(exist_ok=True)
+          Path("build/protected_s02_documents.json").write_text(
+              json.dumps(protected, indent=2) + "\n", encoding="utf-8"
+          )
+          print(f"Protected S02 documents: {len(protected)}")
+          PY
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Flutter dependencies
+        run: |
+          flutter pub get
+          flutter gen-l10n
+
+      - name: Capture baseline S02 scene before reprocessing
+        continue-on-error: true
+        run: |
+          set +e
+          git show "\${BASE_SHA}:lib/game/seedshop_scene_stage.dart" > lib/game/seedshop_scene_stage.dart
+          rm -rf build/screenshots
+          flutter test --no-pub test_screenshots/capture_screens_test.dart \
+            --reporter expanded \
+            --dart-define="SCREENS=s02_seedshop" \
+            --dart-define="VIEWPORT=reference_16_9" \
+            --dart-define="SCREENSHOT_MODE=capture"
+          status=$?
+          set -e
+          echo "$status" > build/visual-review-before-exit.txt
+          mkdir -p build/visual-review/before
+          if [[ -d build/screenshots ]]; then
+            cp -a build/screenshots/. build/visual-review/before/
+          fi
+
+      - name: Restore ASSETS-08 S02 stage code
+        run: git show "\${HEAD_SHA}:lib/game/seedshop_scene_stage.dart" > lib/game/seedshop_scene_stage.dart
+
+      - name: Build a forced plan for S02 only
+        id: plan_s02
+        run: |
+          set -Eeuo pipefail
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0, "tool/assets")
+          from plan_game_assets import build_plan, write_plan
+
+          root = Path("game_assets").resolve()
+          scene = root / "scenes" / "S02_seedshop"
+          sources = sorted(
+              path for path in scene.rglob("*")
+              if path.is_file()
+              and path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
+              and path.stem.endswith("_NEW")
+          )
+          if not sources:
+              raise SystemExit("S02 has no *_NEW image sources; refusing an empty force run.")
+          selectors = [path.relative_to(root).as_posix() for path in sources]
+          plan = build_plan(
+              root,
+              only=selectors,
+              force=True,
+              keying_pipeline="two-pass",
+          )
+          if plan.get("errors"):
+              raise SystemExit(f"S02 forced plan contains errors: {plan['errors']}")
+          rendered = [item["source"] for item in plan.get("render", [])]
+          expected = set(selectors)
+          if set(rendered) != expected:
+              raise SystemExit(
+                  f"S02 force plan mismatch: {len(rendered)} rendered for {len(expected)} sources."
+              )
+          for source in rendered:
+              if not source.startswith("scenes/S02_seedshop/"):
+                  raise SystemExit(f"Out-of-scene plan entry: {source}")
+          write_plan(plan, "build/plan_s02.json")
+          Path("build/s02_source_count.txt").write_text(str(len(sources)), encoding="utf-8")
+          print(f"S02 only: forced render for {len(sources)} sources.")
+          print(json.dumps(plan.get("counts", {}), indent=2))
+          PY
+
+      - name: Force-reprocess S02 sources
+        id: process_s02
+        continue-on-error: true
+        run: |
+          set -Eeuo pipefail
+          python tool/assets/process_game_assets.py \
+            --root game_assets \
+            --qa-dir build/asset-qa \
+            --result-file build/asset-qa/process_result.json \
+            --plan build/plan_s02.json \
+            --keying-pipeline two-pass \
+            --diagnostics-dir build/asset-qa/key-diagnostics
+
+      - name: Verify protected documents stayed byte-identical
+        id: verify_docs
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          before = json.loads(Path("build/protected_s02_documents.json").read_text())
+          errors = []
+          for item in before:
+              path = Path(item["path"])
+              if not path.is_file():
+                  errors.append(f"Protected file disappeared: {path}")
+                  continue
+              actual = hashlib.sha256(path.read_bytes()).hexdigest()
+              if actual != item["sha256"]:
+                  errors.append(f"Protected file changed: {path}")
+          if errors:
+              raise SystemExit("\n".join(errors))
+          print(f"Verified {len(before)} protected documents unchanged.")
+          PY
+
+      - name: Prepare temporary S02 candidate runtime for after screenshot
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import hashlib, json, shutil
+          from pathlib import Path
+
+          scene = Path("game_assets/scenes/S02_seedshop")
+          converted = 0
+          for metadata_path in scene.rglob("assets_meta.json"):
+              metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+              records = metadata.get("assets", [])
+              if not isinstance(records, list):
+                  continue
+              by_file = {
+                  str(record.get("file")): record
+                  for record in records
+                  if isinstance(record, dict) and record.get("file")
+              }
+              replacements = {}
+              for record in records:
+                  if not isinstance(record, dict):
+                      continue
+                  file_name = str(record.get("file", ""))
+                  if not file_name.endswith("_QA.webp") or record.get("status") != "QA":
+                      continue
+                  source = metadata_path.parent / file_name
+                  if not source.is_file():
+                      continue
+                  target_name = file_name[:-len("_QA.webp")] + "_OK.webp"
+                  target = metadata_path.parent / target_name
+                  shutil.copy2(source, target)
+                  preview_record = dict(record)
+                  preview_record.update({
+                      "file": target_name,
+                      "status": "OK",
+                      "approval": "approved",
+                      "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+                  })
+                  preview_record.pop("reason", None)
+                  preview_record.pop("supersedes_ok", None)
+                  replacements[target_name] = preview_record
+              for record in records:
+                  if not isinstance(record, dict):
+                      continue
+                  file_name = str(record.get("file", ""))
+                  if file_name.endswith("_OK.webp"):
+                      record.update({
+                          "status": "OK",
+                          "approval": "approved",
+                      })
+              for target_name, replacement in replacements.items():
+                  old = by_file.get(target_name)
+                  if old is not None:
+                      old.clear()
+                      old.update(replacement)
+                  else:
+                      records.append(replacement)
+                  converted += 1
+              metadata["assets"] = records
+              metadata_path.write_text(
+                  json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
+                  encoding="utf-8",
+              )
+          print(f"Prepared {converted} temporary QA candidates as preview assets.")
+          PY
+          python tool/assets/sync_ok_to_runtime.py \
+            --root game_assets \
+            --runtime game_assets/runtime \
+            --pubspec pubspec.yaml \
+            --skip-dart-check \
+            --scene-ids S02_seedshop
+
+      - name: Capture S02 scene after reprocessing
+        continue-on-error: true
+        run: |
+          set +e
+          rm -rf build/screenshots
+          flutter test --no-pub test_screenshots/capture_screens_test.dart \
+            --reporter expanded \
+            --dart-define="SCREENS=s02_seedshop" \
+            --dart-define="VIEWPORT=reference_16_9" \
+            --dart-define="SCREENSHOT_MODE=capture"
+          status=$?
+          set -e
+          echo "$status" > build/visual-review-after-exit.txt
+          mkdir -p build/visual-review/after
+          if [[ -d build/screenshots ]]; then
+            cp -a build/screenshots/. build/visual-review/after/
+          fi
+
+      - name: Write S02 review summary
+        if: always()
+        run: |
+          {
+            echo "## ASSETS-08 S02 visual review"
+            echo ""
+            echo "- **Scope:** S02 only; no other scene was processed."
+            echo "- **Forced sources:** $(cat build/s02_source_count.txt 2>/dev/null || echo unavailable)"
+            echo "- **Asset processor outcome:** \`\${{ steps.process_s02.outcome }}\`"
+            echo "- **Baseline screenshot exit:** \`$(cat build/visual-review-before-exit.txt 2>/dev/null || echo unavailable)\`"
+            echo "- **After screenshot exit:** \`$(cat build/visual-review-after-exit.txt 2>/dev/null || echo unavailable)\`"
+            echo "- **Protected documents:** \`\${{ steps.verify_docs.outcome }}\`"
+            echo "- **No merge, source promotion, or publication was performed. Candidate QA assets exist only in this runner/artifact."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload S02 before/after screenshots and QA package
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: assets-08-s02-visual-review-\${{ github.run_number }}
+          path: |
+            build/visual-review/
+            build/asset-qa/
+            build/plan_s02.json
+            build/protected_s02_documents.json
+            game_assets/scenes/S02_seedshop/**/assets_meta.json
+          if-no-files-found: warn
+          retention-days: 30
