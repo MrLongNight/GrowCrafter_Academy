@@ -1,23 +1,19 @@
-# Lane `ASSETS` — Asset-Pipeline & Keying
+# Lane `ASSETS` — Sprites, Pipeline & Import-Gates
 
-> **Chat-Ausgabe:** Im Chat nur kurz (Task-ID, Commit-Hash, 1–2 Zeilen Ergebnis). Alle Details/Probleme hier in die Datei schreiben.
+> Im Chat nur kurz; Details hier.
 
-## `ASSETS-04` · `P0` · `IN_PROGRESS` — Visuelle Szenenprüfung und Placement-Korrektur S01/S02
-- **Auslöser:** Nutzer-Screenshots vom 26.12.2026 zeigen in S01 und S02 deutlich fehlerhafte Größen-/Positionsverhältnisse; Nutzer fordert die tatsächliche CI-Screenshot-Funktion und Korrekturen anhand der Renderings.
-- **Scope:** `lib/game/**`, `game_assets/scenes/S01_growshop/**`, `game_assets/scenes/S02_seedshop/**`, `test_screenshots/**` (nur soweit für gezielte visuelle Verifikation erforderlich).
-- **Pflichtablauf:** Gezielte Stage-A-Screenshots für `s01_growshop,s02_seedshop` per Commit-Tag `[ci:screenshots=s01_growshop,s02_seedshop]` erstellen, Artifact herunterladen und visuell prüfen; nicht nur Widgettests oder Manifestwerte als Sichtprüfung ausgeben. Placement-/Scale-Fehler anhand der gerenderten Screenshots und Asset-Alpha-Bounds korrigieren; danach erneut Screenshots erstellen und Vorher/Nachher vergleichen.
+## `ASSETS-04` · `P0` · `IN_PROGRESS` — Placement S01/S02
+- Keine Koordinaten ohne echtes Rendering ändern. Verdacht: S02-Metadaten `anchor_source: top_left` vs. `anchor_applied: center`.
+- Fehlender Lauf zu `fdc9f76`: siehe `DEV-07`. Tag im letzten Commit neu auslösen: `[ci:screenshots=s01_growshop,s02_seedshop]`.
+- Mit `WORLD-01/05` abstimmen, nicht doppelt ändern.
 
-- **Erste Codeprüfung (26.12.2026):** S02-Importmetadaten für die beiden vollflächigen L0-Layer und die L1-Cleanplate enthalten jeweils `anchor_source: top_left`, aber `anchor_applied: center` und einen expliziten `anchor_warning`. Das ist ein belastbarer Import-/Metadaten-Widerspruch, aber noch nicht als alleinige Ursache der sichtbaren Fehlplatzierung bestätigt. Das Layout verwendet ein 1920×1080-Canvas mit zahlreichen festen Slot-Koordinaten und Skalierungen; diese müssen am echten Rendering validiert werden.
-- **Screenshot-Ausführung:** Der Commit `fdc9f76` enthielt bereits den dokumentierten Trigger `[ci:screenshots=s01_growshop,s02_seedshop]` und `[ci:viewport=reference_16_9]`. Für genau diesen Commit liefert GitHub Actions jedoch weder über die Commit-Run-Abfrage noch über die nach `head_sha` gefilterte Run-Liste einen Workflow-Run. Damit liegt noch kein neues Screenshot-Artefakt vor. Der Screenshot-Workflow unterstützt laut `docs/testing/VISUAL_VERIFICATION_PLAN.md` den Commit-Tag; ein Workflow-Dispatch-Tool steht in der verfügbaren GitHub-Verbindung nicht bereit.
-- **Weiterarbeit:** Task bleibt `IN_PROGRESS`. Keine willkürliche Änderung an Slot-Koordinaten oder Skalierungen, solange die tatsächlichen CI-Renderings nicht vorliegen. Nächster notwendiger Schritt ist, den Screenshot-Tag über einen Actions-auslösenden Push auszuführen und das Artefakt zu prüfen; anschließend S01/S02 iterativ korrigieren und erneut capturen.
-- **Abnahmekriterium:** Reale Render-Screenshots beider Szenen geprüft; sichtbare Assets stehen an ihren vorgesehenen räumlichen Positionen und in plausibler Größe; Regressionstests grün. Keine Statusfreigabe ohne erneute Sichtkontrolle.
-- **Nutzerreferenzen:** Growshop und Seedshop Screenshots vom 26.12.2026 (Chat-Uploads); dienen als Ist-Zustand, nicht als Golden-Referenz.
+## `ASSETS-07` · `P0` · `OPEN` — Wachstumssprites aus CC0-3D-Modellen (ersetzt `ASSETS-05`)
+- **Scope:** `tools/plant_factory/**`, CI-Workflow, `game_assets/runtime/sprites/**`, Manifest.
+- **Schritt 1:** `hemp_bs`, `sativa_plant_mods`, `sativa_plant_fixed` mit fester Kamera, Toon-Shader und Outline als Vergleichsblatt vor dem Zelt-Hintergrund rendern. Nutzer wählt.
+- **Schritt 2:** Gewähltes Modell in Phasen Keimling, Vegetativ, Blüte, Reif plus Stressvarianten als WebP rendern.
+- Quellen (Google Drive, nie ins Repo): Ordner `1oMDRlh3lT0jID0uW-rYg5fuGXAXGVZG_`. Befunde in `CHAR-06/07` (Git-Historie von `tasks/CHAR.md`, Stand `03657b76`). Lizenzbeleg je Modell ablegen.
 
-## `ASSETS-05` · `P1` · `OPEN` — Cannabis-GLB-Kandidaten für den In-Game-Vergleich assetseitig vorbereiten
-- **Abhängigkeit:** Arbeitet parallel zu `DEV-05` und liefert die Asset-Grundlage für `WORLD-06`; keine Engine-Freigabe voraussetzen.
-- **Scope:** `game_assets/**`, `tools/plant_factory/**`, Asset-Manifeste/Import-Gates und zugehörige Tests.
-- **Aufgabe:** Die drei vorhandenen Kandidaten `hemp_bs`, `sativa_plant_mods` und `sativa_plant_fixed` als getrennte, eindeutig benannte Test-Assets bereitstellen. Originalquellen unverändert archivieren; abgeleitete GLBs, Texturen, Lizenznachweise und Exportparameter sauber zuordnen.
-- **Prüfen:** GLB-Validität, Mesh-/Materialzuordnung, Texturpfade, Alpha-Modus der Blätter, Normals, Skalierung/Einheiten, Pivot/Bodenanker, Achsenorientierung, Rig/Animation, Instancing-Kompatibilität und Dateigröße. Keine Kandidaten allein aufgrund technischer Kennzahlen aussortieren.
-- **Lizenz/Provenienz:** CC0-Belege und Quellenmetadaten pro Kandidat mitführen; keine externen Studio-Light-/Preview-Abhängigkeiten in Runtime-Assets.
-- **Wichtig:** Keine finale visuelle Optimierung oder Modellauswahl vor der In-Game-Sichtprüfung. Varianten für notwendige Korrekturen getrennt halten, damit der Nutzer Original und Anpassung vergleichen kann.
-- **Abnahme:** Alle drei Kandidaten lassen sich reproduzierbar importieren und im Asset-Manifest auflösen; Import-/Validierungsbericht liegt vor. Tatsächliche Darstellung und Freigabe erfolgen in `WORLD-06`.
+## `ASSETS-06` · `P1` · `OPEN` — Grafik-Lückenliste 1.0
+- Exakte Dateiliste mit Größe und Zielpfad: Ernte/UI, für 1.0 nötige `sem*`-Sheets, lesbare `seedshop_products`-Namen. Ohne `clone_*`, `S07`, `S09`.
+
+## `ASSETS-01` · `P2` · `OPEN` — `out_sh_t3_02` ergänzen oder aus Mapping nehmen
