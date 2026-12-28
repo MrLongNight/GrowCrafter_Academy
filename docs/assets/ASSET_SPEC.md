@@ -55,9 +55,17 @@ Alle Zielgrößen sind fest an die Referenz-Szene **1920×1080 (≈ 3,0 m Raumh�
 | `xs` | `120×90` | ~0,2 m | Tasse, pH-/EC-Meter, Schere, Gartenzwerg, Mund-Shapes, UI-/Kurs-Icons | `4×3` oder `4×4` |
 
 **Zwei harte Proportions-Gesetze:**
-1. **Kein Größenmix im selben Sheet:** Ein Grid enthält ausschließlich Objekte derselben Größenklasse (niemals ein `xl`-Growzelt neben einer `xs`-Tasse).
-2. **Dichtes Raster für kleine Objekte:** `xs`-Objekte (z. B. UI-Icons, Kleinst-Props, isolierte Münder) immer mindestens im `4×3`- oder `4×4`-Grid generieren, damit die `#3B2A20`-Outline-Stärke nach dem Herunterskalieren exakt zum Rest der Szene passt.
+1. **Kein Größenmix im selben Sheet:** Ein Grid enthält ausschließlich Objekte derselben Größenklasse (niemals ein `xl)-Growzelt neben einer `xs)-Tasse).
+2. **Dichtes Raster für kleine Objekte:** `xs)-Objekte (z. B. UI-Icons, Kleinst-Props, isolierte Münder) immer mindestens im `4×3)- oder `4×4)-Grid generieren, damit die `#3B2A20)-Outline-Stärke nach dem Herunterskalieren exakt zum Rest der Szene passt.
 
+**Verbindlicher Maßstabsvertrag für jede Szene (auch für Gemini-Prompts):**
+- Eine Größenklasse definiert ausschließlich die Ausgabe-Canvasgröße. Sie ist **kein** realer Objektmaßstab und darf nicht als Ersatz für Objektmaße verwendet werden.
+- Jedes freigestellte Motiv bzw. jede Grid-Zelle braucht eine konkrete Maßstabsreferenz: `target_height_cm` und bei breiten/liegenden Objekten zusätzlich `target_width_cm`; alternativ einen ausdrücklich kalibrierten Pixel-Zielwert mit dokumentierter Referenz.
+- Jede Szenenproduktion muss `pixels_per_meter` aus einer gemessenen Szenenreferenz ableiten und die Referenz (Objekt/Abmessung/Quelle) dokumentieren. Eine globale Näherung darf nicht stillschweigend für alle Szenen gelten.
+- Gemini erhält pro Zelle/Asset die Zielmaße, Canvasmaße, Perspektive, Pivot/Bodenlinie und eine Referenzabbildung. Formulierungen wie „groß“, „XL“, „füllt ungefähr die Zelle“ oder ein Größenklassenname allein sind keine Maßstabsangabe.
+- Varianten und alternative Assets, die denselben Layout-Slot belegen, müssen denselben definierten Weltmaßstab und denselben Anker verwenden. Bei Animationen teilen alle Frames dieselbe Zielgeometrie; nur die ausdrücklich animierte Form darf abweichen.
+- Der Importer misst die sichtbaren Alpha-Bounds, leitet daraus die nötige Skalierung ab und schreibt das Motiv mit dem deklarierten Anker in die feste Ziel-Canvas. Überläufe, fehlende Maße und Abweichungen außerhalb der Szenen-Toleranz werden als QA-Fehler gemeldet, nicht durch stilles Verkleinern passend gemacht.
+- Unbekannte reale Maße bleiben als fehlende Kalibrierungsdaten markiert. Sie dürfen weder aus `size_class`, Dateinamen, bestehenden Hand-`scale)-Werten noch aus einer visuellen Schätzung erfunden werden.
 ---
 
 ## 4. Minimaler Integrations- & Animationsaufwand im Spiel
