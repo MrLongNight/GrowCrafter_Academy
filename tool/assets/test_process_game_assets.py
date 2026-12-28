@@ -13,6 +13,7 @@ from process_game_assets import (
     contain, parse_source_name, process_file, qa_fail, remove_key,
     slice_grid, trim_alpha, _has_processed, _is_row_grouped_loop,
     _apply_scene_integration_to_record, _save, _border_key_ratio,
+    _fit_shared_bottom_center, _plan,
 )
 from process_audio import parse_audio_source_name, _peak_correction_db
 from sync_ok_to_runtime import _runtime_rel
@@ -74,6 +75,92 @@ class GameAssetPipelineTests(unittest.TestCase):
         fitted = contain(image, (120, 90))
         self.assertEqual(fitted.size, (120, 90))
         self.assertEqual(fitted.getchannel("A").getbbox(), (0, 15, 120, 75))
+
+    def test_grid_cells_use_one_sheet_scale_and_bottom_center_anchor(self):
+        wide = Image.new("RGBA", (80, 40), (40, 120, 60, 255))
+        narrow = Image.new("RGBA", (40, 40), (40, 120, 60, 255))
+
+        fitted = _fit_shared_bottom_center([wide, narrow], (120, 90))
+
+        self.assertEqual([image.size for image in fitted], [(120, 90), (120, 90)])
+        self.assertEqual(fitted[0].getchannel("A").getbbox(), (0, 30, 120, 90))
+        self.assertEqual(fitted[1].getchannel("A").getbbox(), (30, 30, 90, 90))
+
+    def test_declared_wind_sheets_share_cell_crop_and_scale(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            folder = root / "scenes" / "S02_seedshop" / "l2_dynamic"
+            folder.mkdir(parents=True)
+            asset_ids = [
+                f"mother_plants_giant_woody_wind_f{frame}"
+                for frame in range(1, 7)
+            ]
+            for frame_number, asset_id in enumerate(asset_ids, start=1):
+                sheet = Image.new("RGB", (120, 80), (255, 0, 255))
+                draw = ImageDraw.Draw(sheet)
+                shift = frame_number - 1
+                for row in range(2):
+                    for column in range(3):
+                        left = column * 40 + 4 + shift
+                        top = row * 40 + 5
+                        draw.rectangle(
+                            (left, top, left + 12, top + 26),
+                            fill=(45, 135, 55),
+                        )
+                sheet.save(folder / f"{asset_id}__grid3x2__xs_NEW.png")
+
+            scene_folder = folder.parent
+            (scene_folder / "ASSET_MANIFEST.json").write_text(
+                json.dumps({
+                    "assets": [{"id": asset_id} for asset_id in asset_ids],
+                    "wind_animation_groups": {
+                        "mother_plants_giant_woody_loop": {
+                            "ordered_asset_ids": asset_ids,
+                        },
+                    },
+                }),
+                encoding="utf-8",
+            )
+            (scene_folder / "ASSET_IMPORT_INDEX.json").write_text(
+                json.dumps({
+                    "assets": [
+                        {
+                            "id": asset_id,
+                            "repo_target_path": (
+                                f"game_assets/scenes/S02_seedshop/l2_dynamic/"
+                                f"{asset_id}__grid3x2__xs_NEW.png"
+                            ),
+                            "layer": "l2_dynamic",
+                            "background": "magenta_#FF00FF",
+                        }
+                        for asset_id in asset_ids
+                    ],
+                }),
+                encoding="utf-8",
+            )
+
+            plans = []
+            for asset_id in asset_ids[:2]:
+                source = folder / f"{asset_id}__grid3x2__xs_NEW.png"
+                plans.append(
+                    _plan(
+                        source,
+                        parse_source_name(source),
+                        root,
+                        [],
+                        "legacy",
+                        [],
+                    )
+                )
+
+            self.assertEqual(len(plans[0]), 6)
+            self.assertTrue(all(item[2] == "bottom_center" for item in plans[0]))
+            self.assertTrue(all(item[0].size == (120, 90) for item in plans[0]))
+            first_frame_bounds = plans[0][0][0].getchannel("A").getbbox()
+            second_frame_bounds = plans[1][0][0].getchannel("A").getbbox()
+            self.assertIsNotNone(first_frame_bounds)
+            self.assertIsNotNone(second_frame_bounds)
+            self.assertGreater(second_frame_bounds[0], first_frame_bounds[0])
 
     def test_grid_is_row_major_and_covers_all_pixels(self):
         image = Image.new("RGB", (21, 10), "red")

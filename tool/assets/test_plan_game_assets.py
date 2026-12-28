@@ -136,7 +136,7 @@ class AssetPlanTests(unittest.TestCase):
             "key_tolerance": 12,
         })
 
-        self.assertEqual(PROCESSOR_VERSION, "2.7.0")
+        self.assertEqual(PROCESSOR_VERSION, "2.8.0")
         self.assertEqual(params["key"]["outer_tolerance"], 64.0)
         self.assertEqual(params["key"]["edge_bleed_radius"], 2.0)
         self.assertEqual(
@@ -145,7 +145,7 @@ class AssetPlanTests(unittest.TestCase):
         )
         self.assertEqual(params["gutter_aware_slicing"], True)
         self.assertEqual(params["require_transparency"], True)
-        self.assertEqual(params["processor_contract"], "image-render-v2.7")
+        self.assertEqual(params["processor_contract"], "image-render-v2.8")
 
     def test_bare_opaque_and_black_backgrounds_disable_transparency_requirement(self):
         info = parse_source_name(self.source)
