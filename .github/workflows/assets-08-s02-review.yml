@@ -167,6 +167,43 @@ jobs:
             --keying-pipeline two-pass \
             --diagnostics-dir build/asset-qa/key-diagnostics
 
+      - name: Enforce complete S02 asset processing
+        id: result_gate
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          result_path = Path("build/asset-qa/process_result.json")
+          count_path = Path("build/s02_source_count.txt")
+          if not result_path.is_file():
+              raise SystemExit("S02 processing result is missing.")
+          if not count_path.is_file():
+              raise SystemExit("S02 source count is missing.")
+          result = json.loads(result_path.read_text(encoding="utf-8"))
+          expected = int(count_path.read_text(encoding="utf-8"))
+          errors = []
+          if result.get("processed") != expected:
+              errors.append(f"processed={result.get('processed')} but expected {expected}.")
+          if result.get("skipped") != 0:
+              errors.append(f"unexpected skipped sources: {result.get('skipped')}.")
+          for key in ("failed_sources", "fail_frames", "unwaived_fail_frames"):
+              entries = result.get(key, [])
+              if entries:
+                  errors.append(f"{key}: {json.dumps(entries, ensure_ascii=False)}")
+          if errors:
+              raise SystemExit("S02 asset QA gate failed:\\n- " + "\\n- ".join(errors))
+          print(
+              f"S02 asset QA gate passed: {expected} sources processed; "
+              "no skips, source errors, failed frames or unwaived QA failures."
+          )
+          PY
+          if [[ "${{ steps.process_s02.outcome }}" != "success" ]]; then
+            echo "::error::S02 processor step did not complete successfully."
+            exit 1
+          fi
+
       - name: Verify protected documents stayed byte-identical
         id: verify_docs
         run: |
@@ -288,6 +325,7 @@ jobs:
             echo "- **Scope:** S02 only; no other scene was processed."
             echo "- **Forced sources:** $(cat build/s02_source_count.txt 2>/dev/null || echo unavailable)"
             echo "- **Asset processor outcome:** \`${{ steps.process_s02.outcome }}\`"
+            echo "- **Complete source/frame QA gate:** \`${{ steps.result_gate.outcome }}\`"
             echo "- **Baseline screenshot exit:** \`$(cat build/visual-review-before-exit.txt 2>/dev/null || echo unavailable)\`"
             echo "- **After screenshot exit:** \`$(cat build/visual-review-after-exit.txt 2>/dev/null || echo unavailable)\`"
             echo "- **Protected documents:** \`${{ steps.verify_docs.outcome }}\`"
