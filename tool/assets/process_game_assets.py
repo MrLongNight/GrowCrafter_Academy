@@ -436,10 +436,63 @@ def contain(image,target):
     canvas.alpha_composite(fit,((target[0]-fit.width)//2,(target[1]-fit.height)//2))
     return canvas
 
-def _fit_shared_bottom_center(images, target=None):
-    """Fit a sheet/sequence with one scale and align every visible frame to one floor line."""
+_ANCHOR_ALIGNMENT = {
+    "top_left": ("left", "top"),
+    "top_center": ("center", "top"),
+    "center": ("center", "center"),
+    "center_left": ("left", "center"),
+    "center_right": ("right", "center"),
+    "bottom_center": ("center", "bottom"),
+}
+
+
+def _asset_anchor(integration, default="bottom_center"):
+    """Read an asset's declared pivot alignment; never silently replace it."""
+    resolved = integration.get("integration_resolved", {}) if isinstance(integration, dict) else {}
+    if not isinstance(resolved, dict):
+        resolved = {}
+    anchor = None
+    if isinstance(integration, dict):
+        anchor = integration.get("anchor")
+        if anchor is None:
+            anchor = integration.get("anchor_source")
+    if anchor is None:
+        anchor = resolved.get("anchor_source", resolved.get("anchor"))
+    anchor = anchor or default
+    if anchor not in _ANCHOR_ALIGNMENT:
+        raise ValueError(
+            f"Unsupported sprite anchor {anchor!r}; "
+            f"expected one of {sorted(_ANCHOR_ALIGNMENT)}."
+        )
+    return anchor
+
+
+def _anchor_position(target, content, anchor):
+    """Return a top-left offset that puts the selected content anchor on its canvas pivot."""
+    if anchor not in _ANCHOR_ALIGNMENT:
+        raise ValueError(f"Unsupported sprite anchor {anchor!r}.")
+    horizontal, vertical = _ANCHOR_ALIGNMENT[anchor]
+    target_width, target_height = target
+    content_width, content_height = content
+    x = {
+        "left": 0,
+        "center": (target_width - content_width) // 2,
+        "right": target_width - content_width,
+    }[horizontal]
+    y = {
+        "top": 0,
+        "center": (target_height - content_height) // 2,
+        "bottom": target_height - content_height,
+    }[vertical]
+    return x, y
+
+
+def _fit_shared_anchor(images, target=None, anchor="bottom_center"):
+    """Place a sequence on one canvas with a shared downscale-only factor and declared anchor."""
     if not images:
         return []
+    if anchor not in _ANCHOR_ALIGNMENT:
+        raise ValueError(f"Unsupported sprite anchor {anchor!r}.")
     max_width = max(image.width for image in images)
     max_height = max(image.height for image in images)
     if max_width < 1 or max_height < 1:
@@ -451,8 +504,7 @@ def _fit_shared_bottom_center(images, target=None):
         width, height = target
         if width < 1 or height < 1:
             raise ValueError(f"Invalid target size: {target!r}")
-        # Native artwork scale is authoritative: never enlarge sprites to fill a size-class canvas.
-        # Downscale uniformly only when the largest source cell would overflow the target canvas.
+        # Never enlarge native sprite pixels. Only downscale on true canvas overflow.
         scale = min(1.0, width / max_width, height / max_height)
     fitted_images = []
     for image in images:
@@ -467,12 +519,17 @@ def _fit_shared_bottom_center(images, target=None):
         canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         canvas.alpha_composite(
             fitted,
-            ((width - fitted.width) // 2, height - fitted.height),
+            _anchor_position((width, height), fitted.size, anchor),
         )
         canvas.info["applied_scale"] = round(scale, 9)
         canvas.info["native_size"] = [image.width, image.height]
         fitted_images.append(canvas)
     return fitted_images
+
+
+def _fit_shared_bottom_center(images, target=None):
+    """Backward-compatible helper for call sites that explicitly request bottom_center."""
+    return _fit_shared_anchor(images, target, "bottom_center")
 
 
 
@@ -986,8 +1043,21 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
                 crop.height for sheet_crops in family_crops for crop in sheet_crops
             )
             target = SIZES.get(size)
+            anchor = _asset_anchor(integration)
+            for family_path in family_paths:
+                family_integration = (
+                    integration
+                    if family_path.resolve() == source_path
+                    else _scene_integration_metadata(family_path, root)
+                )
+                if _asset_anchor(family_integration) != anchor:
+                    raise ValueError(
+                        "Declared animation group sheets must use one shared anchor; "
+                        f"{family_path.name} does not declare {anchor!r}."
+                    )
             if target:
                 shared_scale = min(
+                    1.0,
                     target[0] / max_crop_width,
                     target[1] / max_crop_height,
                 )
@@ -1024,17 +1094,16 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
                     final = Image.new("RGBA", target, (0, 0, 0, 0))
                     final.alpha_composite(
                         fitted,
-                        (
-                            (target[0] - fitted.width) // 2,
-                            target[1] - fitted.height,
-                        ),
+                        _anchor_position(target, fitted.size, anchor),
                     )
                 else:
-                    final = crop
+                    final = crop.convert("RGBA")
+                final.info["applied_scale"] = round(shared_scale, 9)
+                final.info["native_size"] = [crop.width, crop.height]
                 plan.append((
                     final,
                     f"{name}_{cell_index:02d}_trans",
-                    "bottom_center",
+                    anchor,
                     (0, 0),
                     edge_cuts[cell_index - 1],
                 ))
@@ -1054,7 +1123,9 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
             key_diagnostics.append(diagnostics)
     frames=[trim_alpha(cell,4)[0] for cell in keyed_cells]; target=SIZES.get(size)
     if mode=="trans":
-        return [(contain(frames[0],target) if target else frames[0],f"{name}_trans","center",(0,0),False)]
+        anchor = _asset_anchor(integration, default="center")
+        normalized = _fit_shared_anchor(frames, target, anchor)
+        return [(normalized[0],f"{name}_trans",anchor,(0,0),False)]
     if custom_cells is not None:
         edge_cuts=[_source_edge_cut(cell) for cell in keyed_cells]
         if any(edge_cuts):
@@ -1062,24 +1133,27 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
     else:
         edge_cuts=_cell_edge_cuts(keyed_cells,info["cols"],info["rows"],warning_sink)
     if mode=="grid":
-        normalized_frames = _fit_shared_bottom_center(frames, target)
+        anchor = _asset_anchor(integration)
+        normalized_frames = _fit_shared_anchor(frames, target, anchor)
         return [
-            (frame, f"{name}_{index:02d}_trans", "bottom_center", (0, 0), edge_cuts[index - 1])
+            (frame, f"{name}_{index:02d}_trans", anchor, (0, 0), edge_cuts[index - 1])
             for index, frame in enumerate(normalized_frames, 1)
         ]
     if mode=="loop" and _is_row_grouped_loop(source.parent,info,source,root):
+        anchor = _asset_anchor(integration)
         plan=[]
         for group in range(info["rows"]):
             first=group*info["cols"]
             group_frames=frames[first:first+info["cols"]]
-            normalized_group = _fit_shared_bottom_center(group_frames, target)
+            normalized_group = _fit_shared_anchor(group_frames, target, anchor)
             for frame_index,frame in enumerate(normalized_group,1):
                 stem=f"{name}_trans_g{group+1:02d}_f{frame_index:02d}"
-                plan.append((frame,stem,"bottom_center",(0,0),edge_cuts[first+frame_index-1]))
+                plan.append((frame,stem,anchor,(0,0),edge_cuts[first+frame_index-1]))
         return plan
-    normalized_frames = _fit_shared_bottom_center(frames, target)
+    anchor = _asset_anchor(integration)
+    normalized_frames = _fit_shared_anchor(frames, target, anchor)
     return [
-        (frame,f"{name}_trans_f{index:02d}","bottom_center",(0,0),edge_cuts[index-1])
+        (frame,f"{name}_trans_f{index:02d}",anchor,(0,0),edge_cuts[index-1])
         for index,frame in enumerate(normalized_frames,1)
     ]
 
