@@ -469,6 +469,8 @@ def _fit_shared_bottom_center(images, target=None):
             fitted,
             ((width - fitted.width) // 2, height - fitted.height),
         )
+        canvas.info["applied_scale"] = round(scale, 9)
+        canvas.info["native_size"] = [image.width, image.height]
         fitted_images.append(canvas)
     return fitted_images
 
@@ -1157,11 +1159,14 @@ def _visible_geometry_metadata(image):
 def _save(image,source,stem,size,anchor,offset,frames,edges,check_key_halo=True,approved_stale=False,require_transparency=False,forced_failure=None):
     approved=source.parent/f"{stem}_OK.webp"
     visible_geometry = _visible_geometry_metadata(image)
+    applied_scale = float(image.info.get("applied_scale", 1.0))
+    native_size = image.info.get("native_size", [image.width, image.height])
     if approved.is_file() and not approved_stale:
         record={"file":approved.name,"w":image.width,"h":image.height,"anchor":anchor,
                 "offset_x":offset[0],"offset_y":offset[1],"frames":frames,
                 "sha256":hashlib.sha256(approved.read_bytes()).hexdigest(),
                 "status":"OK","reason":None,"approval":"approved",
+                "applied_scale": applied_scale, "native_size": native_size,
                 **visible_geometry}
         group_match=re.search(r"_trans_g(\d+)_f(\d+)$",stem)
         if group_match:
@@ -1176,6 +1181,7 @@ def _save(image,source,stem,size,anchor,offset,frames,edges,check_key_halo=True,
     record={"file":out.name,"w":image.width,"h":image.height,"anchor":anchor,
             "offset_x":offset[0],"offset_y":offset[1],"frames":frames,
             "sha256":hashlib.sha256(out.read_bytes()).hexdigest(),"status":status,"reason":reason,
+            "applied_scale": applied_scale, "native_size": native_size,
             **visible_geometry}
     if approved.is_file():
         record["approval"]="stale"
