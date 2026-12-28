@@ -28,7 +28,6 @@ import 'package:growcrafter_academy/core/sim/genetics/strain_catalog.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/harvest/death_report.dart';
 import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
-import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/sim/simulation_engine.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
