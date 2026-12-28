@@ -43,25 +43,34 @@ NO heavy gradients, NO text, NO letters, NO real brands/logos, NO watermarks, NO
 
 ## 3. Einheitlicher Projektmaßstab und Asset-Canvas-Klassen
 
-**Verbindlicher globaler Maßstab für sämtliche Szenen: 360 virtuelle Pixel = 1 Game-Meter.** Das ist eine frei festgelegte Spieleinheit, keine Behauptung über reale Gebäudemaße. Die Festlegung ist bewusst unabhängig von Messungen an Türen, Möbeln oder anderen realen Referenzobjekten. Sie gilt identisch für S01 und jede weitere Szene.
+**Verbindlicher globaler Maßstab für sämtliche Szenen und Assets: 120 virtuelle Pixel = 1 Game-Meter.** Die virtuelle Szenenfläche **1920×1080** entspricht damit **16×9 Game-Metern**. Dieser Maßstab gilt einheitlich für alle Szenen und wird nicht pro Asset, Szene oder Importklasse verändert.
 
-Die virtuelle Szenenfläche **1920×1080** entspricht damit rechnerisch **5,333×3,0 Game-Metern**. Alle Szenenlayouts verwenden dieselbe Dichte. Es gibt keine individuellen `pixels_per_meter`-Werte pro Szene. Bei einer anderen Bildschirmgröße wird die gesamte Szene einheitlich skaliert; das Verhältnis zwischen Assets und Szene bleibt unverändert.
+### Verbindliche Gemini-Generierungsregel
 
-### Verbindliche Größenregeln
+Für jede Neugenerierung gilt derselbe kurze Maßstabsauftrag:
 
-- Objektabmessungen werden als **Game-Meter** definiert (z. B. `target_height_m`, bei breiten Objekten zusätzlich `target_width_m`). Die entsprechenden virtuellen Pixelmaße ergeben sich immer aus `Game-Meter × 360`.
-- Wo ein Objektmaß noch nicht festgelegt ist, wird es als Produktionsentscheidung im Szenenlayout bzw. Asset-Briefing definiert. Es wird nicht aus einer realen Messung abgeleitet und nicht vom Importer erraten.
-- Gemini-Prompts müssen die konkrete Zielgröße in Game-Metern **und** virtuellen Pixeln enthalten. Größenwörter wie „groß“, „XL“ oder eine Größenklasse allein sind keine Maßstabsangabe.
-- Assets, die denselben Slot oder dieselbe Rolle übernehmen können, erhalten dieselbe Zielgeometrie und denselben Pivot. Animationsframes teilen dieselbe äußere Zielgeometrie und Bodenlinie.
-- Die Outline-Stärke wird in der Generierung auf die Zielauflösung abgestimmt. Nachträgliches Verkleinern als normaler Produktionsschritt ist untersagt, weil es die Linienstärke verändert.
+```text
+GLOBAL GAME SCALE: 120 pixels = 1 game meter.
+The complete 1920x1080 game scene represents 16m wide x 9m high.
+Generate every object, character, prop and environment element at a
+consistent, believable real-world relative scale. Use your general
+knowledge of normal real-world proportions to size objects relative
+to people and to each other. Do not invent a separate scale for each
+asset. Do not enlarge or shrink an object to fill its image cell.
+Keep the complete visible object inside the frame, with transparent
+padding only where needed. For sprite sheets and animation frames,
+keep identical cell dimensions, object scale, pivot and baseline.
+```
+
+**Keine Einzelmaßtabellen erforderlich:** Gemini bestimmt die üblichen Größenverhältnisse anhand seines Weltwissens. Die einzige numerische Vorgabe ist der globale Maßstab 120 px/m. Die Szene bzw. das jeweilige Asset-Format legt nur fest, wie viel Bildfläche zur Verfügung steht; es ändert nicht die Objektgröße.
 
 ### Rolle der Import-Canvas-Klassen
 
-Die Größenklassen sind **ausschließlich technische Sheet-/Importcontainer**. Sie definieren keinen Objektmaßstab und dürfen die sichtbare Motivgröße nicht bestimmen.
+Die Größenklassen sind ausschließlich technische Sheet-/Importcontainer. Sie definieren keinen Objektmaßstab und dürfen die sichtbare Motivgröße nicht bestimmen.
 
 | Klasse | Maximale Ausgabe-Canvas (px) | Typische technische Verwendung | Empfohlenes Grid |
 | --- | --- | --- | --- |
-| `raw` | `1920×1080` | Clean Plates (`full`/`fulltrans`), Vollbild-FX (`l4`), ortsfeste `crop)-Patches | Einzelbild (`1×1`) |
+| `raw` | `1920×1080` | Clean Plates (`full`/`fulltrans`), Vollbild-FX (`l4`), ortsfeste `crop`-Patches | Einzelbild (`1×1`) |
 | `xl` | `550×720` | Große Einzelmotive / große Sheet-Zellen | `1×1` oder `2×1` |
 | `l` | `360×520` | Hohe Einzelmotive / Charaktere | `2×1` oder `3×1` |
 | `m` | `420×320` | Mittlere Sheet-Zellen | `3×2` oder `4×2` |
@@ -69,18 +78,15 @@ Die Größenklassen sind **ausschließlich technische Sheet-/Importcontainer**. 
 | `xs` | `120×90` | Sehr kleine Sheet-Zellen / UI-Icons | `4×3` oder `4×4` |
 
 **Import-Regeln:**
-1. Der Importer zerlegt Sheets und entfernt Hintergründe; er darf sichtbare Motive nicht anhand der Klasse auf eine vermeintlich passende Größe hoch- oder herunterskalieren.
-2. Die deklarierte Zielgeometrie bestimmt die sichtbaren Alpha-Bounds. Transparenter Rand zählt nicht zur Motivgröße.
-3. Passt ein Motiv nicht in seine technische Zelle, ist das ein Generierungs-/Sheet-Layout-QA-Fehler. Es wird nicht still verkleinert. Die Lösung ist ein passenderes Sheet/Grid oder eine Neugenerierung in korrekter Zielgröße.
-4. Eine einheitliche proportionale Skalierung ist nur für die globale Bildschirmdarstellung zulässig, nicht individuell pro Asset.
-5. Varianten, Animationen und alternative Slot-Assets werden gegen dieselbe Zielgeometrie geprüft. Fehlende Maße und Abweichungen werden als QA-Fehler ausgewiesen.
+1. Der Importer schneidet, stellt frei und prüft Assets. Er darf sichtbare Motive nicht abhängig von der Klasse oder Zellgröße willkürlich skalieren.
+2. Transparenter Rand zählt nicht zur sichtbaren Motivgröße.
+3. Passt ein Motiv nicht in seine technische Zelle, ist das ein Sheet-/Generierungsfehler. Es wird nicht still verkleinert; stattdessen wird das Sheet passend neu generiert.
+4. Eine einheitliche proportionale Skalierung der gesamten Szene für unterschiedliche Bildschirmgrößen ist zulässig. Individuelle Asset-Skalierung zur Korrektur fehlerhafter Generierung ist nicht zulässig.
+5. Varianten und Animationsframes desselben Motivs behalten identische sichtbare Größe, Pivot und Bodenlinie.
 
 ### Konsequenz für die bestehende Integration
 
-Die bisherigen Importklassen, Runtime-Maximalboxen, `BoxFit.contain`-Verhältnisse und individuellen Layout-`scale`-Faktoren dürfen nicht länger gemeinsam die sichtbare Größe eines Assets bestimmen. Für jede Szene muss die Integration auf die deklarierte Zielgeometrie umgestellt werden: eine Quelle der Wahrheit für Objektgröße, Pivot und Position. Bestehende Hand-Skalierungen sind zu prüfen und durch explizite Zielgeometrien zu ersetzen; sie dürfen nicht als Maßstabsreferenz weiterverwendet werden.
-
----
-
+Die bisherigen Importklassen, Runtime-Maximalboxen, `BoxFit.contain`-Verhältnisse und individuellen Layout-`scale`-Faktoren dürfen nicht länger gemeinsam die sichtbare Größe eines Assets bestimmen. Für S01 wird die vorhandene Darstellung auf den globalen Maßstab ausgerichtet. Die bestehenden Hand-Skalierungen sind zu entfernen, soweit sie nur Asset-Größenfehler kompensieren; Positionierung und bewusst gestaltete Tiefenwirkung bleiben davon getrennt.
 
 ## 4. Minimaler Integrations- & Animationsaufwand im Spiel
 
