@@ -3,10 +3,10 @@
 > Im Chat nur kurz; Details hier.
 
 ## `ASSETS-08` · `P0` · `IN_PROGRESS` — Sprite-Größe und Bodenanker automatisch korrigieren
-- `process_game_assets.py`: Grid-Zellen erhalten einen gemeinsamen Skalierungsfaktor pro Sheet und werden `bottom_center` ausgerichtet; Loop-Sequenzen und zeilengruppierte Loops verwenden dieselbe gemeinsame Skalierungs-/Bodenankerlogik. Vollständige Layer bleiben unverändert.
+- `process_game_assets.py`: Grid-Zellen erhalten einen gemeinsamen Skalierungsfaktor pro Sheet und werden `bottom_center` ausgerichtet; Loop-Sequenzen und zeilengruppierte Loops verwenden dieselbe gemeinsame Skalierungs-/Bodenankerlogik. Native Sprite-Pixel werden nicht hochskaliert; verkleinert wird nur bei tatsächlichem Überlauf. Vollständige Layer bleiben unverändert.
 - `assets_meta.json` protokolliert zusätzlich die sichtbaren Alpha-Bounds, sichtbare Breite/Höhe, Canvas-Belegungsquoten und den Abstand zur Bodenlinie. Diese Messwerte sind die Basis für die nachfolgende szenenweise Maßstabskalibrierung.
 - Deklarierte Mehrsheet-Windgruppen werden aus `ASSET_MANIFEST.json` / `ASSET_IMPORT_INDEX.json` gelesen. Alle Mitglieder müssen dieselbe Rastergeometrie besitzen; Zell-Ausschnitt und Skalierungsfaktor werden über die ganze Gruppe geteilt. Unvollständige oder abweichende Gruppen brechen sicher ab.
-- Processor-Version auf `2.9.0` anheben, damit betroffene Quellen beim nächsten selektiven Lauf neu geplant werden.
+- Processor-Version auf `2.10.0` anheben, damit betroffene Quellen beim nächsten selektiven Lauf neu geplant werden.
 - Die Größenklasse definiert nur die Ausgabebox, nicht die reale Motivgröße. Gemini-Prompts brauchen für jedes Motiv/Zell-Set einen konkreten Referenzmaßstab und eine Zielhöhe/-breite; die Pipeline muss die gemessenen Alpha-Bounds daran prüfen und die Größe automatisch ableiten.
 - Kalibrierung realer Objekt-Höhen (cm) und Szenen-Pixel-pro-Meter erfolgt einzeln pro Szene. Keine Werte aus bisherigen Hand-`scale`-Werten oder Größenklassen rückrechnen; `x/y` bleiben unverändert. Unbekannte Maße werden als fehlende Kalibrierungsdaten behandelt, nicht geschätzt.
 - Gate: ausschließlich S02 mit `force_reprocess` verarbeiten, QA und Vorher-/Nachher-Szenenansichten prüfen und dem Nutzer zeigen. Erst nach Freigabe weitere Szenen reprocessen. Manifest und Summary nicht neu erzeugen.
