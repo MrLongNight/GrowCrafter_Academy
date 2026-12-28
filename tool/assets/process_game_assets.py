@@ -451,7 +451,9 @@ def _fit_shared_bottom_center(images, target=None):
         width, height = target
         if width < 1 or height < 1:
             raise ValueError(f"Invalid target size: {target!r}")
-        scale = min(width / max_width, height / max_height)
+        # Native artwork scale is authoritative: never enlarge sprites to fill a size-class canvas.
+        # Downscale uniformly only when the largest source cell would overflow the target canvas.
+        scale = min(1.0, width / max_width, height / max_height)
     fitted_images = []
     for image in images:
         fitted_width = max(1, round(image.width * scale))
