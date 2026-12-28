@@ -136,7 +136,7 @@ class AssetPlanTests(unittest.TestCase):
             "key_tolerance": 12,
         })
 
-        self.assertEqual(PROCESSOR_VERSION, "2.9.0")
+        self.assertEqual(PROCESSOR_VERSION, "2.10.0")
         self.assertEqual(params["key"]["outer_tolerance"], 64.0)
         self.assertEqual(params["key"]["edge_bleed_radius"], 2.0)
         self.assertEqual(
