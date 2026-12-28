@@ -19,7 +19,7 @@ from process_game_assets import (
     parse_source_name,
 )
 
-PROCESSOR_VERSION = "2.11.0"
+PROCESSOR_VERSION = "2.12.0"
 LEDGER_RELATIVE = Path("_state") / "processed_sources.json"
 
 
@@ -112,9 +112,9 @@ def _render_parameters(
             "matte_algorithm": "chroma_excess_projection_v2+despill+rgb_edge_bleed",
         },
         "require_transparency": info["mode"] != "full" and not _is_skip_background(background),
-        "processor_contract": "image-render-v2.11",
-        "grid_normalization": "shared_sheet_scale_no_upscale_manifest_anchor_v3",
-        "declared_animation_group_normalization": "shared_cell_crop_scale_no_upscale_manifest_anchor_v2",
+        "processor_contract": "image-render-v2.12",
+        "grid_normalization": "shared_sheet_scale_no_upscale_manifest_anchor_v4",
+        "declared_animation_group_normalization": "shared_cell_crop_scale_no_upscale_manifest_anchor_v3",
         "visible_geometry_metadata": "alpha_bbox_threshold_16_v1",
     }
 
