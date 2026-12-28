@@ -859,11 +859,13 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
             warning_sink.append(
                 f"cover() crop applied: source aspect ratio {original_ratio:.4f} differs from 16:9."
             )
-        return [(cover(raw),f"{name}_full","center",(0,0),False)]
+        anchor = _asset_anchor(integration, default="top_left")
+        return [(cover(raw),f"{name}_full",anchor,(0,0),False)]
     if mode=="fulltrans":
         keyed=key_image(raw)
+        anchor = _asset_anchor(integration, default="top_left")
         return [(ImageOps.fit(keyed,(1920,1080),method=Image.Resampling.LANCZOS,centering=(.5,.5)),
-                 f"{name}_fulltrans","center",(0,0),False)]
+                 f"{name}_fulltrans",anchor,(0,0),False)]
     if mode=="crop":
         keyed=key_image(raw); trimmed,box=trim_alpha(keyed,2); l,t,r,b=box
         offset=(round((l+r)/2*1920/raw.width-960),round((t+b)/2*1080/raw.height-540))
