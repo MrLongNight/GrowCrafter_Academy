@@ -41,18 +41,22 @@ NO heavy gradients, NO text, NO letters, NO real brands/logos, NO watermarks, NO
 
 ---
 
-## 3. Proportions- & Größenklassen-System (Löst das Maßstabs-Chaos)
+## 3. Szenen-Koordinaten und Asset-Canvas-Klassen (kein physischer Maßstab)
 
-Alle Zielgrößen sind fest an die Referenz-Szene **1920×1080 (≈ 3,0 m Raumhöhe)** gekoppelt:
+Szenenlayouts verwenden derzeit eine virtuelle Referenzfläche von **1920×1080 Koordinaten**. Diese Pixel definieren Positionen und relative Layoutgrößen im Renderer. Sie sind aktuell **nicht** mit Metern verknüpft.
 
-| Klasse | Max. Zielmaß (px) | Reale Referenz | Typische Assets | Empfohlenes Grid |
-| --- | --- | --- | --- | --- |
-| `raw` | `1920×1080` | Volle Szene | Clean Plates (`full`/`fulltrans`), Vollbild-FX (`l4`), ortsfeste `crop`-Patches | Einzelbild (`1×1`) |
-| `xl` | `550×720` | ~2,0 m | Growzelt (zu/offen), große Schränke, Mutterpflanzen-Cluster | `1×1` oder `2×1` |
-| `l` | `360×520` | ~1,75 m | Stehende Charaktere/NPCs (~48 % Bildhöhe), große Spätblüte-Pflanzen | `2×1` oder `3×1` |
-| `m` | `420×320` | ~1,0 m | Theke, Erdsack-Palette, Lieferkartons, Autos/Passanten (`l0`), mittelgroße Pflanzen/Töpfe | `3×2` oder `4×2` |
-| `s` | `260×180` | ~0,5 m | Regalfach-Cluster, Katze, Kasse, Poster, Ventilator, Equipment-Sprites | `4×2` oder `3×3` |
-| `xs` | `120×90` | ~0,2 m | Tasse, pH-/EC-Meter, Schere, Gartenzwerg, Mund-Shapes, UI-/Kurs-Icons | `4×3` oder `4×4` |
+**Wichtig zur bisherigen Dokumentation:** Die frühere Angabe „1920×1080 ≈ 3,0 m Raumhöhe“ und die Klassen-Referenzen „~2,0 m“, „~1,75 m“ usw. waren grobe Designannahmen. Es gibt dafür weder eine gemessene Szenenreferenz noch einen im Code verwendeten `pixels_per_meter`-Wert. Diese Angaben dürfen deshalb nicht zur automatischen Skalierung oder als reale Objektmaße verwendet werden. Insbesondere ist **360 px/m (1080 px ÷ 3,0 m) derzeit kein bestätigter oder implementierter Spielmaßstab**.
+
+Die Größenklassen beschreiben ausschließlich die maximale Ausgabe-Canvas des Asset-Prozessors:
+
+| Klasse | Maximale Ausgabe-Canvas (px) | Typische Assets | Empfohlenes Grid |
+| --- | --- | --- | --- |
+| `raw` | `1920×1080` | Clean Plates (`full`/`fulltrans`), Vollbild-FX (`l4`), ortsfeste `crop`-Patches | Einzelbild (`1×1`) |
+| `xl` | `550×720` | Growzelt (zu/offen), große Schränke, Mutterpflanzen-Cluster | `1×1` oder `2×1` |
+| `l` | `360×520` | Stehende Charaktere/NPCs, große Pflanzen | `2×1` oder `3×1` |
+| `m` | `420×320` | Theke, Erdsack-Palette, Lieferkartons, Autos/Passanten (`l0`), mittelgroße Pflanzen/Töpfe | `3×2` oder `4×2` |
+| `s` | `260×180` | Regalfach-Cluster, Katze, Kasse, Poster, Ventilator, Equipment-Sprites | `4×2` oder `3×3` |
+| `xs` | `120×90` | Tasse, pH-/EC-Meter, Schere, Gartenzwerg, Mund-Shapes, UI-/Kurs-Icons | `4×3` oder `4×4` |
 
 **Zwei harte Proportions-Gesetze:**
 1. **Kein Größenmix im selben Sheet:** Ein Grid enthält ausschließlich Objekte derselben Größenklasse (niemals ein `xl)-Growzelt neben einer `xs)-Tasse).
