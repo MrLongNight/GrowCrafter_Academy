@@ -929,12 +929,23 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
             else:
                 shared_scale = 1.0
 
-            edge_cuts = _cell_edge_cuts(
-                family_keyed_cells[current_index],
-                info["cols"],
-                info["rows"],
-                warning_sink,
-            )
+            edge_cuts_by_sheet = []
+            for sheet_cells in family_keyed_cells:
+                sheet_warnings = []
+                edge_cuts_by_sheet.append(
+                    _cell_edge_cuts(
+                        sheet_cells,
+                        info["cols"],
+                        info["rows"],
+                        sheet_warnings,
+                    )
+                )
+                if sheet_warnings:
+                    warning_sink.extend(sheet_warnings)
+            edge_cuts = [
+                any(sheet_cuts[cell_index] for sheet_cuts in edge_cuts_by_sheet)
+                for cell_index in range(info["cols"] * info["rows"])
+            ]
             current_crops = family_crops[current_index]
             plan = []
             for cell_index, crop in enumerate(current_crops, 1):
