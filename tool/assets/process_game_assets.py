@@ -436,6 +436,38 @@ def contain(image,target):
     canvas.alpha_composite(fit,((target[0]-fit.width)//2,(target[1]-fit.height)//2))
     return canvas
 
+def _fit_shared_bottom_center(images, target):
+    """Fit every image with one shared scale and place its visible pixels on the floor line."""
+    if not images:
+        return []
+    width, height = target
+    if width < 1 or height < 1:
+        raise ValueError(f"Invalid target size: {target!r}")
+    max_width = max(image.width for image in images)
+    max_height = max(image.height for image in images)
+    if max_width < 1 or max_height < 1:
+        raise ValueError("Cannot normalize an empty sprite sheet.")
+    scale = min(width / max_width, height / max_height)
+    fitted_images = []
+    for image in images:
+        fitted_width = max(1, round(image.width * scale))
+        fitted_height = max(1, round(image.height * scale))
+        fitted = image.convert("RGBA")
+        if fitted.size != (fitted_width, fitted_height):
+            fitted = fitted.resize(
+                (fitted_width, fitted_height),
+                Image.Resampling.LANCZOS,
+            )
+        canvas = Image.new("RGBA", target, (0, 0, 0, 0))
+        canvas.alpha_composite(
+            fitted,
+            ((width - fitted.width) // 2, height - fitted.height),
+        )
+        fitted_images.append(canvas)
+    return fitted_images
+
+
+
 def cover(image,target=(1920,1080)):
     return ImageOps.fit(image.convert("RGB"),target,method=Image.Resampling.LANCZOS,centering=(.5,.5))
 
@@ -717,18 +749,35 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
     if raw.getchannel("A").getextrema()[0]<255:
         warning_sink.append("Source already contains alpha; existing transparency is preserved while visible key pixels are processed.")
 
-    def key_cell(frame):
+    def key_cell(frame, metadata=None):
+        settings = metadata if isinstance(metadata, dict) else integration
+        settings = settings if isinstance(settings, dict) else {}
+        settings_resolved = settings.get("integration_resolved", {})
+        if not isinstance(settings_resolved, dict):
+            settings_resolved = {}
+        local_background = settings.get("background")
+        if local_background is None:
+            local_background = settings_resolved.get("background")
+        local_tolerance = settings.get("key_tolerance")
+        if local_tolerance is None:
+            local_tolerance = settings_resolved.get("key_tolerance", 12)
+        local_keep_regions = settings.get("keep_magenta_regions")
+        if local_keep_regions is None:
+            local_keep_regions = settings_resolved.get("keep_magenta_regions")
+        local_key_profile = settings.get("key_profile")
+        if local_key_profile is None:
+            local_key_profile = settings_resolved.get("key_profile", "auto")
         local_warnings=[]
         if keying_pipeline=="two-pass":
             keyed,diagnostics=remove_key_two_pass(
-                frame,background=background,tolerance=tolerance,
-                keep_magenta_regions=keep_regions,profile=key_profile or "auto",
+                frame,background=local_background,tolerance=local_tolerance,
+                keep_magenta_regions=local_keep_regions,profile=local_key_profile or "auto",
                 warning_sink=local_warnings
             )
             return keyed,diagnostics,local_warnings
         keyed=remove_key(
-            frame,background=background,tolerance=tolerance,
-            keep_magenta_regions=keep_regions,warning_sink=local_warnings
+            frame,background=local_background,tolerance=local_tolerance,
+            keep_magenta_regions=local_keep_regions,warning_sink=local_warnings
         )
         return keyed,None,local_warnings
 
@@ -754,6 +803,166 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
         keyed=key_image(raw); trimmed,box=trim_alpha(keyed,2); l,t,r,b=box
         offset=(round((l+r)/2*1920/raw.width-960),round((t+b)/2*1080/raw.height-540))
         return [(trimmed,f"{name}_crop","center",offset,False)]
+    if mode=="grid":
+        family_paths = _grid_animation_group_paths(source, info, root)
+        if family_paths:
+            family_keyed_cells = []
+            family_bounds = []
+            common_cell_size = None
+            current_index = None
+            source_path = Path(source).resolve()
+
+            for family_index, family_path in enumerate(family_paths):
+                family_raw = Image.open(family_path).convert("RGBA")
+                family_raw, _ = trim_white_frame_from_magenta_sheet(family_raw)
+                if family_raw.size != raw.size:
+                    raise ValueError(
+                        "Declared animation group sheets must have identical "
+                        f"trimmed dimensions; {family_path.name} is {family_raw.size}, "
+                        f"expected {raw.size}."
+                    )
+                family_integration = (
+                    integration
+                    if family_path.resolve() == source_path
+                    else _scene_integration_metadata(family_path, root)
+                )
+                family_resolved = (
+                    family_integration.get("integration_resolved", {})
+                    if isinstance(family_integration, dict) else {}
+                )
+                if not isinstance(family_resolved, dict):
+                    family_resolved = {}
+                family_background = (
+                    family_integration.get("background")
+                    if isinstance(family_integration, dict) else None
+                )
+                if family_background is None:
+                    family_background = family_resolved.get("background")
+                slice_warnings = []
+                family_cells = slice_sheet(
+                    family_raw,
+                    info["cols"],
+                    info["rows"],
+                    background=family_background,
+                    warning_sink=slice_warnings,
+                )
+                if len(family_cells) != info["cols"] * info["rows"]:
+                    raise ValueError(
+                        f"Animation group sheet {family_path.name} did not produce "
+                        "the declared number of grid cells."
+                    )
+                if family_path.resolve() == source_path:
+                    current_index = family_index
+                    warning_sink.extend(slice_warnings)
+
+                keyed_cells = []
+                bounds = []
+                for cell_index, cell in enumerate(family_cells):
+                    keyed, diagnostics, local_warnings = key_cell(
+                        cell, family_integration
+                    )
+                    if family_path.resolve() == source_path:
+                        warning_sink.extend(local_warnings)
+                        if key_diagnostics is not None and diagnostics is not None:
+                            key_diagnostics.append(diagnostics)
+                    bbox = keyed.getchannel("A").getbbox()
+                    if bbox is None:
+                        raise ValueError(
+                            f"Declared animation group {family_path.name} "
+                            f"contains an empty cell at index {cell_index + 1}."
+                        )
+                    if common_cell_size is None:
+                        common_cell_size = keyed.size
+                    elif keyed.size != common_cell_size:
+                        raise ValueError(
+                            "Declared animation group sheets must have identical "
+                            f"cell geometry; {family_path.name} cell "
+                            f"{cell_index + 1} is {keyed.size}, expected "
+                            f"{common_cell_size}."
+                        )
+                    keyed_cells.append(keyed)
+                    bounds.append(bbox)
+                family_keyed_cells.append(keyed_cells)
+                family_bounds.append(bounds)
+
+            if current_index is None:
+                raise ValueError(
+                    "The source asset is not present in its declared animation group."
+                )
+
+            shared_crop_boxes = []
+            for cell_index in range(info["cols"] * info["rows"]):
+                cell_bounds = [
+                    bounds[cell_index] for bounds in family_bounds
+                ]
+                left = max(0, min(box[0] for box in cell_bounds) - 4)
+                top = max(0, min(box[1] for box in cell_bounds) - 4)
+                right = min(
+                    common_cell_size[0],
+                    max(box[2] for box in cell_bounds) + 4,
+                )
+                bottom = min(
+                    common_cell_size[1],
+                    max(box[3] for box in cell_bounds) + 4,
+                )
+                shared_crop_boxes.append((left, top, right, bottom))
+
+            family_crops = [
+                [
+                    cell.crop(shared_crop_boxes[cell_index])
+                    for cell_index, cell in enumerate(sheet_cells)
+                ]
+                for sheet_cells in family_keyed_cells
+            ]
+            max_crop_width = max(
+                crop.width for sheet_crops in family_crops for crop in sheet_crops
+            )
+            max_crop_height = max(
+                crop.height for sheet_crops in family_crops for crop in sheet_crops
+            )
+            target = SIZES.get(size)
+            if target:
+                shared_scale = min(
+                    target[0] / max_crop_width,
+                    target[1] / max_crop_height,
+                )
+            else:
+                shared_scale = 1.0
+
+            edge_cuts = _cell_edge_cuts(
+                family_keyed_cells[current_index],
+                info["cols"],
+                info["rows"],
+                warning_sink,
+            )
+            current_crops = family_crops[current_index]
+            plan = []
+            for cell_index, crop in enumerate(current_crops, 1):
+                if target:
+                    fitted_width = max(1, round(crop.width * shared_scale))
+                    fitted_height = max(1, round(crop.height * shared_scale))
+                    fitted = crop.resize(
+                        (fitted_width, fitted_height),
+                        Image.Resampling.LANCZOS,
+                    )
+                    final = Image.new("RGBA", target, (0, 0, 0, 0))
+                    final.alpha_composite(
+                        fitted,
+                        (
+                            (target[0] - fitted.width) // 2,
+                            target[1] - fitted.height,
+                        ),
+                    )
+                else:
+                    final = crop
+                plan.append((
+                    final,
+                    f"{name}_{cell_index:02d}_trans",
+                    "bottom_center",
+                    (0, 0),
+                    edge_cuts[cell_index - 1],
+                ))
+            return plan
     custom_cells=_s08_park_cover_regions(source,root,raw) if mode=="grid" else None
     cells=custom_cells if custom_cells is not None else (slice_sheet(raw,info["cols"],info["rows"],background=background,warning_sink=warning_sink) if mode in ("grid","loop") else [raw])
     if len(cells)>1 and _MAX_WORKERS>1:
@@ -777,8 +986,13 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
     else:
         edge_cuts=_cell_edge_cuts(keyed_cells,info["cols"],info["rows"],warning_sink)
     if mode=="grid":
-        return [(contain(frame,target) if target else frame,f"{name}_{i:02d}_trans","center",(0,0),edge_cuts[i-1])
-                for i,frame in enumerate(frames,1)]
+        normalized_frames = (
+            _fit_shared_bottom_center(frames, target) if target else frames
+        )
+        return [
+            (frame, f"{name}_{index:02d}_trans", "bottom_center", (0, 0), edge_cuts[index - 1])
+            for index, frame in enumerate(normalized_frames, 1)
+        ]
     if mode=="loop" and _is_row_grouped_loop(source.parent,info,source,root):
         plan=[]
         for group in range(info["rows"]):
@@ -930,6 +1144,121 @@ def _scene_integration_metadata(source,root):
         if target_relative.parent==expected_parent and target_relative.stem.casefold()==relative.stem.casefold():
             return item
     return None
+
+def _grid_animation_group_paths(source, info, root):
+    """Resolve an explicitly declared multi-sheet grid group without guessing filenames."""
+    if info.get("mode") != "grid" or root is None:
+        return []
+    try:
+        relative = Path(source).resolve().relative_to(Path(root).resolve())
+    except ValueError:
+        return []
+    if len(relative.parts) < 3 or relative.parts[0] != "scenes":
+        return []
+
+    scene_folder = Path(root) / "scenes" / relative.parts[1]
+    manifest_path = scene_folder / "ASSET_MANIFEST.json"
+    index_path = scene_folder / "ASSET_IMPORT_INDEX.json"
+    if not manifest_path.is_file() or not index_path.is_file():
+        return []
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(
+            f"Cannot read declared animation group metadata for {relative.parts[1]}: {exc}"
+        ) from exc
+
+    source_id = info.get("name")
+    matching_groups = []
+    groups = manifest.get("wind_animation_groups", {})
+    if not isinstance(groups, dict):
+        raise ValueError(
+            f"wind_animation_groups must be an object in {manifest_path}."
+        )
+    for group_name, group in groups.items():
+        if not isinstance(group, dict):
+            continue
+        ordered_ids = group.get("ordered_asset_ids")
+        if isinstance(ordered_ids, list) and source_id in ordered_ids:
+            matching_groups.append((str(group_name), ordered_ids))
+    if not matching_groups:
+        return []
+    if len(matching_groups) != 1:
+        raise ValueError(
+            f"{source_id} belongs to multiple declared wind animation groups."
+        )
+
+    group_name, ordered_ids = matching_groups[0]
+    if len(ordered_ids) < 2 or len(set(ordered_ids)) != len(ordered_ids):
+        raise ValueError(
+            f"Animation group {group_name!r} must contain at least two unique assets."
+        )
+    index_assets = index.get("assets", [])
+    if not isinstance(index_assets, list):
+        raise ValueError(f"Asset index has no valid assets array: {index_path}.")
+    by_id = {
+        item.get("id"): item
+        for item in index_assets
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
+
+    paths = []
+    for asset_id in ordered_ids:
+        record = by_id.get(asset_id)
+        if not isinstance(record, dict):
+            raise ValueError(
+                f"Animation group {group_name!r} references {asset_id!r}, "
+                "but ASSET_IMPORT_INDEX.json has no matching record."
+            )
+        target_value = (
+            record.get("repo_target_path")
+            or record.get("target_path")
+            or record.get("repo_path")
+        )
+        if not isinstance(target_value, str) or not target_value:
+            raise ValueError(
+                f"Animation group asset {asset_id!r} has no repository target path."
+            )
+        target = Path(target_value)
+        if target.is_absolute():
+            raise ValueError(
+                f"Animation group target for {asset_id!r} must be repository-relative."
+            )
+        if target.parts and target.parts[0] == Path(root).name:
+            target = Path(*target.parts[1:])
+        if not target.parts or target.parts[0] != "scenes":
+            raise ValueError(
+                f"Animation group target for {asset_id!r} is outside game_assets/scenes."
+            )
+        asset_path = (Path(root) / target).resolve()
+        if asset_path.parent != Path(source).resolve().parent:
+            raise ValueError(
+                f"Animation group {group_name!r} spans multiple asset folders."
+            )
+        if not asset_path.is_file():
+            raise ValueError(
+                f"Animation group {group_name!r} is incomplete; missing {asset_path}."
+            )
+        member_info = parse_source_name(asset_path)
+        if (
+            member_info["mode"] != "grid"
+            or member_info["cols"] != info["cols"]
+            or member_info["rows"] != info["rows"]
+            or member_info["size"] != info["size"]
+        ):
+            raise ValueError(
+                f"Animation group asset {asset_id!r} must use the same grid "
+                "dimensions and size class as its siblings."
+            )
+        paths.append(asset_path)
+
+    if Path(source).resolve() not in paths:
+        raise ValueError(
+            f"Source {source} is missing from its declared animation group."
+        )
+    return paths
+
 
 
 def _integration_sequence_for_frame(record_name,integration):

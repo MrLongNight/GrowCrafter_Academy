@@ -2,6 +2,13 @@
 
 > Im Chat nur kurz; Details hier.
 
+## `ASSETS-08` · `P0` · `IN_PROGRESS` — Sprite-Größe und Bodenanker automatisch korrigieren
+- `process_game_assets.py`: Grid-Zellen erhalten einen gemeinsamen Skalierungsfaktor pro Sheet und werden `bottom_center` ausgerichtet; vollständige Layer bleiben unverändert.
+- Deklarierte Mehrsheet-Windgruppen werden aus `ASSET_MANIFEST.json` / `ASSET_IMPORT_INDEX.json` gelesen. Alle Mitglieder müssen dieselbe Rastergeometrie besitzen; Zell-Ausschnitt und Skalierungsfaktor werden über die ganze Gruppe geteilt. Unvollständige oder abweichende Gruppen brechen sicher ab.
+- Processor-Version auf `2.8.0` anheben, damit betroffene Quellen beim nächsten selektiven Lauf neu geplant werden.
+- Kalibrierung realer Objekt-Höhen (cm) und Szenen-Pixel-pro-Meter steht noch aus. Keine Werte aus bisherigen Hand-`scale`-Werten oder Größenklassen rückrechnen; `x/y` bleiben unverändert.
+- Gate: ausschließlich S02 mit `force_reprocess` verarbeiten, QA und Vorher-/Nachher-Szenenansichten prüfen und dem Nutzer zeigen. Erst nach Freigabe weitere Szenen reprocessen. Manifest und Summary nicht neu erzeugen.
+
 ## `ASSETS-04` · `P0` · `IN_PROGRESS` — Placement S01/S02
 - Keine Koordinaten ohne echtes Rendering ändern. Verdacht: S02-Metadaten `anchor_source: top_left` vs. `anchor_applied: center`.
 - Fehlender Lauf zu `fdc9f76`: siehe `DEV-07`. Tag im letzten Commit neu auslösen: `[ci:screenshots=s01_growshop,s02_seedshop]`.
