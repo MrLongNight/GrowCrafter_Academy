@@ -354,6 +354,15 @@ class GameAssetPipelineTests(unittest.TestCase):
             self.assertEqual([r["frames"] for r in records], [2, 2, 2, 2])
             self.assertTrue(all(r["anchor"] == "bottom_center" for r in records))
             self.assertEqual(len(outputs), 4)
+            for output in outputs:
+                with Image.open(output) as frame:
+                    self.assertEqual(frame.size, (120, 90))
+                    bounds = frame.getchannel("A").getbbox()
+                    self.assertIsNotNone(bounds)
+                    self.assertEqual(
+                        bounds[3], 90,
+                        "every row-group frame must use the bottom anchor",
+                    )
 
     def test_unmapped_multirow_loop_keeps_one_row_major_sequence(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -385,8 +394,15 @@ class GameAssetPipelineTests(unittest.TestCase):
             outputs, records, _ = process_file(source, folder, folder / "qa")
             self.assertEqual(len(outputs), 2)
             self.assertTrue(outputs[0].name.endswith("_trans_f01_QA.webp"))
-            with Image.open(outputs[0]) as first, Image.open(outputs[1]) as second:
-                self.assertEqual(first.size, second.size)
+            visible_bounds = []
+            for output in outputs:
+                with Image.open(output) as frame:
+                    self.assertEqual(frame.size, (120, 90))
+                    bounds = frame.getchannel("A").getbbox()
+                    self.assertIsNotNone(bounds)
+                    visible_bounds.append(bounds)
+                    self.assertEqual(bounds[3], 90, "visible sprite must sit on the bottom anchor")
+            self.assertEqual(len({bound[3] for bound in visible_bounds}), 1)
             self.assertTrue(all(r["anchor"] == "bottom_center" for r in records))
 
     def test_grid_cells_are_chroma_keyed_once_and_reused_for_edge_qa(self):
