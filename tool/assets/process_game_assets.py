@@ -1121,13 +1121,46 @@ def _remove_previous_failures(folder,info,meta,source=None,root=None):
         meta["assets"]=[entry for entry in meta.get("assets",[]) if entry.get("file") not in stale_names]
     return stale_names
 
+def _visible_geometry_metadata(image):
+    """Describe the non-fringe visible alpha bounds for scale/anchor calibration."""
+    alpha = np.asarray(image.convert("RGBA").getchannel("A"), dtype=np.uint8)
+    visible_y, visible_x = np.nonzero(alpha > 16)
+    if visible_x.size == 0:
+        return {
+            "visible_bounds": None,
+            "visible_width_px": 0,
+            "visible_height_px": 0,
+            "visible_width_ratio": 0.0,
+            "visible_height_ratio": 0.0,
+            "visible_bottom_gap_px": image.height,
+            "visible_center_offset_x_px": None,
+        }
+    left = int(visible_x.min())
+    top = int(visible_y.min())
+    right = int(visible_x.max()) + 1
+    bottom = int(visible_y.max()) + 1
+    visible_width = right - left
+    visible_height = bottom - top
+    return {
+        "visible_bounds": [left, top, right, bottom],
+        "visible_width_px": visible_width,
+        "visible_height_px": visible_height,
+        "visible_width_ratio": round(visible_width / max(1, image.width), 6),
+        "visible_height_ratio": round(visible_height / max(1, image.height), 6),
+        "visible_bottom_gap_px": image.height - bottom,
+        "visible_center_offset_x_px": round((left + right) / 2 - image.width / 2, 3),
+    }
+
+
 def _save(image,source,stem,size,anchor,offset,frames,edges,check_key_halo=True,approved_stale=False,require_transparency=False,forced_failure=None):
     approved=source.parent/f"{stem}_OK.webp"
+    visible_geometry = _visible_geometry_metadata(image)
     if approved.is_file() and not approved_stale:
         record={"file":approved.name,"w":image.width,"h":image.height,"anchor":anchor,
                 "offset_x":offset[0],"offset_y":offset[1],"frames":frames,
                 "sha256":hashlib.sha256(approved.read_bytes()).hexdigest(),
-                "status":"OK","reason":None,"approval":"approved"}
+                "status":"OK","reason":None,"approval":"approved",
+                **visible_geometry}
         group_match=re.search(r"_trans_g(\d+)_f(\d+)$",stem)
         if group_match:
             record["loop_group"]=int(group_match.group(1))
@@ -1140,7 +1173,8 @@ def _save(image,source,stem,size,anchor,offset,frames,edges,check_key_halo=True,
     _encode(image,out,size)
     record={"file":out.name,"w":image.width,"h":image.height,"anchor":anchor,
             "offset_x":offset[0],"offset_y":offset[1],"frames":frames,
-            "sha256":hashlib.sha256(out.read_bytes()).hexdigest(),"status":status,"reason":reason}
+            "sha256":hashlib.sha256(out.read_bytes()).hexdigest(),"status":status,"reason":reason,
+            **visible_geometry}
     if approved.is_file():
         record["approval"]="stale"
         record["supersedes_ok"]=True
