@@ -76,7 +76,10 @@ final class AssetManifestEntry {
   /// Processor provenance remains available through [anchorApplied].
   Alignment get placementAlignment => switch (anchorSource ?? anchor) {
     'top_left' => Alignment.topLeft,
+    'top_center' => Alignment.topCenter,
     'center' => Alignment.center,
+    'center_left' => Alignment.centerLeft,
+    'center_right' => Alignment.centerRight,
     'bottom_center' => Alignment.bottomCenter,
     _ => Alignment.bottomCenter,
   };
