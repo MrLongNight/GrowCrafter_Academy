@@ -919,23 +919,24 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
                         warning_sink.extend(local_warnings)
                         if key_diagnostics is not None and diagnostics is not None:
                             key_diagnostics.append(diagnostics)
-                    bbox = keyed.getchannel("A").getbbox()
+                    if common_cell_sizes[cell_index] is None:
+                        common_cell_sizes[cell_index] = keyed.size
+                    canvas_width, canvas_height = common_cell_sizes[cell_index]
+                    if keyed.width > canvas_width or keyed.height > canvas_height:
+                        canvas_width = max(canvas_width, keyed.width)
+                        canvas_height = max(canvas_height, keyed.height)
+                        common_cell_sizes[cell_index] = (
+                            canvas_width, canvas_height
+                        )
+                    aligned = Image.new("RGBA", (canvas_width, canvas_height), (0, 0, 0, 0))
+                    aligned.alpha_composite(keyed, (0, 0))
+                    bbox = aligned.getchannel("A").getbbox()
                     if bbox is None:
                         raise ValueError(
                             f"Declared animation group {family_path.name} "
                             f"contains an empty cell at index {cell_index + 1}."
                         )
-                    expected_cell_size = common_cell_sizes[cell_index]
-                    if expected_cell_size is None:
-                        common_cell_sizes[cell_index] = keyed.size
-                    elif keyed.size != expected_cell_size:
-                        raise ValueError(
-                            "Declared animation group sheets must keep matching "
-                            "geometry at each corresponding cell; "
-                            f"{family_path.name} cell {cell_index + 1} is "
-                            f"{keyed.size}, expected {expected_cell_size}."
-                        )
-                    keyed_cells.append(keyed)
+                    keyed_cells.append(aligned)
                     bounds.append(bbox)
                 family_keyed_cells.append(keyed_cells)
                 family_bounds.append(bounds)
