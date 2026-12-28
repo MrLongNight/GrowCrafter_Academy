@@ -130,6 +130,25 @@ class GameAssetPipelineTests(unittest.TestCase):
         self.assertEqual(fitted[0].getchannel("A").getbbox(), (0, 30, 120, 90))
         self.assertEqual(fitted[1].getchannel("A").getbbox(), (20, 50, 100, 90))
 
+    def test_shared_anchor_modes_preserve_native_pixels_and_align_visible_canvas(self):
+        image = Image.new("RGBA", (4, 2), (25, 50, 75, 255))
+        target = (10, 8)
+        expected = {
+            "top_left": (0, 0, 4, 2),
+            "top_center": (3, 0, 7, 2),
+            "center": (3, 3, 7, 5),
+            "center_left": (0, 3, 4, 5),
+            "center_right": (6, 3, 10, 5),
+            "bottom_center": (3, 6, 7, 8),
+        }
+        for anchor, bounds in expected.items():
+            with self.subTest(anchor=anchor):
+                fitted = _fit_shared_anchor([image], target, anchor)[0]
+                self.assertEqual(fitted.size, target)
+                self.assertEqual(fitted.getchannel("A").getbbox(), bounds)
+                self.assertEqual(fitted.info["applied_scale"], 1.0)
+                self.assertEqual(fitted.info["native_size"], [4, 2])
+
     def test_generic_grid_pipeline_uses_bottom_anchor_in_every_registered_scene(self):
         scene_ids = (
             "S01_growshop",
@@ -174,6 +193,49 @@ class GameAssetPipelineTests(unittest.TestCase):
                     bounds = item[0].getchannel("A").getbbox()
                     self.assertIsNotNone(bounds, scene_id)
                     self.assertGreaterEqual(bounds[3], 82, scene_id)
+
+    def test_grid_processing_obeys_manifest_center_anchor(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "game_assets"
+            folder = root / "scenes" / "S02_seedshop" / "l2_dynamic"
+            folder.mkdir(parents=True)
+            source = folder / "wall_charts__grid2x1__xs_NEW.png"
+            sheet = Image.new("RGB", (80, 40), (255, 0, 255))
+            draw = ImageDraw.Draw(sheet)
+            draw.rectangle((8, 8, 24, 28), fill=(40, 120, 60))
+            draw.rectangle((48, 8, 64, 28), fill=(40, 120, 60))
+            sheet.save(source)
+            (folder.parent / "ASSET_IMPORT_INDEX.json").write_text(
+                json.dumps({
+                    "assets": [{
+                        "id": "wall_charts",
+                        "repo_target_path": (
+                            "game_assets/scenes/S02_seedshop/l2_dynamic/"
+                            "wall_charts__grid2x1__xs_NEW.png"
+                        ),
+                        "anchor": "center",
+                        "background": "magenta_#FF00FF",
+                    }],
+                }),
+                encoding="utf-8",
+            )
+
+            planned = _plan(
+                source,
+                parse_source_name(source),
+                root,
+                [],
+                "legacy",
+                [],
+            )
+
+            self.assertEqual(len(planned), 2)
+            for image, _, anchor, _, _ in planned:
+                self.assertEqual(anchor, "center")
+                bounds = image.getchannel("A").getbbox()
+                self.assertIsNotNone(bounds)
+                self.assertAlmostEqual((bounds[0] + bounds[2]) / 2, 60, delta=1)
+                self.assertAlmostEqual((bounds[1] + bounds[3]) / 2, 45, delta=1)
 
     def test_full_layer_render_path_remains_unchanged(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -333,6 +395,7 @@ class GameAssetPipelineTests(unittest.TestCase):
             self.assertEqual(len(plans[0]), 6)
             self.assertTrue(all(item[2] == "bottom_center" for item in plans[0]))
             self.assertTrue(all(item[0].size == (120, 90) for item in plans[0]))
+            self.assertTrue(all(item[0].info["applied_scale"] <= 1.0 for item in plans[0]))
             first_frame_bounds = plans[0][0][0].getchannel("A").getbbox()
             second_frame_bounds = plans[1][0][0].getchannel("A").getbbox()
             self.assertIsNotNone(first_frame_bounds)
