@@ -41,36 +41,46 @@ NO heavy gradients, NO text, NO letters, NO real brands/logos, NO watermarks, NO
 
 ---
 
-## 3. Szenen-Koordinaten und Asset-Canvas-Klassen (kein physischer Maßstab)
+## 3. Einheitlicher Projektmaßstab und Asset-Canvas-Klassen
 
-Szenenlayouts verwenden derzeit eine virtuelle Referenzfläche von **1920×1080 Koordinaten**. Diese Pixel definieren Positionen und relative Layoutgrößen im Renderer. Sie sind aktuell **nicht** mit Metern verknüpft.
+**Verbindlicher globaler Maßstab für sämtliche Szenen: 360 virtuelle Pixel = 1 Game-Meter.** Das ist eine frei festgelegte Spieleinheit, keine Behauptung über reale Gebäudemaße. Die Festlegung ist bewusst unabhängig von Messungen an Türen, Möbeln oder anderen realen Referenzobjekten. Sie gilt identisch für S01 und jede weitere Szene.
 
-**Wichtig zur bisherigen Dokumentation:** Die frühere Angabe „1920×1080 ≈ 3,0 m Raumhöhe“ und die Klassen-Referenzen „~2,0 m“, „~1,75 m“ usw. waren grobe Designannahmen. Es gibt dafür weder eine gemessene Szenenreferenz noch einen im Code verwendeten `pixels_per_meter`-Wert. Diese Angaben dürfen deshalb nicht zur automatischen Skalierung oder als reale Objektmaße verwendet werden. Insbesondere ist **360 px/m (1080 px ÷ 3,0 m) derzeit kein bestätigter oder implementierter Spielmaßstab**.
+Die virtuelle Szenenfläche **1920×1080** entspricht damit rechnerisch **5,333×3,0 Game-Metern**. Alle Szenenlayouts verwenden dieselbe Dichte. Es gibt keine individuellen `pixels_per_meter`-Werte pro Szene. Bei einer anderen Bildschirmgröße wird die gesamte Szene einheitlich skaliert; das Verhältnis zwischen Assets und Szene bleibt unverändert.
 
-Die Größenklassen beschreiben ausschließlich die maximale Ausgabe-Canvas des Asset-Prozessors:
+### Verbindliche Größenregeln
 
-| Klasse | Maximale Ausgabe-Canvas (px) | Typische Assets | Empfohlenes Grid |
+- Objektabmessungen werden als **Game-Meter** definiert (z. B. `target_height_m`, bei breiten Objekten zusätzlich `target_width_m`). Die entsprechenden virtuellen Pixelmaße ergeben sich immer aus `Game-Meter × 360`.
+- Wo ein Objektmaß noch nicht festgelegt ist, wird es als Produktionsentscheidung im Szenenlayout bzw. Asset-Briefing definiert. Es wird nicht aus einer realen Messung abgeleitet und nicht vom Importer erraten.
+- Gemini-Prompts müssen die konkrete Zielgröße in Game-Metern **und** virtuellen Pixeln enthalten. Größenwörter wie „groß“, „XL“ oder eine Größenklasse allein sind keine Maßstabsangabe.
+- Assets, die denselben Slot oder dieselbe Rolle übernehmen können, erhalten dieselbe Zielgeometrie und denselben Pivot. Animationsframes teilen dieselbe äußere Zielgeometrie und Bodenlinie.
+- Die Outline-Stärke wird in der Generierung auf die Zielauflösung abgestimmt. Nachträgliches Verkleinern als normaler Produktionsschritt ist untersagt, weil es die Linienstärke verändert.
+
+### Rolle der Import-Canvas-Klassen
+
+Die Größenklassen sind **ausschließlich technische Sheet-/Importcontainer**. Sie definieren keinen Objektmaßstab und dürfen die sichtbare Motivgröße nicht bestimmen.
+
+| Klasse | Maximale Ausgabe-Canvas (px) | Typische technische Verwendung | Empfohlenes Grid |
 | --- | --- | --- | --- |
-| `raw` | `1920×1080` | Clean Plates (`full`/`fulltrans`), Vollbild-FX (`l4`), ortsfeste `crop`-Patches | Einzelbild (`1×1`) |
-| `xl` | `550×720` | Growzelt (zu/offen), große Schränke, Mutterpflanzen-Cluster | `1×1` oder `2×1` |
-| `l` | `360×520` | Stehende Charaktere/NPCs, große Pflanzen | `2×1` oder `3×1` |
-| `m` | `420×320` | Theke, Erdsack-Palette, Lieferkartons, Autos/Passanten (`l0`), mittelgroße Pflanzen/Töpfe | `3×2` oder `4×2` |
-| `s` | `260×180` | Regalfach-Cluster, Katze, Kasse, Poster, Ventilator, Equipment-Sprites | `4×2` oder `3×3` |
-| `xs` | `120×90` | Tasse, pH-/EC-Meter, Schere, Gartenzwerg, Mund-Shapes, UI-/Kurs-Icons | `4×3` oder `4×4` |
+| `raw` | `1920×1080` | Clean Plates (`full`/`fulltrans`), Vollbild-FX (`l4`), ortsfeste `crop)-Patches | Einzelbild (`1×1`) |
+| `xl` | `550×720` | Große Einzelmotive / große Sheet-Zellen | `1×1` oder `2×1` |
+| `l` | `360×520` | Hohe Einzelmotive / Charaktere | `2×1` oder `3×1` |
+| `m` | `420×320` | Mittlere Sheet-Zellen | `3×2` oder `4×2` |
+| `s` | `260×180` | Kleine Sheet-Zellen | `4×2` oder `3×3` |
+| `xs` | `120×90` | Sehr kleine Sheet-Zellen / UI-Icons | `4×3` oder `4×4` |
 
-**Zwei harte Proportions-Gesetze:**
-1. **Kein Größenmix im selben Sheet:** Ein Grid enthält ausschließlich Objekte derselben Größenklasse (niemals ein `xl)-Growzelt neben einer `xs)-Tasse).
-2. **Dichtes Raster für kleine Objekte:** `xs)-Objekte (z. B. UI-Icons, Kleinst-Props, isolierte Münder) immer mindestens im `4×3)- oder `4×4)-Grid generieren, damit die `#3B2A20)-Outline-Stärke nach dem Herunterskalieren exakt zum Rest der Szene passt.
+**Import-Regeln:**
+1. Der Importer zerlegt Sheets und entfernt Hintergründe; er darf sichtbare Motive nicht anhand der Klasse auf eine vermeintlich passende Größe hoch- oder herunterskalieren.
+2. Die deklarierte Zielgeometrie bestimmt die sichtbaren Alpha-Bounds. Transparenter Rand zählt nicht zur Motivgröße.
+3. Passt ein Motiv nicht in seine technische Zelle, ist das ein Generierungs-/Sheet-Layout-QA-Fehler. Es wird nicht still verkleinert. Die Lösung ist ein passenderes Sheet/Grid oder eine Neugenerierung in korrekter Zielgröße.
+4. Eine einheitliche proportionale Skalierung ist nur für die globale Bildschirmdarstellung zulässig, nicht individuell pro Asset.
+5. Varianten, Animationen und alternative Slot-Assets werden gegen dieselbe Zielgeometrie geprüft. Fehlende Maße und Abweichungen werden als QA-Fehler ausgewiesen.
 
-**Verbindlicher Maßstabsvertrag für jede Szene (auch für Gemini-Prompts):**
-- Eine Größenklasse definiert ausschließlich die Ausgabe-Canvasgröße. Sie ist **kein** realer Objektmaßstab und darf nicht als Ersatz für Objektmaße verwendet werden.
-- Jedes freigestellte Motiv bzw. jede Grid-Zelle braucht eine konkrete Maßstabsreferenz: `target_height_cm` und bei breiten/liegenden Objekten zusätzlich `target_width_cm`; alternativ einen ausdrücklich kalibrierten Pixel-Zielwert mit dokumentierter Referenz.
-- Jede Szenenproduktion muss `pixels_per_meter` aus einer gemessenen Szenenreferenz ableiten und die Referenz (Objekt/Abmessung/Quelle) dokumentieren. Eine globale Näherung darf nicht stillschweigend für alle Szenen gelten.
-- Gemini erhält pro Zelle/Asset die Zielmaße, Canvasmaße, Perspektive, Pivot/Bodenlinie und eine Referenzabbildung. Formulierungen wie „groß“, „XL“, „füllt ungefähr die Zelle“ oder ein Größenklassenname allein sind keine Maßstabsangabe.
-- Varianten und alternative Assets, die denselben Layout-Slot belegen, müssen denselben definierten Weltmaßstab und denselben Anker verwenden. Bei Animationen teilen alle Frames dieselbe Zielgeometrie; nur die ausdrücklich animierte Form darf abweichen.
-- Der Importer misst die sichtbaren Alpha-Bounds und schreibt das Motiv mit dem deklarierten Anker in die feste Ziel-Canvas. Native Pixelgröße ist Standard: niemals hochskalieren, um eine Canvas zu füllen; nur bei tatsächlichem Überlauf wird mit einem gemeinsamen, proportionalen Faktor verkleinert. Die Gemini-Generierung muss deshalb bereits mit der passenden Zielgröße erfolgen. Überläufe, fehlende Maße und Abweichungen außerhalb der Szenen-Toleranz werden als QA-Fehler gemeldet, nicht durch stilles Verkleinern passend gemacht.
-- Unbekannte reale Maße bleiben als fehlende Kalibrierungsdaten markiert. Sie dürfen weder aus `size_class`, Dateinamen, bestehenden Hand-`scale)-Werten noch aus einer visuellen Schätzung erfunden werden.
+### Konsequenz für die bestehende Integration
+
+Die bisherigen Importklassen, Runtime-Maximalboxen, `BoxFit.contain`-Verhältnisse und individuellen Layout-`scale`-Faktoren dürfen nicht länger gemeinsam die sichtbare Größe eines Assets bestimmen. Für jede Szene muss die Integration auf die deklarierte Zielgeometrie umgestellt werden: eine Quelle der Wahrheit für Objektgröße, Pivot und Position. Bestehende Hand-Skalierungen sind zu prüfen und durch explizite Zielgeometrien zu ersetzen; sie dürfen nicht als Maßstabsreferenz weiterverwendet werden.
+
 ---
+
 
 ## 4. Minimaler Integrations- & Animationsaufwand im Spiel
 
