@@ -53,9 +53,9 @@ Die folgende Fit-Spalte zeigt den zusätzlichen `BoxFit.contain`-Faktor vor `slo
 
 ## Konsequenz für die S01-Neugenerierung
 
-Die bestehenden technischen Klassen S/M/L/XL/XS dürfen nicht als Gemini-Größenvorgabe verwendet werden. Für jedes S01-Motiv muss eine konkrete Zielgeometrie in der neuen gemeinsamen Projekteinheit angegeben werden. Die neue globale Vorgabe lautet **360 virtuelle Pixel pro Game-Meter**; daraus folgen die Pixel-Zielmaße. Assets, die denselben Slot ersetzen können, müssen dieselbe Zielgeometrie erhalten.
+Die bestehenden technischen Klassen S/M/L/XL/XS dürfen nicht als Gemini-Größenvorgabe verwendet werden. Für jedes S01-Motiv muss eine konkrete Zielgeometrie in der neuen gemeinsamen Projekteinheit angegeben werden. Die neue globale Vorgabe lautet **120 virtuelle Pixel pro Game-Meter**. Die gesamte S01-Fläche von 1920×1080 entspricht damit **16×9 Game-Metern**. Gemini erhält für jede Neugenerierung denselben globalen Maßstabsauftrag und bestimmt die üblichen Größenverhältnisse der Gegenstände anhand seines Weltwissens; individuelle Realmaßtabellen pro Asset sind nicht erforderlich.
 
-Für S01 ist eine Neugenerierung besonders dort sinnvoll, wo eine einzelne Quelle Motive mit stark unterschiedlichen Zielgrößen bündelt oder ein Slot Assets verschiedener Importklassen mischt. Vor einer pauschalen Neugenerierung müssen die 27 Slot-Zielgrößen festgelegt werden; danach können Gemini-Sheets passend gruppiert werden. Der Importer soll anschließend nur schneiden, freistellen und QA prüfen – nicht die sichtbare Größe erraten oder korrigieren.
+Für S01 ist eine Neugenerierung besonders dort sinnvoll, wo eine einzelne Quelle Motive mit stark unterschiedlichen Zielgrößen bündelt oder ein Slot Assets verschiedener Importklassen mischt. Die S01-Assets können mit einer einheitlichen Gemini-Vorgabe neu generiert werden. Dabei bleiben technische Sheet-/Zellgrößen reine Ausgabecontainer und dürfen die sichtbare Objektgröße nicht bestimmen. Der Importer soll anschließend nur schneiden, freistellen und QA prüfen – nicht die sichtbare Größe erraten oder korrigieren.
 
 ## Noch nicht durch dieses Audit belegt
 
