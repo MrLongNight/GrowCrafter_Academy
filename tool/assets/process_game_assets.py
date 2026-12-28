@@ -436,18 +436,22 @@ def contain(image,target):
     canvas.alpha_composite(fit,((target[0]-fit.width)//2,(target[1]-fit.height)//2))
     return canvas
 
-def _fit_shared_bottom_center(images, target):
-    """Fit every image with one shared scale and place its visible pixels on the floor line."""
+def _fit_shared_bottom_center(images, target=None):
+    """Fit a sheet/sequence with one scale and align every visible frame to one floor line."""
     if not images:
         return []
-    width, height = target
-    if width < 1 or height < 1:
-        raise ValueError(f"Invalid target size: {target!r}")
     max_width = max(image.width for image in images)
     max_height = max(image.height for image in images)
     if max_width < 1 or max_height < 1:
         raise ValueError("Cannot normalize an empty sprite sheet.")
-    scale = min(width / max_width, height / max_height)
+    if target is None:
+        width, height = max_width, max_height
+        scale = 1.0
+    else:
+        width, height = target
+        if width < 1 or height < 1:
+            raise ValueError(f"Invalid target size: {target!r}")
+        scale = min(width / max_width, height / max_height)
     fitted_images = []
     for image in images:
         fitted_width = max(1, round(image.width * scale))
@@ -458,7 +462,7 @@ def _fit_shared_bottom_center(images, target):
                 (fitted_width, fitted_height),
                 Image.Resampling.LANCZOS,
             )
-        canvas = Image.new("RGBA", target, (0, 0, 0, 0))
+        canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
         canvas.alpha_composite(
             fitted,
             ((width - fitted.width) // 2, height - fitted.height),
@@ -1054,9 +1058,7 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
     else:
         edge_cuts=_cell_edge_cuts(keyed_cells,info["cols"],info["rows"],warning_sink)
     if mode=="grid":
-        normalized_frames = (
-            _fit_shared_bottom_center(frames, target) if target else frames
-        )
+        normalized_frames = _fit_shared_bottom_center(frames, target)
         return [
             (frame, f"{name}_{index:02d}_trans", "bottom_center", (0, 0), edge_cuts[index - 1])
             for index, frame in enumerate(normalized_frames, 1)
@@ -1066,21 +1068,16 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
         for group in range(info["rows"]):
             first=group*info["cols"]
             group_frames=frames[first:first+info["cols"]]
-            maxw=max(frame.width for frame in group_frames)
-            maxh=max(frame.height for frame in group_frames)
-            for frame_index,frame in enumerate(group_frames,1):
-                canvas=Image.new("RGBA",(maxw,maxh),(0,0,0,0))
-                canvas.alpha_composite(frame,((maxw-frame.width)//2,maxh-frame.height))
-                final=contain(canvas,target) if target else canvas
+            normalized_group = _fit_shared_bottom_center(group_frames, target)
+            for frame_index,frame in enumerate(normalized_group,1):
                 stem=f"{name}_trans_g{group+1:02d}_f{frame_index:02d}"
-                plan.append((final,stem,"bottom_center",(0,0),edge_cuts[first+frame_index-1]))
+                plan.append((frame,stem,"bottom_center",(0,0),edge_cuts[first+frame_index-1]))
         return plan
-    maxw=max(f.width for f in frames); maxh=max(f.height for f in frames); result=[]
-    for frame in frames:
-        canvas=Image.new("RGBA",(maxw,maxh),(0,0,0,0))
-        canvas.alpha_composite(frame,((maxw-frame.width)//2,maxh-frame.height))
-        result.append(contain(canvas,target) if target else canvas)
-    return [(f,f"{name}_trans_f{i:02d}","bottom_center",(0,0),edge_cuts[i-1]) for i,f in enumerate(result,1)]
+    normalized_frames = _fit_shared_bottom_center(frames, target)
+    return [
+        (frame,f"{name}_trans_f{index:02d}","bottom_center",(0,0),edge_cuts[index-1])
+        for index,frame in enumerate(normalized_frames,1)
+    ]
 
 
 
