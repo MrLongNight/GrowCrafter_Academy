@@ -395,7 +395,7 @@ class GameAssetPipelineTests(unittest.TestCase):
             self.assertEqual(len(plans[0]), 6)
             self.assertTrue(all(item[2] == "bottom_center" for item in plans[0]))
             self.assertTrue(all(item[0].size == (120, 90) for item in plans[0]))
-            self.assertTrue(all(item[0].info["applied_scale"] <= 1.0 for item in plans[0]))
+            self.assertTrue(all(item[0].info["applied_scale"] == 1.0 for item in plans[0]))
             first_frame_bounds = plans[0][0][0].getchannel("A").getbbox()
             second_frame_bounds = plans[1][0][0].getchannel("A").getbbox()
             self.assertIsNotNone(first_frame_bounds)
