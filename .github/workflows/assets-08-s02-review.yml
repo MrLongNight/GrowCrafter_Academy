@@ -17,17 +17,17 @@ permissions:
   contents: read
 
 concurrency:
-  group: assets-08-s02-review-\${{ github.event.pull_request.number || github.ref }}
+  group: assets-08-s02-review-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 jobs:
   s02-review:
-    if: \${{ github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.title, 'ASSETS-08') }}
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.title, 'ASSETS-08') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      BASE_SHA: \${{ github.event.pull_request.base.sha || github.sha }}
-      HEAD_SHA: \${{ github.event.pull_request.head.sha || github.sha }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - name: Checkout review branch with base history
         uses: actions/checkout@v7
@@ -82,7 +82,7 @@ jobs:
         continue-on-error: true
         run: |
           set +e
-          git show "\${BASE_SHA}:lib/game/seedshop_scene_stage.dart" > lib/game/seedshop_scene_stage.dart
+          git show "${BASE_SHA}:lib/game/seedshop_scene_stage.dart" > lib/game/seedshop_scene_stage.dart
           rm -rf build/screenshots
           flutter test --no-pub test_screenshots/capture_screens_test.dart \
             --reporter expanded \
@@ -98,7 +98,7 @@ jobs:
           fi
 
       - name: Restore ASSETS-08 S02 stage code
-        run: git show "\${HEAD_SHA}:lib/game/seedshop_scene_stage.dart" > lib/game/seedshop_scene_stage.dart
+        run: git show "${HEAD_SHA}:lib/game/seedshop_scene_stage.dart" > lib/game/seedshop_scene_stage.dart
 
       - name: Build a forced plan for S02 only
         id: plan_s02
@@ -277,10 +277,10 @@ jobs:
             echo ""
             echo "- **Scope:** S02 only; no other scene was processed."
             echo "- **Forced sources:** $(cat build/s02_source_count.txt 2>/dev/null || echo unavailable)"
-            echo "- **Asset processor outcome:** \`\${{ steps.process_s02.outcome }}\`"
+            echo "- **Asset processor outcome:** \`${{ steps.process_s02.outcome }}\`"
             echo "- **Baseline screenshot exit:** \`$(cat build/visual-review-before-exit.txt 2>/dev/null || echo unavailable)\`"
             echo "- **After screenshot exit:** \`$(cat build/visual-review-after-exit.txt 2>/dev/null || echo unavailable)\`"
-            echo "- **Protected documents:** \`\${{ steps.verify_docs.outcome }}\`"
+            echo "- **Protected documents:** \`${{ steps.verify_docs.outcome }}\`"
             echo "- **No merge, source promotion, or publication was performed. Candidate QA assets exist only in this runner/artifact."
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -288,7 +288,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: assets-08-s02-visual-review-\${{ github.run_number }}
+          name: assets-08-s02-visual-review-${{ github.run_number }}
           path: |
             build/visual-review/
             build/asset-qa/
