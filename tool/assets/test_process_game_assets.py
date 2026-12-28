@@ -13,7 +13,7 @@ from process_game_assets import (
     contain, parse_source_name, process_file, qa_fail, remove_key,
     slice_grid, trim_alpha, _has_processed, _is_row_grouped_loop,
     _apply_scene_integration_to_record, _save, _border_key_ratio,
-    _fit_shared_bottom_center, _plan,
+    _fit_shared_anchor, _fit_shared_bottom_center, _plan,
 )
 from process_audio import parse_audio_source_name, _peak_correction_db
 from sync_ok_to_runtime import _runtime_rel
