@@ -812,6 +812,58 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
             current_index = None
             source_path = Path(source).resolve()
 
+            # Determine grid boundaries once from the first manifest frame. Reusing
+            # those exact coordinates prevents small animation movements from making
+            # the gutter finder choose different cuts in different frames.
+            canonical_path = family_paths[0]
+            canonical_raw = Image.open(canonical_path).convert("RGBA")
+            canonical_raw, _ = trim_white_frame_from_magenta_sheet(canonical_raw)
+            canonical_integration = (
+                integration
+                if canonical_path.resolve() == source_path
+                else _scene_integration_metadata(canonical_path, root)
+            )
+            canonical_resolved = (
+                canonical_integration.get("integration_resolved", {})
+                if isinstance(canonical_integration, dict) else {}
+            )
+            if not isinstance(canonical_resolved, dict):
+                canonical_resolved = {}
+            canonical_background = (
+                canonical_integration.get("background")
+                if isinstance(canonical_integration, dict) else None
+            )
+            if canonical_background is None:
+                canonical_background = canonical_resolved.get("background")
+            canonical_warnings = []
+            canonical_cells = slice_sheet(
+                canonical_raw,
+                info["cols"],
+                info["rows"],
+                background=canonical_background,
+                warning_sink=canonical_warnings,
+            )
+            if len(canonical_cells) != info["cols"] * info["rows"]:
+                raise ValueError(
+                    "The first manifest frame did not produce the declared "
+                    "number of grid cells."
+                )
+            x_cuts = [0]
+            for column in range(info["cols"]):
+                x_cuts.append(x_cuts[-1] + canonical_cells[column].width)
+            y_cuts = [0]
+            for row in range(info["rows"]):
+                y_cuts.append(
+                    y_cuts[-1] + canonical_cells[row * info["cols"]].height
+                )
+            if x_cuts[-1] != canonical_raw.width or y_cuts[-1] != canonical_raw.height:
+                raise ValueError(
+                    "The first manifest frame produced inconsistent shared grid "
+                    f"bounds {x_cuts[-1]}x{y_cuts[-1]} for "
+                    f"{canonical_raw.width}x{canonical_raw.height}."
+                )
+            warning_sink.extend(canonical_warnings)
+
             for family_index, family_path in enumerate(family_paths):
                 family_raw = Image.open(family_path).convert("RGBA")
                 family_raw, _ = trim_white_frame_from_magenta_sheet(family_raw)
@@ -838,22 +890,24 @@ def _plan(source,info,root=None,warning_sink=None,keying_pipeline="legacy",key_d
                 )
                 if family_background is None:
                     family_background = family_resolved.get("background")
-                slice_warnings = []
-                family_cells = slice_sheet(
-                    family_raw,
-                    info["cols"],
-                    info["rows"],
-                    background=family_background,
-                    warning_sink=slice_warnings,
-                )
-                if len(family_cells) != info["cols"] * info["rows"]:
+                if family_background != canonical_background:
                     raise ValueError(
-                        f"Animation group sheet {family_path.name} did not produce "
-                        "the declared number of grid cells."
+                        "Declared animation group sheets must use one shared "
+                        f"key background; {family_path.name} declares "
+                        f"{family_background!r}, expected {canonical_background!r}."
                     )
+                family_cells = [
+                    family_raw.crop((
+                        x_cuts[column],
+                        y_cuts[row],
+                        x_cuts[column + 1],
+                        y_cuts[row + 1],
+                    ))
+                    for row in range(info["rows"])
+                    for column in range(info["cols"])
+                ]
                 if family_path.resolve() == source_path:
                     current_index = family_index
-                    warning_sink.extend(slice_warnings)
 
                 keyed_cells = []
                 bounds = []
