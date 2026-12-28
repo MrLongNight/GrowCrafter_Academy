@@ -8,6 +8,7 @@ on:
       - "tool/assets/process_game_assets.py"
       - "tool/assets/plan_game_assets.py"
       - "tool/assets/test_process_game_assets.py"
+      - "tool/assets/test_plan_game_assets.py"
       - "tool/assets/sync_ok_to_runtime.py"
       - "lib/game/seedshop_scene_stage.dart"
       - "game_assets/scenes/S02_seedshop/S02_seedshop_layout.json"
