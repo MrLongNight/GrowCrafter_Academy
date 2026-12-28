@@ -114,8 +114,19 @@ class GameAssetPipelineTests(unittest.TestCase):
         fitted = _fit_shared_bottom_center([wide, narrow], (120, 90))
 
         self.assertEqual([image.size for image in fitted], [(120, 90), (120, 90)])
+        # The source pixels are retained; target canvas padding must not upscale art.
+        self.assertEqual(fitted[0].getchannel("A").getbbox(), (20, 50, 100, 90))
+        self.assertEqual(fitted[1].getchannel("A").getbbox(), (40, 50, 80, 90))
+
+    def test_shared_bottom_center_only_downscales_when_a_cell_overflows(self):
+        large = Image.new("RGBA", (240, 120), (40, 120, 60, 255))
+        smaller = Image.new("RGBA", (160, 80), (40, 120, 60, 255))
+
+        fitted = _fit_shared_bottom_center([large, smaller], (120, 90))
+
+        self.assertEqual([image.size for image in fitted], [(120, 90), (120, 90)])
         self.assertEqual(fitted[0].getchannel("A").getbbox(), (0, 30, 120, 90))
-        self.assertEqual(fitted[1].getchannel("A").getbbox(), (30, 30, 90, 90))
+        self.assertEqual(fitted[1].getchannel("A").getbbox(), (20, 50, 100, 90))
 
     def test_generic_grid_pipeline_uses_bottom_anchor_in_every_registered_scene(self):
         scene_ids = (
