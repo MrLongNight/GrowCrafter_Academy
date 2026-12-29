@@ -14,7 +14,7 @@
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Nie auf fehlende CI-Runs bei `.md`-Commits warten.)*
 
 ## `GAME-12` · `P0` · `IN_PROGRESS` — Stufenlose Timelapse- & 3D-Pflanzen-Visual-Brücke (`PlantVisualParams`)
-BLOCKED: Aktueller main-HEAD `3497cbf54b88e866f3c6718360fbd0273b84b1fd` hat DEV-Push-Run #397 (`52631981791`) noch `queued` (29.12.2026 23:56 CET); Combined Status enthält ausschließlich den ignorierbaren Pre-Commit-Fehler. Vollständig grüner DEV-Nachweis einschließlich APK liegt noch nicht vor.
+BLOCKED: DEV Build #397 (`52631981791`, SHA `3497cbf54b88e866f3c6718360fbd0273b84b1fd`, abgeschlossen 29.12.2026 23:03:58 UTC) ist fehlgeschlagen: QA-Job „Run unit and widget tests with coverage“ fehlgeschlagen; App-Journey, World Scenes und Screenshot-Suite erfolgreich, Android-APK-Job wegen des QA-Fehlers übersprungen. Ursache im fehlgeschlagenen Testlog noch nicht eindeutig isoliert; kein vollständig grüner DEV-Nachweis.
 - Implementiert in `5c1c727` (`lib/core/sim/plant/plant_visual_params.dart` + Test, `dart format` sauber, inkl. `lerp()`, `timeAccelerationFactor` & `extraSymptoms`). CI-Lauf `52559224487` steht noch aus. `strainTintRgb` ist im Konstruktor und bei `lerp()` bereits durch unveränderliche Snapshots geschützt; Regressionstest vorhanden.
 
 ## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene`-Android-GPU-Abnahme
