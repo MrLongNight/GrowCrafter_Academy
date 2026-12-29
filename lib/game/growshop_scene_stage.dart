@@ -1656,7 +1656,11 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
     final doorFps = doorFrames.isEmpty
         ? 6
         : doorFrames.first.fps?.round() ?? 6;
-    final doorFrameIndex = !widget.doorOpen || reducedMotion || doorFps <= 0
+    final doorFrameIndex =
+        doorFrames.isEmpty ||
+            !widget.doorOpen ||
+            reducedMotion ||
+            doorFps <= 0
         ? 0
         : (_elapsedMs * doorFps ~/ 1000)
               .clamp(0, doorFrames.length - 1)
