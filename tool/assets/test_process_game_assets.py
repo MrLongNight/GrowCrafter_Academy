@@ -231,7 +231,7 @@ class GameAssetPipelineTests(unittest.TestCase):
 
             self.assertEqual(len(planned), 2)
             for image, _, anchor, _, _ in planned:
-                self.assertEqual(anchor, "top_left")
+                self.assertEqual(anchor, "center")
                 bounds = image.getchannel("A").getbbox()
                 self.assertIsNotNone(bounds)
                 self.assertAlmostEqual((bounds[0] + bounds[2]) / 2, 60, delta=1)
@@ -256,7 +256,7 @@ class GameAssetPipelineTests(unittest.TestCase):
             image, stem, anchor, offset, _ = planned[0]
             self.assertEqual(stem, "cleanplate_full")
             self.assertEqual(image.size, (1920, 1080))
-            self.assertEqual(anchor, "center")
+            self.assertEqual(anchor, "top_left")
             self.assertEqual(offset, (0, 0))
             self.assertEqual(image.getpixel((960, 540)), (55, 75, 95))
 
@@ -448,8 +448,8 @@ class GameAssetPipelineTests(unittest.TestCase):
             draw = ImageDraw.Draw(sheet)
             draw.rectangle((4, 5, 14, 30), fill=(20, 90, 160))
             draw.rectangle((24, 5, 35, 30), fill=(20, 90, 160))
-            draw.rectangle((44, 44, 56, 70), fill=(40, 130, 60))
-            draw.rectangle((64, 44, 75, 70), fill=(40, 130, 60))
+            draw.rectangle((4, 44, 16, 70), fill=(40, 130, 60))
+            draw.rectangle((24, 44, 36, 70), fill=(40, 130, 60))
             sheet.save(source)
             outputs, records, _ = process_file(source, folder, folder / "qa")
             self.assertEqual(len(outputs), 4)

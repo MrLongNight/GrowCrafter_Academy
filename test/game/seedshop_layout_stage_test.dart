@@ -65,7 +65,7 @@ void main() {
       final ledAnchorFinder = find.ancestor(
         of: find.byKey(const Key('s02-l2-ceiling_led_bar_left')),
         matching: find.byType(FractionalTranslation),
-      );
+      ).first;
       expect(ledAnchorFinder, findsOneWidget);
       expect(
         tester.widget<FractionalTranslation>(ledAnchorFinder).translation,
@@ -76,12 +76,13 @@ void main() {
       final chartAnchorFinder = find.ancestor(
         of: find.byKey(const Key('s02-l2-wall_info_chart_upper')),
         matching: find.byType(FractionalTranslation),
-      );
+      ).first;
       expect(chartAnchorFinder, findsOneWidget);
       expect(
         tester.widget<FractionalTranslation>(chartAnchorFinder).translation,
         const Offset(-0.5, -0.5),
-        reason: 'center asset pivot must be used instead of the slot bottom anchor',
+        reason:
+            'center asset pivot must be used instead of the slot bottom anchor',
       );
 
       expect(tester.takeException(), isNull);

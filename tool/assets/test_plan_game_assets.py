@@ -145,7 +145,7 @@ class AssetPlanTests(unittest.TestCase):
         )
         self.assertEqual(params["gutter_aware_slicing"], True)
         self.assertEqual(params["require_transparency"], True)
-        self.assertEqual(params["processor_contract"], "image-render-v2.8")
+        self.assertEqual(params["processor_contract"], "image-render-v2.12")
 
     def test_bare_opaque_and_black_backgrounds_disable_transparency_requirement(self):
         info = parse_source_name(self.source)
