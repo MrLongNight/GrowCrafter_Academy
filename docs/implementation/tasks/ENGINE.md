@@ -4,6 +4,7 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`.
 
 ## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
+BLOCKED: Der geforderte Abgleich benötigt SIM_PARAMS_REFERENCE.md als fachliche Sollquelle; diese Datei ist durch die Vorgabe, ausschließlich ENGINE.md und betroffene Code-Dateien zu lesen, nicht freigegeben.
 - `docs/architecture/SIM_PARAMS_REFERENCE.md` (Teil 2.1–2.7 aus `00_Master_Curriculum_SimParams.pdf`) gegen `lib/core/config/*` und `lib/core/automation/smart_monitor_evaluator.dart` prüfen; konkrete Abweichungen (z. B. Magnus-`SVP`, `VPD_Luft` vs. `VPD_Blatt`, Taupunkt, Phasen-Optima) dokumentieren und fehlende Formeln/Konstanten inkl. Unit-Tests ergänzen. *(Keine `.md`-CI-Blocker eintragen — direkt Code+Test committen, CI läuft automatisch.)*
 
 ## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
