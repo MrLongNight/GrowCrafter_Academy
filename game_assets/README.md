@@ -112,7 +112,7 @@ poster_02__trans__s_NEW.png           # ALLEIN -> sofort sichtbar: noch nicht ve
 
 ## 6. Szenenlayout-Import
 
-Szenenordner können neben `<scene_id>_manifest.json` und `<scene_id>_summary.md` auch eine Laufzeit-Konfiguration `<scene_id>_layout.json` enthalten.
+S01_growshop benötigt neben `<scene_id>_manifest.json` und `<scene_id>_summary.md` zwingend die Laufzeit-Konfiguration `S01_growshop_layout.json`. Andere Szenen können eine optionale `<scene_id>_layout.json` enthalten.
 
 - Der Einzelszenen-Workflow importiert die Layout-Datei in `game_assets/scenes/<scene_id>/<scene_id>_layout.json`.
 - Jede importierte Layout-Version wird zusammen mit Manifest und Integration Guide im jeweiligen `_batches/<batch>/`-Archiv gesichert.
