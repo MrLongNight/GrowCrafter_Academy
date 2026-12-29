@@ -59,7 +59,7 @@ Aus `unit_quiz_rules_by_tier`:
 
 | Unit-ID | Stufe / Tier | Thema aus skill_tree.json | Unit-Fragenpool (Soll) | DE | EN | Fragenpool | Quellenvertrag |
 |---|---|---|---:|---|---|---|---|
-| `T1_E01` | T1_S1 / T1 | Rechtsrahmen KCanG im privaten Eigenanbau | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_E01` | T1_S1 / T1 | Rechtsrahmen KCanG im privaten Eigenanbau | 20 | DE: Entwurf `needsReview` | EN: Entwurf `needsReview` | 20 Fragen: Entwurf `needsReview` | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T1_E02` | T1_S1 / T1 | Basis-Setup: Growzelt, Abluft und Geruchsfilterung | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T1_E03` | T1_S1 / T1 | Grundprinzipien der LED-Beleuchtung und Lichtzyklen | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T1_E04` | T1_S1 / T1 | Pflanzsubstrat, Topfwahl und Keimung auf Erde | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
@@ -87,7 +87,7 @@ Aus `unit_quiz_rules_by_tier`:
 | `T8_E01` | T8_S1 / T1 | Rechtsstand Saatgut und Stecklinge in Deutschland | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T8_E02` | T8_S1 / T1 | Geschlechtsausprägung: Weiblich, männlich, regulär und feminisiert | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T8_E03` | T8_S1 / T1 | Photoperiodische vs. Autoflowering-Genetik | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T8_E04` | T8_S1 / T1 | Saatgut-Lagerung, Keimphysiologie und frühe Sämlings-Sicherheit | 20 | DE: offen (seed_genetics.md als Kandidat, Mapping offen) | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T8_E04` | T8_S1 / T1 | Saatgut-Lagerung, Keimphysiologie und frühe Sämlings-Sicherheit | 20 | DE: Teilmaterial in `seeds_genetics.md` zugeordnet; vollständige Unit offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T8_S01` | T8_S2 / T2 | Chemotypen (I-V) statt Indica/Sativa-Mythen | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T8_S02` | T8_S2 / T2 | Genetik der Blüteinduktion: Kritische Tageslänge und Autoflower1 | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T8_S03` | T8_S2 / T2 | Stecklings-Physiologie und vegetative Bewurzelung | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
@@ -139,7 +139,7 @@ Aus `unit_quiz_rules_by_tier`:
 
 ## Bestandsaufnahme (29.12.2026)
 
-- DE-Verzeichnis `game_assets/runtime/content/de`: vorhanden ist der Ordner `indoor_basics`; darin liegt `seeds_genetics.md`. Das Dokument ist als allgemeines Samen-/Genetikmaterial ein möglicher Kandidat für T8, aber seine ID lautet `seeds_genetics`, nicht eine Unit-ID aus dem Skill-Tree. Es wird deshalb keiner Unit automatisch als vollständig zugeordnet gezählt.
+- DE-Verzeichnis `game_assets/runtime/content/de/indoor_basics`: `seeds_genetics.md` ist als T8-Quellmaterial eingeordnet. Die primäre Zuordnung ist `T8_E04` (Samenaufbau, Keimphysiologie, Saatgutqualität und Lagerung); Abschnitte zu Genotyp/Phänotyp sind ergänzendes T8-Hintergrundmaterial, keine abgeschlossene `T8_S01`-Unit. Das Dokument behält seine eigene ID und zählt nicht als vollständige Unit.
 - EN-Verzeichnis `game_assets/runtime/content/en`: bei der Verzeichnisabfrage nur `.gitkeep`; keine englischen Kursteile nachgewiesen.
 - Für die 55 aufgeführten Units wurden in den abgefragten Sprachverzeichnissen keine separaten Unit-Fragenpooldateien nachgewiesen. Vorhandene Stufen-Exam-Konfigurationen im Skill-Tree sind Metadaten, keine ausgearbeiteten Fragen.
 - **Planungsstand:** 0/55 eindeutig zugeordnete DE-Units, 0/55 EN-Units und 0/55 vollständige Fragenpools nachgewiesen. Ein DE-Kandidat (seeds_genetics.md) ist zur Zuordnung vorgemerkt, nicht als abgeschlossen gezählt.
@@ -174,3 +174,13 @@ Erste externe Sichtung für den Rechtsrahmen des privaten Eigenanbaus. Dies ist 
 - Als Änderungsnachweis wurde die Synopse zur Änderung vom 28.10.2026 herangezogen: [buzer – Synopse Artikel 12 BPolGMoG](https://www.buzer.de/gesetz/16377/v344239-2026-10-28.htm). Sie weist § 2 als geänderte Vorschrift aus. Die Synopse ist Sekundärquelle; für Lerntext und Rechtsaussagen bleibt ausschließlich der amtliche konsolidierte Gesetzestext maßgeblich.
 - Die BMG-Informationsseite zum Cannabisgesetz wurde erneut aufgerufen: [BMG – Cannabisgesetz](https://www.bundesgesundheitsministerium.de/service/gesetze-und-verordnungen/detail/cannabisgesetz). Sie liefert Hintergrund zum Gesetzgebungsverfahren, ersetzt aber nicht die Prüfung der nachträglichen Gesetzesänderung.
 - **Redaktionelle Konsequenz:** T1_E01 bleibt offen. Vor Erstellung des Lerntexts müssen die geltenden Fassungen von §§ 2, 3, 4, 9 und 10 einzeln gelesen und jede Aussage mit dem jeweiligen Absatz verknüpft werden. Aus der bloßen Änderungsnotiz wird keine materielle Rechtsfolge abgeleitet. Es wurde kein Lernartefakt und keine Freigabe erzeugt.
+
+
+## CONTENT-02 – Produktionsstand T1_E01 (29.12.2026)
+
+- DE-Entwurf: `game_assets/runtime/content/de/indoor_basics/t1_e01_legal_framework.md` (`needsReview`).
+- EN-Entwurf: `game_assets/runtime/content/en/indoor_basics/t1_e01_legal_framework.md` (`needsReview`).
+- Fragenpool: `game_assets/runtime/content/de/indoor_basics/t1_e01_quiz.md` (20 Fragen, je vier Optionen, eine richtige Antwort, Erklärung, Schwierigkeit, Abschnitt und mindestens zwei Quellen; `needsReview`).
+- Quellenstand: KCanG-Gesamtfassung und §§ 3, 4, 9, 10 sowie BMG- und Berlin-FAQ am 29.12.2026 geöffnet. Juristische Zweitprüfung ausstehend.
+- `seeds_genetics.md` ist als T8_E04-Teilmaterial zugeordnet; es ist keine vollständige T8-Unit.
+- Alle Artefakte sind KI-Entwürfe. Es erfolgte keine Freigabe; Status bleibt `needsReview`.
