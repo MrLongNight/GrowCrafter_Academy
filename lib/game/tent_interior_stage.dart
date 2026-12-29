@@ -72,101 +72,122 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
   }
 
   @override
-  Widget build(BuildContext context) => AspectRatio(
-    aspectRatio: 16 / 9,
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        color: const Color(0xFFF2D9B3),
-        border: Border.all(color: const Color(0xFF3B2A20), width: 4),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: CustomPaint(painter: _TentRoomPainter(isOpen: _isOpen)),
-          ),
-          _tentShellImage(),
-          if (_isOpen &&
-              widget.equipmentProductIds['tent'] != null &&
-              _tentShellFrameAsset() == null)
-            Positioned(
-              left: 12,
-              bottom: 8,
-              child: Text(
-                _equipmentLabelForProduct(widget.equipmentProductIds['tent']!),
-                key: Key(
-                  'tent-asset-slot-${widget.equipmentProductIds['tent']}',
-                ),
-                style: const TextStyle(color: Color(0xFF3B2A20), fontSize: 11),
-              ),
-            ),
-          if (!_isOpen) ...[
-            Center(
-              child: Semantics(
-                button: true,
-                label: 'Zum Growzelt gehen',
-                child: FilledButton.icon(
-                  key: const Key('tent-open'),
-                  onPressed: _approaching ? null : _openTent,
-                  icon: const Icon(Icons.directions_walk),
-                  label: Text(
-                    _approaching ? 'Zum Zelt gehen …' : 'Zum Zelt gehen',
-                  ),
-                ),
-              ),
-            ),
+  Widget build(BuildContext context) {
+    final seenProductIds = <String>{};
+    return AspectRatio(
+      aspectRatio: 16 / 9,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: const Color(0xFFF2D9B3),
+          border: Border.all(color: const Color(0xFF3B2A20), width: 4),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Stack(
+          children: [
             Positioned.fill(
-              child: IgnorePointer(
-                child: AnimatedAlign(
-                  alignment: _approaching
-                      ? const Alignment(0, 0.18)
-                      : const Alignment(-0.82, 0.78),
-                  duration: const Duration(milliseconds: 550),
-                  curve: Curves.easeInOut,
-                  onEnd: _finishApproach,
-                  child: const Icon(
-                    Icons.person,
-                    size: 38,
+              child: CustomPaint(painter: _TentRoomPainter(isOpen: _isOpen)),
+            ),
+            _tentShellImage(),
+            if (_isOpen &&
+                widget.equipmentProductIds['tent'] != null &&
+                _tentShellFrameAsset() == null)
+              Positioned(
+                left: 12,
+                bottom: 8,
+                child: Text(
+                  _equipmentLabelForProduct(
+                    widget.equipmentProductIds['tent']!,
+                  ),
+                  key: Key(
+                    'tent-asset-slot-${widget.equipmentProductIds['tent']}',
+                  ),
+                  style: const TextStyle(
                     color: Color(0xFF3B2A20),
+                    fontSize: 11,
                   ),
                 ),
               ),
-            ),
-          ] else ...[
-            _zoneButton(TentZone.ceiling, 'Abluft', const Alignment(0, -0.78)),
-            _zoneButton(TentZone.lamp, 'Lampe', const Alignment(0, -0.25)),
-            _zoneButton(
-              TentZone.poleWall,
-              'Sensoren & Lüfter',
-              const Alignment(-0.72, 0.1),
-            ),
-            _zoneButton(
-              TentZone.floorPots,
-              'Pflanzen (${widget.plantCount}/3)',
-              const Alignment(0, 0.32),
-            ),
-            _zoneButton(
-              TentZone.floorUtility,
-              'Werkzeuge',
-              const Alignment(0.72, 0.32),
-            ),
-            Positioned(
-              left: 8,
-              top: 8,
-              child: IconButton.filledTonal(
-                key: const Key('tent-close'),
-                tooltip: 'Zelt schließen',
-                onPressed: _closeTent,
-                icon: const Icon(Icons.arrow_back),
+            if (!_isOpen) ...[
+              Center(
+                child: Semantics(
+                  button: true,
+                  label: 'Zum Growzelt gehen',
+                  child: FilledButton.icon(
+                    key: const Key('tent-open'),
+                    onPressed: _approaching ? null : _openTent,
+                    icon: const Icon(Icons.directions_walk),
+                    label: Text(
+                      _approaching ? 'Zum Zelt gehen …' : 'Zum Zelt gehen',
+                    ),
+                  ),
+                ),
               ),
-            ),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: AnimatedAlign(
+                    alignment: _approaching
+                        ? const Alignment(0, 0.18)
+                        : const Alignment(-0.82, 0.78),
+                    duration: const Duration(milliseconds: 550),
+                    curve: Curves.easeInOut,
+                    onEnd: _finishApproach,
+                    child: const Icon(
+                      Icons.person,
+                      size: 38,
+                      color: Color(0xFF3B2A20),
+                    ),
+                  ),
+                ),
+              ),
+            ] else ...[
+              _zoneButton(
+                TentZone.ceiling,
+                'Abluft',
+                const Alignment(0, -0.78),
+                seenProductIds,
+              ),
+              _zoneButton(
+                TentZone.lamp,
+                'Lampe',
+                const Alignment(0, -0.25),
+                seenProductIds,
+              ),
+              _zoneButton(
+                TentZone.poleWall,
+                'Sensoren & Lüfter',
+                const Alignment(-0.72, 0.1),
+                seenProductIds,
+              ),
+              _zoneButton(
+                TentZone.floorPots,
+                'Pflanzen (${widget.plantCount}/3)',
+                const Alignment(0, 0.32),
+                seenProductIds,
+              ),
+              _zoneButton(
+                TentZone.floorUtility,
+                'Werkzeuge',
+                const Alignment(0.72, 0.32),
+                seenProductIds,
+              ),
+              Positioned(
+                left: 8,
+                top: 8,
+                child: IconButton.filledTonal(
+                  key: const Key('tent-close'),
+                  tooltip: 'Zelt schließen',
+                  onPressed: _closeTent,
+                  icon: const Icon(Icons.arrow_back),
+                ),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 
-  List<String> _productIdsForZone(TentZone zone) {
+  List<String> _productIdsForZone(TentZone zone, Set<String> seenProductIds) {
     final slots = switch (zone) {
       TentZone.ceiling => const ['exhaust', 'carbon_filter'],
       TentZone.lamp => const ['lamp'],
@@ -186,7 +207,10 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
         continue;
       }
       final productId = widget.equipmentProductIds[slot];
-      if (productId != null) productIds.add(productId);
+      // Multi-slot bundles (e.g. vent_t1_01) share one sprite and key.
+      if (productId != null && seenProductIds.add(productId)) {
+        productIds.add(productId);
+      }
     }
     return productIds;
   }
@@ -303,8 +327,13 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
     };
   }
 
-  Widget _zoneButton(TentZone zone, String label, Alignment alignment) {
-    final productIds = _productIdsForZone(zone);
+  Widget _zoneButton(
+    TentZone zone,
+    String label,
+    Alignment alignment,
+    Set<String> seenProductIds,
+  ) {
+    final productIds = _productIdsForZone(zone, seenProductIds);
     return Align(
       alignment: alignment,
       child: Padding(
@@ -360,10 +389,7 @@ class _TentRoomPainter extends CustomPainter {
       size.width * .76,
       size.height * .76,
     );
-    canvas.drawRect(
-      interior,
-      Paint()..color = const Color(0xFF30483D),
-    );
+    canvas.drawRect(interior, Paint()..color = const Color(0xFF30483D));
     canvas.drawRect(
       Rect.fromLTWH(
         interior.left,
@@ -467,8 +493,7 @@ class _TentRoomPainter extends CustomPainter {
         );
       }
     } else {
-      final doorShade = Paint()
-        ..color = const Color(0x33202A27);
+      final doorShade = Paint()..color = const Color(0x33202A27);
       canvas.drawRect(
         Rect.fromLTWH(
           interior.left + interior.width * .04,

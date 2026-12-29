@@ -210,6 +210,38 @@ void main() {
     expect(find.textContaining('vent_t2_03'), findsNothing);
   });
 
+  testWidgets('renders multi-slot bundles once without duplicate keys', (
+    tester,
+  ) async {
+    final frames = (await tester.runAsync(
+      EquipmentFramesCatalog.loadFromBundle,
+    ))!;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: TentInteriorStage(
+            onZoneSelected: (_) {},
+            equipmentProductIds: const {
+              'tent': 'tent_t1_01',
+              'exhaust': 'vent_t1_01',
+              'carbon_filter': 'vent_t1_01',
+              'circulation': 'vent_t1_01',
+            },
+            equipmentFrames: frames,
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('tent-open')));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.byKey(const Key('tent-equipment-frame-vent_t1_01-tentActive')),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   test(
     'every equipment mapping product ID exists in the growshop catalog',
     () async {

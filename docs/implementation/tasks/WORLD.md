@@ -9,8 +9,9 @@
 - Abnahme nach Code-Push: `[ci:screenshots=s01_growshop,s02_seedshop]` grün.
 
 ## `CHAR-13` · `P0` · `OPEN` — Alten 3D-Charakter durch `c01_trellis2_v1.glb` ersetzen
-- **Nutzer-Priorität:** `c01_trellis2_v1.glb` (2,48 MB, **TRELLIS.2-Turbo MIT**, EU-sauber, 22 Bones, 21 CC0-UAL-Clips; Pfad: `game_assets/runtime/characters/C01_textured/c01_trellis2_v1.glb`) soll das alte hässliche `modular_humanoid_v1.glb` in `lib/game/character/glb_character_model.dart` / Runtime-Renderer **komplett ersetzen**.
-- `c01_textured_v1.glb` (Hunyuan3D — **EU-Lizenzsperre**) bleibt nur intern als Prototyp, bis der Nutzer ein Entfernen freigibt. Inkl. **2D-Mimik-Overlay** am `DEF-head`-Bone und **`hand_socket`-Anker** an `DEF-hand.R`/`.L`.
+- **Nutzer-Priorität:** `c01_trellis2_v1.glb` (2,48 MB, **TRELLIS.2-Turbo MIT**, EU-sauber, 1 Mesh `CharacterMeshData`, 22 Bones inkl. `DEF-head`/`DEF-hand.L`/`.R`, 21 CC0-UAL-Clips, eingebettete JPEG-Textur `Image_0` / `bufferView: 6`; Pfad: `game_assets/runtime/characters/C01_textured/c01_trellis2_v1.glb`) soll das alte `modular_humanoid_v1.glb` im Runtime-Renderer ersetzen.
+- **Technischer Umbau-Bedarf (verifiziert):** `GlbCharacterModel` (`lib/game/character/glb_character_model.dart`) liest bisher **keine** `images`/`textures`/`baseColorTexture` und hat `assetPath` fest auf `modular_humanoid_v1.glb`; `modular_3d_character_sprite.dart` nutzt `canvas.drawVertices` + `inkAtlas` statt PBR-Textur/`flutter_scene`, und `resolveCharacterAnimationClip` erwartet Kleinbuchstaben-Aliase (`idle`, `walk`, `dance`, ...) statt `Idle_Loop`, `Walk_Loop`, `Dance_Loop`. Vor dem Umschalten: (1) `baseColorTexture` JPEG-Dekodierung (oder `flutter_scene`-Pfad) + (2) Clip-Name-Mapping + (3) 2D-Mimik-Overlay an `DEF-head` & `hand_socket` an `DEF-hand.R`/`.L`.
+- `c01_textured_v1.glb` (Hunyuan3D — **EU-Lizenzsperre**) bleibt nur intern als Prototyp, bis der Nutzer ein Entfernen freigibt.
 
 ## `ASSETS-05` · `P0` · `OPEN` — Hero-Timelapse-Pflanzen-GLB (`hero_cannabis_v1.glb`) per Blender-Action bauen
 - Spec: `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` (Abschnitt 2). Bestehenden `char-07-compare-plant-sources.yml` behalten und neuen Blender-4.2-Build-Workflow + `tools/plant_factory/build_hero_plant.py` ergänzen.
