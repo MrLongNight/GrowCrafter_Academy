@@ -112,6 +112,7 @@ def parse_args():
     p.add_argument("--fbx-out", default="", help="Optional Mixamo-ready static FBX output path.")
     p.add_argument("--qa-dir", default="", help="Optional directory for Workbench QA PNG renders.")
     p.add_argument("--target-tris", type=int, default=14000, help="Target triangle budget after decimation.")
+    p.add_argument("--target-height", type=float, default=1.90, help="Normalize standing height in meters (0 = keep original).")
     p.add_argument("--sample-step", type=int, default=2, help="Keyframe sample step (2 = compact & smooth).")
     return p.parse_args(argv)
 
@@ -148,7 +149,7 @@ def clean_material(mesh_obj):
                 nt.nodes.remove(n)
 
 
-def import_and_clean_character(src_glb, target_tris):
+def import_and_clean_character(src_glb, target_tris, target_height=1.90):
     bpy.ops.import_scene.gltf(filepath=src_glb)
     meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
     if not meshes:
@@ -164,17 +165,25 @@ def import_and_clean_character(src_glb, target_tris):
 
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 
-    # Place feet cleanly at Z=0, centered in X
+    # Normalize height if requested, then place feet cleanly at Z=0 centered in X
     bbox = [char.matrix_world @ Vector(c) for c in char.bound_box]
     min_z = min(v.z for v in bbox)
     max_z = max(v.z for v in bbox)
+    raw_h = max(0.01, max_z - min_z)
+    if target_height > 0 and abs(raw_h - target_height) > 0.15:
+        sf = target_height / raw_h
+        char.scale = (sf, sf, sf)
+        bpy.ops.object.transform_apply(scale=True)
+        bbox = [char.matrix_world @ Vector(c) for c in char.bound_box]
+        min_z = min(v.z for v in bbox)
+        max_z = max(v.z for v in bbox)
     min_x = min(v.x for v in bbox)
     max_x = max(v.x for v in bbox)
     char.location.z -= min_z
     char.location.x -= (min_x + max_x) * 0.5
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 
-    print(f"[char] Raw verts={len(char.data.vertices)}, polys={len(char.data.polygons)}, height={max_z-min_z:.3f}")
+    print(f"[char] Raw verts={len(char.data.vertices)}, polys={len(char.data.polygons)}, raw_h={raw_h:.3f}, height={max_z-min_z:.3f}")
     clean_material(char)
 
     if len(char.data.polygons) > target_tris + 2000:
@@ -609,7 +618,7 @@ def main():
     args = parse_args()
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     clear_scene()
-    char = import_and_clean_character(args.src, args.target_tris)
+    char = import_and_clean_character(args.src, args.target_tris, args.target_height)
 
     if args.fbx_out:
         bpy.ops.object.select_all(action="DESELECT")

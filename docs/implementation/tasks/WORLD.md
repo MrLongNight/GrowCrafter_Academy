@@ -30,15 +30,15 @@
 ## `WORLD-03` · `P1` · `OPEN` — `S10` Entsorgung anbinden
 - Layout, Freigabe-Flag und Entsorgungs-Flow (`GAME-09`); mit `[ci:screenshots=s10_entsorgung]`.
 
-## `CHAR-13` · `P1` · `OPEN` — Texturierten Charakter `c01_textured_v1.glb` einbinden (Animationen, Mimik, Hand-Socket)
-- Asset bereit (`game_assets/runtime/characters/C01_textured/c01_textured_v1.glb`, 22 Bones, 21 CC0-UAL-Clips inkl. `Walk_Loop`, `Dance_Loop`, `PickUp_Table`, `Fixing_Kneeling`, `Interact`, `Jump_*`, `Roll`; Pipeline: `tools/character_factory/rig_image_to_3d_glb.py`).
-- Einbindung nach `DEV-05` per `flutter_scene` (oder `baseColorTexture`-Support in `GlbCharacterModel`), inkl. **2D-Mimik-Overlay** am `DEF-head`-Bone und **`hand_socket`-Anker** an `DEF-hand.R`/`.L` für Props (Gießkanne, Schere, Handy). Hinweis: vor Play-Store-Release EU-Lizenz des Quell-Meshes prüfen/tauschen.
+## `CHAR-13` · `P1` · `OPEN` — Texturierte Charakter-GLBs einbinden (`c01_textured_v1.glb` & `c01_trellis2_v1.glb`)
+- Beide vorläufig übernommen unter `game_assets/runtime/characters/C01_textured/` (je 22 Bones, 21 CC0-UAL-Clips; Pipeline: `tools/character_factory/rig_image_to_3d_glb.py`): `c01_textured_v1.glb` (1,73 MB, Hunyuan3D — **EU-Lizenzsperre**, nur intern/Prototyp) und `c01_trellis2_v1.glb` (2,48 MB, **TRELLIS.2-Turbo MIT**, 16k Tris, 1,90 m).
+- Einbindung nach `DEV-05` per `flutter_scene` (oder `baseColorTexture`-Support in `GlbCharacterModel`), inkl. **2D-Mimik-Overlay** am `DEF-head`-Bone und **`hand_socket`-Anker** an `DEF-hand.R`/`.L` für Props (Gießkanne, Schere, Handy).
 
 ## `CHAR-10` · `P1` · `OPEN` — Touch-Steuerung & persistenter Kleiderschrank
 - Lücken bei Laufwegen und Outfit-Persistenz schließen (`[ci:screenshots=s03_wohnzimmer]`).
 
-## `CHAR-08` · `P1` · `OPEN` — EU-sauberes Ersatz-Mesh für `c01_textured_v1.glb` (z. B. `TRELLIS.2` MIT)
-- Sobald ein lizenzsauberes A-Pose-GLB vorliegt, durch `tools/character_factory/rig_image_to_3d_glb.py` neu riggen & tauschen (`docs/implementation/char/CHAR-08-model-evaluation.md`).
+## `CHAR-08` · `P1` · `OPEN` — Finale Entscheidung & ggf. Feinschliff-Mesh (`TRELLIS.2` MIT)
+- Vor Release EU-sauberes Modell final festlegen (`c01_trellis2_v1.glb` oder optimierter `TRELLIS.2`-Lauf durch `rig_image_to_3d_glb.py`) und `c01_textured_v1.glb` (Hunyuan3D) nur mit Nutzer-`JA` entfernen (`docs/implementation/char/CHAR-08-model-evaluation.md`).
 
 ## `ASSETS-06` · `P1` · `OPEN` — Grafik-Lückenliste
 - `docs/implementation/assets/ASSET_GAPS.md`: fehlende Grafiken getrennt nach 1.0 vs. v1.1+.

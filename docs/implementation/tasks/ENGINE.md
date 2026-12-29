@@ -11,7 +11,7 @@
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`).
 
 ## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene` im Hauptspiel für Android & CI scharfstellen
-- `android/app/src/main/AndroidManifest.xml` (`EnableFlutterGPU=true`) und `pubspec.yaml` (`c01_textured_v1.glb`, `flutter_scene: ^0.25.0`) sind eingetragen (`d468fac3`, CI `52511712264` grün).
+- `android/app/src/main/AndroidManifest.xml` (`EnableFlutterGPU=true`) und `pubspec.yaml` (`c01_textured_v1.glb`, `c01_trellis2_v1.glb`, `flutter_scene: ^0.25.0`) sind eingetragen (`d468fac3`, CI `52511712264` grün).
 - Wartet auf **`WORLD-06`** (`flutter_scene`-Einbindung in `lib/game/tent_interior_stage.dart`); erst danach Headless-Test-Fallback für `flutter test` ergänzen und `[ci:android=05_s04_grow_room]` abnehmen.
 
 ## `GAME-09` · `P1` · `OPEN` — Vertical-Slice-Journey
