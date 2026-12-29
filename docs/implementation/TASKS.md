@@ -8,8 +8,9 @@
 | `WORLD` | [`tasks/WORLD.md`](tasks/WORLD.md) | Szenen, 3D-Pflanzen im Growzelt, Assets & Charakter (`WORLD` + `ASSETS` + `CHAR`) |
 | `CONTENT` | [`tasks/CONTENT.md`](tasks/CONTENT.md) | Kurse T1/T8/T9, Fragenpools, Audio & TTS (`CONTENT` + `AUDIO`) |
 
-**4 Kurzregeln:**
-1. Jeder Spezialist liest **nur seine `tasks/<LANE>.md`** und die betroffenen Code-Dateien.
-2. **1 Commit `[<TASK-ID>]` direkt auf `main`** (keine PRs, vor Push `git pull --rebase`), kein `[skip ci]` bei Code. CI prüft (kein lokales Flutter nötig).
-3. Bei UI/Szenen-Änderungen passende **CI-Tags** anhängen (`[ci:screenshots=…]`, `[ci:android=…]`).
-4. QM löscht bestandene Tasks aus der Lane-Datei. Keine Fragen in `.md`-Dateien; keine Löschungen von Features/Assets ohne Nutzer-`JA`.
+**5 verbindliche Arbeitsregeln:**
+1. Jeder Spezialist liest seine `tasks/<LANE>.md`, die darin genannten `docs/architecture/*.md`-Referenzen und die betroffenen Code-Dateien.
+2. **Direkt Code/Tests auf `main` committen** (`[<TASK-ID>]`, keine PRs, vor Push `git pull --rebase`, kein `[skip ci]` bei Code). **Mehrere aufeinanderfolgende Einzeldatei-Commits sind ausdrücklich erlaubt** (kein atomarer Multi-File-Commit nötig).
+3. **Keine CI-Tagebücher in `tasks/<LANE>.md`!** `pre-commit.ci - push` ignorieren; `.md`-/`[skip ci]`-Commits erzeugen bewusst 0 Actions-Runs. Eine `OPEN`-Task heißt: **sofort Code/Tests schreiben und pushen** — erst dein Code-Commit startet `DEV · Build Pipeline`.
+4. Bei UI/Szenen-Änderungen passende **CI-Tags** anhängen (`[ci:screenshots=…]`, `[ci:android=…]`).
+5. QM prüft und löscht bestandene Tasks aus der Lane-Datei. Keine Fragen in `.md`-Dateien; keine Löschungen von Features/Assets ohne Nutzer-`JA`.
