@@ -268,29 +268,30 @@ void main() {
   });
 
   group('GrowshopSceneStage', () {
-    testWidgets('renders safe fallback while S01 runtime assets are unavailable', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: GrowshopSceneStage(
-              registry: manifestRegistry,
-              hourOfDay: 14,
-              animate: false,
-              catalogueLabel: 'Counter',
-              tentsLabel: 'Tents',
-              seedshopLabel: 'Seedshop',
+    testWidgets(
+      'renders safe fallback while S01 runtime assets are unavailable',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: GrowshopSceneStage(
+                registry: manifestRegistry,
+                hourOfDay: 14,
+                animate: false,
+                catalogueLabel: 'Counter',
+                tentsLabel: 'Tents',
+                seedshopLabel: 'Seedshop',
+              ),
             ),
           ),
-        ),
-      );
-      await tester.pump();
+        );
+        await tester.pump();
 
-      expect(find.byKey(const Key('s01-growshop-fallback')), findsOneWidget);
-      expect(find.byKey(const Key('s01-l1-cleanplate')), findsNothing);
-      expect(tester.takeException(), isNull);
-    });
+        expect(find.byKey(const Key('s01-growshop-fallback')), findsOneWidget);
+        expect(find.byKey(const Key('s01-l1-cleanplate')), findsNothing);
+        expect(tester.takeException(), isNull);
+      },
+    );
 
     testWidgets('renders safe fallback when manifest has no S01 assets', (
       tester,
