@@ -2663,6 +2663,41 @@
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
       "approval": "approved",
       "approved_at": "2026-12-16T11:20:03+00:00"
+    },
+    {
+      "file": "terminal_display_bezel_02_trans_OK.webp",
+      "w": 1536,
+      "h": 864,
+      "anchor": "top_left",
+      "anchor_source": "top_left",
+      "anchor_applied": "top_left",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 1,
+      "sha256": "82af71870ff6b1d43090887d1151ad6a5c268b6b252ac3fc56cab6f5243f32e0",
+      "status": "OK",
+      "reason": null,
+      "approval": "approved",
+      "approved_at": "2026-12-23T05:27:00+00:00",
+      "blend_mode": "normal",
+      "layer": "l3_occlusion",
+      "background": "transparent",
+      "integration": {
+        "id": "terminal_display_bezel",
+        "layer": "l3_occlusion",
+        "mode": "trans",
+        "anchor": "top_left",
+        "anchor_source": "top_left",
+        "blend_mode": "normal",
+        "background": "transparent",
+        "note": "Grow equipment purchase menu frame bezel; retained per user instruction."
+      },
+      "integration_resolved": {
+        "layer": "l3_occlusion",
+        "anchor_source": "top_left",
+        "blend_mode": "normal",
+        "background": "transparent"
+      }
     }
   ]
 }

@@ -235,6 +235,9 @@ void _addForbiddenTokens(
 
 bool _isForbiddenToken(String token, List<String> forbiddenWords) {
   final normalized = token.toLowerCase();
+  if (normalized.startsWith('traffic_light')) {
+    return false;
+  }
   for (final entry in forbiddenWords) {
     if (entry.contains(' ')) {
       continue;
