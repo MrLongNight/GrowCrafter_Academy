@@ -4,6 +4,7 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`.
 
 ## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
+- BLOCKED: Die vier Event-Contracts können ohne Prüfung der konkreten Kauf-, Saat-, Pflege- und Kursabschluss-Auslösepunkte nicht regressionssicher ergänzt und verdrahtet werden; die vorhandenen Checklisten-Callbacks bilden nur manuelle Toggles ab.
 - Fehlende 4 `GameEvent`-Typen (`Kurs-Abschluss`, `Equipment-Kauf`, `Samen-Saat`, `Pflegeaktion`) in `lib/core/events/game_event.dart` ergänzen, an den echten Auslösepunkten emittieren und mit den 5 Schritten in `lib/app/my_app.dart` + Unit-Test verbinden (`[ci:screenshots=city_map,s04_grow_room]`).
 
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
