@@ -4,19 +4,6 @@
     "width": 1920,
     "height": 1080
   },
-  "atlas_columns": {
-    "wall_posters_chalk": 4,
-    "shelf_set_a": 3,
-    "shelf_set_b": 4,
-    "tent_demo": 2,
-    "floor_props": 3,
-    "shopkeeper_states_a": 3,
-    "shopkeeper_states_b": 3,
-    "customers_a": 3,
-    "customers_b": 3,
-    "counter_props_s": 4,
-    "counter_small_props": 5
-  },
   "counter_occlusion_crop": {
     "x": 456,
     "y": 708,
@@ -898,7 +885,9 @@
       "pick_mode": "state_driven",
       "interaction_id": "exit_growshop_to_street",
       "pool": [
-        "clip:glass_door"
+        "clip:glass_door",
+        "cell:door_states_bell:r0_c0",
+        "cell:door_states_bell:r0_c1"
       ]
     },
     {
@@ -928,6 +917,52 @@
       "pool": [
         "clip:security_cam"
       ]
+    },
+    {
+      "slot_id": "wall_order_terminal",
+      "layer": "l2_dynamic",
+      "x": 195,
+      "y": 825,
+      "scale": 0.45,
+      "anchor": "bottom_center",
+      "spawn_chance": 1,
+      "pick_mode": "fixed",
+      "interaction_id": "open_order_terminal",
+      "pool": [
+        "cell:order_terminal_wall:r0_c0"
+      ]
+    },
+    {
+      "slot_id": "ui_order_terminal_pov",
+      "layer": "l3_occlusion",
+      "x": 0,
+      "y": 0,
+      "scale": 1,
+      "anchor": "top_left",
+      "spawn_chance": 0,
+      "pick_mode": "state_driven",
+      "interaction_id": "close_order_terminal",
+      "pool": [
+        "cell:order_terminal_pov_frame:r0_c0"
+      ]
     }
-  ]
+  ],
+  "schema_version": "2.0",
+  "global_scale": {
+    "virtual_pixels_per_game_meter": 120,
+    "game_meters_per_virtual_pixel": 0.0083333333
+  },
+  "atlas_columns": {
+    "wall_posters_chalk": 4,
+    "shelf_set_a": 3,
+    "shelf_set_b": 4,
+    "tent_demo": 2,
+    "floor_props": 3,
+    "shopkeeper_states_a": 3,
+    "shopkeeper_states_b": 3,
+    "customers_a": 3,
+    "customers_b": 3,
+    "counter_props_s": 4,
+    "counter_small_props": 5
+  }
 }
