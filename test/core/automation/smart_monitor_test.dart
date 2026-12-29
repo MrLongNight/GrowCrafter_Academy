@@ -54,26 +54,29 @@ void main() {
     evaluator = SmartMonitorEvaluator(capabilities: capabilities);
   });
 
-  test('simulated climate cannot trigger remote alerts without GrowLink data', () {
-    final events = evaluator.evaluate(
-      nowUtc: DateTime.utc(2026, 12, 16, 12),
-      equipment: _equipment('met_t1_03'),
-      roomClimate: _room(),
-      remoteReadings: const {},
-      config: SmartMonitorConfig(
-        rules: [
-          SmartAlertRule(
-            channel: SmartTelemetryChannel.tempHigh,
-            enabled: true,
-            maxThreshold: 25,
-          ),
-        ],
-        quietHoursStartHour: 0,
-        quietHoursEndHour: 0,
-      ),
-    );
-    expect(events, isEmpty);
-  });
+  test(
+    'simulated climate cannot trigger remote alerts without GrowLink data',
+    () {
+      final events = evaluator.evaluate(
+        nowUtc: DateTime.utc(2026, 12, 16, 12),
+        equipment: _equipment('met_t1_03'),
+        roomClimate: _room(),
+        remoteReadings: const {},
+        config: SmartMonitorConfig(
+          rules: [
+            SmartAlertRule(
+              channel: SmartTelemetryChannel.tempHigh,
+              enabled: true,
+              maxThreshold: 25,
+            ),
+          ],
+          quietHoursStartHour: 0,
+          quietHoursEndHour: 0,
+        ),
+      );
+      expect(events, isEmpty);
+    },
+  );
 
   test('local-only meters never create a remote feed or an alert', () {
     final config = SmartMonitorConfig(
@@ -296,10 +299,7 @@ void main() {
       nowUtc: DateTime.utc(2026, 12, 16, 12),
       equipment: equipment,
       roomClimate: _room(),
-      remoteReadings: const {
-        'fanFailure': 1,
-        'lightCycleAnomaly': 1,
-      },
+      remoteReadings: const {'fanFailure': 1, 'lightCycleAnomaly': 1},
       config: config,
     );
     expect(events.map((event) => event.channel).toSet(), {

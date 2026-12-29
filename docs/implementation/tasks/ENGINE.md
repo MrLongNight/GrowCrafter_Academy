@@ -4,8 +4,7 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`. **Mehrere aufeinanderfolgende Einzeldatei-Commits sind ausdrücklich erlaubt** (kein atomarer Multi-File-Commit nötig).
 
 ## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
-- BLOCKED: DEV Build Pipeline #373 für `58dfc3597b9bb188a94e008a47e548046bb21c33` scheitert in Schicht 1 bei `Verify Dart formatting`; Analyse und Tests werden dadurch übersprungen.
-- `climate_physics.dart` + Tests (`3b2b923e`, CI `52544220712` **grün**) sind fertig. Nächster konkreter Schritt: `docs/architecture/SIM_PARAMS_REFERENCE.md` (Teil 2.1–2.7, explizit freigegebene Lese-Quelle) gegen `lib/core/config/climate_config.dart`, `lib/core/config/plant_config.dart` und `lib/core/automation/smart_monitor_evaluator.dart` abgleichen — `airVaporPressureDeficitKpa` / `leafVaporPressureDeficitKpa` / `dewPointCelsius` einbinden bzw. Abweichungen direkt mit Unit-Tests korrigieren (Einzeldatei-Commits nacheinander sind OK).
+- `climate_physics.dart` + `smart_monitor_evaluator.dart` (`58dfc359`, Remote-VPD & Taupunkt-Alarme) sind formatiert & getestet. Rest (sofern noch offen): Phasen-Optima in `lib/core/config/climate_config.dart` / `plant_config.dart` gegen `SIM_PARAMS_REFERENCE.md` abgleichen, sonst direkt weiter mit **`GAME-12`** (`PlantVisualParams` für 3D-Timelapse-Pflanzen).
 
 ## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
 - BLOCKED: Die vier Aktionen liegen in getrennten UI-/Service-Flows (Academy-Abschluss, Growshop-Kauf, Seedshop-Saat und Grow-Room-Pflege); ihre bestätigten Erfolgs-/Persistenzpunkte sind in den geprüften Screens allein noch nicht durchgängig bis zur zentralen Session-Event-Pipeline nachgewiesen, daher wäre eine Emission an UI-Tap-Callbacks nicht zuverlässig.
