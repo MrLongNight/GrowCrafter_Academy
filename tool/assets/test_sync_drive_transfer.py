@@ -778,7 +778,7 @@ class DriveImportTests(unittest.TestCase):
                     }],
                 }), encoding="utf-8")
                 (dest / "S01_growshop_summary.md").write_text(
-                    "| Asset |\\n|---|\\n| counter__full__raw_NEW.png |\\n", encoding="utf-8"
+                    "| Asset |\n|---|\n| counter__full__raw_NEW.png |\n", encoding="utf-8"
                 )
                 return 2
 
@@ -804,7 +804,7 @@ class DriveImportTests(unittest.TestCase):
                     "assets": [{"id": "counter", "repo_path": "game_assets/scenes/S01_growshop/l1_base/counter__full__raw_NEW.png"}],
                 }), encoding="utf-8")
                 (dest / "S01_growshop_summary.md").write_text(
-                    "| Asset |\\n|---|\\n| counter__full__raw_NEW.png |\\n", encoding="utf-8"
+                    "| Asset |\n|---|\n| counter__full__raw_NEW.png |\n", encoding="utf-8"
                 )
                 (dest / "S01_growshop_layout.json").write_text(json.dumps({
                     "scene_id": "S01_growshop",
