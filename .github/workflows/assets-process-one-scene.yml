@@ -150,6 +150,9 @@ jobs:
           elif [[ "$SCENE_ID" == "S01_growshop" ]]; then
             # S01 uses its dedicated Drive folder, which contains the scene manifest, summary and layout JSON.
             folder_args=(--folder-id "1Y6lujH06PgDpumPP8jOMbO9mTOF087KD" --folder-is-scene)
+          elif [[ "$SCENE_ID" == "S02_seedshop" ]]; then
+            # S02 uses its dedicated Drive folder containing the 3 Schema-2.0 text files and 34 PNGs.
+            folder_args=(--folder-id "1UhhmdykIrWdW0BYHDlqRWz2uOtw0eTfr" --folder-is-scene)
           elif [[ "$SCENE_ID" == "S08_stadtpark" ]]; then
             # The supplied S08 link points directly to the scene folder, not the shared Drive root.
             folder_args=(--folder-id "1vov9oKKXZAclQNyD7powsxxQa86aBTQY" --folder-is-scene)
@@ -446,6 +449,8 @@ jobs:
           commit_msg="Sync and process $SCENE_ID assets [skip ci]"
           if [[ "${PROMOTE_TO_RUNTIME:-false}" == "true" && "$SCENE_ID" == "S01_growshop" ]]; then
             commit_msg="Sync and process S01_growshop assets [ci:screenshots=s01_growshop]"
+          elif [[ "${PROMOTE_TO_RUNTIME:-false}" == "true" && "$SCENE_ID" == "S02_seedshop" ]]; then
+            commit_msg="Sync and process S02_seedshop assets [ci:screenshots=s02_seedshop]"
           fi
           if ! git commit -m "$commit_msg" >"$publish_log" 2>&1; then
             record_publish_failure "Git-Commit für $SCENE_ID ist fehlgeschlagen."
