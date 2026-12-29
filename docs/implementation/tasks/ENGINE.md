@@ -14,8 +14,8 @@
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Nie auf fehlende CI-Runs bei `.md`-Commits warten.)*
 
 ## `GAME-12` · `P0` · `IN_PROGRESS` — Stufenlose Timelapse- & 3D-Pflanzen-Visual-Brücke (`PlantVisualParams`)
-BLOCKED: DEV Build #396 (Run 52599987400) für Code-SHA da8d4fd303c1a8789c3d5e7f7c5d76aeb82c8fbb ist in „Run unit and widget tests with coverage“ fehlgeschlagen; zusätzlich bleibt der GAME-12-Code-Lauf #386 (Run 52592350257, SHA 9bd960a2cd5621c98bbcfc40d044108075dc8845) beim „Build release APK“ abgebrochen, daher fehlt weiterhin ein vollständig grüner DEV-Nachweis.
-- Implementiert in `5c1c727` (`lib/core/sim/plant/plant_visual_params.dart` + Test, `dart format` sauber, inkl. `lerp()`, `timeAccelerationFactor` & `extraSymptoms`). CI-Lauf `52559224487` steht noch aus. **Review-Hinweis:** `strainTintRgb` im Konstruktor mit `List.unmodifiable` schützen.
+BLOCKED: DEV Build #396 (Run 52599987400, Code-SHA da8d4fd303c1a8789c3d5e7f7c5d76aeb82c8fbb) scheitert im Unit-/Widget-Test `test/ui/game/grow_room_screen_test.dart`: „plants a seed from inventory into an empty grow slot“; dadurch wurden Coverage, Guardrails und APK-Build übersprungen. Der GAME-12-Lauf #386 (Run 52592350257, SHA 9bd960a2cd5621c98bbcfc40d044108075dc8845) hat den Release-APK-Build weiterhin abgebrochen.
+- Implementiert in `5c1c727` (`lib/core/sim/plant/plant_visual_params.dart` + Test, `dart format` sauber, inkl. `lerp()`, `timeAccelerationFactor` & `extraSymptoms`). CI-Lauf `52559224487` steht noch aus. `strainTintRgb` ist im Konstruktor und bei `lerp()` bereits durch unveränderliche Snapshots geschützt; Regressionstest vorhanden.
 
 ## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene`-Android-GPU-Abnahme
 - `EnableFlutterGPU=true`, `c01_textured_v1.glb`, `c01_trellis2_v1.glb` und `flutter_scene` sind drin (`25986299` grün; bei Einbau auf `flutter_scene: ^0.25.1` gehen, da `0.25.1` das Flutter-Minimum auf `3.47.6` senkt).
