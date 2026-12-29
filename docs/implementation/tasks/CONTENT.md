@@ -13,6 +13,7 @@
 - `docs/assets/AUDIO_NEEDS_MATRIX.md` (6-Spalten-Vertrag): ca. 25 Kern-Loop-Cues auf P0 behalten, Rest auf P1/Stufe 5.
 
 ## `AUDIO-02` · `P0` · `IN_PROGRESS` — Fehlende P0-Cues
+BLOCKED: Abhängigkeit AUDIO-04 ist noch OPEN; die fokussierte P0-Cue-Liste muss zuerst abgeschlossen werden.
 - 25 CC0-Dateien importiert (`52182589257` verarbeitete 24); nach `AUDIO-04` nur die fokussierte Liste abarbeiten.
 
 ## `CONTENT-03` · `P1` · `OPEN` — T9 (Ernte, Trocknung, Curing)
