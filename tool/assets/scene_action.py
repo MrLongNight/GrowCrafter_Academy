@@ -213,6 +213,46 @@ def _validate_scene_layout(layout: dict[str, Any], scene: str, manifest: dict[st
                 if preset_id not in fx_section.get("presets", {}):
                     raise ValueError(f"Slot {slot_id}: unknown FX preset {preset_id!r}.")
 
+    atlas_columns = layout.get("atlas_columns")
+    if atlas_columns is not None and not isinstance(atlas_columns, dict):
+        raise ValueError("atlas_columns must be an object when declared.")
+    inferred_columns: dict[str, int] = {}
+    for slot in slots:
+        for reference in slot.get("pool", []):
+            if isinstance(reference, str):
+                match = re.fullmatch(r"cell:([^:]+):r(\d+)_c(\d+)", reference)
+                if match:
+                    atlas_id, _row, col = match.groups()
+                    inferred_columns[atlas_id] = max(inferred_columns.get(atlas_id, 0), int(col) + 1)
+    if not atlas_columns:
+        for atlas_id, inferred_count in inferred_columns.items():
+            declared_count = assets[atlas_id].get("columns", 1)
+            if inferred_count != declared_count:
+                raise ValueError(
+                    f"atlas_columns is omitted, but slot references infer {inferred_count} columns "
+                    f"for {atlas_id} while the manifest declares {declared_count}; add atlas_columns "
+                    "to the layout so runtime cell indexing remains unambiguous."
+                )
+    else:
+        for atlas_id, count in atlas_columns.items():
+            if atlas_id not in assets:
+                raise ValueError(f"atlas_columns references unknown manifest asset {atlas_id!r}.")
+            if not isinstance(count, int) or isinstance(count, bool) or count <= 0:
+                raise ValueError(f"atlas_columns[{atlas_id!r}] must be a positive integer.")
+            declared_count = assets[atlas_id].get("columns", 1)
+            if count != declared_count:
+                raise ValueError(
+                    f"atlas_columns[{atlas_id!r}]={count} differs from manifest columns={declared_count}."
+                )
+
+    manifest_resolution = manifest.get("reference_resolution")
+    if isinstance(manifest_resolution, dict):
+        if manifest_resolution.get("width") != width or manifest_resolution.get("height") != height:
+            raise ValueError(
+                f"Layout canvas {width}x{height} differs from manifest reference_resolution "
+                f"{manifest_resolution.get('width')}x{manifest_resolution.get('height')}."
+            )
+
     declared_scale = manifest.get("global_scale")
     layout_scale = layout.get("global_scale")
     if declared_scale is not None and layout_scale is not None:
@@ -240,6 +280,7 @@ def _validate_scene_layout(layout: dict[str, Any], scene: str, manifest: dict[st
         "moving_track_count": len(tracks),
         "slot_count": len(slots),
         "fx_preset_count": len(fx_section.get("presets", {})),
+        "atlas_columns_source": "explicit" if atlas_columns else "inferred_and_verified_against_manifest",
         "reference_validation": "passed",
     }
 
