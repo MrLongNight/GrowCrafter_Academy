@@ -5,7 +5,7 @@
 ## `ASSETS-08` · `P0` · `OPEN` — Generische Szenen-Pipeline & Renderer für S01–S10 (kein manuelles Nachfummeln!)
 - **`tool/assets/import_scene_documents.py` + `scene_action.py`:** (1) Drive-`<SCENE>_manifest.json` (Schema 2.0 inkl. `visible_dimensions_px` & `interior_camera_zoom_factor`) als kanonische Datei übernehmen; (2) `cell:`-Referenzen auf `mode: trans`-Assets automatisch als Fehler/Konvertierung nach `asset:` abfangen; (3) Warnung bei überlappenden `l2_dynamic`-Slots.
 - **Gemeinsamer Renderer (`lib/game/growshop_scene_stage.dart`, `seedshop_scene_stage.dart`, `scene_layout_config.dart`):** (1) `_resolveVisibleSpriteBox` als gemeinsamen Helfer für alle Szenen **und** Moving Tracks nutzen; (2) generische Z-Sortierung (`slot.y` vs. `playerY`, damit die Tür hinter dem Charakter liegt); (3) Proximity-Trigger für automatische Türen/Sensoren (Tür öffnet nur, wenn Charakter im Sensorbereich steht, kein Dauer-Loop).
-- Abnahme: Python- + Flutter-Tests grün + `[ci:screenshots=s01_growshop,s02_seedshop]`.
+- Abnahme: Python- + Flutter-Tests grün + `[ci:screenshots=s01_growshop,s02_seedshop]`. *(Hinweis: Widget-Key bleibt fest `s01-l2-wall_order_terminal` — nicht auf `s01-l3-ordering-terminal` zurückändern.)*
 
 ## `WORLD-11` · `P0` · `OPEN` — Ausklappbares Dev-QA-Menü („Scene Inspector Drawer“) für alle Szenen
 - Nur im Debug-/Dev-Modus (`kDebugMode`) ein schmaler Reiter am Bildschirmrand, der in **jeder** Szene ein kompaktes Kontroll-Panel ausklappt:

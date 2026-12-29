@@ -3,11 +3,8 @@
 > Vereint `CONTENT` + `AUDIO`. **Scope:** `lib/data/content/**`, `game_assets/runtime/content/**`, `docs/content_review/**`, `docs/audio/**`, `docs/assets/AUDIO_NEEDS_MATRIX.md`, `game_assets/audio/**`, `game_assets/runtime/audio/**`, `lib/core/audio/**`.
 > KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer.
 
-## `CONTENT-01` · `P0` · `IN_PROGRESS` — Inhaltsplan & Struktur
-- Matrix aller Units/Prüfungen für T1, T8, T9 (DE/EN, Fragen, Quellen) aus `game_assets/runtime/data/skill_tree.json`.
-
 ## `CONTENT-02` · `P0` · `OPEN` — T1 komplett (DE + EN + Fragenpools)
-- ≥ 15 Fragen je Prüfung, ≥ 2 Quellen je Frage (`D-051`); `seeds_genetics.md` in T8 einordnen.
+- Basis: `docs/content_review/CONTENT_MATRIX.md`. ≥ 15 Fragen je Prüfung, ≥ 2 Quellen je Frage (`D-051`); `seeds_genetics.md` in T8 einordnen.
 
 ## `AUDIO-04` · `P0` · `OPEN` — P0-Liste auf Kern-Loop fokussieren
 - `docs/assets/AUDIO_NEEDS_MATRIX.md` (6-Spalten-Vertrag): ca. 25 Kern-Loop-Cues auf P0 behalten, Rest auf P1/Stufe 5.

@@ -62,7 +62,8 @@ void main() {
     expect(find.byKey(const Key('s01-hotspot-terminal')), findsOneWidget);
     expect(find.byKey(const Key('s01-hotspot-tents')), findsOneWidget);
     expect(find.byKey(const Key('s01-hotspot-seedshop')), findsOneWidget);
-    expect(find.byKey(const Key('s01-l3-ordering-terminal')), findsOneWidget);
+    expect(find.byKey(const Key('s01-l2-wall_order_terminal')), findsOneWidget);
+    expect(find.byKey(const Key('s01-l3-ordering-terminal')), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
