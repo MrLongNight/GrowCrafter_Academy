@@ -3,7 +3,7 @@
 > Vereint `DEV` + `GAME`. **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**`.
 
 ## `GAME-07` · `P0` · `OPEN` — `skill_tree.json` als einzige Kursquelle
-- BLOCKED: D-061/D-062 und Save-Migration v8→v9 sind im aktuellen Code bereits implementiert und durch vorhandene Unit-Tests abgedeckt; der aktuelle Main-HEAD `71774c96ecd85cce474680f260205b3f04db7c6d` hat jedoch `pre-commit.ci - push: error` und keinen Push-Workflow-Run. Der konkrete Pre-Commit-Fehler ist über den Ergebnislink nicht abrufbar; ohne Diagnose und vollständig grünen CI-Nachweis keine sichere weitere Codeänderung oder READY_FOR_QM.
+- BLOCKED: Main-HEAD `d0e2d79980a4a32fc98645372c561bfcfa7328e9` liefert `pre-commit.ci - push: error` und null Push-Workflow-Runs; der zugehörige Ergebnis-Endpunkt ist auch nach erneutem Abruf nicht zugänglich, daher ist die konkrete Hook-Fehlermeldung nicht feststellbar und ein gezielter Fix samt grünem CI-Nachweis derzeit nicht sicher möglich.
 - `D-061/D-062` in `lib/core/academy/academy_progress_service.dart`, `lib/core/economy/growshop_service.dart`, `lib/core/economy/seedshop_service.dart`, `lib/core/state/game_state.dart` abschließen + Save-Migration v8→v9 in `test/` testen; Alt-Kataloge erst nach Nutzer-`JA` löschen.
 
 ## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene` im Hauptspiel für Android & CI scharfstellen
