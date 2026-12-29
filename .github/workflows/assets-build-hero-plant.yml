@@ -1,0 +1,62 @@
+name: "ASSETS · Build 3D Timelapse Hero Plant GLB"
+
+on:
+  push:
+    paths:
+      - "tools/plant_factory/build_hero_plant.py"
+      - ".github/workflows/assets-build-hero-plant.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assets-build-hero-plant
+  cancel-in-progress: true
+
+jobs:
+  build-hero-plant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download sativa_plant_mods.blend from Google Drive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check gdown
+          mkdir -p /tmp/plant-source build-output/plants
+          gdown "1Rxvz6Gyy0cv1sQPjFz8S2qp1XZX_I0DT" --output /tmp/plant-source/sativa_plant_mods.blend
+          test -s /tmp/plant-source/sativa_plant_mods.blend
+
+      - name: Install Blender 4.2.21
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://mirror.blender.org/release/Blender4.2/blender-4.2.21-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          mkdir -p /opt/blender
+          tar -xJf /tmp/blender.tar.xz --strip-components=1 -C /opt/blender
+          /opt/blender/blender --background --version
+
+      - name: Build hero_cannabis_v1.glb & plant_symptom_mask.png
+        shell: bash
+        run: |
+          set -euo pipefail
+          /opt/blender/blender --background --python-exit-code 1 \
+            --python tools/plant_factory/build_hero_plant.py -- \
+            --sativa-mods /tmp/plant-source/sativa_plant_mods.blend \
+            --output-dir build-output/plants
+          rm -rf build-output/plants/_tmp_tex
+          test -s build-output/plants/hero_cannabis_v1.glb
+          test -s build-output/plants/plant_symptom_mask.png
+          ls -lh build-output/plants/
+
+      - name: Upload hero plant artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: assets-05-hero-cannabis-v1
+          path: build-output/plants/
+          if-no-files-found: error
+          retention-days: 30

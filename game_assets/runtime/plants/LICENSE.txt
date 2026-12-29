@@ -1,0 +1,19 @@
+GrowCrafter Academy — 3D Hero Plant Asset Provenance & License Notes
+===================================================================
+
+Generated files:
+- hero_cannabis_v1.glb (built via tools/plant_factory/build_hero_plant.py)
+- plant_symptom_mask.png (auto-generated UV/edge mask for runtime shader symptoms)
+
+Sources:
+1. sativa_plant_mods.blend (Google Drive ID: 1Rxvz6Gyy0cv1sQPjFz8S2qp1XZX_I0DT)
+   - Stem, 40-tri fan-leaf cards, 6 separate 3D buds, and base PBR atlas.
+   - Commercial license verification note: verify & record original store/author
+     license proof here before Google Play production release.
+2. hemp_bs.blend (Google Drive ID: 1kvoVZsbrScWqA7Tl3ecvf2hOjRSf89xw)
+   - Confirmed CC0 1.0 Universal (BlendSwap #84220); used as botanical posture
+     and sine-wave wind reference.
+3. Procedural SeedlingMesh, 16-bone timelapse rig, 3 morph targets (droop,
+   taco_curl, bud_swell), and 3 baked clips (grow_cycle, circadian_breath,
+   wind_sway)
+   - Original procedural pipeline authored in tools/plant_factory/build_hero_plant.py.

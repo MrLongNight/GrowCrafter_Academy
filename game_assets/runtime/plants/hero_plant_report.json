@@ -1,0 +1,72 @@
+{
+  "glb_path": "game_assets/runtime/plants/hero_cannabis_v1.glb",
+  "glb_bytes": 1999700,
+  "glb_mb": 1.907,
+  "mask_path": "game_assets/runtime/plants/plant_symptom_mask.png",
+  "mask_bytes": 23430,
+  "vertices": 12060,
+  "triangles": 17706,
+  "bones": [
+    "Root",
+    "Stem_0",
+    "Stem_1",
+    "Stem_2",
+    "Stem_3",
+    "Branch_4",
+    "BudSocket_5",
+    "BudSocket_6",
+    "Branch_3",
+    "BudSocket_2",
+    "BudSocket_3",
+    "BudSocket_4",
+    "Branch_2",
+    "BudSocket_1",
+    "Branch_1",
+    "SeedlingBone"
+  ],
+  "shape_keys": [
+    "Basis",
+    "droop",
+    "taco_curl",
+    "bud_swell"
+  ],
+  "animations": [
+    "grow_cycle",
+    "circadian_breath",
+    "wind_sway"
+  ],
+  "height_m": 1.2896,
+  "bud_centers": [
+    [
+      -0.0782,
+      0.2272,
+      0.5536
+    ],
+    [
+      0.0749,
+      -0.2043,
+      0.7366
+    ],
+    [
+      0.1667,
+      -0.0135,
+      0.8556
+    ],
+    [
+      -0.09,
+      -0.1453,
+      0.9048
+    ],
+    [
+      0.1206,
+      -0.0589,
+      1.1563
+    ],
+    [
+      0.0078,
+      -0.0419,
+      1.23
+    ]
+  ],
+  "blender_version": "4.0.2"
+}
