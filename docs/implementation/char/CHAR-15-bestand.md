@@ -1,6 +1,6 @@
 # CHAR-15A — Bestand, Rig-Vertrag & Lizenzprüfung (`TRELLIS.2` / `TRELLIS` v1)
 
-> **Stand:** 29.12.2026 · **Status:** **BLOCKED** (Dokumentation vollständig; 3 Lizenz-/Zugangs-Entscheidungen + `apose.png`-Auswahl durch Nutzer offen).
+> **Stand:** 29.12.2026 · **Status:** **DONE** (Best-Practice-Entscheidungen im Auftrag des Nutzers dokumentiert; `CHAR-15B` freigegeben).
 > **Hinweis:** Keine automatischen Rechtsauskünfte; die Tabelle hält den dokumentierten Lizenzstand der Primärquellen fest.
 
 ---
@@ -79,9 +79,10 @@
 
 ---
 
-## 4. Offene Entscheidungen zum Auflösen des `BLOCKED`-Status (`CHAR-15A` → `15B`)
+## 4. Best-Practice-Entscheidung (29.12.2026 — `CHAR-15A` abgeschlossen)
 
-1. **`nvdiffrast` / `nvdiffrec`:** Bestätigen, dass **keine** Standard-`nvdiffrast`/`nvdiffrec`-Exportpipeline kommerziell verwendet wird, sondern in `CHAR-15C` der **`nvdiffrast`-freie PyTorch/SciPy-Pfad** (z. B. native ComfyUI-TRELLIS.2-Nodes / PyTorch-UV-Bake) genutzt wird.
-2. **Freisteller:** Freigabe, `briaai/RMBG-2.0` (`CC BY-NC 4.0`) vollständig durch **`ZhengPeng7/BiRefNet` (MIT)** bzw. vorab freigestellte RGBA-PNGs zu ersetzen.
-3. **Meta `DINOv3`:** Bestätigung, dass du die **DINOv3 License** akzeptierst (inkl. manueller Freigabe auf `huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m` und zweitem GitHub-Secret `HF_TOKEN` für `CHAR-15C`).
-4. **Testbild `game_assets/source/characters/test/apose.png`:** Festlegen, welcher der 10 hochgeladenen A-Pose-Bögen (z. B. der Protagonist im gelben Hoodie + grüner Cap `1798561438182.jpg`) kopiert werden soll.
+1. **`nvdiffrast` / `nvdiffrec`:** Nicht für den kommerziellen Export nutzen — **`nvdiffrast`-freier PyTorch/SciPy-Pfad** (native ComfyUI-`0.42+`-Integration bzw. PyTorch-UV-Bake). Spart zusätzlich lange CUDA-Compile-Zeit innerhalb der 30 h/Woche Kaggle-Quote.
+2. **Freisteller:** **`ZhengPeng7/BiRefNet` (`MIT`, nicht gated)** statt `briaai/RMBG-2.0` (`CC BY-NC 4.0`).
+3. **Meta `DINOv3`:** Nutzen, da keine Non-Commercial-Klausel besteht (`HF_TOKEN` ist in GitHub Secrets bereits hinterlegt). Vor `CHAR-15C` muss im Hugging-Face-Account einmalig auf *Agree* bei `facebook/dinov3-vitl16-pretrain-lvd1689m` geklickt sein (falls HTTP 403 auftritt, melden wir exakt diesen Link).
+4. **Testbild `game_assets/source/characters/test/apose.png`:** Spieler-Charakter im gelben Hoodie + grüner Cap (`1798561438182.jpg`, 1500×2000 px, PNG) als Referenz für den ersten Durchlauf hinterlegt; die übrigen 9 Bögen folgen nach Abnahme der Pipeline.
+5. **Kaggle-Kontingent (Screenshot 29.12.2026):** `00:00 / 30 hrs` GPU, `00:00 / 20 hrs` TPU, `0 B / 214.75 GB` Private Datasets. Das manuelle Nutzer-Notebook `notebook_kaggle_gpu` bleibt unangetastet; `CHAR-15B` nutzt ein eigenes privates Smoke-Test-Notebook (`gca-char-15b-gpu-check`).

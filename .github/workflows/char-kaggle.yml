@@ -1,0 +1,311 @@
+name: "CHAR · Kaggle GPU Pipeline"
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Pipeline step to run"
+        required: true
+        type: choice
+        default: "smoke_test"
+        options:
+          - "smoke_test"
+      kaggle_username:
+        description: "Optional Kaggle username override (auto-detected if empty)"
+        required: false
+        type: string
+        default: ""
+      kernel_slug:
+        description: "Private Kaggle kernel slug (keeps user notebooks untouched)"
+        required: false
+        type: string
+        default: "gca-char-15b-gpu-check"
+      timeout_seconds:
+        description: "Max wait time for Kaggle kernel run (seconds)"
+        required: false
+        type: string
+        default: "600"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: char-kaggle-gpu
+  cancel-in-progress: false
+
+jobs:
+  kaggle-gpu-smoke:
+    name: CHAR-15B · Kaggle GPU T4x2 smoke test
+    if: ${{ inputs.mode == 'smoke_test' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      INPUT_KAGGLE_USERNAME: ${{ inputs.kaggle_username }}
+      INPUT_KERNEL_SLUG: ${{ inputs.kernel_slug }}
+      INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Kaggle CLI (2.2.6+)
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check "kaggle>=2.2.6"
+          kaggle --version
+
+      - name: Verify secret, detect Kaggle username, and check quota
+        id: kaggle_meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${KAGGLE_API_TOKEN:-}" ]; then
+            echo "::error::Missing GitHub Secret KAGGLE_API_TOKEN (Repository Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+          mkdir -p kaggle-out
+
+          python - <<'PY'
+          import csv
+          import io
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          def clean_slug(val: str) -> str:
+              slug = re.sub(r"[^a-z0-9-]+", "-", val.strip().lower()).strip("-")
+              if not slug:
+                  raise SystemExit("::error::Invalid kernel_slug.")
+              return slug
+
+          def detect_username() -> str:
+              override = os.environ.get("INPUT_KAGGLE_USERNAME", "").strip()
+              if override:
+                  return override
+
+              # Try official KaggleApi config/introspection first (never prints token).
+              try:
+                  from kaggle.api.kaggle_api_extended import KaggleApi
+
+                  api = KaggleApi()
+                  api.authenticate()
+                  cfg_user = api.get_config_value("username")
+                  if isinstance(cfg_user, str) and cfg_user.strip():
+                      return cfg_user.strip()
+              except Exception as exc:
+                  print(f"Info: KaggleApi username lookup skipped ({type(exc).__name__}).")
+
+              # Check token cache populated by kaggle-cli 2.2.x.
+              cache = Path.home() / ".kaggle" / "access_token_cache.json"
+              if cache.is_file():
+                  try:
+                      data = json.loads(cache.read_text(encoding="utf-8"))
+                      for key in ("username", "userName"):
+                          val = data.get(key)
+                          if isinstance(val, str) and val.strip():
+                              return val.strip()
+                  except Exception:
+                      pass
+
+              # Fallback: list own kernels via CLI and extract <owner> from ref column.
+              try:
+                  proc = subprocess.run(
+                      ["kaggle", "kernels", "list", "--mine", "--csv"],
+                      capture_output=True,
+                      text=True,
+                      timeout=30,
+                      check=False,
+                  )
+                  if proc.returncode == 0 and proc.stdout.strip():
+                      reader = csv.DictReader(io.StringIO(proc.stdout))
+                      for row in reader:
+                          ref = (row.get("ref") or "").strip()
+                          if "/" in ref:
+                              owner = ref.split("/", 1)[0].strip()
+                              if owner:
+                                  return owner
+                  else:
+                      err_line = (proc.stderr or proc.stdout).strip().splitlines()[:3]
+                      print("Info: kaggle kernels list --mine status:", proc.returncode, " | ".join(err_line))
+              except Exception as exc:
+                  print(f"Info: CLI kernel list fallback failed ({type(exc).__name__}).")
+
+              return ""
+
+          # Check quota first (also validates token auth without leaking it).
+          q_proc = subprocess.run(
+              ["kaggle", "quota"],
+              capture_output=True,
+              text=True,
+              timeout=30,
+              check=False,
+          )
+          quota_text = (q_proc.stdout + "\n" + q_proc.stderr).strip()
+          Path("kaggle-out/quota.txt").write_text(quota_text + "\n", encoding="utf-8")
+          print("Quota exit code:", q_proc.returncode)
+          if q_proc.returncode == 0:
+              print(quota_text)
+          else:
+              print("::warning::kaggle quota failed (exit " + str(q_proc.returncode) + "). Check quota.txt artifact.")
+
+          username = detect_username()
+          if not username:
+              print(
+                  "::error::Could not auto-detect Kaggle username from KAGGLE_API_TOKEN. "
+                  "Re-run workflow with input 'kaggle_username' (your Kaggle handle from "
+                  "https://www.kaggle.com/settings/account -> Profile URL) or add repository "
+                  "variable/secret KAGGLE_USERNAME."
+              )
+              sys.exit(1)
+
+          slug = clean_slug(os.environ.get("INPUT_KERNEL_SLUG", "gca-char-15b-gpu-check"))
+          kernel_id = f"{username}/{slug}"
+          print(f"Resolved private kernel target: {kernel_id}")
+
+          gh_out = Path(os.environ["GITHUB_OUTPUT"])
+          with gh_out.open("a", encoding="utf-8") as f:
+              f.write(f"username={username}\n")
+              f.write(f"slug={slug}\n")
+              f.write(f"kernel_id={kernel_id}\n")
+          PY
+
+      - name: Push private GPU T4x2 kernel and poll until complete
+        shell: bash
+        run: |
+          set -euo pipefail
+          KERNEL_ID="${{ steps.kaggle_meta.outputs.kernel_id }}"
+          SLUG="${{ steps.kaggle_meta.outputs.slug }}"
+          TIMEOUT_SEC="${INPUT_TIMEOUT_SECONDS:-600}"
+
+          mkdir -p /tmp/gca-kaggle-kernel
+          cp tools/character_factory/kaggle/gpu_check.py /tmp/gca-kaggle-kernel/gpu_check.py
+
+          python - <<PY
+          import json
+          from pathlib import Path
+
+          meta = {
+              "id": "${KERNEL_ID}",
+              "title": "${SLUG}",
+              "code_file": "gpu_check.py",
+              "language": "python",
+              "kernel_type": "script",
+              "is_private": True,
+              "enable_gpu": True,
+              "enable_tpu": False,
+              "enable_internet": True,
+              "machine_shape": "NvidiaTeslaT4",
+              "dataset_sources": [],
+              "competition_sources": [],
+              "kernel_sources": [],
+              "model_sources": [],
+          }
+          Path("/tmp/gca-kaggle-kernel/kernel-metadata.json").write_text(
+              json.dumps(meta, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          PY
+
+          echo "Pushing private kernel ${KERNEL_ID} (GPU T4 x2, internet=true, timeout=${TIMEOUT_SEC}s)..."
+          push_out="$(kaggle kernels push -p /tmp/gca-kaggle-kernel -t "${TIMEOUT_SEC}" 2>&1)" || {
+            echo "${push_out}" | tee kaggle-out/push_error.log
+            echo "::error::kaggle kernels push failed. If it mentions phone verification or permissions, verify your phone at https://www.kaggle.com/settings/account and ensure your token has kernels.update / kernels.execute."
+            exit 1
+          }
+          echo "${push_out}" | tee kaggle-out/push.log
+
+          elapsed=0
+          poll_interval=15
+          final_status=""
+          while [ "${elapsed}" -lt "${TIMEOUT_SEC}" ]; do
+            status_out="$(kaggle kernels status "${KERNEL_ID}" 2>&1 || true)"
+            echo "[${elapsed}s] ${status_out}" | tee -a kaggle-out/status.log
+            lower="$(echo "${status_out}" | tr '[:upper:]' '[:lower:]')"
+            if echo "${lower}" | grep -q 'complete'; then
+              final_status="complete"
+              break
+            fi
+            if echo "${lower}" | grep -qE 'error|cancel|failed'; then
+              final_status="failed"
+              break
+            fi
+            sleep "${poll_interval}"
+            elapsed=$((elapsed + poll_interval))
+          done
+
+          echo "Final status: ${final_status:-timeout}"
+          if [ "${final_status}" != "complete" ]; then
+            kaggle kernels output "${KERNEL_ID}" -p kaggle-out || true
+            echo "::error::Kaggle kernel did not complete cleanly (status=${final_status:-timeout}). Inspect artifact logs."
+            exit 1
+          fi
+
+      - name: Download kernel outputs and validate GPU report
+        shell: bash
+        run: |
+          set -euo pipefail
+          KERNEL_ID="${{ steps.kaggle_meta.outputs.kernel_id }}"
+          kaggle kernels output "${KERNEL_ID}" -p kaggle-out
+          ls -la kaggle-out
+
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          report_path = Path("kaggle-out/gpu_check_report.json")
+          if not report_path.is_file():
+              print("::error::gpu_check_report.json missing from kernel outputs.")
+              sys.exit(1)
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          gpus = report.get("gpus", [])
+          if not gpus:
+              print("::error::Report contains no GPU entries.")
+              sys.exit(1)
+
+          summary_lines = [
+              "## CHAR-15B · Kaggle GPU Smoke Test",
+              "",
+              "| GPU # | Name | VRAM (MiB) | Driver |",
+              "| --- | --- | --- | --- |",
+          ]
+          for g in gpus:
+              summary_lines.append(
+                  f"| {g.get('index')} | {g.get('name')} | {g.get('vram_mib')} | {g.get('driver_version')} |"
+              )
+          summary_lines.extend(
+              [
+                  "",
+                  f"- **Internet OK:** `{report.get('internet', {}).get('ok')}`",
+                  f"- **RAM available:** `{report.get('memory_gb', {}).get('MemAvailable')} GB`",
+                  f"- **Disk free (`/kaggle/working`):** `{report.get('disk_working_gb', {}).get('free')} GB`",
+                  f"- **PyTorch CUDA available:** `{report.get('torch', {}).get('cuda_is_available')}`",
+                  f"- **HF_TOKEN in Kaggle kernel:** `{report.get('env_flags', {}).get('has_hf_token')}`",
+              ]
+          )
+          summary = "\n".join(summary_lines) + "\n"
+          print(summary)
+          gh_summary_env = os.environ.get("GITHUB_STEP_SUMMARY")
+          if gh_summary_env:
+              with Path(gh_summary_env).open("a", encoding="utf-8") as f:
+                  f.write(summary)
+          PY
+
+      - name: Upload Kaggle GPU check artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: char-15b-kaggle-gpu-check
+          path: kaggle-out/
+          retention-days: 14

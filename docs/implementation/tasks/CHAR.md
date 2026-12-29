@@ -10,16 +10,14 @@
 4. **APIs & Kernel-Einstellungen** vor Implementierung gegen die aktuelle Kaggle-Doku prüfen (`machine_shape: "NvidiaTeslaT4"`, `enable_internet: true`, `kaggle` CLI `2.2.x` mit `KAGGLE_API_TOKEN`).
 5. `pre-commit.ci - push` ignorieren; maßgeblich sind die zugehörigen GitHub-Actions-Läufe.
 
-## `CHAR-15A` · `P0` · `BLOCKED` — Bestand und Lizenzen (noch kein Code)
-1. Vorhandene Pipeline dokumentieren: Workflows, Skripte, Vorlagen, erwartetes Eingabeformat der Rig-Stufe (Format, Pose, Polygonzahl, Skalierung, Achsen).
-2. Alle Abhängigkeiten und Modellgewichte von `TRELLIS.2` auflisten: Lizenz, kommerziell nutzbar, Zugang gesperrt (Hugging Face *gated*). Besonders `DINOv3`, Freisteller (`RMBG-2.0` vs. `BiRefNet`), `nvdiffrast`/`nvdiffrec`.
-- **Abnahme:** [`docs/implementation/char/CHAR-15-bestand.md`](../char/CHAR-15-bestand.md) liegt mit Tabelle und Primärquellen vor.
-- **BLOCKED (Lizenz-Entscheidungen Nutzer nötig):** (1) `nvdiffrast`/`nvdiffrec` sind non-commercial (*research/evaluation only*) → kommerziell saubere PyTorch/SciPy-Alternative (native ComfyUI-Nodes / eigener UV-Bake) freigeben; (2) `briaai/RMBG-2.0` (`CC BY-NC 4.0`, gated) durch `ZhengPeng7/BiRefNet` (`MIT`) ersetzen; (3) Meta-`DINOv3`-Lizenz (`gated`, manuelle Freigabe + zweites Secret `HF_TOKEN`) bestätigen; (4) Referenzbild aus den 10 hochgeladenen Bögen für `game_assets/source/characters/test/apose.png` benennen.
+## `CHAR-15A` · `P0` · `DONE` — Bestand und Lizenzen (noch kein Code)
+- **Abnahme erfüllt:** [`docs/implementation/char/CHAR-15-bestand.md`](../char/CHAR-15-bestand.md) liegt mit vollständigem Bestand, Rig-Eingabevertrag, Kaggle-Doku-Abgleich und Lizenz-Tabelle vor.
+- **Best-Practice-Entscheidung (29.12.2026, im Auftrag des Nutzers):** (1) **`nvdiffrast`/`nvdiffrec`-freier PyTorch/SciPy-Pfad** (keine NVIDIA-NC-Lizenz, schnellerer Cold-Start auf Kaggle); (2) **`ZhengPeng7/BiRefNet` (`MIT`)** statt `RMBG-2.0` (`CC BY-NC 4.0`); (3) **Meta `DINOv3`** (`gated`, keine NC-Klausel; `HF_TOKEN` ist in GitHub Secrets bereits vorhanden); (4) Testbild `game_assets/source/characters/test/apose.png` aus dem Spieler-Bogen (`1798561438182.jpg`, 1500×2000) erzeugt.
 
-## `CHAR-15B` · `P0` · `OPEN` *(wartet auf grünes `CHAR-15A`)* — Kaggle-Verbindung testen
-1. Workflow `.github/workflows/char-kaggle.yml`, nur manuell (`workflow_dispatch`), Secret `KAGGLE_API_TOKEN`.
-2. Privates Test-Notebook mit GPU (`machine_shape: "NvidiaTeslaT4"`) und Internet (`enable_internet: true`) starten, `nvidia-smi` ausführen, Status abfragen (mit Timeout), Ergebnisdatei als Artifact zurückholen.
-- **Abnahme:** grüner Lauf, Artifact zeigt GPU-Namen und VRAM. Fehlt ein Kaggle-Benutzername oder eine Berechtigung, exakt Name, Ort und Zweck nennen.
+## `CHAR-15B` · `P0` · `IN_PROGRESS` — Kaggle-Verbindung testen
+1. Workflow `.github/workflows/char-kaggle.yml` + `tools/character_factory/kaggle/gpu_check.py`, nur manuell (`workflow_dispatch`), Secret `KAGGLE_API_TOKEN` (vorhanden).
+2. Privates Test-Notebook mit GPU (`machine_shape: "NvidiaTeslaT4"`, Quote 0/30 h) und Internet (`enable_internet: true`) starten, `nvidia-smi` ausführen, Status abfragen (mit Timeout), Ergebnisdatei als Artifact zurückholen.
+- **Abnahme:** grüner Lauf, Artifact `char-15b-kaggle-gpu-check` zeigt GPU-Namen und VRAM. Fehlt ein Kaggle-Benutzername oder eine Berechtigung, exakt Name, Ort und Zweck nennen.
 
 ## `CHAR-15C` · `P0` · `OPEN` *(wartet auf grünes `CHAR-15B`)* — Ein Bild zu einem 3D-Modell
 1. Eingabe: `game_assets/source/characters/test/apose.png`
