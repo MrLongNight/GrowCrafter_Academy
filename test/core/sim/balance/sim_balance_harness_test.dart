@@ -83,12 +83,12 @@ void main() {
     expect(first, contains('| perfect | 5 |'));
     expect(first, contains('Death rate'));
     expect(first, contains('Alive unfinished'));
-    expect(first, contains('\n| Strategy |'));
-    expect(first, isNot(contains(r'\n| Strategy |')));
-    final divider = first.split('\n').singleWhere(
+    expect(first, contains('\\n| Strategy |'));
+    expect(first, isNot(contains(r'\\n| Strategy |')));
+    final divider = first.split('\\n').singleWhere(
       (line) => line.startsWith('|---|'),
     );
-    expect(divider.split('|'), hasLength(9));
+    expect(divider.split('|'), hasLength(10));
   });
 
   test('runs all six strategies against the same seed catalogue', () {
