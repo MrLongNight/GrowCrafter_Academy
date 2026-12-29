@@ -739,5 +739,82 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertEqual(index["layout_file"], f"{scene}_layout.json")
 
 
+    def test_s01_layout_import_keeps_runtime_calibration_and_merges_new_slots(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "transfer"
+            source.mkdir()
+            root = base / "game_assets"
+            scene = "S01_growshop"
+            scene_dir = root / "scenes" / scene
+            scene_dir.mkdir(parents=True)
+            scale = {
+                "virtual_pixels_per_game_meter": 120,
+                "game_meters_per_virtual_pixel": 0.0083333333,
+            }
+            existing_layout = {
+                "scene_id": scene,
+                "schema_version": "2.0",
+                "global_scale": scale,
+                "atlas_columns": {"shelf_atlas": 3},
+                "canvas": {"width": 1920, "height": 1080},
+                "full_layers": {
+                    "base": ["cleanplate"],
+                    "fx_presets": {"presets": {"tent_open_glow": {"opacity": 0.45}}},
+                },
+                "moving_tracks": [{"track_id": "street_vehicles", "scale": 0.62}],
+                "slots": [
+                    {"slot_id": "existing_slot", "x": 1},
+                    {"slot_id": "retained_slot", "x": 2},
+                ],
+                "clips": {},
+            }
+            (scene_dir / f"{scene}_layout.json").write_text(
+                json.dumps(existing_layout), encoding="utf-8"
+            )
+            manifest = {
+                "scene_id": scene,
+                "global_scale": scale,
+                "assets": [{
+                    "id": "cleanplate",
+                    "repo_target_path": f"game_assets/scenes/{scene}/l1_base/cleanplate__full__raw_NEW.png",
+                    "layer": "l1_base", "mode": "full", "size_class": "raw",
+                    "columns": 1, "rows": 1, "frame_count": 1,
+                    "background": "opaque", "blend_mode": "normal", "anchor": "top_left",
+                }],
+            }
+            incoming_layout = {
+                "scene_id": scene,
+                "canvas": {"width": 1920, "height": 1080},
+                "full_layers": {
+                    "base": ["cleanplate"],
+                    "fx_presets": {"presets": {"tent_open_glow": {"opacity": 0.8}}},
+                },
+                "moving_tracks": [{"track_id": "street_vehicles", "scale": 0.78}],
+                "slots": [
+                    {"slot_id": "existing_slot", "x": 3},
+                    {"slot_id": "new_slot", "x": 4},
+                ],
+                "clips": {},
+            }
+            (source / f"{scene}_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            (source / f"{scene}_summary.md").write_text("# Growshop", encoding="utf-8")
+            (source / f"{scene}_layout.json").write_text(json.dumps(incoming_layout), encoding="utf-8")
+
+            result = import_scene_documents(source, root, scene_id=scene)
+
+            active = json.loads((scene_dir / f"{scene}_layout.json").read_text(encoding="utf-8"))
+            self.assertEqual(active["schema_version"], "2.0")
+            self.assertEqual(active["global_scale"], scale)
+            self.assertEqual(active["atlas_columns"], {"shelf_atlas": 3})
+            self.assertEqual(active["moving_tracks"][0]["scale"], 0.62)
+            self.assertEqual(active["full_layers"]["fx_presets"]["presets"]["tent_open_glow"]["opacity"], 0.45)
+            self.assertEqual(
+                {slot["slot_id"]: slot["x"] for slot in active["slots"]},
+                {"existing_slot": 3, "retained_slot": 2, "new_slot": 4},
+            )
+            self.assertTrue(result["scenes"][0]["layout_adjustments"])
+
+
 if __name__ == "__main__":
     unittest.main()
