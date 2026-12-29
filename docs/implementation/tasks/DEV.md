@@ -1,41 +1,53 @@
-# Lane `DEV` — CI, Build & Release
+# Lane `DEV` — CI, Build, Release & `LAB-01`
 
-> Im Chat nur kurz; Details hier.
+> Im Chat nur kurz; Details hier. Max. 5 `OPEN`-Tasks. Kein lokales Flutter nötig (CI prüft).
 
 ## `DEV-07` · `P0` · `OPEN` — Commit-Tags aller Commits eines Push auswerten
-- **Scope:** `.github/workflows/dev-build-pipeline.yml`, `tool/ci/parse_scope.py` + Tests, D-Eintrag.
-- **Aufgabe:** Messages aus `BASE_SHA..HEAD` sammeln statt `git log -1`; gleiche Tag-Keys vereinigen statt überschreiben. Unbekannte IDs nur warnen, nicht die ganze Pipeline abbrechen. `s10_entsorgung` in Capture-Test und `KNOWN_SCREENS` ergänzen.
-- **Abnahme:** Unit-Test mit 3 Commits; ein realer Multi-Commit-Push erzeugt das Artifact.
+- **Ziel:** CI-Tags aus allen Commits eines Push (`BASE_SHA..HEAD`) vereinigen statt nur `git log -1`.
+- **Scope:** `.github/workflows/dev-build-pipeline.yml`, `tool/ci/parse_scope.py` + Tests.
+- **Abhängigkeiten:** keine.
+- **Schritte:** Messages aus `BASE_SHA..HEAD` sammeln, gleiche Tag-Keys vereinigen, unbekannte IDs nur warnen, `s10_entsorgung` in Capture-Test und `KNOWN_SCREENS` ergänzen.
+- **Abnahme:** Unit-Test mit 3 Commits grün; ein realer Multi-Commit-Push erzeugt das Artifact.
 
-## `DEV-08` · `P0` · `OPEN` — Doku-Widersprüche auflösen
-- **Scope:** `agents.md`, `docs/architecture/DECISIONS.md`, `docs/product/ANFORDERUNGEN.md`, `docs/legal/COMPLIANCE.md` (nur Abgleich).
-- **Aufgabe:** P-1 bis P-8 aus dem Plan als D-Einträge; D-009/D-068 als ersetzt markieren; `agents.md` §2 (Task-Quelle = Lane-Datei), §3, §4, §9 und G7 angleichen. Widersprüche mit COMPLIANCE dem Nutzer im Chat melden.
+## `DEV-10` · `P0` · `OPEN` — `flutter_scene` aus dem Hauptspiel entfernen (isoliert nach `LAB-01`)
+- **Ziel:** Hauptspiel bleibt leicht und ohne `flutter_scene`-Risiko; 3D-Test läuft separat in `LAB-01`.
+- **Scope:** `pubspec.yaml`, `pubspec.lock`, `android/app/src/main/AndroidManifest.xml` (falls `EnableFlutterGPU` vorhanden).
+- **Abhängigkeiten:** keine (kann parallel zu `LAB-01` laufen).
+- **Schritte:** `flutter_scene` aus `pubspec.yaml` entfernen, etwaigen Pilot-Code prüfen, Lockfile anpassen (falls CI-fähig, sonst im Workflow dokumentieren).
+- **Abnahme:** CI-QA und APK-Build grün; APK-Größe vorher/nachher notiert.
 
-## `DEV-10` · `P0` · `OPEN` — `flutter_scene` aus v1.0 entfernen (ersetzt `DEV-05/06`)
-- **Scope:** `pubspec.yaml`, `pubspec.lock`, `AndroidManifest.xml` (`EnableFlutterGPU`), Pilot-Code falls vorhanden.
-- **Abnahme:** QA und APK-Build grün; APK-Größe vorher/nachher notiert.
+## `DEV-08` · `P0` · `OPEN` — Doku-Widersprüche auf `D-073..D-075` angleichen
+- **Ziel:** `agents.md` und `ANFORDERUNGEN.md` entsprechen dem neuen Stufenplan (nichts gestrichen) und der `COORDINATION.md`-Regel.
+- **Scope:** `agents.md`, `docs/product/ANFORDERUNGEN.md`, `docs/legal/COMPLIANCE.md` (nur Abgleich).
+- **Abhängigkeiten:** keine.
+- **Schritte:** Task-Quelle = Lane-Dateien (`tasks/<LANE>.md`), `COORDINATION.md` als Gedächtnis, `D-073..D-075` referenzieren; Widersprüche mit `COMPLIANCE.md` nicht still überschreiben.
+- **Abnahme:** `dart run tool/check.dart` grün; keine Widersprüche zu `D-073..D-075`.
+
+## `LAB-01` · `P1` · `OPEN` — Separate Labor-App `tools/scene_lab/` für `flutter_scene`
+- **Ziel:** `flutter_scene` + 3D-Pflanzenmodelle + geriggter Charakter isoliert vom Hauptspiel testen.
+- **Scope:** `tools/scene_lab/**`, neuer manueller Workflow `.github/workflows/scene-lab.yml`.
+- **Abhängigkeiten:** keine (Hauptspiel bleibt ohne `flutter_scene`, `ASSETS-07` wartet auf Ergebnis).
+- **Schritte:** Eigenes Flutter-Projekt `tools/scene_lab/` anlegen; beide Pflanzenmodelle, Comic-Look, stufenloses Wachstum, Mangelfarbe je Blattebene, 3 Pflanzen gleichzeitig, FPS, Speicher, APK-Größe und geriggten Charakter testen; Vergleichs-Screenshots/Messwerte ausgeben.
+- **Abnahme:** Eigener CI-Build baut `scene_lab`-APK; Messbericht (FPS, Speicher, APK-Größe) + Screenshots liegen als Artifact vor.
+
+## `DEV-09` · `P1` · `OPEN` — Release-Signing und `.aab`
+- **Ziel:** Signiertes Release-Bundle für internen Play-Test-Track.
+- **Scope:** `android/app/build.gradle.kts`, neuer Release-Workflow.
+- **Abhängigkeiten:** `DEV-07`.
+- **Schritte:** Upload-Key ausschließlich aus CI-Secrets, kein Debug-Signing im Release, R8, automatischer `versionCode`, 16-KB-Page-Size prüfen.
+- **Abnahme:** Signiertes `.aab` als Artifact; lokal/CI keine Secrets im Repo.
 
 ## `DEV-03` · `P1` · `IN_PROGRESS` — Screenshot `s04_grow_room_open`
-- Umgesetzt (`03c99bcc`): Capture öffnet über `tent-open`, Starter-Equipment mit kanonischen Produkt-IDs.
+- **Stand:** Umgesetzt (`03c99bcc`), Capture öffnet über `tent-open`.
 - **Offen:** Lauf mit `[ci:screenshots=s04_grow_room_open]` prüfen, dann `READY_FOR_QM`.
 
 ## `DEV-04` · `P2` · `IN_PROGRESS` — E2E-Report-Helfer
-- Code und Unit-Tests vorhanden. **Offen:** grüner Lauf von `dev-e2e-android.yml`.
+- **Stand:** Code und Unit-Tests vorhanden.
+- **Offen:** Grüner Lauf von `dev-e2e-android.yml`.
 
-## `DEV-09` · `P1` · `OPEN` — Release-Signing und `.aab`
-- **Scope:** `android/app/build.gradle.kts`, neuer Release-Workflow.
-- **Aufgabe:** Upload-Key aus CI-Secrets (nie ins Repo), kein Debug-Signing im Release, R8, `versionCode` automatisch, 16-KB-Page-Size prüfen.
-- **Abnahme:** signiertes `.aab` als Artifact, im internen Test-Track installierbar.
-
-## `DEV-11` · `P1` · `OPEN` — App-Größe, Performance, Stabilität
-- Größenreport je Asset-Ordner; nur freigegebene Runtime-Assets bündeln (z. B. `S10`-Quellen, C01-Importpaket prüfen). Play Asset Delivery nur, wenn das Limit es verlangt. Test auf schwachem Gerät: Start, Speicher, Pause/Resume, 30 Tage Offline-Catch-up.
-
-## `DEV-12` · `P1` · `OPEN` — Store- und Rechtspaket
-- **Scope:** `docs/release/**`.
-- IARC-Fragebogen-Entwurf, Data-Safety (ohne Ads/IAP/SDKs), Datenschutzerklärung, Impressum-Vorlage, Store-Texte DE/EN, Grafikliste. Aktuelle Play-Richtlinien zu Cannabis/Drogen mit Quelle und Datum prüfen.
-
-## `DEV-13` · `P2` · `OPEN` — Golden-Diff als Blocker
-- Nach `DEV-07` und abgenommenen Baselines `fail_on_diff: true`.
-
-## `DEV-14` · `P2` · `OPEN` — Workflow-Hygiene
-- `temp-sync-scene-docs.yml`, `*.trigger` und überholte Import-/CHAR-/TTS-Workflows prüfen und entfernen; `SEC-06` (`Pillow` > 13.0.0, Verfügbarkeit prüfen).
+<!-- Backlog (erst nach Abschluss einer OPEN-Task aktivieren):
+- DEV-11 (P1): App-Größe, Performance, Stabilität (nach LAB-01/DEV-10)
+- DEV-12 (P1): Store- & Rechtspaket docs/release/** (M-E)
+- DEV-13 (P2): Golden-Diff als Blocker (fail_on_diff: true)
+- DEV-14 (P2): Workflow-Hygiene & SEC-06
+-->
