@@ -33,11 +33,6 @@
 ## `WORLD-10` · `P2` · `OPEN` — Hotspot-/Viewport-Durchgang aller 1.0-Szenen
 - Hotspots ≥ 48 dp, keine Sackgassen, `[ci:viewport=all]`.
 
-## `WORLD-05` · `P0` · `READY_FOR_QM` — S01 Verkehrsmaßstab (`5a83cf68`)
-## `CHAR-04` · `P1` · `READY_FOR_QM` — Comic-Stil gegen Goldens
-## `CHAR-05` · `P2` · `READY_FOR_QM` — Ankunftsgeste `idle_talking`
-## `CHAR-07` · `P2` · `READY_FOR_QM` — Pflanzenmodell-Auswertung (`52014175442`/`52014387815`)
-
 ## `CHAR-12` · `P0` · `BLOCKED` — 2D-Figuren aus NPC-Bogen (ohne fremdes Markenlogo)
 - Wartet auf Nutzer-`JA` (Optik).
 
