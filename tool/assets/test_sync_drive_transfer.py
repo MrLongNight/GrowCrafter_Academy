@@ -412,6 +412,8 @@ class DriveImportTests(unittest.TestCase):
                 'S04_schlafzimmer_manifest.json</a>'
                 '<a href="/document/d/native-summary-id-1234567890123456789012345678901234567890/edit">'
                 'S04_schlafzimmer_summary.md</a>'
+                '<a href="/document/d/native-layout-id-1234567890123456789012345678901234567890/edit">'
+                'S04_schlafzimmer_growzelt_layout.json</a>'
             )
             listing_html = folder_html.split("</a>", 1)[1]
             listing_html = listing_html.replace(
@@ -425,6 +427,10 @@ class DriveImportTests(unittest.TestCase):
                     raise_for_status=Mock(),
                 ),
                 SimpleNamespace(content=b"# S04 summary", raise_for_status=Mock()),
+                SimpleNamespace(
+                    content=b'{"scene_id":"S04_schlafzimmer_growzelt","canvas":{"width":1920,"height":1080}}',
+                    raise_for_status=Mock(),
+                ),
             ]
             session = SimpleNamespace(get=Mock(side_effect=responses))
 
@@ -447,7 +453,8 @@ class DriveImportTests(unittest.TestCase):
             self.assertTrue((scene_dir / "S04_schlafzimmer_summary.md").is_file())
             self.assertTrue((scene_dir / f"{scene_id}_manifest.json").is_file())
             self.assertTrue((scene_dir / f"{scene_id}_summary.md").is_file())
-            self.assertGreaterEqual(count, 5)
+            self.assertTrue((scene_dir / f"{scene_id}_layout.json").is_file())
+            self.assertGreaterEqual(count, 6)
             self.assertIn("/export?format=txt", session.get.call_args_list[2].args[0])
             self.assertIn("/export?format=txt", session.get.call_args_list[3].args[0])
 
