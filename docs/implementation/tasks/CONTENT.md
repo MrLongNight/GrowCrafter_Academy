@@ -6,6 +6,7 @@
 ## `AUDIO-04` · `P0` · `IN_PROGRESS` — P0-Liste auf Kern-Loop fokussieren
 - `docs/assets/AUDIO_NEEDS_MATRIX.md` (6-Spalten-Vertrag): ca. 25 Kern-Loop-Cues auf P0 behalten, Rest auf P1/Stufe 5.
   - Abgleich 29.12.2026: 139 Cue-Zeilen gesamt; 25 P0-MVP, 108 P1-Polish, 6 P2-Nice. Sechs-Spalten-Vertrag und Summen in der Matrix geprüft; Status bleibt `IN_PROGRESS` bis CI-/QM-Gate.
+  - Folgeprüfung 29.12.2026, 13:38 CET: Matrix weiterhin 139 Cue-Zeilen; Prioritäten 25/108/6 bestätigt. Für den letzten dokumentierten Prüf-Commit `124651c626977963c3173d7c3037ec3ee782f087` keine Push-Workflow-Runs; einziger Status `pre-commit.ci - push: error` wird gemäß Lane-Regel ignoriert. Kein vollständiger grüner CI-Lauf nachgewiesen; daher weiterhin `IN_PROGRESS`.
 
 ## `CONTENT-02` · `P0` · `BLOCKED` — T1 komplett (DE + EN + Fragenpools)
 - **GESTOPPT (Nutzer-Hinweis):** Keine Kurstexte oder Fragenpools selbst schreiben! Wartet auf die **DeepSearch-/Notebook-Unterlagen** des Nutzers. (`CONTENT_MATRIX.md` + `T1_E01`-Quellencheck `d0e2d799` bleiben erhalten.)
