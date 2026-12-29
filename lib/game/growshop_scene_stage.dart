@@ -1,8 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart' show visibleForTesting;
-
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/scene_layout_config.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
@@ -17,10 +15,6 @@ enum GrowshopCustomerMode { browse, idle }
 
 /// Shopkeeper presentation states selected by the interaction layer.
 enum GrowshopShopkeeperMode { idle, talk, wave, clipboard, explain, react }
-
-/// Returns 0.0 now that processor v2.12.0 anchors sprites to bottom_center.
-@visibleForTesting
-double s01SpriteBottomPadFraction(String assetFile) => 0.0;
 
 /// Runtime composition for S01, driven by approved manifest files.
 class GrowshopSceneStage extends StatefulWidget {
@@ -798,7 +792,6 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       'center' => const Offset(-0.5, -0.5),
       _ => const Offset(-0.5, -1),
     };
-    final bottomPadFraction = s01SpriteBottomPadFraction(entry.file);
     final image = Image.asset(
       entry.file,
       key: key,
@@ -809,12 +802,6 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       gaplessPlayback: true,
       errorBuilder: (_, _, _) => const SizedBox.shrink(),
     );
-    final bottomPaddedImage = bottomPadFraction > 0
-        ? Transform.translate(
-            offset: Offset(0, bottomPadFraction * height),
-            child: image,
-          )
-        : image;
     return Positioned(
       left: left,
       top: top,
@@ -825,7 +812,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
           height: height,
           child: Align(
             alignment: Alignment.bottomCenter,
-            child: ExcludeSemantics(child: bottomPaddedImage),
+            child: ExcludeSemantics(child: image),
           ),
         ),
       ),
@@ -928,7 +915,6 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
           (entry.displayHeightPx ??
               (track.trackId == 'street_vehicles' ? 210.0 : 280.0)) *
           trackScale;
-      final bottomPadOffset = _vehicleBottomPadFraction(entry.file) * boxHeight;
       result.add(
         Positioned(
           left: left,
@@ -941,16 +927,13 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
               child: Align(
                 alignment: Alignment.bottomCenter,
                 child: ExcludeSemantics(
-                  child: Transform.translate(
-                    offset: Offset(0, bottomPadOffset),
-                    child: Image.asset(
-                      entry.file,
-                      key: Key('s01-l0-track-' + track.trackId),
-                      fit: BoxFit.contain,
-                      alignment: Alignment.bottomCenter,
-                      gaplessPlayback: true,
-                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                    ),
+                  child: Image.asset(
+                    entry.file,
+                    key: Key('s01-l0-track-' + track.trackId),
+                    fit: BoxFit.contain,
+                    alignment: Alignment.bottomCenter,
+                    gaplessPlayback: true,
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
                   ),
                 ),
               ),
@@ -961,9 +944,6 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     }
     return result;
   }
-
-  /// Returns 0.0 now that processor v2.12.0 anchors tracks to bottom_center.
-  static double _vehicleBottomPadFraction(String file) => 0.0;
 
   Widget? _sceneSkyLayer(String fallbackFile) {
     if (_usesDataDrivenLayout) {
@@ -1544,13 +1524,6 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       gaplessPlayback: true,
       errorBuilder: (_, _, _) => const SizedBox.shrink(),
     );
-    final bottomPadFraction = s01SpriteBottomPadFraction(entry.file);
-    final bottomPaddedImage = bottomPadFraction > 0
-        ? Transform.translate(
-            offset: Offset(0, bottomPadFraction * height),
-            child: image,
-          )
-        : image;
     return Positioned(
       left: left,
       top: top,
@@ -1563,8 +1536,8 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
             alignment: Alignment.bottomCenter,
             child: ExcludeSemantics(
               child: opacity >= 1
-                  ? bottomPaddedImage
-                  : Opacity(opacity: opacity, child: bottomPaddedImage),
+                  ? image
+                  : Opacity(opacity: opacity, child: image),
             ),
           ),
         ),

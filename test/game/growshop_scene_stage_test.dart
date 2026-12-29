@@ -31,23 +31,6 @@ void main() {
     expect(pedestrians.scale, lessThanOrEqualTo(1.0));
   });
 
-  test(
-    'S01 sprite bottom padding is zero after v2.12.0 bottom_center anchoring',
-    () {
-      expect(s01SpriteBottomPadFraction('cat_sleep_trans_f01.webp'), 0.0);
-      expect(s01SpriteBottomPadFraction('shelf_set_a_01_trans.webp'), 0.0);
-      expect(
-        s01SpriteBottomPadFraction('shopkeeper_upper_idle_trans_f01.webp'),
-        0.0,
-      );
-      expect(
-        s01SpriteBottomPadFraction('door_security_trans_g02_f01.webp'),
-        0.0,
-      );
-      expect(s01SpriteBottomPadFraction('tent_demo_01_trans.webp'), 0.0);
-    },
-  );
-
   test('S01 runtime registry entries are approved when present', () {
     final entries = registry.entriesForScene('S01_growshop');
     if (entries.isNotEmpty) {
