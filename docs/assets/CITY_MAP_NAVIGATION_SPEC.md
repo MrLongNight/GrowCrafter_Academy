@@ -162,16 +162,15 @@ Die `source/`-Originale bleiben unverändert als nachvollziehbare Importquelle e
 
 ### Erweiterung der bestehenden Asset-Actions
 
-Der Stadtimport wird in die bestehende manuelle GitHub Action **`ASSETS · Process One Scene`** integriert. Die Action besitzt bereits getrennte Importzweige für Szenen und Character-Pakete; die Eingabe `asset_source` erhält zusätzlich `city_map`. Damit bleibt die Bedienung zentral, während der Stadtimport als isolierter Job mit eigenem Validator und Zielpfad läuft.
+Der Stadtimport wird in die bestehende manuelle GitHub Action **`ASSETS · Process One Scene`** integriert. Die Action bietet getrennte Auswahlwerte für Szenen, unterstützte Asset-Pakete und `city_map`. Character Sheets und Charakter-Sprites sind ausdrücklich keine Importoption dieser Action. Damit bleibt die Bedienung zentral, während der Stadtimport als isolierter Job mit eigenem Validator und Zielpfad läuft.
 
-- `scene`: unveränderter Szenenimport über Scene Registry, Szenenmanifest und bestehende Transfer-/Processing-Pipeline.
-- `characters`: unveränderter Character-Import über Character-Manifest, Frame-Slicing, Magenta-Keying und transparentes WebP.
+- `scene`: Szenenimport über Scene Registry, Manifest, Summary und – bei S01 verbindlich – Layout-JSON sowie die bestehende Bildverarbeitung.
 - `city_map`: separates World-Paket aus dem dedizierten Drive-Ordner `1I9XhoTxVGTqNCPG_-XgGsBpBolG0VXOH`; keine Scene-ID, keine Änderung an Scene Registry oder Save-Daten.
 - Gemeinsame Action-Abnahme: eigener Unit-Test, Dry-Run-Option, Importbericht als Workflow-Artefakt und begrenzter Commit ausschließlich unter `game_assets/scenes/city_map/`.
 
 Der World-Importer ordnet die 15 Asset-Keys über eindeutige Quellnamen zu, prüft Bilddekodierung, 16:9-Master, Sprite-Grid-Divisibilität sowie die Master-Abmessungen der vollflächigen Occlusion-/FX-Ebenen. Er berechnet SHA-256 für Quelle und Runtime-Ausgabe. Master/Quadranten werden als WebP ausgegeben; Magenta wird bei den drei Sprite-Sheets und der Occlusion-Maske transparent gesetzt; die Occlusion und alle Sprite-Sheets werden lossless WebP, die schwarzen FX-Hintergründe bleiben für `BlendMode.screen` erhalten.
 
-Die bestehende Character-Verarbeitung bleibt in ihrem eigenen Branch der gemeinsamen Action und wird nicht auf World-Dateien umgebogen. Die Character-Freigabe-Action bleibt ausschließlich für Charaktere zuständig. World-Import setzt nur `imported` und `technically_validated`; visuelle Prüfung und Runtime-Freigabe bleiben ein separater manueller Gate.
+Character Sheets und Charakter-Sprites bleiben außerhalb dieser gemeinsamen Import-Action. Die Character-Freigabe-Action bleibt ausschließlich für Charaktere zuständig. World-Import setzt nur `imported` und `technically_validated`; visuelle Prüfung und Runtime-Freigabe bleiben ein separater manueller Gate.
 
 ### Bildverarbeitung / LOD-Regeln
 
