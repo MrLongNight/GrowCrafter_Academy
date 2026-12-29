@@ -3,7 +3,7 @@
 > Vereint `CONTENT` + `AUDIO`. **Scope:** `lib/data/content/**`, `game_assets/runtime/content/**`, `docs/content_review/**`, `docs/audio/**`, `docs/assets/AUDIO_NEEDS_MATRIX.md`, `game_assets/audio/**`, `game_assets/runtime/audio/**`, `lib/core/audio/**`.
 > KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer.
 
-## `CONTENT-01` · `P0` · `OPEN` — Inhaltsplan & Struktur
+## `CONTENT-01` · `P0` · `IN_PROGRESS` — Inhaltsplan & Struktur
 - Matrix aller Units/Prüfungen für T1, T8, T9 (DE/EN, Fragen, Quellen) aus `game_assets/runtime/data/skill_tree.json`.
 
 ## `CONTENT-02` · `P0` · `OPEN` — T1 komplett (DE + EN + Fragenpools)
