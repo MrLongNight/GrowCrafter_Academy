@@ -125,6 +125,10 @@ Aus `unit_quiz_rules_by_tier`:
 | `T9_X06` | T9_S3 / T3 | Langzeit-Konservierung: Schutzgas (MAP / N2) und Tieftemperatur | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T9_X07` | T9_S3 / T3 | Zerstörungsfreie Endpunkt-Kontrolle und Standardisierung | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 
+## Quellhinweis
+
+- `T8_S02` enthält im Skill-Tree-Titel die Zeichenfolge `Autoflower1` (Blob `7ddbf84d7e237f9775993b95e46fe3e6fda6be39`). Die Matrix übernimmt den Quelltext absichtlich unverändert; dies ist als Datenanomalie zu behandeln und nicht redaktionell in der Matrix zu „korrigieren“. Eine Bereinigung gehört in eine separat geprüfte Änderung am Skill-Tree.
+
 ## Quellen- und Review-Vertrag
 
 - Mindestens **3 unabhängige, überprüfbare Quellen je Kursteil** gemäß `docs/content_review/README.md` und D-054.
