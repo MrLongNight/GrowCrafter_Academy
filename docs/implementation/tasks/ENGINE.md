@@ -14,7 +14,7 @@
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Nie auf fehlende CI-Runs bei `.md`-Commits warten.)*
 
 ## `GAME-12` · `P0` · `IN_PROGRESS` — Stufenlose Timelapse- & 3D-Pflanzen-Visual-Brücke (`PlantVisualParams`)
-BLOCKED: Für aktuellen Main-SHA 2d71a8ef0809c31f7d38311641b464a1c8d03585 existiert kein Push-Workflow-Run; Combined Status enthält nur den laut ENGINE.md zu ignorierenden pre-commit.ci-Fehler, daher fehlt der grüne DEV-Build-Nachweis.
+BLOCKED: Für aktuellen Main-SHA 172a4069618b0a349d545c5bde586b626bba357a existiert kein Push-Workflow-Run; Combined Status enthält ausschließlich den laut ENGINE.md zu ignorierenden pre-commit.ci-Fehler, daher fehlt der grüne DEV-Build-Nachweis.
 - Implementiert in `5c1c727` (`lib/core/sim/plant/plant_visual_params.dart` + Test, `dart format` sauber, inkl. `lerp()`, `timeAccelerationFactor` & `extraSymptoms`). CI-Lauf `52559224487` steht noch aus. **Review-Hinweis:** `strainTintRgb` im Konstruktor mit `List.unmodifiable` schützen.
 
 ## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene`-Android-GPU-Abnahme
