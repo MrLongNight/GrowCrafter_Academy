@@ -7,6 +7,8 @@
 - Basis: `AUDIO-04` erledigt (`docs/assets/AUDIO_NEEDS_MATRIX.md`: **25 P0-MVP, 114 P1-Polish, 0 P2-Nice**, 25 CC0-Imports aus `52182589257`). Nur die fehlenden der 25 P0-Cues schließen/zuordnen.
 - Abgleich 29.12.2026: Von 25 P0-Cues sind 11 als QA vorhanden, 6 als CC0-Rohkandidat dokumentiert und 8 weiterhin `fehlt` (S01 ambience.day, traffic.passby, pedestrian.foley, fan.loop; S02 ambience.cleanroom, fan.loop; S04 ambience.tent, tent.fan.loop). Die vorhandenen importierten Kandidaten liefern für diese acht Bedarfe keinen belegten, passenden Asset-Match; keine falsche Zuordnung oder QA-Freigabe vorgenommen. AUDIO-02 bleibt IN_PROGRESS bis die acht Cues passend beschafft/produziert und zugeordnet sind.
 
+- Quellenfund 29.12.2026: Freesound-Eintrag „Empty army stock store atmosphere with traffic, fan rotating, air conditioning blowing and counter noise“ von felix.blume (14.11.2023), 5:17.072, WAV 48 kHz/24-bit/Stereo, ausdrücklich CC0. Inhaltlich möglicher Hör-/Importkandidat für `s01.ambience.day` (Shop-Innenraum, Verkehr außen, Ventilator/AC); wegen zusammengesetzter Perspektive kein belegter Ersatz für die separaten `s01.traffic.passby`-/`s01.fan.loop`-Cues. Download erfordert Freesound-Login; deshalb nicht importiert, nicht in der Matrix als Bestand gezählt und keine QA-Freigabe. Quelle: https://freesound.org/people/felix.blume/sounds/710654/ .
+
 ## `AUDIO-05` · `P1` · `OPEN` — Runtime-Integration (OGG)
 - Freigegebene Cues als OGG einbinden inkl. Lautstärke/Mute, Audio-Fokus, Pause/Resume & fehlende-Datei-Test.
 
