@@ -110,10 +110,14 @@ poster_02__trans__s_NEW.png           # ALLEIN -> sofort sichtbar: noch nicht ve
 6. `tool/assets/sync_ok_to_runtime.py` übernimmt ausschließlich freigegebene `*_OK`-Dateien in den Flutter-Ordner `game_assets/runtime/` und aktualisiert `game_assets/runtime/manifest.json`.
 
 
-## 6. Separater Charakter-Import
+## 6. Szenenlayout-Import
 
-Der manuelle Workflow `.github/workflows/assets-process-one-scene.yml` bietet die Auswahl `asset_source`:
-- `scene`: lädt ausschließlich die ausgewählte Szene aus dem bisherigen Szenen-Drive-Ordner und führt den bestehenden Szenenprozess aus.
-- `characters`: lädt ausschließlich den separaten Drive-Ordner `Assets_Character` (Ordner-ID `1iUgH2i9TgAEozKHTK5uWMHa5-fWDTb7E`). Die zehn kanonischen Ordner `C01_character-male` bis `C05_character-male` und `C01_character-female` bis `C05_character-female` werden einzeln aus dem Charakter-Drive-Ordner `1iUgH2i9TgAEozKHTK5uWMHa5-fWDTb7E` geladen. Das Charaktermanifest ordnet die Sheets zu; die gemeinsame Bildpipeline teilt die Rasterzellen, entfernt den Magenta-Hintergrund mit Two-Pass-Keying und exportiert transparente WebP-Frames nach `game_assets/sprites/characters/<character-folder>/`. Die Original-Sheets bleiben als `*_NEW` erhalten. Kontaktbogen und Keying-Diagnosen werden als Workflow-Artefakt bereitgestellt. Der Lauf schlägt fehl, wenn Zuordnung, Frame-Anzahl, Transparenz, WebP-Ausgabe oder QA nicht stimmen.
-- Die Nutzerfreigabe wird als JSON-Anforderung unter `game_assets/approval_requests/characters/<character-id>.json` dokumentiert. Der Workflow `.github/workflows/assets-approve-character.yml` benennt alle QA-Frames des ausgewählten Charakters in `_OK` um, schreibt `assets_meta.json`, synchronisiert sie nach `game_assets/runtime/sprites/characters/<character-id>/` und aktualisiert das Runtime-Manifest. Die Freigabe wird nur als abgeschlossen gewertet, wenn die Action erfolgreich ist und alle erwarteten Einträge im Runtime-Manifest `status: approved` sowie `approval: approved` besitzen.
-- Ein Charakter-Dry-Run lädt und validiert die Charakterquelle, schreibt aber keine Dateien ins Asset-Verzeichnis und committet nichts. Unterschiedliche vorhandene Dateien werden nicht überschrieben; identische Dateien bleiben unverändert.
+Szenenordner können neben `<scene_id>_manifest.json` und `<scene_id>_summary.md` auch eine Laufzeit-Konfiguration `<scene_id>_layout.json` enthalten.
+
+- Der Einzelszenen-Workflow importiert die Layout-Datei in `game_assets/scenes/<scene_id>/<scene_id>_layout.json`.
+- Jede importierte Layout-Version wird zusammen mit Manifest und Integration Guide im jeweiligen `_batches/<batch>/`-Archiv gesichert.
+- Die Szenenaktion prüft vor der Bildverarbeitung die Referenzen aus `full_layers`, `clips`, `moving_tracks`, `slots`, `state_chain` und `fx_coupling` gegen das Szenenmanifest.
+- Unbekannte Asset- oder Clip-IDs, ungültige Atlas-Zellen, falsche Szenen-IDs und widersprüchliche globale Maßstäbe stoppen den Import vor der Bildverarbeitung.
+- Layout-Dateien sind Laufzeitdaten und werden nicht als Bildquellen an die Bildverarbeitung übergeben.
+
+Der manuelle Workflow bietet keinen Import für Character Sheets oder Charakter-Sprites.
