@@ -11,6 +11,8 @@
 
 - Quellenfund 29.12.2026: Freesound-Eintrag „Empty army stock store atmosphere with traffic, fan rotating, air conditioning blowing and counter noise“ von felix.blume (14.11.2023), 5:17.072, WAV 48 kHz/24-bit/Stereo, ausdrücklich CC0. Inhaltlich möglicher Hör-/Importkandidat für `s01.ambience.day` (Shop-Innenraum, Verkehr außen, Ventilator/AC); wegen zusammengesetzter Perspektive kein belegter Ersatz für die separaten `s01.traffic.passby`-/`s01.fan.loop`-Cues. Download erfordert Freesound-Login; deshalb nicht importiert, nicht in der Matrix als Bestand gezählt und keine QA-Freigabe. Quelle: https://freesound.org/people/felix.blume/sounds/710654/ .
 
+- Recherche 29.12.2026 für `s04.ambience.tent`: Freesound „RoomTone05“ von richwise, 9:58, WAV 48 kHz/32-bit/Stereo, ausdrücklich CC0. Die Beschreibung verortet die Aufnahme in einem großen klimatisierten Engineering-/Serverraum mit wechselnden Lüfterdrehzahlen, Brummen und Surren; trotz langer Laufzeit und CC0 ist die Serverraum-Perspektive kein belegter geschlossener Growzelt-Innenraum. Daher nicht als P0-Rohkandidat zugeordnet; kein Download und keine Hör-/QA-/Runtime-Freigabe. Quelle: https://soundspool.com/sounds/roomtone05 . `s04.ambience.tent` bleibt **fehlt**.
+
 ## `AUDIO-05` · `P1` · `OPEN` — Runtime-Integration (OGG)
 - Freigegebene Cues als OGG einbinden inkl. Lautstärke/Mute, Audio-Fokus, Pause/Resume & fehlende-Datei-Test.
 
