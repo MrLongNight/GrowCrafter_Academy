@@ -10,7 +10,7 @@
 - ≥ 15 Fragen je Prüfung, ≥ 2 Quellen je Frage (`D-051`); `seeds_genetics.md` in T8 einordnen.
 
 ## `AUDIO-04` · `P0` · `OPEN` — P0-Liste auf Kern-Loop fokussieren
-- `docs/audio/AUDIO_NEEDS_MATRIX.md` (6-Spalten-Vertrag): ca. 25 Kern-Loop-Cues auf P0 behalten, Rest auf P1/Stufe 5.
+- `docs/assets/AUDIO_NEEDS_MATRIX.md` (6-Spalten-Vertrag): ca. 25 Kern-Loop-Cues auf P0 behalten, Rest auf P1/Stufe 5.
 
 ## `AUDIO-01` · `P0` · `IN_PROGRESS` — 58 WAV-Kandidaten
 - Inventar, Lizenzen, Mappings, Review-Mix grün (`51905533810`); 32 Quellen-Zuordnungen zu 27 `sound_id`s in `docs/assets/AUDIO_NEEDS_MATRIX.md` finalisiert; CI-Nachweis für diesen Commit steht aus.

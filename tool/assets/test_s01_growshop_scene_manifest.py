@@ -145,9 +145,14 @@ class S01GrowshopSceneManifestTests(unittest.TestCase):
         self.assertIn("entry.placementAlignment", stage_source)
 
     def test_obsolete_door_bell_variant_is_not_a_runtime_asset(self):
-        self.assertNotIn(
-            "door_states_bell",
-            {item["id"] for item in self.manifest["assets"]},
+        runtime_files = {
+            item.get("file", "")
+            for item in self.runtime["assets"]
+            if f"/scenes/{SCENE}/" in item.get("file", "")
+        }
+        self.assertFalse(
+            any("door_states_bell" in path for path in runtime_files),
+            "door_states_bell must not be present in runtime assets.",
         )
 
 
