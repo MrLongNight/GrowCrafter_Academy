@@ -4,7 +4,7 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`.
 
 ## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
-- **BLOCKED:** DEV Build Pipeline #371 für `f1e615740f095cf29d22f586b20fac6ef5e4669b` schlägt in `Verify Dart formatting` fehl; Formatter-Diff muss vor weiteren GAME-11-Änderungen ausgewertet und korrigiert werden.
+- **BLOCKED:** DEV Build #371 bestätigt `Verify Dart formatting` als Fehler; der konkrete Formatter-Diff aus dem CI-Job-Log ist über die verfügbaren GitHub-Lese-Endpunkte nicht abrufbar, daher kann die Formatkorrektur ohne Formatter-Ausführung nicht sicher erstellt werden.
 - **Explizit freigegebene Lese-Quelle:** `docs/architecture/SIM_PARAMS_REFERENCE.md` (Teil 2.1–2.7 aus `00_Master_Curriculum_SimParams.pdf`) gegen `lib/core/config/*` und `lib/core/automation/smart_monitor_evaluator.dart` prüfen; konkrete Abweichungen (z. B. Magnus-`SVP`, `VPD_Luft` vs. `VPD_Blatt`, Taupunkt, Phasen-Optima) dokumentieren und fehlende Formeln/Konstanten inkl. Unit-Tests ergänzen. *(Keine `.md`-CI-Blocker eintragen — direkt Code+Test committen, CI läuft automatisch.)*
 
 ## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
