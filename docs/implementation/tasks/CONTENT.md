@@ -7,7 +7,7 @@
 - `docs/assets/AUDIO_NEEDS_MATRIX.md` (6-Spalten-Vertrag): ca. 25 Kern-Loop-Cues auf P0 behalten, Rest auf P1/Stufe 5.
   - Verifizierter Matrixstand 29.12.2026: 139 Cue-Zeilen; **25 P0-MVP, 114 P1-Polish, 0 P2-Nice**. Sechs-Spalten-Vertrag eingehalten. Die ältere 25/108/6-Angabe in diesem Task-Protokoll war überholt und ist durch den aktuellen Tabellen-/Summenabgleich ersetzt.
   - Bestand laut Matrix: 20 QA vorhanden, 10 CC0-Rohkandidaten (ungeprüft), 109 fehlen/beschaffen/erzeugen; 0 Nutzer-Hörfreigaben und 0 Runtime-Freigaben.
-  - CI-Prüfung des zuletzt dokumentierten Task-Commits `ed9e27844dfa818d695aadf0c2161fc62973902c`: einziger gemeldeter Status `pre-commit.ci - push: error`; diese Lane-Konfigurationsmeldung ist gemäß obiger Regel ignorierbar. Ein vollständig grüner maßgeblicher Build-Lauf für den exakten Task-Commit ist nicht belegt. Daher bleibt AUDIO-04 `IN_PROGRESS`; kein `READY_FOR_QM`.
+  - CI-Prüfung des aktuellen `main`-Commits `6b8b508dfc43fc3f4ae55d884779d37e6489fb43` am 29.12.2026, 14:18 CET: GitHub Actions Runs `0`, Check Runs `0`; einziger Commit-Status `pre-commit.ci - push: error` (`error during ci config`, laut Lane-Regel ignorierbar). Da kein maßgeblicher Build-/Testlauf existiert, ist CI nicht vollständig grün und ein grüner Nachweis für diesen exakten SHA fehlt. AUDIO-04 bleibt `IN_PROGRESS`; kein `READY_FOR_QM`.
 
 ## `CONTENT-02` · `P0` · `BLOCKED` — T1 komplett (DE + EN + Fragenpools)
 - **GESTOPPT (Nutzer-Hinweis):** Keine Kurstexte oder Fragenpools selbst schreiben! Wartet auf die **DeepSearch-/Notebook-Unterlagen** des Nutzers. (`CONTENT_MATRIX.md` + `T1_E01`-Quellencheck `d0e2d799` bleiben erhalten.)
