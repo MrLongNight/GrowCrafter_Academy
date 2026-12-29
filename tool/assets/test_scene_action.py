@@ -164,6 +164,10 @@ class SceneActionTests(unittest.TestCase):
 
         self.assertEqual(result["layout"]["scene_id"], self.scene)
         self.assertEqual(result["layout"]["slot_count"], 1)
+        self.assertEqual(
+            result["layout"]["atlas_columns_source"],
+            "inferred_and_verified_against_manifest",
+        )
         self.assertEqual(result["layout"]["reference_validation"], "passed")
 
     def test_rejects_scene_layout_with_unknown_asset_reference(self):
