@@ -374,7 +374,7 @@ def remove_key_two_pass(
     # Pass A: border-connected key core (plus immediate pure-magenta JPEG ringing for non-low-contrast sheets).
     hard_key = (distance <= inner) & visible & ~keep
     outside_core = _border_connected(hard_key)
-    if not outside_core.any():
+    if not outside_core.any() and not hard_key.any():
         if declared_kind == "key":
             raise ValueError(
                 f"expected magenta key {background}, but no border-connected key pixels were found at tolerance {inner:g}"

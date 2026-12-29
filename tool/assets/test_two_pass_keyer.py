@@ -198,6 +198,15 @@ class TwoPassKeyerTests(unittest.TestCase):
         self.assertLess(glow_px[3], 200)
         self.assertGreater(glow_px[0], glow_px[2] + 40)
 
+    def test_interior_only_magenta_cutout_is_keyed_for_frame_overlay(self):
+        pixels = np.full((64, 96, 3), (100, 166, 79), dtype=np.uint8)
+        pixels[10:54, 14:82] = (255, 0, 255)
+        result, _ = remove_key_two_pass(
+            Image.fromarray(pixels, "RGB"), background="magenta_#FF00FF", tolerance=12
+        )
+        self.assertEqual(result.getpixel((48, 32))[3], 0)
+        self.assertEqual(result.getpixel((0, 0))[3], 255)
+
 
 if __name__ == "__main__":
     unittest.main()
