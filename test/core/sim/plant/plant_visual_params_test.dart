@@ -272,4 +272,21 @@ void main() {
     // Wrapped midnight interpolation between 23.5h and 0.5h lands at ~0.0h.
     expect(mid.circadianPhase < 0.02 || mid.circadianPhase > 0.98, isTrue);
   });
+  test('strain tint RGB snapshots are immutable, including lerp results', () {
+    final params = PlantVisualParams.from(
+      plant: _plant(),
+      climate: _idealClimate,
+      strain: _strain(),
+    );
+    expect(() => params.strainTintRgb[0] = 9, throwsUnsupportedError);
+
+    final other = PlantVisualParams.from(
+      plant: _plant(stage: PlantStage.flowering, ageSimSeconds: 70 * 86400),
+      climate: _idealClimate,
+      strain: _strain(id: 'night_market'),
+    );
+    final interpolated = params.lerp(other, 0.5);
+    expect(() => interpolated.strainTintRgb[0] = 9, throwsUnsupportedError);
+  });
+
 }

@@ -39,7 +39,7 @@ final class PlantVisualParams {
     required this.heightScale,
     required this.widthScale,
     required this.budScale,
-    required this.strainTintRgb,
+    required List<double> strainTintRgb,
     required this.purpleFade,
     required this.autumnFade,
     required this.circadianPhase,
@@ -53,7 +53,8 @@ final class PlantVisualParams {
     required this.whiteFuzz,
     required this.potMoistureState,
     Map<String, double> extraSymptoms = const {},
-  }) : extraSymptoms = Map<String, double>.unmodifiable(extraSymptoms);
+  }) : strainTintRgb = List<double>.unmodifiable(strainTintRgb),
+       extraSymptoms = Map<String, double>.unmodifiable(extraSymptoms);
 
   /// Derives deterministic, continuous visual parameters from simulation state.
   factory PlantVisualParams.from({
