@@ -3,6 +3,7 @@
 > Vereint `DEV` + `GAME`. **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**`.
 
 ## `DEV-07` · `P0` · `OPEN` — CI-Tags aus allen Commits eines Push auswerten
+- BLOCKED: Implementierung der drei betroffenen Parser-/Workflow-Dateien konnte in diesem Lauf wegen eines Tool-Syntaxfehlers nicht sicher erstellt und getestet werden; keine ungeprüfte Codeänderung.
 - `.github/workflows/dev-build-pipeline.yml`, `tool/ci/parse_scope.py` + Tests: Messages aus `BASE_SHA..HEAD` vereinigen statt `git log -1`; unbekannte IDs nur warnen; `s10_entsorgung` ergänzen. *(Kein lokaler Testlauf nötig — direkt pushen, CI prüft.)*
 
 ## `DEV-05` · `P0` · `OPEN` — `flutter_scene` im Hauptspiel für Android & CI scharfstellen
