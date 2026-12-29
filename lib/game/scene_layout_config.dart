@@ -366,6 +366,15 @@ final class SceneLayoutConfig {
           ? const <AssetManifestEntry>[]
           : <AssetManifestEntry>[entry];
     }
+    if (reference.startsWith('asset:')) {
+      final entry = registry.findSceneFile(
+        sceneId,
+        reference.substring('asset:'.length),
+      );
+      return entry == null
+          ? const <AssetManifestEntry>[]
+          : <AssetManifestEntry>[entry];
+    }
     return resolveClipReference(reference, registry);
   }
 
@@ -637,6 +646,8 @@ final class SceneLayoutMovingTrack {
     required this.endX,
     required this.y,
     required this.speedPixelsPerSecond,
+    required this.spriteWidthPx,
+    required this.spriteHeightPx,
     required this.scale,
     required this.anchor,
     required this.spawnIntervalMin,
@@ -662,6 +673,12 @@ final class SceneLayoutMovingTrack {
 
   /// Horizontal movement speed in reference pixels per second.
   final double speedPixelsPerSecond;
+
+  /// Authored sprite width in reference pixels.
+  final double spriteWidthPx;
+
+  /// Authored sprite height in reference pixels.
+  final double spriteHeightPx;
 
   /// Per-track sprite scale.
   final double scale;
@@ -695,6 +712,8 @@ final class SceneLayoutMovingTrack {
       endX: _asDouble(json['end_x'], 0),
       y: _asDouble(json['y'], 0),
       speedPixelsPerSecond: _asDouble(json['speed_px_per_sec'], 0),
+      spriteWidthPx: _asDouble(json['sprite_width_px'], 0),
+      spriteHeightPx: _asDouble(json['sprite_height_px'], 0),
       scale: _asDouble(json['scale'], 1),
       anchor: json['anchor'] is String
           ? json['anchor']! as String

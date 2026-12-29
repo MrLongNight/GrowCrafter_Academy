@@ -31,6 +31,42 @@ void main() {
     expect(pedestrians.scale, lessThanOrEqualTo(1.0));
   });
 
+  testWidgets('S01 stage renders authored slot positions and hotspots', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: GrowshopSceneStage(
+            registry: registry,
+            layoutConfig: layout,
+            variationSeed: 42,
+            hourOfDay: 14,
+            animate: false,
+            catalogueLabel: 'Counter',
+            tentsLabel: 'Tents',
+            seedshopLabel: 'Seedshop',
+            onTapCatalogue: () {},
+            onTapTents: () {},
+            onTapSeedshop: () {},
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(
+      layout.resolveReference('asset:order_terminal_wall_trans.webp', registry),
+      hasLength(1),
+    );
+    expect(find.byKey(const Key('s01-hotspot-terminal')), findsOneWidget);
+    expect(find.byKey(const Key('s01-hotspot-tents')), findsOneWidget);
+    expect(find.byKey(const Key('s01-hotspot-seedshop')), findsOneWidget);
+    expect(find.byKey(const Key('s01-l2-wall_order_terminal')), findsOneWidget);
+    expect(find.byKey(const Key('s01-l3-ordering-terminal')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   test('S01 runtime registry entries are approved when present', () {
     final entries = registry.entriesForScene('S01_growshop');
     if (entries.isNotEmpty) {
@@ -46,6 +82,8 @@ void main() {
         home: Scaffold(
           body: GrowshopSceneStage(
             registry: AssetRegistry.empty,
+            layoutConfig: scene_layout.SceneLayoutConfig.fallback,
+            variationSeed: 0,
             hourOfDay: 14,
             animate: false,
             catalogueLabel: 'Counter',

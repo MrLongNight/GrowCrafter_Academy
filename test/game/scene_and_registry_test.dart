@@ -278,6 +278,8 @@ void main() {
             home: Scaffold(
               body: GrowshopSceneStage(
                 registry: AssetRegistry.empty,
+                layoutConfig: scene_layout.SceneLayoutConfig.fallback,
+                variationSeed: 0,
                 hourOfDay: 14,
                 animate: false,
                 catalogueLabel: 'Counter',
@@ -303,6 +305,8 @@ void main() {
           home: Scaffold(
             body: GrowshopSceneStage(
               registry: AssetRegistry.empty,
+              layoutConfig: scene_layout.SceneLayoutConfig.fallback,
+              variationSeed: 0,
               hourOfDay: 22,
               animate: false,
               catalogueLabel: 'Counter',
