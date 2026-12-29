@@ -216,5 +216,37 @@ class SceneActionTests(unittest.TestCase):
             resolve_scene(self.root, self.scene, self.docs)
 
 
+    def test_converts_trans_asset_cell_references_to_asset_references(self):
+        layout = {
+            "scene_id": self.scene,
+            "canvas": {"width": 1920, "height": 1080},
+            "full_layers": {"base": ["street"]},
+            "clips": {},
+            "moving_tracks": [],
+            "slots": [{
+                "slot_id": "overlay",
+                "pool": ["cell:street:r0_c0"],
+                "state_chain": ["cell:street:r0_c0"],
+                "fx_coupling": {"cell:street:r0_c0": []},
+            }],
+        }
+        manifest = {
+            "scene_id": self.scene,
+            "assets": [{
+                "id": "street",
+                "mode": "trans",
+                "repo_target_path": f"game_assets/scenes/{self.scene}/l1_base/street__full__raw_NEW.png",
+                "columns": 1,
+                "rows": 1,
+            }],
+        }
+        self.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        (self.docs / f"{self.scene}_layout.json").write_text(json.dumps(layout), encoding="utf-8")
+
+        result = resolve_scene(self.root, self.scene, self.docs)
+
+        self.assertEqual(result["layout"]["trans_asset_references_converted"], 3)
+
+
 if __name__ == "__main__":
     unittest.main()
