@@ -1,16 +1,12 @@
-# Task-Index
+# Task-Index (3 Spezialisten-Lanes)
 
 > **Gesamtplan:** [`MVP-Implementierungsplan.md`](MVP-Implementierungsplan.md)
 
 | Lane | Datei | Thema |
 | --- | --- | --- |
-| `DEV` | [`tasks/DEV.md`](tasks/DEV.md) | CI, `flutter_scene`, Build & Release |
-| `GAME` | [`tasks/GAME.md`](tasks/GAME.md) | Simulation, Balance & Core-Loop |
-| `CONTENT` | [`tasks/CONTENT.md`](tasks/CONTENT.md) | Kurse, Fragenpools & Quellen |
-| `WORLD` | [`tasks/WORLD.md`](tasks/WORLD.md) | Szenen, Layout & 3D-Pflanzen im Growzelt |
-| `ASSETS` | [`tasks/ASSETS.md`](tasks/ASSETS.md) | Sprites, 3-Dateien-Importer & GLB-Import |
-| `AUDIO` | [`tasks/AUDIO.md`](tasks/AUDIO.md) | Sound, Mix & TTS |
-| `CHAR` | [`tasks/CHAR.md`](tasks/CHAR.md) | Charakter & Steuerung |
+| `ENGINE` | [`tasks/ENGINE.md`](tasks/ENGINE.md) | CI, `flutter_scene`, Simulation, Balance, Save & Release (`DEV` + `GAME`) |
+| `WORLD` | [`tasks/WORLD.md`](tasks/WORLD.md) | Szenen, 3D-Pflanzen im Growzelt, Assets & Charakter (`WORLD` + `ASSETS` + `CHAR`) |
+| `CONTENT` | [`tasks/CONTENT.md`](tasks/CONTENT.md) | Kurse T1/T8/T9, Fragenpools, Audio & TTS (`CONTENT` + `AUDIO`) |
 
 **4 Kurzregeln:**
 1. Jeder Spezialist liest **nur seine `tasks/<LANE>.md`** und die betroffenen Code-Dateien.
