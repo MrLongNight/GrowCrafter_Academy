@@ -3,8 +3,9 @@
 > Vereint `CONTENT` + `AUDIO`. **Scope:** `lib/data/content/**`, `game_assets/runtime/content/**`, `docs/content_review/**`, `docs/audio/**`, `docs/assets/AUDIO_NEEDS_MATRIX.md`, `game_assets/audio/**`, `game_assets/runtime/audio/**`, `lib/core/audio/**`.
 > KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer. `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`).
 
-## `AUDIO-02` · `P0` · `OPEN` — Fehlende P0-Cues
+## `AUDIO-02` · `P0` · `IN_PROGRESS` — Fehlende P0-Cues
 - Basis: `AUDIO-04` erledigt (`docs/assets/AUDIO_NEEDS_MATRIX.md`: **25 P0-MVP, 114 P1-Polish, 0 P2-Nice**, 25 CC0-Imports aus `52182589257`). Nur die fehlenden der 25 P0-Cues schließen/zuordnen.
+- Abgleich 29.12.2026: Von 25 P0-Cues sind 11 als QA vorhanden, 6 als CC0-Rohkandidat dokumentiert und 8 weiterhin `fehlt` (S01 ambience.day, traffic.passby, pedestrian.foley, fan.loop; S02 ambience.cleanroom, fan.loop; S04 ambience.tent, tent.fan.loop). Die vorhandenen importierten Kandidaten liefern für diese acht Bedarfe keinen belegten, passenden Asset-Match; keine falsche Zuordnung oder QA-Freigabe vorgenommen. AUDIO-02 bleibt IN_PROGRESS bis die acht Cues passend beschafft/produziert und zugeordnet sind.
 
 ## `AUDIO-05` · `P1` · `OPEN` — Runtime-Integration (OGG)
 - Freigegebene Cues als OGG einbinden inkl. Lautstärke/Mute, Audio-Fokus, Pause/Resume & fehlende-Datei-Test.
