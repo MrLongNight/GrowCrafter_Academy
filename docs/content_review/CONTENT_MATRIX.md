@@ -166,3 +166,11 @@ Erste externe Sichtung für den Rechtsrahmen des privaten Eigenanbaus. Dies ist 
 - **Status:** T1_E01 DE/EN und Fragenpool bleiben offen; kein Inhaltsartefakt wurde erstellt oder freigegeben.
 
 **Nicht Bestandteil dieses Commits:** Ausformulierte Lerntexte, Fragen, Rechtsfreigaben oder Änderungen an `skill_tree.json`.
+
+## Aktualitätsprüfung Rechtsquelle T1_E01 (29.12.2026)
+
+- Die amtliche konsolidierte KCanG-Fassung wurde am 29.12.2026 erneut geöffnet: [Gesetze im Internet – KCanG](https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html). Der Seitenkopf weist als letzte Änderung Artikel 12 Absatz 2 des Gesetzes vom 22.10.2026 (BGBl. 2026 I Nr. 318) aus.
+- Die aktuelle Fassung von § 2 ist daher vor jeder Formulierung zu Verboten und Ausnahmen maßgeblich; die frühere Quellenprüfung allein reicht nicht als Beleg für den unveränderten Wortlaut. Die aktuelle Einzelnorm wurde ebenfalls geöffnet: [§ 2 KCanG](https://www.gesetze-im-internet.de/kcang/__2.html).
+- Als Änderungsnachweis wurde die Synopse zur Änderung vom 28.10.2026 herangezogen: [buzer – Synopse Artikel 12 BPolGMoG](https://www.buzer.de/gesetz/16377/v344239-2026-10-28.htm). Sie weist § 2 als geänderte Vorschrift aus. Die Synopse ist Sekundärquelle; für Lerntext und Rechtsaussagen bleibt ausschließlich der amtliche konsolidierte Gesetzestext maßgeblich.
+- Die BMG-Informationsseite zum Cannabisgesetz wurde erneut aufgerufen: [BMG – Cannabisgesetz](https://www.bundesgesundheitsministerium.de/service/gesetze-und-verordnungen/detail/cannabisgesetz). Sie liefert Hintergrund zum Gesetzgebungsverfahren, ersetzt aber nicht die Prüfung der nachträglichen Gesetzesänderung.
+- **Redaktionelle Konsequenz:** T1_E01 bleibt offen. Vor Erstellung des Lerntexts müssen die geltenden Fassungen von §§ 2, 3, 4, 9 und 10 einzeln gelesen und jede Aussage mit dem jeweiligen Absatz verknüpft werden. Aus der bloßen Änderungsnotiz wird keine materielle Rechtsfolge abgeleitet. Es wurde kein Lernartefakt und keine Freigabe erzeugt.
