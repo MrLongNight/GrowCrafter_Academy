@@ -8,6 +8,7 @@
 - Checkliste vorhanden (`950dd7e2`). Die 5 Schritte in `lib/app/my_app.dart` an die echten Spielereignisse (Kurs-Abschluss, Equipment-Kauf, Samen-Saat, Pflegeaktion, Ernte) anbinden + Unit-Test (`[ci:screenshots=city_map,s04_grow_room]`).
 
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
+- BLOCKED: Für `main`-HEAD `4323c5232a3cf2387bc13155de924bf266bb85bb` existiert kein Push-Run der maßgeblichen `DEV · Build Pipeline`; der GrowLink-/Reminder-Integrationspfad ist im Code vorhanden, aber ohne diesen CI-Nachweis nicht abnahmefähig.
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`).
 
 ## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene` im Hauptspiel für Android & CI scharfstellen
