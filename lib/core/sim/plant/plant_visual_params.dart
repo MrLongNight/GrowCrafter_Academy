@@ -246,7 +246,7 @@ final class PlantVisualParams {
   /// nutrient disorders, or training markers.
   final Map<String, double> extraSymptoms;
 
-  /// Smoothly interpolates between two visual snapshots for high-speed
+  /// Smoothly interpolates between two visual snapshots for fast
   /// timelapse rendering without frame jumps.
   PlantVisualParams lerp(PlantVisualParams other, double t) {
     final k = t.clamp(0, 1).toDouble();

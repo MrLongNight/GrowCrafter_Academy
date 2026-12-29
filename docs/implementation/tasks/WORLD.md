@@ -24,8 +24,12 @@
 ## `WORLD-12` · `P1` · `OPEN` — 360°-Pflanzen-Inspektor (Lupe) für Diagnose & Ernte-Check
 - Nach `WORLD-06`: Beim Antippen einer Pflanze im Growzelt öffnet sich eine Zoom-Ansicht, die nur die gewählte 3D-Pflanze mit `OrbitCameraController` (360° drehbar) und Raycast-Picking auf Blätter/Buds zeigt (trotz fester 2D-Töpfe im Zelt). Abnahme: Widget-Test + `[ci:screenshots=s04_grow_room_open]`.
 
-## `WORLD-01` · `P1` · `OPEN` — S02 Seedshop (Re-Import nach `ASSETS-08`)
-- Nach `ASSETS-08` neue S02-Assets aus Drive importieren und 16:9/20:9-Screenshots prüfen (`[ci:screenshots=s02_seedshop]`, `[ci:android=03_s02_seedshop]`).
+## `WORLD-01` · `P0` · `OPEN` — S02 Seedshop (separates Gebäude, 3 Subszenen)
+- **Nutzer-Entscheidung (29.12.2026):** Seedshop wird als **separates Gebäude** getrennt (kein Hinterzimmer im Growshop) mit **3 Subszenen**:
+  1. **Tresen** (Verkaufs-/Beratungsbereich),
+  2. **Blick Mutterpflanzenraum von außen** (Schaufenster/Schleuse),
+  3. **Mutterpflanzenraum innen** (Mutterpflanzen/Stecklinge).
+- `S02_seedshop`-Übergänge, Assets & 16:9/20:9-Screenshots entsprechend aufsetzen (`[ci:screenshots=s02_seedshop]`, `[ci:android=03_s02_seedshop]`).
 
 ## `WORLD-04` · `P1` · `OPEN` — S04 Zelt-HUD/Tagebuch
 - HUD/Tagebuchhöhe + `[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` + `[ci:android=05_s04_grow_room]` prüfen.

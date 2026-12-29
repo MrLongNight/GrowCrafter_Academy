@@ -9,6 +9,7 @@
 - **Kurs-Architektur (Single Source of Truth):** Pro Kursbaustein existiert genau **eine** kanonische Basisdatei — daraus werden **eBook** (Markdown + SVG/WebP), **Podcast „Weedify“** und **Video „WeedTube“** inhaltsgleich abgeleitet (PDF nur optional als Workflow-Export, sonst ganz ohne PDF).
 - **3D im echten Growzelt (`D-074`, `PLANT_3D_TIMELAPSE_SPEC.md`):** `flutter_scene: ^0.25.0` (`^0.25.1` Ziel) bleibt im Hauptspiel. Reihenfolge (ohne Zirkelbezug): `GAME-12` (`PlantVisualParams`-Brücke) + `ASSETS-05` (Hero-Timelapse-GLB `hero_cannabis_v1.glb` ohne Topf) → `WORLD-06` (`TentInteriorStage` + 2D-Shop-Töpfe + Headless-Fallback) → `DEV-05` (Android-GPU-Abnahme) → `WORLD-12` (360°-Lupe).
 - **Szenen-Pipeline (`D-073`):** `ASSETS-08` (3-Dateien-Importer, gemeinsamer Maßstab, `bottom_center`, Z-Sortierung & Proximity-Tür) — **erst `S01` zu 100 % fehlerfrei abnehmen, danach `S02`–`S10` neu importieren**. `WORLD-11` (Scene Inspector Drawer) ist erledigt und in der DEV-APK aktiv.
+- **Seedshop (`S02`):** Separates Gebäude mit **3 Subszenen**: (1) Tresen, (2) Blick Mutterpflanzenraum von außen, (3) Mutterpflanzenraum innen (`WORLD-01`).
 - **Schlanker Workflow (`D-075`):** Keine Extra-Steuerungsdateien, keine CI-Tagebücher in `tasks/<LANE>.md`. Jeder Spezialist liest seine `tasks/<LANE>.md`, verlinkte `docs/architecture/*.md` und den Code; Einzeldatei-Commits nacheinander sind erlaubt. Löschungen, Recht/Lizenzen, Optik-Abnahmen und Release nur mit Nutzer-`JA`.
 
 ## 5 Stufen bis 1.0 (und Ausbau)
