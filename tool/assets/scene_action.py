@@ -151,7 +151,7 @@ def _validate_scene_layout(layout: dict[str, Any], scene: str, manifest: dict[st
             return
         if clips_only:
             raise ValueError(f"{source}: moving-track pools accept clip references only, got {reference!r}.")
-        match = re.fullmatch(r"cell:([^:]+):r(\\d+)_c(\\d+)", reference)
+        match = re.fullmatch(r"cell:([^:]+):r(\d+)_c(\d+)", reference)
         if not match:
             raise ValueError(f"{source}: unsupported layout reference {reference!r}.")
         asset_id, row_text, col_text = match.groups()
