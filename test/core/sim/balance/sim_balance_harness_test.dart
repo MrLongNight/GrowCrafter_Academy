@@ -84,7 +84,7 @@ void main() {
     expect(first, contains('Death rate'));
     expect(first, contains('Alive unfinished'));
     expect(first, contains('\\n| Strategy |'));
-    expect(first, isNot(contains(r'\\n| Strategy |')));
+    expect(first, isNot(contains(r'\n| Strategy |')));
     final divider = first
         .split('\\n')
         .singleWhere((line) => line.startsWith('|---|'));
