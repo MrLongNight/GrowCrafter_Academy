@@ -14,6 +14,7 @@ Source folder: scenes/S01_growshop/l2_dynamic
 - QA customers_b__grid3x1__l_NEW.jpg: 3 output(s)
 - QA floor_props__grid3x2__m_NEW.jpg: 6 output(s)
 - QA mug_steam__loop5x4__xs_NEW.jpg: 20 output(s)
+- QA order_terminal_wall__trans__m_NEW.jpg: 1 output(s)
 - QA shelf_set_a__grid3x3__s_NEW.jpg: 9 output(s)
 - QA shelf_set_b__grid4x4__s_NEW.jpg: 16 output(s)
 - QA shopkeeper_clipboard__loop4x1__l_NEW.jpg: 4 output(s)

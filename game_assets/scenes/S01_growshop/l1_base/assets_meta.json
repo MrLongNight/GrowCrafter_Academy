@@ -4,13 +4,31 @@
       "file": "cleanplate_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "1e9d4ee6a88ad066c49a1cf229a4ff0b24795a11e5170f9e2c1cdc7980f3269a",
+      "sha256": "40fa9570b269a85bf38589b33516f447fbe23fc9a9721adb95cb1c8b5b02b95d",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "01",
         "id": "cleanplate",
@@ -45,10 +63,42 @@
           "anchor_source": "top_left",
           "layer": "l1_base"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_01"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_01",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "physical_dimensions_m": {
+          "width_m": 8.16,
+          "height_m": 4.59
+        },
+        "visible_dimensions_px": {
+          "width_px": 979,
+          "height_px": 551,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "neither",
+        "animation_sequence_id": null,
+        "motion_profile_id": null,
+        "variant_group_id": null,
+        "variant_id": null
       },
       "integration_resolved": {
         "layout": null,
@@ -59,13 +109,11 @@
         "layer": "l1_base"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "normal",
       "layer": "l1_base",
       "background": "opaque",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     }
   ]
 }

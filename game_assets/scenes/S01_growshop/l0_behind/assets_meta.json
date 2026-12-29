@@ -8,9 +8,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "098770c5d004603cec51dfa6003ff6d183247286aeec0fd28fd12b3913706756",
+      "sha256": "618033f8b98e10fb3f23b512af2681d8a37312ad770955bee8c6c80250d58fd7",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.466472303,
+      "native_size": [
+        403,
+        675
+      ],
+      "visible_bounds": [
+        118,
+        7,
+        302,
+        318
+      ],
+      "visible_width_px": 184,
+      "visible_height_px": 311,
+      "visible_width_ratio": 0.438095,
+      "visible_height_ratio": 0.971875,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "10",
         "id": "pedestrian_coffee",
@@ -78,10 +96,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_10"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_10",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 279,
+          "y": 70,
+          "width": 393,
+          "height": 665
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 321,
+          "height": 669
+        },
+        "physical_dimensions_m": {
+          "width_m": 0.85,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 102,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_coffee",
+        "motion_profile_id": "mp_pedestrian_coffee",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "coffee"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -131,7 +181,7 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
       "key_profile": "soft_edge",
@@ -140,17 +190,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 148.0,
-        "soft_edge_ratio": 0.694,
-        "boundary_to_area_ratio": 0.0354,
-        "object_component_count": 4
+        "soft_edge_ratio": 0.6673,
+        "boundary_to_area_ratio": 0.0351,
+        "object_component_count": 1
       },
-      "key_stage_a_pixels": 590183,
-      "key_stage_b_enclosed_pixels": 2166,
-      "key_stage_b_edge_pixels": 1430,
+      "key_stage_a_pixels": 590180,
+      "key_stage_b_enclosed_pixels": 2170,
+      "key_stage_b_edge_pixels": 1388,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_coffee_trans_f02_OK.webp",
@@ -160,9 +209,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "bca2580ea1e783a671538feb1c7ef6e16b4f941582f1c0fee437a87dcfb91de2",
+      "sha256": "1669fdee52a8624658fa4e0b08c5455f0c8a95adb40607dbed1e62a9fa209937",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.466472303,
+      "native_size": [
+        302,
+        682
+      ],
+      "visible_bounds": [
+        141,
+        4,
+        278,
+        318
+      ],
+      "visible_width_px": 137,
+      "visible_height_px": 314,
+      "visible_width_ratio": 0.32619,
+      "visible_height_ratio": 0.98125,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": -0.5,
+      "approval": "approved",
       "integration": {
         "nr": "10",
         "id": "pedestrian_coffee",
@@ -230,10 +297,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_10"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_10",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 279,
+          "y": 70,
+          "width": 393,
+          "height": 665
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 321,
+          "height": 669
+        },
+        "physical_dimensions_m": {
+          "width_m": 0.85,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 102,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_coffee",
+        "motion_profile_id": "mp_pedestrian_coffee",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "coffee"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -283,7 +382,7 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
       "key_profile": "soft_edge",
@@ -292,17 +391,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 148.0,
-        "soft_edge_ratio": 0.6782,
-        "boundary_to_area_ratio": 0.03,
+        "soft_edge_ratio": 0.6691,
+        "boundary_to_area_ratio": 0.0296,
         "object_component_count": 1
       },
-      "key_stage_a_pixels": 600604,
-      "key_stage_b_enclosed_pixels": 306,
-      "key_stage_b_edge_pixels": 798,
+      "key_stage_a_pixels": 600583,
+      "key_stage_b_enclosed_pixels": 280,
+      "key_stage_b_edge_pixels": 733,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_coffee_trans_f03_OK.webp",
@@ -312,9 +410,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "f5ef23dd1d0c1a64559955af1b905450baa8b50eb9a56feacfbd48ab046b143c",
+      "sha256": "38a62be4f57ca1b56bcd81ad6b6ecaf8ebcd802e0816a48df68bfb11e016727a",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.466472303,
+      "native_size": [
+        291,
+        686
+      ],
+      "visible_bounds": [
+        144,
+        2,
+        276,
+        318
+      ],
+      "visible_width_px": 132,
+      "visible_height_px": 316,
+      "visible_width_ratio": 0.314286,
+      "visible_height_ratio": 0.9875,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "10",
         "id": "pedestrian_coffee",
@@ -382,10 +498,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_10"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_10",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 279,
+          "y": 70,
+          "width": 393,
+          "height": 665
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 321,
+          "height": 669
+        },
+        "physical_dimensions_m": {
+          "width_m": 0.85,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 102,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_coffee",
+        "motion_profile_id": "mp_pedestrian_coffee",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "coffee"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -435,7 +583,7 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
       "key_profile": "soft_edge",
@@ -444,17 +592,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 148.0,
-        "soft_edge_ratio": 0.6831,
-        "boundary_to_area_ratio": 0.0283,
-        "object_component_count": 5
+        "soft_edge_ratio": 0.6692,
+        "boundary_to_area_ratio": 0.0288,
+        "object_component_count": 3
       },
-      "key_stage_a_pixels": 599324,
-      "key_stage_b_enclosed_pixels": 1006,
-      "key_stage_b_edge_pixels": 1273,
+      "key_stage_a_pixels": 599297,
+      "key_stage_b_enclosed_pixels": 1032,
+      "key_stage_b_edge_pixels": 1178,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_coffee_trans_f04_OK.webp",
@@ -464,9 +611,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "6136ebaa4b77f5e82941e3a89a838cd2b704fc8aea06622ebb994952c4332c3d",
+      "sha256": "5f662385d4f43bcb461a3c7b4790860d61f59e5dffa18836b4820357a08e473c",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.466472303,
+      "native_size": [
+        427,
+        670
+      ],
+      "visible_bounds": [
+        112,
+        9,
+        307,
+        318
+      ],
+      "visible_width_px": 195,
+      "visible_height_px": 309,
+      "visible_width_ratio": 0.464286,
+      "visible_height_ratio": 0.965625,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": -0.5,
+      "approval": "approved",
       "integration": {
         "nr": "10",
         "id": "pedestrian_coffee",
@@ -534,10 +699,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_10"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_10",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 279,
+          "y": 70,
+          "width": 393,
+          "height": 665
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 321,
+          "height": 669
+        },
+        "physical_dimensions_m": {
+          "width_m": 0.85,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 102,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_coffee",
+        "motion_profile_id": "mp_pedestrian_coffee",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "coffee"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -587,7 +784,7 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
       "key_profile": "soft_edge",
@@ -596,17 +793,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 148.0,
-        "soft_edge_ratio": 0.6967,
-        "boundary_to_area_ratio": 0.0368,
-        "object_component_count": 7
+        "soft_edge_ratio": 0.6799,
+        "boundary_to_area_ratio": 0.0364,
+        "object_component_count": 2
       },
-      "key_stage_a_pixels": 586018,
-      "key_stage_b_enclosed_pixels": 3868,
-      "key_stage_b_edge_pixels": 1840,
+      "key_stage_a_pixels": 585945,
+      "key_stage_b_enclosed_pixels": 3902,
+      "key_stage_b_edge_pixels": 1768,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_coffee_trans_f05_OK.webp",
@@ -616,9 +812,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "cfe6bcd666a9910ddfda3d7f176dc062faaba367cfdf236a89bdc77e830fddb7",
+      "sha256": "0a2b353c0552d6fec61e98a1c3b09df5b92441a972ced047da2c7d52874a39f0",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.466472303,
+      "native_size": [
+        277,
+        680
+      ],
+      "visible_bounds": [
+        147,
+        5,
+        272,
+        318
+      ],
+      "visible_width_px": 125,
+      "visible_height_px": 313,
+      "visible_width_ratio": 0.297619,
+      "visible_height_ratio": 0.978125,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": -0.5,
+      "approval": "approved",
       "integration": {
         "nr": "10",
         "id": "pedestrian_coffee",
@@ -686,10 +900,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_10"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_10",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 279,
+          "y": 70,
+          "width": 393,
+          "height": 665
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 321,
+          "height": 669
+        },
+        "physical_dimensions_m": {
+          "width_m": 0.85,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 102,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_coffee",
+        "motion_profile_id": "mp_pedestrian_coffee",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "coffee"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -739,7 +985,7 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
       "key_profile": "soft_edge",
@@ -748,17 +994,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 148.0,
-        "soft_edge_ratio": 0.7041,
+        "soft_edge_ratio": 0.6837,
         "boundary_to_area_ratio": 0.0308,
-        "object_component_count": 3
+        "object_component_count": 2
       },
-      "key_stage_a_pixels": 607384,
-      "key_stage_b_enclosed_pixels": 174,
-      "key_stage_b_edge_pixels": 527,
+      "key_stage_a_pixels": 607367,
+      "key_stage_b_enclosed_pixels": 172,
+      "key_stage_b_edge_pixels": 426,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_coffee_trans_f06_OK.webp",
@@ -768,9 +1013,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "2b0abb4c5e20a57bbd9a134b7bfd5d802fe54a97b22d2f3d0176788b9f53a921",
+      "sha256": "ebcc2ada0862986928e9bd3ed6be6300e93b68e9c18114b32cc97cda61381f84",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.466472303,
+      "native_size": [
+        288,
+        681
+      ],
+      "visible_bounds": [
+        145,
+        4,
+        275,
+        318
+      ],
+      "visible_width_px": 130,
+      "visible_height_px": 314,
+      "visible_width_ratio": 0.309524,
+      "visible_height_ratio": 0.98125,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "10",
         "id": "pedestrian_coffee",
@@ -838,10 +1101,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_10"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_10",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 279,
+          "y": 70,
+          "width": 393,
+          "height": 665
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 321,
+          "height": 669
+        },
+        "physical_dimensions_m": {
+          "width_m": 0.85,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 102,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_coffee",
+        "motion_profile_id": "mp_pedestrian_coffee",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "coffee"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -891,7 +1186,7 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
       "key_profile": "soft_edge",
@@ -900,17 +1195,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 148.0,
-        "soft_edge_ratio": 0.6747,
-        "boundary_to_area_ratio": 0.0283,
+        "soft_edge_ratio": 0.6636,
+        "boundary_to_area_ratio": 0.0281,
         "object_component_count": 2
       },
-      "key_stage_a_pixels": 601813,
-      "key_stage_b_enclosed_pixels": 615,
-      "key_stage_b_edge_pixels": 885,
+      "key_stage_a_pixels": 601772,
+      "key_stage_b_enclosed_pixels": 625,
+      "key_stage_b_edge_pixels": 862,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_dogwalker_trans_f01_OK.webp",
@@ -920,9 +1214,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "2cf64a1918d499d42e18bccff5bc00f4df3b431cca857b672a901eeff418029e",
+      "sha256": "8ac5a8161d1f62ef211056a7a2ebc97adbbd13b5ca4a6fcf283bbd019a8da901",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.4826546,
+      "native_size": [
+        658,
+        657
+      ],
+      "visible_bounds": [
+        53,
+        5,
+        367,
+        318
+      ],
+      "visible_width_px": 314,
+      "visible_height_px": 313,
+      "visible_width_ratio": 0.747619,
+      "visible_height_ratio": 0.978125,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "11",
         "id": "pedestrian_dogwalker",
@@ -990,10 +1302,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_11"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_11",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 174,
+          "y": 79,
+          "width": 649,
+          "height": 647
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 648,
+          "height": 649
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.75,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 210,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_dogwalker",
+        "motion_profile_id": "mp_pedestrian_dogwalker",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "dogwalker"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -1043,8 +1387,7 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
       "key_profile": "fine_detail",
@@ -1052,18 +1395,17 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "high",
-        "contrast_p10": 150.0,
-        "soft_edge_ratio": 0.7203,
-        "boundary_to_area_ratio": 0.0474,
-        "object_component_count": 17
+        "contrast_p10": 151.0,
+        "soft_edge_ratio": 0.7007,
+        "boundary_to_area_ratio": 0.047,
+        "object_component_count": 8
       },
-      "key_stage_a_pixels": 524102,
-      "key_stage_b_enclosed_pixels": 31934,
-      "key_stage_b_edge_pixels": 6983,
+      "key_stage_a_pixels": 524269,
+      "key_stage_b_enclosed_pixels": 32006,
+      "key_stage_b_edge_pixels": 6689,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_dogwalker_trans_f02_OK.webp",
@@ -1073,9 +1415,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "b5c4d96dca4e7dbab92c921668c0611cdf2dad854f9dfdf6a47275d857783847",
+      "sha256": "494aa659f95d36b59c43f84cb1a31d847f098440311cabebb1db113d3279a84f",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.4826546,
+      "native_size": [
+        651,
+        660
+      ],
+      "visible_bounds": [
+        55,
+        3,
+        365,
+        318
+      ],
+      "visible_width_px": 310,
+      "visible_height_px": 315,
+      "visible_width_ratio": 0.738095,
+      "visible_height_ratio": 0.984375,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "11",
         "id": "pedestrian_dogwalker",
@@ -1143,10 +1503,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_11"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_11",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 174,
+          "y": 79,
+          "width": 649,
+          "height": 647
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 648,
+          "height": 649
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.75,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 210,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_dogwalker",
+        "motion_profile_id": "mp_pedestrian_dogwalker",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "dogwalker"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -1196,8 +1588,7 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
       "key_profile": "soft_edge",
@@ -1206,17 +1597,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 153.0,
-        "soft_edge_ratio": 0.7259,
-        "boundary_to_area_ratio": 0.0447,
+        "soft_edge_ratio": 0.7058,
+        "boundary_to_area_ratio": 0.0444,
         "object_component_count": 1
       },
-      "key_stage_a_pixels": 562282,
-      "key_stage_b_enclosed_pixels": 145,
-      "key_stage_b_edge_pixels": 2028,
+      "key_stage_a_pixels": 562171,
+      "key_stage_b_enclosed_pixels": 137,
+      "key_stage_b_edge_pixels": 2007,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_dogwalker_trans_f03_OK.webp",
@@ -1226,9 +1616,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "dcc35ad6be64f4995265b0623059c212dbb8eaae20cf8001b6abd2a3aec78fd5",
+      "sha256": "0e96f5fd51cdc25df2a1f3f49fb184012d8b75ce782dd63eeadcdffd1ccae27d",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.4826546,
+      "native_size": [
+        663,
+        655
+      ],
+      "visible_bounds": [
+        52,
+        6,
+        368,
+        318
+      ],
+      "visible_width_px": 316,
+      "visible_height_px": 312,
+      "visible_width_ratio": 0.752381,
+      "visible_height_ratio": 0.975,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "11",
         "id": "pedestrian_dogwalker",
@@ -1296,10 +1704,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_11"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_11",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 174,
+          "y": 79,
+          "width": 649,
+          "height": 647
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 648,
+          "height": 649
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.75,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 210,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_dogwalker",
+        "motion_profile_id": "mp_pedestrian_dogwalker",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "dogwalker"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -1349,27 +1789,25 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
-      "key_profile": "fine_detail",
+      "key_profile": "soft_edge",
       "key_metrics": {
         "edge_type": "soft",
-        "detail_grade": "high",
+        "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 150.0,
-        "soft_edge_ratio": 0.7232,
-        "boundary_to_area_ratio": 0.0473,
-        "object_component_count": 10
+        "contrast_p10": 151.0,
+        "soft_edge_ratio": 0.7066,
+        "boundary_to_area_ratio": 0.0469,
+        "object_component_count": 5
       },
-      "key_stage_a_pixels": 525373,
-      "key_stage_b_enclosed_pixels": 30477,
-      "key_stage_b_edge_pixels": 6852,
+      "key_stage_a_pixels": 526849,
+      "key_stage_b_enclosed_pixels": 30531,
+      "key_stage_b_edge_pixels": 4976,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_dogwalker_trans_f04_OK.webp",
@@ -1379,9 +1817,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "bc77a7256f0f46048fd8634822cbc2dbaa4d7c8a545ede6685ba1f1cd688d015",
+      "sha256": "48ad528af73a477bb6ba0e0b8a5b4e8e3261e0062d1055a039fe74594b251ea9",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.4826546,
+      "native_size": [
+        658,
+        660
+      ],
+      "visible_bounds": [
+        53,
+        3,
+        367,
+        318
+      ],
+      "visible_width_px": 314,
+      "visible_height_px": 315,
+      "visible_width_ratio": 0.747619,
+      "visible_height_ratio": 0.984375,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "11",
         "id": "pedestrian_dogwalker",
@@ -1449,10 +1905,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_11"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_11",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 174,
+          "y": 79,
+          "width": 649,
+          "height": 647
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 648,
+          "height": 649
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.75,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 210,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_dogwalker",
+        "motion_profile_id": "mp_pedestrian_dogwalker",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "dogwalker"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -1502,27 +1990,25 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
-      "key_profile": "fine_detail",
+      "key_profile": "soft_edge",
       "key_metrics": {
         "edge_type": "soft",
-        "detail_grade": "high",
+        "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 150.0,
-        "soft_edge_ratio": 0.7222,
-        "boundary_to_area_ratio": 0.0469,
-        "object_component_count": 8
+        "soft_edge_ratio": 0.706,
+        "boundary_to_area_ratio": 0.0467,
+        "object_component_count": 4
       },
-      "key_stage_a_pixels": 522814,
-      "key_stage_b_enclosed_pixels": 32145,
-      "key_stage_b_edge_pixels": 7110,
+      "key_stage_a_pixels": 524423,
+      "key_stage_b_enclosed_pixels": 32210,
+      "key_stage_b_edge_pixels": 5304,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_dogwalker_trans_f05_OK.webp",
@@ -1532,9 +2018,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "2ee195ca1f395d3df67d37d44cbf97ede4cea9bc628413bc3500791435307f8f",
+      "sha256": "8d76ded63683885e82f3508d03805a9d282c0ec773f2e5ef723126a23c9524bc",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.4826546,
+      "native_size": [
+        652,
+        663
+      ],
+      "visible_bounds": [
+        54,
+        2,
+        365,
+        318
+      ],
+      "visible_width_px": 311,
+      "visible_height_px": 316,
+      "visible_width_ratio": 0.740476,
+      "visible_height_ratio": 0.9875,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": -0.5,
+      "approval": "approved",
       "integration": {
         "nr": "11",
         "id": "pedestrian_dogwalker",
@@ -1602,10 +2106,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_11"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_11",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 174,
+          "y": 79,
+          "width": 649,
+          "height": 647
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 648,
+          "height": 649
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.75,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 210,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_dogwalker",
+        "motion_profile_id": "mp_pedestrian_dogwalker",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "dogwalker"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -1655,8 +2191,7 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
       "key_profile": "soft_edge",
@@ -1665,17 +2200,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 151.0,
-        "soft_edge_ratio": 0.735,
-        "boundary_to_area_ratio": 0.0447,
-        "object_component_count": 2
+        "soft_edge_ratio": 0.7249,
+        "boundary_to_area_ratio": 0.0445,
+        "object_component_count": 3
       },
-      "key_stage_a_pixels": 562903,
-      "key_stage_b_enclosed_pixels": 212,
-      "key_stage_b_edge_pixels": 2114,
+      "key_stage_a_pixels": 562850,
+      "key_stage_b_enclosed_pixels": 228,
+      "key_stage_b_edge_pixels": 1928,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_dogwalker_trans_f06_OK.webp",
@@ -1685,9 +2219,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "3d1b78525ff4ee45bf2a0c0ce0773203e7b89d4d6a022c51a9d2e483c11952e0",
+      "sha256": "3bc9fca7ee3018bf9cdd12faae1b79d7aefedce450104cd1b78a96bc7aa9a936",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.4826546,
+      "native_size": [
+        664,
+        659
+      ],
+      "visible_bounds": [
+        52,
+        4,
+        368,
+        318
+      ],
+      "visible_width_px": 316,
+      "visible_height_px": 314,
+      "visible_width_ratio": 0.752381,
+      "visible_height_ratio": 0.98125,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "11",
         "id": "pedestrian_dogwalker",
@@ -1755,10 +2307,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_11"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_11",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 174,
+          "y": 79,
+          "width": 649,
+          "height": 647
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 648,
+          "height": 649
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.75,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 210,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_dogwalker",
+        "motion_profile_id": "mp_pedestrian_dogwalker",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "dogwalker"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -1808,27 +2392,25 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
-      "key_profile": "fine_detail",
+      "key_profile": "soft_edge",
       "key_metrics": {
         "edge_type": "soft",
-        "detail_grade": "high",
+        "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 150.0,
-        "soft_edge_ratio": 0.7321,
-        "boundary_to_area_ratio": 0.0475,
-        "object_component_count": 14
+        "soft_edge_ratio": 0.7069,
+        "boundary_to_area_ratio": 0.0473,
+        "object_component_count": 7
       },
-      "key_stage_a_pixels": 524920,
-      "key_stage_b_enclosed_pixels": 29994,
-      "key_stage_b_edge_pixels": 7078,
+      "key_stage_a_pixels": 526602,
+      "key_stage_b_enclosed_pixels": 30106,
+      "key_stage_b_edge_pixels": 5183,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_skater_trans_f01_OK.webp",
@@ -1838,9 +2420,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "95cdcd54008932ca20681cb9c45144d5cf20a1e8899a1062e1b1c312928b047f",
+      "sha256": "2f9e65777e550bb5db39444d089fa029ae5c292e41603c390d023ee608596bb1",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.494590417,
+      "native_size": [
+        384,
+        647
+      ],
+      "visible_bounds": [
+        117,
+        2,
+        303,
+        318
+      ],
+      "visible_width_px": 186,
+      "visible_height_px": 316,
+      "visible_width_ratio": 0.442857,
+      "visible_height_ratio": 0.9875,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "12",
         "id": "pedestrian_skater",
@@ -1908,10 +2508,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_12"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_12",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 306,
+          "y": 80,
+          "width": 374,
+          "height": 637
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 428,
+          "height": 609
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.2,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 144,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_skater",
+        "motion_profile_id": "mp_pedestrian_skater",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "skater"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -1970,17 +2602,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 148.0,
-        "soft_edge_ratio": 0.6761,
-        "boundary_to_area_ratio": 0.0393,
-        "object_component_count": 3
+        "soft_edge_ratio": 0.6624,
+        "boundary_to_area_ratio": 0.0392,
+        "object_component_count": 2
       },
-      "key_stage_a_pixels": 600832,
-      "key_stage_b_enclosed_pixels": 9907,
-      "key_stage_b_edge_pixels": 1590,
+      "key_stage_a_pixels": 600779,
+      "key_stage_b_enclosed_pixels": 9944,
+      "key_stage_b_edge_pixels": 1492,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_skater_trans_f02_OK.webp",
@@ -1990,9 +2621,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "a43625cc1b993ee2d8faa7c931b7f522979f4aabdbe8169848cb48e9a2ef6f9e",
+      "sha256": "4167bb6d795d28d0f62a89c5ac936c310adbdc9f559993ce98a5e19e8969985e",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.494590417,
+      "native_size": [
+        441,
+        620
+      ],
+      "visible_bounds": [
+        103,
+        15,
+        317,
+        318
+      ],
+      "visible_width_px": 214,
+      "visible_height_px": 303,
+      "visible_width_ratio": 0.509524,
+      "visible_height_ratio": 0.946875,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "12",
         "id": "pedestrian_skater",
@@ -2060,10 +2709,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_12"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_12",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 306,
+          "y": 80,
+          "width": 374,
+          "height": 637
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 428,
+          "height": 609
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.2,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 144,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_skater",
+        "motion_profile_id": "mp_pedestrian_skater",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "skater"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -2122,17 +2803,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 149.0,
-        "soft_edge_ratio": 0.7108,
-        "boundary_to_area_ratio": 0.0448,
+        "soft_edge_ratio": 0.6921,
+        "boundary_to_area_ratio": 0.0446,
         "object_component_count": 1
       },
-      "key_stage_a_pixels": 610075,
+      "key_stage_a_pixels": 610026,
       "key_stage_b_enclosed_pixels": 0,
-      "key_stage_b_edge_pixels": 371,
+      "key_stage_b_edge_pixels": 327,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_skater_trans_f03_OK.webp",
@@ -2142,9 +2822,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "f6ee3b67d771a18a20f0e50b6d5b4bd13c3f1fa028c51628635a62994ff287b5",
+      "sha256": "0e457d9ca42a1a1a1bbf04274205dbc6406c3c3cbc0b43e66b574195df9763ad",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.494590417,
+      "native_size": [
+        475,
+        587
+      ],
+      "visible_bounds": [
+        94,
+        32,
+        325,
+        318
+      ],
+      "visible_width_px": 231,
+      "visible_height_px": 286,
+      "visible_width_ratio": 0.55,
+      "visible_height_ratio": 0.89375,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": -0.5,
+      "approval": "approved",
       "integration": {
         "nr": "12",
         "id": "pedestrian_skater",
@@ -2212,10 +2910,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_12"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_12",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 306,
+          "y": 80,
+          "width": 374,
+          "height": 637
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 428,
+          "height": 609
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.2,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 144,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_skater",
+        "motion_profile_id": "mp_pedestrian_skater",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "skater"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -2274,17 +3004,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 150.0,
-        "soft_edge_ratio": 0.6945,
-        "boundary_to_area_ratio": 0.045,
+        "soft_edge_ratio": 0.6872,
+        "boundary_to_area_ratio": 0.0451,
         "object_component_count": 1
       },
-      "key_stage_a_pixels": 609480,
+      "key_stage_a_pixels": 609442,
       "key_stage_b_enclosed_pixels": 0,
-      "key_stage_b_edge_pixels": 316,
+      "key_stage_b_edge_pixels": 240,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_skater_trans_f04_OK.webp",
@@ -2294,9 +3023,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "630ae7c9d5024064cea8e1c25636302fefeb69cc67decb2939bf8cf359feae3e",
+      "sha256": "805853b342a60c5700b21492fcea0ec63c6898111beb09c07a131c1098abebae",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.494590417,
+      "native_size": [
+        490,
+        598
+      ],
+      "visible_bounds": [
+        91,
+        26,
+        329,
+        318
+      ],
+      "visible_width_px": 238,
+      "visible_height_px": 292,
+      "visible_width_ratio": 0.566667,
+      "visible_height_ratio": 0.9125,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "12",
         "id": "pedestrian_skater",
@@ -2364,10 +3111,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_12"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_12",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 306,
+          "y": 80,
+          "width": 374,
+          "height": 637
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 428,
+          "height": 609
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.2,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 144,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_skater",
+        "motion_profile_id": "mp_pedestrian_skater",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "skater"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -2426,17 +3205,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 148.0,
-        "soft_edge_ratio": 0.6993,
-        "boundary_to_area_ratio": 0.0442,
+        "soft_edge_ratio": 0.6852,
+        "boundary_to_area_ratio": 0.0441,
         "object_component_count": 1
       },
-      "key_stage_a_pixels": 606613,
+      "key_stage_a_pixels": 606558,
       "key_stage_b_enclosed_pixels": 0,
-      "key_stage_b_edge_pixels": 303,
+      "key_stage_b_edge_pixels": 271,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_skater_trans_f05_OK.webp",
@@ -2446,9 +3224,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "1e979091988963c206fae5143c756280caf08713a730557dbffcefb9318bf317",
+      "sha256": "80272213931b2b95983998b2656a12413406f7689d5c94f9bcb1bda181bf731c",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.494590417,
+      "native_size": [
+        453,
+        620
+      ],
+      "visible_bounds": [
+        100,
+        15,
+        320,
+        318
+      ],
+      "visible_width_px": 220,
+      "visible_height_px": 303,
+      "visible_width_ratio": 0.52381,
+      "visible_height_ratio": 0.946875,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "12",
         "id": "pedestrian_skater",
@@ -2516,10 +3312,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_12"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_12",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 306,
+          "y": 80,
+          "width": 374,
+          "height": 637
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 428,
+          "height": 609
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.2,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 144,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_skater",
+        "motion_profile_id": "mp_pedestrian_skater",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "skater"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -2578,17 +3406,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 148.0,
-        "soft_edge_ratio": 0.6797,
-        "boundary_to_area_ratio": 0.0446,
+        "soft_edge_ratio": 0.6581,
+        "boundary_to_area_ratio": 0.0447,
         "object_component_count": 1
       },
-      "key_stage_a_pixels": 609526,
+      "key_stage_a_pixels": 609463,
       "key_stage_b_enclosed_pixels": 0,
-      "key_stage_b_edge_pixels": 433,
+      "key_stage_b_edge_pixels": 362,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_skater_trans_f06_OK.webp",
@@ -2598,9 +3425,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "c1e9a7b0dab566b319baa38fc198fc9aac7be95396568530c99d0239586a3f5a",
+      "sha256": "417ad040f2209be45341bac07c7addc4b2454a891f28881ec63f4b3e1ecf85d0",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.494590417,
+      "native_size": [
+        384,
+        642
+      ],
+      "visible_bounds": [
+        117,
+        4,
+        303,
+        318
+      ],
+      "visible_width_px": 186,
+      "visible_height_px": 314,
+      "visible_width_ratio": 0.442857,
+      "visible_height_ratio": 0.98125,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "12",
         "id": "pedestrian_skater",
@@ -2668,10 +3513,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_12"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_12",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 306,
+          "y": 80,
+          "width": 374,
+          "height": 637
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 428,
+          "height": 609
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.2,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 144,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_skater",
+        "motion_profile_id": "mp_pedestrian_skater",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "skater"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -2730,17 +3607,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 148.0,
-        "soft_edge_ratio": 0.6764,
-        "boundary_to_area_ratio": 0.0416,
+        "soft_edge_ratio": 0.6558,
+        "boundary_to_area_ratio": 0.0418,
         "object_component_count": 2
       },
-      "key_stage_a_pixels": 602410,
-      "key_stage_b_enclosed_pixels": 9052,
-      "key_stage_b_edge_pixels": 1629,
+      "key_stage_a_pixels": 602356,
+      "key_stage_b_enclosed_pixels": 9078,
+      "key_stage_b_edge_pixels": 1522,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_wagon3pots_trans_f01_OK.webp",
@@ -2750,9 +3626,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "0e889126cd066feb92fd6b6ce84957e78db5860d9e7a2c1a1c60424d11b7837c",
+      "sha256": "a80ac6e069e05397305cb5615ba0d31d2b6d7d02ed28fde2d746be654b3630f8",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.519480519,
+      "native_size": [
+        711,
+        613
+      ],
+      "visible_bounds": [
+        27,
+        4,
+        392,
+        318
+      ],
+      "visible_width_px": 365,
+      "visible_height_px": 314,
+      "visible_width_ratio": 0.869048,
+      "visible_height_ratio": 0.98125,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": -0.5,
+      "approval": "approved",
       "integration": {
         "nr": "13",
         "id": "pedestrian_wagon3pots",
@@ -2820,10 +3714,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_13"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_13",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 114,
+          "y": 113,
+          "width": 701,
+          "height": 604
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 695,
+          "height": 605
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.95,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 234,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_wagon3pots",
+        "motion_profile_id": "mp_pedestrian_wagon3pots",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "wagon3pots"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -2874,29 +3800,29 @@
       "background": "magenta_#FF00FF",
       "processing_warnings": [
         "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 8 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 9 small enclosed magenta component(s) to protect fine artwork details.",
         "Pass B retained 4 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 7 small enclosed magenta component(s) to protect fine artwork details.",
         "Pass B retained 6 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
-      "key_profile": "soft_edge",
+      "key_profile": "fine_detail",
       "key_metrics": {
         "edge_type": "soft",
-        "detail_grade": "low",
+        "detail_grade": "high",
         "contrast_group": "high",
         "contrast_p10": 149.0,
-        "soft_edge_ratio": 0.73,
-        "boundary_to_area_ratio": 0.0511,
-        "object_component_count": 3
+        "soft_edge_ratio": 0.7108,
+        "boundary_to_area_ratio": 0.0507,
+        "object_component_count": 11
       },
-      "key_stage_a_pixels": 545108,
-      "key_stage_b_enclosed_pixels": 1856,
-      "key_stage_b_edge_pixels": 4599,
+      "key_stage_a_pixels": 543313,
+      "key_stage_b_enclosed_pixels": 1893,
+      "key_stage_b_edge_pixels": 6214,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_wagon3pots_trans_f02_OK.webp",
@@ -2906,9 +3832,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "34115e23f0bce991d13613ef064f9e44b2f84f39d20dffbd94d7429f995065c4",
+      "sha256": "44d2836b2682b30d16f0ea1d961bceb232805d487b33d9baf61ff7d1feb97379",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.519480519,
+      "native_size": [
+        691,
+        614
+      ],
+      "visible_bounds": [
+        32,
+        3,
+        387,
+        318
+      ],
+      "visible_width_px": 355,
+      "visible_height_px": 315,
+      "visible_width_ratio": 0.845238,
+      "visible_height_ratio": 0.984375,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": -0.5,
+      "approval": "approved",
       "integration": {
         "nr": "13",
         "id": "pedestrian_wagon3pots",
@@ -2976,10 +3920,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_13"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_13",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 114,
+          "y": 113,
+          "width": 701,
+          "height": 604
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 695,
+          "height": 605
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.95,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 234,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_wagon3pots",
+        "motion_profile_id": "mp_pedestrian_wagon3pots",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "wagon3pots"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -3030,9 +4006,10 @@
       "background": "magenta_#FF00FF",
       "processing_warnings": [
         "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 8 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 9 small enclosed magenta component(s) to protect fine artwork details.",
         "Pass B retained 4 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 7 small enclosed magenta component(s) to protect fine artwork details.",
         "Pass B retained 6 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
@@ -3042,17 +4019,16 @@
         "detail_grade": "high",
         "contrast_group": "high",
         "contrast_p10": 149.0,
-        "soft_edge_ratio": 0.749,
-        "boundary_to_area_ratio": 0.0471,
-        "object_component_count": 13
+        "soft_edge_ratio": 0.7387,
+        "boundary_to_area_ratio": 0.0467,
+        "object_component_count": 10
       },
-      "key_stage_a_pixels": 546993,
-      "key_stage_b_enclosed_pixels": 1855,
-      "key_stage_b_edge_pixels": 6516,
+      "key_stage_a_pixels": 547492,
+      "key_stage_b_enclosed_pixels": 1738,
+      "key_stage_b_edge_pixels": 5997,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_wagon3pots_trans_f03_OK.webp",
@@ -3062,9 +4038,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "3b40768f0c2e9c700073be06b81b80e00f90ea1c25394f0b1911da2518f25b5a",
+      "sha256": "a59751c64bf622623ca1509e20cce01b0e43e23ceda8ba76e1e391b7bdda21b4",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.519480519,
+      "native_size": [
+        713,
+        614
+      ],
+      "visible_bounds": [
+        27,
+        3,
+        393,
+        318
+      ],
+      "visible_width_px": 366,
+      "visible_height_px": 315,
+      "visible_width_ratio": 0.871429,
+      "visible_height_ratio": 0.984375,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "13",
         "id": "pedestrian_wagon3pots",
@@ -3132,10 +4126,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_13"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_13",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 114,
+          "y": 113,
+          "width": 701,
+          "height": 604
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 695,
+          "height": 605
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.95,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 234,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_wagon3pots",
+        "motion_profile_id": "mp_pedestrian_wagon3pots",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "wagon3pots"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -3186,29 +4212,29 @@
       "background": "magenta_#FF00FF",
       "processing_warnings": [
         "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 8 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 9 small enclosed magenta component(s) to protect fine artwork details.",
         "Pass B retained 4 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 7 small enclosed magenta component(s) to protect fine artwork details.",
         "Pass B retained 6 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
-      "key_profile": "soft_edge",
+      "key_profile": "fine_detail",
       "key_metrics": {
         "edge_type": "soft",
-        "detail_grade": "low",
+        "detail_grade": "high",
         "contrast_group": "high",
-        "contrast_p10": 148.0,
-        "soft_edge_ratio": 0.716,
-        "boundary_to_area_ratio": 0.05,
-        "object_component_count": 5
+        "contrast_p10": 149.0,
+        "soft_edge_ratio": 0.7012,
+        "boundary_to_area_ratio": 0.0499,
+        "object_component_count": 10
       },
-      "key_stage_a_pixels": 544742,
-      "key_stage_b_enclosed_pixels": 1977,
-      "key_stage_b_edge_pixels": 4917,
+      "key_stage_a_pixels": 542995,
+      "key_stage_b_enclosed_pixels": 2070,
+      "key_stage_b_edge_pixels": 6395,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_wagon3pots_trans_f04_OK.webp",
@@ -3218,9 +4244,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "1f0683b2b4ab3d700909bfb082c93d8555e06969f1b636a40330326e9ed5e811",
+      "sha256": "9b75607e8062eba92b55fa564e527ab4e9d22ad2e362aaec5c1608b6f81affb7",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.519480519,
+      "native_size": [
+        712,
+        614
+      ],
+      "visible_bounds": [
+        27,
+        3,
+        393,
+        318
+      ],
+      "visible_width_px": 366,
+      "visible_height_px": 315,
+      "visible_width_ratio": 0.871429,
+      "visible_height_ratio": 0.984375,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "13",
         "id": "pedestrian_wagon3pots",
@@ -3288,10 +4332,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_13"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_13",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 114,
+          "y": 113,
+          "width": 701,
+          "height": 604
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 695,
+          "height": 605
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.95,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 234,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_wagon3pots",
+        "motion_profile_id": "mp_pedestrian_wagon3pots",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "wagon3pots"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -3342,9 +4418,10 @@
       "background": "magenta_#FF00FF",
       "processing_warnings": [
         "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 8 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 9 small enclosed magenta component(s) to protect fine artwork details.",
         "Pass B retained 4 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 7 small enclosed magenta component(s) to protect fine artwork details.",
         "Pass B retained 6 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
@@ -3353,18 +4430,17 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "high",
-        "contrast_p10": 148.0,
-        "soft_edge_ratio": 0.7308,
-        "boundary_to_area_ratio": 0.05,
+        "contrast_p10": 149.0,
+        "soft_edge_ratio": 0.7206,
+        "boundary_to_area_ratio": 0.0496,
         "object_component_count": 9
       },
-      "key_stage_a_pixels": 542786,
-      "key_stage_b_enclosed_pixels": 1883,
-      "key_stage_b_edge_pixels": 6692,
+      "key_stage_a_pixels": 543035,
+      "key_stage_b_enclosed_pixels": 1901,
+      "key_stage_b_edge_pixels": 6210,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "pedestrian_wagon3pots_trans_f05_OK.webp",
@@ -3374,165 +4450,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 6,
-      "sha256": "2ead96e0901f4032af0929e921f8b43c4db289df4675a4a1b966be97b6bcde1c",
+      "sha256": "bea259beedc105cc9ec43d3ded90ebdacb1181c7789b4aae6262a49baa743327",
       "status": "OK",
       "reason": null,
-      "integration": {
-        "nr": "13",
-        "id": "pedestrian_wagon3pots",
-        "asset_status": "base",
-        "replaces_or_extends": "base_13",
-        "drive_filename": "scenes--S01_growshop--l0_behind--pedestrian_wagon3pots__loop3x2__m_NEW.jpg",
-        "repo_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW.jpg",
-        "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW.jpg",
-        "layer": "l0_behind",
-        "mode": "loop3x2",
-        "size_class": "m",
-        "columns": 3,
-        "rows": 2,
-        "frame_count": 6,
-        "background": "magenta_#FF00FF",
-        "blend_mode": "normal",
-        "anchor": "bottom_center",
-        "cells_or_frames": {
-          "fps": 6,
-          "frames": [
-            "f01-f06: KCanG-Easter-Egg – lächelnde Person zieht roten Bollerwagen mit exakt 3 Topfpflanzen & Vorhängeschloss nach rechts."
-          ]
-        },
-        "layout": "single_sequence",
-        "schema_version": 2,
-        "frames_per_sequence": 6,
-        "sequences": [
-          {
-            "id": "pedestrian_wagon3pots",
-            "row": 1,
-            "fps": 6,
-            "playback": "loop",
-            "order": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6
-            ]
-          }
-        ],
-        "anchor_source": "bottom_center",
-        "source_manifest": "S01_growshop_manifest.json",
-        "integration_resolved": {
-          "layout": "single_sequence",
-          "sequences": [
-            {
-              "id": "pedestrian_wagon3pots",
-              "row": 1,
-              "fps": 6,
-              "playback": "loop",
-              "order": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6
-              ]
-            }
-          ],
-          "background": "magenta_#FF00FF",
-          "blend_mode": "normal",
-          "anchor_source": "bottom_center",
-          "layer": "l0_behind"
-        },
-        "batch": "S01_growshop",
-        "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_13"
-      },
-      "integration_resolved": {
-        "layout": "single_sequence",
-        "sequences": [
-          {
-            "id": "pedestrian_wagon3pots",
-            "row": 1,
-            "fps": 6,
-            "playback": "loop",
-            "order": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6
-            ]
-          }
-        ],
-        "background": "magenta_#FF00FF",
-        "blend_mode": "normal",
-        "anchor_source": "bottom_center",
-        "layer": "l0_behind"
-      },
-      "sequence": {
-        "id": "pedestrian_wagon3pots",
-        "row": 1,
-        "fps": 6,
-        "playback": "loop",
-        "order": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "group": null,
-        "trigger": null,
-        "reverse_playback": null,
-        "reverse_trigger": null,
-        "frames_per_sequence": 6
-      },
-      "anchor_source": "bottom_center",
-      "anchor_applied": "bottom_center",
-      "blend_mode": "normal",
-      "layer": "l0_behind",
-      "background": "magenta_#FF00FF",
-      "processing_warnings": [
-        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 8 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 4 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 6 small enclosed magenta component(s) to protect fine artwork details."
+      "applied_scale": 0.519480519,
+      "native_size": [
+        689,
+        616
       ],
-      "keying_pipeline": "two_pass_v1",
-      "key_profile": "soft_edge",
-      "key_metrics": {
-        "edge_type": "soft",
-        "detail_grade": "low",
-        "contrast_group": "high",
-        "contrast_p10": 148.0,
-        "soft_edge_ratio": 0.7386,
-        "boundary_to_area_ratio": 0.0474,
-        "object_component_count": 6
-      },
-      "key_stage_a_pixels": 548742,
-      "key_stage_b_enclosed_pixels": 1726,
-      "key_stage_b_edge_pixels": 4672,
-      "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
-      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
+      "visible_bounds": [
+        33,
+        2,
+        387,
+        318
+      ],
+      "visible_width_px": 354,
+      "visible_height_px": 316,
+      "visible_width_ratio": 0.842857,
+      "visible_height_ratio": 0.9875,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
       "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
-    },
-    {
-      "file": "pedestrian_wagon3pots_trans_f06_OK.webp",
-      "w": 420,
-      "h": 320,
-      "anchor": "bottom_center",
-      "offset_x": 0,
-      "offset_y": 0,
-      "frames": 6,
-      "sha256": "7b06efc5a9e9a264195730aa26ea810a93ab19facfa492d73f7099577e8b7f77",
-      "status": "OK",
-      "reason": null,
       "integration": {
         "nr": "13",
         "id": "pedestrian_wagon3pots",
@@ -3600,10 +4538,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_13"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_13",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 114,
+          "y": 113,
+          "width": 701,
+          "height": 604
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 695,
+          "height": 605
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.95,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 234,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_wagon3pots",
+        "motion_profile_id": "mp_pedestrian_wagon3pots",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "wagon3pots"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -3654,9 +4624,10 @@
       "background": "magenta_#FF00FF",
       "processing_warnings": [
         "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 8 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 9 small enclosed magenta component(s) to protect fine artwork details.",
         "Pass B retained 4 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 7 small enclosed magenta component(s) to protect fine artwork details.",
         "Pass B retained 6 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
@@ -3666,29 +4637,252 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 149.0,
-        "soft_edge_ratio": 0.7346,
-        "boundary_to_area_ratio": 0.0499,
-        "object_component_count": 5
+        "soft_edge_ratio": 0.7318,
+        "boundary_to_area_ratio": 0.0472,
+        "object_component_count": 4
       },
-      "key_stage_a_pixels": 544611,
-      "key_stage_b_enclosed_pixels": 1940,
-      "key_stage_b_edge_pixels": 4533,
+      "key_stage_a_pixels": 549044,
+      "key_stage_b_enclosed_pixels": 1620,
+      "key_stage_b_edge_pixels": 4281,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
+      "approved_at": "2026-12-29T05:23:35+00:00"
+    },
+    {
+      "file": "pedestrian_wagon3pots_trans_f06_OK.webp",
+      "w": 420,
+      "h": 320,
+      "anchor": "bottom_center",
+      "offset_x": 0,
+      "offset_y": 0,
+      "frames": 6,
+      "sha256": "5eda2e0555be0968b88a78afb16647fed9e3141eafdff67c30df0010629212c9",
+      "status": "OK",
+      "reason": null,
+      "applied_scale": 0.519480519,
+      "native_size": [
+        714,
+        615
+      ],
+      "visible_bounds": [
+        26,
+        3,
+        393,
+        318
+      ],
+      "visible_width_px": 367,
+      "visible_height_px": 315,
+      "visible_width_ratio": 0.87381,
+      "visible_height_ratio": 0.984375,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": -0.5,
       "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "integration": {
+        "nr": "13",
+        "id": "pedestrian_wagon3pots",
+        "asset_status": "base",
+        "replaces_or_extends": "base_13",
+        "drive_filename": "scenes--S01_growshop--l0_behind--pedestrian_wagon3pots__loop3x2__m_NEW.jpg",
+        "repo_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW.jpg",
+        "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW.jpg",
+        "layer": "l0_behind",
+        "mode": "loop3x2",
+        "size_class": "m",
+        "columns": 3,
+        "rows": 2,
+        "frame_count": 6,
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor": "bottom_center",
+        "cells_or_frames": {
+          "fps": 6,
+          "frames": [
+            "f01-f06: KCanG-Easter-Egg – lächelnde Person zieht roten Bollerwagen mit exakt 3 Topfpflanzen & Vorhängeschloss nach rechts."
+          ]
+        },
+        "layout": "single_sequence",
+        "schema_version": 2,
+        "frames_per_sequence": 6,
+        "sequences": [
+          {
+            "id": "pedestrian_wagon3pots",
+            "row": 1,
+            "fps": 6,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "anchor_source": "bottom_center",
+        "source_manifest": "S01_growshop_manifest.json",
+        "integration_resolved": {
+          "layout": "single_sequence",
+          "sequences": [
+            {
+              "id": "pedestrian_wagon3pots",
+              "row": 1,
+              "fps": 6,
+              "playback": "loop",
+              "order": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ],
+          "background": "magenta_#FF00FF",
+          "blend_mode": "normal",
+          "anchor_source": "bottom_center",
+          "layer": "l0_behind"
+        },
+        "batch": "S01_growshop_427baa27",
+        "first_seen": "2026-12-16",
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_13",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 906,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 114,
+          "y": 113,
+          "width": 701,
+          "height": 604
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 695,
+          "height": 605
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.95,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 234,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_pedestrian_wagon3pots",
+        "motion_profile_id": "mp_pedestrian_wagon3pots",
+        "variant_group_id": "vg_sidewalk_pedestrians",
+        "variant_id": "wagon3pots"
+      },
+      "integration_resolved": {
+        "layout": "single_sequence",
+        "sequences": [
+          {
+            "id": "pedestrian_wagon3pots",
+            "row": 1,
+            "fps": 6,
+            "playback": "loop",
+            "order": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "background": "magenta_#FF00FF",
+        "blend_mode": "normal",
+        "anchor_source": "bottom_center",
+        "layer": "l0_behind"
+      },
+      "sequence": {
+        "id": "pedestrian_wagon3pots",
+        "row": 1,
+        "fps": 6,
+        "playback": "loop",
+        "order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "group": null,
+        "trigger": null,
+        "reverse_playback": null,
+        "reverse_trigger": null,
+        "frames_per_sequence": 6
+      },
+      "anchor_source": "bottom_center",
+      "anchor_applied": "bottom_center",
+      "blend_mode": "normal",
+      "layer": "l0_behind",
+      "background": "magenta_#FF00FF",
+      "processing_warnings": [
+        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 9 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 4 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 7 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 6 small enclosed magenta component(s) to protect fine artwork details."
+      ],
+      "keying_pipeline": "two_pass_v1",
+      "key_profile": "fine_detail",
+      "key_metrics": {
+        "edge_type": "soft",
+        "detail_grade": "high",
+        "contrast_group": "high",
+        "contrast_p10": 149.0,
+        "soft_edge_ratio": 0.7278,
+        "boundary_to_area_ratio": 0.0493,
+        "object_component_count": 8
+      },
+      "key_stage_a_pixels": 543159,
+      "key_stage_b_enclosed_pixels": 1791,
+      "key_stage_b_edge_pixels": 6062,
+      "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
+      "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "sky_street_day_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "bb803eb8e39838999b6426109cdb25ccc4456e6c64e58f43709b1890efc364d5",
+      "sha256": "b1d26ac97f71c4068e85c4d6230c187be161e56bc6cc0baa0dba419c8d61e8d2",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "02",
         "id": "sky_street_day",
@@ -3723,10 +4917,42 @@
           "anchor_source": "top_left",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_02"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_02",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "neither",
+        "animation_sequence_id": null,
+        "motion_profile_id": null,
+        "variant_group_id": "vg_backdrop_time_weather",
+        "variant_id": "day"
       },
       "integration_resolved": {
         "layout": null,
@@ -3737,25 +4963,41 @@
         "layer": "l0_behind"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "normal",
       "layer": "l0_behind",
       "background": "opaque",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "sky_street_evening_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "469c0be3758f843dbeb47cf996ebcd8c0246634bc82549f1a035ea3a8300330e",
+      "sha256": "781f76b87fb38fb6fc0fe81f18731e77016f359a8877c1eec77cbca9e55967f1",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "03",
         "id": "sky_street_evening",
@@ -3790,10 +5032,42 @@
           "anchor_source": "top_left",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_03"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_03",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "neither",
+        "animation_sequence_id": null,
+        "motion_profile_id": null,
+        "variant_group_id": "vg_backdrop_time_weather",
+        "variant_id": "evening"
       },
       "integration_resolved": {
         "layout": null,
@@ -3804,25 +5078,41 @@
         "layer": "l0_behind"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "normal",
       "layer": "l0_behind",
       "background": "opaque",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "sky_street_night_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "1a9b9134e5afa9855832d00661ac4abc06e5fdb029103e382ef85688044b05d0",
+      "sha256": "36371b8b8a5d0b12640a6658cf7b668a5d7ca0d3b5e22f05a8d4327f2a5bcfe6",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "04",
         "id": "sky_street_night",
@@ -3857,10 +5147,42 @@
           "anchor_source": "top_left",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_04"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_04",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "neither",
+        "animation_sequence_id": null,
+        "motion_profile_id": null,
+        "variant_group_id": "vg_backdrop_time_weather",
+        "variant_id": "night"
       },
       "integration_resolved": {
         "layout": null,
@@ -3871,25 +5193,41 @@
         "layer": "l0_behind"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "normal",
       "layer": "l0_behind",
       "background": "opaque",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "sky_street_rain_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "30d384d3dd2c0a59a7abf01a328dbfbf90ddd2e382a864b63474eb4485832d68",
+      "sha256": "757ca53edd0172b1c9e1435d95c5cd725722d1efd1134e5e305301844a19199c",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "05",
         "id": "sky_street_rain",
@@ -3924,10 +5262,42 @@
           "anchor_source": "top_left",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_05"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_05",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "neither",
+        "animation_sequence_id": null,
+        "motion_profile_id": null,
+        "variant_group_id": "vg_backdrop_time_weather",
+        "variant_id": "rain"
       },
       "integration_resolved": {
         "layout": null,
@@ -3938,13 +5308,11 @@
         "layer": "l0_behind"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "normal",
       "layer": "l0_behind",
       "background": "opaque",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_car_mint_trans_f01_OK.webp",
@@ -3954,9 +5322,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "d6002f74d30d226d2ebb99641d2e260ccd6eb45026a785e0321e63d262251d8d",
+      "sha256": "46b633760f8c115daa1f1f526648e008e4587b84661fd6461186c854ac6abc70",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.350877193,
+      "native_size": [
+        1197,
+        531
+      ],
+      "visible_bounds": [
+        1,
+        135,
+        419,
+        319
+      ],
+      "visible_width_px": 418,
+      "visible_height_px": 184,
+      "visible_width_ratio": 0.995238,
+      "visible_height_ratio": 0.575,
+      "visible_bottom_gap_px": 1,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "06",
         "id": "vehicle_car_mint",
@@ -4020,10 +5406,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_06"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_06",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 118,
+          "y": 176,
+          "width": 1187,
+          "height": 521
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1186,
+          "height": 525
+        },
+        "physical_dimensions_m": {
+          "width_m": 3.8,
+          "height_m": 1.5
+        },
+        "visible_dimensions_px": {
+          "width_px": 456,
+          "height_px": 180,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_car_mint",
+        "motion_profile_id": "mp_vehicle_car_mint",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "car_mint"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -4075,17 +5493,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 166.0,
-        "soft_edge_ratio": 0.6902,
-        "boundary_to_area_ratio": 0.0083,
+        "soft_edge_ratio": 0.6581,
+        "boundary_to_area_ratio": 0.0082,
         "object_component_count": 1
       },
-      "key_stage_a_pixels": 597713,
+      "key_stage_a_pixels": 597701,
       "key_stage_b_enclosed_pixels": 0,
-      "key_stage_b_edge_pixels": 44,
+      "key_stage_b_edge_pixels": 23,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_car_mint_trans_f02_OK.webp",
@@ -4095,9 +5512,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "824d7ceb9614fb4d011bf2923d302f53a63ad69b751891ac3e33be3e5a62b361",
+      "sha256": "2c7244696945735db56ac72607ef7d7893b4d05d4ec29b003e1f313a52cdd8e6",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.350877193,
+      "native_size": [
+        1194,
+        544
+      ],
+      "visible_bounds": [
+        1,
+        130,
+        418,
+        319
+      ],
+      "visible_width_px": 417,
+      "visible_height_px": 189,
+      "visible_width_ratio": 0.992857,
+      "visible_height_ratio": 0.590625,
+      "visible_bottom_gap_px": 1,
+      "visible_center_offset_x_px": -0.5,
+      "approval": "approved",
       "integration": {
         "nr": "06",
         "id": "vehicle_car_mint",
@@ -4161,10 +5596,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_06"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_06",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 118,
+          "y": 176,
+          "width": 1187,
+          "height": 521
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1186,
+          "height": 525
+        },
+        "physical_dimensions_m": {
+          "width_m": 3.8,
+          "height_m": 1.5
+        },
+        "visible_dimensions_px": {
+          "width_px": 456,
+          "height_px": 180,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_car_mint",
+        "motion_profile_id": "mp_vehicle_car_mint",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "car_mint"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -4215,18 +5682,17 @@
         "edge_type": "soft",
         "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 165.0,
-        "soft_edge_ratio": 0.6767,
+        "contrast_p10": 166.0,
+        "soft_edge_ratio": 0.6632,
         "boundary_to_area_ratio": 0.0083,
         "object_component_count": 1
       },
-      "key_stage_a_pixels": 592019,
+      "key_stage_a_pixels": 591967,
       "key_stage_b_enclosed_pixels": 0,
-      "key_stage_b_edge_pixels": 30,
+      "key_stage_b_edge_pixels": 9,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_car_mint_trans_f03_OK.webp",
@@ -4236,9 +5702,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "3170fd6051f9514a4228e37f18466e62c5fe0adca74910a86fb7e050dadf8f1c",
+      "sha256": "d7e17b1ef44a9adffc1e0f1480d1643bff83df4dbc2a2d24206eb4b65e492ff9",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.350877193,
+      "native_size": [
+        1196,
+        532
+      ],
+      "visible_bounds": [
+        1,
+        134,
+        419,
+        318
+      ],
+      "visible_width_px": 418,
+      "visible_height_px": 184,
+      "visible_width_ratio": 0.995238,
+      "visible_height_ratio": 0.575,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "06",
         "id": "vehicle_car_mint",
@@ -4302,10 +5786,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_06"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_06",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 118,
+          "y": 176,
+          "width": 1187,
+          "height": 521
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1186,
+          "height": 525
+        },
+        "physical_dimensions_m": {
+          "width_m": 3.8,
+          "height_m": 1.5
+        },
+        "visible_dimensions_px": {
+          "width_px": 456,
+          "height_px": 180,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_car_mint",
+        "motion_profile_id": "mp_vehicle_car_mint",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "car_mint"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -4357,17 +5873,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 164.0,
-        "soft_edge_ratio": 0.6838,
+        "soft_edge_ratio": 0.6716,
         "boundary_to_area_ratio": 0.0083,
         "object_component_count": 1
       },
-      "key_stage_a_pixels": 598873,
+      "key_stage_a_pixels": 598830,
       "key_stage_b_enclosed_pixels": 0,
-      "key_stage_b_edge_pixels": 51,
+      "key_stage_b_edge_pixels": 29,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_car_mint_trans_f04_OK.webp",
@@ -4377,9 +5892,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "b6861d1c31dfc8299efa85742ccc65ee9ba830c74c83e48a23bd5cd03e46aba0",
+      "sha256": "34e89942cc6d6e82c5790e1b3ab0115d3290e594e3cdea462db2f45210b3462f",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.350877193,
+      "native_size": [
+        1197,
+        532
+      ],
+      "visible_bounds": [
+        1,
+        134,
+        419,
+        318
+      ],
+      "visible_width_px": 418,
+      "visible_height_px": 184,
+      "visible_width_ratio": 0.995238,
+      "visible_height_ratio": 0.575,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "06",
         "id": "vehicle_car_mint",
@@ -4443,10 +5976,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_06"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_06",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 118,
+          "y": 176,
+          "width": 1187,
+          "height": 521
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1186,
+          "height": 525
+        },
+        "physical_dimensions_m": {
+          "width_m": 3.8,
+          "height_m": 1.5
+        },
+        "visible_dimensions_px": {
+          "width_px": 456,
+          "height_px": 180,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_car_mint",
+        "motion_profile_id": "mp_vehicle_car_mint",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "car_mint"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -4498,17 +6063,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 164.0,
-        "soft_edge_ratio": 0.689,
+        "soft_edge_ratio": 0.662,
         "boundary_to_area_ratio": 0.0083,
         "object_component_count": 1
       },
-      "key_stage_a_pixels": 598930,
+      "key_stage_a_pixels": 598890,
       "key_stage_b_enclosed_pixels": 0,
-      "key_stage_b_edge_pixels": 68,
+      "key_stage_b_edge_pixels": 36,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_cargobike_trans_f01_OK.webp",
@@ -4518,9 +6082,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "64f9883c9c759f7219ec880697c73432d034926f3a4a49824c6fc3223c3d3743",
+      "sha256": "5ccbfb1fae24e7d3bf3556584159e35ec8f544ae167f4295cfc4918443b15056",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.493066256,
+      "native_size": [
+        850,
+        648
+      ],
+      "visible_bounds": [
+        2,
+        2,
+        417,
+        318
+      ],
+      "visible_width_px": 415,
+      "visible_height_px": 316,
+      "visible_width_ratio": 0.988095,
+      "visible_height_ratio": 0.9875,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": -0.5,
+      "approval": "approved",
       "integration": {
         "nr": "08",
         "id": "vehicle_cargobike",
@@ -4584,10 +6166,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_08"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_08",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 325,
+          "y": 80,
+          "width": 840,
+          "height": 638
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 840,
+          "height": 638
+        },
+        "physical_dimensions_m": {
+          "width_m": 2.3,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 276,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_cargobike",
+        "motion_profile_id": "mp_vehicle_cargobike",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "cargobike"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -4633,9 +6247,10 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 6 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 4 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 9 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
       "key_profile": "fine_detail",
@@ -4643,18 +6258,17 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "high",
-        "contrast_p10": 134.0,
-        "soft_edge_ratio": 0.7581,
-        "boundary_to_area_ratio": 0.0455,
-        "object_component_count": 55
+        "contrast_p10": 135.0,
+        "soft_edge_ratio": 0.7411,
+        "boundary_to_area_ratio": 0.045,
+        "object_component_count": 31
       },
-      "key_stage_a_pixels": 804413,
-      "key_stage_b_enclosed_pixels": 34080,
-      "key_stage_b_edge_pixels": 20806,
+      "key_stage_a_pixels": 804616,
+      "key_stage_b_enclosed_pixels": 34271,
+      "key_stage_b_edge_pixels": 20170,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_cargobike_trans_f02_OK.webp",
@@ -4664,9 +6278,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "33fa4d175334352a4a4174daaafd89bc597378828f51e078edba29917bc122eb",
+      "sha256": "57148409f3fac73a56268375080dbbc678c9f30f6f952beae4eae024566fb9f8",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.493066256,
+      "native_size": [
+        850,
+        648
+      ],
+      "visible_bounds": [
+        2,
+        2,
+        417,
+        318
+      ],
+      "visible_width_px": 415,
+      "visible_height_px": 316,
+      "visible_width_ratio": 0.988095,
+      "visible_height_ratio": 0.9875,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": -0.5,
+      "approval": "approved",
       "integration": {
         "nr": "08",
         "id": "vehicle_cargobike",
@@ -4730,10 +6362,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_08"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_08",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 325,
+          "y": 80,
+          "width": 840,
+          "height": 638
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 840,
+          "height": 638
+        },
+        "physical_dimensions_m": {
+          "width_m": 2.3,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 276,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_cargobike",
+        "motion_profile_id": "mp_vehicle_cargobike",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "cargobike"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -4779,9 +6443,10 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 6 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 4 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 9 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
       "key_profile": "fine_detail",
@@ -4790,17 +6455,16 @@
         "detail_grade": "high",
         "contrast_group": "high",
         "contrast_p10": 134.0,
-        "soft_edge_ratio": 0.7477,
-        "boundary_to_area_ratio": 0.0468,
-        "object_component_count": 60
+        "soft_edge_ratio": 0.7205,
+        "boundary_to_area_ratio": 0.0463,
+        "object_component_count": 32
       },
-      "key_stage_a_pixels": 805147,
-      "key_stage_b_enclosed_pixels": 32228,
-      "key_stage_b_edge_pixels": 20802,
+      "key_stage_a_pixels": 805321,
+      "key_stage_b_enclosed_pixels": 32497,
+      "key_stage_b_edge_pixels": 20101,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_cargobike_trans_f03_OK.webp",
@@ -4810,9 +6474,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "4c2ba3764dfcfa898f7aa184571c5051260976f939175b146a8e51b539fe1a5d",
+      "sha256": "08adb922ec97e50fa5f25dbfafa4a243a9219e813e9404226c51dfea7122e21f",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.493066256,
+      "native_size": [
+        850,
+        648
+      ],
+      "visible_bounds": [
+        2,
+        2,
+        417,
+        318
+      ],
+      "visible_width_px": 415,
+      "visible_height_px": 316,
+      "visible_width_ratio": 0.988095,
+      "visible_height_ratio": 0.9875,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": -0.5,
+      "approval": "approved",
       "integration": {
         "nr": "08",
         "id": "vehicle_cargobike",
@@ -4876,10 +6558,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_08"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_08",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 325,
+          "y": 80,
+          "width": 840,
+          "height": 638
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 840,
+          "height": 638
+        },
+        "physical_dimensions_m": {
+          "width_m": 2.3,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 276,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_cargobike",
+        "motion_profile_id": "mp_vehicle_cargobike",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "cargobike"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -4925,9 +6639,10 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 6 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 4 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 9 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
       "key_profile": "fine_detail",
@@ -4935,18 +6650,17 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "high",
-        "contrast_p10": 131.0,
-        "soft_edge_ratio": 0.7401,
-        "boundary_to_area_ratio": 0.047,
-        "object_component_count": 64
+        "contrast_p10": 133.0,
+        "soft_edge_ratio": 0.7173,
+        "boundary_to_area_ratio": 0.0464,
+        "object_component_count": 27
       },
-      "key_stage_a_pixels": 803810,
-      "key_stage_b_enclosed_pixels": 32632,
-      "key_stage_b_edge_pixels": 21008,
+      "key_stage_a_pixels": 803984,
+      "key_stage_b_enclosed_pixels": 33082,
+      "key_stage_b_edge_pixels": 20233,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_cargobike_trans_f04_OK.webp",
@@ -4956,9 +6670,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "3533aadd1a6d0efde0f1bac39aeab5eb2b303455ef8462bb04c5d66a7da68bbf",
+      "sha256": "c8982d5e901f9e88ce752839bf5ec959e7fcf7b8baaabbc62748191a181f1f81",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.493066256,
+      "native_size": [
+        849,
+        649
+      ],
+      "visible_bounds": [
+        2,
+        2,
+        417,
+        318
+      ],
+      "visible_width_px": 415,
+      "visible_height_px": 316,
+      "visible_width_ratio": 0.988095,
+      "visible_height_ratio": 0.9875,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": -0.5,
+      "approval": "approved",
       "integration": {
         "nr": "08",
         "id": "vehicle_cargobike",
@@ -5022,10 +6754,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_08"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_08",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 325,
+          "y": 80,
+          "width": 840,
+          "height": 638
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 840,
+          "height": 638
+        },
+        "physical_dimensions_m": {
+          "width_m": 2.3,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 276,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_cargobike",
+        "motion_profile_id": "mp_vehicle_cargobike",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "cargobike"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -5071,9 +6835,10 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 6 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details."
+        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 4 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 9 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
       "key_profile": "fine_detail",
@@ -5082,17 +6847,16 @@
         "detail_grade": "high",
         "contrast_group": "high",
         "contrast_p10": 132.0,
-        "soft_edge_ratio": 0.76,
-        "boundary_to_area_ratio": 0.0483,
-        "object_component_count": 73
+        "soft_edge_ratio": 0.7422,
+        "boundary_to_area_ratio": 0.0471,
+        "object_component_count": 42
       },
-      "key_stage_a_pixels": 804382,
-      "key_stage_b_enclosed_pixels": 33094,
-      "key_stage_b_edge_pixels": 21756,
+      "key_stage_a_pixels": 804545,
+      "key_stage_b_enclosed_pixels": 33307,
+      "key_stage_b_edge_pixels": 21157,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_scooter_trans_f01_OK.webp",
@@ -5102,9 +6866,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "f48fcb560ccf6b2e3a45a31a5de415edd34917c72afb93913395c24a6d3d08ea",
+      "sha256": "c1192db2b58edd503f70cb7318714f5b2d63c61915ab2ed3743857506750aa82",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.491551459,
+      "native_size": [
+        472,
+        650
+      ],
+      "visible_bounds": [
+        96,
+        2,
+        324,
+        318
+      ],
+      "visible_width_px": 228,
+      "visible_height_px": 316,
+      "visible_width_ratio": 0.542857,
+      "visible_height_ratio": 0.9875,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "09",
         "id": "vehicle_scooter",
@@ -5168,10 +6950,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_09"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_09",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 509,
+          "y": 79,
+          "width": 462,
+          "height": 640
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 462,
+          "height": 641
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.25,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 150,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_scooter",
+        "motion_profile_id": "mp_vehicle_scooter",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "scooter"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -5217,8 +7031,7 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 4 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details.",
         "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
@@ -5227,18 +7040,17 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "high",
-        "contrast_p10": 145.0,
-        "soft_edge_ratio": 0.7644,
-        "boundary_to_area_ratio": 0.0479,
-        "object_component_count": 8
+        "contrast_p10": 146.0,
+        "soft_edge_ratio": 0.7525,
+        "boundary_to_area_ratio": 0.0477,
+        "object_component_count": 9
       },
-      "key_stage_a_pixels": 909945,
-      "key_stage_b_enclosed_pixels": 27508,
-      "key_stage_b_edge_pixels": 7909,
+      "key_stage_a_pixels": 910055,
+      "key_stage_b_enclosed_pixels": 27609,
+      "key_stage_b_edge_pixels": 7567,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_scooter_trans_f02_OK.webp",
@@ -5248,9 +7060,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "223acfacbea86c774a5b74a7057808094d1fc7974085cd115cdbbb69d328760c",
+      "sha256": "a362aea8b9de83c7953af964d9a251e8329d5509e7c8b2279fba381b38e40d27",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.491551459,
+      "native_size": [
+        473,
+        651
+      ],
+      "visible_bounds": [
+        95,
+        2,
+        324,
+        318
+      ],
+      "visible_width_px": 229,
+      "visible_height_px": 316,
+      "visible_width_ratio": 0.545238,
+      "visible_height_ratio": 0.9875,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": -0.5,
+      "approval": "approved",
       "integration": {
         "nr": "09",
         "id": "vehicle_scooter",
@@ -5314,10 +7144,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_09"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_09",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 509,
+          "y": 79,
+          "width": 462,
+          "height": 640
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 462,
+          "height": 641
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.25,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 150,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_scooter",
+        "motion_profile_id": "mp_vehicle_scooter",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "scooter"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -5363,8 +7225,7 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 4 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details.",
         "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
@@ -5374,17 +7235,16 @@
         "detail_grade": "high",
         "contrast_group": "high",
         "contrast_p10": 144.0,
-        "soft_edge_ratio": 0.7708,
-        "boundary_to_area_ratio": 0.0475,
-        "object_component_count": 20
+        "soft_edge_ratio": 0.7643,
+        "boundary_to_area_ratio": 0.0466,
+        "object_component_count": 10
       },
-      "key_stage_a_pixels": 910163,
-      "key_stage_b_enclosed_pixels": 27317,
-      "key_stage_b_edge_pixels": 7836,
+      "key_stage_a_pixels": 910272,
+      "key_stage_b_enclosed_pixels": 27426,
+      "key_stage_b_edge_pixels": 7549,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_scooter_trans_f03_OK.webp",
@@ -5394,9 +7254,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "dd5d0595cd5bb00a4fe0807fc81b070be8a8f397e374e48e251026e76f6d9e5a",
+      "sha256": "d5c8ddf5631f871a58494c02f55162f8fbb1850200d0fea472112132807f73b7",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.491551459,
+      "native_size": [
+        472,
+        651
+      ],
+      "visible_bounds": [
+        96,
+        2,
+        324,
+        318
+      ],
+      "visible_width_px": 228,
+      "visible_height_px": 316,
+      "visible_width_ratio": 0.542857,
+      "visible_height_ratio": 0.9875,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "09",
         "id": "vehicle_scooter",
@@ -5460,10 +7338,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_09"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_09",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 509,
+          "y": 79,
+          "width": 462,
+          "height": 640
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 462,
+          "height": 641
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.25,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 150,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_scooter",
+        "motion_profile_id": "mp_vehicle_scooter",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "scooter"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -5509,8 +7419,7 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 4 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details.",
         "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
@@ -5519,18 +7428,17 @@
         "edge_type": "soft",
         "detail_grade": "high",
         "contrast_group": "high",
-        "contrast_p10": 145.0,
-        "soft_edge_ratio": 0.7975,
-        "boundary_to_area_ratio": 0.0473,
-        "object_component_count": 8
+        "contrast_p10": 147.0,
+        "soft_edge_ratio": 0.7677,
+        "boundary_to_area_ratio": 0.0469,
+        "object_component_count": 9
       },
-      "key_stage_a_pixels": 910104,
-      "key_stage_b_enclosed_pixels": 27373,
-      "key_stage_b_edge_pixels": 7630,
+      "key_stage_a_pixels": 910193,
+      "key_stage_b_enclosed_pixels": 27571,
+      "key_stage_b_edge_pixels": 7281,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_scooter_trans_f04_OK.webp",
@@ -5540,9 +7448,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "3f2d130898135c8666ee763104f6993d218773ba356316d5eeec3d618a8d3d6b",
+      "sha256": "c589d4beaa23a40c88639ccc4040b522937f299aff204f87bf5d6f38295c94b3",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.491551459,
+      "native_size": [
+        473,
+        651
+      ],
+      "visible_bounds": [
+        95,
+        2,
+        324,
+        318
+      ],
+      "visible_width_px": 229,
+      "visible_height_px": 316,
+      "visible_width_ratio": 0.545238,
+      "visible_height_ratio": 0.9875,
+      "visible_bottom_gap_px": 2,
+      "visible_center_offset_x_px": -0.5,
+      "approval": "approved",
       "integration": {
         "nr": "09",
         "id": "vehicle_scooter",
@@ -5606,10 +7532,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_09"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_09",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 509,
+          "y": 79,
+          "width": 462,
+          "height": 640
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 462,
+          "height": 641
+        },
+        "physical_dimensions_m": {
+          "width_m": 1.25,
+          "height_m": 1.75
+        },
+        "visible_dimensions_px": {
+          "width_px": 150,
+          "height_px": 210,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_scooter",
+        "motion_profile_id": "mp_vehicle_scooter",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "scooter"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -5655,28 +7613,26 @@
       "layer": "l0_behind",
       "background": "magenta_#FF00FF",
       "processing_warnings": [
-        "Pass B retained 4 small enclosed magenta component(s) to protect fine artwork details.",
-        "Pass B retained 2 small enclosed magenta component(s) to protect fine artwork details.",
+        "Pass B retained 3 small enclosed magenta component(s) to protect fine artwork details.",
         "Pass B retained 1 small enclosed magenta component(s) to protect fine artwork details."
       ],
       "keying_pipeline": "two_pass_v1",
-      "key_profile": "fine_detail",
+      "key_profile": "soft_edge",
       "key_metrics": {
         "edge_type": "soft",
-        "detail_grade": "high",
+        "detail_grade": "low",
         "contrast_group": "high",
-        "contrast_p10": 144.0,
-        "soft_edge_ratio": 0.7753,
-        "boundary_to_area_ratio": 0.0481,
-        "object_component_count": 12
+        "contrast_p10": 145.0,
+        "soft_edge_ratio": 0.7405,
+        "boundary_to_area_ratio": 0.0472,
+        "object_component_count": 6
       },
-      "key_stage_a_pixels": 909440,
-      "key_stage_b_enclosed_pixels": 27506,
-      "key_stage_b_edge_pixels": 8148,
+      "key_stage_a_pixels": 910650,
+      "key_stage_b_enclosed_pixels": 27693,
+      "key_stage_b_edge_pixels": 6811,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_van_white_trans_f01_OK.webp",
@@ -5686,9 +7642,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "3421ee9d4cfd69b9f152496df36b2089ef87cfca4395276384c1f5b5436c6a02",
+      "sha256": "e62ee592471d3158924a0b86cf6255f9540b2c9588631b7695fd5af26e9e75bc",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.349708576,
+      "native_size": [
+        1201,
+        583
+      ],
+      "visible_bounds": [
+        1,
+        117,
+        419,
+        319
+      ],
+      "visible_width_px": 418,
+      "visible_height_px": 202,
+      "visible_width_ratio": 0.995238,
+      "visible_height_ratio": 0.63125,
+      "visible_bottom_gap_px": 1,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "07",
         "id": "vehicle_van_white",
@@ -5752,10 +7726,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_07"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_07",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 110,
+          "y": 145,
+          "width": 1191,
+          "height": 573
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1191,
+          "height": 573
+        },
+        "physical_dimensions_m": {
+          "width_m": 5.2,
+          "height_m": 2.35
+        },
+        "visible_dimensions_px": {
+          "width_px": 624,
+          "height_px": 282,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_van_white",
+        "motion_profile_id": "mp_vehicle_van_white",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "van_white"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -5807,17 +7813,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 174.0,
-        "soft_edge_ratio": 0.6937,
+        "soft_edge_ratio": 0.6843,
         "boundary_to_area_ratio": 0.0074,
         "object_component_count": 1
       },
-      "key_stage_a_pixels": 525834,
+      "key_stage_a_pixels": 525782,
       "key_stage_b_enclosed_pixels": 0,
-      "key_stage_b_edge_pixels": 35,
+      "key_stage_b_edge_pixels": 23,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_van_white_trans_f02_OK.webp",
@@ -5827,9 +7832,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "e9929ae0b98a6a649f102db37c8e5b76f717e98671759ade4a4aabf15fe89994",
+      "sha256": "0482a07aff010e970cb5f310a6e3ab16955ad7d9745f49bd5d1bc94bf87e2747",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.349708576,
+      "native_size": [
+        1201,
+        584
+      ],
+      "visible_bounds": [
+        1,
+        117,
+        419,
+        319
+      ],
+      "visible_width_px": 418,
+      "visible_height_px": 202,
+      "visible_width_ratio": 0.995238,
+      "visible_height_ratio": 0.63125,
+      "visible_bottom_gap_px": 1,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "07",
         "id": "vehicle_van_white",
@@ -5893,10 +7916,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_07"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_07",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 110,
+          "y": 145,
+          "width": 1191,
+          "height": 573
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1191,
+          "height": 573
+        },
+        "physical_dimensions_m": {
+          "width_m": 5.2,
+          "height_m": 2.35
+        },
+        "visible_dimensions_px": {
+          "width_px": 624,
+          "height_px": 282,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_van_white",
+        "motion_profile_id": "mp_vehicle_van_white",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "van_white"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -5948,17 +8003,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 173.0,
-        "soft_edge_ratio": 0.696,
+        "soft_edge_ratio": 0.6672,
         "boundary_to_area_ratio": 0.0074,
         "object_component_count": 1
       },
-      "key_stage_a_pixels": 526533,
+      "key_stage_a_pixels": 526541,
       "key_stage_b_enclosed_pixels": 0,
-      "key_stage_b_edge_pixels": 53,
+      "key_stage_b_edge_pixels": 30,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_van_white_trans_f03_OK.webp",
@@ -5968,9 +8022,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "712b321f8f83baac67b88616ad9cff69f34eb059b86fc77559be95a242166274",
+      "sha256": "bac6b8ba635daae3b9ce52830474591c6ae3c337d2731a4fc3cf421d62b09107",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.349708576,
+      "native_size": [
+        1201,
+        582
+      ],
+      "visible_bounds": [
+        1,
+        117,
+        419,
+        319
+      ],
+      "visible_width_px": 418,
+      "visible_height_px": 202,
+      "visible_width_ratio": 0.995238,
+      "visible_height_ratio": 0.63125,
+      "visible_bottom_gap_px": 1,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "07",
         "id": "vehicle_van_white",
@@ -6034,10 +8106,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_07"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_07",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 110,
+          "y": 145,
+          "width": 1191,
+          "height": 573
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1191,
+          "height": 573
+        },
+        "physical_dimensions_m": {
+          "width_m": 5.2,
+          "height_m": 2.35
+        },
+        "visible_dimensions_px": {
+          "width_px": 624,
+          "height_px": 282,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_van_white",
+        "motion_profile_id": "mp_vehicle_van_white",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "van_white"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -6089,17 +8193,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 173.0,
-        "soft_edge_ratio": 0.6838,
+        "soft_edge_ratio": 0.6602,
         "boundary_to_area_ratio": 0.0074,
         "object_component_count": 1
       },
-      "key_stage_a_pixels": 526424,
+      "key_stage_a_pixels": 526442,
       "key_stage_b_enclosed_pixels": 0,
-      "key_stage_b_edge_pixels": 29,
+      "key_stage_b_edge_pixels": 18,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "vehicle_van_white_trans_f04_OK.webp",
@@ -6109,9 +8212,27 @@
       "offset_x": 0,
       "offset_y": 0,
       "frames": 4,
-      "sha256": "80e86c1dbe20e093a2bcaafce831616274f42ee08761781ec577046f7d61f074",
+      "sha256": "d382d0aee47505e16039964e22c05e89a21ac8194f779ed91f2969d41320db67",
       "status": "OK",
       "reason": null,
+      "applied_scale": 0.349708576,
+      "native_size": [
+        1200,
+        582
+      ],
+      "visible_bounds": [
+        1,
+        117,
+        419,
+        319
+      ],
+      "visible_width_px": 418,
+      "visible_height_px": 202,
+      "visible_width_ratio": 0.995238,
+      "visible_height_ratio": 0.63125,
+      "visible_bottom_gap_px": 1,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "07",
         "id": "vehicle_van_white",
@@ -6175,10 +8296,42 @@
           "anchor_source": "bottom_center",
           "layer": "l0_behind"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_07"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_07",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 1360,
+          "height": 765
+        },
+        "visible_bounds": {
+          "x": 110,
+          "y": 145,
+          "width": 1191,
+          "height": 573
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1191,
+          "height": 573
+        },
+        "physical_dimensions_m": {
+          "width_m": 5.2,
+          "height_m": 2.35
+        },
+        "visible_dimensions_px": {
+          "width_px": 624,
+          "height_px": 282,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_and_motion",
+        "animation_sequence_id": "anim_vehicle_van_white",
+        "motion_profile_id": "mp_vehicle_van_white",
+        "variant_group_id": "vg_street_vehicles",
+        "variant_id": "van_white"
       },
       "integration_resolved": {
         "layout": "single_sequence",
@@ -6230,17 +8383,16 @@
         "detail_grade": "low",
         "contrast_group": "high",
         "contrast_p10": 173.0,
-        "soft_edge_ratio": 0.6591,
+        "soft_edge_ratio": 0.6485,
         "boundary_to_area_ratio": 0.0074,
         "object_component_count": 1
       },
-      "key_stage_a_pixels": 526818,
+      "key_stage_a_pixels": 526748,
       "key_stage_b_enclosed_pixels": 0,
-      "key_stage_b_edge_pixels": 39,
+      "key_stage_b_edge_pixels": 19,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     }
   ]
 }

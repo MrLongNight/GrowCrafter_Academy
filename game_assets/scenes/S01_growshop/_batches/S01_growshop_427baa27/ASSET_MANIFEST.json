@@ -1,0 +1,6154 @@
+{
+  "schema_version": "2.0",
+  "scene_id": "S01_growshop",
+  "project": "GrowCrafter Academy",
+  "scope": "complete_active_scene_set",
+  "aspect_ratio": "16:9",
+  "reference_resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "global_scale": {
+    "virtual_pixels_per_game_meter": 120,
+    "game_meters_per_virtual_pixel": 0.0083333333
+  },
+  "perspective_presentation": {
+    "projection": "one_point_frontal_interior",
+    "back_wall_floor_y_px": 860,
+    "back_wall_ceiling_y_px": 155,
+    "back_wall_height_px": 705,
+    "assumed_real_room_height_m": 3.0,
+    "interior_camera_zoom_factor": 1.9583,
+    "note": "Perspektivische Kameradarstellung ändert nicht den globalen Objektmaßstab von 120 px/m."
+  },
+  "source_format": "jpg",
+  "output_format": "webp",
+  "total_assets": 57,
+  "layer_counts": {
+    "l0_behind": 12,
+    "l1_base": 1,
+    "l2_dynamic": 27,
+    "l3_occlusion": 3,
+    "l4_fx_light": 14
+  },
+  "notes": [
+    "Kanonischer Szenenpfad: game_assets/scenes/S01_growshop/ (keine Legacy-Pfade).",
+    "Thekenfront-Blende (l3_occlusion) wird 1:1 aus cleanplate (x=456, y=708, w=490, h=280 auf 1920x1080) ausgeschnitten.",
+    "Umfasst alle 55 verifizierten Drive-Assets plus die 2 neuen Bestellterminal-Assets (order_terminal_wall & order_terminal_pov_frame) = 57 Assets gesamt.",
+    "Alle 57 Assets sind pixelgenau auf sichtbare Motivgröße (ohne Magenta/Schwarz-Ränder) vermessen."
+  ],
+  "assets": [
+    {
+      "nr": "01",
+      "id": "cleanplate",
+      "asset_status": "base",
+      "replaces_or_extends": "base_01",
+      "drive_filename": "scenes--S01_growshop--l1_base--cleanplate__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l1_base/cleanplate__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l1_base/cleanplate__full__raw_NEW.jpg",
+      "layer": "l1_base",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "physical_dimensions_m": {
+        "width_m": 8.16,
+        "height_m": 4.59
+      },
+      "visible_dimensions_px": {
+        "width_px": 979,
+        "height_px": 551,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": null,
+      "variant_id": null,
+      "cells_or_frames": {
+        "description": "16:9 Clean Plate Growshop frontal (1-Punkt), 2 leere Eichen-/Stahlregale, leere Theke, leere Wandrahmen, breites flaches Panorama-Schaufenster + Glastür rechts (54-95%), 3 ausgeschaltete Hängelampen."
+      }
+    },
+    {
+      "nr": "02",
+      "id": "sky_street_day",
+      "asset_status": "base",
+      "replaces_or_extends": "base_02",
+      "drive_filename": "scenes--S01_growshop--l0_behind--sky_street_day__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_day__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_day__full__raw_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_backdrop_time_weather",
+      "variant_id": "day",
+      "cells_or_frames": {
+        "description": "Europäische Stadtstraße gegenüber dem Schaufenster bei sonnigem Tag (flache Parallelansicht, pastellige Hintergrundtöne)."
+      }
+    },
+    {
+      "nr": "03",
+      "id": "sky_street_evening",
+      "asset_status": "base",
+      "replaces_or_extends": "base_03",
+      "drive_filename": "scenes--S01_growshop--l0_behind--sky_street_evening__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_evening__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_evening__full__raw_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_backdrop_time_weather",
+      "variant_id": "evening",
+      "cells_or_frames": {
+        "description": "Deckungsgleiche Stadtstraße im warmen goldenen Abendlicht / Sonnenuntergang."
+      }
+    },
+    {
+      "nr": "04",
+      "id": "sky_street_night",
+      "asset_status": "base",
+      "replaces_or_extends": "base_04",
+      "drive_filename": "scenes--S01_growshop--l0_behind--sky_street_night__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_night__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_night__full__raw_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_backdrop_time_weather",
+      "variant_id": "night",
+      "cells_or_frames": {
+        "description": "Deckungsgleiche Stadtstraße bei klarer Nacht mit Mondsichel, warmen Straßenlaternen und einzelnen beleuchteten Fenstern."
+      }
+    },
+    {
+      "nr": "05",
+      "id": "sky_street_rain",
+      "asset_status": "base",
+      "replaces_or_extends": "base_05",
+      "drive_filename": "scenes--S01_growshop--l0_behind--sky_street_rain__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_rain__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/sky_street_rain__full__raw_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "opaque",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_backdrop_time_weather",
+      "variant_id": "rain",
+      "cells_or_frames": {
+        "description": "Deckungsgleiche Stadtstraße an bewölktem Regentag mit nassem, leicht reflektierendem Asphalt und Gehweg."
+      }
+    },
+    {
+      "nr": "06",
+      "id": "vehicle_car_mint",
+      "asset_status": "base",
+      "replaces_or_extends": "base_06",
+      "drive_filename": "scenes--S01_growshop--l0_behind--vehicle_car_mint__loop2x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop2x2",
+      "size_class": "m",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 1360,
+        "height": 765
+      },
+      "visible_bounds": {
+        "x": 118,
+        "y": 176,
+        "width": 1187,
+        "height": 521
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 1186,
+        "height": 525
+      },
+      "physical_dimensions_m": {
+        "width_m": 3.8,
+        "height_m": 1.5
+      },
+      "visible_dimensions_px": {
+        "width_px": 456,
+        "height_px": 180,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_and_motion",
+      "animation_sequence_id": "anim_vehicle_car_mint",
+      "motion_profile_id": "mp_vehicle_car_mint",
+      "variant_group_id": "vg_street_vehicles",
+      "variant_id": "car_mint",
+      "cells_or_frames": {
+        "fps": 8,
+        "frames": [
+          "f01-f04: Mintgrüner Kleinwagen nach rechts mit sichtbarer Fahrerin und identischen rotierenden 4-Speichen-Felgen (0°, 22.5°, 45°, 67.5°)."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "07",
+      "id": "vehicle_van_white",
+      "asset_status": "base",
+      "replaces_or_extends": "base_07",
+      "drive_filename": "scenes--S01_growshop--l0_behind--vehicle_van_white__loop2x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop2x2",
+      "size_class": "m",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 1360,
+        "height": 765
+      },
+      "visible_bounds": {
+        "x": 110,
+        "y": 145,
+        "width": 1191,
+        "height": 573
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 1191,
+        "height": 573
+      },
+      "physical_dimensions_m": {
+        "width_m": 5.2,
+        "height_m": 2.35
+      },
+      "visible_dimensions_px": {
+        "width_px": 624,
+        "height_px": 282,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_and_motion",
+      "animation_sequence_id": "anim_vehicle_van_white",
+      "motion_profile_id": "mp_vehicle_van_white",
+      "variant_group_id": "vg_street_vehicles",
+      "variant_id": "van_white",
+      "cells_or_frames": {
+        "fps": 8,
+        "frames": [
+          "f01-f04: Weißer Paket-Lieferwagen mit grünem Blatt-Symbol nach rechts, sichtbarer Fahrer mit Cap, identische 4-Speichen-Stahlfelgen."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "08",
+      "id": "vehicle_cargobike",
+      "asset_status": "base",
+      "replaces_or_extends": "base_08",
+      "drive_filename": "scenes--S01_growshop--l0_behind--vehicle_cargobike__loop2x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop2x2",
+      "size_class": "m",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 1360,
+        "height": 765
+      },
+      "visible_bounds": {
+        "x": 325,
+        "y": 80,
+        "width": 840,
+        "height": 638
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 840,
+        "height": 638
+      },
+      "physical_dimensions_m": {
+        "width_m": 2.3,
+        "height_m": 1.75
+      },
+      "visible_dimensions_px": {
+        "width_px": 276,
+        "height_px": 210,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_and_motion",
+      "animation_sequence_id": "anim_vehicle_cargobike",
+      "motion_profile_id": "mp_vehicle_cargobike",
+      "variant_group_id": "vg_street_vehicles",
+      "variant_id": "cargobike",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "f01-f04: Radfahrer auf rostorangenem E-Lastenrad mit Holzkiste voller Kräutertöpfe nach rechts (4-Frame-Tret- & Rad-Loop)."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "09",
+      "id": "vehicle_scooter",
+      "asset_status": "base",
+      "replaces_or_extends": "base_09",
+      "drive_filename": "scenes--S01_growshop--l0_behind--vehicle_scooter__loop2x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop2x2",
+      "size_class": "m",
+      "columns": 2,
+      "rows": 2,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 1360,
+        "height": 765
+      },
+      "visible_bounds": {
+        "x": 509,
+        "y": 79,
+        "width": 462,
+        "height": 640
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 462,
+        "height": 641
+      },
+      "physical_dimensions_m": {
+        "width_m": 1.25,
+        "height_m": 1.75
+      },
+      "visible_dimensions_px": {
+        "width_px": 150,
+        "height_px": 210,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_and_motion",
+      "animation_sequence_id": "anim_vehicle_scooter",
+      "motion_profile_id": "mp_vehicle_scooter",
+      "variant_group_id": "vg_street_vehicles",
+      "variant_id": "scooter",
+      "cells_or_frames": {
+        "fps": 8,
+        "frames": [
+          "f01-f04: Fahrer mit Helm & wehendem Schal auf gelbem Elektroroller nach rechts (4-Frame-Fahr-Loop)."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "10",
+      "id": "pedestrian_coffee",
+      "asset_status": "base",
+      "replaces_or_extends": "base_10",
+      "drive_filename": "scenes--S01_growshop--l0_behind--pedestrian_coffee__loop3x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop3x2",
+      "size_class": "m",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 906,
+        "height": 765
+      },
+      "visible_bounds": {
+        "x": 279,
+        "y": 70,
+        "width": 393,
+        "height": 665
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 321,
+        "height": 669
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.85,
+        "height_m": 1.75
+      },
+      "visible_dimensions_px": {
+        "width_px": 102,
+        "height_px": 210,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_and_motion",
+      "animation_sequence_id": "anim_pedestrian_coffee",
+      "motion_profile_id": "mp_pedestrian_coffee",
+      "variant_group_id": "vg_sidewalk_pedestrians",
+      "variant_id": "coffee",
+      "cells_or_frames": {
+        "fps": 7,
+        "frames": [
+          "f01-f06: Alltags-Passant mit Kaffeebecher & Papiertüte im 6-Frame-Gehzyklus nach rechts."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "11",
+      "id": "pedestrian_dogwalker",
+      "asset_status": "base",
+      "replaces_or_extends": "base_11",
+      "drive_filename": "scenes--S01_growshop--l0_behind--pedestrian_dogwalker__loop3x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop3x2",
+      "size_class": "m",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 906,
+        "height": 765
+      },
+      "visible_bounds": {
+        "x": 174,
+        "y": 79,
+        "width": 649,
+        "height": 647
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 648,
+        "height": 649
+      },
+      "physical_dimensions_m": {
+        "width_m": 1.75,
+        "height_m": 1.75
+      },
+      "visible_dimensions_px": {
+        "width_px": 210,
+        "height_px": 210,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_and_motion",
+      "animation_sequence_id": "anim_pedestrian_dogwalker",
+      "motion_profile_id": "mp_pedestrian_dogwalker",
+      "variant_group_id": "vg_sidewalk_pedestrians",
+      "variant_id": "dogwalker",
+      "cells_or_frames": {
+        "fps": 7,
+        "frames": [
+          "f01-f06: Hundegängerin mit Hund an der Leine im 6-Frame-Gehzyklus nach rechts."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "12",
+      "id": "pedestrian_skater",
+      "asset_status": "base",
+      "replaces_or_extends": "base_12",
+      "drive_filename": "scenes--S01_growshop--l0_behind--pedestrian_skater__loop3x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop3x2",
+      "size_class": "m",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 906,
+        "height": 765
+      },
+      "visible_bounds": {
+        "x": 306,
+        "y": 80,
+        "width": 374,
+        "height": 637
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 428,
+        "height": 609
+      },
+      "physical_dimensions_m": {
+        "width_m": 1.2,
+        "height_m": 1.75
+      },
+      "visible_dimensions_px": {
+        "width_px": 144,
+        "height_px": 210,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_and_motion",
+      "animation_sequence_id": "anim_pedestrian_skater",
+      "motion_profile_id": "mp_pedestrian_skater",
+      "variant_group_id": "vg_sidewalk_pedestrians",
+      "variant_id": "skater",
+      "cells_or_frames": {
+        "fps": 7,
+        "frames": [
+          "f01-f06: Skater mit Kopfhörern auf Longboard im 6-Frame-Roll-/Abstoß-Zyklus nach rechts."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "13",
+      "id": "pedestrian_wagon3pots",
+      "asset_status": "base",
+      "replaces_or_extends": "base_13",
+      "drive_filename": "scenes--S01_growshop--l0_behind--pedestrian_wagon3pots__loop3x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW.jpg",
+      "layer": "l0_behind",
+      "mode": "loop3x2",
+      "size_class": "m",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 906,
+        "height": 765
+      },
+      "visible_bounds": {
+        "x": 114,
+        "y": 113,
+        "width": 701,
+        "height": 604
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 695,
+        "height": 605
+      },
+      "physical_dimensions_m": {
+        "width_m": 1.95,
+        "height_m": 1.75
+      },
+      "visible_dimensions_px": {
+        "width_px": 234,
+        "height_px": 210,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_and_motion",
+      "animation_sequence_id": "anim_pedestrian_wagon3pots",
+      "motion_profile_id": "mp_pedestrian_wagon3pots",
+      "variant_group_id": "vg_sidewalk_pedestrians",
+      "variant_id": "wagon3pots",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "f01-f06: KCanG-Easter-Egg – lächelnde Person zieht roten Bollerwagen mit exakt 3 Topfpflanzen & Vorhängeschloss nach rechts."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "14",
+      "id": "tent_demo",
+      "asset_status": "base",
+      "replaces_or_extends": "base_14",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--tent_demo__grid2x1__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/tent_demo__grid2x1__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/tent_demo__grid2x1__xl_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid2x1",
+      "size_class": "xl",
+      "columns": 2,
+      "rows": 1,
+      "frame_count": 2,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 1360,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 208,
+        "y": 118,
+        "width": 1035,
+        "height": 1296
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 1065,
+        "height": 1296
+      },
+      "physical_dimensions_m": {
+        "width_m": 1.2,
+        "height_m": 2.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 144,
+        "height_px": 240,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_demo_tent_state",
+      "variant_id": "closed_or_open",
+      "cells_or_frames": {
+        "cells": [
+          "[1] Geschlossenes mattschwarzes Demo-Growzelt mit grünen Reißverschlüssen",
+          "[2] Offenes Demo-Growzelt mit aufgerollter Tür, silbernem Innenraum, ausgeschalteter LED-Bar und leerer Bodenwanne"
+        ]
+      }
+    },
+    {
+      "nr": "15",
+      "id": "shopkeeper_idle_loop",
+      "asset_status": "correction",
+      "replaces_or_extends": "replaces_15",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_idle__loop4x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x1",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 1,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 120,
+        "y": 105,
+        "width": 443,
+        "height": 1349
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 446,
+        "height": 1349
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.6,
+        "height_m": 1.78
+      },
+      "visible_dimensions_px": {
+        "width_px": 72,
+        "height_px": 214,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_shopkeeper_idle",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shopkeeper_floor",
+      "variant_id": "idle_loop",
+      "cells_or_frames": {
+        "fps": 4,
+        "frames": [
+          "f01: Neutral stehend, ruhiges Lächeln",
+          "f02: Leichtes Einatmen, Schultern minimal gehoben",
+          "f03: Entspanntes Blinzeln (Augen geschlossen)",
+          "f04: Ausatmen zurück in neutrale Idle-Pose"
+        ]
+      }
+    },
+    {
+      "nr": "16",
+      "id": "shopkeeper_talk_loop",
+      "asset_status": "correction",
+      "replaces_or_extends": "replaces_16",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_talk__loop4x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x1",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 1,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 116,
+        "y": 127,
+        "width": 440,
+        "height": 1327
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 438,
+        "height": 1326
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.62,
+        "height_m": 1.78
+      },
+      "visible_dimensions_px": {
+        "width_px": 74,
+        "height_px": 214,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_shopkeeper_talk",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shopkeeper_floor",
+      "variant_id": "talk_loop",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "f01: Sprechend, rechte Hand erklärend vor der Brust",
+          "f02: Mund weiter geöffnet, aktive Handgeste",
+          "f03: Beide Hände locker erklärend nach vorn",
+          "f04: Freundliches Lächeln, Hände zurück an der Seite"
+        ]
+      }
+    },
+    {
+      "nr": "17",
+      "id": "customer_hoodie_browse_loop",
+      "asset_status": "correction",
+      "replaces_or_extends": "replaces_17",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--customer_hoodie_browse__loop4x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x1",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 1,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 0,
+        "y": 139,
+        "width": 680,
+        "height": 1265
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 657,
+        "height": 1264
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.65,
+        "height_m": 1.76
+      },
+      "visible_dimensions_px": {
+        "width_px": 78,
+        "height_px": 211,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_customer_hoodie_browse",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_customers_browsing",
+      "variant_id": "hoodie_loop",
+      "cells_or_frames": {
+        "fps": 3,
+        "frames": [
+          "f01: Kunde im dunklen Hoodie mit Rucksack schaut ins obere Regal",
+          "f02: Dreht sich leicht und greift ins mittlere Fach",
+          "f03: Begutachtet Produkt im Regal",
+          "f04: Zurück in ruhige Stehpose mit Blick ins Regal"
+        ]
+      }
+    },
+    {
+      "nr": "18",
+      "id": "customer_tote_browse_loop",
+      "asset_status": "correction",
+      "replaces_or_extends": "replaces_18",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--customer_tote_browse__loop4x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x1",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 1,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 0,
+        "y": 158,
+        "width": 680,
+        "height": 1212
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 663,
+        "height": 1212
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.65,
+        "height_m": 1.7
+      },
+      "visible_dimensions_px": {
+        "width_px": 78,
+        "height_px": 204,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_customer_tote_browse",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_customers_browsing",
+      "variant_id": "tote_loop",
+      "cells_or_frames": {
+        "fps": 3,
+        "frames": [
+          "f01: Kundin mit Strickjacke und Stoffbeutel schaut ins Regal",
+          "f02: Greift nach einer Flasche im mittleren Fach",
+          "f03: Hält und prüft das Flaschenetikett",
+          "f04: Zurück in entspannte Stöber-Pose"
+        ]
+      }
+    },
+    {
+      "nr": "15b",
+      "id": "shopkeeper_wave_loop",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "extends_15_to_16",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_wave__loop4x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x1",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 1,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 48,
+        "y": 125,
+        "width": 525,
+        "height": 1329
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 528,
+        "height": 1330
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.72,
+        "height_m": 1.78
+      },
+      "visible_dimensions_px": {
+        "width_px": 86,
+        "height_px": 214,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_shopkeeper_wave",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shopkeeper_floor",
+      "variant_id": "wave_loop",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "f01-f04: Verkäufer Ganzkörper freundlich winkend zur Begrüßung (4-Frame-Loop)."
+        ]
+      }
+    },
+    {
+      "nr": "16b",
+      "id": "shopkeeper_clipboard_loop",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "extends_15_to_16",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_clipboard__loop4x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x1",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 1,
+      "frame_count": 4,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 122,
+        "y": 142,
+        "width": 460,
+        "height": 1312
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 446,
+        "height": 1308
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.6,
+        "height_m": 1.78
+      },
+      "visible_dimensions_px": {
+        "width_px": 72,
+        "height_px": 214,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_shopkeeper_clipboard",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shopkeeper_floor",
+      "variant_id": "clipboard_loop",
+      "cells_or_frames": {
+        "fps": 4,
+        "frames": [
+          "f01-f04: Verkäufer Ganzkörper mit Klemmbrett & Stift beim Schreiben/Prüfen (4-Frame-Loop)."
+        ]
+      }
+    },
+    {
+      "nr": "15c",
+      "id": "shopkeeper_upper_idle_loop",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "extends_15_to_16",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_upper_idle__loop4x2__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 765
+      },
+      "visible_bounds": {
+        "x": 134,
+        "y": 140,
+        "width": 462,
+        "height": 607
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 470,
+        "height": 608
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.6,
+        "height_m": 0.85
+      },
+      "visible_dimensions_px": {
+        "width_px": 72,
+        "height_px": 102,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_shopkeeper_upper_idle",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shopkeeper_counter",
+      "variant_id": "upper_idle",
+      "cells_or_frames": {
+        "fps": 4,
+        "frames": [
+          "Row 1 [f01-f04]: Oberkörper neutral, leichtes Lächeln, Blinzeln, kurzes Aufhorchen",
+          "Row 2 [f05-f08]: Aufmerksamer Blick, freundliches Kopfneigen, zurück in ruhige Idle-Pose"
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "15d",
+      "id": "shopkeeper_upper_talk_loop",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "extends_15_to_16",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_upper_talk__loop4x2__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 765
+      },
+      "visible_bounds": {
+        "x": 149,
+        "y": 128,
+        "width": 436,
+        "height": 617
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 465,
+        "height": 616
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.68,
+        "height_m": 0.85
+      },
+      "visible_dimensions_px": {
+        "width_px": 82,
+        "height_px": 102,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_shopkeeper_upper_talk",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shopkeeper_counter",
+      "variant_id": "upper_talk",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "Row 1 [f01-f04]: Oberkörper sprechend (Hände vor Brust, offene rechte Hand, weiterführende Geste, Innehalten)",
+          "Row 2 [f05-f08]: Gesprächsfluss (beide Hände betonend, freundliches Nicken, Einladungsgeste, ruhiger Abschluss)"
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "16c",
+      "id": "shopkeeper_upper_explain_loop",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "extends_15_to_16",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_upper_explain__loop4x2__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 765
+      },
+      "visible_bounds": {
+        "x": 49,
+        "y": 89,
+        "width": 548,
+        "height": 657
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 503,
+        "height": 655
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.72,
+        "height_m": 0.85
+      },
+      "visible_dimensions_px": {
+        "width_px": 86,
+        "height_px": 102,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_shopkeeper_upper_explain",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shopkeeper_counter",
+      "variant_id": "upper_explain",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "Row 1 [f01-f04]: Beratend/präsentierend (offene Hand zur Seite, Blick zur Seite, erklärende Handmitte, beide Hände offen)",
+          "Row 2 [f05-f08]: Fach-Tipp (erhobener Zeigefinger, offene Präsentationshand, Zuhören, ruhige Ausgangspose)"
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "16d",
+      "id": "shopkeeper_upper_react_loop",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "extends_15_to_16",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_upper_react__loop4x2__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x2",
+      "size_class": "l",
+      "columns": 4,
+      "rows": 2,
+      "frame_count": 8,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 765
+      },
+      "visible_bounds": {
+        "x": 89,
+        "y": 154,
+        "width": 553,
+        "height": 592
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 558,
+        "height": 582
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.78,
+        "height_m": 0.85
+      },
+      "visible_dimensions_px": {
+        "width_px": 94,
+        "height_px": 102,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_shopkeeper_upper_react",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shopkeeper_counter",
+      "variant_id": "upper_react",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "Row 1 [f01-f04]: Auf Thekenkante gestützt - Lächeln, Daumen hoch, breites Lächeln mit Daumen hoch, Zwinkern mit Daumen hoch",
+          "Row 2 [f05-f08]: Jubelnd beide Hände hoch, fröhliches Klatschen, warmes Lächeln, entspannt an der Theke"
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "19",
+      "id": "floor_props",
+      "asset_status": "base",
+      "replaces_or_extends": "base_19",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--floor_props__grid3x2__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x2",
+      "size_class": "m",
+      "columns": 3,
+      "rows": 2,
+      "frame_count": 6,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 906,
+        "height": 765
+      },
+      "visible_bounds": {
+        "x": 140,
+        "y": 174,
+        "width": 650,
+        "height": 533
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 527,
+        "height": 553
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.95,
+        "height_m": 1.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 114,
+        "height_px": 120,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_floor_props",
+      "variant_id": "floor_prop_pool",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Bio-Erdsäcke auf Holzpalette, [2] Lieferkartons mit roter Sackkarre, [3] Holzkiste mit Stofftöpfen",
+          "Row 2: [1] Schirmständer mit 2 Regenschirmen, [2] Hocker mit Vorfilter-Vliesrollen, [3] Offener Versandkarton mit Aluflexschlauch"
+        ]
+      }
+    },
+    {
+      "nr": "20",
+      "id": "shelf_set_a",
+      "asset_status": "base",
+      "replaces_or_extends": "base_20",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shelf_set_a__grid3x3__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x3",
+      "size_class": "s",
+      "columns": 3,
+      "rows": 3,
+      "frame_count": 9,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 906,
+        "height": 510
+      },
+      "visible_bounds": {
+        "x": 170,
+        "y": 141,
+        "width": 623,
+        "height": 350
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 633,
+        "height": 414
+      },
+      "physical_dimensions_m": {
+        "width_m": 1.15,
+        "height_m": 0.42
+      },
+      "visible_dimensions_px": {
+        "width_px": 138,
+        "height_px": 50,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shelf_bays",
+      "variant_id": "shelf_set_a",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Bio-Flüssigdünger-Flaschen, [2] Stofftöpfe/Untersetzer/Perlit, [3] pH-/EC-Meter-Set & Pipetten",
+          "Row 2: [1] Clip-Ventilatoren & Aluflexschlauch, [2] Kraftpapier-Säcke & Schaufeln, [3] LED-Panels, Seilzüge & Zeitschaltuhren",
+          "Row 3: [1] Mini-Gewächshäuser, Einmachgläser & Schere, [2] Halb ausverkauftes Fach, [3] Kokos-Ziegel & Substratsäcke"
+        ]
+      }
+    },
+    {
+      "nr": "21",
+      "id": "shelf_set_b",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_21_extended_4x4",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shelf_set_b__grid4x4__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid4x4",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 4,
+      "frame_count": 16,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 382
+      },
+      "visible_bounds": {
+        "x": 107,
+        "y": 144,
+        "width": 551,
+        "height": 238
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 533,
+        "height": 314
+      },
+      "physical_dimensions_m": {
+        "width_m": 1.15,
+        "height_m": 0.42
+      },
+      "visible_dimensions_px": {
+        "width_px": 138,
+        "height_px": 50,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shelf_bays",
+      "variant_id": "shelf_set_b",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Smart-Klima-Controller, [2] AKF + Rohrventilator, [3] Tropfbewässerung & Pumpe, [4] Netztöpfe & Blähton",
+          "Row 2: [1] Living-Soil-Gläser/Kelp/Mykorrhiza, [2] Trockennetz/Waage/Hygrometer, [3] Samenpäckchen-Holzaufsteller (Cannabisblatt), [4] Gelb-/Blautafeln & Neemöl",
+          "Row 3: [1] Steinwolle-Trays, [2] Grower-Gießkannen & Messbecher, [3] Easter Egg: Mini-Diskokugel + Sonnenbrille zwischen LED-Treibern, [4] Pflanzdraht/Clips/Bambusstäbe",
+          "Row 4: [1] Mylar-Folie & Panzertape, [2] Pipettenflaschen & Dosierspritzen, [3] Steckdosenleisten/Timer/Kabelbinder, [4] Ernte-Trim-Trays, Handschuhe & Schere"
+        ]
+      }
+    },
+    {
+      "nr": "22",
+      "id": "counter_props_s",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_22_extended_4x3",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--counter_props_s__grid4x3__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 510
+      },
+      "visible_bounds": {
+        "x": 185,
+        "y": 111,
+        "width": 402,
+        "height": 392
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 336,
+        "height": 360
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.45,
+        "height_m": 0.45
+      },
+      "visible_dimensions_px": {
+        "width_px": 54,
+        "height_px": 54,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_counter_main_props",
+      "variant_id": "counter_props_s",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Tablet-Kassensystem Rückseite (Kundendisplay ohne Text), [2] Holz-Flyer-/Sticker-Aufsteller, [3] Hanf-Gums Testerglas mit Zange, [4] EC-Kartenterminal",
+          "Row 2: [1] Demo-Clip-Ventilator auf Standfuß, [2] Digitale Edelstahl-Tischwaage, [3] Holzkörbchen mit Pflanzbindern & Etiketten, [4] Thermo-Bondrucker",
+          "Row 3: [1] Kraftpapier-Tragetaschen mit Blatt-Icon, [2] Holz-Stiftehalter mit Markern & Schere, [3] Handdesinfektions-Spender, [4] Ausgeschalteter Hängelampenschirm"
+        ]
+      }
+    },
+    {
+      "nr": "23",
+      "id": "wall_posters_chalk",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_23_extended_4x3",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--wall_posters_chalk__grid4x3__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid4x3",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 510
+      },
+      "visible_bounds": {
+        "x": 212,
+        "y": 76,
+        "width": 352,
+        "height": 434
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 423,
+        "height": 460
+      },
+      "physical_dimensions_m": {
+        "width_m": 1.2,
+        "height_m": 0.7
+      },
+      "visible_dimensions_px": {
+        "width_px": 144,
+        "height_px": 84,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_wall_frames",
+      "variant_id": "posters_and_chalk",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1 (Hochformat-Poster ohne Rahmen): [1] Wurzel-/Mikroben-Diagramm, [2] Retro-Fuchs unter LED, [3] Blatt + durchgestrichener Mond + Haken, [4] Lichtspektrum-Kurve",
+          "Row 2 (Querformat-Kreidetafeln ohne Rahmen): [1] Prozent + Düngerflasche, [2] Regenwurm mit Doktorhut + Kaffee, [3] Lupe über Blatt + Mythen-Wolke, [4] pH-Tropfen + Thermometer + Sonne",
+          "Row 3 (Weitere Hochformat-Poster ohne Rahmen): [1] Klima-Infografik, [2] Wachstumszyklus, [3] Hydroponik-DWC-Diagramm, [4] Gießkanne & Keimlinge"
+        ]
+      }
+    },
+    {
+      "nr": "24",
+      "id": "cat_sleep_loop",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_24_extended_4x4",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--cat_sleep__loop4x4__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x4",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 4,
+      "frame_count": 16,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 382
+      },
+      "visible_bounds": {
+        "x": 107,
+        "y": 105,
+        "width": 540,
+        "height": 253
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 540,
+        "height": 260
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.52,
+        "height_m": 0.26
+      },
+      "visible_dimensions_px": {
+        "width_px": 62,
+        "height_px": 31,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_cat_sleep",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shop_cat_states",
+      "variant_id": "sleep",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "f01-f16: 16-Frame nahtloser Schlaf-, Atem-, Ohrzuck- und Schwanzspitzen-Loop der orange-getigerten Shop-Katze."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "25",
+      "id": "cat_wake_greet_loop",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_25_extended_4x4",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--cat_wake_greet__loop4x4__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x4",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 4,
+      "frame_count": 16,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 382
+      },
+      "visible_bounds": {
+        "x": 107,
+        "y": 105,
+        "width": 540,
+        "height": 253
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 549,
+        "height": 274
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.55,
+        "height_m": 0.32
+      },
+      "visible_dimensions_px": {
+        "width_px": 66,
+        "height_px": 38,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_cat_wake_greet",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shop_cat_states",
+      "variant_id": "wake_greet",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "f01-f16: 16-Frame Aufwachen, Blinzeln, Strecken mit Katzenbuckel und Hinsetzen in Brotlaib-Pose."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "26",
+      "id": "cat_groom_settle_loop",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_26_extended_4x3",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--cat_groom_settle__loop4x3__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x3",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 510
+      },
+      "visible_bounds": {
+        "x": 108,
+        "y": 109,
+        "width": 537,
+        "height": 401
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 537,
+        "height": 440
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.52,
+        "height_m": 0.4
+      },
+      "visible_dimensions_px": {
+        "width_px": 62,
+        "height_px": 48,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_cat_groom_settle",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shop_cat_states",
+      "variant_id": "groom_settle",
+      "cells_or_frames": {
+        "fps": 6,
+        "frames": [
+          "f01-f12: 12-Frame Pfote lecken, Ohr putzen, Gähnen und Wiedereinschlafen (Übergang zu cat_sleep)."
+        ]
+      },
+      "layout": "single_sequence"
+    },
+    {
+      "nr": "27",
+      "id": "animated_props_4x4",
+      "asset_status": "correction",
+      "replaces_or_extends": "replaces_27",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--animated_props__loop4x4__s_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop4x4",
+      "size_class": "s",
+      "columns": 4,
+      "rows": 4,
+      "frame_count": 16,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 382
+      },
+      "visible_bounds": {
+        "x": 205,
+        "y": 60,
+        "width": 270,
+        "height": 314
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 246,
+        "height": 319
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.38,
+        "height_m": 0.48
+      },
+      "visible_dimensions_px": {
+        "width_px": 46,
+        "height_px": 58,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_dwc_bucket",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_animated_demo_props",
+      "variant_id": "animated_props_4x4",
+      "cells_or_frames": {
+        "fps": 6,
+        "rows": [
+          "Row 1 [f01-f04]: Transparenter Hydro-DWC-Demo-Eimer (nahtloser Luftblasen- & Wellen-Loop)",
+          "Row 2 [f05-f08]: Schwenkender Clip-Ventilator (Kopf schwenkt links->mitte->rechts + drehende Rotorblätter)",
+          "Row 3 [f09-f12]: Moderner Smart-Klima-Controller (pulsierende Status-LED + wechselnde Balkenanzeige)",
+          "Row 4 [f13-f16]: Kompakter Ultraschall-Luftbefeuchter (aufsteigender, sich auflösender Dampf-Loop)"
+        ]
+      },
+      "layout": "row_groups"
+    },
+    {
+      "nr": "28",
+      "id": "counter_small_props",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_28_extended_5x4",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--counter_small_props__grid5x4__xs_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid5x4",
+      "size_class": "xs",
+      "columns": 5,
+      "rows": 4,
+      "frame_count": 20,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 544,
+        "height": 382
+      },
+      "visible_bounds": {
+        "x": 222,
+        "y": 92,
+        "width": 228,
+        "height": 290
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 252,
+        "height": 266
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.18,
+        "height_m": 0.2
+      },
+      "visible_dimensions_px": {
+        "width_px": 22,
+        "height_px": 24,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_counter_small_props",
+      "variant_id": "counter_small_props",
+      "cells_or_frames": {
+        "cells": [
+          "Row 1: [1] Bro-Science-Schauglas (Eiswürfel-Eimer), [2] pH-Stift im Ständer, [3] Einschlaglupe, [4] Visitenkartenhalter, [5] Mini-Hygrometer",
+          "Row 2: [1] Klemmbrett + Textmarker, [2] Mini-Sukkulente, [3] Trinkgeldglas mit Münzen, [4] Sticker-Rolle, [5] Pipettenflasche",
+          "Row 3: [1] Kleine mattgrüne Gießkanne, [2] Handsprühflasche, [3] Ernteschere + Juteschnur, [4] Belegspieß, [5] Kork-Glasgefäß",
+          "Row 4: [1] Mini-Zeitschaltuhr, [2] Stecketiketten-Bündel, [3] Dosierschaufel + Messbecher, [4] Notizbuch + Stift, [5] Schälchen mit Blatt-Pins"
+        ]
+      }
+    },
+    {
+      "nr": "29",
+      "id": "mug_steam_drinks_loop",
+      "asset_status": "grid_extended",
+      "replaces_or_extends": "base_29_extended_5x4",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--mug_steam__loop5x4__xs_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "loop5x4",
+      "size_class": "xs",
+      "columns": 5,
+      "rows": 4,
+      "frame_count": 20,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 544,
+        "height": 382
+      },
+      "visible_bounds": {
+        "x": 268,
+        "y": 85,
+        "width": 263,
+        "height": 287
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 219,
+        "height": 294
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.12,
+        "height_m": 0.16
+      },
+      "visible_dimensions_px": {
+        "width_px": 14,
+        "height_px": 19,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_drink_coffee",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_counter_drinks",
+      "variant_id": "drinks_4_variants",
+      "cells_or_frames": {
+        "fps": 5,
+        "rows": [
+          "Row 1 [f01-f05]: Dampfende Keramik-Kaffeetasse (5-Frame Dampf-Loop)",
+          "Row 2 [f06-f10]: Glas Cola mit Eiswürfeln (5-Frame Sprudel-Loop)",
+          "Row 3 [f11-f15]: Glas Sprudelwasser mit Zitrone (5-Frame Sprudel-Loop)",
+          "Row 4 [f16-f20]: Glas Orangenbrause mit Eiswürfeln (5-Frame Sprudel-Loop)"
+        ]
+      },
+      "layout": "row_groups"
+    },
+    {
+      "nr": "30",
+      "id": "door_security_4x3",
+      "asset_status": "correction",
+      "replaces_or_extends": "replaces_30",
+      "drive_filename": "scenes--S01_growshop--l3_occlusion--door_security__loop4x3__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW.jpg",
+      "layer": "l3_occlusion",
+      "mode": "loop4x3",
+      "size_class": "xl",
+      "columns": 4,
+      "rows": 3,
+      "frame_count": 12,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 510
+      },
+      "visible_bounds": {
+        "x": 182,
+        "y": 100,
+        "width": 361,
+        "height": 410
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 383,
+        "height": 426
+      },
+      "physical_dimensions_m": {
+        "width_m": 1.0,
+        "height_m": 2.1
+      },
+      "visible_dimensions_px": {
+        "width_px": 120,
+        "height_px": 252,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_glass_door_open",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shop_door_states",
+      "variant_id": "door_no_bell_seq",
+      "cells_or_frames": {
+        "fps": 6,
+        "rows": [
+          "Row 1 [f01-f04]: Mattschwarz gerahmte Glastür (ohne Glocke) öffnet nach innen (geschlossen -> angelehnt -> halboffen -> weit offen)",
+          "Row 2 [f05-f08]: Indoor-Überwachungskamera an Wandhalterung (Schwenk links -> halblinks -> frontal -> rechts mit roter LED)",
+          "Row 3 [f09-f12]: Horizontales Türrahmen-Personenerkennungsgerät (rote LED Standby -> aktiv -> roter Erkennungskegel nach unten -> Puls)"
+        ]
+      },
+      "layout": "row_groups"
+    },
+    {
+      "nr": "31",
+      "id": "lights_ceiling_on",
+      "asset_status": "base",
+      "replaces_or_extends": "base_31",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--lights_ceiling_on__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_on__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_on__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 535,
+        "y": 192,
+        "width": 2185,
+        "height": 889
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 2185,
+        "height": 889
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_fx_ceiling_lights",
+      "variant_id": "normal_on",
+      "cells_or_frames": {
+        "description": "Basis: Drei weiche warmweiße Lichtkegel exakt unter den drei Decken-Hängelampen aus Bild 1."
+      }
+    },
+    {
+      "nr": "31b",
+      "id": "lights_ceiling_disco_a",
+      "asset_status": "special_variant",
+      "replaces_or_extends": "extends_31",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--lights_ceiling_disco_a__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_a__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_a__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 508,
+        "y": 187,
+        "width": 2212,
+        "height": 958
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 2212,
+        "height": 958
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_fx_ceiling_disco",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_fx_ceiling_lights",
+      "variant_id": "disco_a",
+      "cells_or_frames": {
+        "fps": 2,
+        "description": "Disco-Mode Phase A: Drei Deckenlampen-Lichtkegel in Cyan, Orange und Magenta."
+      }
+    },
+    {
+      "nr": "31c",
+      "id": "lights_ceiling_disco_b",
+      "asset_status": "special_variant",
+      "replaces_or_extends": "extends_31",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--lights_ceiling_disco_b__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_b__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/lights_ceiling_disco_b__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 503,
+        "y": 186,
+        "width": 2217,
+        "height": 990
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 2217,
+        "height": 990
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_fx_ceiling_disco",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_fx_ceiling_lights",
+      "variant_id": "disco_b",
+      "cells_or_frames": {
+        "fps": 2,
+        "description": "Disco-Mode Phase B: Drei Deckenlampen-Lichtkegel in Smaragdgrün, Violett und Cyan mit feinen Bokeh-Punkten."
+      }
+    },
+    {
+      "nr": "32",
+      "id": "tent_magenta_glow",
+      "asset_status": "base",
+      "replaces_or_extends": "base_32",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--tent_magenta_glow__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_glow__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_glow__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 0,
+        "y": 524,
+        "width": 1384,
+        "height": 1006
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 1384,
+        "height": 1006
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_fx_tent_glow",
+      "variant_id": "base_glow",
+      "cells_or_frames": {
+        "description": "Basis: Weicher pink-magentafarbener LED-Lichtschein schräg aus der linken Bodenecke (offenes Demo-Zelt)."
+      }
+    },
+    {
+      "nr": "32b",
+      "id": "tent_magenta_flare_a",
+      "asset_status": "special_variant",
+      "replaces_or_extends": "extends_32",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--tent_magenta_flare_a__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_a__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_a__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 0,
+        "y": 455,
+        "width": 1388,
+        "height": 1075
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 1388,
+        "height": 1075
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_fx_tent_flare",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_fx_tent_glow",
+      "variant_id": "flare_a",
+      "cells_or_frames": {
+        "fps": 2,
+        "description": "Lens-Flare Variante A: Anamorpher pink-magentafarbener Lichtstreifen mit hellem Kern und 2 Bokeh-Ringen links unten."
+      }
+    },
+    {
+      "nr": "32c",
+      "id": "tent_magenta_flare_b",
+      "asset_status": "special_variant",
+      "replaces_or_extends": "extends_32",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--tent_magenta_flare_b__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_b__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/tent_magenta_flare_b__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 0,
+        "y": 286,
+        "width": 1272,
+        "height": 1244
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 1272,
+        "height": 1244
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_fx_tent_flare",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_fx_tent_glow",
+      "variant_id": "flare_b",
+      "cells_or_frames": {
+        "fps": 2,
+        "description": "Lens-Flare Variante B: 6-Strahlen-Sternflare in Pink-Magenta mit Halo-Ring und diagonalen Bokeh-Kreisen links unten."
+      }
+    },
+    {
+      "nr": "33",
+      "id": "window_rain_streaks",
+      "asset_status": "base",
+      "replaces_or_extends": "base_33",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_rain_streaks__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 1478,
+        "y": 408,
+        "width": 1007,
+        "height": 762
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 1007,
+        "height": 762
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_fx_window_rain",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_fx_weather_window",
+      "variant_id": "rain_f1",
+      "cells_or_frames": {
+        "fps": 4,
+        "description": "Regen-Loop Frame 1 (f1): Schräge Regentropfen-Schlieren exakt auf den rechten Schaufenster-Glasflächen."
+      }
+    },
+    {
+      "nr": "33b",
+      "id": "window_rain_streaks_b",
+      "asset_status": "animation_variant",
+      "replaces_or_extends": "extends_33",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_rain_streaks_b__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks_b__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks_b__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 0,
+        "y": 408,
+        "width": 2485,
+        "height": 1122
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 2485,
+        "height": 1122
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_fx_window_rain",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_fx_weather_window",
+      "variant_id": "rain_f2",
+      "cells_or_frames": {
+        "fps": 4,
+        "description": "Regen-Loop Frame 2 (f2): Versetzte schräge Regentropfen-Schlieren & Rinnsale auf den rechten Glasflächen."
+      }
+    },
+    {
+      "nr": "33c",
+      "id": "window_rain_streaks_c",
+      "asset_status": "animation_variant",
+      "replaces_or_extends": "extends_33",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_rain_streaks_c__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks_c__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_rain_streaks_c__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 1478,
+        "y": 408,
+        "width": 1007,
+        "height": 761
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 1007,
+        "height": 761
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_fx_window_rain",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_fx_weather_window",
+      "variant_id": "rain_f3",
+      "cells_or_frames": {
+        "fps": 4,
+        "description": "Regen-Loop Frame 3 (f3): Dritte versetzte Phase feiner Regentropfen-Schlieren auf den rechten Glasflächen."
+      }
+    },
+    {
+      "nr": "34",
+      "id": "window_sunbeams",
+      "asset_status": "base",
+      "replaces_or_extends": "base_34",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_sunbeams__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 422,
+        "y": 215,
+        "width": 2101,
+        "height": 1315
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 2101,
+        "height": 1315
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_fx_window_sunbeams",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_fx_weather_window",
+      "variant_id": "sunbeams_f1",
+      "cells_or_frames": {
+        "fps": 2,
+        "description": "Sonnenstrahlen Basis (f1): Breite warme goldene Sonnenstrahlen mit schwebenden Staubpartikeln von rechts."
+      }
+    },
+    {
+      "nr": "34b",
+      "id": "window_sunbeams_b",
+      "asset_status": "animation_variant",
+      "replaces_or_extends": "extends_34",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_sunbeams_b__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams_b__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams_b__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 1168,
+        "y": 320,
+        "width": 1142,
+        "height": 880
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 1142,
+        "height": 880
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_fx_window_sunbeams",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_fx_weather_window",
+      "variant_id": "sunbeams_f2",
+      "cells_or_frames": {
+        "fps": 2,
+        "description": "Sonnenstrahlen Variante B (f2): Kompakteres, steileres Bündel goldener Sonnenstrahlen aus dem oberen rechten Schaufenster."
+      }
+    },
+    {
+      "nr": "34c",
+      "id": "window_sunbeams_c",
+      "asset_status": "animation_variant",
+      "replaces_or_extends": "extends_34",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_sunbeams_c__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams_c__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_sunbeams_c__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 1264,
+        "y": 330,
+        "width": 1047,
+        "height": 820
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 1047,
+        "height": 820
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_fx_window_sunbeams",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_fx_weather_window",
+      "variant_id": "sunbeams_f3",
+      "cells_or_frames": {
+        "fps": 2,
+        "description": "Sonnenstrahlen Variante C (f3): Drei schmale, kürzere goldene Lichtstrahlen mit feinen Staubpartikeln von rechts."
+      }
+    },
+    {
+      "nr": "35",
+      "id": "window_snow_a",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "new_35",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_snow_a__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_snow_a__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_snow_a__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 1478,
+        "y": 408,
+        "width": 992,
+        "height": 760
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 992,
+        "height": 760
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_fx_window_snow",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_fx_weather_window",
+      "variant_id": "snow_f1",
+      "cells_or_frames": {
+        "fps": 3,
+        "description": "Schneefall Frame 1 (Basis): Sanft fallende weiße & eisblaue Schneeflocken/Kristalle exakt auf den rechten Glasflächen."
+      }
+    },
+    {
+      "nr": "35b",
+      "id": "window_snow_b",
+      "asset_status": "animation_variant",
+      "replaces_or_extends": "new_35",
+      "drive_filename": "scenes--S01_growshop--l4_fx_light--window_snow_b__full__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_snow_b__full__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l4_fx_light/window_snow_b__full__raw_NEW.jpg",
+      "layer": "l4_fx_light",
+      "mode": "full",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "black_#000000",
+      "blend_mode": "screen",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 1479,
+        "y": 408,
+        "width": 1001,
+        "height": 744
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 1001,
+        "height": 744
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "animation_only",
+      "animation_sequence_id": "anim_fx_window_snow",
+      "motion_profile_id": null,
+      "variant_group_id": "vg_fx_weather_window",
+      "variant_id": "snow_f2",
+      "cells_or_frames": {
+        "fps": 3,
+        "description": "Schneefall Frame 2 (Variation 1): Leicht schräg im Wind treibende Schneeflocken mit versetzten Positionen auf den rechten Glasflächen."
+      }
+    },
+    {
+      "nr": "15_static",
+      "id": "shopkeeper_states_a",
+      "asset_status": "retained_variant",
+      "replaces_or_extends": "base_15_static_poses",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_states_a__grid3x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a__grid3x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a__grid3x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x1",
+      "size_class": "l",
+      "columns": 3,
+      "rows": 1,
+      "frame_count": 3,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 906,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 273,
+        "y": 104,
+        "width": 463,
+        "height": 1350
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 644,
+        "height": 1351
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.72,
+        "height_m": 1.78
+      },
+      "visible_dimensions_px": {
+        "width_px": 86,
+        "height_px": 214,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shopkeeper_floor",
+      "variant_id": "static_states_a",
+      "cells_or_frames": {
+        "cells": [
+          "[1] Growshop-Verkäufer entspannte Idle-Pose",
+          "[2] Growshop-Verkäufer freundlich winkend",
+          "[3] Growshop-Verkäufer hilfsbereit erklärend zur Seite zeigend"
+        ]
+      },
+      "source_filename": "1797155333075.jpg"
+    },
+    {
+      "nr": "16_static",
+      "id": "shopkeeper_states_b",
+      "asset_status": "retained_variant",
+      "replaces_or_extends": "base_16_static_poses",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--shopkeeper_states_b__grid3x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b__grid3x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b__grid3x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x1",
+      "size_class": "l",
+      "columns": 3,
+      "rows": 1,
+      "frame_count": 3,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 906,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 273,
+        "y": 104,
+        "width": 463,
+        "height": 1350
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 562,
+        "height": 1350
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.68,
+        "height_m": 1.78
+      },
+      "visible_dimensions_px": {
+        "width_px": 82,
+        "height_px": 214,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shopkeeper_floor",
+      "variant_id": "static_states_b",
+      "cells_or_frames": {
+        "cells": [
+          "[1] Growshop-Verkäufer sprechend Pose A",
+          "[2] Growshop-Verkäufer sprechend Pose B mit Handgeste",
+          "[3] Growshop-Verkäufer zustimmend mit Daumen hoch"
+        ]
+      },
+      "source_filename": "1797155335227.jpg"
+    },
+    {
+      "nr": "17_static",
+      "id": "customers_a",
+      "asset_status": "retained_variant",
+      "replaces_or_extends": "base_17_static_poses",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--customers_a__grid3x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/customers_a__grid3x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/customers_a__grid3x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x1",
+      "size_class": "l",
+      "columns": 3,
+      "rows": 1,
+      "frame_count": 3,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 906,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 278,
+        "y": 110,
+        "width": 535,
+        "height": 1346
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 559,
+        "height": 1337
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.68,
+        "height_m": 1.76
+      },
+      "visible_dimensions_px": {
+        "width_px": 82,
+        "height_px": 211,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_customers_browsing",
+      "variant_id": "static_customers_a",
+      "cells_or_frames": {
+        "cells": [
+          "[1] Kunde im Hoodie schaut von hinten ins mittlere Regal",
+          "[2] Kundin mit Stoffbeutel liest Flaschenetikett (3/4-Rückansicht)",
+          "[3] Hobbygärtner (ca. 50) begutachtet Stofftopf (Seitenansicht)"
+        ]
+      },
+      "source_filename": "1797155338684.jpg"
+    },
+    {
+      "nr": "18_static",
+      "id": "customers_b",
+      "asset_status": "retained_variant",
+      "replaces_or_extends": "base_18_static_poses",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--customers_b__grid3x1__l_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/customers_b__grid3x1__l_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/customers_b__grid3x1__l_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "grid3x1",
+      "size_class": "l",
+      "columns": 3,
+      "rows": 1,
+      "frame_count": 3,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 906,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 282,
+        "y": 140,
+        "width": 444,
+        "height": 1314
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 424,
+        "height": 1326
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.62,
+        "height_m": 1.72
+      },
+      "visible_dimensions_px": {
+        "width_px": 74,
+        "height_px": 206,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_customers_browsing",
+      "variant_id": "static_customers_b",
+      "cells_or_frames": {
+        "cells": [
+          "[1] Kundin in Jeansjacke schaut ins obere Regal (Rückansicht)",
+          "[2] Kunde mit modernem Rucksack wartet entspannt (3/4-Ansicht)",
+          "[3] Kundin mit Brille schaut Richtung Demo-Zelt (Seitenansicht)"
+        ]
+      },
+      "source_filename": "1797155342218.jpg"
+    },
+    {
+      "nr": "30_bell",
+      "id": "door_states_bell",
+      "asset_status": "retained_variant",
+      "replaces_or_extends": "base_30_door_with_bell",
+      "drive_filename": "scenes--S01_growshop--l3_occlusion--door_states__grid2x1__xl_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW.jpg",
+      "layer": "l3_occlusion",
+      "mode": "grid2x1",
+      "size_class": "xl",
+      "columns": 2,
+      "rows": 1,
+      "frame_count": 2,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2720,
+        "height": 1530
+      },
+      "cell_dimensions_px": {
+        "width": 1360,
+        "height": 1530
+      },
+      "visible_bounds": {
+        "x": 434,
+        "y": 118,
+        "width": 692,
+        "height": 1333
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 692,
+        "height": 1268
+      },
+      "physical_dimensions_m": {
+        "width_m": 1.0,
+        "height_m": 2.1
+      },
+      "visible_dimensions_px": {
+        "width_px": 120,
+        "height_px": 252,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": "vg_shop_door_states",
+      "variant_id": "door_with_bell",
+      "cells_or_frames": {
+        "cells": [
+          "[1] Mattschwarz gerahmte Glastür halb nach innen geöffnet + Messing-Türglöckchen",
+          "[2] Mattschwarz gerahmte Glastür weit nach innen geöffnet + schwingendes Messing-Türglöckchen"
+        ]
+      },
+      "source_filename": "1797155516294.jpg"
+    },
+    {
+      "nr": "36",
+      "id": "order_terminal_wall",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "new_36_kiosk_trigger",
+      "drive_filename": "scenes--S01_growshop--l2_dynamic--order_terminal_wall__trans__m_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l2_dynamic/order_terminal_wall__trans__m_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l2_dynamic/order_terminal_wall__trans__m_NEW.jpg",
+      "layer": "l2_dynamic",
+      "mode": "trans",
+      "size_class": "m",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "bottom_center",
+      "import_canvas": {
+        "width": 2304,
+        "height": 1728
+      },
+      "cell_dimensions_px": {
+        "width": 2304,
+        "height": 1728
+      },
+      "visible_bounds": {
+        "x": 693,
+        "y": 204,
+        "width": 917,
+        "height": 1349
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 917,
+        "height": 1349
+      },
+      "physical_dimensions_m": {
+        "width_m": 0.58,
+        "height_m": 0.85
+      },
+      "visible_dimensions_px": {
+        "width_px": 70,
+        "height_px": 102,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": null,
+      "variant_id": null,
+      "cells_or_frames": {
+        "description": "Kompaktes Wand-Bestellterminal (Anspielung auf Selbstbedienungs-Kiosk) mit grünem Gehäuse, M-Spross-Logo, EC-Terminal und Magenta-Screen zum Anklicken."
+      }
+    },
+    {
+      "nr": "37",
+      "id": "order_terminal_pov_frame",
+      "asset_status": "new_addition",
+      "replaces_or_extends": "new_37_kiosk_pov_ui_frame",
+      "drive_filename": "scenes--S01_growshop--l3_occlusion--order_terminal_pov_frame__fulltrans__raw_NEW.jpg",
+      "repo_path": "game_assets/scenes/S01_growshop/l3_occlusion/order_terminal_pov_frame__fulltrans__raw_NEW.jpg",
+      "repo_target_path": "game_assets/scenes/S01_growshop/l3_occlusion/order_terminal_pov_frame__fulltrans__raw_NEW.jpg",
+      "layer": "l3_occlusion",
+      "mode": "fulltrans",
+      "size_class": "raw",
+      "columns": 1,
+      "rows": 1,
+      "frame_count": 1,
+      "background": "magenta_#FF00FF",
+      "blend_mode": "normal",
+      "anchor": "top_left",
+      "import_canvas": {
+        "width": 1344,
+        "height": 756
+      },
+      "cell_dimensions_px": {
+        "width": 1344,
+        "height": 756
+      },
+      "visible_bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1344,
+        "height": 756
+      },
+      "visible_bounds_avg_import_px": {
+        "width": 1344,
+        "height": 756
+      },
+      "physical_dimensions_m": {
+        "width_m": 16.0,
+        "height_m": 9.0
+      },
+      "visible_dimensions_px": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "basis": "global_scale_120_px_per_m"
+      },
+      "animation_motion_class": "neither",
+      "animation_sequence_id": null,
+      "motion_profile_id": null,
+      "variant_group_id": null,
+      "variant_id": null,
+      "cells_or_frames": {
+        "description": "16:9 Fullscreen-POV Display-Rahmen exakt passend zu order_terminal_wall mit randlosem Gehäuse-Bezel und reinem #FF00FF-Ausschnitt für das Code-Kaufinterface."
+      }
+    }
+  ],
+  "scene_slots": [
+    {
+      "slot_id": "slot_cleanplate_room",
+      "layer": "l1_base",
+      "anchor": "top_left",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "permanent": true,
+      "default_asset_id": "cleanplate",
+      "variant_group_id": null,
+      "available_asset_ids": [
+        "cleanplate"
+      ],
+      "replacement_rules": [],
+      "selection_scope": "permanent"
+    },
+    {
+      "slot_id": "slot_backdrop_street",
+      "layer": "l0_behind",
+      "anchor": "top_left",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "permanent": false,
+      "default_asset_id": "sky_street_day",
+      "variant_group_id": "vg_backdrop_time_weather",
+      "available_asset_ids": [
+        "sky_street_day",
+        "sky_street_evening",
+        "sky_street_night",
+        "sky_street_rain"
+      ],
+      "replacement_rules": [
+        "rule_time_weather_backdrop"
+      ],
+      "selection_scope": "global_time_weather"
+    },
+    {
+      "slot_id": "slot_street_vehicles_track",
+      "layer": "l0_behind",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 920,
+        "y": 738
+      },
+      "permanent": false,
+      "default_asset_id": "vehicle_car_mint",
+      "variant_group_id": "vg_street_vehicles",
+      "available_asset_ids": [
+        "vehicle_car_mint",
+        "vehicle_van_white",
+        "vehicle_cargobike",
+        "vehicle_scooter"
+      ],
+      "replacement_rules": [
+        "rule_ambient_traffic_spawn"
+      ],
+      "selection_scope": "per_spawn"
+    },
+    {
+      "slot_id": "slot_sidewalk_pedestrians_track",
+      "layer": "l0_behind",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 950,
+        "y": 756
+      },
+      "permanent": false,
+      "default_asset_id": "pedestrian_coffee",
+      "variant_group_id": "vg_sidewalk_pedestrians",
+      "available_asset_ids": [
+        "pedestrian_coffee",
+        "pedestrian_dogwalker",
+        "pedestrian_skater",
+        "pedestrian_wagon3pots"
+      ],
+      "replacement_rules": [
+        "rule_ambient_traffic_spawn"
+      ],
+      "selection_scope": "per_spawn"
+    },
+    {
+      "slot_id": "wall_chalkboard",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 596,
+        "y": 415
+      },
+      "permanent": false,
+      "default_asset_id": "wall_posters_chalk",
+      "variant_group_id": "vg_wall_frames",
+      "available_asset_ids": [
+        "wall_posters_chalk"
+      ],
+      "replacement_rules": [
+        "rule_daily_wall_refresh"
+      ],
+      "selection_scope": "per_day"
+    },
+    {
+      "slot_id": "wall_poster",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 858,
+        "y": 417
+      },
+      "permanent": false,
+      "default_asset_id": "wall_posters_chalk",
+      "variant_group_id": "vg_wall_frames",
+      "available_asset_ids": [
+        "wall_posters_chalk"
+      ],
+      "replacement_rules": [
+        "rule_daily_wall_refresh"
+      ],
+      "selection_scope": "per_day"
+    },
+    {
+      "slot_id": "wall_order_terminal",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 195,
+        "y": 825
+      },
+      "permanent": true,
+      "default_asset_id": "order_terminal_wall",
+      "variant_group_id": null,
+      "available_asset_ids": [
+        "order_terminal_wall"
+      ],
+      "replacement_rules": [],
+      "selection_scope": "permanent"
+    },
+    {
+      "slot_id": "ui_order_terminal_pov",
+      "layer": "l3_occlusion",
+      "anchor": "top_left",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "permanent": false,
+      "default_asset_id": "order_terminal_pov_frame",
+      "variant_group_id": null,
+      "available_asset_ids": [
+        "order_terminal_pov_frame"
+      ],
+      "replacement_rules": [
+        "rule_order_terminal_ui_toggle"
+      ],
+      "selection_scope": "on_interaction"
+    },
+    {
+      "slot_id": "shelf_left_bay_1",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 506,
+        "y": 560
+      },
+      "permanent": false,
+      "default_asset_id": "shelf_set_a",
+      "variant_group_id": "vg_shelf_bays",
+      "available_asset_ids": [
+        "shelf_set_a",
+        "shelf_set_b",
+        "animated_props_4x4"
+      ],
+      "replacement_rules": [
+        "rule_revisit_shelf_rotation"
+      ],
+      "selection_scope": "per_revisit"
+    },
+    {
+      "slot_id": "shelf_left_bay_2",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 506,
+        "y": 652
+      },
+      "permanent": false,
+      "default_asset_id": "shelf_set_a",
+      "variant_group_id": "vg_shelf_bays",
+      "available_asset_ids": [
+        "shelf_set_a",
+        "shelf_set_b",
+        "animated_props_4x4"
+      ],
+      "replacement_rules": [
+        "rule_revisit_shelf_rotation"
+      ],
+      "selection_scope": "per_revisit"
+    },
+    {
+      "slot_id": "shelf_left_bay_3",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 506,
+        "y": 744
+      },
+      "permanent": false,
+      "default_asset_id": "shelf_set_a",
+      "variant_group_id": "vg_shelf_bays",
+      "available_asset_ids": [
+        "shelf_set_a",
+        "shelf_set_b",
+        "animated_props_4x4"
+      ],
+      "replacement_rules": [
+        "rule_revisit_shelf_rotation"
+      ],
+      "selection_scope": "per_revisit"
+    },
+    {
+      "slot_id": "shelf_left_bay_4",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 506,
+        "y": 836
+      },
+      "permanent": false,
+      "default_asset_id": "shelf_set_a",
+      "variant_group_id": "vg_shelf_bays",
+      "available_asset_ids": [
+        "shelf_set_a",
+        "shelf_set_b",
+        "animated_props_4x4"
+      ],
+      "replacement_rules": [
+        "rule_revisit_shelf_rotation"
+      ],
+      "selection_scope": "per_revisit"
+    },
+    {
+      "slot_id": "shelf_right_bay_1",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 828,
+        "y": 560
+      },
+      "permanent": false,
+      "default_asset_id": "shelf_set_b",
+      "variant_group_id": "vg_shelf_bays",
+      "available_asset_ids": [
+        "shelf_set_a",
+        "shelf_set_b",
+        "animated_props_4x4"
+      ],
+      "replacement_rules": [
+        "rule_revisit_shelf_rotation"
+      ],
+      "selection_scope": "per_revisit"
+    },
+    {
+      "slot_id": "shelf_right_bay_2",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 828,
+        "y": 652
+      },
+      "permanent": false,
+      "default_asset_id": "shelf_set_b",
+      "variant_group_id": "vg_shelf_bays",
+      "available_asset_ids": [
+        "shelf_set_a",
+        "shelf_set_b",
+        "animated_props_4x4"
+      ],
+      "replacement_rules": [
+        "rule_revisit_shelf_rotation"
+      ],
+      "selection_scope": "per_revisit"
+    },
+    {
+      "slot_id": "shelf_right_bay_3",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 828,
+        "y": 744
+      },
+      "permanent": false,
+      "default_asset_id": "shelf_set_b",
+      "variant_group_id": "vg_shelf_bays",
+      "available_asset_ids": [
+        "shelf_set_a",
+        "shelf_set_b",
+        "animated_props_4x4"
+      ],
+      "replacement_rules": [
+        "rule_revisit_shelf_rotation"
+      ],
+      "selection_scope": "per_revisit"
+    },
+    {
+      "slot_id": "shelf_right_bay_4",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 828,
+        "y": 836
+      },
+      "permanent": false,
+      "default_asset_id": "shelf_set_b",
+      "variant_group_id": "vg_shelf_bays",
+      "available_asset_ids": [
+        "shelf_set_a",
+        "shelf_set_b",
+        "animated_props_4x4"
+      ],
+      "replacement_rules": [
+        "rule_revisit_shelf_rotation"
+      ],
+      "selection_scope": "per_revisit"
+    },
+    {
+      "slot_id": "corner_left_demo_tent",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 185,
+        "y": 935
+      },
+      "permanent": false,
+      "default_asset_id": "tent_demo",
+      "variant_group_id": "vg_demo_tent_state",
+      "available_asset_ids": [
+        "tent_demo"
+      ],
+      "replacement_rules": [
+        "rule_demo_tent_state_toggle"
+      ],
+      "selection_scope": "persistent_game_state"
+    },
+    {
+      "slot_id": "floor_left_demo_prop",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 365,
+        "y": 910
+      },
+      "permanent": false,
+      "default_asset_id": "floor_props",
+      "variant_group_id": "vg_animated_demo_props",
+      "available_asset_ids": [
+        "floor_props",
+        "animated_props_4x4"
+      ],
+      "replacement_rules": [
+        "rule_revisit_floor_props"
+      ],
+      "selection_scope": "per_revisit"
+    },
+    {
+      "slot_id": "floor_window_center",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 1220,
+        "y": 890
+      },
+      "permanent": false,
+      "default_asset_id": "floor_props",
+      "variant_group_id": "vg_floor_props",
+      "available_asset_ids": [
+        "floor_props"
+      ],
+      "replacement_rules": [
+        "rule_revisit_floor_props"
+      ],
+      "selection_scope": "per_revisit"
+    },
+    {
+      "slot_id": "floor_door_umbrella_stand",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 1505,
+        "y": 882
+      },
+      "permanent": false,
+      "default_asset_id": "floor_props",
+      "variant_group_id": "vg_floor_props",
+      "available_asset_ids": [
+        "floor_props"
+      ],
+      "replacement_rules": [
+        "rule_rain_umbrella_stand"
+      ],
+      "selection_scope": "weather_driven"
+    },
+    {
+      "slot_id": "shopkeeper_behind_counter",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 695,
+        "y": 732
+      },
+      "permanent": true,
+      "default_asset_id": "shopkeeper_upper_idle_loop",
+      "variant_group_id": "vg_shopkeeper_counter",
+      "available_asset_ids": [
+        "shopkeeper_upper_idle_loop",
+        "shopkeeper_upper_talk_loop",
+        "shopkeeper_upper_explain_loop",
+        "shopkeeper_upper_react_loop"
+      ],
+      "replacement_rules": [
+        "rule_shopkeeper_state_switch"
+      ],
+      "selection_scope": "state_driven"
+    },
+    {
+      "slot_id": "shopkeeper_floor_roam",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 1075,
+        "y": 918
+      },
+      "permanent": false,
+      "default_asset_id": "shopkeeper_idle_loop",
+      "variant_group_id": "vg_shopkeeper_floor",
+      "available_asset_ids": [
+        "shopkeeper_idle_loop",
+        "shopkeeper_talk_loop",
+        "shopkeeper_wave_loop",
+        "shopkeeper_clipboard_loop",
+        "shopkeeper_states_a",
+        "shopkeeper_states_b"
+      ],
+      "replacement_rules": [
+        "rule_shopkeeper_state_switch"
+      ],
+      "selection_scope": "state_driven"
+    },
+    {
+      "slot_id": "customer_browse_left",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 388,
+        "y": 942
+      },
+      "permanent": false,
+      "default_asset_id": "customer_hoodie_browse_loop",
+      "variant_group_id": "vg_customers_browsing",
+      "available_asset_ids": [
+        "customer_hoodie_browse_loop",
+        "customer_tote_browse_loop",
+        "customers_a",
+        "customers_b"
+      ],
+      "replacement_rules": [
+        "rule_revisit_customers"
+      ],
+      "selection_scope": "per_revisit"
+    },
+    {
+      "slot_id": "customer_browse_right",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 1025,
+        "y": 926
+      },
+      "permanent": false,
+      "default_asset_id": "customer_tote_browse_loop",
+      "variant_group_id": "vg_customers_browsing",
+      "available_asset_ids": [
+        "customer_hoodie_browse_loop",
+        "customer_tote_browse_loop",
+        "customers_a",
+        "customers_b"
+      ],
+      "replacement_rules": [
+        "rule_revisit_customers"
+      ],
+      "selection_scope": "per_revisit"
+    },
+    {
+      "slot_id": "counter_pos_register",
+      "layer": "l3_occlusion",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 545,
+        "y": 724
+      },
+      "permanent": true,
+      "default_asset_id": "counter_props_s",
+      "variant_group_id": null,
+      "available_asset_ids": [
+        "counter_props_s"
+      ],
+      "replacement_rules": [],
+      "selection_scope": "permanent"
+    },
+    {
+      "slot_id": "counter_display_right",
+      "layer": "l3_occlusion",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 845,
+        "y": 724
+      },
+      "permanent": false,
+      "default_asset_id": "counter_props_s",
+      "variant_group_id": "vg_counter_main_props",
+      "available_asset_ids": [
+        "counter_props_s"
+      ],
+      "replacement_rules": [
+        "rule_revisit_counter_props"
+      ],
+      "selection_scope": "per_revisit"
+    },
+    {
+      "slot_id": "counter_drink",
+      "layer": "l3_occlusion",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 638,
+        "y": 724
+      },
+      "permanent": false,
+      "default_asset_id": "mug_steam_drinks_loop",
+      "variant_group_id": "vg_counter_drinks",
+      "available_asset_ids": [
+        "mug_steam_drinks_loop"
+      ],
+      "replacement_rules": [
+        "rule_daily_drink_swap"
+      ],
+      "selection_scope": "per_day"
+    },
+    {
+      "slot_id": "counter_small_prop_left",
+      "layer": "l3_occlusion",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 725,
+        "y": 724
+      },
+      "permanent": false,
+      "default_asset_id": "counter_small_props",
+      "variant_group_id": "vg_counter_small_props",
+      "available_asset_ids": [
+        "counter_small_props"
+      ],
+      "replacement_rules": [
+        "rule_revisit_counter_props"
+      ],
+      "selection_scope": "per_revisit"
+    },
+    {
+      "slot_id": "counter_small_prop_right",
+      "layer": "l3_occlusion",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 786,
+        "y": 724
+      },
+      "permanent": false,
+      "default_asset_id": "counter_small_props",
+      "variant_group_id": "vg_counter_small_props",
+      "available_asset_ids": [
+        "counter_small_props"
+      ],
+      "replacement_rules": [
+        "rule_revisit_counter_props"
+      ],
+      "selection_scope": "per_revisit"
+    },
+    {
+      "slot_id": "cat_spot_window_floor",
+      "layer": "l2_dynamic",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 1365,
+        "y": 896
+      },
+      "permanent": true,
+      "default_asset_id": "cat_sleep_loop",
+      "variant_group_id": "vg_shop_cat_states",
+      "available_asset_ids": [
+        "cat_sleep_loop",
+        "cat_wake_greet_loop",
+        "cat_groom_settle_loop"
+      ],
+      "replacement_rules": [
+        "rule_cat_interaction_chain"
+      ],
+      "selection_scope": "state_driven"
+    },
+    {
+      "slot_id": "shop_glass_door",
+      "layer": "l3_occlusion",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 1662,
+        "y": 856
+      },
+      "permanent": true,
+      "default_asset_id": "door_security_4x3",
+      "variant_group_id": "vg_shop_door_states",
+      "available_asset_ids": [
+        "door_security_4x3",
+        "door_states_bell"
+      ],
+      "replacement_rules": [
+        "rule_door_open_event"
+      ],
+      "selection_scope": "state_driven"
+    },
+    {
+      "slot_id": "door_frame_person_sensor",
+      "layer": "l3_occlusion",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 1662,
+        "y": 408
+      },
+      "permanent": true,
+      "default_asset_id": "door_security_4x3",
+      "variant_group_id": null,
+      "available_asset_ids": [
+        "door_security_4x3"
+      ],
+      "replacement_rules": [
+        "rule_door_open_event"
+      ],
+      "selection_scope": "permanent"
+    },
+    {
+      "slot_id": "wall_security_camera",
+      "layer": "l3_occlusion",
+      "anchor": "bottom_center",
+      "position": {
+        "x": 1795,
+        "y": 248
+      },
+      "permanent": true,
+      "default_asset_id": "door_security_4x3",
+      "variant_group_id": null,
+      "available_asset_ids": [
+        "door_security_4x3"
+      ],
+      "replacement_rules": [],
+      "selection_scope": "permanent"
+    },
+    {
+      "slot_id": "slot_fx_ceiling_lights",
+      "layer": "l4_fx_light",
+      "anchor": "top_left",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "permanent": false,
+      "default_asset_id": "lights_ceiling_on",
+      "variant_group_id": "vg_fx_ceiling_lights",
+      "available_asset_ids": [
+        "lights_ceiling_on",
+        "lights_ceiling_disco_a",
+        "lights_ceiling_disco_b"
+      ],
+      "replacement_rules": [
+        "rule_ceiling_light_mode"
+      ],
+      "selection_scope": "state_driven"
+    },
+    {
+      "slot_id": "slot_fx_tent_glow",
+      "layer": "l4_fx_light",
+      "anchor": "top_left",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "permanent": false,
+      "default_asset_id": "tent_magenta_glow",
+      "variant_group_id": "vg_fx_tent_glow",
+      "available_asset_ids": [
+        "tent_magenta_glow",
+        "tent_magenta_flare_a",
+        "tent_magenta_flare_b"
+      ],
+      "replacement_rules": [
+        "rule_demo_tent_state_toggle"
+      ],
+      "selection_scope": "state_driven"
+    },
+    {
+      "slot_id": "slot_fx_weather_window",
+      "layer": "l4_fx_light",
+      "anchor": "top_left",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "permanent": false,
+      "default_asset_id": "window_sunbeams",
+      "variant_group_id": "vg_fx_weather_window",
+      "available_asset_ids": [
+        "window_rain_streaks",
+        "window_rain_streaks_b",
+        "window_rain_streaks_c",
+        "window_sunbeams",
+        "window_sunbeams_b",
+        "window_sunbeams_c",
+        "window_snow_a",
+        "window_snow_b"
+      ],
+      "replacement_rules": [
+        "rule_time_weather_backdrop"
+      ],
+      "selection_scope": "global_time_weather"
+    }
+  ],
+  "variant_groups": [
+    {
+      "variant_group_id": "vg_backdrop_time_weather",
+      "slot_id": "slot_backdrop_street",
+      "variant_type": "time_weather_backdrop",
+      "asset_ids": [
+        "sky_street_day",
+        "sky_street_evening",
+        "sky_street_night",
+        "sky_street_rain"
+      ],
+      "default_asset_id": "sky_street_day",
+      "selection_mode": "condition_based",
+      "selection_weight": {
+        "sky_street_day": 1.0,
+        "sky_street_evening": 1.0,
+        "sky_street_night": 1.0,
+        "sky_street_rain": 1.0
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": false,
+      "persist_selection": true
+    },
+    {
+      "variant_group_id": "vg_street_vehicles",
+      "slot_id": "slot_street_vehicles_track",
+      "variant_type": "ambient_traffic_vehicle",
+      "asset_ids": [
+        "vehicle_car_mint",
+        "vehicle_van_white",
+        "vehicle_cargobike",
+        "vehicle_scooter"
+      ],
+      "default_asset_id": "vehicle_car_mint",
+      "selection_mode": "weighted_random",
+      "selection_weight": {
+        "vehicle_car_mint": 0.35,
+        "vehicle_van_white": 0.25,
+        "vehicle_cargobike": 0.2,
+        "vehicle_scooter": 0.2
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": true,
+      "persist_selection": false
+    },
+    {
+      "variant_group_id": "vg_sidewalk_pedestrians",
+      "slot_id": "slot_sidewalk_pedestrians_track",
+      "variant_type": "ambient_traffic_pedestrian",
+      "asset_ids": [
+        "pedestrian_coffee",
+        "pedestrian_dogwalker",
+        "pedestrian_skater",
+        "pedestrian_wagon3pots"
+      ],
+      "default_asset_id": "pedestrian_coffee",
+      "selection_mode": "weighted_random",
+      "selection_weight": {
+        "pedestrian_coffee": 0.35,
+        "pedestrian_dogwalker": 0.3,
+        "pedestrian_skater": 0.25,
+        "pedestrian_wagon3pots": 0.1
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": true,
+      "persist_selection": false
+    },
+    {
+      "variant_group_id": "vg_wall_frames",
+      "slot_id": "wall_chalkboard",
+      "variant_type": "wall_decor_patch",
+      "asset_ids": [
+        "wall_posters_chalk"
+      ],
+      "default_asset_id": "wall_posters_chalk",
+      "selection_mode": "random",
+      "selection_weight": {
+        "wall_posters_chalk": 1.0
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": true,
+      "persist_selection": true
+    },
+    {
+      "variant_group_id": "vg_shelf_bays",
+      "slot_id": "shelf_left_bay_1",
+      "variant_type": "shelf_bay_merchandise",
+      "asset_ids": [
+        "shelf_set_a",
+        "shelf_set_b",
+        "animated_props_4x4"
+      ],
+      "default_asset_id": "shelf_set_a",
+      "selection_mode": "weighted_random",
+      "selection_weight": {
+        "shelf_set_a": 0.45,
+        "shelf_set_b": 0.45,
+        "animated_props_4x4": 0.1
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": true,
+      "persist_selection": true
+    },
+    {
+      "variant_group_id": "vg_demo_tent_state",
+      "slot_id": "corner_left_demo_tent",
+      "variant_type": "interactive_object_state",
+      "asset_ids": [
+        "tent_demo"
+      ],
+      "default_asset_id": "tent_demo",
+      "selection_mode": "condition_based",
+      "selection_weight": {
+        "tent_demo": 1.0
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": false,
+      "persist_selection": true
+    },
+    {
+      "variant_group_id": "vg_floor_props",
+      "slot_id": "floor_window_center",
+      "variant_type": "floor_prop_pool",
+      "asset_ids": [
+        "floor_props"
+      ],
+      "default_asset_id": "floor_props",
+      "selection_mode": "random",
+      "selection_weight": {
+        "floor_props": 1.0
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": true,
+      "persist_selection": true
+    },
+    {
+      "variant_group_id": "vg_animated_demo_props",
+      "slot_id": "floor_left_demo_prop",
+      "variant_type": "animated_demo_equipment",
+      "asset_ids": [
+        "animated_props_4x4",
+        "floor_props"
+      ],
+      "default_asset_id": "animated_props_4x4",
+      "selection_mode": "weighted_random",
+      "selection_weight": {
+        "animated_props_4x4": 0.65,
+        "floor_props": 0.35
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": true,
+      "persist_selection": true
+    },
+    {
+      "variant_group_id": "vg_shopkeeper_counter",
+      "slot_id": "shopkeeper_behind_counter",
+      "variant_type": "npc_state_animation",
+      "asset_ids": [
+        "shopkeeper_upper_idle_loop",
+        "shopkeeper_upper_talk_loop",
+        "shopkeeper_upper_explain_loop",
+        "shopkeeper_upper_react_loop"
+      ],
+      "default_asset_id": "shopkeeper_upper_idle_loop",
+      "selection_mode": "condition_based",
+      "selection_weight": {
+        "shopkeeper_upper_idle_loop": 1.0,
+        "shopkeeper_upper_talk_loop": 1.0,
+        "shopkeeper_upper_explain_loop": 1.0,
+        "shopkeeper_upper_react_loop": 1.0
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": false,
+      "persist_selection": false
+    },
+    {
+      "variant_group_id": "vg_shopkeeper_floor",
+      "slot_id": "shopkeeper_floor_roam",
+      "variant_type": "npc_state_animation",
+      "asset_ids": [
+        "shopkeeper_idle_loop",
+        "shopkeeper_talk_loop",
+        "shopkeeper_wave_loop",
+        "shopkeeper_clipboard_loop",
+        "shopkeeper_states_a",
+        "shopkeeper_states_b"
+      ],
+      "default_asset_id": "shopkeeper_idle_loop",
+      "selection_mode": "condition_based",
+      "selection_weight": {
+        "shopkeeper_idle_loop": 1.0,
+        "shopkeeper_talk_loop": 1.0,
+        "shopkeeper_wave_loop": 1.0,
+        "shopkeeper_clipboard_loop": 1.0,
+        "shopkeeper_states_a": 0.5,
+        "shopkeeper_states_b": 0.5
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": false,
+      "persist_selection": false
+    },
+    {
+      "variant_group_id": "vg_customers_browsing",
+      "slot_id": "customer_browse_left",
+      "variant_type": "ambient_npc_customer",
+      "asset_ids": [
+        "customer_hoodie_browse_loop",
+        "customer_tote_browse_loop",
+        "customers_a",
+        "customers_b"
+      ],
+      "default_asset_id": "customer_hoodie_browse_loop",
+      "selection_mode": "weighted_random",
+      "selection_weight": {
+        "customer_hoodie_browse_loop": 0.3,
+        "customer_tote_browse_loop": 0.3,
+        "customers_a": 0.2,
+        "customers_b": 0.2
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": true,
+      "persist_selection": false
+    },
+    {
+      "variant_group_id": "vg_counter_main_props",
+      "slot_id": "counter_display_right",
+      "variant_type": "counter_prop_pool",
+      "asset_ids": [
+        "counter_props_s"
+      ],
+      "default_asset_id": "counter_props_s",
+      "selection_mode": "random",
+      "selection_weight": {
+        "counter_props_s": 1.0
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": true,
+      "persist_selection": true
+    },
+    {
+      "variant_group_id": "vg_counter_small_props",
+      "slot_id": "counter_small_prop_left",
+      "variant_type": "counter_micro_prop_pool",
+      "asset_ids": [
+        "counter_small_props"
+      ],
+      "default_asset_id": "counter_small_props",
+      "selection_mode": "random",
+      "selection_weight": {
+        "counter_small_props": 1.0
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": true,
+      "persist_selection": true
+    },
+    {
+      "variant_group_id": "vg_counter_drinks",
+      "slot_id": "counter_drink",
+      "variant_type": "animated_drink_prop",
+      "asset_ids": [
+        "mug_steam_drinks_loop"
+      ],
+      "default_asset_id": "mug_steam_drinks_loop",
+      "selection_mode": "random",
+      "selection_weight": {
+        "mug_steam_drinks_loop": 1.0
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": true,
+      "persist_selection": true
+    },
+    {
+      "variant_group_id": "vg_shop_cat_states",
+      "slot_id": "cat_spot_window_floor",
+      "variant_type": "pet_state_chain",
+      "asset_ids": [
+        "cat_sleep_loop",
+        "cat_wake_greet_loop",
+        "cat_groom_settle_loop"
+      ],
+      "default_asset_id": "cat_sleep_loop",
+      "selection_mode": "sequential",
+      "selection_weight": {
+        "cat_sleep_loop": 1.0,
+        "cat_wake_greet_loop": 1.0,
+        "cat_groom_settle_loop": 1.0
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": false,
+      "persist_selection": false
+    },
+    {
+      "variant_group_id": "vg_shop_door_states",
+      "slot_id": "shop_glass_door",
+      "variant_type": "door_animation_variant",
+      "asset_ids": [
+        "door_security_4x3",
+        "door_states_bell"
+      ],
+      "default_asset_id": "door_security_4x3",
+      "selection_mode": "condition_based",
+      "selection_weight": {
+        "door_security_4x3": 1.0,
+        "door_states_bell": 0.0
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": false,
+      "persist_selection": true
+    },
+    {
+      "variant_group_id": "vg_fx_ceiling_lights",
+      "slot_id": "slot_fx_ceiling_lights",
+      "variant_type": "additive_lighting_fx",
+      "asset_ids": [
+        "lights_ceiling_on",
+        "lights_ceiling_disco_a",
+        "lights_ceiling_disco_b"
+      ],
+      "default_asset_id": "lights_ceiling_on",
+      "selection_mode": "condition_based",
+      "selection_weight": {
+        "lights_ceiling_on": 1.0,
+        "lights_ceiling_disco_a": 1.0,
+        "lights_ceiling_disco_b": 1.0
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": false,
+      "persist_selection": false
+    },
+    {
+      "variant_group_id": "vg_fx_tent_glow",
+      "slot_id": "slot_fx_tent_glow",
+      "variant_type": "additive_lighting_fx",
+      "asset_ids": [
+        "tent_magenta_glow",
+        "tent_magenta_flare_a",
+        "tent_magenta_flare_b"
+      ],
+      "default_asset_id": "tent_magenta_glow",
+      "selection_mode": "condition_based",
+      "selection_weight": {
+        "tent_magenta_glow": 1.0,
+        "tent_magenta_flare_a": 1.0,
+        "tent_magenta_flare_b": 1.0
+      },
+      "exclusive_group": false,
+      "avoid_last_selection": false,
+      "persist_selection": false
+    },
+    {
+      "variant_group_id": "vg_fx_weather_window",
+      "slot_id": "slot_fx_weather_window",
+      "variant_type": "additive_weather_fx",
+      "asset_ids": [
+        "window_rain_streaks",
+        "window_rain_streaks_b",
+        "window_rain_streaks_c",
+        "window_sunbeams",
+        "window_sunbeams_b",
+        "window_sunbeams_c",
+        "window_snow_a",
+        "window_snow_b"
+      ],
+      "default_asset_id": "window_sunbeams",
+      "selection_mode": "condition_based",
+      "selection_weight": {
+        "window_rain_streaks": 1.0,
+        "window_rain_streaks_b": 1.0,
+        "window_rain_streaks_c": 1.0,
+        "window_sunbeams": 1.0,
+        "window_sunbeams_b": 1.0,
+        "window_sunbeams_c": 1.0,
+        "window_snow_a": 1.0,
+        "window_snow_b": 1.0
+      },
+      "exclusive_group": true,
+      "avoid_last_selection": false,
+      "persist_selection": false
+    }
+  ],
+  "scene_variation_rules": [
+    {
+      "rule_id": "rule_time_weather_backdrop",
+      "trigger": "on_scene_enter",
+      "affected_slot_ids": [
+        "slot_backdrop_street",
+        "slot_fx_weather_window"
+      ],
+      "selection_mode": "condition_based",
+      "conditions": [
+        "match(time_of_day, weather)"
+      ],
+      "cooldown": 0,
+      "avoid_last_selection": false,
+      "persist_selection": true,
+      "apply_before_scene_visible": true
+    },
+    {
+      "rule_id": "rule_revisit_shelf_rotation",
+      "trigger": "on_revisit",
+      "affected_slot_ids": [
+        "shelf_left_bay_1",
+        "shelf_left_bay_2",
+        "shelf_left_bay_3",
+        "shelf_left_bay_4",
+        "shelf_right_bay_1",
+        "shelf_right_bay_2",
+        "shelf_right_bay_3",
+        "shelf_right_bay_4"
+      ],
+      "selection_mode": "weighted_random",
+      "conditions": [
+        "visit_count > 1"
+      ],
+      "cooldown": 1,
+      "avoid_last_selection": true,
+      "persist_selection": true,
+      "apply_before_scene_visible": true
+    },
+    {
+      "rule_id": "rule_revisit_counter_props",
+      "trigger": "on_revisit",
+      "affected_slot_ids": [
+        "counter_display_right",
+        "counter_small_prop_left",
+        "counter_small_prop_right"
+      ],
+      "selection_mode": "random",
+      "conditions": [
+        "visit_count > 1"
+      ],
+      "cooldown": 1,
+      "avoid_last_selection": true,
+      "persist_selection": true,
+      "apply_before_scene_visible": true
+    },
+    {
+      "rule_id": "rule_revisit_floor_props",
+      "trigger": "on_revisit",
+      "affected_slot_ids": [
+        "floor_left_demo_prop",
+        "floor_window_center"
+      ],
+      "selection_mode": "weighted_random",
+      "conditions": [
+        "visit_count > 1"
+      ],
+      "cooldown": 1,
+      "avoid_last_selection": true,
+      "persist_selection": true,
+      "apply_before_scene_visible": true
+    },
+    {
+      "rule_id": "rule_revisit_customers",
+      "trigger": "on_revisit",
+      "affected_slot_ids": [
+        "customer_browse_left",
+        "customer_browse_right"
+      ],
+      "selection_mode": "weighted_random",
+      "conditions": [
+        "shop_is_open == true"
+      ],
+      "cooldown": 0,
+      "avoid_last_selection": true,
+      "persist_selection": false,
+      "apply_before_scene_visible": true
+    },
+    {
+      "rule_id": "rule_daily_wall_refresh",
+      "trigger": "on_day_change",
+      "affected_slot_ids": [
+        "wall_chalkboard",
+        "wall_poster"
+      ],
+      "selection_mode": "random",
+      "conditions": [
+        "day_changed == true"
+      ],
+      "cooldown": 1,
+      "avoid_last_selection": true,
+      "persist_selection": true,
+      "apply_before_scene_visible": true
+    },
+    {
+      "rule_id": "rule_daily_drink_swap",
+      "trigger": "on_day_change",
+      "affected_slot_ids": [
+        "counter_drink"
+      ],
+      "selection_mode": "random",
+      "conditions": [
+        "day_changed == true"
+      ],
+      "cooldown": 1,
+      "avoid_last_selection": true,
+      "persist_selection": true,
+      "apply_before_scene_visible": true
+    },
+    {
+      "rule_id": "rule_rain_umbrella_stand",
+      "trigger": "on_scene_enter",
+      "affected_slot_ids": [
+        "floor_door_umbrella_stand"
+      ],
+      "selection_mode": "condition_based",
+      "conditions": [
+        "weather == 'rain' || weather == 'snow'"
+      ],
+      "cooldown": 0,
+      "avoid_last_selection": false,
+      "persist_selection": true,
+      "apply_before_scene_visible": true
+    },
+    {
+      "rule_id": "rule_demo_tent_state_toggle",
+      "trigger": "on_game_event",
+      "affected_slot_ids": [
+        "corner_left_demo_tent",
+        "slot_fx_tent_glow"
+      ],
+      "selection_mode": "condition_based",
+      "conditions": [
+        "event == 'toggle_demo_tent'"
+      ],
+      "cooldown": 0,
+      "avoid_last_selection": false,
+      "persist_selection": true,
+      "apply_before_scene_visible": true
+    },
+    {
+      "rule_id": "rule_ceiling_light_mode",
+      "trigger": "on_game_event",
+      "affected_slot_ids": [
+        "slot_fx_ceiling_lights"
+      ],
+      "selection_mode": "condition_based",
+      "conditions": [
+        "event == 'toggle_disco_mode' || event == 'time_of_day_changed'"
+      ],
+      "cooldown": 0,
+      "avoid_last_selection": false,
+      "persist_selection": false,
+      "apply_before_scene_visible": true
+    },
+    {
+      "rule_id": "rule_shopkeeper_state_switch",
+      "trigger": "on_game_event",
+      "affected_slot_ids": [
+        "shopkeeper_behind_counter",
+        "shopkeeper_floor_roam"
+      ],
+      "selection_mode": "condition_based",
+      "conditions": [
+        "event in ['dialog_start','advice_start','purchase_complete','dialog_end']"
+      ],
+      "cooldown": 0,
+      "avoid_last_selection": false,
+      "persist_selection": false,
+      "apply_before_scene_visible": false
+    },
+    {
+      "rule_id": "rule_cat_interaction_chain",
+      "trigger": "on_game_event",
+      "affected_slot_ids": [
+        "cat_spot_window_floor"
+      ],
+      "selection_mode": "sequential",
+      "conditions": [
+        "event == 'pet_shop_cat'"
+      ],
+      "cooldown": 10,
+      "avoid_last_selection": false,
+      "persist_selection": false,
+      "apply_before_scene_visible": false
+    },
+    {
+      "rule_id": "rule_door_open_event",
+      "trigger": "on_game_event",
+      "affected_slot_ids": [
+        "shop_glass_door",
+        "door_frame_person_sensor"
+      ],
+      "selection_mode": "condition_based",
+      "conditions": [
+        "event == 'exit_growshop_to_street' || event == 'customer_enter'"
+      ],
+      "cooldown": 0,
+      "avoid_last_selection": false,
+      "persist_selection": false,
+      "apply_before_scene_visible": false
+    },
+    {
+      "rule_id": "rule_order_terminal_ui_toggle",
+      "trigger": "on_game_event",
+      "affected_slot_ids": [
+        "ui_order_terminal_pov"
+      ],
+      "selection_mode": "condition_based",
+      "conditions": [
+        "event == 'open_order_terminal' || event == 'close_order_terminal'"
+      ],
+      "cooldown": 0,
+      "avoid_last_selection": false,
+      "persist_selection": false,
+      "apply_before_scene_visible": false
+    },
+    {
+      "rule_id": "rule_ambient_traffic_spawn",
+      "trigger": "on_game_event",
+      "affected_slot_ids": [
+        "slot_street_vehicles_track",
+        "slot_sidewalk_pedestrians_track"
+      ],
+      "selection_mode": "weighted_random",
+      "conditions": [
+        "event == 'traffic_spawn_timer_elapsed'"
+      ],
+      "cooldown": 7,
+      "avoid_last_selection": true,
+      "persist_selection": false,
+      "apply_before_scene_visible": false
+    }
+  ],
+  "animation_sequences": [
+    {
+      "animation_sequence_id": "anim_vehicle_car_mint",
+      "asset_id": "vehicle_car_mint",
+      "columns": 2,
+      "rows": 2,
+      "used_frames": 4,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 1360,
+        "height": 765
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "row_major_left_to_right",
+      "animation_type": "wheel_rotation_and_suspension",
+      "fps": 8,
+      "frame_count": 4,
+      "loop": true,
+      "start_condition": "on_track_spawn",
+      "stop_condition": "on_track_despawn",
+      "animation_state": "driving",
+      "direction": "right",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_vehicle_van_white",
+      "asset_id": "vehicle_van_white",
+      "columns": 2,
+      "rows": 2,
+      "used_frames": 4,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 1360,
+        "height": 765
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "row_major_left_to_right",
+      "animation_type": "wheel_rotation_and_suspension",
+      "fps": 8,
+      "frame_count": 4,
+      "loop": true,
+      "start_condition": "on_track_spawn",
+      "stop_condition": "on_track_despawn",
+      "animation_state": "driving",
+      "direction": "right",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_vehicle_cargobike",
+      "asset_id": "vehicle_cargobike",
+      "columns": 2,
+      "rows": 2,
+      "used_frames": 4,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 1360,
+        "height": 765
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "row_major_left_to_right",
+      "animation_type": "pedaling_and_wheel_rotation",
+      "fps": 6,
+      "frame_count": 4,
+      "loop": true,
+      "start_condition": "on_track_spawn",
+      "stop_condition": "on_track_despawn",
+      "animation_state": "riding",
+      "direction": "right",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_vehicle_scooter",
+      "asset_id": "vehicle_scooter",
+      "columns": 2,
+      "rows": 2,
+      "used_frames": 4,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 1360,
+        "height": 765
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "row_major_left_to_right",
+      "animation_type": "wheel_rotation_and_scarf_flutter",
+      "fps": 8,
+      "frame_count": 4,
+      "loop": true,
+      "start_condition": "on_track_spawn",
+      "stop_condition": "on_track_despawn",
+      "animation_state": "riding",
+      "direction": "right",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_pedestrian_coffee",
+      "asset_id": "pedestrian_coffee",
+      "columns": 3,
+      "rows": 2,
+      "used_frames": 6,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 906,
+        "height": 765
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "row_major_left_to_right",
+      "animation_type": "walk_cycle",
+      "fps": 7,
+      "frame_count": 6,
+      "loop": true,
+      "start_condition": "on_track_spawn",
+      "stop_condition": "on_track_despawn",
+      "animation_state": "walking",
+      "direction": "right",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_pedestrian_dogwalker",
+      "asset_id": "pedestrian_dogwalker",
+      "columns": 3,
+      "rows": 2,
+      "used_frames": 6,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 906,
+        "height": 765
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "row_major_left_to_right",
+      "animation_type": "walk_cycle_human_and_dog",
+      "fps": 7,
+      "frame_count": 6,
+      "loop": true,
+      "start_condition": "on_track_spawn",
+      "stop_condition": "on_track_despawn",
+      "animation_state": "walking",
+      "direction": "right",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_pedestrian_skater",
+      "asset_id": "pedestrian_skater",
+      "columns": 3,
+      "rows": 2,
+      "used_frames": 6,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 906,
+        "height": 765
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "row_major_left_to_right",
+      "animation_type": "longboard_push_cruise_cycle",
+      "fps": 7,
+      "frame_count": 6,
+      "loop": true,
+      "start_condition": "on_track_spawn",
+      "stop_condition": "on_track_despawn",
+      "animation_state": "skating",
+      "direction": "right",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_pedestrian_wagon3pots",
+      "asset_id": "pedestrian_wagon3pots",
+      "columns": 3,
+      "rows": 2,
+      "used_frames": 6,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 906,
+        "height": 765
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "row_major_left_to_right",
+      "animation_type": "walk_cycle_and_wagon_wheels",
+      "fps": 6,
+      "frame_count": 6,
+      "loop": true,
+      "start_condition": "on_track_spawn",
+      "stop_condition": "on_track_despawn",
+      "animation_state": "walking",
+      "direction": "right",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_shopkeeper_idle",
+      "asset_id": "shopkeeper_idle_loop",
+      "columns": 4,
+      "rows": 1,
+      "used_frames": 4,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 1530
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "character_idle_breath_blink",
+      "fps": 4,
+      "frame_count": 4,
+      "loop": true,
+      "start_condition": "on_scene_visible",
+      "stop_condition": "on_state_change",
+      "animation_state": "idle",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_shopkeeper_talk",
+      "asset_id": "shopkeeper_talk_loop",
+      "columns": 4,
+      "rows": 1,
+      "used_frames": 4,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 1530
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "character_talking_gesture",
+      "fps": 6,
+      "frame_count": 4,
+      "loop": true,
+      "start_condition": "on_dialog_start",
+      "stop_condition": "on_dialog_end",
+      "animation_state": "talking",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_shopkeeper_wave",
+      "asset_id": "shopkeeper_wave_loop",
+      "columns": 4,
+      "rows": 1,
+      "used_frames": 4,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 1530
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "character_greeting_wave",
+      "fps": 6,
+      "frame_count": 4,
+      "loop": false,
+      "start_condition": "on_scene_enter",
+      "stop_condition": "on_animation_complete",
+      "animation_state": "waving",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_shopkeeper_clipboard",
+      "asset_id": "shopkeeper_clipboard_loop",
+      "columns": 4,
+      "rows": 1,
+      "used_frames": 4,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 1530
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "character_writing_notes",
+      "fps": 4,
+      "frame_count": 4,
+      "loop": true,
+      "start_condition": "on_idle_work_state",
+      "stop_condition": "on_state_change",
+      "animation_state": "working",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_shopkeeper_upper_idle",
+      "asset_id": "shopkeeper_upper_idle_loop",
+      "columns": 4,
+      "rows": 2,
+      "used_frames": 8,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 765
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "row_major_left_to_right",
+      "animation_type": "upper_body_idle_mimic",
+      "fps": 4,
+      "frame_count": 8,
+      "loop": true,
+      "start_condition": "on_scene_visible",
+      "stop_condition": "on_state_change",
+      "animation_state": "idle",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_shopkeeper_upper_talk",
+      "asset_id": "shopkeeper_upper_talk_loop",
+      "columns": 4,
+      "rows": 2,
+      "used_frames": 8,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 765
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "row_major_left_to_right",
+      "animation_type": "upper_body_talking",
+      "fps": 6,
+      "frame_count": 8,
+      "loop": true,
+      "start_condition": "on_dialog_start",
+      "stop_condition": "on_dialog_end",
+      "animation_state": "talking",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_shopkeeper_upper_explain",
+      "asset_id": "shopkeeper_upper_explain_loop",
+      "columns": 4,
+      "rows": 2,
+      "used_frames": 8,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 765
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "row_major_left_to_right",
+      "animation_type": "upper_body_explaining",
+      "fps": 6,
+      "frame_count": 8,
+      "loop": true,
+      "start_condition": "on_advice_start",
+      "stop_condition": "on_advice_end",
+      "animation_state": "explaining",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_shopkeeper_upper_react",
+      "asset_id": "shopkeeper_upper_react_loop",
+      "columns": 4,
+      "rows": 2,
+      "used_frames": 8,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 765
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "row_major_left_to_right",
+      "animation_type": "upper_body_reaction_thumbs_up",
+      "fps": 6,
+      "frame_count": 8,
+      "loop": false,
+      "start_condition": "on_purchase_complete",
+      "stop_condition": "on_animation_complete",
+      "animation_state": "reacting",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_customer_hoodie_browse",
+      "asset_id": "customer_hoodie_browse_loop",
+      "columns": 4,
+      "rows": 1,
+      "used_frames": 4,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 1530
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "customer_browsing_shelf",
+      "fps": 3,
+      "frame_count": 4,
+      "loop": true,
+      "start_condition": "on_slot_spawn",
+      "stop_condition": "on_slot_despawn",
+      "animation_state": "browsing",
+      "direction": "left_back",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_customer_tote_browse",
+      "asset_id": "customer_tote_browse_loop",
+      "columns": 4,
+      "rows": 1,
+      "used_frames": 4,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 1530
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "customer_inspecting_bottle",
+      "fps": 3,
+      "frame_count": 4,
+      "loop": true,
+      "start_condition": "on_slot_spawn",
+      "stop_condition": "on_slot_despawn",
+      "animation_state": "browsing",
+      "direction": "left_3q",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_cat_sleep",
+      "asset_id": "cat_sleep_loop",
+      "columns": 4,
+      "rows": 4,
+      "used_frames": 16,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 382
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "row_major_left_to_right",
+      "animation_type": "cat_sleeping_breathing",
+      "fps": 6,
+      "frame_count": 16,
+      "loop": true,
+      "start_condition": "on_scene_visible",
+      "stop_condition": "on_cat_interact",
+      "animation_state": "sleeping",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_cat_wake_greet",
+      "asset_id": "cat_wake_greet_loop",
+      "columns": 4,
+      "rows": 4,
+      "used_frames": 16,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 382
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "row_major_left_to_right",
+      "animation_type": "cat_waking_stretching",
+      "fps": 6,
+      "frame_count": 16,
+      "loop": false,
+      "start_condition": "on_cat_interact",
+      "stop_condition": "on_animation_complete",
+      "animation_state": "waking",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_cat_groom_settle",
+      "asset_id": "cat_groom_settle_loop",
+      "columns": 4,
+      "rows": 3,
+      "used_frames": 12,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 510
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "row_major_left_to_right",
+      "animation_type": "cat_grooming_settling",
+      "fps": 6,
+      "frame_count": 12,
+      "loop": false,
+      "start_condition": "on_wake_complete",
+      "stop_condition": "on_animation_complete",
+      "animation_state": "grooming",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_dwc_bucket",
+      "asset_id": "animated_props_4x4",
+      "columns": 4,
+      "rows": 4,
+      "used_frames": 4,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 382
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "hydro_bubbling_loop",
+      "fps": 6,
+      "frame_count": 4,
+      "loop": true,
+      "start_condition": "on_scene_visible",
+      "stop_condition": "never",
+      "animation_state": "active",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_clip_fan",
+      "asset_id": "animated_props_4x4",
+      "columns": 4,
+      "rows": 4,
+      "used_frames": 4,
+      "row_index": 1,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 382
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "fan_oscillation_and_blades",
+      "fps": 6,
+      "frame_count": 4,
+      "loop": true,
+      "start_condition": "on_scene_visible",
+      "stop_condition": "never",
+      "animation_state": "running",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_climate_controller",
+      "asset_id": "animated_props_4x4",
+      "columns": 4,
+      "rows": 4,
+      "used_frames": 4,
+      "row_index": 2,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 382
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "controller_led_and_bars",
+      "fps": 3,
+      "frame_count": 4,
+      "loop": true,
+      "start_condition": "on_scene_visible",
+      "stop_condition": "never",
+      "animation_state": "monitoring",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_humidifier",
+      "asset_id": "animated_props_4x4",
+      "columns": 4,
+      "rows": 4,
+      "used_frames": 4,
+      "row_index": 3,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 382
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "ultrasonic_mist_loop",
+      "fps": 5,
+      "frame_count": 4,
+      "loop": true,
+      "start_condition": "on_scene_visible",
+      "stop_condition": "never",
+      "animation_state": "misting",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_drink_coffee",
+      "asset_id": "mug_steam_drinks_loop",
+      "columns": 5,
+      "rows": 4,
+      "used_frames": 5,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 544,
+        "height": 382
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "steam_rising_loop",
+      "fps": 5,
+      "frame_count": 5,
+      "loop": true,
+      "start_condition": "on_scene_visible",
+      "stop_condition": "never",
+      "animation_state": "steaming",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_drink_cola",
+      "asset_id": "mug_steam_drinks_loop",
+      "columns": 5,
+      "rows": 4,
+      "used_frames": 5,
+      "row_index": 1,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 544,
+        "height": 382
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "carbonation_fizz_loop",
+      "fps": 5,
+      "frame_count": 5,
+      "loop": true,
+      "start_condition": "on_scene_visible",
+      "stop_condition": "never",
+      "animation_state": "fizzing",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_drink_water",
+      "asset_id": "mug_steam_drinks_loop",
+      "columns": 5,
+      "rows": 4,
+      "used_frames": 5,
+      "row_index": 2,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 544,
+        "height": 382
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "carbonation_fizz_loop",
+      "fps": 5,
+      "frame_count": 5,
+      "loop": true,
+      "start_condition": "on_scene_visible",
+      "stop_condition": "never",
+      "animation_state": "fizzing",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_drink_orange_soda",
+      "asset_id": "mug_steam_drinks_loop",
+      "columns": 5,
+      "rows": 4,
+      "used_frames": 5,
+      "row_index": 3,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 544,
+        "height": 382
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "carbonation_fizz_loop",
+      "fps": 5,
+      "frame_count": 5,
+      "loop": true,
+      "start_condition": "on_scene_visible",
+      "stop_condition": "never",
+      "animation_state": "fizzing",
+      "direction": "front",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_glass_door_open",
+      "asset_id": "door_security_4x3",
+      "columns": 4,
+      "rows": 3,
+      "used_frames": 4,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 510
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "door_swing_open_oneshot",
+      "fps": 7,
+      "frame_count": 4,
+      "loop": false,
+      "start_condition": "on_door_interact",
+      "stop_condition": "on_animation_complete",
+      "animation_state": "opening",
+      "direction": "inward",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_security_cam_pan",
+      "asset_id": "door_security_4x3",
+      "columns": 4,
+      "rows": 3,
+      "used_frames": 4,
+      "row_index": 1,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 510
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "camera_pan_pingpong_led",
+      "fps": 2,
+      "frame_count": 4,
+      "loop": true,
+      "start_condition": "on_scene_visible",
+      "stop_condition": "never",
+      "animation_state": "scanning",
+      "direction": "left_to_right",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_door_sensor_detect",
+      "asset_id": "door_security_4x3",
+      "columns": 4,
+      "rows": 3,
+      "used_frames": 4,
+      "row_index": 2,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 680,
+        "height": 510
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "left_to_right_single_row",
+      "animation_type": "ir_sensor_red_led_scan",
+      "fps": 5,
+      "frame_count": 4,
+      "loop": false,
+      "start_condition": "on_door_interact",
+      "stop_condition": "on_animation_complete",
+      "animation_state": "detecting",
+      "direction": "downward",
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "anchor": "bottom_center"
+    },
+    {
+      "animation_sequence_id": "anim_fx_ceiling_disco",
+      "asset_id": "lights_ceiling_disco_a",
+      "frame_asset_ids": [
+        "lights_ceiling_disco_a",
+        "lights_ceiling_disco_b"
+      ],
+      "columns": 1,
+      "rows": 1,
+      "used_frames": 2,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "sequential_frame_asset_ids",
+      "animation_type": "multi_image_fx_crossfade",
+      "fps": 2,
+      "frame_count": 2,
+      "loop": true,
+      "start_condition": "disco_mode == true",
+      "stop_condition": "disco_mode == false",
+      "animation_state": "disco_cycle",
+      "direction": "fullscreen_overlay",
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchor": "top_left"
+    },
+    {
+      "animation_sequence_id": "anim_fx_tent_flare",
+      "asset_id": "tent_magenta_flare_a",
+      "frame_asset_ids": [
+        "tent_magenta_flare_a",
+        "tent_magenta_flare_b"
+      ],
+      "columns": 1,
+      "rows": 1,
+      "used_frames": 2,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "sequential_frame_asset_ids",
+      "animation_type": "multi_image_fx_crossfade",
+      "fps": 2,
+      "frame_count": 2,
+      "loop": true,
+      "start_condition": "demo_tent_open == true",
+      "stop_condition": "demo_tent_open == false",
+      "animation_state": "lens_flare_pulse",
+      "direction": "fullscreen_overlay",
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchor": "top_left"
+    },
+    {
+      "animation_sequence_id": "anim_fx_window_rain",
+      "asset_id": "window_rain_streaks",
+      "frame_asset_ids": [
+        "window_rain_streaks",
+        "window_rain_streaks_b",
+        "window_rain_streaks_c"
+      ],
+      "columns": 1,
+      "rows": 1,
+      "used_frames": 3,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "sequential_frame_asset_ids",
+      "animation_type": "multi_image_fx_crossfade",
+      "fps": 4,
+      "frame_count": 3,
+      "loop": true,
+      "start_condition": "weather == 'rain'",
+      "stop_condition": "weather != 'rain'",
+      "animation_state": "rain_streaks_loop",
+      "direction": "fullscreen_overlay",
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchor": "top_left"
+    },
+    {
+      "animation_sequence_id": "anim_fx_window_sunbeams",
+      "asset_id": "window_sunbeams",
+      "frame_asset_ids": [
+        "window_sunbeams",
+        "window_sunbeams_b",
+        "window_sunbeams_c"
+      ],
+      "columns": 1,
+      "rows": 1,
+      "used_frames": 3,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "sequential_frame_asset_ids",
+      "animation_type": "multi_image_fx_crossfade",
+      "fps": 1,
+      "frame_count": 3,
+      "loop": true,
+      "start_condition": "weather == 'sunny' && time_of_day == 'day'",
+      "stop_condition": "weather != 'sunny' || time_of_day != 'day'",
+      "animation_state": "sunbeams_shimmer",
+      "direction": "fullscreen_overlay",
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchor": "top_left"
+    },
+    {
+      "animation_sequence_id": "anim_fx_window_snow",
+      "asset_id": "window_snow_a",
+      "frame_asset_ids": [
+        "window_snow_a",
+        "window_snow_b"
+      ],
+      "columns": 1,
+      "rows": 1,
+      "used_frames": 2,
+      "row_index": 0,
+      "start_col": 0,
+      "cell_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "sheet_dimensions_px": {
+        "width": 2720,
+        "height": 1530
+      },
+      "playback_order": "sequential_frame_asset_ids",
+      "animation_type": "multi_image_fx_crossfade",
+      "fps": 3,
+      "frame_count": 2,
+      "loop": true,
+      "start_condition": "weather == 'snow'",
+      "stop_condition": "weather != 'snow'",
+      "animation_state": "snowfall_loop",
+      "direction": "fullscreen_overlay",
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchor": "top_left"
+    }
+  ],
+  "motion_profiles": [
+    {
+      "motion_profile_id": "mp_vehicle_car_mint",
+      "asset_id": "vehicle_car_mint",
+      "motion_type": "linear_horizontal_track",
+      "trigger": "timed_random_spawn_9_to_20s",
+      "coordinate_space": "scene_canvas_1920x1080_top_left",
+      "start_position": {
+        "x": 920,
+        "y": 738
+      },
+      "path_points": [
+        {
+          "x": 920,
+          "y": 738
+        },
+        {
+          "x": 1410,
+          "y": 738
+        },
+        {
+          "x": 1900,
+          "y": 738
+        }
+      ],
+      "end_position": {
+        "x": 1900,
+        "y": 738
+      },
+      "direction": {
+        "dx": 1.0,
+        "dy": 0.0
+      },
+      "speed": 195.0,
+      "speed_unit": "virtual_px_per_sec",
+      "rotation_behavior": "none_locked_0deg",
+      "loop": false,
+      "end_condition": "x >= 1900",
+      "boundary_behavior": "despawn_and_schedule_next_spawn",
+      "z_order_behavior": "fixed_layer_l0_behind_below_pedestrians"
+    },
+    {
+      "motion_profile_id": "mp_vehicle_van_white",
+      "asset_id": "vehicle_van_white",
+      "motion_type": "linear_horizontal_track",
+      "trigger": "timed_random_spawn_9_to_20s",
+      "coordinate_space": "scene_canvas_1920x1080_top_left",
+      "start_position": {
+        "x": 920,
+        "y": 738
+      },
+      "path_points": [
+        {
+          "x": 920,
+          "y": 738
+        },
+        {
+          "x": 1410,
+          "y": 738
+        },
+        {
+          "x": 1900,
+          "y": 738
+        }
+      ],
+      "end_position": {
+        "x": 1900,
+        "y": 738
+      },
+      "direction": {
+        "dx": 1.0,
+        "dy": 0.0
+      },
+      "speed": 180.0,
+      "speed_unit": "virtual_px_per_sec",
+      "rotation_behavior": "none_locked_0deg",
+      "loop": false,
+      "end_condition": "x >= 1900",
+      "boundary_behavior": "despawn_and_schedule_next_spawn",
+      "z_order_behavior": "fixed_layer_l0_behind_below_pedestrians"
+    },
+    {
+      "motion_profile_id": "mp_vehicle_cargobike",
+      "asset_id": "vehicle_cargobike",
+      "motion_type": "linear_horizontal_track",
+      "trigger": "timed_random_spawn_9_to_20s",
+      "coordinate_space": "scene_canvas_1920x1080_top_left",
+      "start_position": {
+        "x": 920,
+        "y": 738
+      },
+      "path_points": [
+        {
+          "x": 920,
+          "y": 738
+        },
+        {
+          "x": 1410,
+          "y": 738
+        },
+        {
+          "x": 1900,
+          "y": 738
+        }
+      ],
+      "end_position": {
+        "x": 1900,
+        "y": 738
+      },
+      "direction": {
+        "dx": 1.0,
+        "dy": 0.0
+      },
+      "speed": 125.0,
+      "speed_unit": "virtual_px_per_sec",
+      "rotation_behavior": "none_locked_0deg",
+      "loop": false,
+      "end_condition": "x >= 1900",
+      "boundary_behavior": "despawn_and_schedule_next_spawn",
+      "z_order_behavior": "fixed_layer_l0_behind_below_pedestrians"
+    },
+    {
+      "motion_profile_id": "mp_vehicle_scooter",
+      "asset_id": "vehicle_scooter",
+      "motion_type": "linear_horizontal_track",
+      "trigger": "timed_random_spawn_9_to_20s",
+      "coordinate_space": "scene_canvas_1920x1080_top_left",
+      "start_position": {
+        "x": 920,
+        "y": 738
+      },
+      "path_points": [
+        {
+          "x": 920,
+          "y": 738
+        },
+        {
+          "x": 1410,
+          "y": 738
+        },
+        {
+          "x": 1900,
+          "y": 738
+        }
+      ],
+      "end_position": {
+        "x": 1900,
+        "y": 738
+      },
+      "direction": {
+        "dx": 1.0,
+        "dy": 0.0
+      },
+      "speed": 145.0,
+      "speed_unit": "virtual_px_per_sec",
+      "rotation_behavior": "none_locked_0deg",
+      "loop": false,
+      "end_condition": "x >= 1900",
+      "boundary_behavior": "despawn_and_schedule_next_spawn",
+      "z_order_behavior": "fixed_layer_l0_behind_below_pedestrians"
+    },
+    {
+      "motion_profile_id": "mp_pedestrian_coffee",
+      "asset_id": "pedestrian_coffee",
+      "motion_type": "linear_horizontal_track",
+      "trigger": "timed_random_spawn_7_to_16s",
+      "coordinate_space": "scene_canvas_1920x1080_top_left",
+      "start_position": {
+        "x": 950,
+        "y": 756
+      },
+      "path_points": [
+        {
+          "x": 950,
+          "y": 756
+        },
+        {
+          "x": 1410,
+          "y": 756
+        },
+        {
+          "x": 1870,
+          "y": 756
+        }
+      ],
+      "end_position": {
+        "x": 1870,
+        "y": 756
+      },
+      "direction": {
+        "dx": 1.0,
+        "dy": 0.0
+      },
+      "speed": 68.0,
+      "speed_unit": "virtual_px_per_sec",
+      "rotation_behavior": "none_locked_0deg",
+      "loop": false,
+      "end_condition": "x >= 1870",
+      "boundary_behavior": "despawn_and_schedule_next_spawn",
+      "z_order_behavior": "fixed_layer_l0_behind_above_vehicles"
+    },
+    {
+      "motion_profile_id": "mp_pedestrian_dogwalker",
+      "asset_id": "pedestrian_dogwalker",
+      "motion_type": "linear_horizontal_track",
+      "trigger": "timed_random_spawn_7_to_16s",
+      "coordinate_space": "scene_canvas_1920x1080_top_left",
+      "start_position": {
+        "x": 950,
+        "y": 756
+      },
+      "path_points": [
+        {
+          "x": 950,
+          "y": 756
+        },
+        {
+          "x": 1410,
+          "y": 756
+        },
+        {
+          "x": 1870,
+          "y": 756
+        }
+      ],
+      "end_position": {
+        "x": 1870,
+        "y": 756
+      },
+      "direction": {
+        "dx": 1.0,
+        "dy": 0.0
+      },
+      "speed": 64.0,
+      "speed_unit": "virtual_px_per_sec",
+      "rotation_behavior": "none_locked_0deg",
+      "loop": false,
+      "end_condition": "x >= 1870",
+      "boundary_behavior": "despawn_and_schedule_next_spawn",
+      "z_order_behavior": "fixed_layer_l0_behind_above_vehicles"
+    },
+    {
+      "motion_profile_id": "mp_pedestrian_skater",
+      "asset_id": "pedestrian_skater",
+      "motion_type": "linear_horizontal_track",
+      "trigger": "timed_random_spawn_7_to_16s",
+      "coordinate_space": "scene_canvas_1920x1080_top_left",
+      "start_position": {
+        "x": 950,
+        "y": 756
+      },
+      "path_points": [
+        {
+          "x": 950,
+          "y": 756
+        },
+        {
+          "x": 1410,
+          "y": 756
+        },
+        {
+          "x": 1870,
+          "y": 756
+        }
+      ],
+      "end_position": {
+        "x": 1870,
+        "y": 756
+      },
+      "direction": {
+        "dx": 1.0,
+        "dy": 0.0
+      },
+      "speed": 105.0,
+      "speed_unit": "virtual_px_per_sec",
+      "rotation_behavior": "none_locked_0deg",
+      "loop": false,
+      "end_condition": "x >= 1870",
+      "boundary_behavior": "despawn_and_schedule_next_spawn",
+      "z_order_behavior": "fixed_layer_l0_behind_above_vehicles"
+    },
+    {
+      "motion_profile_id": "mp_pedestrian_wagon3pots",
+      "asset_id": "pedestrian_wagon3pots",
+      "motion_type": "linear_horizontal_track",
+      "trigger": "timed_random_spawn_7_to_16s",
+      "coordinate_space": "scene_canvas_1920x1080_top_left",
+      "start_position": {
+        "x": 950,
+        "y": 756
+      },
+      "path_points": [
+        {
+          "x": 950,
+          "y": 756
+        },
+        {
+          "x": 1410,
+          "y": 756
+        },
+        {
+          "x": 1870,
+          "y": 756
+        }
+      ],
+      "end_position": {
+        "x": 1870,
+        "y": 756
+      },
+      "direction": {
+        "dx": 1.0,
+        "dy": 0.0
+      },
+      "speed": 58.0,
+      "speed_unit": "virtual_px_per_sec",
+      "rotation_behavior": "none_locked_0deg",
+      "loop": false,
+      "end_condition": "x >= 1870",
+      "boundary_behavior": "despawn_and_schedule_next_spawn",
+      "z_order_behavior": "fixed_layer_l0_behind_above_vehicles"
+    }
+  ],
+  "selection_state": {
+    "visit_count": 0,
+    "last_day_index": 0,
+    "active_slot_selections": {},
+    "last_slot_selections": {},
+    "persistent_flags": {
+      "demo_tent_open": false,
+      "disco_mode": false,
+      "shop_lights_on": true
+    }
+  },
+  "quality_check": {
+    "global_scale_verified": {
+      "status": "passed_with_perspective_note",
+      "details": "Alle 57 Assets enthalten realistische physical_dimensions_m und exakte Umrechnungen nach 120 virtuellen Pixeln pro Game-Meter (0.0083333333 m/px). Die Innenraum-Cleanplate (1920x1080) bildet die 3,00 m hohe Rückwand auf 705 px ab (~235 px/m = perspektivischer Kamerazoom-Faktor 1.958x gegenüber 120 px/m Weltmaßstab); dies ist explizit als perspektivische Darstellung dokumentiert."
+    },
+    "physical_dimensions_verified": {
+      "status": "passed",
+      "details": "Für alle 57 Assets wurden realistische physische Abmessungen in Metern hinterlegt und untereinander abgeglichen (z. B. Erwachsene 1,70–1,78 m, Demo-Growzelt 2,00 m, Theke 1,00 m, Katze 0,26–0,40 m, Tasse 0,16 m)."
+    },
+    "visible_bounds_verified": {
+      "status": "passed",
+      "details": "Alle 57 Quelldateien wurden pixelgenau per Python vermessen (Magenta #FF00FF bzw. Schwarz #000000 ausgeschlossen); 0 leere Zellen."
+    },
+    "cross_asset_scale_verified": {
+      "status": "warning",
+      "details": "Offene Integrationsanforderung: Im Sheet door_security_4x3 (4x3) teilen sich die Glastür (Row 0, ~2,10 m), die Überwachungskamera (Row 1, ~0,25 m) und der Türsensor (Row 2, ~0,30 m) eine gemeinsame Zellgröße (680x510 px). Zur Laufzeit müssen Row 1 (Kamera) und Row 2 (Sensor) über den Slot-Faktor bzw. Zielgröße auf ihre physischen Maße skaliert werden."
+    },
+    "import_canvas_verified": {
+      "status": "passed_with_note",
+      "details": "55 Assets liegen auf 2720x1530 (16:9), order_terminal_wall auf 2304x1728 (4:3) und order_terminal_pov_frame auf 1344x756 (16:9). Die Verarbeitungs-Pipeline skaliert auf 1920x1080 bzw. die definierte Ziel-Größenklasse."
+    },
+    "sprite_sheet_verified": {
+      "status": "passed",
+      "details": "Alle Sprite-Sheets besitzen identische Zellgrößen pro Sheet, 0 leere Zellen und sauber dokumentierte Spalten/Zeilen/Frame-Zahlen. Mehrzeilen-Sheets (27, 29, 30) sind strikt nach Zeilen in eigene animation_sequences getrennt."
+    },
+    "anchor_consistency_verified": {
+      "status": "passed",
+      "details": "Alle Vollbilder (raw/full/fulltrans) nutzen top_left (0,0), alle stehenden Props, Charaktere, Regalinhalte, Fahrzeuge und Passanten nutzen bottom_center."
+    },
+    "variant_logic_verified": {
+      "status": "passed",
+      "details": "Alle 19 variant_groups und 15 scene_variation_rules sind eindeutig mit ihren scene_slots verknüpft; exklusive Gruppen verhindern gleichzeitige Doppel-Darstellung."
+    },
+    "animation_classification_complete": {
+      "status": "passed",
+      "details": "Alle 57/57 Assets besitzen eine eindeutige animation_motion_class (animation_only: 25, animation_and_motion: 8, motion_only: 0, neither: 24)."
+    },
+    "motion_profiles_complete": {
+      "status": "passed",
+      "details": "Alle 8 bewegten Assets (4 Fahrzeuge + 4 Passanten auf l0_behind) besitzen vollständige motion_profiles mit Koordinatensystem, Start/Pfad/Ziel, Geschwindigkeit in virtual_px_per_sec, Boundary- und Z-Order-Verhalten."
+    },
+    "scene_entry_selection_verified": {
+      "status": "passed",
+      "details": "Alle beim Betreten/Wiederbesuchen/Tageswechsel aktiven Austauschregeln setzen apply_before_scene_visible: true, sodass kein sichtbares Nachladen oder Flackern entsteht."
+    },
+    "open_integration_requirements": [
+      "door_security_4x3: Row 1 (Überwachungskamera) und Row 2 (Türsensor) beim Runtime-Slicing gemäß ihren realen physischen Maßen (~0,25 m bzw. ~0,30 m) skalieren, nicht mit dem Tür-Maßstab von Row 0.",
+      "order_terminal_wall & order_terminal_pov_frame: Diese 2 neuen Assets müssen in Google Drive (S01_growshop) und game_assets/transfer_mapping.json ergänzt werden, falls das Wand-Bestellterminal aktiviert wird.",
+      "window_snow_c: Optionale 3. Schneefall-Phase wurde bisher nicht generiert (aktuell 2-Frame-Loop window_snow_a + window_snow_b).",
+      "customer_hoodie_browse_loop & customer_tote_browse_loop: Beide Sheets enthalten am linken Rand einen schmalen Regalanschnitt; beim Slicing/Freistellen entscheiden, ob dieser bündig an der linken Regalkante ausgerichtet oder wegmaskiert wird.",
+      "Perspektiv-Faktor Innenraum: Die 1920x1080-Cleanplate bildet 3,00 m Raumhöhe auf ~705 px ab (Kamerazoom 1.958x gegenüber 120 px/m Weltmaßstab). Die Runtime-Engine muss zwischen globalem Objektmaßstab (120 px/m) und dem Szenen-Kamerazoom (1.958x) sauber trennen."
+    ]
+  }
+}

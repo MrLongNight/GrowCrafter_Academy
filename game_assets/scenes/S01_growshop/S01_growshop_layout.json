@@ -4,19 +4,6 @@
     "width": 1920,
     "height": 1080
   },
-  "atlas_columns": {
-    "wall_posters_chalk": 4,
-    "shelf_set_a": 3,
-    "shelf_set_b": 4,
-    "tent_demo": 2,
-    "floor_props": 3,
-    "shopkeeper_states_a": 3,
-    "shopkeeper_states_b": 3,
-    "customers_a": 3,
-    "customers_b": 3,
-    "counter_props_s": 4,
-    "counter_small_props": 5
-  },
   "counter_occlusion_crop": {
     "x": 456,
     "y": 708,
@@ -76,7 +63,7 @@
           ],
           "fps": 0,
           "loop": false,
-          "opacity": 0.45,
+          "opacity": 0.8,
           "condition": "demo_tent_open"
         },
         "tent_open_flare": {
@@ -390,11 +377,11 @@
       "end_x": 1900,
       "y": 738,
       "speed_px_per_sec": 195,
-      "scale": 0.62,
+      "scale": 0.78,
       "anchor": "bottom_center",
       "spawn_interval_sec": {
-        "min": 9,
-        "max": 20
+        "min": 9.0,
+        "max": 20.0
       },
       "max_active": 1,
       "pool": [
@@ -411,11 +398,11 @@
       "end_x": 1870,
       "y": 756,
       "speed_px_per_sec": 68,
-      "scale": 0.58,
+      "scale": 0.74,
       "anchor": "bottom_center",
       "spawn_interval_sec": {
-        "min": 7,
-        "max": 16
+        "min": 7.0,
+        "max": 16.0
       },
       "max_active": 1,
       "pool": [
@@ -432,9 +419,9 @@
       "layer": "l2_dynamic",
       "x": 596,
       "y": 415,
-      "scale": 1,
+      "scale": 1.0,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "random_one",
       "interaction_id": "inspect_daily_tip",
       "pool": [
@@ -449,9 +436,9 @@
       "layer": "l2_dynamic",
       "x": 858,
       "y": 417,
-      "scale": 1,
+      "scale": 1.0,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "random_one",
       "interaction_id": "inspect_poster",
       "pool": [
@@ -492,7 +479,7 @@
       "y": 652,
       "scale": 0.92,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "random_one",
       "interaction_id": "open_shop_nutrients_substrates",
       "pool": [
@@ -569,7 +556,7 @@
       "y": 652,
       "scale": 0.92,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "random_one",
       "interaction_id": "open_shop_lighting_climate",
       "pool": [
@@ -625,9 +612,9 @@
       "layer": "l2_dynamic",
       "x": 185,
       "y": 935,
-      "scale": 1,
+      "scale": 1.0,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "state_driven",
       "interaction_id": "toggle_demo_tent_and_shop_tents",
       "pool": [
@@ -683,7 +670,7 @@
       "y": 882,
       "scale": 0.88,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "state_driven",
       "interaction_id": "inspect_umbrella_stand",
       "pool": [
@@ -697,7 +684,7 @@
       "y": 732,
       "scale": 0.95,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "state_driven",
       "interaction_id": "talk_to_shopkeeper",
       "pool": [
@@ -714,7 +701,7 @@
       "y": 918,
       "scale": 0.96,
       "anchor": "bottom_center",
-      "spawn_chance": 0,
+      "spawn_chance": 0.0,
       "pick_mode": "state_driven",
       "interaction_id": "talk_to_shopkeeper",
       "pool": [
@@ -773,7 +760,7 @@
       "y": 724,
       "scale": 0.82,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "fixed",
       "interaction_id": "open_shop_catalog",
       "pool": [
@@ -873,7 +860,7 @@
       "y": 896,
       "scale": 0.85,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "state_driven",
       "interaction_id": "pet_shop_cat",
       "state_chain": [
@@ -892,13 +879,15 @@
       "layer": "l3_occlusion",
       "x": 1662,
       "y": 856,
-      "scale": 1,
+      "scale": 1.0,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "state_driven",
       "interaction_id": "exit_growshop_to_street",
       "pool": [
-        "clip:glass_door"
+        "clip:glass_door",
+        "cell:door_states_bell:r0_c0",
+        "cell:door_states_bell:r0_c1"
       ]
     },
     {
@@ -908,7 +897,7 @@
       "y": 408,
       "scale": 0.72,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "state_driven",
       "interaction_id": "trigger_door_sensor",
       "pool": [
@@ -922,12 +911,45 @@
       "y": 248,
       "scale": 0.76,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "fixed",
       "interaction_id": "inspect_security_camera",
       "pool": [
         "clip:security_cam"
       ]
+    },
+    {
+      "slot_id": "wall_order_terminal",
+      "layer": "l2_dynamic",
+      "x": 195,
+      "y": 825,
+      "scale": 0.45,
+      "anchor": "bottom_center",
+      "spawn_chance": 1.0,
+      "pick_mode": "fixed",
+      "interaction_id": "open_order_terminal",
+      "pool": [
+        "cell:order_terminal_wall:r0_c0"
+      ]
+    },
+    {
+      "slot_id": "ui_order_terminal_pov",
+      "layer": "l3_occlusion",
+      "x": 0,
+      "y": 0,
+      "scale": 1.0,
+      "anchor": "top_left",
+      "spawn_chance": 0.0,
+      "pick_mode": "state_driven",
+      "interaction_id": "close_order_terminal",
+      "pool": [
+        "cell:order_terminal_pov_frame:r0_c0"
+      ]
     }
-  ]
+  ],
+  "schema_version": "2.0",
+  "global_scale": {
+    "virtual_pixels_per_game_meter": 120,
+    "game_meters_per_virtual_pixel": 0.0083333333
+  }
 }

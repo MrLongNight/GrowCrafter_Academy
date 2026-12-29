@@ -4,13 +4,31 @@
       "file": "lights_ceiling_disco_a_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "37382f14e1d62f9599a94a3d6af7babbee82e8c0b3ff61f13758c37153b665a7",
+      "sha256": "e7c6366a2c69ffabb99a9bb5ce5a019ba082e090ff2d42c600489728df8a6c99",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "31b",
         "id": "lights_ceiling_disco_a",
@@ -46,10 +64,42 @@
           "anchor_source": "top_left",
           "layer": "l4_fx_light"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "extends_31"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "extends_31",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 508,
+          "y": 187,
+          "width": 2212,
+          "height": 958
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 2212,
+          "height": 958
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_only",
+        "animation_sequence_id": "anim_fx_ceiling_disco",
+        "motion_profile_id": null,
+        "variant_group_id": "vg_fx_ceiling_lights",
+        "variant_id": "disco_a"
       },
       "integration_resolved": {
         "layout": null,
@@ -60,25 +110,41 @@
         "layer": "l4_fx_light"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "lights_ceiling_disco_b_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "70d8da71f198c2eb090777df09e5f6fc79795834083378eba5d1f2c504784802",
+      "sha256": "68c21dcfd4913b54e33cc12b3e1f84b3340d22ada00b9b55282d426412c3b728",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "31c",
         "id": "lights_ceiling_disco_b",
@@ -114,10 +180,42 @@
           "anchor_source": "top_left",
           "layer": "l4_fx_light"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "extends_31"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "extends_31",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 503,
+          "y": 186,
+          "width": 2217,
+          "height": 990
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 2217,
+          "height": 990
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_only",
+        "animation_sequence_id": "anim_fx_ceiling_disco",
+        "motion_profile_id": null,
+        "variant_group_id": "vg_fx_ceiling_lights",
+        "variant_id": "disco_b"
       },
       "integration_resolved": {
         "layout": null,
@@ -128,25 +226,41 @@
         "layer": "l4_fx_light"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "lights_ceiling_on_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "42563187c08625b512b58007861a367830b6d2b11acd2e5a4bc0fec4b7fe4ba8",
+      "sha256": "056214def057f40238d0816d0e3d3fb244a21c14491f4bd11c7a4f062997429e",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "31",
         "id": "lights_ceiling_on",
@@ -181,10 +295,42 @@
           "anchor_source": "top_left",
           "layer": "l4_fx_light"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_31"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_31",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 535,
+          "y": 192,
+          "width": 2185,
+          "height": 889
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 2185,
+          "height": 889
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "neither",
+        "animation_sequence_id": null,
+        "motion_profile_id": null,
+        "variant_group_id": "vg_fx_ceiling_lights",
+        "variant_id": "normal_on"
       },
       "integration_resolved": {
         "layout": null,
@@ -195,25 +341,41 @@
         "layer": "l4_fx_light"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "tent_magenta_flare_a_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "6577f87caa041787ad06c449182a274d7994f62523b58abde92f309a77d70bbe",
+      "sha256": "334954ef786e1176adeedb85c032053e7d89f40f06d4f7403b39a27f3473cf5e",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "32b",
         "id": "tent_magenta_flare_a",
@@ -249,10 +411,42 @@
           "anchor_source": "top_left",
           "layer": "l4_fx_light"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "extends_32"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "extends_32",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 0,
+          "y": 455,
+          "width": 1388,
+          "height": 1075
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1388,
+          "height": 1075
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_only",
+        "animation_sequence_id": "anim_fx_tent_flare",
+        "motion_profile_id": null,
+        "variant_group_id": "vg_fx_tent_glow",
+        "variant_id": "flare_a"
       },
       "integration_resolved": {
         "layout": null,
@@ -263,25 +457,41 @@
         "layer": "l4_fx_light"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "tent_magenta_flare_b_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "c90ed638c4860ec27e84512e121521d9e175200684967f07d7bd6e00fe83c78a",
+      "sha256": "c26bc7432bc8142264cb391e721a3910d92afa2c11dc39f090411e01ef160c9f",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "32c",
         "id": "tent_magenta_flare_b",
@@ -317,10 +527,42 @@
           "anchor_source": "top_left",
           "layer": "l4_fx_light"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "extends_32"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "extends_32",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 0,
+          "y": 286,
+          "width": 1272,
+          "height": 1244
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1272,
+          "height": 1244
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_only",
+        "animation_sequence_id": "anim_fx_tent_flare",
+        "motion_profile_id": null,
+        "variant_group_id": "vg_fx_tent_glow",
+        "variant_id": "flare_b"
       },
       "integration_resolved": {
         "layout": null,
@@ -331,25 +573,41 @@
         "layer": "l4_fx_light"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "tent_magenta_glow_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "0009bd2fcb501fdda9d3e6c98b1b900d30015dfc344f37fb9257c75cba86867a",
+      "sha256": "d4d420411944f9c60f38174a913ffa9495b83b43069a08f46267f37cd9ffd53b",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "32",
         "id": "tent_magenta_glow",
@@ -384,10 +642,42 @@
           "anchor_source": "top_left",
           "layer": "l4_fx_light"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_32"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_32",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 0,
+          "y": 524,
+          "width": 1384,
+          "height": 1006
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1384,
+          "height": 1006
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "neither",
+        "animation_sequence_id": null,
+        "motion_profile_id": null,
+        "variant_group_id": "vg_fx_tent_glow",
+        "variant_id": "base_glow"
       },
       "integration_resolved": {
         "layout": null,
@@ -398,25 +688,41 @@
         "layer": "l4_fx_light"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "window_rain_streaks_b_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "8f204d4a9c6f2e89e9d87451ca0f36093c4db2ad9ef24416b866820b9bfd79b2",
+      "sha256": "c3b2c031d986fcf5add09df8dd94b5ddc85cce284735365feb65ae3ee85d1f52",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "33b",
         "id": "window_rain_streaks_b",
@@ -452,10 +758,42 @@
           "anchor_source": "top_left",
           "layer": "l4_fx_light"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "extends_33"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "extends_33",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 0,
+          "y": 408,
+          "width": 2485,
+          "height": 1122
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 2485,
+          "height": 1122
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_only",
+        "animation_sequence_id": "anim_fx_window_rain",
+        "motion_profile_id": null,
+        "variant_group_id": "vg_fx_weather_window",
+        "variant_id": "rain_f2"
       },
       "integration_resolved": {
         "layout": null,
@@ -466,25 +804,41 @@
         "layer": "l4_fx_light"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "window_rain_streaks_c_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "d049c3a0f6f4c7dd40492a9f947e3df171fc68c769e757809685360e65223390",
+      "sha256": "b9c7217957f04aff7da90b4957f5413eaf3d68b450699f058e997d5e8db29a47",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "33c",
         "id": "window_rain_streaks_c",
@@ -520,10 +874,42 @@
           "anchor_source": "top_left",
           "layer": "l4_fx_light"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "extends_33"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "extends_33",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 1478,
+          "y": 408,
+          "width": 1007,
+          "height": 761
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1007,
+          "height": 761
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_only",
+        "animation_sequence_id": "anim_fx_window_rain",
+        "motion_profile_id": null,
+        "variant_group_id": "vg_fx_weather_window",
+        "variant_id": "rain_f3"
       },
       "integration_resolved": {
         "layout": null,
@@ -534,25 +920,41 @@
         "layer": "l4_fx_light"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "window_rain_streaks_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "86565d9ef02597474f16f457935fd68d7d89dee2f5880e40b73043f0373d65c6",
+      "sha256": "bc56a18dd6241301089e82ac743b2bcb2c1d6e7799613ee266389eb401657c6b",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "33",
         "id": "window_rain_streaks",
@@ -588,10 +990,42 @@
           "anchor_source": "top_left",
           "layer": "l4_fx_light"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_33"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_33",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 1478,
+          "y": 408,
+          "width": 1007,
+          "height": 762
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1007,
+          "height": 762
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_only",
+        "animation_sequence_id": "anim_fx_window_rain",
+        "motion_profile_id": null,
+        "variant_group_id": "vg_fx_weather_window",
+        "variant_id": "rain_f1"
       },
       "integration_resolved": {
         "layout": null,
@@ -602,25 +1036,41 @@
         "layer": "l4_fx_light"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "window_snow_a_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "fc8b466b3df512949cc47e443b12e17e7489ffe38460674615e3eb0eee127362",
+      "sha256": "6bbca015c870346ac15686b9134697862f8c3edcca1a9b312eb2aa2790ec1baa",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "35",
         "id": "window_snow_a",
@@ -656,10 +1106,42 @@
           "anchor_source": "top_left",
           "layer": "l4_fx_light"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "new_35"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "new_35",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 1478,
+          "y": 408,
+          "width": 992,
+          "height": 760
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 992,
+          "height": 760
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_only",
+        "animation_sequence_id": "anim_fx_window_snow",
+        "motion_profile_id": null,
+        "variant_group_id": "vg_fx_weather_window",
+        "variant_id": "snow_f1"
       },
       "integration_resolved": {
         "layout": null,
@@ -670,25 +1152,41 @@
         "layer": "l4_fx_light"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "window_snow_b_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "70922281f55016904df77f31763eee5b7ba14b9d124841e73c73cf6dbf023ba1",
+      "sha256": "12a818b2079355b00a0941c045ade89a97c203784066b495085de474ae94e4b4",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "35b",
         "id": "window_snow_b",
@@ -724,10 +1222,42 @@
           "anchor_source": "top_left",
           "layer": "l4_fx_light"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "new_35"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "new_35",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 1479,
+          "y": 408,
+          "width": 1001,
+          "height": 744
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1001,
+          "height": 744
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_only",
+        "animation_sequence_id": "anim_fx_window_snow",
+        "motion_profile_id": null,
+        "variant_group_id": "vg_fx_weather_window",
+        "variant_id": "snow_f2"
       },
       "integration_resolved": {
         "layout": null,
@@ -738,25 +1268,41 @@
         "layer": "l4_fx_light"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "window_sunbeams_b_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "8674ecd1bfc12120171af8e06cebaeea3710e3ce048acb3e393fccc5eb30a657",
+      "sha256": "4eb1a08943ad858e8df4625d4f310bd74d73958b9f2e5e039fa86ff3a173f053",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "34b",
         "id": "window_sunbeams_b",
@@ -792,10 +1338,42 @@
           "anchor_source": "top_left",
           "layer": "l4_fx_light"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "extends_34"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "extends_34",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 1168,
+          "y": 320,
+          "width": 1142,
+          "height": 880
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1142,
+          "height": 880
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_only",
+        "animation_sequence_id": "anim_fx_window_sunbeams",
+        "motion_profile_id": null,
+        "variant_group_id": "vg_fx_weather_window",
+        "variant_id": "sunbeams_f2"
       },
       "integration_resolved": {
         "layout": null,
@@ -806,25 +1384,41 @@
         "layer": "l4_fx_light"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "window_sunbeams_c_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "d163170d5339df039c220297fdea86269d2172a63dd1c3ae25290388fe5eefae",
+      "sha256": "611ed1c87bbcb56851cc60c62138f99b81eb28272898c47dbf1798832d5c709d",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "34c",
         "id": "window_sunbeams_c",
@@ -860,10 +1454,42 @@
           "anchor_source": "top_left",
           "layer": "l4_fx_light"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "extends_34"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "extends_34",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 1264,
+          "y": 330,
+          "width": 1047,
+          "height": 820
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 1047,
+          "height": 820
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_only",
+        "animation_sequence_id": "anim_fx_window_sunbeams",
+        "motion_profile_id": null,
+        "variant_group_id": "vg_fx_weather_window",
+        "variant_id": "sunbeams_f3"
       },
       "integration_resolved": {
         "layout": null,
@@ -874,25 +1500,41 @@
         "layer": "l4_fx_light"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     },
     {
       "file": "window_sunbeams_full_OK.webp",
       "w": 1920,
       "h": 1080,
-      "anchor": "center",
+      "anchor": "top_left",
       "offset_x": 0,
       "offset_y": 0,
       "frames": 1,
-      "sha256": "514d268595bb5ac64f9c08b486303fce5e5ce245bc2e8e1650eeeb65e72ba1c3",
+      "sha256": "a99df11c8c31739fb1568c66a113838f4dff6c76417f4d5d9f0b7b49db0d68f5",
       "status": "OK",
       "reason": null,
+      "applied_scale": 1.0,
+      "native_size": [
+        1920,
+        1080
+      ],
+      "visible_bounds": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "visible_width_px": 1920,
+      "visible_height_px": 1080,
+      "visible_width_ratio": 1.0,
+      "visible_height_ratio": 1.0,
+      "visible_bottom_gap_px": 0,
+      "visible_center_offset_x_px": 0.0,
+      "approval": "approved",
       "integration": {
         "nr": "34",
         "id": "window_sunbeams",
@@ -928,10 +1570,42 @@
           "anchor_source": "top_left",
           "layer": "l4_fx_light"
         },
-        "batch": "S01_growshop",
+        "batch": "S01_growshop_427baa27",
         "first_seen": "2026-12-16",
-        "last_seen": "2026-12-16",
-        "replacement_reference": "base_34"
+        "last_seen": "2026-12-29",
+        "replacement_reference": "base_34",
+        "import_canvas": {
+          "width": 2720,
+          "height": 1530
+        },
+        "cell_dimensions_px": {
+          "width": 2720,
+          "height": 1530
+        },
+        "visible_bounds": {
+          "x": 422,
+          "y": 215,
+          "width": 2101,
+          "height": 1315
+        },
+        "visible_bounds_avg_import_px": {
+          "width": 2101,
+          "height": 1315
+        },
+        "physical_dimensions_m": {
+          "width_m": 16.0,
+          "height_m": 9.0
+        },
+        "visible_dimensions_px": {
+          "width_px": 1920,
+          "height_px": 1080,
+          "basis": "global_scale_120_px_per_m"
+        },
+        "animation_motion_class": "animation_only",
+        "animation_sequence_id": "anim_fx_window_sunbeams",
+        "motion_profile_id": null,
+        "variant_group_id": "vg_fx_weather_window",
+        "variant_id": "sunbeams_f1"
       },
       "integration_resolved": {
         "layout": null,
@@ -942,13 +1616,11 @@
         "layer": "l4_fx_light"
       },
       "anchor_source": "top_left",
-      "anchor_applied": "center",
-      "anchor_warning": "Manifest anchor 'top_left' differs from processor anchor 'center'.",
+      "anchor_applied": "top_left",
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approval": "approved",
-      "approved_at": "2026-12-16T11:20:03+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00"
     }
   ]
 }
