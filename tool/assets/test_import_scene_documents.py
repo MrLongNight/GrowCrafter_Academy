@@ -693,5 +693,51 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertEqual(layouts["buddy_alex_idle_handover"], "row_groups")
             self.assertEqual(layouts["patrol_officer_walk"], "single_sequence")
 
+    def test_imports_and_archives_scene_layout_json(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "transfer"
+            source.mkdir()
+            root = base / "game_assets"
+            scene = "S01_growshop"
+            manifest = {
+                "scene_id": scene,
+                "assets": [{
+                    "id": "cleanplate",
+                    "repo_target_path": f"game_assets/scenes/{scene}/l1_base/cleanplate__full__raw_NEW.png",
+                    "layer": "l1_base", "mode": "full", "size_class": "raw",
+                    "columns": 1, "rows": 1, "frame_count": 1,
+                    "background": "opaque", "blend_mode": "normal", "anchor": "top_left",
+                }],
+            }
+            layout = {
+                "scene_id": scene,
+                "canvas": {"width": 1920, "height": 1080},
+                "full_layers": {"base": ["cleanplate"]},
+                "clips": {},
+                "moving_tracks": [],
+                "slots": [],
+            }
+            (source / f"{scene}_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            (source / f"{scene}_summary.md").write_text("# Growshop", encoding="utf-8")
+            (source / f"{scene}_layout.json").write_text(json.dumps(layout), encoding="utf-8")
+
+            result = import_scene_documents(source, root, scene_id=scene)
+
+            scene_dir = root / "scenes" / scene
+            archive_dir = scene_dir / "_batches" / scene
+            self.assertEqual(result["scenes"][0]["layout"], f"{scene}_layout.json")
+            self.assertEqual(
+                json.loads((scene_dir / f"{scene}_layout.json").read_text(encoding="utf-8")),
+                layout,
+            )
+            self.assertEqual(
+                json.loads((archive_dir / f"{scene}_layout.json").read_text(encoding="utf-8")),
+                layout,
+            )
+            index = json.loads((scene_dir / "ASSET_IMPORT_INDEX.json").read_text(encoding="utf-8"))
+            self.assertEqual(index["layout_file"], f"{scene}_layout.json")
+
+
 if __name__ == "__main__":
     unittest.main()
