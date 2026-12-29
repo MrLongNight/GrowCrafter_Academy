@@ -288,5 +288,4 @@ void main() {
     final interpolated = params.lerp(other, 0.5);
     expect(() => interpolated.strainTintRgb[0] = 9, throwsUnsupportedError);
   });
-
 }
