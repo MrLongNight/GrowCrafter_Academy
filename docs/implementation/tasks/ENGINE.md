@@ -4,7 +4,7 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`.
 
 ## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
-- BLOCKED: Der vorgeschriebene Sollwertabgleich erfordert `docs/architecture/SIM_PARAMS_REFERENCE.md`, dessen Lesen durch die aktuelle Arbeitsanweisung auf `ENGINE.md` und betroffene Code-Dateien beschränkt ist.
+- BLOCKED: Der Sollwertabgleich aus Teil 2.1–2.7 ist ohne Einsicht in `docs/architecture/SIM_PARAMS_REFERENCE.md` nicht belastbar; diese Datei ist durch die aktuelle Anweisung ausdrücklich außerhalb des erlaubten Lesebereichs.
 - `climate_physics.dart` + Tests (`f1e61574`) sind formatiert & grün (Taupunkt-Erwartung `13,80 °C` korrigiert). Weiter: `docs/architecture/SIM_PARAMS_REFERENCE.md` (Teil 2.1–2.7) gegen `lib/core/config/*` und `lib/core/automation/smart_monitor_evaluator.dart` abgleichen/anbinden inkl. Unit-Tests. *(Keine `.md`-CI-Blocker eintragen.)*
 
 ## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
