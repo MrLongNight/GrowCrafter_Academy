@@ -10,7 +10,9 @@
 - Umschaltbar/vergleichbar im offenen Zelt; Bodenanker, stufenloses Wachstum, Mangelfärbung und Comic-Look testen (`[ci:screenshots=s04_grow_room,s04_grow_room_open]`, `[ci:android=05_s04_grow_room]`).
 
 ## `ASSETS-08` · `P0` · `IN_PROGRESS` — S01-Import & Renderer-Verifikation
-- Workflow + S01-Padding/Schema-2.0-Größen in `70402a9d` umgesetzt; offen: S01-Screenshot aus dem laufenden Import prüfen + Padding-Tabelle in `seedshop_scene_stage.dart` entfernen.
+- Workflow + S01-Padding/Schema-2.0-Größen in `70402a9d` umgesetzt; Padding-Tabelle in `seedshop_scene_stage.dart` ist entfernt.
+- S01-Importlauf #140 (Commit `b809acf017931651c5eb000677fb7a9b51cd855b`, 29.12.2026) erfolgreich; Importreport ohne Fehler, QA-Validierung `OK`, 57/57 Assets. Kontaktbögen im Artefakt `scene-S01_growshop-qa-140` stichprobenartig visuell geprüft: `https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/52455758185`.
+- Offen: gerenderten S01-In-Game-Screenshot aus dem App-/Screenshot-Workflow prüfen; Import-Kontaktbögen ersetzen diese Renderer-Abnahme nicht.
 
 ## `WORLD-01` · `P0` · `OPEN` — S02 Seedshop
 - Walker-Bereich angepasst (`170a563c`); nach S01-Abnahme Placement + 16:9/20:9-Screenshots prüfen (`[ci:screenshots=s02_seedshop]`, `[ci:android=03_s02_seedshop]`).
