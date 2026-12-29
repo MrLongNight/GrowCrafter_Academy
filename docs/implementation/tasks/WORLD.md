@@ -14,9 +14,12 @@
 ## `WORLD-09` · `P1` · `OPEN` — Wachstumssprites im Zelt
 - Abhängig von `ASSETS-07`.
 - **Scope:** `lib/game/tent_interior_stage.dart`, `test/game/**`. Phase und Zustand (durstig, gestresst, reif) auf Sprites abbilden, 1–3 Slots, fester Bodenanker, leichtes Wippen per Flame.
+- **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=s04_grow_room,s04_grow_room_open]` und `[ci:android=05_s04_grow_room]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
 
 ## `WORLD-03` · `P1` · `OPEN` — `S10` Entsorgung anbinden
 - Layout, Freigabe-Flag, Verknüpfung mit dem Entsorgungs-Ablauf aus `GAME-09`.
+- **CI-Prüfung (Commit-Tag):** Nach `DEV-07` Commit-Message um `[ci:screenshots=s10_entsorgung]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.
 
 ## `WORLD-10` · `P2` · `OPEN` — Interaktions-Durchgang aller 1.0-Szenen
 - Hotspots ≥ 48 dp, keine Sackgassen, Zurück-Geste, 16:9 und 20:9.
+- **CI-Prüfung (Commit-Tag):** Commit-Message um `[ci:screenshots=city_map,s01_growshop,s02_seedshop,s03_wohnzimmer,s04_grow_room]` `[ci:viewport=all]` ergänzen; Ergebnis-Artifact vor Abschluss prüfen.

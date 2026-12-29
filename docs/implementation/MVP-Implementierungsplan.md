@@ -1,6 +1,6 @@
 # GrowCrafter Academy — MVP-Plan bis Play Store 1.0
 
-**Stand:** 28.12.2026 · **Tasks:** [`TASKS.md`](TASKS.md) → je Lane eine Datei unter [`tasks/`](tasks/)
+**Stand:** 29.12.2026 · **Tasks:** [`TASKS.md`](TASKS.md) → je Lane eine Datei unter [`tasks/`](tasks/)
 
 > **Ziel:** Spielbares 2D-Adult-Comic-Lernspiel (16:9, DE/EN, Life-Sim-Gefühl, 0 % Pay-to-Win) im Play Store.
 
@@ -30,8 +30,13 @@
 5. **Neue Kursordner werden nicht gebündelt:** `pubspec.yaml` nennt nur `content/de/indoor_basics/` und `content/en/`. → `CONTENT-01`
 6. **Zu viele offene Baustellen:** viele `IN_PROGRESS`-Tasks warten auf CI. Ab jetzt max. 2 pro Lane.
 
-## 4. Stand (Schätzung aus dem Vorplan, nicht neu gemessen)
-Simulation, Szenen und Charakter sind weit fortgeschritten. **Kritischer Pfad sind die Lerninhalte:** im Repo liegt 1 deutsche Kursdatei (`needsReview`), kein englischer Inhalt. Danach Audio und Store/Recht. CI-Ergebnisse des aktuellen `main` wurden bei dieser Analyse nicht geprüft.
+## 4. Stand (gemessen am 29.12.2026)
+- **Lerninhalte (kritischster Pfad):** 1 DE-Kursdatei (`seeds_genetics.md`, `needsReview`), 0 EN-Dateien; alle `CONTENT-01..05` noch `OPEN`.
+- **Fundament (M-A):** `DEV-07`, `DEV-08`, `DEV-10` noch `OPEN` (müssen vor neuen Nebenbaustellen durch).
+- **Simulation:** `GAME-01`-Todesraten erreicht (`perfect` 9,5 %, `solid` 11,5 %, `neglect` 100 %); `GAME-05`-Fix (`preflower` 12/12, `9f67c537`) im Code, bestätigender 200-Seed-Run offen.
+- **Szenen & Assets:** 120 px/m Global-Scale + Anchor-Fix (`ASSETS-08`, Processor 2.12.0) umgesetzt, S02-Visual-Review-Artifact (`52427139410`, 12,4 MB) bereit; **0 Wachstumssprites im Zelt** (`ASSETS-07` → `WORLD-09` offen).
+- **Audio:** 130 Dateien (~13 MB), 25 CC0-Imports verarbeitet (`52182589257`), P0-Kürzung (`AUDIO-04`) noch `OPEN`.
+- **App-Größe:** Roh-Asset-Ordner aktuell ~86 MB (`runtime` 42 MB, `equipment/frames` 20 MB, `S10` 11 MB, `audio` 13 MB) → `DEV-10` + `CHAR-11`/`DEV-11` halten `.aab` ohne Play Asset Delivery schlank.
 
 ## 5. Meilensteine (Reihenfolge verbindlich, keine Termine)
 | MS | Ziel | Fertig, wenn |
