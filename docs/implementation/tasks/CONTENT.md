@@ -12,10 +12,6 @@
 ## `AUDIO-04` · `P0` · `OPEN` — P0-Liste auf Kern-Loop fokussieren
 - `docs/assets/AUDIO_NEEDS_MATRIX.md` (6-Spalten-Vertrag): ca. 25 Kern-Loop-Cues auf P0 behalten, Rest auf P1/Stufe 5.
 
-## `AUDIO-01` · `P0` · `IN_PROGRESS` — 58 WAV-Kandidaten
-- Inventar, Lizenzen, Mappings, Review-Mix grün (`51905533810`); 32 Quellen-Zuordnungen zu 27 `sound_id`s in `docs/assets/AUDIO_NEEDS_MATRIX.md` finalisiert; CI-Nachweis für diesen Commit steht aus.
-BLOCKED: CI-Nachweis fehlt; für den dokumentierten Commit 991550891a6b1532d97584b141a04e74f140a674 existiert kein Push-Workflow-Lauf und pre-commit.ci meldete error.
-
 ## `AUDIO-02` · `P0` · `IN_PROGRESS` — Fehlende P0-Cues
 - 25 CC0-Dateien importiert (`52182589257` verarbeitete 24); nach `AUDIO-04` nur die fokussierte Liste abarbeiten.
 

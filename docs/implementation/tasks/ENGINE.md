@@ -9,10 +9,6 @@
 - `pubspec.yaml` (`flutter_scene: ^0.25.0` / `0.25.1`), `pubspec.lock`, `android/app/src/main/AndroidManifest.xml` (`io.flutter.embedding.android.EnableFlutterGPU=true`), Headless-Test-Fallback für `flutter test`.
 - Abnahme: APK-Build grün + `[ci:android=05_s04_grow_room]`.
 
-## `GAME-05` · `P0` · `IN_PROGRESS` — `alive unfinished` nach 150 Tagen
-- Fix (`9f67c537`, `preflower` 12/12) auf `main`; Todesraten ok (`perfect` 9,5 %, `solid` 11,5 %, `neglect` 100 %). Offen: bestätigender 200-Seed-Run (≥ 90 % `perfect` erreichen `ripe`).
-BLOCKED: Der bestätigende 200-Seed-Run (≥ 90 % `perfect` bis `ripe`) ist nicht durch einen grünen CI-Lauf belegt; für aktuellen Main-SHA `ab9b1ded971249df6a88dbc1ebc7874ad0151f81` gibt es keine Push-Workflow-Runs und `pre-commit.ci - push` steht auf `error`.
-
 ## `GAME-07` · `P0` · `OPEN` — `skill_tree.json` als einzige Kursquelle
 - `D-061/D-062` abschließen + Save-Migration testen; Alt-Kataloge erst nach Nutzer-`JA` löschen.
 
