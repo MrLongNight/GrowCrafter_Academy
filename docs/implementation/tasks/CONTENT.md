@@ -4,8 +4,7 @@
 > KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer.
 
 ## `CONTENT-01` · `P0` · `OPEN` — Inhaltsplan & Struktur
-- Matrix aller Units/Prüfungen für T1, T8, T9 (DE/EN, Fragen, Quellen) aus `skill_tree.json`.
-BLOCKED: Die als Quelle benötigte `skill_tree.json` ist im aktuellen Repository-Stand nicht unter `skill_tree.json`, `lib/data/content/skill_tree.json` oder `game_assets/runtime/content/skill_tree.json` abrufbar; ohne den maßgeblichen Skill-Tree kann die Matrix nicht belastbar erstellt werden.
+- Matrix aller Units/Prüfungen für T1, T8, T9 (DE/EN, Fragen, Quellen) aus `game_assets/runtime/data/skill_tree.json`.
 
 ## `CONTENT-02` · `P0` · `OPEN` — T1 komplett (DE + EN + Fragenpools)
 - ≥ 15 Fragen je Prüfung, ≥ 2 Quellen je Frage (`D-051`); `seeds_genetics.md` in T8 einordnen.

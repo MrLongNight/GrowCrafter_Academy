@@ -253,7 +253,7 @@ void main() {
       );
 
       expect(
-        find.byKey(const Key('s01-l3-ordering-terminal')),
+        find.byKey(const Key('s01-l2-wall_order_terminal')),
         findsOneWidget,
       );
       expect(find.byType(DraggableScrollableSheet), findsNothing);
