@@ -28,7 +28,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s01.traffic.passby` | sfx | S01 · Auto, Transporter, Lastenrad passieren | P0-MVP | fehlt | Gemeinsame Pass-by-Familien; Distanzmix. |
 | `s01.traffic.scooter` | sfx | S01 · Motorroller fährt vorbei (vehicle_scooter) | P1-Polish | fehlt | Eigenständiger kleiner Motor-/Reifen-Pass-by; nicht mit Fahrrad-/Auto-Foley verwechseln. |
 | `s01.traffic.skateboard` | loop | S01 · Skater fährt vorbei | P1-Polish | fehlt | Roll-/Push-Loop mit kurzen Fugenimpulsen; nur während Fahrt. |
-| `s01.pedestrian.foley` | sfx | S01 · Passanten/Dogwalker/Pflanzenwagen: Schritte, Leine, Rollen | P0-MVP | fehlt | Gehschritte + Wagenrollen; Material erst nach Bodenbeleg. |
+| `s01.pedestrian.foley` | sfx | S01 · Passanten/Dogwalker/Pflanzenwagen: Schritte, Leine, Rollen | P0-MVP | CC0-Rohkandidat vorhanden | FootstepsInCity.wav (zatar, Freesound 652426, CC0, 3:06, WAV 32 kHz/16-bit/Stereo): urbane Geh-/Schritte mit Verkehrskulisse; ungehört, Loop-/Perspektiv-/Materialprüfung offen, deckt Leine/Wagen nicht ab. https://freesound.org/people/zatar/sounds/652426/ |
 | `s01.dwc.loop` | loop | S01 · DWC-Eimer: Wasser-/Luftblasen und Pumpe | P0-MVP | CC0-Rohkandidat vorhanden | pump_01.ogg (lavender-cc0-sounds/30-cc0-sfx-loops); Pumpenloop, Rohkandidat; Laufzeit-/Mixprüfung offen. |
 | `s01.fan.loop` | loop | S01 · Clip-Ventilator: Rotor/Schwenkkopf | P0-MVP | fehlt | Gemeinsamer Ventilator-Motor-/Luftstromloop. |
 | `s01.humidifier.loop` | loop | S01 · Luftbefeuchter vernebelt | P1-Polish | fehlt | Ultraschall-Hum/feines Zischen; nur bei Betrieb. |
