@@ -605,7 +605,8 @@ jobs:
           imp=read("build/import_report.json")
           for s in imp.get("scenes",[]):
               if isinstance(s,dict):
-                  details.append(f"- Manifest: {s.get('manifest','—')}; Guide: {s.get('guide','—')}; Asset-Einträge: {s.get('assets',0)}")
+                  details.append(f"- Manifest: {s.get('manifest','—')}; Guide: {s.get('guide','—')}; Layout: {s.get('layout') or 'im Zielbestand beibehalten'}; Asset-Einträge: {s.get('assets',0)}")
+                  details.extend(f"  - Layout-Anpassung: {item}" for item in s.get("layout_adjustments",[]) if isinstance(item,str))
           sel=read("build/scene_selection.json")
           layout=sel.get("layout")
           if isinstance(layout,dict):
