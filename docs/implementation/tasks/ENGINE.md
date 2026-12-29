@@ -1,11 +1,10 @@
 # Lane `ENGINE` — CI, `flutter_scene`, Simulation & Release
 
 > Vereint `DEV` + `GAME`. **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**`. **Lese-Quelle:** `docs/architecture/SIM_PARAMS_REFERENCE.md`, `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` (explizit freigegeben).
-> **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`.
+> **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`. **Mehrere aufeinanderfolgende Einzeldatei-Commits sind ausdrücklich erlaubt** (kein atomarer Multi-File-Commit nötig).
 
 ## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
-- BLOCKED: Der notwendige gemeinsame Commit aus Evaluator und Regressionstest kann mit den verfügbaren GitHub-Aktionen nicht atomar erstellt werden, weil der aktuelle Main-Tree-SHA nicht abrufbar ist; Einzeldatei-Commits würden die Vorgabe genau eines Commits verletzen.
-- `climate_physics.dart` + Tests (`3b2b923e`, CI `52544220712` **grün**) sind fertig. Nächster konkreter Schritt: `docs/architecture/SIM_PARAMS_REFERENCE.md` (Teil 2.1–2.7, explizit freigegebene Lese-Quelle) gegen `lib/core/config/climate_config.dart`, `lib/core/config/plant_config.dart` und `lib/core/automation/smart_monitor_evaluator.dart` abgleichen — `airVaporPressureDeficitKpa` / `leafVaporPressureDeficitKpa` / `dewPointCelsius` einbinden bzw. Abweichungen direkt mit Unit-Tests korrigieren.
+- `climate_physics.dart` + Tests (`3b2b923e`, CI `52544220712` **grün**) sind fertig. Nächster konkreter Schritt: `docs/architecture/SIM_PARAMS_REFERENCE.md` (Teil 2.1–2.7, explizit freigegebene Lese-Quelle) gegen `lib/core/config/climate_config.dart`, `lib/core/config/plant_config.dart` und `lib/core/automation/smart_monitor_evaluator.dart` abgleichen — `airVaporPressureDeficitKpa` / `leafVaporPressureDeficitKpa` / `dewPointCelsius` einbinden bzw. Abweichungen direkt mit Unit-Tests korrigieren (Einzeldatei-Commits nacheinander sind OK).
 
 ## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
 - BLOCKED: Die vier Aktionen liegen in getrennten UI-/Service-Flows (Academy-Abschluss, Growshop-Kauf, Seedshop-Saat und Grow-Room-Pflege); ihre bestätigten Erfolgs-/Persistenzpunkte sind in den geprüften Screens allein noch nicht durchgängig bis zur zentralen Session-Event-Pipeline nachgewiesen, daher wäre eine Emission an UI-Tap-Callbacks nicht zuverlässig.
