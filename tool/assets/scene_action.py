@@ -57,6 +57,192 @@ def _resolve_source(root_path: Path, relative: PurePosixPath, target: str) -> tu
     raise ValueError(f"Declared scene source is missing after Drive sync: {exact.relative_to(root_path)}")
 
 
+
+def _validate_scene_layout(layout: dict[str, Any], scene: str, manifest: dict[str, Any]) -> dict[str, Any]:
+    """Validate the runtime layout against the exact scene manifest before image processing."""
+    if layout.get("scene_id") != scene:
+        raise ValueError(
+            f"Layout scene_id {layout.get('scene_id')!r} does not match requested scene {scene!r}."
+        )
+    canvas = layout.get("canvas")
+    if not isinstance(canvas, dict):
+        raise ValueError("Scene layout requires a canvas object.")
+    width, height = canvas.get("width"), canvas.get("height")
+    if not isinstance(width, int) or isinstance(width, bool) or width <= 0:
+        raise ValueError("Scene layout canvas.width must be a positive integer.")
+    if not isinstance(height, int) or isinstance(height, bool) or height <= 0:
+        raise ValueError("Scene layout canvas.height must be a positive integer.")
+
+    manifest_assets = manifest.get("assets", [])
+    assets: dict[str, dict[str, Any]] = {}
+    for item in manifest_assets:
+        if isinstance(item, dict) and isinstance(item.get("id"), str):
+            assets[item["id"]] = item
+    if not assets:
+        raise ValueError("Scene manifest contains no identifiable assets.")
+
+    def require_asset(asset_id: Any, source: str) -> dict[str, Any]:
+        if not isinstance(asset_id, str) or asset_id not in assets:
+            raise ValueError(f"{source}: unknown manifest asset ID {asset_id!r}.")
+        return assets[asset_id]
+
+    full_layers = layout.get("full_layers")
+    if not isinstance(full_layers, dict):
+        raise ValueError("Scene layout requires full_layers.")
+    base_ids = full_layers.get("base", [])
+    if not isinstance(base_ids, list):
+        raise ValueError("full_layers.base must be an array.")
+    for asset_id in base_ids:
+        require_asset(asset_id, "full_layers.base")
+
+    weather = full_layers.get("time_weather_variants", {})
+    if weather:
+        if not isinstance(weather, dict) or not isinstance(weather.get("variants", {}), dict):
+            raise ValueError("full_layers.time_weather_variants.variants must be an object.")
+        for variant, asset_id in weather.get("variants", {}).items():
+            require_asset(asset_id, f"time/weather variant {variant}")
+
+    fx_section = full_layers.get("fx_presets", {})
+    if fx_section:
+        if not isinstance(fx_section, dict) or not isinstance(fx_section.get("presets", {}), dict):
+            raise ValueError("full_layers.fx_presets.presets must be an object.")
+        for preset_id, preset in fx_section.get("presets", {}).items():
+            if not isinstance(preset, dict) or not isinstance(preset.get("frames", []), list):
+                raise ValueError(f"FX preset {preset_id}: frames must be an array.")
+            for asset_id in preset.get("frames", []):
+                require_asset(asset_id, f"FX preset {preset_id}")
+            opacity = preset.get("opacity", 1)
+            if not isinstance(opacity, (int, float)) or isinstance(opacity, bool) or not 0 <= opacity <= 1:
+                raise ValueError(f"FX preset {preset_id}: opacity must be between 0 and 1.")
+
+    clips = layout.get("clips", {})
+    if not isinstance(clips, dict):
+        raise ValueError("Scene layout clips must be an object.")
+    for clip_id, clip in clips.items():
+        if not isinstance(clip, dict):
+            raise ValueError(f"Clip {clip_id} must be an object.")
+        asset = require_asset(clip.get("asset_id"), f"clip {clip_id}")
+        row = clip.get("row", 0)
+        start_col = clip.get("start_col", 0)
+        frame_count = clip.get("frame_count", 1)
+        fps = clip.get("fps", 0)
+        rows = asset.get("rows", 1)
+        columns = asset.get("columns", 1)
+        for field, value in (("row", row), ("start_col", start_col), ("frame_count", frame_count), ("fps", fps)):
+            if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+                raise ValueError(f"Clip {clip_id}: {field} must be a non-negative integer.")
+        if frame_count < 1:
+            raise ValueError(f"Clip {clip_id}: frame_count must be positive.")
+        if row >= rows or start_col >= columns:
+            raise ValueError(
+                f"Clip {clip_id}: row/start_col ({row}, {start_col}) exceeds "
+                f"asset {clip.get('asset_id')} grid ({rows} rows, {columns} columns)."
+            )
+        if not isinstance(clip.get("loop", True), bool):
+            raise ValueError(f"Clip {clip_id}: loop must be boolean.")
+
+    def validate_reference(reference: Any, source: str, *, clips_only: bool = False) -> None:
+        if not isinstance(reference, str):
+            raise ValueError(f"{source}: reference must be a string.")
+        if reference.startswith("clip:"):
+            clip_id = reference[5:]
+            if clip_id not in clips:
+                raise ValueError(f"{source}: unknown clip reference {reference!r}.")
+            return
+        if clips_only:
+            raise ValueError(f"{source}: moving-track pools accept clip references only, got {reference!r}.")
+        match = re.fullmatch(r"cell:([^:]+):r(\\d+)_c(\\d+)", reference)
+        if not match:
+            raise ValueError(f"{source}: unsupported layout reference {reference!r}.")
+        asset_id, row_text, col_text = match.groups()
+        asset = require_asset(asset_id, source)
+        row, col = int(row_text), int(col_text)
+        rows, columns = asset.get("rows", 1), asset.get("columns", 1)
+        if row >= rows or col >= columns:
+            raise ValueError(
+                f"{source}: {reference!r} exceeds asset grid ({rows} rows, {columns} columns)."
+            )
+
+    tracks = layout.get("moving_tracks", [])
+    if not isinstance(tracks, list):
+        raise ValueError("moving_tracks must be an array.")
+    track_ids: set[str] = set()
+    for index, track in enumerate(tracks):
+        if not isinstance(track, dict):
+            raise ValueError(f"moving_tracks[{index}] must be an object.")
+        track_id = track.get("track_id")
+        if not isinstance(track_id, str) or not track_id or track_id in track_ids:
+            raise ValueError(f"moving_tracks[{index}] has a missing or duplicate track_id.")
+        track_ids.add(track_id)
+        pool = track.get("pool", [])
+        if not isinstance(pool, list) or not pool:
+            raise ValueError(f"Moving track {track_id} requires a non-empty pool.")
+        for reference in pool:
+            validate_reference(reference, f"moving track {track_id}", clips_only=True)
+
+    slots = layout.get("slots", [])
+    if not isinstance(slots, list):
+        raise ValueError("slots must be an array.")
+    slot_ids: set[str] = set()
+    for index, slot in enumerate(slots):
+        if not isinstance(slot, dict):
+            raise ValueError(f"slots[{index}] must be an object.")
+        slot_id = slot.get("slot_id")
+        if not isinstance(slot_id, str) or not slot_id or slot_id in slot_ids:
+            raise ValueError(f"slots[{index}] has a missing or duplicate slot_id.")
+        slot_ids.add(slot_id)
+        pool = slot.get("pool", [])
+        if not isinstance(pool, list):
+            raise ValueError(f"Slot {slot_id}: pool must be an array.")
+        for reference in pool:
+            validate_reference(reference, f"slot {slot_id}")
+        state_chain = slot.get("state_chain", [])
+        if not isinstance(state_chain, list):
+            raise ValueError(f"Slot {slot_id}: state_chain must be an array.")
+        for reference in state_chain:
+            validate_reference(reference, f"slot {slot_id} state_chain")
+        coupling = slot.get("fx_coupling", {})
+        if not isinstance(coupling, dict):
+            raise ValueError(f"Slot {slot_id}: fx_coupling must be an object.")
+        for reference, preset_ids in coupling.items():
+            if reference not in pool:
+                raise ValueError(f"Slot {slot_id}: fx_coupling reference {reference!r} is not in its pool.")
+            if not isinstance(preset_ids, list):
+                raise ValueError(f"Slot {slot_id}: FX coupling for {reference} must be an array.")
+            for preset_id in preset_ids:
+                if preset_id not in fx_section.get("presets", {}):
+                    raise ValueError(f"Slot {slot_id}: unknown FX preset {preset_id!r}.")
+
+    declared_scale = manifest.get("global_scale")
+    layout_scale = layout.get("global_scale")
+    if declared_scale is not None and layout_scale is not None:
+        if declared_scale != layout_scale:
+            raise ValueError(
+                f"Scene layout global_scale {layout_scale!r} differs from manifest {declared_scale!r}."
+            )
+
+    crop = layout.get("counter_occlusion_crop")
+    if crop is not None:
+        if not isinstance(crop, dict):
+            raise ValueError("counter_occlusion_crop must be an object.")
+        x, y = crop.get("x"), crop.get("y")
+        crop_width, crop_height = crop.get("width"), crop.get("height")
+        values = (x, y, crop_width, crop_height)
+        if any(not isinstance(value, (int, float)) or isinstance(value, bool) for value in values):
+            raise ValueError("counter_occlusion_crop requires numeric x, y, width and height.")
+        if x < 0 or y < 0 or crop_width <= 0 or crop_height <= 0 or x + crop_width > width or y + crop_height > height:
+            raise ValueError("counter_occlusion_crop lies outside the declared scene canvas.")
+
+    return {
+        "scene_id": scene,
+        "canvas": {"width": width, "height": height},
+        "clip_count": len(clips),
+        "moving_track_count": len(tracks),
+        "slot_count": len(slots),
+        "fx_preset_count": len(fx_section.get("presets", {})),
+        "reference_validation": "passed",
+    }
+
 def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None = None, *, allow_missing_sources: bool = False) -> dict[str, Any]:
     root_path = Path(root).resolve()
     scene = _scene_id(scene_id)
@@ -75,6 +261,19 @@ def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None =
     summary = summary_path.read_text(encoding="utf-8")
     if not summary.strip():
         raise ValueError(f"Scene summary is empty: {summary_path}")
+    layout_matches = sorted(path for path in documents.rglob(f"{scene}_layout.json") if path.is_file())
+    if len(layout_matches) > 1:
+        raise ValueError(f"Expected at most one {scene}_layout.json in {documents}, found {len(layout_matches)}")
+    layout_path = layout_matches[0] if layout_matches else root_path / "scenes" / scene / f"{scene}_layout.json"
+    layout_summary = None
+    if layout_path.is_file():
+        try:
+            layout_data = json.loads(layout_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise ValueError(f"Cannot read scene layout {layout_path}: {exc}") from exc
+        if not isinstance(layout_data, dict):
+            raise ValueError("Scene layout root must be a JSON object.")
+        layout_summary = _validate_scene_layout(layout_data, scene, manifest)
     assets = manifest.get("assets")
     if not isinstance(assets, list) or not assets:
         raise ValueError(f"Scene {scene}: manifest must contain a non-empty assets array")
@@ -131,6 +330,10 @@ def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None =
         "scene_id": scene,
         "manifest": str(manifest_path),
         "summary": str(summary_path),
+        "layout": (
+            {"path": str(layout_path), **layout_summary}
+            if layout_summary is not None else None
+        ),
         "selectors": selectors,
         "sources": sources,
         "warnings": warnings,
