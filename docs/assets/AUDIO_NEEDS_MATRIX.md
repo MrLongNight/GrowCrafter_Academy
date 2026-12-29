@@ -30,7 +30,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s01.traffic.skateboard` | loop | S01 · Skater fährt vorbei | P1-Polish | fehlt | Roll-/Push-Loop mit kurzen Fugenimpulsen; nur während Fahrt. |
 | `s01.pedestrian.foley` | sfx | S01 · Passanten/Dogwalker/Pflanzenwagen: Schritte, Leine, Rollen | P0-MVP | CC0-Rohkandidat vorhanden | FootstepsInCity.wav (zatar, Freesound 652426, CC0, 3:06, WAV 32 kHz/16-bit/Stereo): urbane Geh-/Schritte mit Verkehrskulisse; ungehört, Loop-/Perspektiv-/Materialprüfung offen, deckt Leine/Wagen nicht ab. https://freesound.org/people/zatar/sounds/652426/ |
 | `s01.dwc.loop` | loop | S01 · DWC-Eimer: Wasser-/Luftblasen und Pumpe | P0-MVP | CC0-Rohkandidat vorhanden | pump_01.ogg (lavender-cc0-sounds/30-cc0-sfx-loops); Pumpenloop, Rohkandidat; Laufzeit-/Mixprüfung offen. |
-| `s01.fan.loop` | loop | S01 · Clip-Ventilator: Rotor/Schwenkkopf | P0-MVP | fehlt | Gemeinsamer Ventilator-Motor-/Luftstromloop. |
+| `s01.fan.loop` | loop | S01 · Clip-Ventilator: Rotor/Schwenkkopf | P0-MVP | CC0-Rohkandidat vorhanden | Gemeinsamer Ventilator-/Luftstrom-Rohkandidat: „Air vent (looped)“ (lfyaudio, Freesound 848969, CC0, 2:09, WAV 48 kHz/16-bit/Stereo), laut Quelle nahtlos loopbar; Gerätecharakter und Loop-Naht vor QA prüfen. https://freesound.org/people/lfyaudio/sounds/848969/ |
 | `s01.humidifier.loop` | loop | S01 · Luftbefeuchter vernebelt | P1-Polish | fehlt | Ultraschall-Hum/feines Zischen; nur bei Betrieb. |
 | `s01.cat.groom` | sfx | S01 · Katze putzt sich/legt sich hin | P1-Polish | fehlt | Lecken/Fellpflege als kurze Foley-Aktion. |
 | `s01.cat.purr` | loop | S01 · Katze schläft/ruht | P1-Polish | fehlt | Leises Schnurren/Atmen, optional und nicht permanent dominant. |
@@ -42,7 +42,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s02.ambience.cleanroom` | ambience | S02 · Seedshop/Reinraum: Raumton, Lüftung, Hygiene-Schleuse | P0-MVP | fehlt | Leiser Reinraum-/HVAC-Bed; Vorraum/Tresen als akustische Perspektive. |
 | `s02.airlock.door` | sfx | S02 · Schleusentür öffnet/schließt und dichtet ab | P0-MVP | CC0-Rohkandidat vorhanden | props-doorbell.wav nur prüfen, voraussichtlich Mechanik-Eigenproduktion; 4 Türzustände = ein Ereignis. |
 | `s02.airlock.lock` | ui | S02 · Schleuse verriegelt/freigegeben | P1-Polish | CC0-Rohkandidat vorhanden | `mechanical-lock-light.wav` / `mechanical-lock-heavy.wav` als Mechanik-Kandidaten; Beep nur bei tatsächlichem Lock-State, kein Loop. |
-| `s02.fan.loop` | loop | S02 · Clip-Fan / Pflanzenwind-Frames | P0-MVP | fehlt | Ventilator-/Luftstrom-Loop, shared mit anderen Lüftern; Windbewegung allein nicht mehrfach zählen. |
+| `s02.fan.loop` | loop | S02 · Clip-Fan / Pflanzenwind-Frames | P0-MVP | CC0-Rohkandidat vorhanden | Gemeinsamer Ventilator-/Luftstrom-Rohkandidat: „Air vent (looped)“ (lfyaudio, Freesound 848969, CC0, 2:09, WAV 48 kHz/16-bit/Stereo); Reinraum-/Clip-Fan-Perspektive und Loop-Naht vor QA prüfen. https://freesound.org/people/lfyaudio/sounds/848969/ |
 | `s02.humidifier.loop` | loop | S02 · Luftbefeuchter in cellar_micro_loops | P1-Polish | fehlt | Geräte-Hum bei aktivem Betrieb. |
 | `s02.aerocloner.loop` | loop | S02 · Aero-Kloner blubbert in cellar_micro_loops | P1-Polish | CC0-Rohkandidat vorhanden | pump_02.ogg (lavender-cc0-sounds/30-cc0-sfx-loops); Blubbern/Aerocloner, Rohkandidat; Laufzeit-/Mixprüfung offen. |
 | `s02.climate.feedback` | ui | S02 · Klima-Controller-LEDs/Bedienung | P1-Polish | fehlt | Idle-LED stumm; Beep nur bei Eingabe/Alarm. |
@@ -76,7 +76,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s04.curtain.air` | loop | S04 · Gardine weht | P1-Polish | fehlt | Optionaler Luftzug; visuelle Bewegung allein kein Muss. |
 | `s04.zipper.open` | sfx | S04 · Growzelt öffnen, 6-Frame-Sequenz | P0-MVP | QA vorhanden | tent_zipper_open_short/long_oneshot_QA.ogg; ein Ereignis über Sequenz, nicht sechs. |
 | `s04.zipper.close` | sfx | S04 · Growzelt schließen | P0-MVP | QA vorhanden | tent_zipper_close_short/long_oneshot_QA.ogg; zwei Längen. |
-| `s04.tent.fan.loop` | loop | S04 · Umluft-Luftstrom im Zelt | P0-MVP | fehlt | Ventilator-/Luftstromloop, getrennt vom einmaligen Fan-Schalter. |
+| `s04.tent.fan.loop` | loop | S04 · Umluft-Luftstrom im Zelt | P0-MVP | CC0-Rohkandidat vorhanden | Gemeinsamer Ventilator-/Luftstrom-Rohkandidat: „Air vent (looped)“ (lfyaudio, Freesound 848969, CC0, 2:09, WAV 48 kHz/16-bit/Stereo); Zelt-Perspektive, Gerätecharakter und Loop-Naht vor QA prüfen. https://freesound.org/people/lfyaudio/sounds/848969/ |
 | `s04.tent.drip` | loop | S04 · Kondenswasser tropft / Drain-Pfütze | P1-Polish | CC0-Rohkandidat vorhanden | props-drip.wav als Rohkandidat; nur bei sichtbarem Tropfenereignis, QA fehlt. |
 | `s04.tent.switch` | sfx | S04 · Lichtschalter / Lampen an-aus | P0-MVP | CC0-Rohkandidat vorhanden | `mechanical-switch-light.wav` / `mechanical-switch-heavy.wav`; Klick bei sichtbarer Bedienung, Licht-Overlays selbst stumm. |
 | `s04.seed.plant` | sfx | S04 · Saat pflanzen | P0-MVP | QA vorhanden | plant_seed_oneshot_QA.ogg. |
