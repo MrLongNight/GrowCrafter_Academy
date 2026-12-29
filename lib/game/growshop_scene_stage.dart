@@ -779,11 +779,20 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   }) {
     final layout = widget.layoutConfig!;
     final viewportScale = stageRect.width / layout.canvasWidth * slot.scale;
+    // Manifest dimensions describe the source sprite, not permission to
+    // exceed its authored scene slot. Clamp both axes to the slot bounds;
+    // BoxFit.contain then preserves the source aspect ratio without overflow.
     final width =
-        (entry.displayWidthPx ?? slot.maxSpriteWidthFor(reference)) *
+        math.min(
+          entry.displayWidthPx ?? slot.maxSpriteWidthFor(reference),
+          slot.maxSpriteWidthFor(reference),
+        ) *
         viewportScale;
     final height =
-        (entry.displayHeightPx ?? slot.maxSpriteHeightFor(reference)) *
+        math.min(
+          entry.displayHeightPx ?? slot.maxSpriteHeightFor(reference),
+          slot.maxSpriteHeightFor(reference),
+        ) *
         viewportScale;
     final left = stageRect.left + slot.x / layout.canvasWidth * stageRect.width;
     final top = stageRect.top + slot.y / layout.canvasHeight * stageRect.height;
