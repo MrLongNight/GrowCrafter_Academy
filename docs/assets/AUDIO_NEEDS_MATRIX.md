@@ -53,9 +53,9 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s03.robot.wipe` | sfx | S03 · Roboter wischt/bürstet | P1-Polish | fehlt | Bürsten-/Wischkontakt als Aktion; Winken bleibt stumm. |
 | `s03.robot.water` | sfx | S03 · Roboter gießt Pflanze | P1-Polish | QA vorhanden | water_splash_oneshot_QA.ogg wiederverwenden, wenn identischer Gießvorgang. |
 | `s03.tea.kettle` | sfx | S03 · Tee: Kessel/Tasse wird tatsächlich bedient/abgestellt | P1-Polish | fehlt | Dampf-Loop selbst stumm; Foley nur für sichtbare Handhabung. |
-| `s03.curtain.air` | loop | S03 · Vorhang bewegt sich im Luftzug | P2-Nice | fehlt | Sehr dezenter Luftzug optional; kein Sound pro Frame. |
+| `s03.curtain.air` | loop | S03 · Vorhang bewegt sich im Luftzug | P1-Polish | fehlt | Sehr dezenter Luftzug optional; kein Sound pro Frame. |
 | `s03.fan.loop` | loop | S03 · Decken-/Tischventilator rotiert | P1-Polish | fehlt | Gemeinsame Ventilatorfamilie, passende Distanz-/Drehzahlvariante. |
-| `s03.plant.rustle` | loop | S03 · Pflanze bewegt sich | P2-Nice | fehlt | Leises Blätterrascheln; Kerzenflackern stumm. |
+| `s03.plant.rustle` | loop | S03 · Pflanze bewegt sich | P1-Polish | fehlt | Leises Blätterrascheln; Kerzenflackern stumm. |
 | `s03.traffic.window` | ambience | S03 · Auto/Passant hinter Fenster | P1-Polish | fehlt | Entferntes, stark gedämpftes Stadtbett; nicht Einzelpass-by voll laut. |
 | `s03.phone.notification` | ui | S03 · Handy-/Tablet-Ping | P1-Polish | CC0-Rohkandidat vorhanden | digital-blip-clear.wav als Rohkandidat; QA fehlt. Zusätzlicher gemappter Kandidat: confirm-ui-beep.wav (soundkit/sfx). |
 | `s03.phone.vibration` | sfx | S03 · Handy/Tablet vibriert sichtbar (battery_phone_notif) | P1-Polish | CC0-Rohkandidat vorhanden | `phone-vibrate-hand.wav` / `phone-vibrate-table.wav`; mechanisch-elektrisches Vibrationssummen getrennt vom Notification-Ping; nur bei tatsächlichem Vibrations-Event. |
@@ -73,7 +73,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s04.ambience.tent` | ambience | S04 · Growzelt-Innenraum Grundbett | P0-MVP | fehlt | Leises geschlossenes Zelt-/Raumtonbett; nach Innen-/Außenansicht mischen. |
 | `s04.diffuser.loop` | loop | S04 · Aroma-Diffuser vernebelt | P1-Polish | fehlt | Leiser Geräte-Hum, solange aktiv. |
 | `s04.alarm.clock` | sfx | S04 · Retro-Doppelglockenwecker klingelt | P1-Polish | fehlt | Weckerevent als One-shot/kurze Klingelphase; nur beim Trigger. |
-| `s04.curtain.air` | loop | S04 · Gardine weht | P2-Nice | fehlt | Optionaler Luftzug; visuelle Bewegung allein kein Muss. |
+| `s04.curtain.air` | loop | S04 · Gardine weht | P1-Polish | fehlt | Optionaler Luftzug; visuelle Bewegung allein kein Muss. |
 | `s04.zipper.open` | sfx | S04 · Growzelt öffnen, 6-Frame-Sequenz | P0-MVP | QA vorhanden | tent_zipper_open_short/long_oneshot_QA.ogg; ein Ereignis über Sequenz, nicht sechs. |
 | `s04.zipper.close` | sfx | S04 · Growzelt schließen | P0-MVP | QA vorhanden | tent_zipper_close_short/long_oneshot_QA.ogg; zwei Längen. |
 | `s04.tent.fan.loop` | loop | S04 · Umluft-Luftstrom im Zelt | P0-MVP | fehlt | Ventilator-/Luftstromloop, getrennt vom einmaligen Fan-Schalter. |
@@ -126,7 +126,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s08.stealth.foley` | sfx | S08 · Buddy duckt sich/bleibt verborgen (buddy_alex_sit_stealth) | P1-Polish | fehlt | Dezentes Gras-/Kleidungsrascheln beim tatsächlichen Bewegungs-Event; getrennt vom UI-Risiko-Cue. |
 | `s08.handover` | sfx | S08 · Buddy-Übergabe-Props: Papier/Gegenstand/Münze | P1-Polish | CC0-Rohkandidat vorhanden | paper_01.ogg (lavender-cc0-sounds/100-CC0-SFX), paper-crumple.wav (soundkit/sfx), money-coin-drop.wav (sfx-kit/money); Materialvarianten als Rohkandidaten, QA-/Hörfreigabe offen. |
 | `s08.voice` | voice | S08 · Buddy-/Zeugen-/Polizei-Dialoge | P1-Polish | fehlt | Voice/TTS-/Dialogbestand; getrennt von Foley. |
-| `s08.witness.binocular` | sfx | S08 · Vogelbeobachter benutzt Fernglas (witness_birdwatcher) | P2-Nice | fehlt | Leises Handling-/Fokussierrad-Foley nur bei sichtbarer Bedienung; Idle-Pose bleibt stumm. |
+| `s08.witness.binocular` | sfx | S08 · Vogelbeobachter benutzt Fernglas (witness_birdwatcher) | P1-Polish | fehlt | Leises Handling-/Fokussierrad-Foley nur bei sichtbarer Bedienung; Idle-Pose bleibt stumm. |
 | `s09.ambience.warehouse` | ambience | S09 · Job-Lager: Hall, Lüftung, Lagergrundton | P1-Polish | fehlt | Szenenordner aktuell nur .gitkeep; Bedarf aus Job-/Schicht-Interaktion. |
 | `s09.equipment.loop` | loop | S09 · Lagerlüftung/Transport-/Arbeitsgeräte sofern vorhanden | P1-Polish | fehlt | Keine Asset-Belege vorhanden; zu konkretisieren, aber Bedarf explizit erfasst. |
 | `s09.job.start` | ui | S09 · Schicht starten/fortsetzen (job.start_shift) | P1-Polish | QA vorhanden | ui.confirm; Audio-Event im Gameplay-Interaktionsvertrag. |
@@ -155,8 +155,8 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `global.wardrobe` | ui | Global · Kleiderschrank-/Charakter-Outfit-Wechsel | P1-Polish | fehlt | Kurzes Equip/cloth feedback; kein Sound je Vorschau-Frame. |
 | `global.camera.scan` | ui | Global · Foto/Scan/Bestätigung | P1-Polish | CC0-Rohkandidat vorhanden | `camera-shutter-click.wav` / `camera-flash-clicks.wav`; Shutter/Scan-Beep nur bei tatsächlichem Aufnahme-/Scan-Event. |
 | `global.music.menu` | music | Global · Hauptmenü / Academy-Start | P1-Polish | fehlt | Optionale kurze Theme-/Loop-Musik, separat regelbar. |
-| `global.music.radio` | music | S01 Shopradio / S03 Wohnzimmer-TV-Musik / S08 Park-Radio falls aktiviert | P2-Nice | fehlt | Optionale Musik-/Radio-Inhalte, Trackliste und Rechte separat; keine SFX-Zählung. |
-| `global.music.game` | music | Global · Gameplay-Grundmusik / City-Map | P2-Nice | fehlt | Optionale adaptive Musik, mute/volume settings berücksichtigen. |
+| `global.music.radio` | music | S01 Shopradio / S03 Wohnzimmer-TV-Musik / S08 Park-Radio falls aktiviert | P1-Polish | fehlt | Optionale Musik-/Radio-Inhalte, Trackliste und Rechte separat; keine SFX-Zählung. |
+| `global.music.game` | music | Global · Gameplay-Grundmusik / City-Map | P1-Polish | fehlt | Optionale adaptive Musik, mute/volume settings berücksichtigen. |
 | `global.footstep.wood` | sfx | Global Material · Holz ausschließlich Growshop-Treppe | P1-Polish | QA vorhanden | 2 QA Takes footstep_wood_006/007; keine Holz-Fallbacks in S03/S04. |
 | `global.footstep.concrete` | sfx | Global Material · bestätigte harte Außenflächen S01/S05/S06 | P1-Polish | QA vorhanden | 2 QA Takes footstep_concrete_006/007; nur nach Materialnachweis. |
 | `global.footstep.laminate` | sfx | Global Material · bestätigte Innenräume S03/S04 | P1-Polish | fehlt | 2 Takes laut AUDIO_SPEC; Holz nicht als Ersatz. |
@@ -178,8 +178,8 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | Kennzahl | Anzahl |
 |---|---:|
 | P0-MVP | 25 |
-| P1-Polish | 108 |
-| P2-Nice | 6 |
+| P1-Polish | 114 |
+| P2-Nice | 0 |
 | QA vorhanden | 20 |
 | CC0-Rohkandidat vorhanden (ungeprüft) | 10 |
 | Fehlt / muss beschafft oder erzeugt werden | 109 |
