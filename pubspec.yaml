@@ -85,11 +85,6 @@ flutter:
     # City-map import preview; visual/runtime approval remains a separate gate.
     - game_assets/scenes/city_map/l1_base/city_master.webp
     - game_assets/runtime/scenes/
-    - game_assets/runtime/scenes/S01_growshop/l0_behind/
-    - game_assets/runtime/scenes/S01_growshop/l1_base/
-    - game_assets/runtime/scenes/S01_growshop/l2_dynamic/
-    - game_assets/runtime/scenes/S01_growshop/l3_occlusion/
-    - game_assets/runtime/scenes/S01_growshop/l4_fx_light/
     - game_assets/runtime/scenes/S02_seedshop/l0_behind/
     - game_assets/runtime/scenes/S02_seedshop/l1_base/
     - game_assets/runtime/scenes/S02_seedshop/l2_dynamic/
