@@ -3,17 +3,17 @@
 > Vereint `CONTENT` + `AUDIO`. **Scope:** `lib/data/content/**`, `game_assets/runtime/content/**`, `docs/content_review/**`, `docs/audio/**`, `docs/assets/AUDIO_NEEDS_MATRIX.md`, `game_assets/audio/**`, `game_assets/runtime/audio/**`, `lib/core/audio/**`.
 > KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer. `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`).
 
-## `CONTENT-02` · `P0` · `OPEN` — T1 komplett (DE + EN + Fragenpools)
-- Basis: `docs/content_review/CONTENT_MATRIX.md`. 3 Quellen + KCanG-Stand für `T1_E01` geprüft (`d0e2d799`); jetzt konkrete `T1_E01`-Entwürfe (DE + EN + Fragenpool, Status `needsReview`) in `game_assets/runtime/content/` anlegen (≥ 15 Fragen je Prüfung, ≥ 2 Quellen je Frage, `D-051`; `seeds_genetics.md` in T8 einordnen).
-
 ## `AUDIO-04` · `P0` · `OPEN` — P0-Liste auf Kern-Loop fokussieren
 - `docs/assets/AUDIO_NEEDS_MATRIX.md` (6-Spalten-Vertrag): ca. 25 Kern-Loop-Cues auf P0 behalten, Rest auf P1/Stufe 5.
 
-## `CONTENT-03` · `P1` · `OPEN` — T9 (Ernte, Trocknung, Curing)
-- DE + EN Units + Fragenpool analog T1 (`needsReview`).
+## `CONTENT-02` · `P0` · `BLOCKED` — T1 komplett (DE + EN + Fragenpools)
+- **GESTOPPT (Nutzer-Hinweis):** Keine Kurstexte oder Fragenpools selbst schreiben! Wartet auf die **DeepSearch-/Notebook-Unterlagen** des Nutzers. (`CONTENT_MATRIX.md` + `T1_E01`-Quellencheck `d0e2d799` bleiben erhalten.)
 
-## `CONTENT-04` · `P1` · `OPEN` — T8 (Genetik/Samen, ohne Klone in 1.0)
-- `seeds_genetics.md` integrieren und erweitern (`needsReview`).
+## `CONTENT-03` · `P1` · `BLOCKED` — T9 (Ernte, Trocknung, Curing)
+- Wartet ebenfalls auf die DeepSearch-/Notebook-Unterlagen des Nutzers — keine Fragen vorab erstellen.
+
+## `CONTENT-04` · `P1` · `BLOCKED` — T8 (Genetik/Samen, ohne Klone in 1.0)
+- Wartet auf die DeepSearch-/Notebook-Unterlagen des Nutzers (`seeds_genetics.md` bereits vorhanden).
 
 ## `AUDIO-05` · `P1` · `OPEN` — Runtime-Integration (OGG)
 - Freigegebene Cues als OGG einbinden inkl. Lautstärke/Mute, Audio-Fokus, Pause/Resume & fehlende-Datei-Test.
