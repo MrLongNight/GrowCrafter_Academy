@@ -4,7 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_scene/scene.dart' as scene3d;
 import 'package:growcrafter_academy/core/sim/plant/plant_visual_params.dart';
-// vector_math is transitively pinned via flutter_scene (pubspec.lock unchanged).
+// vector_math is transitively pinned via flutter_scene (lockfile unchanged).
 // ignore: depend_on_referenced_packages
 import 'package:vector_math/vector_math.dart' as vm;
 
