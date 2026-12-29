@@ -1,32 +1,15 @@
-# Lane `ASSETS` — Sprites, Pipeline & Import-Gates
-
-> Im Chat nur kurz; Details hier. Max. 5 `OPEN`-Tasks.
+# Lane `ASSETS` — Sprites, 3-Dateien-Importer & GLB-Import
 
 ## `ASSETS-08` · `P0` · `OPEN` — 3-Dateien-Importer, gemeinsamer Maßstab & S01-Abnahme
-- **Ziel:** Importer auf die neue 3-Dateien-Struktur umstellen, gemeinsamen Maßstab je Sheet/Animation erzwingen, Renderer-Padding-Tabellen entfernen und den aktuellen `main`-CI-Fehler beheben.
-- **Scope:** `tool/assets/process_game_assets.py`, `tool/assets/test_s01_growshop_scene_manifest.py`, `lib/game/growshop_scene_stage.dart`, `lib/game/seedshop_scene_stage.dart`, `game_assets/**` (nur nach Gate).
-- **Abhängigkeiten:** keine (blockiert `WORLD-01` wegen Datei-Überschneidung).
-- **Schritte:**
-  1. Gemeinsamer Skalierungsfaktor je Sheet bzw. Animationsgruppe statt je Zelle; Anker `bottom_center` konsistent anwenden; volle Layer behalten `top_left`.
-  2. `assets_meta.json` um native Zellgröße, Skalierungsfaktor, Alpha-Bounds und Anker-Abstand ergänzen; Processor-Version `2.12.0`.
-  3. Handgepflegte Padding-Tabellen in `growshop_scene_stage.dart` und `seedshop_scene_stage.dart` entfernen.
-  4. CI-Fehler aus Run `52439106565` (`tool/assets/test_s01_growshop_scene_manifest.py:65`, `test_every_approved_frame_is_present_in_runtime_bundle`) beheben.
-  5. Gate: **Erst `S01` abnehmen** (Vorher/Nachher-Screenshots), danach weitere Szenen reprocessen.
-- **Abnahme:** Python-Tests + `test_s01_growshop_scene_manifest.py` grün; `[ci:screenshots=s01_growshop]` zeigt korrekte Größe und Bodenkontakt ohne Abschneiden.
+- `tool/assets/process_game_assets.py` (v2.12.0): gemeinsamer Skalierungsfaktor je Sheet/Animationsgruppe, `bottom_center`-Anker (`top_left` für volle Layer).
+- Padding-Tabellen in `lib/game/growshop_scene_stage.dart` & `seedshop_scene_stage.dart` entfernen.
+- Erst `S01` per `[ci:screenshots=s01_growshop]` abnehmen, danach weitere Szenen.
 
-## `ASSETS-06` · `P1` · `OPEN` — Vollständige Grafik-Lückenliste (gestuft nach Stufe 1–5)
-- **Ziel:** Exakte Dateiliste mit Zielpfad und Größe für fehlende Assets (Ernte/UI, `sem*`-Sheets, `seedshop_products`, später `S07`/`S09`/`clone_*` getrennt markiert).
-- **Scope:** `docs/implementation/assets/ASSET_GAPS.md`.
-- **Abhängigkeiten:** keine.
-- **Schritte:** Ist-Bestand gegen Kataloge/Szenen abgleichen, nach Stufe 1 (1.0) vs. Stufe 5 (v1.1+) trennen.
-- **Abnahme:** Tabelle mit ID, Zielpfad, Auflösung, Priorität und Stufe.
+## `ASSETS-05` · `P0` · `OPEN` — 3 Hero-Pflanzen-GLBs für `WORLD-06` bereitstellen
+- Die geprüften CC0-Kandidaten aus `CHAR-07` (`hemp_bs` 1,3 MB geriggt, `sativa_plant_mods` 2,4 MB, `sativa_plant_fixed` 3,9 MB, `tools/plant_factory/`) inkl. Lizenzdaten sauber unter `game_assets/runtime/` + Manifest/`pubspec.yaml` einbinden.
+
+## `ASSETS-06` · `P1` · `OPEN` — Kompakte Grafik-Lückenliste
+- `docs/implementation/assets/ASSET_GAPS.md`: fehlende Grafiken getrennt nach 1.0 vs. v1.1+.
 
 ## `ASSETS-04` · `P0` · `IN_PROGRESS` — Placement S01/S02
-- **Stand:** Verdacht S02-Metadaten `anchor_source: top_left` vs. `anchor_applied: center`; Koordinaten nicht blind ändern.
-- **Offen:** Mit `ASSETS-08` abgleichen, danach `[ci:screenshots=s01_growshop,s02_seedshop]`.
-
-## `ASSETS-07` · `P1` · `BLOCKED` — Wachstumssprites aus CC0-3D-Modellen
-- **Ziel:** Gewähltes 3D-Pflanzenmodell in Wachstumsphasen + Stressvarianten als WebP rendern (oder direkt als 3D in `flutter_scene` übernehmen, je nach `LAB-01`).
-- **Scope:** `tools/plant_factory/**`, `game_assets/runtime/sprites/**`, Manifest.
-- **Abhängigkeiten:** **wartet auf `LAB-01`** (Entscheidung 2D-Pre-Render vs. echtes 3D im Zelt).
-- **Ursache (BLOCKED):** `LAB-01`-Messbericht und Nutzer-Freigabe stehen noch aus.
+- Verdacht S02 `anchor_source: top_left` vs. `anchor_applied: center`; nach `ASSETS-08` mit `[ci:screenshots=s01_growshop,s02_seedshop]` prüfen.
