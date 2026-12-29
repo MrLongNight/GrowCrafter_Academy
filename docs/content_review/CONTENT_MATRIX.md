@@ -152,4 +152,14 @@ Aus `unit_quiz_rules_by_tier`:
 4. Für jede der neun Stufen-Abschlussprüfungen den im Skill-Tree konfigurierten Pool separat planen und befüllen.
 5. Die Diskrepanz 20-vs-25 Fragen je Unit zwischen Review-Vorlage und Runtime-Tierregeln klären, bevor Tier-2/3-Pools als vollständig gelten.
 
+## Quellenprüfung – T1_E01 (29.12.2026)
+
+Erste externe Sichtung für den Rechtsrahmen des privaten Eigenanbaus. Dies ist ein Rechercheprotokoll, kein Lernartefakt und keine Rechtsberatung.
+
+- **Amtliche Primärquelle:** [KCanG, konsolidierte Fassung](https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html), abgerufen am 29.12.2026. Die Seite weist als letzte Änderung Artikel 12 Absatz 2 des Gesetzes vom 22.10.2026 aus. Für die spätere Unit sind insbesondere §§ 1–5 sowie §§ 9–10 einzeln gegen den geltenden Wortlaut zu prüfen.
+- **Amtliche Erläuterung:** [BMG – Fragen und Antworten zum Cannabisgesetz](https://www.bundesgesundheitsministerium.de/themen/cannabis/faq-cannabisgesetz), abgerufen am 29.12.2026. Die FAQ erläutert unter anderem Alters-/Wohnsitzvoraussetzungen, die Grenze von drei Pflanzen, Schutzmaßnahmen und das Weitergabeverbot.
+- **Noch offen:** Eine dritte unabhängige, überprüfbare Quelle ist vor Fertigstellung des Kursteils zu recherchieren und zu prüfen. Die beiden amtlichen Webseiten werden nicht als drei unabhängige Quellen gezählt.
+- **Noch offen:** Die konkrete Rechtsaussage je Absatz und jede Frage müssen später mit mindestens zwei geeigneten Quellen belegt werden. Aus dieser Vorprüfung wird weder ein Fragenpool noch ein fertiger DE-/EN-Kursteil abgeleitet.
+- **Status:** T1_E01 DE/EN und Fragenpool bleiben offen; kein Inhaltsartefakt wurde erstellt oder freigegeben.
+
 **Nicht Bestandteil dieses Commits:** Ausformulierte Lerntexte, Fragen, Rechtsfreigaben oder Änderungen an `skill_tree.json`.
