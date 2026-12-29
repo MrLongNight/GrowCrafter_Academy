@@ -4,7 +4,7 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`.
 
 ## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
-- BLOCKED: `GameEvent` enthält weiterhin keine fachlichen Events für Kursabschluss, Equipment-Kauf, Saat und Pflege; `PlantStageChanged`/`HarvestReady` decken nur Teile ab und liefern keine sichere Zuordnung zu den fünf Checklisten-Schritten. Ohne diese Event-Contracts wäre die Automatisierung spekulativ.
+- BLOCKED: `lib/core/events/game_event.dart` definiert nur Simulations-/Systemereignisse (u. a. `PlantStageChanged`, `HarvestReady`), aber keine stabilen Contracts für Kursabschluss, Equipment-Kauf, Saat und Pflege; `first_grow_checklist_test.dart` prüft nur die Widget-Toggles. Die fünf automatischen Zuordnungen lassen sich daher aus den vorhandenen Contracts nicht regressionssicher ableiten.
 - Checkliste vorhanden (`950dd7e2`). Die 5 Schritte in `lib/app/my_app.dart` an die echten Spielereignisse (Kurs-Abschluss, Equipment-Kauf, Samen-Saat, Pflegeaktion, Ernte) anbinden + Unit-Test (`[ci:screenshots=city_map,s04_grow_room]`).
 
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
