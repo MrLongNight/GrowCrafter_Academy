@@ -252,10 +252,7 @@ void main() {
         find.byKey(const Key('s01-growshop-stage')),
       );
 
-      expect(
-        find.byKey(const Key('s01-l3-ordering-terminal')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const Key('s01-l3-ordering-terminal')), findsOneWidget);
       expect(find.byType(DraggableScrollableSheet), findsNothing);
       await tester.tap(
         find.byKey(
