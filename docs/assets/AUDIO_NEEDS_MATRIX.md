@@ -23,7 +23,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 
 | `sound_id` | Typ | Szene / Auslöser | Prio | Bestand | Quelle/Notiz |
 |---|---|---|---|---|---|
-| `s01.ambience.day` | ambience | S01 · Growshop tagsüber: Innenraum, Kundengeräuschbett, Straße gedämpft | P0-MVP | fehlt | Shop-Raumton + leiser Straßenverkehr; Loop-Varianten Tag/Abend/Nacht/Regen nach Zustand. |
+| `s01.ambience.day` | ambience | S01 · Growshop tagsüber: Innenraum, Kundengeräuschbett, Straße gedämpft | P0-MVP | CC0-Rohkandidat vorhanden | Felix Blume, Freesound 710654 (CC0, 5:17, WAV 48 kHz/24-bit/Stereo): leerer Ladenraum mit entferntem Verkehr, Ventilator und AC. Hör-/Perspektiv-/Loop-Eignung vor QA prüfen; ersetzt keine separaten Pass-by-/Fan-Cues. https://freesound.org/people/felix.blume/sounds/710654/ |
 | `s01.ambience.weather` | ambience | S01 · Fenster/Straße: Abend, Nacht, Regen, Schnee | P1-Polish | fehlt | Wetterbett je aktivem Zustand; Regen am Fenster separat layern, keine Licht-FX vertonen. |
 | `s01.traffic.passby` | sfx | S01 · Auto, Transporter, Lastenrad passieren | P0-MVP | fehlt | Gemeinsame Pass-by-Familien; Distanzmix. |
 | `s01.traffic.scooter` | sfx | S01 · Motorroller fährt vorbei (vehicle_scooter) | P1-Polish | fehlt | Eigenständiger kleiner Motor-/Reifen-Pass-by; nicht mit Fahrrad-/Auto-Foley verwechseln. |
