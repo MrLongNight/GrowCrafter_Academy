@@ -3,13 +3,14 @@
 > Vereint `DEV` + `GAME`. **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**`.
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`.
 
+## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
+- `docs/architecture/SIM_PARAMS_REFERENCE.md` (Teil 2.1–2.7 aus `00_Master_Curriculum_SimParams.pdf`) gegen `lib/core/config/*` und `lib/core/automation/smart_monitor_evaluator.dart` prüfen; konkrete Abweichungen (z. B. Magnus-`SVP`, `VPD_Luft` vs. `VPD_Blatt`, Taupunkt, Phasen-Optima) dokumentieren und fehlende Formeln/Konstanten inkl. Unit-Tests ergänzen. *(Keine `.md`-CI-Blocker eintragen — direkt Code+Test committen, CI läuft automatisch.)*
+
 ## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
-- BLOCKED: Die vier Event-Contracts können ohne Prüfung der konkreten Kauf-, Saat-, Pflege- und Kursabschluss-Auslösepunkte nicht regressionssicher ergänzt und verdrahtet werden; die vorhandenen Checklisten-Callbacks bilden nur manuelle Toggles ab.
 - Fehlende 4 `GameEvent`-Typen (`Kurs-Abschluss`, `Equipment-Kauf`, `Samen-Saat`, `Pflegeaktion`) in `lib/core/events/game_event.dart` ergänzen, an den echten Auslösepunkten emittieren und mit den 5 Schritten in `lib/app/my_app.dart` + Unit-Test verbinden (`[ci:screenshots=city_map,s04_grow_room]`).
 
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
-- BLOCKED: Für den aktuellen Main-HEAD 55f7e35f27e877aeb34eb39dbdf0f38e57dbeb01 existiert kein erfolgreicher DEV-Build-Lauf auf exakt diesem SHA; der letzte grüne Lauf 52520723464 gehört zu 25986299006b8d3f7df6b5155675f4992d9da6c8.
-- Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Letzter Code-CI-Lauf `52520723464` ist grün — nicht auf fehlende CI-Runs bei `.md`-Commits warten.)*
+- Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Nie auf fehlende CI-Runs bei `.md`-Commits warten.)*
 
 ## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene`-Android-GPU-Abnahme
 - `EnableFlutterGPU=true`, `c01_textured_v1.glb`, `c01_trellis2_v1.glb` und `flutter_scene: ^0.25.0` sind bereits drin (`25986299` grün).

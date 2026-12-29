@@ -59,7 +59,7 @@ Aus `unit_quiz_rules_by_tier`:
 
 | Unit-ID | Stufe / Tier | Thema aus skill_tree.json | Unit-Fragenpool (Soll) | DE | EN | Fragenpool | Quellenvertrag |
 |---|---|---|---:|---|---|---|---|
-| `T1_E01` | T1_S1 / T1 | Rechtsrahmen KCanG im privaten Eigenanbau | 20 | DE: Entwurf `needsReview` | EN: Entwurf `needsReview` | 20 Fragen: Entwurf `needsReview` | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_E01` | T1_S1 / T1 | Rechtsrahmen KCanG im privaten Eigenanbau | 20 | DE: offen (wartet auf Dossier `01_`) | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T1_E02` | T1_S1 / T1 | Basis-Setup: Growzelt, Abluft und Geruchsfilterung | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T1_E03` | T1_S1 / T1 | Grundprinzipien der LED-Beleuchtung und Lichtzyklen | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T1_E04` | T1_S1 / T1 | Pflanzsubstrat, Topfwahl und Keimung auf Erde | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
@@ -175,12 +175,3 @@ Erste externe Sichtung für den Rechtsrahmen des privaten Eigenanbaus. Dies ist 
 - Die BMG-Informationsseite zum Cannabisgesetz wurde erneut aufgerufen: [BMG – Cannabisgesetz](https://www.bundesgesundheitsministerium.de/service/gesetze-und-verordnungen/detail/cannabisgesetz). Sie liefert Hintergrund zum Gesetzgebungsverfahren, ersetzt aber nicht die Prüfung der nachträglichen Gesetzesänderung.
 - **Redaktionelle Konsequenz:** T1_E01 bleibt offen. Vor Erstellung des Lerntexts müssen die geltenden Fassungen von §§ 2, 3, 4, 9 und 10 einzeln gelesen und jede Aussage mit dem jeweiligen Absatz verknüpft werden. Aus der bloßen Änderungsnotiz wird keine materielle Rechtsfolge abgeleitet. Es wurde kein Lernartefakt und keine Freigabe erzeugt.
 
-
-## CONTENT-02 – Produktionsstand T1_E01 (29.12.2026)
-
-- DE-Entwurf: `game_assets/runtime/content/de/indoor_basics/t1_e01_legal_framework.md` (`needsReview`).
-- EN-Entwurf: `game_assets/runtime/content/en/indoor_basics/t1_e01_legal_framework.md` (`needsReview`).
-- Fragenpool: `game_assets/runtime/content/de/indoor_basics/t1_e01_quiz.md` (20 Fragen, je vier Optionen, eine richtige Antwort, Erklärung, Schwierigkeit, Abschnitt und mindestens zwei Quellen; `needsReview`).
-- Quellenstand: KCanG-Gesamtfassung und §§ 3, 4, 9, 10 sowie BMG- und Berlin-FAQ am 29.12.2026 geöffnet. Juristische Zweitprüfung ausstehend.
-- `seeds_genetics.md` ist als T8_E04-Teilmaterial zugeordnet; es ist keine vollständige T8-Unit.
-- Alle Artefakte sind KI-Entwürfe. Es erfolgte keine Freigabe; Status bleibt `needsReview`.
