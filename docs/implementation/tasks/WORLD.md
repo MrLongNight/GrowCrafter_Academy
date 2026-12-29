@@ -6,6 +6,7 @@
 - **Priorität #1:** Erst wenn `S01_growshop` zu 100 % fehlerfrei sitzt, werden `S02`–`S10` mit exakt derselben Pipeline neu importiert.
 - Importlauf #140 (`b809acf0`, Run `52455758185`): 57/57 Assets importiert & nach Runtime synchronisiert.
 - Offen (laut S01-Screenshot `52463149788`): (1) Kreidetafel-Inhalt ragt unten über den Holzrahmen, (2) Poster-Motiv etwas klein im Rahmen, (3) E-Scooter-Fahrer im Fenster sitzt zu hoch und überlappt den Fußgänger. Danach `[ci:screenshots=s01_growshop]` prüfen (nicht auf `.md`-CI warten).
+- BLOCKED: Für den aktuellen S01-Renderer fehlt ein zugänglicher, eindeutig zuordenbarer Screenshot; die drei Platzierungsabweichungen lassen sich daher nicht visuell verifizieren und ohne Referenz nicht sicher korrigieren.
 
 ## `ASSETS-05` · `P0` · `OPEN` — 3 Hero-Pflanzen-GLBs für `WORLD-06` bereitstellen
 - Nach `ASSETS-08`: die geprüften CC0-Kandidaten aus `CHAR-07` (`hemp_bs` 1,3 MB geriggt, `sativa_plant_mods` 2,4 MB, `sativa_plant_fixed` 3,9 MB, `tools/plant_factory/`) inkl. Lizenzdaten sauber unter `game_assets/runtime/` + Manifest/`pubspec.yaml` einbinden.
