@@ -5,6 +5,7 @@
 
 ## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
 - `climate_physics.dart` + `smart_monitor_evaluator.dart` (`58dfc359`, Remote-VPD & Taupunkt-Alarme) sind formatiert & getestet. Rest (sofern noch offen): Phasen-Optima in `lib/core/config/climate_config.dart` / `plant_config.dart` gegen `SIM_PARAMS_REFERENCE.md` abgleichen, sonst direkt weiter mit **`GAME-12`** (`PlantVisualParams` für 3D-Timelapse-Pflanzen).
+- BLOCKED: Der verbleibende Phasen-Optima-Abgleich benötigt `SIM_PARAMS_REFERENCE.md`; die aktuelle Arbeitsanweisung beschränkt die Lektüre auf ENGINE.md und betroffene Code-Dateien, daher ist die Sollwertprüfung in diesem Lauf nicht zulässig.
 
 ## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
 - BLOCKED: Die vier Aktionen liegen in getrennten UI-/Service-Flows (Academy-Abschluss, Growshop-Kauf, Seedshop-Saat und Grow-Room-Pflege); ihre bestätigten Erfolgs-/Persistenzpunkte sind in den geprüften Screens allein noch nicht durchgängig bis zur zentralen Session-Event-Pipeline nachgewiesen, daher wäre eine Emission an UI-Tap-Callbacks nicht zuverlässig.
