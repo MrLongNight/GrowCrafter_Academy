@@ -14,7 +14,7 @@
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Nie auf fehlende CI-Runs bei `.md`-Commits warten.)*
 
 ## `GAME-12` · `P0` · `IN_PROGRESS` — Stufenlose Timelapse- & 3D-Pflanzen-Visual-Brücke (`PlantVisualParams`)
-BLOCKED: DEV Build #397 (`52631981791`, SHA `3497cbf54b88e866f3c6718360fbd0273b84b1fd`, abgeschlossen 29.12.2026 23:03:58 UTC) scheitert im QA-Job bei „Run unit and widget tests with coverage“; der GitHub-Jobdatensatz enthält keine Step-Logs und der Logs-Endpunkt ist über die verfügbare Repository-Verbindung nicht abrufbar, daher bleibt der fehlgeschlagene Einzeltest unidentifiziert; Android-APK wurde übersprungen und ein grüner DEV-/APK-Nachweis fehlt.
+BLOCKED: DEV Build #397 (`52631981791`, SHA `3497cbf54b88e866f3c6718360fbd0273b84b1fd`, abgeschlossen 29.12.2026 23:03:58 UTC) scheitert im QA-Job: einziger fehlgeschlagener Test ist `test/ui/game/grow_room_screen_test.dart` / „plants a seed from inventory into an empty grow slot“; bei Zeile 427 fehlt der erwartete Key `plant-seed-option-seed_t1_01` (0 Widgets gefunden). Der Fehler liegt im Grow-Room-/Seedshop-UI-Test, nicht in den GAME-12-PlantVisualParams-Dateien; Android-APK wurde übersprungen und ein grüner DEV-/APK-Nachweis fehlt.
 - Implementiert in `5c1c727` (`lib/core/sim/plant/plant_visual_params.dart` + Test, `dart format` sauber, inkl. `lerp()`, `timeAccelerationFactor` & `extraSymptoms`). CI-Lauf `52559224487` steht noch aus. `strainTintRgb` ist im Konstruktor und bei `lerp()` bereits durch unveränderliche Snapshots geschützt; Regressionstest vorhanden.
 
 ## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene`-Android-GPU-Abnahme
