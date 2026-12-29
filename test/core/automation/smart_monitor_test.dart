@@ -27,6 +27,21 @@ EquipmentSetup _equipment(
   },
 );
 
+EquipmentSetup _remoteClimateEquipment() => EquipmentSetup(
+  items: {
+    'met_t1_03': EquipmentItemState(
+      id: 'met_t1_03',
+      type: 'met_t1_03',
+      tier: 'basic',
+    ),
+    'met_t3_02': EquipmentItemState(
+      id: 'met_t3_02',
+      type: 'met_t3_02',
+      tier: 'advanced',
+    ),
+  },
+);
+
 RoomClimate _room() =>
     const RoomClimate(temperatureCelsius: 22, relativeHumidityPercent: 55);
 
@@ -148,6 +163,91 @@ void main() {
       config: config,
     );
     expect(quiet, isEmpty);
+  });
+
+  test('remote air VPD is calculated when the feed omits a VPD value', () {
+    final events = evaluator.evaluate(
+      nowUtc: DateTime.utc(2026, 12, 16, 12),
+      equipment: _remoteClimateEquipment(),
+      roomClimate: _room(),
+      remoteReadings: const {
+        'temperatureCelsius': 26,
+        'relativeHumidityPercent': 60,
+      },
+      config: SmartMonitorConfig(
+        rules: [
+          SmartAlertRule(
+            channel: SmartTelemetryChannel.vpdOutOfRange,
+            enabled: true,
+            minThreshold: 0.8,
+            maxThreshold: 1.2,
+          ),
+        ],
+        quietHoursStartHour: 0,
+        quietHoursEndHour: 0,
+      ),
+    );
+
+    expect(events, hasLength(1));
+    expect(events.single.channel, SmartTelemetryChannel.vpdOutOfRange);
+    expect(events.single.observedValue, closeTo(1.34, 0.03));
+  });
+
+  test('leaf VPD is preferred when remote leaf temperature exists', () {
+    final events = evaluator.evaluate(
+      nowUtc: DateTime.utc(2026, 12, 16, 12),
+      equipment: _remoteClimateEquipment(),
+      roomClimate: _room(),
+      remoteReadings: const {
+        'temperatureCelsius': 26,
+        'relativeHumidityPercent': 60,
+        'leafTemperatureCelsius': 24,
+      },
+      config: SmartMonitorConfig(
+        rules: [
+          SmartAlertRule(
+            channel: SmartTelemetryChannel.vpdOutOfRange,
+            enabled: true,
+            minThreshold: 1,
+            maxThreshold: 2,
+          ),
+        ],
+        quietHoursStartHour: 0,
+        quietHoursEndHour: 0,
+      ),
+    );
+
+    expect(events, hasLength(1));
+    expect(events.single.observedValue, closeTo(0.96, 0.03));
+  });
+
+  test('leaf condensation risk triggers a leaf temperature alert', () {
+    final events = evaluator.evaluate(
+      nowUtc: DateTime.utc(2026, 12, 16, 12),
+      equipment: _remoteClimateEquipment(),
+      roomClimate: _room(),
+      remoteReadings: const {
+        'temperatureCelsius': 24,
+        'relativeHumidityPercent': 85,
+        'leafTemperatureCelsius': 21,
+      },
+      config: SmartMonitorConfig(
+        rules: [
+          SmartAlertRule(
+            channel: SmartTelemetryChannel.leafTempAlert,
+            enabled: true,
+            minThreshold: 15,
+            maxThreshold: 32,
+          ),
+        ],
+        quietHoursStartHour: 0,
+        quietHoursEndHour: 0,
+      ),
+    );
+
+    expect(events, hasLength(1));
+    expect(events.single.channel, SmartTelemetryChannel.leafTempAlert);
+    expect(events.single.observedValue, 21);
   });
 
   test('controller and sensor modules expose only their declared channels', () {

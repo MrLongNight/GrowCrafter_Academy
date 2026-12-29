@@ -1,5 +1,6 @@
 import 'package:growcrafter_academy/core/automation/smart_monitor_capabilities.dart';
 import 'package:growcrafter_academy/core/automation/smart_monitor_config.dart';
+import 'package:growcrafter_academy/core/sim/climate/climate_physics.dart';
 import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
 import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
 
@@ -58,13 +59,21 @@ final class SmartMonitorEvaluator {
       profile: profile,
       remoteReadings: remoteReadings,
     );
+    final leafCondensationRisk = _hasLeafCondensationRisk(
+      profile: profile,
+      remoteReadings: remoteReadings,
+    );
     final events = <SmartAlertEvent>[];
     for (final rule in config.rules) {
       if (!rule.enabled || !profile.alarmChannels.contains(rule.channel)) {
         continue;
       }
       final value = readings[rule.channel];
-      if (value == null || !_crossedBoundary(rule, value)) continue;
+      if (value == null) continue;
+      final condensationAlert =
+          rule.channel == SmartTelemetryChannel.leafTempAlert &&
+          leafCondensationRisk;
+      if (!_crossedBoundary(rule, value) && !condensationAlert) continue;
       if (_isCoolingDown(
         instant,
         lastFiredAt[rule.channel],
@@ -174,8 +183,30 @@ Map<SmartTelemetryChannel, double> _readings({
     values[SmartTelemetryChannel.humidityHigh] = humidity;
     values[SmartTelemetryChannel.humidityLow] = humidity;
   }
-  final vpd = number('vpdKpa');
-  if (vpd != null) values[SmartTelemetryChannel.vpdOutOfRange] = vpd;
+
+  final reportedVpd = number('vpdKpa');
+  if (reportedVpd != null) {
+    values[SmartTelemetryChannel.vpdOutOfRange] = reportedVpd;
+  } else if (temperature != null && humidity != null) {
+    final leafTemperature = number('leafTemperatureCelsius');
+    try {
+      final calculatedVpd = leafTemperature == null
+          ? airVaporPressureDeficitKpa(
+              airTemperatureCelsius: temperature,
+              relativeHumidityPercent: humidity,
+            )
+          : leafVaporPressureDeficitKpa(
+              airTemperatureCelsius: temperature,
+              leafTemperatureCelsius: leafTemperature,
+              relativeHumidityPercent: humidity,
+            );
+      if (calculatedVpd.isFinite) {
+        values[SmartTelemetryChannel.vpdOutOfRange] = calculatedVpd;
+      }
+    } on ArgumentError {
+      // Ignore incomplete or physically invalid remote samples.
+    }
+  }
 
   final lightAnomaly = number('lightCycleAnomaly');
   if (lightAnomaly != null && lightAnomaly > 0) {
@@ -209,3 +240,34 @@ Map<SmartTelemetryChannel, double> _readings({
   return values;
 }
 
+bool _hasLeafCondensationRisk({
+  required SmartMonitorCapabilityProfile profile,
+  required Map<String, Object?> remoteReadings,
+}) {
+  double? number(String field) {
+    if (!profile.remoteChannels.contains(field)) return null;
+    final value = remoteReadings[field];
+    if (value is! num || !value.toDouble().isFinite) return null;
+    return value.toDouble();
+  }
+
+  final airTemperature = number('temperatureCelsius');
+  final relativeHumidity = number('relativeHumidityPercent');
+  final leafTemperature = number('leafTemperatureCelsius');
+  if (airTemperature == null ||
+      relativeHumidity == null ||
+      relativeHumidity <= 0 ||
+      relativeHumidity > 100 ||
+      leafTemperature == null) {
+    return false;
+  }
+  try {
+    return leafTemperature <=
+        dewPointCelsius(
+          airTemperatureCelsius: airTemperature,
+          relativeHumidityPercent: relativeHumidity,
+        );
+  } on ArgumentError {
+    return false;
+  }
+}
