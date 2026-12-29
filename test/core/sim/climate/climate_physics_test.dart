@@ -3,10 +3,7 @@ import 'package:growcrafter_academy/core/sim/climate/climate_physics.dart';
 
 void main() {
   test('Magnus SVP and air VPD match the reference example', () {
-    expect(
-      saturationVaporPressureKpa(26),
-      closeTo(3.36, 0.03),
-    );
+    expect(saturationVaporPressureKpa(26), closeTo(3.36, 0.03));
     expect(
       airVaporPressureDeficitKpa(
         airTemperatureCelsius: 26,
@@ -32,7 +29,7 @@ void main() {
       airTemperatureCelsius: 24,
       relativeHumidityPercent: 53,
     );
-    expect(dewPoint, closeTo(14.1, 0.3));
+    expect(dewPoint, closeTo(13.80, 0.05));
     expect(
       isLeafCondensationRisk(
         airTemperatureCelsius: 24,

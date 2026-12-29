@@ -5,7 +5,8 @@
 > **Ziel:** Spielbares **2D-Adult-Comic-Lernspiel** (16:9, DE/EN, Life-Sim-Gefühl, **0 % Pay-to-Win**) — nichts wird gestrichen, sondern in klaren Stufen umgesetzt.
 
 ## Leitplanken
-- **Daten:** `skill_tree.json`, `growshop_catalog.json`, `seedshop_catalog.json`, `growshop_equipment_mapping.json`. Kerntracks **T1, T8 (ohne Klone vor Legal-Review), T9**.
+- **Daten:** `skill_tree.json`, `growshop_catalog.json`, `seedshop_catalog.json`, `growshop_equipment_mapping.json`. Kerntracks **T1, T8 (ohne Klone vor Legal-Review), T9**. XP-Werte fest aus `skill_tree.json` (**`+60 XP`** Teilprüfung / **`+250 XP`** Abschlussprüfung).
+- **Kurs-Architektur (Single Source of Truth):** Pro Kursbaustein existiert genau **eine** kanonische Basisdatei — daraus werden **eBook** (Markdown + SVG/WebP), **Podcast „Weedify“** und **Video „WeedTube“** inhaltsgleich abgeleitet (PDF nur optional als Workflow-Export, sonst ganz ohne PDF).
 - **3D im echten Growzelt (`D-074`):** `flutter_scene: ^0.25.0` bleibt im Hauptspiel. Reihenfolge (ohne Zirkelbezug): `ASSETS-05` (3 CC0-Hero-GLBs einbinden) → `WORLD-06` (`TentInteriorStage` + Headless-Test-Fallback) → `DEV-05` (Android-GPU-Abnahme `[ci:android=05_s04_grow_room]`).
 - **Szenen-Pipeline (`D-073`):** `ASSETS-08` (3-Dateien-Importer, gemeinsamer Maßstab, `bottom_center`, Renderer-Padding raus) + `WORLD-11` (`kDebugMode`-Scene-Inspector) — **erst `S01` zu 100 % fehlerfrei abnehmen, danach `S02`–`S10` neu importieren**.
 - **Schlanker Workflow (`D-075`):** Keine Extra-Steuerungsdateien, keine Pflichtformulare. Jeder Spezialist liest nur seine `tasks/<LANE>.md` und den Code. **Nie auf `pre-commit.ci` oder Actions-Runs bei reinen `.md`-Commits warten** (maßgeblich ist der letzte grüne Code-CI-Lauf auf `main`). Löschungen, Recht/Lizenzen, Optik-Abnahmen und Release nur mit Nutzer-`JA`.

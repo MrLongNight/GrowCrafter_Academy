@@ -37,9 +37,9 @@ double dewPointCelsius({
   required double relativeHumidityPercent,
 }) {
   _requireHumidity(relativeHumidityPercent);
-  final gamma = math.log(relativeHumidityPercent / 100) +
-      17.2694 * airTemperatureCelsius /
-          (airTemperatureCelsius + 238.3);
+  final gamma =
+      math.log(relativeHumidityPercent / 100) +
+      17.2694 * airTemperatureCelsius / (airTemperatureCelsius + 238.3);
   return 238.3 * gamma / (17.2694 - gamma);
 }
 
