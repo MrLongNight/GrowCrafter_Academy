@@ -224,26 +224,23 @@ def _validate_scene_layout(layout: dict[str, Any], scene: str, manifest: dict[st
                 if match:
                     atlas_id, _row, col = match.groups()
                     inferred_columns[atlas_id] = max(inferred_columns.get(atlas_id, 0), int(col) + 1)
-    if not atlas_columns:
-        for atlas_id, inferred_count in inferred_columns.items():
-            declared_count = assets[atlas_id].get("columns", 1)
-            if inferred_count != declared_count:
-                raise ValueError(
-                    f"atlas_columns is omitted, but slot references infer {inferred_count} columns "
-                    f"for {atlas_id} while the manifest declares {declared_count}; add atlas_columns "
-                    "to the layout so runtime cell indexing remains unambiguous."
-                )
-    else:
-        for atlas_id, count in atlas_columns.items():
-            if atlas_id not in assets:
-                raise ValueError(f"atlas_columns references unknown manifest asset {atlas_id!r}.")
-            if not isinstance(count, int) or isinstance(count, bool) or count <= 0:
-                raise ValueError(f"atlas_columns[{atlas_id!r}] must be a positive integer.")
-            declared_count = assets[atlas_id].get("columns", 1)
-            if count != declared_count:
-                raise ValueError(
-                    f"atlas_columns[{atlas_id!r}]={count} differs from manifest columns={declared_count}."
-                )
+    for atlas_id, inferred_count in inferred_columns.items():
+        declared_count = assets[atlas_id].get("columns", 1)
+        if inferred_count != declared_count:
+            raise ValueError(
+                f"Slot references infer {inferred_count} columns for {atlas_id} "
+                f"while the manifest declares {declared_count}; runtime cell indexing would be ambiguous."
+            )
+    for atlas_id, count in (atlas_columns or {}).items():
+        if atlas_id not in assets:
+            raise ValueError(f"atlas_columns references unknown manifest asset {atlas_id!r}.")
+        if not isinstance(count, int) or isinstance(count, bool) or count <= 0:
+            raise ValueError(f"atlas_columns[{atlas_id!r}] must be a positive integer.")
+        declared_count = assets[atlas_id].get("columns", 1)
+        if count != declared_count:
+            raise ValueError(
+                f"atlas_columns[{atlas_id!r}]={count} differs from manifest columns={declared_count}."
+            )
 
     manifest_resolution = manifest.get("reference_resolution")
     if isinstance(manifest_resolution, dict):
@@ -305,7 +302,12 @@ def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None =
     layout_matches = sorted(path for path in documents.rglob(f"{scene}_layout.json") if path.is_file())
     if len(layout_matches) > 1:
         raise ValueError(f"Expected at most one {scene}_layout.json in {documents}, found {len(layout_matches)}")
-    layout_path = layout_matches[0] if layout_matches else root_path / "scenes" / scene / f"{scene}_layout.json"
+    runtime_layout_path = root_path / "scenes" / scene / f"{scene}_layout.json"
+    layout_path = (
+        runtime_layout_path if runtime_layout_path.is_file()
+        else layout_matches[0] if layout_matches
+        else runtime_layout_path
+    )
     layout_summary = None
     if layout_path.is_file():
         try:
