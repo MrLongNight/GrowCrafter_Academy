@@ -12,15 +12,14 @@
 ## `GAME-07` · `P0` · `OPEN` — `skill_tree.json` als einzige Kursquelle
 - `D-061/D-062` abschließen + Save-Migration testen; Alt-Kataloge erst nach Nutzer-`JA` löschen.
 
-## `GAME-03` · `P1` · `IN_PROGRESS` — Guided First Grow
-- Checkliste vorhanden (`950dd7e2`); offen: Schritte automatisch durch Spielereignisse abhaken (`[ci:screenshots=city_map,s04_grow_room]`).
-BLOCKED: Die Checkliste wird in `lib/app/my_app.dart` ausschließlich über manuelle `_toggleFirstGrowStep`-Aufrufe gespeichert; für die fünf Schritte ist keine belegte Zuordnung zu den tatsächlich ausgelösten Spielereignissen samt Tests vorhanden. Eine automatische Zuordnung wäre ohne Prüfung der jeweiligen Kauf-, Growraum-, Pflanz-, Pflege- und Academy-Ereignispfade spekulativ.
+## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
+- Checkliste vorhanden (`950dd7e2`). Die 5 Schritte in `lib/app/my_app.dart` an die echten Spielereignisse (Kurs-Abschluss, Equipment-Kauf, Samen-Saat, Pflegeaktion, Ernte) anbinden + Unit-Test (`[ci:screenshots=city_map,s04_grow_room]`).
 
-## `GAME-04` · `P1` · `IN_PROGRESS` — Smart-Grow-Alarme
-- Remote-Alarme aus `remoteTelemetry`; offen: Zeitschaltuhr-Feedback & `GrowLink`-Feed prüfen (`[ci:screenshots=s04_grow_room]`).
+## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
+- Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`).
 
 ## `GAME-09` · `P1` · `OPEN` — Vertical-Slice-Journey
-- Nach `GAME-05`/`07`: automatischer Test T1 → Kauf → Aufbau → Saat → Ernte → Trocknung → Curing → Entsorgung inkl. Save/Load.
+- Nach `GAME-07`: automatischer Test T1 → Kauf → Aufbau → Saat → Ernte → Trocknung → Curing → Entsorgung inkl. Save/Load.
 
 ## `GAME-02` · `P1` · `OPEN` — Economy-Balance
 - Startset + erste Samen mit 500 Coins, zweiter Grow über Ernte/Jobs erreichbar (`lib/core/config/`).
@@ -31,11 +30,11 @@ BLOCKED: Die Checkliste wird in `lib/app/my_app.dart` ausschließlich über manu
 ## `DEV-09` · `P1` · `OPEN` — Release-Signing & `.aab`-Workflow
 - `android/app/build.gradle.kts` + Release-Workflow (Upload-Key aus CI-Secrets, R8, `versionCode`, 16-KB-Page-Size).
 
-## `DEV-03` · `P1` · `IN_PROGRESS` — Screenshot `s04_grow_room_open`
-- Umgesetzt (`03c99bcc`); offen: Lauf mit `[ci:screenshots=s04_grow_room_open]` prüfen.
+## `DEV-03` · `P1` · `OPEN` — Screenshot `s04_grow_room_open`
+- Umgesetzt (`03c99bcc`), aber Duplicate-Key-Bug `tent-equipment-frame-vent_t1_01-tentActive` im offenen Zelt beheben + `[ci:screenshots=s04_grow_room_open]` grün prüfen.
 
-## `DEV-04` · `P2` · `IN_PROGRESS` — E2E-Report-Helfer
-- Code und Unit-Tests vorhanden; offen: grüner Lauf von `dev-e2e-android.yml`.
+## `DEV-04` · `P2` · `OPEN` — E2E-Report-Helfer
+- Code und Unit-Tests vorhanden; grünen Lauf von `dev-e2e-android.yml` prüfen.
 
 ## `GAME-10` · `P2` · `OPEN` — Save-Robustheit
 - Migrationskette v1→aktuell, `.bak` bei korrupter Datei, Export/Import-Tests.

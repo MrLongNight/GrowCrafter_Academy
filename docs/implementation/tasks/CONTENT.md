@@ -12,10 +12,6 @@
 ## `AUDIO-04` · `P0` · `OPEN` — P0-Liste auf Kern-Loop fokussieren
 - `docs/assets/AUDIO_NEEDS_MATRIX.md` (6-Spalten-Vertrag): ca. 25 Kern-Loop-Cues auf P0 behalten, Rest auf P1/Stufe 5.
 
-## `AUDIO-02` · `P0` · `IN_PROGRESS` — Fehlende P0-Cues
-BLOCKED: Abhängigkeit AUDIO-04 ist noch OPEN; die fokussierte P0-Cue-Liste muss zuerst abgeschlossen werden.
-- 25 CC0-Dateien importiert (`52182589257` verarbeitete 24); nach `AUDIO-04` nur die fokussierte Liste abarbeiten.
-
 ## `CONTENT-03` · `P1` · `OPEN` — T9 (Ernte, Trocknung, Curing)
 - DE + EN Units + Fragenpool analog T1 (`needsReview`).
 
@@ -27,6 +23,9 @@ BLOCKED: Abhängigkeit AUDIO-04 ist noch OPEN; die fokussierte P0-Cue-Liste muss
 
 ## `CONTENT-05` · `P1` · `OPEN` — Release-Gate Inhalte
 - Prüfskript für vollständige Units, erreichbare Quellen, Fragenpools und `approved`-Status.
+
+## `AUDIO-02` · `P0` · `BLOCKED` — Fehlende P0-Cues
+- Wartet auf `AUDIO-04` (danach nur die fokussierte Liste abarbeiten; 25 CC0-Imports aus `52182589257` vorhanden).
 
 ## `AUDIO-03` · `P2` · `BLOCKED` — TTS / Voice (`qwen3-tts`)
 - Geparkt für Stufe 3/5 (nicht gestrichen).

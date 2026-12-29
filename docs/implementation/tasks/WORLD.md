@@ -2,25 +2,29 @@
 
 > Vereint `WORLD` + `ASSETS` + `CHAR`. **Scope:** `lib/game/**`, `lib/ui/game/**`, `tool/assets/**`, `tools/**`, `game_assets/scenes/**`, `game_assets/runtime/scenes/**`, `game_assets/runtime/characters/**`, `test_screenshots/**`.
 
-## `ASSETS-08` · `P0` · `IN_PROGRESS` — S01-Referenz abnehmen (danach alle Szenen nach demselben Prinzip neu importieren)
-- **Priorität #1:** Erst wenn `S01_growshop` zu 100 % fehlerfrei sitzt, werden `S02`–`S10` mit exakt derselben Pipeline neu importiert.
-- Importlauf #140 (`b809acf0`, Run `52455758185`): 57/57 Assets importiert & nach Runtime synchronisiert.
-- Ursache: Stage und Foreground enthielten parallel zur Layout-Pipeline vollständige Legacy-Renderpfade mit fest codierten Asset-Positionen/-Größen; außerdem lag die Terminal-Platzierung separat im Renderer.
-- Korrektur: S01 rendert ausschließlich über `S01_growshop_layout.json`; Legacy-Komposition, Fallback-Positionen und separate Terminal-Platzierung sind entfernt. Hotspots und bewegte Sprites beziehen ihre Geometrie ebenfalls aus den Layoutdaten.
-- Verifikation: `[ci:screenshots=s01_growshop]`; erst nach grüner CI `READY_FOR_QM` setzen.
+## `ASSETS-08` · `P0` · `OPEN` — Generische Szenen-Pipeline & Renderer für S01–S10 (kein manuelles Nachfummeln!)
+- **`tool/assets/import_scene_documents.py` + `scene_action.py`:** (1) Drive-`<SCENE>_manifest.json` (Schema 2.0 inkl. `visible_dimensions_px` & `interior_camera_zoom_factor`) als kanonische Datei übernehmen; (2) `cell:`-Referenzen auf `mode: trans`-Assets automatisch als Fehler/Konvertierung nach `asset:` abfangen; (3) Warnung bei überlappenden `l2_dynamic`-Slots.
+- **Gemeinsamer Renderer (`lib/game/growshop_scene_stage.dart`, `seedshop_scene_stage.dart`, `scene_layout_config.dart`):** (1) `_resolveVisibleSpriteBox` als gemeinsamen Helfer für alle Szenen **und** Moving Tracks nutzen; (2) generische Z-Sortierung (`slot.y` vs. `playerY`, damit die Tür hinter dem Charakter liegt); (3) Proximity-Trigger für automatische Türen/Sensoren (Tür öffnet nur, wenn Charakter im Sensorbereich steht, kein Dauer-Loop).
+- Abnahme: Python- + Flutter-Tests grün + `[ci:screenshots=s01_growshop,s02_seedshop]`.
+
+## `WORLD-11` · `P0` · `OPEN` — Ausklappbares Dev-QA-Menü („Scene Inspector Drawer“) für alle Szenen
+- Nur im Debug-/Dev-Modus (`kDebugMode`) ein schmaler Reiter am Bildschirmrand, der in **jeder** Szene ein kompaktes Kontroll-Panel ausklappt:
+  1. **Varianten-Stepper (`< | >`) + Auto-Karussell:** alle nicht-permanenten/varianten-basierten Assets, Clips, Wetter, Tageszeit, Tür/Sensor und NPC-Modi durchklicken.
+  2. **Box-/Anker-Overlay (Toggle):** grüne Zielbox, roter `bottom_center`-Ankerpunkt, `slot_id` + `(x, y, scale)` direkt über jedem Sprite.
+  3. **Live-Finetuning + JSON-Kopieren:** gewählten Slot per `±1 / ±5 px` & Scale testen und die geänderte Layout-JSON-Zeile in die Zwischenablage kopieren.
+- Abnahme: Widget-Tests + `[ci:screenshots=s01_growshop]`.
 
 ## `ASSETS-05` · `P0` · `OPEN` — 3 Hero-Pflanzen-GLBs für `WORLD-06` bereitstellen
-- Nach `ASSETS-08`: die geprüften CC0-Kandidaten aus `CHAR-07` (`hemp_bs` 1,3 MB geriggt, `sativa_plant_mods` 2,4 MB, `sativa_plant_fixed` 3,9 MB, `tools/plant_factory/`) inkl. Lizenzdaten sauber unter `game_assets/runtime/` + Manifest/`pubspec.yaml` einbinden.
+- Nach `ASSETS-08`/`WORLD-11`: die geprüften CC0-Kandidaten aus `CHAR-07` (`hemp_bs` 1,3 MB geriggt, `sativa_plant_mods` 2,4 MB, `sativa_plant_fixed` 3,9 MB, `tools/plant_factory/`) inkl. Lizenzdaten sauber unter `game_assets/runtime/` + Manifest/`pubspec.yaml` einbinden.
 
 ## `WORLD-06` · `P0` · `OPEN` — 3D-Pflanzen per `flutter_scene` direkt im echten Growzelt
-- Nach `DEV-05` + `ASSETS-05`: in `lib/game/tent_interior_stage.dart` & `lib/ui/game/grow_room_screen.dart` die 3 GLB-Kandidaten auf den `floorPots`-Slots (1–3 Pflanzen) einbinden; bestehendes 2D-Zelt bleibt erhalten.
-- Umschaltbar/vergleichbar im offenen Zelt; Bodenanker, stufenloses Wachstum, Mangelfärbung und Comic-Look testen (`[ci:screenshots=s04_grow_room,s04_grow_room_open]`, `[ci:android=05_s04_grow_room]`).
+- Nach `DEV-05` + `ASSETS-05`: in `lib/game/tent_interior_stage.dart` & `lib/ui/game/grow_room_screen.dart` die 3 GLB-Kandidaten auf den `floorPots`-Slots (1–3 Pflanzen) einbinden; bestehendes 2D-Zelt bleibt erhalten (`[ci:screenshots=s04_grow_room,s04_grow_room_open]`, `[ci:android=05_s04_grow_room]`).
 
-## `WORLD-01` · `P0` · `OPEN` — S02 Seedshop (Re-Import nach S01-Abnahme)
-- Walker-Bereich angepasst (`170a563c`); erst nach S01-Abnahme S02 neu importieren und 16:9/20:9-Screenshots prüfen (`[ci:screenshots=s02_seedshop]`, `[ci:android=03_s02_seedshop]`).
+## `WORLD-01` · `P1` · `OPEN` — S02 Seedshop (Re-Import nach `ASSETS-08`)
+- Nach `ASSETS-08` neue S02-Assets aus Drive importieren und 16:9/20:9-Screenshots prüfen (`[ci:screenshots=s02_seedshop]`, `[ci:android=03_s02_seedshop]`).
 
-## `WORLD-04` · `P1` · `IN_PROGRESS` — S04 Zelt-HUD/Tagebuch
-- HUD/Tagebuchhöhe korrigiert; offen: `[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` + `[ci:android=05_s04_grow_room]` sichten.
+## `WORLD-04` · `P1` · `OPEN` — S04 Zelt-HUD/Tagebuch
+- HUD/Tagebuchhöhe + `[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` + `[ci:android=05_s04_grow_room]` prüfen.
 
 ## `WORLD-03` · `P1` · `OPEN` — `S10` Entsorgung anbinden
 - Layout, Freigabe-Flag und Entsorgungs-Flow (`GAME-09`); nach `DEV-07` mit `[ci:screenshots=s10_entsorgung]`.
