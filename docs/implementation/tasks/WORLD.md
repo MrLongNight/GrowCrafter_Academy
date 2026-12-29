@@ -1,6 +1,7 @@
 # Lane `WORLD` — Szenen, Assets, 3D-Pflanzen & Charakter
 
 > Vereint `WORLD` + `ASSETS` + `CHAR`. **Scope:** `lib/game/**`, `lib/ui/game/**`, `tool/assets/**`, `tools/**`, `game_assets/scenes/**`, `game_assets/runtime/scenes/**`, `game_assets/runtime/characters/**`, `test_screenshots/**`.
+> **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`) — maßgeblich ist nur `DEV · Build Pipeline`.
 
 ## `ASSETS-08` · `P0` · `OPEN` — Generische Szenen-Pipeline & Renderer für S01–S10 (kein manuelles Nachfummeln!)
 - **`tool/assets/import_scene_documents.py` + `scene_action.py`:** (1) Drive-`<SCENE>_manifest.json` (Schema 2.0 inkl. `visible_dimensions_px` & `interior_camera_zoom_factor`) als kanonische Datei übernehmen; (2) `cell:`-Referenzen auf `mode: trans`-Assets automatisch als Fehler/Konvertierung nach `asset:` abfangen; (3) Warnung bei überlappenden `l2_dynamic`-Slots.

@@ -1,10 +1,10 @@
 # Lane `CONTENT` — Lerninhalte, Audio & TTS
 
 > Vereint `CONTENT` + `AUDIO`. **Scope:** `lib/data/content/**`, `game_assets/runtime/content/**`, `docs/content_review/**`, `docs/audio/**`, `docs/assets/AUDIO_NEEDS_MATRIX.md`, `game_assets/audio/**`, `game_assets/runtime/audio/**`, `lib/core/audio/**`.
-> KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer.
+> KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer. `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`).
 
 ## `CONTENT-02` · `P0` · `OPEN` — T1 komplett (DE + EN + Fragenpools)
-- Basis: `docs/content_review/CONTENT_MATRIX.md`. ≥ 15 Fragen je Prüfung, ≥ 2 Quellen je Frage (`D-051`); `seeds_genetics.md` in T8 einordnen.
+- Basis: `docs/content_review/CONTENT_MATRIX.md`. 3 Quellen + KCanG-Stand für `T1_E01` geprüft (`d0e2d799`); jetzt konkrete `T1_E01`-Entwürfe (DE + EN + Fragenpool, Status `needsReview`) in `game_assets/runtime/content/` anlegen (≥ 15 Fragen je Prüfung, ≥ 2 Quellen je Frage, `D-051`; `seeds_genetics.md` in T8 einordnen).
 
 ## `AUDIO-04` · `P0` · `OPEN` — P0-Liste auf Kern-Loop fokussieren
 - `docs/assets/AUDIO_NEEDS_MATRIX.md` (6-Spalten-Vertrag): ca. 25 Kern-Loop-Cues auf P0 behalten, Rest auf P1/Stufe 5.
