@@ -40,3 +40,4 @@
 
 ## `CHAR-11` · `P2` · `BLOCKED` — 2D-C01-Altlasten entfernen
 - Erst nach Referenzsuche + Nutzer-`JA`.
+- BLOCKED: S01-Screenshot-Artefakt #52463149788 (Commit `65fe29fcf3c24b129513f9da2b7ab68ceea82770`) ist verfügbar; das Poster ist sichtbar zu klein, aber die dokumentierte Kreidetafel-Überdeckung und die Scooter-/Fußgänger-Kollision lassen sich in der 16:9-Aufnahme nicht reproduzieren bzw. eindeutig lokalisieren. Ohne belastbare Zuordnung der betroffenen Sprite-Platzierungen ist ein gemeinsamer Layout-Fix spekulativ.
