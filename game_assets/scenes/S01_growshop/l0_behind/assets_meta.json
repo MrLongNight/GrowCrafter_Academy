@@ -199,7 +199,9 @@
       "key_stage_b_edge_pixels": 1388,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 102.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_coffee_trans_f02_OK.webp",
@@ -400,7 +402,9 @@
       "key_stage_b_edge_pixels": 733,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 102.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_coffee_trans_f03_OK.webp",
@@ -601,7 +605,9 @@
       "key_stage_b_edge_pixels": 1178,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 102.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_coffee_trans_f04_OK.webp",
@@ -802,7 +808,9 @@
       "key_stage_b_edge_pixels": 1768,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 102.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_coffee_trans_f05_OK.webp",
@@ -1003,7 +1011,9 @@
       "key_stage_b_edge_pixels": 426,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 102.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_coffee_trans_f06_OK.webp",
@@ -1204,7 +1214,9 @@
       "key_stage_b_edge_pixels": 862,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_coffee__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 102.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_dogwalker_trans_f01_OK.webp",
@@ -1405,7 +1417,9 @@
       "key_stage_b_edge_pixels": 6689,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 210.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_dogwalker_trans_f02_OK.webp",
@@ -1606,7 +1620,9 @@
       "key_stage_b_edge_pixels": 2007,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 210.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_dogwalker_trans_f03_OK.webp",
@@ -1807,7 +1823,9 @@
       "key_stage_b_edge_pixels": 4976,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 210.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_dogwalker_trans_f04_OK.webp",
@@ -2008,7 +2026,9 @@
       "key_stage_b_edge_pixels": 5304,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 210.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_dogwalker_trans_f05_OK.webp",
@@ -2209,7 +2229,9 @@
       "key_stage_b_edge_pixels": 1928,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 210.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_dogwalker_trans_f06_OK.webp",
@@ -2410,7 +2432,9 @@
       "key_stage_b_edge_pixels": 5183,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_dogwalker__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 210.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_skater_trans_f01_OK.webp",
@@ -2611,7 +2635,9 @@
       "key_stage_b_edge_pixels": 1492,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 144.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_skater_trans_f02_OK.webp",
@@ -2812,7 +2838,9 @@
       "key_stage_b_edge_pixels": 327,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 144.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_skater_trans_f03_OK.webp",
@@ -3013,7 +3041,9 @@
       "key_stage_b_edge_pixels": 240,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 144.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_skater_trans_f04_OK.webp",
@@ -3214,7 +3244,9 @@
       "key_stage_b_edge_pixels": 271,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 144.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_skater_trans_f05_OK.webp",
@@ -3415,7 +3447,9 @@
       "key_stage_b_edge_pixels": 362,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 144.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_skater_trans_f06_OK.webp",
@@ -3616,7 +3650,9 @@
       "key_stage_b_edge_pixels": 1522,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_skater__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 144.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_wagon3pots_trans_f01_OK.webp",
@@ -3822,7 +3858,9 @@
       "key_stage_b_edge_pixels": 6214,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 234.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_wagon3pots_trans_f02_OK.webp",
@@ -4028,7 +4066,9 @@
       "key_stage_b_edge_pixels": 5997,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 234.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_wagon3pots_trans_f03_OK.webp",
@@ -4234,7 +4274,9 @@
       "key_stage_b_edge_pixels": 6395,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 234.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_wagon3pots_trans_f04_OK.webp",
@@ -4440,7 +4482,9 @@
       "key_stage_b_edge_pixels": 6210,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 234.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_wagon3pots_trans_f05_OK.webp",
@@ -4646,7 +4690,9 @@
       "key_stage_b_edge_pixels": 4281,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 234.0,
+      "display_height_px": 210.0
     },
     {
       "file": "pedestrian_wagon3pots_trans_f06_OK.webp",
@@ -4852,7 +4898,9 @@
       "key_stage_b_edge_pixels": 6062,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/pedestrian_wagon3pots__loop3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 234.0,
+      "display_height_px": 210.0
     },
     {
       "file": "sky_street_day_full_OK.webp",
@@ -4967,7 +5015,9 @@
       "blend_mode": "normal",
       "layer": "l0_behind",
       "background": "opaque",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "sky_street_evening_full_OK.webp",
@@ -5082,7 +5132,9 @@
       "blend_mode": "normal",
       "layer": "l0_behind",
       "background": "opaque",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "sky_street_night_full_OK.webp",
@@ -5197,7 +5249,9 @@
       "blend_mode": "normal",
       "layer": "l0_behind",
       "background": "opaque",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "sky_street_rain_full_OK.webp",
@@ -5312,7 +5366,9 @@
       "blend_mode": "normal",
       "layer": "l0_behind",
       "background": "opaque",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "vehicle_car_mint_trans_f01_OK.webp",
@@ -5502,7 +5558,9 @@
       "key_stage_b_edge_pixels": 23,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 456.0,
+      "display_height_px": 180.0
     },
     {
       "file": "vehicle_car_mint_trans_f02_OK.webp",
@@ -5692,7 +5750,9 @@
       "key_stage_b_edge_pixels": 9,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 456.0,
+      "display_height_px": 180.0
     },
     {
       "file": "vehicle_car_mint_trans_f03_OK.webp",
@@ -5882,7 +5942,9 @@
       "key_stage_b_edge_pixels": 29,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 456.0,
+      "display_height_px": 180.0
     },
     {
       "file": "vehicle_car_mint_trans_f04_OK.webp",
@@ -6072,7 +6134,9 @@
       "key_stage_b_edge_pixels": 36,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_car_mint__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 456.0,
+      "display_height_px": 180.0
     },
     {
       "file": "vehicle_cargobike_trans_f01_OK.webp",
@@ -6268,7 +6332,9 @@
       "key_stage_b_edge_pixels": 20170,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 276.0,
+      "display_height_px": 210.0
     },
     {
       "file": "vehicle_cargobike_trans_f02_OK.webp",
@@ -6464,7 +6530,9 @@
       "key_stage_b_edge_pixels": 20101,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 276.0,
+      "display_height_px": 210.0
     },
     {
       "file": "vehicle_cargobike_trans_f03_OK.webp",
@@ -6660,7 +6728,9 @@
       "key_stage_b_edge_pixels": 20233,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 276.0,
+      "display_height_px": 210.0
     },
     {
       "file": "vehicle_cargobike_trans_f04_OK.webp",
@@ -6856,7 +6926,9 @@
       "key_stage_b_edge_pixels": 21157,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_cargobike__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 276.0,
+      "display_height_px": 210.0
     },
     {
       "file": "vehicle_scooter_trans_f01_OK.webp",
@@ -7050,7 +7122,9 @@
       "key_stage_b_edge_pixels": 7567,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 150.0,
+      "display_height_px": 210.0
     },
     {
       "file": "vehicle_scooter_trans_f02_OK.webp",
@@ -7244,7 +7318,9 @@
       "key_stage_b_edge_pixels": 7549,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 150.0,
+      "display_height_px": 210.0
     },
     {
       "file": "vehicle_scooter_trans_f03_OK.webp",
@@ -7438,7 +7514,9 @@
       "key_stage_b_edge_pixels": 7281,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 150.0,
+      "display_height_px": 210.0
     },
     {
       "file": "vehicle_scooter_trans_f04_OK.webp",
@@ -7632,7 +7710,9 @@
       "key_stage_b_edge_pixels": 6811,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_scooter__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 150.0,
+      "display_height_px": 210.0
     },
     {
       "file": "vehicle_van_white_trans_f01_OK.webp",
@@ -7822,7 +7902,9 @@
       "key_stage_b_edge_pixels": 23,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 624.0,
+      "display_height_px": 282.0
     },
     {
       "file": "vehicle_van_white_trans_f02_OK.webp",
@@ -8012,7 +8094,9 @@
       "key_stage_b_edge_pixels": 30,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 624.0,
+      "display_height_px": 282.0
     },
     {
       "file": "vehicle_van_white_trans_f03_OK.webp",
@@ -8202,7 +8286,9 @@
       "key_stage_b_edge_pixels": 18,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 624.0,
+      "display_height_px": 282.0
     },
     {
       "file": "vehicle_van_white_trans_f04_OK.webp",
@@ -8392,7 +8478,9 @@
       "key_stage_b_edge_pixels": 19,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l0_behind/vehicle_van_white__loop2x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 624.0,
+      "display_height_px": 282.0
     }
   ]
 }

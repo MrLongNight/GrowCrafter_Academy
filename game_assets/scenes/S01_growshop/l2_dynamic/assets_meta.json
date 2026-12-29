@@ -306,7 +306,9 @@
       "key_stage_b_edge_pixels": 745,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "animated_props_trans_g01_f02_OK.webp",
@@ -614,7 +616,9 @@
       "key_stage_b_edge_pixels": 715,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "animated_props_trans_g01_f03_OK.webp",
@@ -922,7 +926,9 @@
       "key_stage_b_edge_pixels": 740,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "animated_props_trans_g01_f04_OK.webp",
@@ -1230,7 +1236,9 @@
       "key_stage_b_edge_pixels": 715,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "animated_props_trans_g02_f01_OK.webp",
@@ -1538,7 +1546,9 @@
       "key_stage_b_edge_pixels": 95,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "animated_props_trans_g02_f02_OK.webp",
@@ -1846,7 +1856,9 @@
       "key_stage_b_edge_pixels": 57,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "animated_props_trans_g02_f03_OK.webp",
@@ -2154,7 +2166,9 @@
       "key_stage_b_edge_pixels": 130,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "animated_props_trans_g02_f04_OK.webp",
@@ -2462,7 +2476,9 @@
       "key_stage_b_edge_pixels": 87,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "animated_props_trans_g03_f01_OK.webp",
@@ -2770,7 +2786,9 @@
       "key_stage_b_edge_pixels": 445,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "animated_props_trans_g03_f02_OK.webp",
@@ -3078,7 +3096,9 @@
       "key_stage_b_edge_pixels": 477,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "animated_props_trans_g03_f03_OK.webp",
@@ -3386,7 +3406,9 @@
       "key_stage_b_edge_pixels": 517,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "animated_props_trans_g03_f04_OK.webp",
@@ -3694,7 +3716,9 @@
       "key_stage_b_edge_pixels": 465,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "animated_props_trans_g04_f01_OK.webp",
@@ -4002,7 +4026,9 @@
       "key_stage_b_edge_pixels": 4938,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "animated_props_trans_g04_f02_OK.webp",
@@ -4310,7 +4336,9 @@
       "key_stage_b_edge_pixels": 9886,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "animated_props_trans_g04_f03_OK.webp",
@@ -4618,7 +4646,9 @@
       "key_stage_b_edge_pixels": 11551,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "animated_props_trans_g04_f04_OK.webp",
@@ -4926,7 +4956,9 @@
       "key_stage_b_edge_pixels": 4651,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/animated_props__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 90.08,
+      "display_height_px": 113.58
     },
     {
       "file": "cat_groom_settle_trans_f01_OK.webp",
@@ -5151,7 +5183,9 @@
       "key_stage_b_edge_pixels": 339,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 94.0
     },
     {
       "file": "cat_groom_settle_trans_f02_OK.webp",
@@ -5376,7 +5410,9 @@
       "key_stage_b_edge_pixels": 391,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 94.0
     },
     {
       "file": "cat_groom_settle_trans_f03_OK.webp",
@@ -5601,7 +5637,9 @@
       "key_stage_b_edge_pixels": 435,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 94.0
     },
     {
       "file": "cat_groom_settle_trans_f04_OK.webp",
@@ -5826,7 +5864,9 @@
       "key_stage_b_edge_pixels": 180,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 94.0
     },
     {
       "file": "cat_groom_settle_trans_f05_OK.webp",
@@ -6051,7 +6091,9 @@
       "key_stage_b_edge_pixels": 354,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 94.0
     },
     {
       "file": "cat_groom_settle_trans_f06_OK.webp",
@@ -6276,7 +6318,9 @@
       "key_stage_b_edge_pixels": 424,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 94.0
     },
     {
       "file": "cat_groom_settle_trans_f07_OK.webp",
@@ -6501,7 +6545,9 @@
       "key_stage_b_edge_pixels": 358,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 94.0
     },
     {
       "file": "cat_groom_settle_trans_f08_OK.webp",
@@ -6726,7 +6772,9 @@
       "key_stage_b_edge_pixels": 403,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 94.0
     },
     {
       "file": "cat_groom_settle_trans_f09_OK.webp",
@@ -6951,7 +6999,9 @@
       "key_stage_b_edge_pixels": 353,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 94.0
     },
     {
       "file": "cat_groom_settle_trans_f10_OK.webp",
@@ -7176,7 +7226,9 @@
       "key_stage_b_edge_pixels": 233,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 94.0
     },
     {
       "file": "cat_groom_settle_trans_f11_OK.webp",
@@ -7401,7 +7453,9 @@
       "key_stage_b_edge_pixels": 200,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 94.0
     },
     {
       "file": "cat_groom_settle_trans_f12_OK.webp",
@@ -7626,7 +7680,9 @@
       "key_stage_b_edge_pixels": 346,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_groom_settle__loop4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 94.0
     },
     {
       "file": "cat_sleep_trans_f01_OK.webp",
@@ -7867,7 +7923,9 @@
       "key_stage_b_edge_pixels": 449,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_sleep_trans_f02_OK.webp",
@@ -8108,7 +8166,9 @@
       "key_stage_b_edge_pixels": 132,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_sleep_trans_f03_OK.webp",
@@ -8349,7 +8409,9 @@
       "key_stage_b_edge_pixels": 138,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_sleep_trans_f04_OK.webp",
@@ -8590,7 +8652,9 @@
       "key_stage_b_edge_pixels": 136,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_sleep_trans_f05_OK.webp",
@@ -8831,7 +8895,9 @@
       "key_stage_b_edge_pixels": 168,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_sleep_trans_f06_OK.webp",
@@ -9072,7 +9138,9 @@
       "key_stage_b_edge_pixels": 99,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_sleep_trans_f07_OK.webp",
@@ -9313,7 +9381,9 @@
       "key_stage_b_edge_pixels": 134,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_sleep_trans_f08_OK.webp",
@@ -9554,7 +9624,9 @@
       "key_stage_b_edge_pixels": 127,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_sleep_trans_f09_OK.webp",
@@ -9795,7 +9867,9 @@
       "key_stage_b_edge_pixels": 131,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_sleep_trans_f10_OK.webp",
@@ -10036,7 +10110,9 @@
       "key_stage_b_edge_pixels": 129,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_sleep_trans_f11_OK.webp",
@@ -10277,7 +10353,9 @@
       "key_stage_b_edge_pixels": 135,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_sleep_trans_f12_OK.webp",
@@ -10518,7 +10596,9 @@
       "key_stage_b_edge_pixels": 122,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_sleep_trans_f13_OK.webp",
@@ -10759,7 +10839,9 @@
       "key_stage_b_edge_pixels": 121,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_sleep_trans_f14_OK.webp",
@@ -11000,7 +11082,9 @@
       "key_stage_b_edge_pixels": 106,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_sleep_trans_f15_OK.webp",
@@ -11241,7 +11325,9 @@
       "key_stage_b_edge_pixels": 113,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_sleep_trans_f16_OK.webp",
@@ -11482,7 +11568,9 @@
       "key_stage_b_edge_pixels": 108,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_sleep__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 121.41,
+      "display_height_px": 60.71
     },
     {
       "file": "cat_wake_greet_trans_f01_OK.webp",
@@ -11724,7 +11812,9 @@
       "key_stage_b_edge_pixels": 175,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "cat_wake_greet_trans_f02_OK.webp",
@@ -11966,7 +12056,9 @@
       "key_stage_b_edge_pixels": 863,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "cat_wake_greet_trans_f03_OK.webp",
@@ -12208,7 +12300,9 @@
       "key_stage_b_edge_pixels": 170,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "cat_wake_greet_trans_f04_OK.webp",
@@ -12450,7 +12544,9 @@
       "key_stage_b_edge_pixels": 177,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "cat_wake_greet_trans_f05_OK.webp",
@@ -12692,7 +12788,9 @@
       "key_stage_b_edge_pixels": 181,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "cat_wake_greet_trans_f06_OK.webp",
@@ -12934,7 +13032,9 @@
       "key_stage_b_edge_pixels": 132,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "cat_wake_greet_trans_f07_OK.webp",
@@ -13176,7 +13276,9 @@
       "key_stage_b_edge_pixels": 178,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "cat_wake_greet_trans_f08_OK.webp",
@@ -13418,7 +13520,9 @@
       "key_stage_b_edge_pixels": 397,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "cat_wake_greet_trans_f09_OK.webp",
@@ -13660,7 +13764,9 @@
       "key_stage_b_edge_pixels": 325,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "cat_wake_greet_trans_f10_OK.webp",
@@ -13902,7 +14008,9 @@
       "key_stage_b_edge_pixels": 1309,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "cat_wake_greet_trans_f11_OK.webp",
@@ -14144,7 +14252,9 @@
       "key_stage_b_edge_pixels": 1255,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "cat_wake_greet_trans_f12_OK.webp",
@@ -14386,7 +14496,9 @@
       "key_stage_b_edge_pixels": 902,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "cat_wake_greet_trans_f13_OK.webp",
@@ -14628,7 +14740,9 @@
       "key_stage_b_edge_pixels": 263,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "cat_wake_greet_trans_f14_OK.webp",
@@ -14870,7 +14984,9 @@
       "key_stage_b_edge_pixels": 955,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "cat_wake_greet_trans_f15_OK.webp",
@@ -15112,7 +15228,9 @@
       "key_stage_b_edge_pixels": 265,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "cat_wake_greet_trans_f16_OK.webp",
@@ -15354,7 +15472,9 @@
       "key_stage_b_edge_pixels": 245,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/cat_wake_greet__loop4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 129.25,
+      "display_height_px": 74.42
     },
     {
       "file": "counter_props_s_01_trans_OK.webp",
@@ -15492,7 +15612,9 @@
       "key_stage_b_edge_pixels": 111,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 105.75,
+      "display_height_px": 105.75
     },
     {
       "file": "counter_props_s_02_trans_OK.webp",
@@ -15630,7 +15752,9 @@
       "key_stage_b_edge_pixels": 34,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 105.75,
+      "display_height_px": 105.75
     },
     {
       "file": "counter_props_s_03_trans_OK.webp",
@@ -15768,7 +15892,9 @@
       "key_stage_b_edge_pixels": 108,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 105.75,
+      "display_height_px": 105.75
     },
     {
       "file": "counter_props_s_04_trans_OK.webp",
@@ -15906,7 +16032,9 @@
       "key_stage_b_edge_pixels": 36,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 105.75,
+      "display_height_px": 105.75
     },
     {
       "file": "counter_props_s_05_trans_OK.webp",
@@ -16044,7 +16172,9 @@
       "key_stage_b_edge_pixels": 286,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 105.75,
+      "display_height_px": 105.75
     },
     {
       "file": "counter_props_s_06_trans_OK.webp",
@@ -16182,7 +16312,9 @@
       "key_stage_b_edge_pixels": 130,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 105.75,
+      "display_height_px": 105.75
     },
     {
       "file": "counter_props_s_07_trans_OK.webp",
@@ -16320,7 +16452,9 @@
       "key_stage_b_edge_pixels": 1350,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 105.75,
+      "display_height_px": 105.75
     },
     {
       "file": "counter_props_s_08_trans_OK.webp",
@@ -16458,7 +16592,9 @@
       "key_stage_b_edge_pixels": 23,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 105.75,
+      "display_height_px": 105.75
     },
     {
       "file": "counter_props_s_09_trans_OK.webp",
@@ -16596,7 +16732,9 @@
       "key_stage_b_edge_pixels": 1650,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 105.75,
+      "display_height_px": 105.75
     },
     {
       "file": "counter_props_s_10_trans_OK.webp",
@@ -16734,7 +16872,9 @@
       "key_stage_b_edge_pixels": 1387,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 105.75,
+      "display_height_px": 105.75
     },
     {
       "file": "counter_props_s_11_trans_OK.webp",
@@ -16872,7 +17012,9 @@
       "key_stage_b_edge_pixels": 97,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 105.75,
+      "display_height_px": 105.75
     },
     {
       "file": "counter_props_s_12_trans_OK.webp",
@@ -17010,7 +17152,9 @@
       "key_stage_b_edge_pixels": 41,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_props_s__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 105.75,
+      "display_height_px": 105.75
     },
     {
       "file": "counter_small_props_01_trans_OK.webp",
@@ -17150,7 +17294,9 @@
       "key_stage_b_edge_pixels": 95,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_02_trans_OK.webp",
@@ -17290,7 +17436,9 @@
       "key_stage_b_edge_pixels": 12,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_03_trans_OK.webp",
@@ -17430,7 +17578,9 @@
       "key_stage_b_edge_pixels": 255,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_04_trans_OK.webp",
@@ -17570,7 +17720,9 @@
       "key_stage_b_edge_pixels": 117,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_05_trans_OK.webp",
@@ -17710,7 +17862,9 @@
       "key_stage_b_edge_pixels": 106,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_06_trans_OK.webp",
@@ -17850,7 +18004,9 @@
       "key_stage_b_edge_pixels": 125,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_07_trans_OK.webp",
@@ -17990,7 +18146,9 @@
       "key_stage_b_edge_pixels": 112,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_08_trans_OK.webp",
@@ -18130,7 +18288,9 @@
       "key_stage_b_edge_pixels": 62,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_09_trans_OK.webp",
@@ -18270,7 +18430,9 @@
       "key_stage_b_edge_pixels": 371,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_10_trans_OK.webp",
@@ -18410,7 +18572,9 @@
       "key_stage_b_edge_pixels": 271,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_11_trans_OK.webp",
@@ -18550,7 +18714,9 @@
       "key_stage_b_edge_pixels": 1385,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_12_trans_OK.webp",
@@ -18690,7 +18856,9 @@
       "key_stage_b_edge_pixels": 343,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_13_trans_OK.webp",
@@ -18830,7 +18998,9 @@
       "key_stage_b_edge_pixels": 459,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_14_trans_OK.webp",
@@ -18970,7 +19140,9 @@
       "key_stage_b_edge_pixels": 518,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_15_trans_OK.webp",
@@ -19110,7 +19282,9 @@
       "key_stage_b_edge_pixels": 22,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_16_trans_OK.webp",
@@ -19250,7 +19424,9 @@
       "key_stage_b_edge_pixels": 224,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_17_trans_OK.webp",
@@ -19390,7 +19566,9 @@
       "key_stage_b_edge_pixels": 602,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_18_trans_OK.webp",
@@ -19530,7 +19708,9 @@
       "key_stage_b_edge_pixels": 382,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_19_trans_OK.webp",
@@ -19670,7 +19850,9 @@
       "key_stage_b_edge_pixels": 24,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "counter_small_props_20_trans_OK.webp",
@@ -19810,7 +19992,9 @@
       "key_stage_b_edge_pixels": 44,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/counter_small_props__grid5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 43.08,
+      "display_height_px": 47.0
     },
     {
       "file": "customer_hoodie_browse_trans_f01_OK.webp",
@@ -20009,7 +20193,9 @@
       "key_stage_b_edge_pixels": 681,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 152.75,
+      "display_height_px": 413.2
     },
     {
       "file": "customer_hoodie_browse_trans_f02_OK.webp",
@@ -20208,7 +20394,9 @@
       "key_stage_b_edge_pixels": 1595,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 152.75,
+      "display_height_px": 413.2
     },
     {
       "file": "customer_hoodie_browse_trans_f03_OK.webp",
@@ -20407,7 +20595,9 @@
       "key_stage_b_edge_pixels": 1682,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 152.75,
+      "display_height_px": 413.2
     },
     {
       "file": "customer_hoodie_browse_trans_f04_OK.webp",
@@ -20606,7 +20796,9 @@
       "key_stage_b_edge_pixels": 1823,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_hoodie_browse__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 152.75,
+      "display_height_px": 413.2
     },
     {
       "file": "customer_tote_browse_trans_f01_OK.webp",
@@ -20806,7 +20998,9 @@
       "key_stage_b_edge_pixels": 982,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 152.75,
+      "display_height_px": 399.49
     },
     {
       "file": "customer_tote_browse_trans_f02_OK.webp",
@@ -21006,7 +21200,9 @@
       "key_stage_b_edge_pixels": 1337,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 152.75,
+      "display_height_px": 399.49
     },
     {
       "file": "customer_tote_browse_trans_f03_OK.webp",
@@ -21206,7 +21402,9 @@
       "key_stage_b_edge_pixels": 1826,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 152.75,
+      "display_height_px": 399.49
     },
     {
       "file": "customer_tote_browse_trans_f04_OK.webp",
@@ -21406,7 +21604,9 @@
       "key_stage_b_edge_pixels": 1811,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customer_tote_browse__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 152.75,
+      "display_height_px": 399.49
     },
     {
       "file": "customers_a_01_trans_OK.webp",
@@ -21546,7 +21746,9 @@
       "key_stage_b_edge_pixels": 422,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customers_a__grid3x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customers_a__grid3x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 160.58,
+      "display_height_px": 413.2
     },
     {
       "file": "customers_a_02_trans_OK.webp",
@@ -21686,7 +21888,9 @@
       "key_stage_b_edge_pixels": 1453,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customers_a__grid3x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customers_a__grid3x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 160.58,
+      "display_height_px": 413.2
     },
     {
       "file": "customers_a_03_trans_OK.webp",
@@ -21826,7 +22030,9 @@
       "key_stage_b_edge_pixels": 862,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customers_a__grid3x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customers_a__grid3x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 160.58,
+      "display_height_px": 413.2
     },
     {
       "file": "customers_b_01_trans_OK.webp",
@@ -21962,7 +22168,9 @@
       "key_stage_b_edge_pixels": 998,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customers_b__grid3x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customers_b__grid3x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 144.91,
+      "display_height_px": 403.41
     },
     {
       "file": "customers_b_02_trans_OK.webp",
@@ -22098,7 +22306,9 @@
       "key_stage_b_edge_pixels": 496,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customers_b__grid3x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customers_b__grid3x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 144.91,
+      "display_height_px": 403.41
     },
     {
       "file": "customers_b_03_trans_OK.webp",
@@ -22234,7 +22444,9 @@
       "key_stage_b_edge_pixels": 1091,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customers_b__grid3x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/customers_b__grid3x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 144.91,
+      "display_height_px": 403.41
     },
     {
       "file": "floor_props_01_trans_OK.webp",
@@ -22368,7 +22580,9 @@
       "key_stage_b_edge_pixels": 1148,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 223.25,
+      "display_height_px": 235.0
     },
     {
       "file": "floor_props_02_trans_OK.webp",
@@ -22502,7 +22716,9 @@
       "key_stage_b_edge_pixels": 2588,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 223.25,
+      "display_height_px": 235.0
     },
     {
       "file": "floor_props_03_trans_OK.webp",
@@ -22636,7 +22852,9 @@
       "key_stage_b_edge_pixels": 929,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 223.25,
+      "display_height_px": 235.0
     },
     {
       "file": "floor_props_04_trans_OK.webp",
@@ -22770,7 +22988,9 @@
       "key_stage_b_edge_pixels": 486,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 223.25,
+      "display_height_px": 235.0
     },
     {
       "file": "floor_props_05_trans_OK.webp",
@@ -22904,7 +23124,9 @@
       "key_stage_b_edge_pixels": 2370,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 223.25,
+      "display_height_px": 235.0
     },
     {
       "file": "floor_props_06_trans_OK.webp",
@@ -23038,7 +23260,9 @@
       "key_stage_b_edge_pixels": 49,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/floor_props__grid3x2__m_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 223.25,
+      "display_height_px": 235.0
     },
     {
       "file": "mug_steam_trans_g01_f01_OK.webp",
@@ -23359,7 +23583,9 @@
       "key_stage_b_edge_pixels": 2007,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g01_f02_OK.webp",
@@ -23680,7 +23906,9 @@
       "key_stage_b_edge_pixels": 2670,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g01_f03_OK.webp",
@@ -24001,7 +24229,9 @@
       "key_stage_b_edge_pixels": 4113,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g01_f04_OK.webp",
@@ -24322,7 +24552,9 @@
       "key_stage_b_edge_pixels": 5189,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g01_f05_OK.webp",
@@ -24643,7 +24875,9 @@
       "key_stage_b_edge_pixels": 1475,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g02_f01_OK.webp",
@@ -24964,7 +25198,9 @@
       "key_stage_b_edge_pixels": 94,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g02_f02_OK.webp",
@@ -25285,7 +25521,9 @@
       "key_stage_b_edge_pixels": 69,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g02_f03_OK.webp",
@@ -25606,7 +25844,9 @@
       "key_stage_b_edge_pixels": 68,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g02_f04_OK.webp",
@@ -25927,7 +26167,9 @@
       "key_stage_b_edge_pixels": 89,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g02_f05_OK.webp",
@@ -26248,7 +26490,9 @@
       "key_stage_b_edge_pixels": 110,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g03_f01_OK.webp",
@@ -26569,7 +26813,9 @@
       "key_stage_b_edge_pixels": 20,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g03_f02_OK.webp",
@@ -26890,7 +27136,9 @@
       "key_stage_b_edge_pixels": 18,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g03_f03_OK.webp",
@@ -27211,7 +27459,9 @@
       "key_stage_b_edge_pixels": 21,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g03_f04_OK.webp",
@@ -27532,7 +27782,9 @@
       "key_stage_b_edge_pixels": 51,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g03_f05_OK.webp",
@@ -27853,7 +28105,9 @@
       "key_stage_b_edge_pixels": 19,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g04_f01_OK.webp",
@@ -28174,7 +28428,9 @@
       "key_stage_b_edge_pixels": 31,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g04_f02_OK.webp",
@@ -28495,7 +28751,9 @@
       "key_stage_b_edge_pixels": 33,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g04_f03_OK.webp",
@@ -28816,7 +29074,9 @@
       "key_stage_b_edge_pixels": 9,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g04_f04_OK.webp",
@@ -29137,7 +29397,9 @@
       "key_stage_b_edge_pixels": 40,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "mug_steam_trans_g04_f05_OK.webp",
@@ -29458,7 +29720,9 @@
       "key_stage_b_edge_pixels": 26,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/mug_steam__loop5x4__xs_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 27.42,
+      "display_height_px": 37.21
     },
     {
       "file": "order_terminal_wall_trans_OK.webp",
@@ -29589,7 +29853,9 @@
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/order_terminal_wall__trans__m_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/order_terminal_wall__trans__m_NEW_key_diagnostics.json",
       "approval": "approved",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 137.08,
+      "display_height_px": 199.75
     },
     {
       "file": "shelf_set_a_01_trans_OK.webp",
@@ -29728,7 +29994,9 @@
       "key_stage_b_edge_pixels": 1489,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_a_02_trans_OK.webp",
@@ -29867,7 +30135,9 @@
       "key_stage_b_edge_pixels": 1080,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_a_03_trans_OK.webp",
@@ -30006,7 +30276,9 @@
       "key_stage_b_edge_pixels": 1059,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_a_04_trans_OK.webp",
@@ -30145,7 +30417,9 @@
       "key_stage_b_edge_pixels": 316,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_a_05_trans_OK.webp",
@@ -30284,7 +30558,9 @@
       "key_stage_b_edge_pixels": 634,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_a_06_trans_OK.webp",
@@ -30423,7 +30699,9 @@
       "key_stage_b_edge_pixels": 3454,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_a_07_trans_OK.webp",
@@ -30562,7 +30840,9 @@
       "key_stage_b_edge_pixels": 616,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_a_08_trans_OK.webp",
@@ -30701,7 +30981,9 @@
       "key_stage_b_edge_pixels": 1073,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_a_09_trans_OK.webp",
@@ -30840,7 +31122,9 @@
       "key_stage_b_edge_pixels": 92,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_a__grid3x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_01_trans_OK.webp",
@@ -30981,7 +31265,9 @@
       "key_stage_b_edge_pixels": 5652,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_02_trans_OK.webp",
@@ -31122,7 +31408,9 @@
       "key_stage_b_edge_pixels": 1415,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_03_trans_OK.webp",
@@ -31263,7 +31551,9 @@
       "key_stage_b_edge_pixels": 2568,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_04_trans_OK.webp",
@@ -31404,7 +31694,9 @@
       "key_stage_b_edge_pixels": 1939,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_05_trans_OK.webp",
@@ -31545,7 +31837,9 @@
       "key_stage_b_edge_pixels": 354,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_06_trans_OK.webp",
@@ -31686,7 +31980,9 @@
       "key_stage_b_edge_pixels": 4821,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_07_trans_OK.webp",
@@ -31827,7 +32123,9 @@
       "key_stage_b_edge_pixels": 575,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_08_trans_OK.webp",
@@ -31968,7 +32266,9 @@
       "key_stage_b_edge_pixels": 2024,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_09_trans_OK.webp",
@@ -32109,7 +32409,9 @@
       "key_stage_b_edge_pixels": 315,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_10_trans_OK.webp",
@@ -32250,7 +32552,9 @@
       "key_stage_b_edge_pixels": 1923,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_11_trans_OK.webp",
@@ -32391,7 +32695,9 @@
       "key_stage_b_edge_pixels": 1422,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_12_trans_OK.webp",
@@ -32532,7 +32838,9 @@
       "key_stage_b_edge_pixels": 1458,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_13_trans_OK.webp",
@@ -32673,7 +32981,9 @@
       "key_stage_b_edge_pixels": 392,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_14_trans_OK.webp",
@@ -32814,7 +33124,9 @@
       "key_stage_b_edge_pixels": 999,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_15_trans_OK.webp",
@@ -32955,7 +33267,9 @@
       "key_stage_b_edge_pixels": 1708,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shelf_set_b_16_trans_OK.webp",
@@ -33096,7 +33410,9 @@
       "key_stage_b_edge_pixels": 1388,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shelf_set_b__grid4x4__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 270.25,
+      "display_height_px": 97.91
     },
     {
       "file": "shopkeeper_clipboard_trans_f01_OK.webp",
@@ -33286,7 +33602,9 @@
       "key_stage_b_edge_pixels": 230,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_clipboard_trans_f02_OK.webp",
@@ -33476,7 +33794,9 @@
       "key_stage_b_edge_pixels": 219,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_clipboard_trans_f03_OK.webp",
@@ -33666,7 +33986,9 @@
       "key_stage_b_edge_pixels": 235,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_clipboard_trans_f04_OK.webp",
@@ -33856,7 +34178,9 @@
       "key_stage_b_edge_pixels": 226,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_clipboard__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_idle_trans_f01_OK.webp",
@@ -34052,7 +34376,9 @@
       "key_stage_b_edge_pixels": 3018,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_idle_trans_f02_OK.webp",
@@ -34248,7 +34574,9 @@
       "key_stage_b_edge_pixels": 3541,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_idle_trans_f03_OK.webp",
@@ -34444,7 +34772,9 @@
       "key_stage_b_edge_pixels": 3348,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_idle_trans_f04_OK.webp",
@@ -34640,7 +34970,9 @@
       "key_stage_b_edge_pixels": 3062,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_idle__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_states_a_01_trans_OK.webp",
@@ -34781,7 +35113,9 @@
       "key_stage_b_edge_pixels": 3139,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a__grid3x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a__grid3x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 168.41,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_states_a_02_trans_OK.webp",
@@ -34922,7 +35256,9 @@
       "key_stage_b_edge_pixels": 2284,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a__grid3x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a__grid3x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 168.41,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_states_a_03_trans_OK.webp",
@@ -35063,7 +35399,9 @@
       "key_stage_b_edge_pixels": 777,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a__grid3x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_states_a__grid3x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 168.41,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_states_b_01_trans_OK.webp",
@@ -35202,7 +35540,9 @@
       "key_stage_b_edge_pixels": 3549,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b__grid3x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b__grid3x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 160.58,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_states_b_02_trans_OK.webp",
@@ -35341,7 +35681,9 @@
       "key_stage_b_edge_pixels": 2286,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b__grid3x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b__grid3x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 160.58,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_states_b_03_trans_OK.webp",
@@ -35480,7 +35822,9 @@
       "key_stage_b_edge_pixels": 1626,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b__grid3x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_states_b__grid3x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 160.58,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_talk_trans_f01_OK.webp",
@@ -35678,7 +36022,9 @@
       "key_stage_b_edge_pixels": 2225,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 144.91,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_talk_trans_f02_OK.webp",
@@ -35876,7 +36222,9 @@
       "key_stage_b_edge_pixels": 2096,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 144.91,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_talk_trans_f03_OK.webp",
@@ -36074,7 +36422,9 @@
       "key_stage_b_edge_pixels": 749,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 144.91,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_talk_trans_f04_OK.webp",
@@ -36272,7 +36622,9 @@
       "key_stage_b_edge_pixels": 3580,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_talk__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 144.91,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_upper_explain_trans_f01_OK.webp",
@@ -36483,7 +36835,9 @@
       "key_stage_b_edge_pixels": 471,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 168.41,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_explain_trans_f02_OK.webp",
@@ -36694,7 +37048,9 @@
       "key_stage_b_edge_pixels": 504,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 168.41,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_explain_trans_f03_OK.webp",
@@ -36905,7 +37261,9 @@
       "key_stage_b_edge_pixels": 371,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 168.41,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_explain_trans_f04_OK.webp",
@@ -37116,7 +37474,9 @@
       "key_stage_b_edge_pixels": 237,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 168.41,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_explain_trans_f05_OK.webp",
@@ -37327,7 +37687,9 @@
       "key_stage_b_edge_pixels": 555,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 168.41,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_explain_trans_f06_OK.webp",
@@ -37538,7 +37900,9 @@
       "key_stage_b_edge_pixels": 701,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 168.41,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_explain_trans_f07_OK.webp",
@@ -37749,7 +38113,9 @@
       "key_stage_b_edge_pixels": 681,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 168.41,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_explain_trans_f08_OK.webp",
@@ -37960,7 +38326,9 @@
       "key_stage_b_edge_pixels": 664,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_explain__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 168.41,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_idle_trans_f01_OK.webp",
@@ -38170,7 +38538,9 @@
       "key_stage_b_edge_pixels": 565,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_idle_trans_f02_OK.webp",
@@ -38380,7 +38750,9 @@
       "key_stage_b_edge_pixels": 624,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_idle_trans_f03_OK.webp",
@@ -38590,7 +38962,9 @@
       "key_stage_b_edge_pixels": 556,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_idle_trans_f04_OK.webp",
@@ -38800,7 +39174,9 @@
       "key_stage_b_edge_pixels": 474,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_idle_trans_f05_OK.webp",
@@ -39010,7 +39386,9 @@
       "key_stage_b_edge_pixels": 374,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_idle_trans_f06_OK.webp",
@@ -39220,7 +39598,9 @@
       "key_stage_b_edge_pixels": 696,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_idle_trans_f07_OK.webp",
@@ -39430,7 +39810,9 @@
       "key_stage_b_edge_pixels": 566,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_idle_trans_f08_OK.webp",
@@ -39640,7 +40022,9 @@
       "key_stage_b_edge_pixels": 346,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_idle__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 141.0,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_react_trans_f01_OK.webp",
@@ -39851,7 +40235,9 @@
       "key_stage_b_edge_pixels": 1251,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 184.08,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_react_trans_f02_OK.webp",
@@ -40062,7 +40448,9 @@
       "key_stage_b_edge_pixels": 1334,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 184.08,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_react_trans_f03_OK.webp",
@@ -40273,7 +40661,9 @@
       "key_stage_b_edge_pixels": 1377,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 184.08,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_react_trans_f04_OK.webp",
@@ -40484,7 +40874,9 @@
       "key_stage_b_edge_pixels": 1363,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 184.08,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_react_trans_f05_OK.webp",
@@ -40695,7 +41087,9 @@
       "key_stage_b_edge_pixels": 1748,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 184.08,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_react_trans_f06_OK.webp",
@@ -40906,7 +41300,9 @@
       "key_stage_b_edge_pixels": 1695,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 184.08,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_react_trans_f07_OK.webp",
@@ -41117,7 +41513,9 @@
       "key_stage_b_edge_pixels": 1944,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 184.08,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_react_trans_f08_OK.webp",
@@ -41328,7 +41726,9 @@
       "key_stage_b_edge_pixels": 1210,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_react__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 184.08,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_talk_trans_f01_OK.webp",
@@ -41539,7 +41939,9 @@
       "key_stage_b_edge_pixels": 376,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 160.58,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_talk_trans_f02_OK.webp",
@@ -41750,7 +42152,9 @@
       "key_stage_b_edge_pixels": 473,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 160.58,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_talk_trans_f03_OK.webp",
@@ -41961,7 +42365,9 @@
       "key_stage_b_edge_pixels": 359,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 160.58,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_talk_trans_f04_OK.webp",
@@ -42172,7 +42578,9 @@
       "key_stage_b_edge_pixels": 486,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 160.58,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_talk_trans_f05_OK.webp",
@@ -42383,7 +42791,9 @@
       "key_stage_b_edge_pixels": 409,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 160.58,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_talk_trans_f06_OK.webp",
@@ -42594,7 +43004,9 @@
       "key_stage_b_edge_pixels": 703,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 160.58,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_talk_trans_f07_OK.webp",
@@ -42805,7 +43217,9 @@
       "key_stage_b_edge_pixels": 555,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 160.58,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_upper_talk_trans_f08_OK.webp",
@@ -43016,7 +43430,9 @@
       "key_stage_b_edge_pixels": 475,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_upper_talk__loop4x2__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 160.58,
+      "display_height_px": 199.75
     },
     {
       "file": "shopkeeper_wave_trans_f01_OK.webp",
@@ -43209,7 +43625,9 @@
       "key_stage_b_edge_pixels": 716,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 168.41,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_wave_trans_f02_OK.webp",
@@ -43402,7 +43820,9 @@
       "key_stage_b_edge_pixels": 757,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 168.41,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_wave_trans_f03_OK.webp",
@@ -43595,7 +44015,9 @@
       "key_stage_b_edge_pixels": 808,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 168.41,
+      "display_height_px": 419.08
     },
     {
       "file": "shopkeeper_wave_trans_f04_OK.webp",
@@ -43788,7 +44210,9 @@
       "key_stage_b_edge_pixels": 521,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/shopkeeper_wave__loop4x1__l_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 168.41,
+      "display_height_px": 419.08
     },
     {
       "file": "tent_demo_01_trans_OK.webp",
@@ -43922,7 +44346,9 @@
       "key_stage_b_edge_pixels": 81,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/tent_demo__grid2x1__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/tent_demo__grid2x1__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 282.0,
+      "display_height_px": 469.99
     },
     {
       "file": "tent_demo_02_trans_OK.webp",
@@ -44056,7 +44482,9 @@
       "key_stage_b_edge_pixels": 156,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/tent_demo__grid2x1__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/tent_demo__grid2x1__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 282.0,
+      "display_height_px": 469.99
     },
     {
       "file": "wall_posters_chalk_01_trans_OK.webp",
@@ -44194,7 +44622,9 @@
       "key_stage_b_edge_pixels": 1657,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 282.0,
+      "display_height_px": 164.5
     },
     {
       "file": "wall_posters_chalk_02_trans_OK.webp",
@@ -44332,7 +44762,9 @@
       "key_stage_b_edge_pixels": 1377,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 282.0,
+      "display_height_px": 164.5
     },
     {
       "file": "wall_posters_chalk_03_trans_OK.webp",
@@ -44470,7 +44902,9 @@
       "key_stage_b_edge_pixels": 1675,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 282.0,
+      "display_height_px": 164.5
     },
     {
       "file": "wall_posters_chalk_04_trans_OK.webp",
@@ -44608,7 +45042,9 @@
       "key_stage_b_edge_pixels": 1721,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 282.0,
+      "display_height_px": 164.5
     },
     {
       "file": "wall_posters_chalk_05_trans_OK.webp",
@@ -44746,7 +45182,9 @@
       "key_stage_b_edge_pixels": 0,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 282.0,
+      "display_height_px": 164.5
     },
     {
       "file": "wall_posters_chalk_06_trans_OK.webp",
@@ -44884,7 +45322,9 @@
       "key_stage_b_edge_pixels": 0,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 282.0,
+      "display_height_px": 164.5
     },
     {
       "file": "wall_posters_chalk_07_trans_OK.webp",
@@ -45022,7 +45462,9 @@
       "key_stage_b_edge_pixels": 0,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 282.0,
+      "display_height_px": 164.5
     },
     {
       "file": "wall_posters_chalk_08_trans_OK.webp",
@@ -45160,7 +45602,9 @@
       "key_stage_b_edge_pixels": 0,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 282.0,
+      "display_height_px": 164.5
     },
     {
       "file": "wall_posters_chalk_09_trans_OK.webp",
@@ -45298,7 +45742,9 @@
       "key_stage_b_edge_pixels": 1682,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 282.0,
+      "display_height_px": 164.5
     },
     {
       "file": "wall_posters_chalk_10_trans_OK.webp",
@@ -45436,7 +45882,9 @@
       "key_stage_b_edge_pixels": 1639,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 282.0,
+      "display_height_px": 164.5
     },
     {
       "file": "wall_posters_chalk_11_trans_OK.webp",
@@ -45574,7 +46022,9 @@
       "key_stage_b_edge_pixels": 1696,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 282.0,
+      "display_height_px": 164.5
     },
     {
       "file": "wall_posters_chalk_12_trans_OK.webp",
@@ -45712,7 +46162,9 @@
       "key_stage_b_edge_pixels": 1824,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l2_dynamic/wall_posters_chalk__grid4x3__s_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 282.0,
+      "display_height_px": 164.5
     }
   ]
 }

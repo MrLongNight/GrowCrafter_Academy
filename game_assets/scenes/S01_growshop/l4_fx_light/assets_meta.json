@@ -114,7 +114,9 @@
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "lights_ceiling_disco_b_full_OK.webp",
@@ -230,7 +232,9 @@
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "lights_ceiling_on_full_OK.webp",
@@ -345,7 +349,9 @@
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "tent_magenta_flare_a_full_OK.webp",
@@ -461,7 +467,9 @@
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "tent_magenta_flare_b_full_OK.webp",
@@ -577,7 +585,9 @@
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "tent_magenta_glow_full_OK.webp",
@@ -692,7 +702,9 @@
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "window_rain_streaks_b_full_OK.webp",
@@ -808,7 +820,9 @@
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "window_rain_streaks_c_full_OK.webp",
@@ -924,7 +938,9 @@
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "window_rain_streaks_full_OK.webp",
@@ -1040,7 +1056,9 @@
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "window_snow_a_full_OK.webp",
@@ -1156,7 +1174,9 @@
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "window_snow_b_full_OK.webp",
@@ -1272,7 +1292,9 @@
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "window_sunbeams_b_full_OK.webp",
@@ -1388,7 +1410,9 @@
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "window_sunbeams_c_full_OK.webp",
@@ -1504,7 +1528,9 @@
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     },
     {
       "file": "window_sunbeams_full_OK.webp",
@@ -1620,7 +1646,9 @@
       "blend_mode": "screen",
       "layer": "l4_fx_light",
       "background": "black_#000000",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 1920.0,
+      "display_height_px": 1080.0
     }
   ]
 }

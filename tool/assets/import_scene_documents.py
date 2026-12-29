@@ -520,6 +520,8 @@ def import_scene_documents(
         (archive_dir / "INTEGRATION_GUIDE.md").write_bytes(item["guide_bytes"])
         (scene_dir / "ASSET_MANIFEST.json").write_bytes(item["manifest_bytes"])
         (scene_dir / "INTEGRATION_GUIDE.md").write_bytes(item["guide_bytes"])
+        (scene_dir / f"{scene}_manifest.json").write_bytes(item["manifest_bytes"])
+        (scene_dir / f"{scene}_summary.md").write_bytes(item["guide_bytes"])
         if item["layout_path"] is not None and item["layout_bytes"] is not None:
             (archive_dir / item["layout_path"].name).write_bytes(item["layout_bytes"])
             (scene_dir / item["layout_path"].name).write_bytes(item["layout_bytes"])

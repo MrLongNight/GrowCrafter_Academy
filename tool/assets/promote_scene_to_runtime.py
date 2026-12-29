@@ -49,13 +49,22 @@ def _sha(path: Path) -> str:
 
 def _load_display_sizes(scene_dir: Path, scene_id: str) -> dict[str, tuple[float, float]]:
     """Read optional Schema-2.0 visible_dimensions_px scaled for interior zoom."""
-    manifest_path = scene_dir / f"{scene_id}_manifest.json"
-    if not manifest_path.is_file():
-        return {}
-    try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError):
-        return {}
+    manifest: dict[str, Any] | None = None
+    for candidate in (
+        scene_dir / "ASSET_MANIFEST.json",
+        scene_dir / f"{scene_id}_manifest.json",
+    ):
+        if not candidate.is_file():
+            continue
+        try:
+            loaded = json.loads(candidate.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            continue
+        if isinstance(loaded, dict):
+            if manifest is None or loaded.get("schema_version") == "2.0":
+                manifest = loaded
+                if loaded.get("schema_version") == "2.0":
+                    break
     if not isinstance(manifest, dict):
         return {}
     perspective = manifest.get("perspective_presentation")

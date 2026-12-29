@@ -269,7 +269,9 @@
       "key_stage_b_edge_pixels": 264,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 235.0,
+      "display_height_px": 493.49
     },
     {
       "file": "door_security_trans_g01_f02_OK.webp",
@@ -540,7 +542,9 @@
       "key_stage_b_edge_pixels": 1023,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 235.0,
+      "display_height_px": 493.49
     },
     {
       "file": "door_security_trans_g01_f03_OK.webp",
@@ -811,7 +815,9 @@
       "key_stage_b_edge_pixels": 3282,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 235.0,
+      "display_height_px": 493.49
     },
     {
       "file": "door_security_trans_g01_f04_OK.webp",
@@ -1082,7 +1088,9 @@
       "key_stage_b_edge_pixels": 3068,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 235.0,
+      "display_height_px": 493.49
     },
     {
       "file": "door_security_trans_g02_f01_OK.webp",
@@ -1353,7 +1361,9 @@
       "key_stage_b_edge_pixels": 53,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 235.0,
+      "display_height_px": 493.49
     },
     {
       "file": "door_security_trans_g02_f02_OK.webp",
@@ -1624,7 +1634,9 @@
       "key_stage_b_edge_pixels": 82,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 235.0,
+      "display_height_px": 493.49
     },
     {
       "file": "door_security_trans_g02_f03_OK.webp",
@@ -1895,7 +1907,9 @@
       "key_stage_b_edge_pixels": 30,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 235.0,
+      "display_height_px": 493.49
     },
     {
       "file": "door_security_trans_g02_f04_OK.webp",
@@ -2166,7 +2180,9 @@
       "key_stage_b_edge_pixels": 47,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 235.0,
+      "display_height_px": 493.49
     },
     {
       "file": "door_security_trans_g03_f01_OK.webp",
@@ -2437,7 +2453,9 @@
       "key_stage_b_edge_pixels": 75,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 235.0,
+      "display_height_px": 493.49
     },
     {
       "file": "door_security_trans_g03_f02_OK.webp",
@@ -2708,7 +2726,9 @@
       "key_stage_b_edge_pixels": 157,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 235.0,
+      "display_height_px": 493.49
     },
     {
       "file": "door_security_trans_g03_f03_OK.webp",
@@ -2979,7 +2999,9 @@
       "key_stage_b_edge_pixels": 50919,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 235.0,
+      "display_height_px": 493.49
     },
     {
       "file": "door_security_trans_g03_f04_OK.webp",
@@ -3250,7 +3272,9 @@
       "key_stage_b_edge_pixels": 1872,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_security__loop4x3__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 235.0,
+      "display_height_px": 493.49
     },
     {
       "file": "door_states_01_trans_OK.webp",
@@ -3388,7 +3412,9 @@
       "key_stage_b_edge_pixels": 344,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 235.0,
+      "display_height_px": 493.49
     },
     {
       "file": "door_states_02_trans_OK.webp",
@@ -3526,7 +3552,9 @@
       "key_stage_b_edge_pixels": 2309,
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/door_states__grid2x1__xl_NEW_key_diagnostics.json",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 235.0,
+      "display_height_px": 493.49
     },
     {
       "file": "order_terminal_pov_frame_fulltrans_OK.webp",
@@ -3657,7 +3685,9 @@
       "key_diagnostics_image": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/order_terminal_pov_frame__fulltrans__raw_NEW_key_diagnostics.png",
       "key_diagnostics_metadata": "build/asset-qa/key-diagnostics/scenes/S01_growshop/l3_occlusion/order_terminal_pov_frame__fulltrans__raw_NEW_key_diagnostics.json",
       "approval": "approved",
-      "approved_at": "2026-12-29T05:23:35+00:00"
+      "approved_at": "2026-12-29T05:23:35+00:00",
+      "display_width_px": 3759.94,
+      "display_height_px": 2114.96
     },
     {
       "file": "terminal_display_bezel_02_trans_OK.webp",
