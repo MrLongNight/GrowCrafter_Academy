@@ -14,6 +14,7 @@
 
 ## `GAME-03` · `P1` · `IN_PROGRESS` — Guided First Grow
 - Checkliste vorhanden (`950dd7e2`); offen: Schritte automatisch durch Spielereignisse abhaken (`[ci:screenshots=city_map,s04_grow_room]`).
+BLOCKED: Die Checkliste wird in `lib/app/my_app.dart` ausschließlich über manuelle `_toggleFirstGrowStep`-Aufrufe gespeichert; für die fünf Schritte ist keine belegte Zuordnung zu den tatsächlich ausgelösten Spielereignissen samt Tests vorhanden. Eine automatische Zuordnung wäre ohne Prüfung der jeweiligen Kauf-, Growraum-, Pflanz-, Pflege- und Academy-Ereignispfade spekulativ.
 
 ## `GAME-04` · `P1` · `IN_PROGRESS` — Smart-Grow-Alarme
 - Remote-Alarme aus `remoteTelemetry`; offen: Zeitschaltuhr-Feedback & `GrowLink`-Feed prüfen (`[ci:screenshots=s04_grow_room]`).
