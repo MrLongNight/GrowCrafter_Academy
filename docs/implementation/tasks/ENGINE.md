@@ -1,11 +1,10 @@
 # Lane `ENGINE` — CI, `flutter_scene`, Simulation & Release
 
-> Vereint `DEV` + `GAME`. **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**`.
+> Vereint `DEV` + `GAME`. **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**`. **Lese-Quelle:** `docs/architecture/SIM_PARAMS_REFERENCE.md` (explizit freigegeben).
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`.
 
 ## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
-- BLOCKED: Der Sollwertabgleich aus Teil 2.1–2.7 ist ohne Einsicht in `docs/architecture/SIM_PARAMS_REFERENCE.md` nicht belastbar; diese Datei ist durch die aktuelle Anweisung ausdrücklich außerhalb des erlaubten Lesebereichs.
-- `climate_physics.dart` + Tests (`f1e61574`) sind formatiert & grün (Taupunkt-Erwartung `13,80 °C` korrigiert). Weiter: `docs/architecture/SIM_PARAMS_REFERENCE.md` (Teil 2.1–2.7) gegen `lib/core/config/*` und `lib/core/automation/smart_monitor_evaluator.dart` abgleichen/anbinden inkl. Unit-Tests. *(Keine `.md`-CI-Blocker eintragen.)*
+- `climate_physics.dart` + Tests (`3b2b923e`, CI `52544220712` **grün**) sind fertig. Nächster konkreter Schritt: `docs/architecture/SIM_PARAMS_REFERENCE.md` (Teil 2.1–2.7, explizit freigegebene Lese-Quelle) gegen `lib/core/config/climate_config.dart`, `lib/core/config/plant_config.dart` und `lib/core/automation/smart_monitor_evaluator.dart` abgleichen — `airVaporPressureDeficitKpa` / `leafVaporPressureDeficitKpa` / `dewPointCelsius` einbinden bzw. Abweichungen direkt mit Unit-Tests korrigieren.
 
 ## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
 - BLOCKED: Die vier Aktionen liegen in getrennten UI-/Service-Flows (Academy-Abschluss, Growshop-Kauf, Seedshop-Saat und Grow-Room-Pflege); ihre bestätigten Erfolgs-/Persistenzpunkte sind in den geprüften Screens allein noch nicht durchgängig bis zur zentralen Session-Event-Pipeline nachgewiesen, daher wäre eine Emission an UI-Tap-Callbacks nicht zuverlässig.
