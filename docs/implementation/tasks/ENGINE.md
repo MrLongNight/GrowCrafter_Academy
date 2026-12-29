@@ -14,7 +14,7 @@
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Nie auf fehlende CI-Runs bei `.md`-Commits warten.)*
 
 ## `GAME-12` · `P0` · `IN_PROGRESS` — Stufenlose Timelapse- & 3D-Pflanzen-Visual-Brücke (`PlantVisualParams`)
-BLOCKED: Der aktuelle main-HEAD `f9b5ef85bd0ad572e02f7c3c86350ea5ce71857f` hat keinen DEV-Push-Run (Push-Runs: 0); sein Combined Status enthält ausschließlich `pre-commit.ci - push: error during ci config`, das laut Lane-Hinweis nicht maßgeblich ist. Die historischen DEV-Fehler #396 (Widget-Test, SHA `da8d4fd303c1a8789c3d5e7f7c5d76aeb82c8fbb`) und #386 (APK-Build abgebrochen, SHA `9bd960a2cd5621c98bbcfc40d044108075dc8845`) gehören zu älteren Commits und liefern keinen vollständigen grünen CI-Nachweis für den aktuellen GAME-12-Stand.
+BLOCKED: Der aktuelle main-HEAD `89e90be3d5ecf47471c91bdd6bc8b85480213cb5` hat keinen DEV-Push-Run (Push-Runs: 0); der letzte DEV-Lauf #396 ist ein Fehler auf dem älteren SHA `da8d4fd303c1a8789c3d5e7f7c5d76aeb82c8fbb` (Widget-Test fehlgeschlagen), und der historische APK-Build #386 wurde auf `9bd960a2cd5621c98bbcfc40d044108075dc8845` abgebrochen. Für den aktuellen GAME-12-Code fehlt daher ein vollständig grüner DEV-Nachweis einschließlich APK.
 - Implementiert in `5c1c727` (`lib/core/sim/plant/plant_visual_params.dart` + Test, `dart format` sauber, inkl. `lerp()`, `timeAccelerationFactor` & `extraSymptoms`). CI-Lauf `52559224487` steht noch aus. `strainTintRgb` ist im Konstruktor und bei `lerp()` bereits durch unveränderliche Snapshots geschützt; Regressionstest vorhanden.
 
 ## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene`-Android-GPU-Abnahme
