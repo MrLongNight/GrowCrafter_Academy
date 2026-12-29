@@ -517,10 +517,18 @@ def _fit_shared_anchor(images, target=None, anchor="bottom_center"):
                 Image.Resampling.LANCZOS,
             )
         canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-        canvas.alpha_composite(
-            fitted,
-            _anchor_position((width, height), fitted.size, anchor),
-        )
+        # Align the visible sprite bounds to the declared pivot. The trimmed
+        # source deliberately retains transparent QA padding; anchoring the
+        # padded canvas itself would leave a visible gap at bottom/edge pivots.
+        visible_box = fitted.getchannel("A").getbbox()
+        if visible_box is None:
+            position = _anchor_position((width, height), fitted.size, anchor)
+        else:
+            left, top, right, bottom = visible_box
+            visible_size = (right - left, bottom - top)
+            visible_position = _anchor_position((width, height), visible_size, anchor)
+            position = (visible_position[0] - left, visible_position[1] - top)
+        canvas.alpha_composite(fitted, position)
         canvas.info["applied_scale"] = round(scale, 9)
         canvas.info["native_size"] = [image.width, image.height]
         fitted_images.append(canvas)

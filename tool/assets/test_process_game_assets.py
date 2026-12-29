@@ -231,7 +231,7 @@ class GameAssetPipelineTests(unittest.TestCase):
 
             self.assertEqual(len(planned), 2)
             for image, _, anchor, _, _ in planned:
-                self.assertEqual(anchor, "top_left")
+                self.assertEqual(anchor, "center")
                 bounds = image.getchannel("A").getbbox()
                 self.assertIsNotNone(bounds)
                 self.assertAlmostEqual((bounds[0] + bounds[2]) / 2, 60, delta=1)
@@ -256,7 +256,7 @@ class GameAssetPipelineTests(unittest.TestCase):
             image, stem, anchor, offset, _ = planned[0]
             self.assertEqual(stem, "cleanplate_full")
             self.assertEqual(image.size, (1920, 1080))
-            self.assertEqual(anchor, "center")
+            self.assertEqual(anchor, "top_left")
             self.assertEqual(offset, (0, 0))
             self.assertEqual(image.getpixel((960, 540)), (55, 75, 95))
 

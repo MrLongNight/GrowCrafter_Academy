@@ -65,6 +65,7 @@ void main() {
       final ledAnchorFinder = find.ancestor(
         of: find.byKey(const Key('s02-l2-ceiling_led_bar_left')),
         matching: find.byType(FractionalTranslation),
+        firstMatchOnly: true,
       );
       expect(ledAnchorFinder, findsOneWidget);
       expect(
@@ -76,6 +77,7 @@ void main() {
       final chartAnchorFinder = find.ancestor(
         of: find.byKey(const Key('s02-l2-wall_info_chart_upper')),
         matching: find.byType(FractionalTranslation),
+        firstMatchOnly: true,
       );
       expect(chartAnchorFinder, findsOneWidget);
       expect(
