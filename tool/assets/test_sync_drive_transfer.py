@@ -412,6 +412,8 @@ class DriveImportTests(unittest.TestCase):
                 'S04_schlafzimmer_manifest.json</a>'
                 '<a href="/document/d/native-summary-id-1234567890123456789012345678901234567890/edit">'
                 'S04_schlafzimmer_summary.md</a>'
+                '<a href="/document/d/native-layout-id-1234567890123456789012345678901234567890/edit">'
+                'S04_schlafzimmer_growzelt_layout.json</a>'
             )
             listing_html = folder_html.split("</a>", 1)[1]
             listing_html = listing_html.replace(
@@ -425,6 +427,10 @@ class DriveImportTests(unittest.TestCase):
                     raise_for_status=Mock(),
                 ),
                 SimpleNamespace(content=b"# S04 summary", raise_for_status=Mock()),
+                SimpleNamespace(
+                    content=b'{"scene_id":"S04_schlafzimmer_growzelt","canvas":{"width":1920,"height":1080}}',
+                    raise_for_status=Mock(),
+                ),
             ]
             session = SimpleNamespace(get=Mock(side_effect=responses))
 
@@ -447,7 +453,8 @@ class DriveImportTests(unittest.TestCase):
             self.assertTrue((scene_dir / "S04_schlafzimmer_summary.md").is_file())
             self.assertTrue((scene_dir / f"{scene_id}_manifest.json").is_file())
             self.assertTrue((scene_dir / f"{scene_id}_summary.md").is_file())
-            self.assertGreaterEqual(count, 5)
+            self.assertTrue((scene_dir / f"{scene_id}_layout.json").is_file())
+            self.assertGreaterEqual(count, 6)
             self.assertIn("/export?format=txt", session.get.call_args_list[2].args[0])
             self.assertIn("/export?format=txt", session.get.call_args_list[3].args[0])
 
@@ -723,10 +730,15 @@ class DriveImportTests(unittest.TestCase):
                 (dest / "S06_stadtstrasse_02_summary.md").write_text(
                     "| Asset |\n|---|\n| street__full__raw_NEW.png |\n", encoding="utf-8"
                 )
+                (dest / "S06_stadtstrasse_02_layout.json").write_text(json.dumps({
+                    "scene_id": "S06_stadtstrasse_02",
+                    "canvas": {"width": 1920, "height": 1080},
+                    "clips": {}, "moving_tracks": [], "slots": [],
+                }), encoding="utf-8")
                 (dest / "S03_wohnzimmer_manifest.json").write_text("{}", encoding="utf-8")
                 (dest / "street.png").write_bytes(b"street")
                 (dest / "room.png").write_bytes(b"room")
-                return 5
+                return 6
 
             with patch("sync_drive_transfer._download", side_effect=fake_download):
                 result = __import__("sync_drive_transfer").sync_transfer(
@@ -741,8 +753,40 @@ class DriveImportTests(unittest.TestCase):
             transfer_logs = root / "_transfer_logs/20261215T000000Z_drive-transfer"
             self.assertTrue((transfer_logs / "S06_stadtstrasse_02_manifest.json").is_file())
             self.assertTrue((transfer_logs / "S06_stadtstrasse_02_summary.md").is_file())
+            self.assertTrue((transfer_logs / "S06_stadtstrasse_02_layout.json").is_file())
             self.assertFalse((transfer_logs / "S03_wohnzimmer_manifest.json").exists())
-            self.assertEqual(result["copied"], 3)
+            self.assertEqual(result["scene_report"]["layout_file"], "S06_stadtstrasse_02_layout.json")
+            self.assertEqual(result["copied"], 4)
+
+
+    def test_s01_scene_sync_rejects_a_missing_layout_document(self):
+        import sync_drive_transfer
+
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            root = base / "game_assets"
+            root.mkdir()
+            work = base / "drive-transfer"
+
+            def fake_download(folder_id, dest, scene_id=None):
+                dest.mkdir(parents=True, exist_ok=True)
+                (dest / "S01_growshop_manifest.json").write_text(json.dumps({
+                    "scene_id": "S01_growshop",
+                    "assets": [{
+                        "id": "counter",
+                        "repo_path": "game_assets/scenes/S01_growshop/l1_base/counter__full__raw_NEW.png",
+                    }],
+                }), encoding="utf-8")
+                (dest / "S01_growshop_summary.md").write_text(
+                    "| Asset |\n|---|\n| counter__full__raw_NEW.png |\n", encoding="utf-8"
+                )
+                return 2
+
+            with patch("sync_drive_transfer._download", side_effect=fake_download):
+                with self.assertRaisesRegex(RuntimeError, "requires exactly one layout JSON"):
+                    sync_drive_transfer.sync_transfer(
+                        root=root, workdir=work, qa_dir=base / "qa", scene_id="S01_growshop"
+                    )
 
     def test_s01_sync_filters_the_shared_transfer_root_by_scene_id(self):
         import sync_drive_transfer
@@ -760,9 +804,20 @@ class DriveImportTests(unittest.TestCase):
                     "assets": [{"id": "counter", "repo_path": "game_assets/scenes/S01_growshop/l1_base/counter__full__raw_NEW.png"}],
                 }), encoding="utf-8")
                 (dest / "S01_growshop_summary.md").write_text(
-                    "| Asset |\\n|---|\\n| counter__full__raw_NEW.png |\\n", encoding="utf-8"
+                    "| Asset |\n|---|\n| counter__full__raw_NEW.png |\n", encoding="utf-8"
                 )
-                return 2
+                (dest / "S01_growshop_layout.json").write_text(json.dumps({
+                    "scene_id": "S01_growshop",
+                    "schema_version": "2.0",
+                    "global_scale": {
+                        "virtual_pixels_per_game_meter": 120,
+                        "game_meters_per_virtual_pixel": 0.0083333333,
+                    },
+                    "canvas": {"width": 1920, "height": 1080},
+                    "full_layers": {"base": ["counter"]},
+                    "clips": {}, "moving_tracks": [], "slots": [],
+                }), encoding="utf-8")
+                return 3
 
             with patch("sync_drive_transfer._download", side_effect=fake_download):
                 sync_drive_transfer.sync_transfer(
@@ -777,6 +832,8 @@ class DriveImportTests(unittest.TestCase):
                 calls,
                 [("main-transfer-folder", "S01_growshop")],
             )
+            archived_layouts = list((root / "_transfer_logs").glob("*/S01_growshop_layout.json"))
+            self.assertEqual(len(archived_layouts), 1)
 
 
     def test_zero_download_fails_closed_before_importing_partial_files(self):

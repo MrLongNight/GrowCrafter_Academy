@@ -739,7 +739,7 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertEqual(index["layout_file"], f"{scene}_layout.json")
 
 
-    def test_s01_layout_import_keeps_runtime_calibration_and_merges_new_slots(self):
+    def test_s01_layout_import_uses_drive_layout_without_runtime_overrides(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
             source = base / "transfer"
@@ -758,15 +758,9 @@ class SceneDocumentImportTests(unittest.TestCase):
                 "global_scale": scale,
                 "atlas_columns": {"shelf_atlas": 3},
                 "canvas": {"width": 1920, "height": 1080},
-                "full_layers": {
-                    "base": ["cleanplate"],
-                    "fx_presets": {"presets": {"tent_open_glow": {"opacity": 0.45}}},
-                },
+                "full_layers": {"base": ["cleanplate"]},
                 "moving_tracks": [{"track_id": "street_vehicles", "scale": 0.62}],
-                "slots": [
-                    {"slot_id": "existing_slot", "x": 1},
-                    {"slot_id": "retained_slot", "x": 2},
-                ],
+                "slots": [{"slot_id": "retained_slot", "x": 2}],
                 "clips": {},
             }
             (scene_dir / f"{scene}_layout.json").write_text(
@@ -774,6 +768,7 @@ class SceneDocumentImportTests(unittest.TestCase):
             )
             manifest = {
                 "scene_id": scene,
+                "reference_resolution": {"width": 1920, "height": 1080},
                 "global_scale": scale,
                 "assets": [{
                     "id": "cleanplate",
@@ -785,6 +780,8 @@ class SceneDocumentImportTests(unittest.TestCase):
             }
             incoming_layout = {
                 "scene_id": scene,
+                "schema_version": "2.0",
+                "global_scale": scale,
                 "canvas": {"width": 1920, "height": 1080},
                 "full_layers": {
                     "base": ["cleanplate"],
@@ -804,17 +801,19 @@ class SceneDocumentImportTests(unittest.TestCase):
             result = import_scene_documents(source, root, scene_id=scene)
 
             active = json.loads((scene_dir / f"{scene}_layout.json").read_text(encoding="utf-8"))
-            self.assertEqual(active["schema_version"], "2.0")
-            self.assertEqual(active["global_scale"], scale)
-            self.assertEqual(active["atlas_columns"], {"shelf_atlas": 3})
-            self.assertEqual(active["moving_tracks"][0]["scale"], 0.62)
-            self.assertEqual(active["full_layers"]["fx_presets"]["presets"]["tent_open_glow"]["opacity"], 0.45)
-            self.assertEqual(
-                {slot["slot_id"]: slot["x"] for slot in active["slots"]},
-                {"existing_slot": 3, "retained_slot": 2, "new_slot": 4},
+            archived = json.loads(
+                (scene_dir / "_batches" / scene / f"{scene}_layout.json").read_text(encoding="utf-8")
             )
-            self.assertTrue(result["scenes"][0]["layout_adjustments"])
-
+            self.assertEqual(active, incoming_layout)
+            self.assertEqual(archived, incoming_layout)
+            self.assertEqual(active["moving_tracks"][0]["scale"], 0.78)
+            self.assertEqual(active["full_layers"]["fx_presets"]["presets"]["tent_open_glow"]["opacity"], 0.8)
+            self.assertEqual(
+                {slot["slot_id"] for slot in active["slots"]},
+                {"existing_slot", "new_slot"},
+            )
+            self.assertNotIn("atlas_columns", active)
+            self.assertEqual(result["scenes"][0]["layout"], f"{scene}_layout.json")
 
 if __name__ == "__main__":
     unittest.main()

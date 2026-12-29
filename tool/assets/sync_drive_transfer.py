@@ -770,6 +770,15 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None,
         path for path in selected_dir.rglob("*.md")
         if path.is_file() and ("summary" in path.name.casefold() or "guide" in path.name.casefold())
     )
+    layout_candidates = sorted(
+        path for path in selected_dir.rglob("*.json")
+        if path.is_file() and path.name.casefold().endswith("_layout.json")
+    )
+    if len(layout_candidates) > 1:
+        raise RuntimeError(
+            f"Drive scene {scene_id} has ambiguous layout documents: "
+            f"{[path.name for path in layout_candidates]}"
+        )
     if len(manifest_candidates) == 1 and not summary_candidates:
         _ensure_scene_summary(selected_dir, scene_id)
         summary_candidates = sorted(
@@ -803,10 +812,20 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None,
             f"Drive scene folder is {scene_id}, but manifest {manifest_source.name} "
             f"declares scene_id={declared_scene!r}; expected {scene_id!r}"
         )
-    canonical_docs = (
+    if scene_id == "S01_growshop" and len(layout_candidates) != 1:
+        raise RuntimeError(
+            f"Drive scene {scene_id} requires exactly one *_layout.json; "
+            f"found {[path.name for path in layout_candidates]}"
+        )
+    layout_source = layout_candidates[0] if layout_candidates else None
+    if layout_source is not None:
+        _validate_scene_layout(layout_source, scene_id, manifest_data)
+    canonical_docs = [
         (manifest_source, selected_dir / f"{scene_id}_manifest.json"),
         (summary_candidates[0], selected_dir / f"{scene_id}_summary.md"),
-    )
+    ]
+    if layout_source is not None:
+        canonical_docs.append((layout_source, selected_dir / f"{scene_id}_layout.json"))
     for source, canonical in canonical_docs:
         if source.resolve() == canonical.resolve():
             continue
@@ -817,11 +836,15 @@ def _gdown(folder_id: str, dest: Path, scene_id: str | None = None,
             )
         if not canonical.exists():
             shutil.copy2(source, canonical)
+        if source.resolve() != canonical.resolve() and source == layout_source:
+            source.unlink()
         print(f"Resolved scene document basename: {source.name} -> {canonical.name}")
     required_docs = [
         selected_dir / f"{scene_id}_manifest.json",
         selected_dir / f"{scene_id}_summary.md",
     ]
+    if scene_id == "S01_growshop":
+        required_docs.append(selected_dir / f"{scene_id}_layout.json")
     missing_docs = [str(path) for path in required_docs if not path.is_file() or not path.stat().st_size]
     if missing_docs:
         detail = f": {download_error}" if download_error is not None else ""
@@ -957,6 +980,61 @@ def validate_scene_document_pair(manifest_path: Path, summary_path: Path, scene_
         raise ValueError(f"{scene_id} inventory mismatch: JSON={len(manifest_names)}, Markdown=0, missing={sorted(manifest_names)}, extra=[]")
     return len(assets)
 
+
+def _validate_scene_layout(
+    layout_path: Path, scene_id: str, manifest_data: dict[str, Any]
+) -> dict[str, Any]:
+    """Validate a downloaded scene layout against its paired manifest."""
+    try:
+        layout = json.loads(Path(layout_path).read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read {scene_id} layout {layout_path}: {exc}") from exc
+    if not isinstance(layout, dict):
+        raise ValueError(f"{scene_id} layout root must be a JSON object")
+    if layout.get("scene_id") != scene_id:
+        raise ValueError(
+            f"{scene_id} layout has mismatched scene_id={layout.get('scene_id')!r}"
+        )
+    canvas = layout.get("canvas")
+    if not isinstance(canvas, dict) or not all(
+        isinstance(canvas.get(key), int)
+        and not isinstance(canvas.get(key), bool)
+        and canvas.get(key) > 0
+        for key in ("width", "height")
+    ):
+        raise ValueError(f"{scene_id} layout canvas requires positive integer width and height")
+
+    resolution = manifest_data.get("reference_resolution")
+    if isinstance(resolution, dict) and (
+        canvas.get("width") != resolution.get("width")
+        or canvas.get("height") != resolution.get("height")
+    ):
+        raise ValueError(
+            f"{scene_id} layout canvas {canvas.get('width')}x{canvas.get('height')} "
+            f"differs from manifest reference_resolution "
+            f"{resolution.get('width')}x{resolution.get('height')}"
+        )
+    manifest_scale = manifest_data.get("global_scale")
+    if manifest_scale is not None and layout.get("global_scale") != manifest_scale:
+        raise ValueError(
+            f"{scene_id} layout global_scale {layout.get('global_scale')!r} "
+            f"differs from manifest {manifest_scale!r}"
+        )
+
+    if scene_id == "S01_growshop":
+        for key, expected_type in (
+            ("full_layers", dict),
+            ("clips", dict),
+            ("moving_tracks", list),
+            ("slots", list),
+        ):
+            if not isinstance(layout.get(key), expected_type):
+                raise ValueError(
+                    f"{scene_id} layout requires {key} as {expected_type.__name__}"
+                )
+    return layout
+
+
 def validate_scene_documents_with_repo_fallback(
     manifest_path: Path,
     summary_path: Path,
@@ -1019,8 +1097,19 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
     if scene_id is not None:
         manifests = [p for p in work.rglob("*.json") if p.is_file() and p.name.lower().startswith(scene_id.lower()) and "manifest" in p.name.lower()]
         guides = [p for p in work.rglob("*.md") if p.is_file() and p.name.lower().startswith(scene_id.lower()) and ("summary" in p.name.lower() or "guide" in p.name.lower())]
-        if len(manifests) != 1 or len(guides) != 1:
-            raise RuntimeError(f"Drive transfer for {scene_id} is incomplete or ambiguous/missing docs: manifests={[p.name for p in manifests]}, guides={[p.name for p in guides]}; refusing import.")
+        layouts = [p for p in work.rglob(f"{scene_id}_layout.json") if p.is_file()]
+        if len(manifests) != 1 or len(guides) != 1 or len(layouts) > 1:
+            raise RuntimeError(
+                f"Drive transfer for {scene_id} is incomplete or ambiguous: "
+                f"manifests={[p.name for p in manifests]}, guides={[p.name for p in guides]}, "
+                f"layouts={[p.name for p in layouts]}; refusing import."
+            )
+        if scene_id == "S01_growshop" and len(layouts) != 1:
+            raise RuntimeError(f"Drive transfer for {scene_id} requires exactly one layout JSON.")
+        manifest_data = json.loads(manifests[0].read_text(encoding="utf-8-sig"))
+        layout_file = layouts[0] if layouts else None
+        if layout_file is not None:
+            _validate_scene_layout(layout_file, scene_id, manifest_data)
         inventory_count, used_repository_guide = validate_scene_documents_with_repo_fallback(
             manifests[0], guides[0], root / "scenes" / scene_id, scene_id
         )
@@ -1080,7 +1169,9 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
                 continue
             elif source.suffix.lower() in LOG_EXTS:
                 if scene_id is not None and source.name not in {
-                    f"{scene_id}_manifest.json", f"{scene_id}_summary.md"
+                    f"{scene_id}_manifest.json",
+                    f"{scene_id}_summary.md",
+                    f"{scene_id}_layout.json",
                 }:
                     skipped += 1
                     continue
@@ -1163,6 +1254,7 @@ def sync_transfer(folder_id: str = FOLDER_ID, root: str | Path = "game_assets",
             "scene_id": scene_id,
             "downloaded": downloaded,
             "manifest_asset_count": inventory_count,
+            "layout_file": layout_file.name if layout_file is not None else None,
             "transfers": transfers,
             "out_of_scene_sources": sorted(out_of_scene),
             "unmapped_sources": sorted(unmapped_sources),

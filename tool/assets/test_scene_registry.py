@@ -45,6 +45,20 @@ class SceneRegistryTests(unittest.TestCase):
         workflow = (workflows_dir / "assets-process-one-scene.yml").read_text(encoding="utf-8")
         self.assertIn("type: choice", workflow)
         self.assertIn("asset_source:", workflow)
+        source_block = workflow.split("      asset_source:", 1)[1].split("      drive_folder_id:", 1)[0]
+        source_options = {
+            line.strip()[2:]
+            for line in source_block.splitlines()
+            if line.strip().startswith("- ")
+        }
+        self.assertEqual(
+            source_options,
+            {
+                "scene", "city_map", "growshop_equipment", "seedshop_products",
+                "plant_growth_strains", "harvest_vessels_ui",
+            },
+        )
+        self.assertNotIn("characters", source_options)
         self.assertIn("inputs.asset_source == 'scene' ||", workflow)
         self.assertIn("github.event_name == 'push'", workflow)
         self.assertIn("contains(github.event.head_commit.message, '[GPT] S08:')", workflow)

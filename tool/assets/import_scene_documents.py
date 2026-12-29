@@ -285,110 +285,6 @@ def _mapping_audit(
 
 
 
-def _merge_s01_layout_with_runtime_baseline(
-    incoming: dict[str, Any],
-    manifest: dict[str, Any],
-    existing_path: Path,
-) -> tuple[dict[str, Any], list[str]]:
-    """Apply new S01 layout slots while retaining verified runtime calibration."""
-    if incoming.get("scene_id") != "S01_growshop":
-        return incoming, []
-
-    merged = json.loads(json.dumps(incoming))
-    adjustments: list[str] = []
-    existing: dict[str, Any] = {}
-    if existing_path.is_file():
-        try:
-            loaded = json.loads(existing_path.read_text(encoding="utf-8-sig"))
-        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-            raise ValueError(f"Cannot read existing S01 runtime layout {existing_path}: {exc}") from exc
-        if not isinstance(loaded, dict) or loaded.get("scene_id") != "S01_growshop":
-            raise ValueError(f"Existing S01 runtime layout is invalid: {existing_path}")
-        existing = loaded
-
-    # These are runtime contracts/calibrations, not content variants.
-    for field in ("schema_version", "atlas_columns"):
-        if field in existing and field not in merged:
-            merged[field] = existing[field]
-            adjustments.append(f"Preserved existing S01 {field}.")
-
-    if "global_scale" not in merged:
-        scale = manifest.get("global_scale") or existing.get("global_scale")
-        if isinstance(scale, dict):
-            merged["global_scale"] = scale
-            adjustments.append("Restored global_scale from the scene manifest/runtime baseline.")
-
-    existing_tracks = {
-        item.get("track_id"): item
-        for item in existing.get("moving_tracks", [])
-        if isinstance(item, dict) and isinstance(item.get("track_id"), str)
-    }
-    for track in merged.get("moving_tracks", []):
-        if not isinstance(track, dict):
-            continue
-        baseline = existing_tracks.get(track.get("track_id"))
-        if baseline is not None and "scale" in baseline and track.get("scale") != baseline["scale"]:
-            track["scale"] = baseline["scale"]
-            adjustments.append(
-                f"Preserved calibrated scale for moving track {track.get('track_id')}: {baseline['scale']}."
-            )
-
-    existing_presets = (
-        existing.get("full_layers", {})
-        .get("fx_presets", {})
-        .get("presets", {})
-    )
-    incoming_presets = (
-        merged.get("full_layers", {})
-        .get("fx_presets", {})
-        .get("presets", {})
-    )
-    # This glow was already visually calibrated in the committed runtime layout.
-    preset_id = "tent_open_glow"
-    old_preset = existing_presets.get(preset_id) if isinstance(existing_presets, dict) else None
-    new_preset = incoming_presets.get(preset_id) if isinstance(incoming_presets, dict) else None
-    if (
-        isinstance(old_preset, dict) and "opacity" in old_preset
-        and isinstance(new_preset, dict) and new_preset.get("opacity") != old_preset["opacity"]
-    ):
-        new_preset["opacity"] = old_preset["opacity"]
-        adjustments.append(
-            f"Preserved calibrated FX opacity for {preset_id}: {old_preset['opacity']}."
-        )
-
-    # Merge slots by stable slot_id: incoming definitions update existing slots,
-    # existing slots omitted from the new document remain available, and new slots append.
-    old_slots = existing.get("slots", [])
-    new_slots = merged.get("slots", [])
-    if isinstance(old_slots, list) and isinstance(new_slots, list):
-        incoming_by_id = {
-            item.get("slot_id"): item
-            for item in new_slots
-            if isinstance(item, dict) and isinstance(item.get("slot_id"), str)
-        }
-        merged_slots: list[dict[str, Any]] = []
-        seen: set[str] = set()
-        for old_slot in old_slots:
-            if not isinstance(old_slot, dict) or not isinstance(old_slot.get("slot_id"), str):
-                continue
-            slot_id = old_slot["slot_id"]
-            chosen = incoming_by_id.get(slot_id, old_slot)
-            merged_slots.append(chosen)
-            seen.add(slot_id)
-        for new_slot in new_slots:
-            if isinstance(new_slot, dict) and isinstance(new_slot.get("slot_id"), str):
-                if new_slot["slot_id"] not in seen:
-                    merged_slots.append(new_slot)
-                    seen.add(new_slot["slot_id"])
-        if len(merged_slots) != len(new_slots):
-            adjustments.append(
-                f"Merged S01 slots by slot_id; retained {len(merged_slots) - len(new_slots)} existing slot(s) omitted by the incoming layout."
-            )
-        merged["slots"] = merged_slots
-
-    return merged, adjustments
-
-
 def import_scene_documents(
     source_dir: str | Path,
     root: str | Path,
@@ -500,7 +396,6 @@ def import_scene_documents(
                 )
             layout_path = layout_candidates[0] if layout_candidates else None
             layout_bytes = layout_path.read_bytes() if layout_path else None
-            layout_adjustments: list[str] = []
             if layout_path is not None:
                 try:
                     layout_data = json.loads(layout_bytes.decode("utf-8-sig"))
@@ -518,10 +413,19 @@ def import_scene_documents(
                     and canvas.get(key) > 0 for key in ("width", "height")
                 ):
                     raise ValueError(f"Scene {scene}: layout canvas requires positive integer width and height.")
-                layout_data, layout_adjustments = _merge_s01_layout_with_runtime_baseline(
-                    layout_data, data, root / "scenes" / scene / f"{scene}_layout.json"
-                )
-                layout_bytes = (json.dumps(layout_data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+                reference_resolution = data.get("reference_resolution")
+                if isinstance(reference_resolution, dict) and (
+                    canvas.get("width") != reference_resolution.get("width")
+                    or canvas.get("height") != reference_resolution.get("height")
+                ):
+                    raise ValueError(
+                        f"Scene {scene}: layout canvas differs from manifest reference_resolution."
+                    )
+                manifest_scale = data.get("global_scale")
+                if manifest_scale is not None and layout_data.get("global_scale") != manifest_scale:
+                    raise ValueError(
+                        f"Scene {scene}: layout global_scale differs from manifest global_scale."
+                    )
 
             inferred_layouts = _infer_explicit_sequence_layouts(data, guide)
             for asset_id, layout in inferred_layouts:
@@ -581,7 +485,6 @@ def import_scene_documents(
                 "manifest_bytes": raw_bytes,
                 "guide_bytes": guide_bytes,
                 "layout_bytes": layout_bytes,
-                "layout_adjustments": layout_adjustments,
                 "data": data,
                 "compiled": compiled,
                 "batch": batch,
@@ -700,7 +603,6 @@ def import_scene_documents(
             "manifest": item["manifest_path"].name,
             "guide": item["guide_path"].name,
             "layout": item["layout_path"].name if item["layout_path"] is not None else None,
-            "layout_adjustments": item["layout_adjustments"],
             "batch": item["batch"],
         })
 

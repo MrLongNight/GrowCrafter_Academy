@@ -171,6 +171,10 @@ class SceneActionTests(unittest.TestCase):
         self.assertEqual(result["layout"]["reference_validation"], "passed")
 
     def test_rejects_scene_layout_with_unknown_asset_reference(self):
+        self.write_pair([{
+            "id": "street",
+            "repo_target_path": f"game_assets/scenes/{self.scene}/l1_base/street__full__raw_NEW.png",
+        }])
         layout = {
             "scene_id": self.scene,
             "canvas": {"width": 1920, "height": 1080},
