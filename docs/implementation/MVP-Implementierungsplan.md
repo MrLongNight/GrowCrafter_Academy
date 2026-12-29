@@ -7,7 +7,7 @@
 ## Leitplanken
 - **Daten:** `skill_tree.json`, `growshop_catalog.json`, `seedshop_catalog.json`, `growshop_equipment_mapping.json`. Kerntracks **T1, T8 (ohne Klone vor Legal-Review), T9**.
 - **3D im echten Growzelt (`D-074`):** `flutter_scene: ^0.25.0` bleibt im Hauptspiel. Die 3 CC0-Hero-GLB-Pflanzen (`hemp_bs`, `sativa_plant_mods`, `sativa_plant_fixed`) werden direkt im bestehenden 2D-Growzelt (`TentInteriorStage`) getestet, optimiert und behalten (`DEV-05` → `ASSETS-05` → `WORLD-06`).
-- **Szenen-Pipeline (`D-073`):** `ASSETS-08` (3-Dateien-Importer, gemeinsamer Maßstab, `bottom_center`, Renderer-Padding raus), erst `S01` abnehmen.
+- **Szenen-Pipeline (`D-073`):** `ASSETS-08` (3-Dateien-Importer, gemeinsamer Maßstab, `bottom_center`, Renderer-Padding raus) — **erst `S01` zu 100 % fehlerfrei abnehmen, danach alle weiteren Szenen (`S02`–`S10`) nach exakt demselben Prinzip neu importieren**.
 - **Schlanker Workflow (`D-075`):** Keine Extra-Steuerungsdateien, keine Pflichtformulare. Jeder Spezialist liest nur seine `tasks/<LANE>.md` und den Code. **Nie auf `pre-commit.ci` oder Actions-Runs bei reinen `.md`-Commits warten** (maßgeblich ist der letzte grüne Code-CI-Lauf auf `main`). Löschungen, Recht/Lizenzen, Optik-Abnahmen und Release nur mit Nutzer-`JA`.
 
 ## 5 Stufen bis 1.0 (und Ausbau)
