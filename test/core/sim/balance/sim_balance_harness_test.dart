@@ -83,11 +83,11 @@ void main() {
     expect(first, contains('| perfect | 5 |'));
     expect(first, contains('Death rate'));
     expect(first, contains('Alive unfinished'));
-    expect(first, contains('\n| Strategy |'));
-    expect(first, isNot(contains(r'\n| Strategy |')));
-    final divider = first.split('\n').singleWhere(
-      (line) => line.startsWith('|---|'),
-    );
+    expect(first, contains('\\n| Strategy |'));
+    expect(first, isNot(contains(r'\\n| Strategy |')));
+    final divider = first
+        .split('\\n')
+        .singleWhere((line) => line.startsWith('|---|'));
     expect(divider.split('|'), hasLength(10));
   });
 
