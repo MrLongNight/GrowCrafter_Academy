@@ -13,9 +13,14 @@
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Nie auf fehlende CI-Runs bei `.md`-Commits warten.)*
 
+## `GAME-12` · `P0` · `OPEN` — Stufenlose Timelapse- & 3D-Pflanzen-Visual-Brücke (`PlantVisualParams`)
+- Spec: `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` (Abschnitt 3) — sofort startbar, keine Asset-Abhängigkeit.
+- Neue reine Dart-Klasse `lib/core/sim/plant/plant_visual_params.dart` + Unit-Tests (`test/core/sim/plant/plant_visual_params_test.dart`): übersetzt `(PlantState, TentClimate, StrainDef, List<DiagnosisFinding>)` deterministisch in stufenlose `0.0..1.0`-Werte (`growthProgress`, `budMaturity`, `originMode` `seed`/`cutting` mit Default `seed` für bestehende Saves, `heightScale`/`widthScale`/`budScale`, `strainTintRgb`/`purpleFade`/`autumnFade`, `circadianPhase`/`circadianWeight` für Tag/Nacht-Atmen im Zeitraffer, `windSpeed`/`windWeight`, kontinuierliche Symptom-Intensitäten `droopy`/`yellowLowerLeaves`/`crispyTips`/`curledUp`/`whiteFuzz` plus offene `extraSymptoms`-Map für spätere `SIM_PARAMS_REFERENCE`-Erweiterungen, sowie `potMoistureState` `dry`/`normal`/`wet`).
+- Stellt flüssige, sprungfreie Interpolation auch bei extremer Spielbeschleunigung (kompletter Timelapse-Zyklus) sicher. Abnahme: `flutter test` grün.
+
 ## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene`-Android-GPU-Abnahme
-- `EnableFlutterGPU=true`, `c01_textured_v1.glb`, `c01_trellis2_v1.glb` und `flutter_scene: ^0.25.0` sind bereits drin (`25986299` grün).
-- Wartet auf **`WORLD-06`** (`TentInteriorStage` + Headless-Test-Fallback); danach nur noch APK-Build + `[ci:android=05_s04_grow_room]` abnehmen.
+- `EnableFlutterGPU=true`, `c01_textured_v1.glb`, `c01_trellis2_v1.glb` und `flutter_scene` sind drin (`25986299` grün; bei Einbau auf `flutter_scene: ^0.25.1` gehen, da `0.25.1` das Flutter-Minimum auf `3.47.6` senkt).
+- Wartet auf **`WORLD-06`** (`TentInteriorStage` + `.fmat` + Headless-Test-Fallback); danach APK-Build + `[ci:android=05_s04_grow_room]` abnehmen.
 
 ## `GAME-09` · `P1` · `OPEN` — Vertical-Slice-Journey
 - Automatischer Test T1 → Kauf → Aufbau → Saat → Ernte → Trocknung → Curing → Entsorgung inkl. Save/Load. (Hinweis: `lib/ui/harvest/harvest_screen.dart` liest noch altes `strains.json` — Alt-Kataloge erst nach Nutzer-`JA` löschen.)

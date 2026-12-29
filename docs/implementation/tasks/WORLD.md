@@ -15,11 +15,18 @@
   3. **Live-Finetuning + JSON-Kopieren:** gewählten Slot per `±1 / ±5 px` & Scale testen und die geänderte Layout-JSON-Zeile in die Zwischenablage kopieren.
 - Abnahme: Widget-Tests + `[ci:screenshots=s01_growshop]`.
 
-## `ASSETS-05` · `P0` · `OPEN` — 3 Hero-Pflanzen-GLBs für `WORLD-06` bereitstellen
-- Nach `ASSETS-08`/`WORLD-11`: die geprüften CC0-Kandidaten aus `CHAR-07` (`hemp_bs` 1,3 MB geriggt, `sativa_plant_mods` 2,4 MB, `sativa_plant_fixed` 3,9 MB, `tools/plant_factory/`) inkl. Lizenzdaten sauber unter `game_assets/runtime/` + Manifest/`pubspec.yaml` einbinden.
+## `ASSETS-05` · `P0` · `OPEN` — Hero-Timelapse-Pflanzen-GLB (`hero_cannabis_v1.glb`) per Blender-Action bauen
+- Spec: `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` (Abschnitt 2). Bestehenden `char-07-compare-plant-sources.yml` behalten und neuen Blender-4.2-Build-Workflow + `tools/plant_factory/build_hero_plant.py` ergänzen.
+- Kombiniert `sativa_plant_mods.blend` (`stem.001`, ~200–240× 40-Tri-`leaf`, 6 separate 3D-Buds, Comic-harmonisierter 1024px-Atlas) + aufrechte Blattstellung/Wind-Prinzip aus `hemp_bs.blend` (CC0) + prozedurales `stage_seedling` & `cutting_base` — **ohne Topf** (`Z = 0` am Stammfuß), mit **16-Bone-Rig**, **3 Morph Targets** (`droop`, `taco_curl`, `bud_swell`), **3 Clips** (`grow_cycle` 0→1 inkl. `KHR_node_visibility` für Samen vs. Steckling, `circadian_breath`, `wind_sway`), Vertex-Color (`R=height`, `G=wind`, `B=zone`) und `plant_symptom_mask.png` (512 px).
+- Output sauber unter `game_assets/runtime/plants/` (`hero_cannabis_v1.glb` ≤ 1,8 MB, `plant_symptom_mask.png`, `LICENSE.txt`) + Manifest/`pubspec.yaml` eintragen. Abnahme: Python-/Action-Build grün.
 
-## `WORLD-06` · `P0` · `OPEN` — 3D-Pflanzen per `flutter_scene` direkt im echten Growzelt
-- Nach `ASSETS-05` (`EnableFlutterGPU=true` & `flutter_scene: ^0.25.0` sind bereits aktiv): in `lib/game/tent_interior_stage.dart` & `lib/ui/game/grow_room_screen.dart` die 3 GLB-Kandidaten auf den `floorPots`-Slots (1–3 Pflanzen) inkl. Headless-Test-Fallback für `flutter test` einbinden; bestehendes 2D-Zelt bleibt erhalten (`[ci:screenshots=s04_grow_room,s04_grow_room_open]`, `[ci:android=05_s04_grow_room]`).
+## `WORLD-06` · `P0` · `OPEN` — 3D-Timelapse-Pflanzen per `flutter_scene` (`^0.25.1`) direkt in die 2D-Shop-Töpfe im Growzelt einbinden
+- Nach `ASSETS-05` + `GAME-12` (Spec: `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` Abschnitt 4): `flutter_scene` auf `^0.25.1` (Flutter-Minimum 3.47.6) inkl. `.fmat` Custom-Material (`assets/shaders/plant_comic.fmat` für Comic-Look, Sorten-Tint, Reife-/Herbst-Fade & stufenlose Symptome) und optionalem `.fsceneb`-Build-Hook einbinden.
+- In `lib/game/tent_interior_stage.dart` & `lib/ui/game/grow_room_screen.dart` die bestehenden 2D-Zelt- & 2D-Shop-Topf-Assets (automatisch `dry`/`normal`/`wet` über `PlantVisualParams.potMoistureState`) beibehalten und die 3D-Pflanzen (1–3 Slots) per `SceneView` + Kontakt-Schatten darüber legen; `AnimationPlayer`-Blending für `grow_cycle` + `circadian_breath` + `wind_sway` + Morphs an `PlantVisualParams` anbinden, inkl. Headless-Test-Fallback für `flutter test`.
+- Abnahme: Widget-Tests grün + `[ci:screenshots=s04_grow_room,s04_grow_room_open]`, `[ci:android=05_s04_grow_room]`.
+
+## `WORLD-12` · `P1` · `OPEN` — 360°-Pflanzen-Inspektor (Lupe) für Diagnose & Ernte-Check
+- Nach `WORLD-06`: Beim Antippen einer Pflanze im Growzelt öffnet sich eine Zoom-Ansicht, die nur die gewählte 3D-Pflanze mit `OrbitCameraController` (360° drehbar) und Raycast-Picking auf Blätter/Buds zeigt (trotz fester 2D-Töpfe im Zelt). Abnahme: Widget-Test + `[ci:screenshots=s04_grow_room_open]`.
 
 ## `WORLD-01` · `P1` · `OPEN` — S02 Seedshop (Re-Import nach `ASSETS-08`)
 - Nach `ASSETS-08` neue S02-Assets aus Drive importieren und 16:9/20:9-Screenshots prüfen (`[ci:screenshots=s02_seedshop]`, `[ci:android=03_s02_seedshop]`).
