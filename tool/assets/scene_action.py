@@ -142,32 +142,38 @@ def _validate_scene_layout(layout: dict[str, Any], scene: str, manifest: dict[st
         if not isinstance(clip.get("loop", True), bool):
             raise ValueError(f"Clip {clip_id}: loop must be boolean.")
 
-    def validate_reference(reference: Any, source: str, *, clips_only: bool = False) -> None:
+    converted_trans_references = 0
+
+    def normalize_reference(reference: Any, source: str, *, clips_only: bool = False) -> str:
+        nonlocal converted_trans_references
         if not isinstance(reference, str):
             raise ValueError(f"{source}: reference must be a string.")
         if reference.startswith("clip:"):
             clip_id = reference[5:]
             if clip_id not in clips:
                 raise ValueError(f"{source}: unknown clip reference {reference!r}.")
-            return
+            return reference
         if clips_only:
             raise ValueError(f"{source}: moving-track pools accept clip references only, got {reference!r}.")
+        asset_match = re.fullmatch(r"asset:([^:]+)", reference)
+        if asset_match:
+            require_asset(asset_match.group(1), source)
+            return reference
         match = re.fullmatch(r"cell:([^:]+):r(\d+)_c(\d+)", reference)
         if not match:
             raise ValueError(f"{source}: unsupported layout reference {reference!r}.")
         asset_id, row_text, col_text = match.groups()
         asset = require_asset(asset_id, source)
         if str(asset.get("mode") or "").casefold() == "trans":
-            raise ValueError(
-                f"{source}: {reference!r} targets a mode: trans asset; "
-                "convert the reference to asset:<asset-id>."
-            )
+            converted_trans_references += 1
+            return f"asset:{asset_id}"
         row, col = int(row_text), int(col_text)
         rows, columns = asset.get("rows", 1), asset.get("columns", 1)
         if row >= rows or col >= columns:
             raise ValueError(
                 f"{source}: {reference!r} exceeds asset grid ({rows} rows, {columns} columns)."
             )
+        return reference
 
     tracks = layout.get("moving_tracks", [])
     if not isinstance(tracks, list):
@@ -210,9 +216,13 @@ def _validate_scene_layout(layout: dict[str, Any], scene: str, manifest: dict[st
         coupling = slot.get("fx_coupling", {})
         if not isinstance(coupling, dict):
             raise ValueError(f"Slot {slot_id}: fx_coupling must be an object.")
+        normalized_coupling = {}
         for reference, preset_ids in coupling.items():
-            if reference not in pool:
+            normalized_reference = normalize_reference(reference, f"Slot {slot_id} fx_coupling")
+            if normalized_reference not in slot["pool"]:
                 raise ValueError(f"Slot {slot_id}: fx_coupling reference {reference!r} is not in its pool.")
+            normalized_coupling[normalized_reference] = preset_ids
+        slot["fx_coupling"] = normalized_coupling
             if not isinstance(preset_ids, list):
                 raise ValueError(f"Slot {slot_id}: FX coupling for {reference} must be an array.")
             for preset_id in preset_ids:
@@ -285,6 +295,7 @@ def _validate_scene_layout(layout: dict[str, Any], scene: str, manifest: dict[st
         "fx_preset_count": len(fx_section.get("presets", {})),
         "atlas_columns_source": "explicit" if atlas_columns else "inferred_and_verified_against_manifest",
         "reference_validation": "passed",
+        "trans_asset_references_converted": converted_trans_references,
     }
 
 def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None = None, *, allow_missing_sources: bool = False) -> dict[str, Any]:
