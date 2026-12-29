@@ -8,10 +8,8 @@
 - **Noch offen (Schritt 4):** `tool/assets/import_scene_documents.py` + `scene_action.py` — Drive-Schema-2.0-Manifest übernehmen, `cell:`→`asset:` bei `mode: trans` abfangen, Warnung bei überlappenden `l2_dynamic`-Slots.
 - Abnahme nach Code-Push: `[ci:screenshots=s01_growshop,s02_seedshop]` grün.
 
-## `CHAR-13` · `P0` · `OPEN` — Alten 3D-Charakter durch `c01_trellis2_v1.glb` ersetzen
-- **Nutzer-Priorität:** `c01_trellis2_v1.glb` (2,48 MB, **TRELLIS.2-Turbo MIT**, EU-sauber, 1 Mesh `CharacterMeshData`, 22 Bones inkl. `DEF-head`/`DEF-hand.L`/`.R`, 21 CC0-UAL-Clips, eingebettete JPEG-Textur `Image_0` / `bufferView: 6`; Pfad: `game_assets/runtime/characters/C01_textured/c01_trellis2_v1.glb`) soll das alte `modular_humanoid_v1.glb` im Runtime-Renderer ersetzen.
-- **Technischer Umbau-Bedarf (verifiziert):** `GlbCharacterModel` (`lib/game/character/glb_character_model.dart`) liest bisher **keine** `images`/`textures`/`baseColorTexture` und hat `assetPath` fest auf `modular_humanoid_v1.glb`; `modular_3d_character_sprite.dart` nutzt `canvas.drawVertices` + `inkAtlas` statt PBR-Textur/`flutter_scene`, und `resolveCharacterAnimationClip` erwartet Kleinbuchstaben-Aliase (`idle`, `walk`, `dance`, ...) statt `Idle_Loop`, `Walk_Loop`, `Dance_Loop`. Vor dem Umschalten: (1) `baseColorTexture` JPEG-Dekodierung (oder `flutter_scene`-Pfad) + (2) Clip-Name-Mapping + (3) 2D-Mimik-Overlay an `DEF-head` & `hand_socket` an `DEF-hand.R`/`.L`.
-- `c01_textured_v1.glb` (Hunyuan3D — **EU-Lizenzsperre**) bleibt nur intern als Prototyp, bis der Nutzer ein Entfernen freigibt.
+## `CHAR` — Ausgelagert nach [`CHAR.md`](CHAR.md)
+- `CHAR-08`, `CHAR-09`, `CHAR-12`, `CHAR-13`, `CHAR-14` wurden durch **`CHAR-15A`–`15E`** in [`docs/implementation/tasks/CHAR.md`](CHAR.md) ersetzt (aktuell `CHAR-15A` `BLOCKED` auf Lizenz-Entscheidungen in [`CHAR-15-bestand.md`](../char/CHAR-15-bestand.md)).
 
 ## `ASSETS-05` · `P0` · `OPEN` — Hero-Timelapse-Pflanzen-GLB (`hero_cannabis_v1.glb`) per Blender-Action bauen
 - Spec: `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` (Abschnitt 2). Bestehenden `char-07-compare-plant-sources.yml` behalten und neuen Blender-4.2-Build-Workflow + `tools/plant_factory/build_hero_plant.py` ergänzen.
@@ -38,17 +36,11 @@
 ## `CHAR-10` · `P1` · `OPEN` — Touch-Steuerung & persistenter Kleiderschrank
 - Lücken bei Laufwegen und Outfit-Persistenz schließen (`[ci:screenshots=s03_wohnzimmer]`).
 
-## `CHAR-08` · `P1` · `OPEN` — Finale Entscheidung & ggf. Feinschliff-Mesh (`TRELLIS.2` MIT)
-- Vor Release EU-sauberes Modell final festlegen (`c01_trellis2_v1.glb` oder optimierter `TRELLIS.2`-Lauf durch `rig_image_to_3d_glb.py`) und `c01_textured_v1.glb` (Hunyuan3D) nur mit Nutzer-`JA` entfernen (`docs/implementation/char/CHAR-08-model-evaluation.md`).
-
 ## `ASSETS-06` · `P1` · `OPEN` — Grafik-Lückenliste
 - `docs/implementation/assets/ASSET_GAPS.md`: fehlende Grafiken getrennt nach 1.0 vs. v1.1+.
 
 ## `WORLD-10` · `P2` · `OPEN` — Hotspot-/Viewport-Durchgang aller 1.0-Szenen
 - Hotspots ≥ 48 dp, keine Sackgassen, `[ci:viewport=all]`.
-
-## `CHAR-12` · `P0` · `BLOCKED` — 2D-Figuren aus NPC-Bogen (ohne fremdes Markenlogo)
-- Wartet auf Nutzer-`JA` (Optik).
 
 ## `CHAR-11` · `P2` · `BLOCKED` — 2D-C01-Altlasten entfernen
 - Erst nach Referenzsuche + Nutzer-`JA`.

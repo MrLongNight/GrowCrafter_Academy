@@ -5,7 +5,8 @@
 | Lane | Datei | Thema |
 | --- | --- | --- |
 | `ENGINE` | [`tasks/ENGINE.md`](tasks/ENGINE.md) | CI, `flutter_scene`, Simulation, Balance, Save & Release (`DEV` + `GAME`) |
-| `WORLD` | [`tasks/WORLD.md`](tasks/WORLD.md) | Szenen, 3D-Pflanzen im Growzelt, Assets & Charakter (`WORLD` + `ASSETS` + `CHAR`) |
+| `WORLD` | [`tasks/WORLD.md`](tasks/WORLD.md) | Szenen, 3D-Pflanzen im Growzelt & Assets (`WORLD` + `ASSETS`) |
+| `CHAR` | [`tasks/CHAR.md`](tasks/CHAR.md) | 3D-Charakter-Pipeline Kaggle + TRELLIS.2 + Blender (`CHAR-15A`–`15E`) |
 | `CONTENT` | [`tasks/CONTENT.md`](tasks/CONTENT.md) | Kurse T1/T8/T9, Fragenpools, Audio & TTS (`CONTENT` + `AUDIO`) |
 
 **5 verbindliche Arbeitsregeln:**
