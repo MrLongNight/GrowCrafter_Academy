@@ -3,7 +3,7 @@
 > Vereint `WORLD` + `ASSETS` + `CHAR`. **Scope:** `lib/game/**`, `lib/ui/game/**`, `tool/assets/**`, `tools/**`, `assets/shaders/**`, `game_assets/scenes/**`, `game_assets/runtime/scenes/**`, `game_assets/runtime/characters/**`, `game_assets/runtime/plants/**`, `.github/workflows/assets-build-hero-plant.yml`, `pubspec.yaml`, `test_screenshots/**`. **Lese-Quelle:** `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` (explizit freigegeben).
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`) — maßgeblich ist nur `DEV · Build Pipeline`.
 
-## `ASSETS-08` · `P0` · `OPEN` — Generische Szenen-Pipeline & Renderer für S01–S10 (kein manuelles Nachfummeln!)
+## `ASSETS-08` · `P0` · `IN_PROGRESS` — Generische Szenen-Pipeline & Renderer für S01–S10 (kein manuelles Nachfummeln!)
 - **Schritte 1–3 erledigt** (`1f733766`–`f6b568a2` + S01-Layout `wall_chalkboard`/`wall_order_terminal` + `resolveVisibleSpriteBox` in S02).
 - **Noch offen (Schritt 4):** `tool/assets/import_scene_documents.py` + `scene_action.py` — Drive-Schema-2.0-Manifest übernehmen, `cell:`→`asset:` bei `mode: trans` abfangen, Warnung bei überlappenden `l2_dynamic`-Slots.
 - Abnahme nach Code-Push: `[ci:screenshots=s01_growshop,s02_seedshop]` grün.
