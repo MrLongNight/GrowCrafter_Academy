@@ -8,6 +8,7 @@
 - Fehlende 4 `GameEvent`-Typen (`Kurs-Abschluss`, `Equipment-Kauf`, `Samen-Saat`, `Pflegeaktion`) in `lib/core/events/game_event.dart` ergänzen, an den echten Auslösepunkten emittieren und mit den 5 Schritten in `lib/app/my_app.dart` + Unit-Test verbinden (`[ci:screenshots=city_map,s04_grow_room]`).
 
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
+- BLOCKED: Für den aktuellen Main-HEAD 55f7e35f27e877aeb34eb39dbdf0f38e57dbeb01 existiert kein erfolgreicher DEV-Build-Lauf auf exakt diesem SHA; der letzte grüne Lauf 52520723464 gehört zu 25986299006b8d3f7df6b5155675f4992d9da6c8.
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Letzter Code-CI-Lauf `52520723464` ist grün — nicht auf fehlende CI-Runs bei `.md`-Commits warten.)*
 
 ## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene`-Android-GPU-Abnahme
