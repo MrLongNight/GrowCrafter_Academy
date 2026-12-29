@@ -14,10 +14,11 @@
 - **Abnahme erfüllt:** [`docs/implementation/char/CHAR-15-bestand.md`](../char/CHAR-15-bestand.md) liegt mit vollständigem Bestand, Rig-Eingabevertrag, Kaggle-Doku-Abgleich und Lizenz-Tabelle vor.
 - **Best-Practice-Entscheidung (29.12.2026, im Auftrag des Nutzers):** (1) **`nvdiffrast`/`nvdiffrec`-freier PyTorch/SciPy-Pfad** (keine NVIDIA-NC-Lizenz, schnellerer Cold-Start auf Kaggle); (2) **`ZhengPeng7/BiRefNet` (`MIT`)** statt `RMBG-2.0` (`CC BY-NC 4.0`); (3) **Meta `DINOv3`** (`gated`, keine NC-Klausel; `HF_TOKEN` ist in GitHub Secrets bereits vorhanden); (4) Testbild `game_assets/source/characters/test/apose.png` aus dem Spieler-Bogen (`1798561438182.jpg`, 1500×2000) erzeugt.
 
-## `CHAR-15B` · `P0` · `IN_PROGRESS` — Kaggle-Verbindung testen
-1. Workflow `.github/workflows/char-kaggle.yml` + `tools/character_factory/kaggle/gpu_check.py`, nur manuell (`workflow_dispatch`), Secret `KAGGLE_API_TOKEN` (vorhanden, Benutzer `vinylkulturtv` automatisch erkannt, Quote `0.00h / 30.00h`).
+## `CHAR-15B` · `P0` · `BLOCKED` — Kaggle-Verbindung testen
+1. Workflow `.github/workflows/char-kaggle.yml` + `tools/character_factory/kaggle/gpu_check.py`, nur manuell (`workflow_dispatch`), Secret `KAGGLE_API_TOKEN` (vorhanden, Benutzer `vinylkulturtv` automatisch erkannt, Quote **`0.00h / 30.00h`**).
 2. **CPU-Regel:** Alle CPU-Aufgaben (Freistellen/Crop, Blender-Cleanup, Decimation, Vergleichsblatt, Rigging) laufen auf dem **GitHub Runner**; Kaggle-GPU läuft ausschließlich für die 3D-Inferenz.
-3. Erstlauf `52595231051` hat Version 1 von `vinylkulturtv/gca-char-15b-gpu-check` privat gepusht (`0.00h` GPU verbraucht, 10 Min. `QUEUED`); `mode=collect_only` holt das Ergebnis ohne doppelten Push ab.
+3. **Verifizierter Befund (29.12.2026):** API-Push, Auth, Quota & `machine_shape: "NvidiaTeslaT4"` (`GPU T4 x2`) funktionieren (`52595231051`), **aber** Version 1 von `vinylkulturtv/gca-char-15b-gpu-check` stand auch im `collect_only`-Lauf (`52597292531`, `1203s`) insgesamt > 32 Min. auf **`KernelWorkerStatus.QUEUED`** (`0.00h` GPU verbraucht; vgl. Kaggle-Thread `#762561`).
+- **Nächster Check (Nutzer):** Im Kaggle-UI prüfen, ob Version 1 weiterhin `Queued...` steht (ggf. *Cancel*), Telefonverifizierung unter Account-Settings prüfen, und 1× `!nvidia-smi` im Web-UI (`notebook_kaggle_gpu`, `GPU T4 x2`) testen — sonst kostenloser **Google Colab T4**-Fallback für `CHAR-15C`. Springt Version 1 später auf `Complete`, genügt `mode=collect_only`.
 - **Abnahme:** grüner Lauf, Artifact `char-15b-kaggle-gpu-check` zeigt GPU-Namen und VRAM.
 
 ## `CHAR-15C` · `P0` · `OPEN` *(wartet auf grünes `CHAR-15B`)* — Ein Bild zu einem 3D-Modell
