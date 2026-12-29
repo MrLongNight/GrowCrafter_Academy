@@ -21,6 +21,7 @@ import 'package:growcrafter_academy/core/sim/actions/player_actions.dart';
 import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
 import 'package:growcrafter_academy/core/sim/diagnosis/diagnosis.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
+import 'package:growcrafter_academy/core/sim/plant/plant_visual_params.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/game/debug/scene_inspector_controller.dart';
@@ -85,6 +86,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   final Map<String, double> _fanSpeeds = {};
   late final Future<GrowshopEquipmentMapping> _equipmentMappingFuture;
   late final Future<EquipmentFramesCatalog> _equipmentFramesFuture;
+  SeedshopStrainMapping? _strainMapping;
   late final InteractionController _interactionController;
   final SceneInspectorController _inspectorController =
       SceneInspectorController(sceneId: 'S04_schlafzimmer_growzelt');
@@ -94,6 +96,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     super.initState();
     _equipmentMappingFuture = _loadEquipmentMapping();
     _equipmentFramesFuture = EquipmentFramesCatalog.loadFromBundle();
+    unawaited(_loadStrainMapping());
     _interactionController = InteractionController(
       // This close-up has no walkable floor; world scenes use WalkerCharacter.
       onWalkToTarget: (_) => Future<void>.value(),
@@ -136,6 +139,72 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
       ),
     ) as Map<String, Object?>;
     return GrowshopEquipmentMapping.fromJson(raw);
+  }
+
+  Future<void> _loadStrainMapping() async {
+    try {
+      final raw = jsonDecode(
+        await rootBundle.loadString(
+          'game_assets/runtime/data/seedshop_strain_mapping.json',
+        ),
+      ) as Map<String, Object?>;
+      if (!mounted) return;
+      setState(() => _strainMapping = SeedshopStrainMapping.fromJson(raw));
+    } on Object {
+      // Fallback strain defaults keep isolated widget tests working.
+    }
+  }
+
+  StrainDef _strainDefFor(String strainId) {
+    final entry = _strainMapping?.entryForStrain(strainId);
+    if (entry != null) return entry.toStrainDef();
+    return StrainDef(
+      id: strainId,
+      nameKey: 'strain.$strainId',
+      type: StrainType.feminized,
+      floweringDays: 56,
+      vegRecommendedDays: 28,
+      yieldFactor: 1,
+      potencyFactor: 1,
+      terpeneProfile: const {},
+      heightFactor: 1,
+      stressTolerance: 0.6,
+      moldSusceptibility: 0.35,
+      priceTier: 'starter',
+      status: StrainReviewStatus.approved,
+      reviewNote: 'runtime fallback',
+    );
+  }
+
+  List<PlantVisualParams> _plantVisualsFor(
+    GameState? game,
+    TentClimate climate,
+  ) {
+    if (game == null || game.plants.isEmpty) return const [];
+    final rawNow = game.sim['nowUtc'];
+    final parsedNow = rawNow is String ? DateTime.tryParse(rawNow) : null;
+    final timeOfDayHours = parsedNow == null
+        ? 12.0
+        : parsedNow.hour + parsedNow.minute / 60;
+    final accel =
+        (game.time.activeBoost?.factor.multiplier ??
+                game.time.permanentFactor.multiplier)
+            .toDouble();
+    final visuals = <PlantVisualParams>[];
+    for (final plant in game.plants) {
+      if (plant.health <= 0 || plant.rootHealth <= 0) continue;
+      visuals.add(
+        PlantVisualParams.from(
+          plant: plant,
+          climate: climate,
+          strain: _strainDefFor(plant.strainId),
+          findings: Diagnosis.forPlant(plant, climate),
+          timeOfDayHours: timeOfDayHours,
+          timeAccelerationFactor: accel,
+        ),
+      );
+    }
+    return visuals;
   }
 
   Map<String, String> _equipmentProductIds(GameState? game) {
@@ -317,6 +386,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       builder: (context, framesSnapshot) => TentInteriorStage(
                         key: const Key('grow-room-tent-stage'),
                         plantCount: plants.length,
+                        plantVisuals: _plantVisualsFor(game, climate),
                         equipmentProductIds: installed,
                         equipmentMappingsBySlot: mappings,
                         slotDependencies:

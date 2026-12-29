@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:growcrafter_academy/core/economy/growshop_equipment_mapping.dart';
+import 'package:growcrafter_academy/core/sim/plant/plant_visual_params.dart';
 import 'package:growcrafter_academy/game/equipment_frames_catalog.dart';
+import 'package:growcrafter_academy/game/plant_3d_tent_overlay.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Interactive two-step bedroom and tent stage with a procedural comic fallback.
@@ -11,6 +13,7 @@ class TentInteriorStage extends StatefulWidget {
     this.onOpenTent,
     this.onCloseTent,
     this.plantCount = 0,
+    this.plantVisuals = const [],
     this.equipmentProductIds = const {},
     this.equipmentMappingsBySlot = const {},
     this.slotDependencies = const {},
@@ -23,6 +26,10 @@ class TentInteriorStage extends StatefulWidget {
   final VoidCallback? onOpenTent;
   final VoidCallback? onCloseTent;
   final int plantCount;
+
+  /// Continuous visual parameters driving the 3D timelapse plant overlay and
+  /// 2D shop-pot moisture frames inside the open tent.
+  final List<PlantVisualParams> plantVisuals;
 
   /// Product IDs currently installed in each equipment slot.
   final Map<String, String> equipmentProductIds;
@@ -140,6 +147,10 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
                 ),
               ),
             ] else ...[
+              if (widget.plantVisuals.isNotEmpty)
+                Positioned.fill(
+                  child: Plant3DTentOverlay(plants: widget.plantVisuals),
+                ),
               _zoneButton(
                 TentZone.ceiling,
                 'Abluft',
@@ -255,6 +266,24 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
     );
   }
 
+  EquipmentFrameVariant _variantForSlot(String? slot) {
+    final explicit = widget.equipmentFrameVariantsBySlot[slot];
+    if (explicit != null) return explicit;
+    if (slot != null && slot.startsWith('pot_')) {
+      final potIndex = int.tryParse(slot.substring(4));
+      if (potIndex != null &&
+          potIndex >= 0 &&
+          potIndex < widget.plantVisuals.length) {
+        return switch (widget.plantVisuals[potIndex].potMoistureState) {
+          PotMoistureVisualState.dry => EquipmentFrameVariant.tentOff,
+          PotMoistureVisualState.normal => EquipmentFrameVariant.tentActive,
+          PotMoistureVisualState.wet => EquipmentFrameVariant.tentAlt,
+        };
+      }
+    }
+    return EquipmentFrameVariant.tentActive;
+  }
+
   EquipmentFrameAsset? _equipmentFrameForProduct(String productId) {
     String? slot;
     for (final entry in widget.equipmentProductIds.entries) {
@@ -266,9 +295,7 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
     if (slot == null) return null;
     final mapping = widget.equipmentMappingsBySlot[slot];
     if (mapping != null && !mapping.isEquipable) return null;
-    final variant =
-        widget.equipmentFrameVariantsBySlot[slot] ??
-        EquipmentFrameVariant.tentActive;
+    final variant = _variantForSlot(slot);
     return widget.equipmentFrames.frameFor(productId, variant);
   }
 
@@ -289,9 +316,7 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
         break;
       }
     }
-    final variant =
-        widget.equipmentFrameVariantsBySlot[slot] ??
-        EquipmentFrameVariant.tentActive;
+    final variant = _variantForSlot(slot);
     return Image.asset(
       frame.assetPath,
       key: Key('tent-equipment-frame-$productId-${variant.name}'),
