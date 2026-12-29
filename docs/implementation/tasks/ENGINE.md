@@ -3,6 +3,7 @@
 > Vereint `DEV` + `GAME`. **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**`.
 
 ## `DEV-05` · `P0` · `OPEN` — `flutter_scene` im Hauptspiel für Android & CI scharfstellen
+- BLOCKED: Manifest-GPU-Metadatum und GLB-Assetregistrierung sind bereits vorhanden; `TentInteriorStage` bindet `flutter_scene` noch nicht ein. Der in ENGINE.md geforderte Headless-Test-Fallback ist ausdrücklich erst nach WORLD-06 fällig, daher fehlt derzeit die Voraussetzung für eine sichere DEV-05-Codeänderung.
 - `android/app/src/main/AndroidManifest.xml` (`EnableFlutterGPU=true`) und `pubspec.yaml` (`c01_textured_v1.glb`) sind eingetragen.
 - Offen: Headless-Test-Fallback für `flutter test` anlegen, sobald `WORLD-06` `flutter_scene` in `lib/game/tent_interior_stage.dart` einbindet; `flutter_scene: ^0.25.0` ist bereits in `pubspec.yaml:33`.
 - Abnahme: APK-Build grün + `[ci:android=05_s04_grow_room]`. Danach weiter mit **`GAME-07`**.
