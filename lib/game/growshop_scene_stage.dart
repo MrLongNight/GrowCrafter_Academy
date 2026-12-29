@@ -769,6 +769,9 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       };
     }
     if (reference.startsWith('asset:')) {
+      if (placement.slot.slotId == 'wall_order_terminal') {
+        return 's01-l3-ordering-terminal';
+      }
       return 's01-' + layer + '-' + placement.slot.slotId;
     }
     final clipId = reference.substring('clip:'.length);
