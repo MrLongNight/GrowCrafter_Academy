@@ -4,16 +4,14 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`.
 
 ## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
-- BLOCKED: `GameEvent` in `lib/core/events/game_event.dart` enthält keinen Kursabschluss-, Equipment-Kauf-, Saat- oder Pflege-Contract; `PlantStageChanged`/`HarvestReady` decken nur Simulation ab und `test/ui/game/first_grow_checklist_test.dart` testet ausschließlich Widget-Toggles. Ohne echte Emissionen an den vier Aktions-Auslösepunkten ist die automatische Checklisten-Zuordnung nicht regressionssicher implementierbar.
-- Checkliste vorhanden (`950dd7e2`). Die 5 Schritte in `lib/app/my_app.dart` an die echten Spielereignisse (Kurs-Abschluss, Equipment-Kauf, Samen-Saat, Pflegeaktion, Ernte) anbinden + Unit-Test (`[ci:screenshots=city_map,s04_grow_room]`).
+- Fehlende 4 `GameEvent`-Typen (`Kurs-Abschluss`, `Equipment-Kauf`, `Samen-Saat`, `Pflegeaktion`) in `lib/core/events/game_event.dart` ergänzen, an den echten Auslösepunkten emittieren und mit den 5 Schritten in `lib/app/my_app.dart` + Unit-Test verbinden (`[ci:screenshots=city_map,s04_grow_room]`).
 
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
-- BLOCKED: Für `main`-HEAD `4323c5232a3cf2387bc13155de924bf266bb85bb` existiert kein Push-Run der maßgeblichen `DEV · Build Pipeline`; der GrowLink-/Reminder-Integrationspfad ist im Code vorhanden, aber ohne diesen CI-Nachweis nicht abnahmefähig.
-- Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`).
+- Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Letzter Code-CI-Lauf `52520723464` ist grün — nicht auf fehlende CI-Runs bei `.md`-Commits warten.)*
 
-## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene` im Hauptspiel für Android & CI scharfstellen
-- `android/app/src/main/AndroidManifest.xml` (`EnableFlutterGPU=true`) und `pubspec.yaml` (`c01_textured_v1.glb`, `c01_trellis2_v1.glb`, `flutter_scene: ^0.25.0`) sind eingetragen (`d468fac3`, CI `52511712264` grün).
-- Wartet auf **`WORLD-06`** (`flutter_scene`-Einbindung in `lib/game/tent_interior_stage.dart`); erst danach Headless-Test-Fallback für `flutter test` ergänzen und `[ci:android=05_s04_grow_room]` abnehmen.
+## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene`-Android-GPU-Abnahme
+- `EnableFlutterGPU=true`, `c01_textured_v1.glb`, `c01_trellis2_v1.glb` und `flutter_scene: ^0.25.0` sind bereits drin (`25986299` grün).
+- Wartet auf **`WORLD-06`** (`TentInteriorStage` + Headless-Test-Fallback); danach nur noch APK-Build + `[ci:android=05_s04_grow_room]` abnehmen.
 
 ## `GAME-09` · `P1` · `OPEN` — Vertical-Slice-Journey
 - Automatischer Test T1 → Kauf → Aufbau → Saat → Ernte → Trocknung → Curing → Entsorgung inkl. Save/Load. (Hinweis: `lib/ui/harvest/harvest_screen.dart` liest noch altes `strains.json` — Alt-Kataloge erst nach Nutzer-`JA` löschen.)
