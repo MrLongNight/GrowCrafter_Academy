@@ -21,6 +21,8 @@ final class AssetManifestEntry {
     this.fps,
     this.playback,
     this.frames,
+    this.displayWidthPx,
+    this.displayHeightPx,
   });
 
   /// Parses an entry from a decoded JSON object.
@@ -40,6 +42,8 @@ final class AssetManifestEntry {
         fps: (json['fps'] as num?)?.toDouble(),
         playback: json['playback'] as String?,
         frames: (json['frames'] as num?)?.toInt(),
+        displayWidthPx: (json['displayWidthPx'] as num?)?.toDouble(),
+        displayHeightPx: (json['displayHeightPx'] as num?)?.toDouble(),
       );
 
   /// Stable manifest identifier.
@@ -95,6 +99,12 @@ final class AssetManifestEntry {
 
   /// Number of frames in this asset or sequence.
   final int? frames;
+
+  /// Optional Schema-2.0 display width in 1920x1080 reference pixels.
+  final double? displayWidthPx;
+
+  /// Optional Schema-2.0 display height in 1920x1080 reference pixels.
+  final double? displayHeightPx;
 
   /// Whether this entry is approved for runtime display.
   bool get isApproved => status == 'approved' && file.isNotEmpty;

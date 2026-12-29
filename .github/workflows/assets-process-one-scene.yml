@@ -59,6 +59,11 @@ on:
         options:
           - two-pass
           - legacy
+      promote_to_runtime:
+        description: "Approve QA outputs, sync to game_assets/runtime/scenes/<scene> and update pubspec.yaml"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -127,7 +132,7 @@ jobs:
           mkdir -p ../../build/logs
           exec > >(tee -a "../../build/logs/unit_tests.log") 2>&1
           trap 'status=$?; { echo "### Fehlerursache: unit_tests"; echo ""; printf "Fehlgeschlagener Befehl: %s\\n" "$BASH_COMMAND"; printf "Shell-Zeile: %s\\n" "$LINENO"; printf "Exitcode: %s\\n" "$status"; echo ""; echo "Log-Auszug:"; tail -n 60 "../../build/logs/unit_tests.log"; echo ""; } >> ../../build/step_failure_diagnosis.md; exit "$status"' ERR
-          python -m unittest -v test_scene_action test_import_scene_documents test_sync_drive_transfer test_two_pass_keyer test_plan_game_assets test_process_game_assets test_one_scene_workflow
+          python -m unittest -v test_scene_action test_import_scene_documents test_sync_drive_transfer test_two_pass_keyer test_plan_game_assets test_process_game_assets test_one_scene_workflow test_promote_scene_to_runtime
       - name: Download selected scene from Drive using the established transfer pipeline
         id: download_scene
         env:
@@ -343,6 +348,18 @@ jobs:
             exit "$validation_status"
           fi
           exit 0
+      - name: Promote QA outputs to runtime and update pubspec.yaml
+        id: promote_runtime
+        if: ${{ success() && inputs.dry_run == false && inputs.promote_to_runtime == true }}
+        env:
+          SCENE_ID: ${{ steps.resolve_scene_id.outputs.scene_id }}
+        run: |
+          set -Eeuo pipefail
+          python tool/assets/promote_scene_to_runtime.py \
+            --root game_assets \
+            --runtime game_assets/runtime \
+            --pubspec pubspec.yaml \
+            --scene-id "$SCENE_ID"
       - name: Upload scene QA package for manual review
         id: upload_qa
         if: always()
@@ -370,6 +387,7 @@ jobs:
         if: success() && !cancelled() && inputs.dry_run == false
         env:
           SCENE_ID: ${{ inputs.scene_id || 'S08_stadtpark' }}
+          PROMOTE_TO_RUNTIME: ${{ inputs.promote_to_runtime }}
         run: |
           set -uo pipefail
           mkdir -p build
@@ -416,12 +434,20 @@ jobs:
           if [[ -f game_assets/_state/processed_sources.json ]]; then
             git add "game_assets/_state/processed_sources.json" 2>>"$publish_log" || record_publish_failure "git add für processed_sources.json ist fehlgeschlagen."
           fi
+          if [[ "${PROMOTE_TO_RUNTIME:-false}" == "true" ]]; then
+            git add -A "game_assets/runtime/scenes/$SCENE_ID/" 2>>"$publish_log" || record_publish_failure "git add für Runtime-Szene $SCENE_ID ist fehlgeschlagen."
+            git add game_assets/runtime/manifest.json pubspec.yaml 2>>"$publish_log" || record_publish_failure "git add für runtime/manifest.json oder pubspec.yaml ist fehlgeschlagen."
+          fi
           if git diff --cached --quiet; then
             printf 'success: no changes to publish\n' > "$publish_status_file"
             echo "Keine Änderungen zum Veröffentlichen vorhanden."
             exit 0
           fi
-          if ! git commit -m "Sync and process $SCENE_ID assets [skip ci]" >"$publish_log" 2>&1; then
+          commit_msg="Sync and process $SCENE_ID assets [skip ci]"
+          if [[ "${PROMOTE_TO_RUNTIME:-false}" == "true" && "$SCENE_ID" == "S01_growshop" ]]; then
+            commit_msg="Sync and process S01_growshop assets [ci:screenshots=s01_growshop]"
+          fi
+          if ! git commit -m "$commit_msg" >"$publish_log" 2>&1; then
             record_publish_failure "Git-Commit für $SCENE_ID ist fehlgeschlagen."
           fi
           # Processing tools may update tracked workspace metadata outside the scene

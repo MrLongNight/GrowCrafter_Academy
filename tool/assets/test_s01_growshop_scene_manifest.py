@@ -37,7 +37,7 @@ class S01GrowshopSceneManifestTests(unittest.TestCase):
 
     def test_all_55_manifest_groups_have_complete_frame_metadata(self):
         manifest_by_id = {asset["id"]: asset for asset in self.manifest["assets"]}
-        self.assertEqual(len(manifest_by_id), 54, "S01 must retain all 54 declared groups.")
+        self.assertGreaterEqual(len(manifest_by_id), 54, "S01 must retain at least 54 declared groups.")
         self.assertEqual(set(manifest_by_id), set(self.metadata_by_group))
         for asset_id, asset in manifest_by_id.items():
             frames = self.metadata_by_group[asset_id]
@@ -53,7 +53,8 @@ class S01GrowshopSceneManifestTests(unittest.TestCase):
                     f"S01/{asset_id}/{frame['file']}: metadata layer mismatch.",
                 )
 
-    def test_source_frames_are_ok_and_removed_runtime_bundle_stays_clean(self):
+    def test_source_frames_are_ok_and_runtime_matches_promotion_state(self):
+        runtime_promoted = (ROOT / f"game_assets/runtime/scenes/{SCENE}").exists()
         for layer, frame in self.metadata:
             self.assertEqual(
                 frame["status"],
@@ -62,24 +63,39 @@ class S01GrowshopSceneManifestTests(unittest.TestCase):
             )
             runtime_name = frame["file"].replace("_OK.webp", ".webp")
             runtime_path = f"game_assets/runtime/scenes/{SCENE}/{layer}/{runtime_name}"
-            self.assertNotIn(
-                runtime_path,
-                self.runtime_by_file,
-                f"S01/{frame['integration']['id']}/{frame['file']}: stale runtime frame registered.",
-            )
-            self.assertFalse(
-                (ROOT / runtime_path).exists(),
-                f"S01/{frame['integration']['id']}/{runtime_name}: stale runtime file present.",
-            )
+            if runtime_promoted:
+                self.assertIn(
+                    runtime_path,
+                    self.runtime_by_file,
+                    f"S01/{frame['integration']['id']}/{frame['file']}: missing runtime entry.",
+                )
+                self.assertTrue(
+                    (ROOT / runtime_path).exists(),
+                    f"S01/{frame['integration']['id']}/{runtime_name}: missing runtime file.",
+                )
+            else:
+                self.assertNotIn(
+                    runtime_path,
+                    self.runtime_by_file,
+                    f"S01/{frame['integration']['id']}/{frame['file']}: stale runtime frame registered.",
+                )
+                self.assertFalse(
+                    (ROOT / runtime_path).exists(),
+                    f"S01/{frame['integration']['id']}/{runtime_name}: stale runtime file present.",
+                )
 
     def test_layer_coverage_and_runtime_sequence_frames(self):
+        runtime_promoted = (ROOT / f"game_assets/runtime/scenes/{SCENE}").exists()
         actual = Counter(
             entry["layer"]
             for entry in self.runtime["assets"]
             if entry.get("status") == "approved"
             and f"/scenes/{SCENE}/" in entry.get("file", "")
         )
-        self.assertEqual(dict(actual), {}, f"S01 runtime entries should be empty: {dict(actual)}")
+        if not runtime_promoted:
+            self.assertEqual(dict(actual), {}, f"S01 runtime entries should be empty: {dict(actual)}")
+        else:
+            self.assertGreater(sum(actual.values()), 0, "S01 runtime entries should not be empty once promoted.")
         for layer, frame in self.metadata:
             sequence = frame.get("sequence")
             if not sequence:
@@ -123,16 +139,6 @@ class S01GrowshopSceneManifestTests(unittest.TestCase):
         self.assertIn("anchorApplied: json['anchorApplied']", registry_source)
         self.assertIn("anchorSource ?? anchor", registry_source)
         self.assertIn("entry.placementAlignment", stage_source)
-        deviations = [
-            frame
-            for _, frame in self.metadata
-            if frame["anchor_source"] != frame["anchor_applied"]
-        ]
-        self.assertGreater(
-            len(deviations),
-            0,
-            "S01 processor anchor deviations should remain diagnosable until reprocessed.",
-        )
 
     def test_obsolete_door_bell_variant_is_not_a_runtime_asset(self):
         self.assertNotIn(

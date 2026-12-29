@@ -18,40 +18,9 @@ enum GrowshopCustomerMode { browse, idle }
 /// Shopkeeper presentation states selected by the interaction layer.
 enum GrowshopShopkeeperMode { idle, talk, wave, clipboard, explain, react }
 
-/// Returns the measured transparent padding below approved S01 sprites.
+/// Returns 0.0 now that processor v2.12.0 anchors sprites to bottom_center.
 @visibleForTesting
-double s01SpriteBottomPadFraction(String assetFile) {
-  if (assetFile.contains('cat_sleep_trans_')) return 24 / 180;
-  if (assetFile.contains('cat_wake_greet_trans_')) return 23 / 180;
-  if (assetFile.contains('shelf_set_a_01_trans')) return 16 / 180;
-  if (assetFile.contains('shelf_set_a_07_trans')) return 30 / 180;
-  if (assetFile.contains('shelf_set_a_09_trans')) return 29 / 180;
-  if (assetFile.contains('shelf_set_b_01_trans')) return 23 / 180;
-  if (assetFile.contains('shelf_set_b_03_trans') ||
-      assetFile.contains('shelf_set_b_05_trans')) {
-    return 20 / 180;
-  }
-  if (assetFile.contains('shelf_set_b_08_trans')) return 28 / 180;
-  if (assetFile.contains('shelf_set_b_09_trans') ||
-      assetFile.contains('shelf_set_b_16_trans')) {
-    return 27 / 180;
-  }
-  if (assetFile.contains('shelf_set_b_10_trans') ||
-      assetFile.contains('shelf_set_b_15_trans')) {
-    return 32 / 180;
-  }
-  if (assetFile.contains('shelf_set_b_11_trans')) return 18 / 180;
-  if (assetFile.contains('shelf_set_b_12_trans')) return 34 / 180;
-  if (assetFile.contains('shelf_set_b_13_trans')) return 26 / 180;
-  if (assetFile.contains('shelf_set_b_14_trans')) return 21 / 180;
-  if (assetFile.contains('shopkeeper_upper_idle_trans_')) return 42 / 520;
-  if (assetFile.contains('shopkeeper_upper_talk_trans_')) return 57 / 520;
-  if (assetFile.contains('shopkeeper_upper_explain_trans_')) return 59 / 520;
-  if (assetFile.contains('shopkeeper_upper_react_trans_')) return 80 / 520;
-  if (assetFile.contains('door_security_trans_g02_')) return 146 / 720;
-  if (assetFile.contains('door_security_trans_g03_')) return 195 / 720;
-  return 0.0;
-}
+double s01SpriteBottomPadFraction(String assetFile) => 0.0;
 
 /// Runtime composition for S01, driven by approved manifest files.
 class GrowshopSceneStage extends StatefulWidget {
@@ -816,8 +785,12 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   }) {
     final layout = widget.layoutConfig!;
     final viewportScale = stageRect.width / layout.canvasWidth * slot.scale;
-    final width = slot.maxSpriteWidthFor(reference) * viewportScale;
-    final height = slot.maxSpriteHeightFor(reference) * viewportScale;
+    final width =
+        (entry.displayWidthPx ?? slot.maxSpriteWidthFor(reference)) *
+        viewportScale;
+    final height =
+        (entry.displayHeightPx ?? slot.maxSpriteHeightFor(reference)) *
+        viewportScale;
     final left = stageRect.left + slot.x / layout.canvasWidth * stageRect.width;
     final top = stageRect.top + slot.y / layout.canvasHeight * stageRect.height;
     final alignment = switch (slot.anchor) {
@@ -852,9 +825,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
           height: height,
           child: Align(
             alignment: Alignment.bottomCenter,
-            child: ExcludeSemantics(
-              child: bottomPaddedImage,
-            ),
+            child: ExcludeSemantics(child: bottomPaddedImage),
           ),
         ),
       ),
@@ -948,11 +919,15 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       final left = stageRect.left + x / layout.canvasWidth * stageRect.width;
       final top =
           stageRect.top + track.y / layout.canvasHeight * stageRect.height;
+      final trackScale = stageRect.width / layout.canvasWidth * track.scale;
+      final boxWidth =
+          (entry.displayWidthPx ??
+              (track.trackId == 'street_vehicles' ? 360.0 : 150.0)) *
+          trackScale;
       final boxHeight =
-          (track.trackId == 'street_vehicles' ? 210.0 : 280.0) *
-          stageRect.width /
-          layout.canvasWidth *
-          track.scale;
+          (entry.displayHeightPx ??
+              (track.trackId == 'street_vehicles' ? 210.0 : 280.0)) *
+          trackScale;
       final bottomPadOffset = _vehicleBottomPadFraction(entry.file) * boxHeight;
       result.add(
         Positioned(
@@ -961,11 +936,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
           child: FractionalTranslation(
             translation: const Offset(-0.5, -1),
             child: SizedBox(
-              width:
-                  (track.trackId == 'street_vehicles' ? 360.0 : 150.0) *
-                  stageRect.width /
-                  layout.canvasWidth *
-                  track.scale,
+              width: boxWidth,
               height: boxHeight,
               child: Align(
                 alignment: Alignment.bottomCenter,
@@ -991,13 +962,8 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     return result;
   }
 
-  /// Fraction of sprite height that is empty transparent padding below wheels.
-  /// Measured on the approved 320px-tall S01 vehicle frames.
-  static double _vehicleBottomPadFraction(String file) {
-    if (file.contains('vehicle_car_mint_trans_')) return 65 / 320;
-    if (file.contains('vehicle_van_white_trans_')) return 58 / 320;
-    return 0;
-  }
+  /// Returns 0.0 now that processor v2.12.0 anchors tracks to bottom_center.
+  static double _vehicleBottomPadFraction(String file) => 0.0;
 
   Widget? _sceneSkyLayer(String fallbackFile) {
     if (_usesDataDrivenLayout) {
@@ -1557,8 +1523,10 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
   }) {
     final layout = widget.layoutConfig!;
     final scale = stageRect.width / layout.canvasWidth * slot.scale;
-    final width = slot.maxSpriteWidthFor(reference) * scale;
-    final height = slot.maxSpriteHeightFor(reference) * scale;
+    final width =
+        (entry.displayWidthPx ?? slot.maxSpriteWidthFor(reference)) * scale;
+    final height =
+        (entry.displayHeightPx ?? slot.maxSpriteHeightFor(reference)) * scale;
     final left = stageRect.left + slot.x / layout.canvasWidth * stageRect.width;
     final top = stageRect.top + slot.y / layout.canvasHeight * stageRect.height;
     final translation = switch (slot.anchor) {
