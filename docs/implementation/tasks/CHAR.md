@@ -15,9 +15,10 @@
 - **Best-Practice-Entscheidung (29.12.2026, im Auftrag des Nutzers):** (1) **`nvdiffrast`/`nvdiffrec`-freier PyTorch/SciPy-Pfad** (keine NVIDIA-NC-Lizenz, schnellerer Cold-Start auf Kaggle); (2) **`ZhengPeng7/BiRefNet` (`MIT`)** statt `RMBG-2.0` (`CC BY-NC 4.0`); (3) **Meta `DINOv3`** (`gated`, keine NC-Klausel; `HF_TOKEN` ist in GitHub Secrets bereits vorhanden); (4) Testbild `game_assets/source/characters/test/apose.png` aus dem Spieler-Bogen (`1798561438182.jpg`, 1500×2000) erzeugt.
 
 ## `CHAR-15B` · `P0` · `IN_PROGRESS` — Kaggle-Verbindung testen
-1. Workflow `.github/workflows/char-kaggle.yml` + `tools/character_factory/kaggle/gpu_check.py`, nur manuell (`workflow_dispatch`), Secret `KAGGLE_API_TOKEN` (vorhanden).
-2. Privates Test-Notebook mit GPU (`machine_shape: "NvidiaTeslaT4"`, Quote 0/30 h) und Internet (`enable_internet: true`) starten, `nvidia-smi` ausführen, Status abfragen (mit Timeout), Ergebnisdatei als Artifact zurückholen.
-- **Abnahme:** grüner Lauf, Artifact `char-15b-kaggle-gpu-check` zeigt GPU-Namen und VRAM. Fehlt ein Kaggle-Benutzername oder eine Berechtigung, exakt Name, Ort und Zweck nennen.
+1. Workflow `.github/workflows/char-kaggle.yml` + `tools/character_factory/kaggle/gpu_check.py`, nur manuell (`workflow_dispatch`), Secret `KAGGLE_API_TOKEN` (vorhanden, Benutzer `vinylkulturtv` automatisch erkannt, Quote `0.00h / 30.00h`).
+2. **CPU-Regel:** Alle CPU-Aufgaben (Freistellen/Crop, Blender-Cleanup, Decimation, Vergleichsblatt, Rigging) laufen auf dem **GitHub Runner**; Kaggle-GPU läuft ausschließlich für die 3D-Inferenz.
+3. Erstlauf `52595231051` hat Version 1 von `vinylkulturtv/gca-char-15b-gpu-check` privat gepusht (`0.00h` GPU verbraucht, 10 Min. `QUEUED`); `mode=collect_only` holt das Ergebnis ohne doppelten Push ab.
+- **Abnahme:** grüner Lauf, Artifact `char-15b-kaggle-gpu-check` zeigt GPU-Namen und VRAM.
 
 ## `CHAR-15C` · `P0` · `OPEN` *(wartet auf grünes `CHAR-15B`)* — Ein Bild zu einem 3D-Modell
 1. Eingabe: `game_assets/source/characters/test/apose.png`

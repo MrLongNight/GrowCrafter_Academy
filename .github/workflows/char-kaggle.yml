@@ -10,6 +10,7 @@ on:
         default: "smoke_test"
         options:
           - "smoke_test"
+          - "collect_only"
       kaggle_username:
         description: "Optional Kaggle username override (auto-detected if empty)"
         required: false
@@ -24,7 +25,7 @@ on:
         description: "Max wait time for Kaggle kernel run (seconds)"
         required: false
         type: string
-        default: "600"
+        default: "1200"
 
 permissions:
   contents: read
@@ -36,11 +37,12 @@ concurrency:
 jobs:
   kaggle-gpu-smoke:
     name: CHAR-15B · Kaggle GPU T4x2 smoke test
-    if: ${{ inputs.mode == 'smoke_test' }}
+    if: ${{ inputs.mode == 'smoke_test' || inputs.mode == 'collect_only' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      INPUT_MODE: ${{ inputs.mode }}
       INPUT_KAGGLE_USERNAME: ${{ inputs.kaggle_username }}
       INPUT_KERNEL_SLUG: ${{ inputs.kernel_slug }}
       INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
@@ -179,13 +181,14 @@ jobs:
               f.write(f"kernel_id={kernel_id}\n")
           PY
 
-      - name: Push private GPU T4x2 kernel and poll until complete
+      - name: Push private GPU T4x2 kernel (skipped in collect_only mode)
+        if: ${{ inputs.mode == 'smoke_test' }}
         shell: bash
         run: |
           set -euo pipefail
           KERNEL_ID="${{ steps.kaggle_meta.outputs.kernel_id }}"
           SLUG="${{ steps.kaggle_meta.outputs.slug }}"
-          TIMEOUT_SEC="${INPUT_TIMEOUT_SECONDS:-600}"
+          TIMEOUT_SEC="${INPUT_TIMEOUT_SECONDS:-1200}"
 
           mkdir -p /tmp/gca-kaggle-kernel
           cp tools/character_factory/kaggle/gpu_check.py /tmp/gca-kaggle-kernel/gpu_check.py
@@ -224,12 +227,21 @@ jobs:
           }
           echo "${push_out}" | tee kaggle-out/push.log
 
-          elapsed=0
-          poll_interval=15
+      - name: Poll Kaggle kernel status until complete
+        shell: bash
+        run: |
+          set -euo pipefail
+          KERNEL_ID="${{ steps.kaggle_meta.outputs.kernel_id }}"
+          TIMEOUT_SEC="${INPUT_TIMEOUT_SECONDS:-1200}"
+          START_TS="$(date +%s)"
+          poll_interval=20
           final_status=""
-          while [ "${elapsed}" -lt "${TIMEOUT_SEC}" ]; do
+
+          while true; do
+            NOW_TS="$(date +%s)"
+            ELAPSED="$((NOW_TS - START_TS))"
             status_out="$(kaggle kernels status "${KERNEL_ID}" 2>&1 || true)"
-            echo "[${elapsed}s] ${status_out}" | tee -a kaggle-out/status.log
+            echo "[${ELAPSED}s] ${status_out}" | tee -a kaggle-out/status.log
             lower="$(echo "${status_out}" | tr '[:upper:]' '[:lower:]')"
             if echo "${lower}" | grep -q 'complete'; then
               final_status="complete"
@@ -239,8 +251,10 @@ jobs:
               final_status="failed"
               break
             fi
+            if [ "${ELAPSED}" -ge "${TIMEOUT_SEC}" ]; then
+              break
+            fi
             sleep "${poll_interval}"
-            elapsed=$((elapsed + poll_interval))
           done
 
           echo "Final status: ${final_status:-timeout}"
