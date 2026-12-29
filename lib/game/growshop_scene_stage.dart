@@ -628,6 +628,17 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     );
   }
 
+  Rect _seedshopSensorBounds() {
+    final layout = widget.layoutConfig;
+    final sensor = layout?.slotById('door_frame_person_sensor');
+    final centerX = layout == null || sensor == null
+        ? 0.875
+        : sensor.x / layout.canvasWidth;
+    // The sensor is mounted above the threshold; the trigger projects its
+    // position onto the walkable floor immediately in front of the door.
+    return Rect.fromLTWH(centerX - 0.07, 0.78, 0.14, 0.20);
+  }
+
   Widget _hotspot({
     required Rect stageRect,
     required Rect normalized,
@@ -944,6 +955,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
           (entry.displayHeightPx ??
               (track.trackId == 'street_vehicles' ? 210.0 : 280.0)) *
           trackScale;
+      final visibleBox = _resolveVisibleSpriteBox(entry, boxWidth, boxHeight);
       result.add(
         Positioned(
           left: left,
@@ -951,14 +963,16 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
           child: FractionalTranslation(
             translation: const Offset(-0.5, -1),
             child: SizedBox(
-              width: boxWidth,
-              height: boxHeight,
+              width: visibleBox.width,
+              height: visibleBox.height,
               child: Align(
                 alignment: Alignment.bottomCenter,
                 child: ExcludeSemantics(
                   child: Image.asset(
                     entry.file,
                     key: Key('s01-l0-track-' + track.trackId),
+                    width: visibleBox.width,
+                    height: visibleBox.height,
                     fit: BoxFit.contain,
                     alignment: Alignment.bottomCenter,
                     gaplessPlayback: true,
@@ -1166,7 +1180,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
                   if (widget.onTapSeedshop != null)
                     _hotspot(
                       stageRect: rect,
-                      normalized: const Rect.fromLTWH(0.82, 0.39, 0.11, 0.41),
+                      normalized: _seedshopSensorBounds(),
                       key: const Key('s01-hotspot-seedshop'),
                       label: widget.seedshopLabel,
                       onTap: widget.onTapSeedshop!,
@@ -1469,6 +1483,12 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
     );
   }
 
+  bool _isBehindPlayer(SceneLayoutSlot slot, SceneLayoutConfig layout) {
+    final playerY = widget.playerY;
+    if (playerY == null) return false;
+    return slot.y / layout.canvasHeight < playerY;
+  }
+
   List<Widget> _layoutForegroundWidgets(Rect rect, bool reducedMotion) {
     final layout = widget.layoutConfig!;
     const specs = <(String, String)>[
@@ -1479,7 +1499,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
     final result = <Widget>[];
     for (final (slotId, clipId) in specs) {
       final slot = layout.slotById(slotId);
-      if (slot == null) continue;
+      if (slot == null || _isBehindPlayer(slot, layout)) continue;
       final frames = layout.resolveClipReference(
         'clip:' + clipId,
         widget.registry,
@@ -1488,9 +1508,14 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       final fps = layout.clips[clipId]?.fps ?? 0;
       final isDoor = clipId == 'glass_door';
       final shouldAnimate = isDoor ? widget.doorOpen : true;
-      final frameIndex = !shouldAnimate || reducedMotion || fps <= 0
+      final elapsedFrame = reducedMotion || fps <= 0
           ? 0
-          : (_elapsedMs * fps ~/ 1000) % frames.length;
+          : _elapsedMs * fps ~/ 1000;
+      final frameIndex = !shouldAnimate
+          ? 0
+          : isDoor
+          ? elapsedFrame.clamp(0, frames.length - 1).toInt()
+          : elapsedFrame % frames.length;
       final key = switch (clipId) {
         'glass_door' => const Key('s01-l3-door'),
         'security_cam' => const Key('s01-l3-security-camera'),
@@ -1628,9 +1653,17 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       _sceneId,
       'door_security_trans_g01_f',
     );
-    final door = widget.doorOpen
-        ? _frame('door_security_trans_g01_f', reducedMotion: reducedMotion)
-        : (doorFrames.isEmpty ? null : doorFrames.first);
+    final doorFps = doorFrames.isEmpty
+        ? 6
+        : doorFrames.first.fps?.round() ?? 6;
+    final doorFrameIndex = !widget.doorOpen || reducedMotion || doorFps <= 0
+        ? 0
+        : (_elapsedMs * doorFps ~/ 1000)
+              .clamp(0, doorFrames.length - 1)
+              .toInt();
+    final door = doorFrames.isEmpty ? null : doorFrames[doorFrameIndex];
+    final doorBehindPlayer =
+        widget.playerY != null && 0.80 < widget.playerY!;
     final camera = _frame(
       'door_security_trans_g02_f',
       reducedMotion: reducedMotion,
@@ -1685,14 +1718,15 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
             if (_usesDataDrivenLayout)
               ..._layoutForegroundWidgets(rect, reducedMotion)
             else ...[
-              if (_place(
-                    door,
-                    const Rect.fromLTWH(0.82, 0.39, 0.11, 0.41),
-                    rect,
-                    key: const Key('s01-l3-door'),
-                  )
-                  case final Widget doorLayer)
-                doorLayer,
+              if (!doorBehindPlayer)
+                if (_place(
+                      door,
+                      const Rect.fromLTWH(0.82, 0.39, 0.11, 0.41),
+                      rect,
+                      key: const Key('s01-l3-door'),
+                    )
+                    case final Widget doorLayer)
+                  doorLayer,
               if (_place(
                     camera,
                     const Rect.fromLTWH(0.905, 0.32, 0.06, 0.08),
