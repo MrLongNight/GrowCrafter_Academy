@@ -206,28 +206,31 @@ def _validate_scene_layout(layout: dict[str, Any], scene: str, manifest: dict[st
         pool = slot.get("pool", [])
         if not isinstance(pool, list):
             raise ValueError(f"Slot {slot_id}: pool must be an array.")
-        for reference in pool:
-            validate_reference(reference, f"slot {slot_id}")
+        slot["pool"] = [
+            normalize_reference(reference, f"slot {slot_id}") for reference in pool
+        ]
         state_chain = slot.get("state_chain", [])
         if not isinstance(state_chain, list):
             raise ValueError(f"Slot {slot_id}: state_chain must be an array.")
-        for reference in state_chain:
-            validate_reference(reference, f"slot {slot_id} state_chain")
+        slot["state_chain"] = [
+            normalize_reference(reference, f"slot {slot_id} state_chain")
+            for reference in state_chain
+        ]
         coupling = slot.get("fx_coupling", {})
         if not isinstance(coupling, dict):
             raise ValueError(f"Slot {slot_id}: fx_coupling must be an object.")
         normalized_coupling = {}
         for reference, preset_ids in coupling.items():
-            normalized_reference = normalize_reference(reference, f"Slot {slot_id} fx_coupling")
+            normalized_reference = normalize_reference(reference, f"slot {slot_id} fx_coupling")
             if normalized_reference not in slot["pool"]:
                 raise ValueError(f"Slot {slot_id}: fx_coupling reference {reference!r} is not in its pool.")
-            normalized_coupling[normalized_reference] = preset_ids
-        slot["fx_coupling"] = normalized_coupling
             if not isinstance(preset_ids, list):
                 raise ValueError(f"Slot {slot_id}: FX coupling for {reference} must be an array.")
             for preset_id in preset_ids:
                 if preset_id not in fx_section.get("presets", {}):
                     raise ValueError(f"Slot {slot_id}: unknown FX preset {preset_id!r}.")
+            normalized_coupling[normalized_reference] = preset_ids
+        slot["fx_coupling"] = normalized_coupling
 
     atlas_columns = layout.get("atlas_columns")
     if atlas_columns is not None and not isinstance(atlas_columns, dict):
