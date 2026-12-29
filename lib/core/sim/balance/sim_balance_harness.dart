@@ -115,13 +115,13 @@ abstract final class SimBalanceHarness {
       'Generated deterministically by tool/sim_balance.dart.',
       '',
       strategyHeader,
-      '|---|---:|---:|---:|---:|---:|---:|',
+      '|---|---:|---:|---:|---:|---:|---:|---:|',
       ...rows,
       '',
       'The coefficients remain provisional until this report is reviewed and',
       'confirmed in docs/architecture/DECISIONS.md.',
       '',
-    ].join('\\n');
+    ].join('\n');
   }
 }
 

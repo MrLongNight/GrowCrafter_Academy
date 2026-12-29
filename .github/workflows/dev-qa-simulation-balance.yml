@@ -1,6 +1,14 @@
 name: "DEV · Simulation Balance QA"
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'lib/core/sim/balance/**'
+      - 'test/core/sim/balance/**'
+      - 'tool/sim_balance.dart'
+      - '.github/workflows/dev-qa-simulation-balance.yml'
   workflow_dispatch:
 
 permissions:
