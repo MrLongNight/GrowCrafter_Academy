@@ -24,6 +24,7 @@ KNOWN_SCREENS = (
     "s05_stadtstrasse_01",
     "s06_stadtstrasse_02",
     "s08_stadtpark",
+    "s10_entsorgung",
     "academy",
     "character_designer",
     "settings",
@@ -115,6 +116,7 @@ def _validate_csv(
     *,
     allow_all: bool,
     field_name: str,
+    warn_unknown: bool = False,
 ) -> str:
     tokens = [item.strip().lower() for item in raw.split(",") if item.strip()]
     if not tokens:
@@ -127,11 +129,16 @@ def _validate_csv(
         allowed_set.add("all")
     invalid = [token for token in tokens if token not in allowed_set]
     if invalid:
-        valid = ", ".join(("all", *allowed) if allow_all else allowed)
-        raise ValueError(
-            f"Unknown {field_name}: {', '.join(invalid)}. "
-            f"Allowed values: {valid}"
-        )
+        if not warn_unknown:
+            valid = ", ".join(("all", *allowed) if allow_all else allowed)
+            raise ValueError(
+                f"Unknown {field_name}: {', '.join(invalid)}. "
+                f"Allowed values: {valid}"
+            )
+        print(f"::warning::Unknown {field_name}: {', '.join(invalid)}; ignored.", file=sys.stderr)
+        tokens = [token for token in tokens if token in allowed_set]
+        if not tokens:
+            return ""
     if "all" in tokens:
         return "all"
     # Preserve order while deduplicating.
@@ -146,7 +153,11 @@ def parse_commit_tags(commit_message: str) -> dict[str, str]:
         key = match.group(1).strip().lower()
         value = match.group(2).strip()
         if value:
-            tags[key] = value
+            if key in {"screenshots", "goldens", "android"} and key in tags:
+                values = [part.strip() for part in (tags[key] + "," + value).split(",") if part.strip()]
+                tags[key] = ",".join(dict.fromkeys(values))
+            else:
+                tags[key] = value
     return tags
 
 
@@ -266,7 +277,9 @@ def evaluate_scope(
             KNOWN_SCREENS,
             allow_all=True,
             field_name="[ci:goldens=...]",
+            warn_unknown=True,
         )
+        special_screenshots = bool(special_screens)
         special_screenshot_mode = "golden_update"
         raw_viewport = tags.get("viewport", raw_viewport)
     elif "screenshots" in tags:
@@ -276,7 +289,9 @@ def evaluate_scope(
             KNOWN_SCREENS,
             allow_all=True,
             field_name="[ci:screenshots=...]",
+            warn_unknown=True,
         )
+        special_screenshots = bool(special_screens)
         special_screenshot_mode = "capture"
         raw_viewport = tags.get("viewport", raw_viewport)
 
@@ -311,7 +326,9 @@ def evaluate_scope(
             KNOWN_SCENARIOS,
             allow_all=True,
             field_name="[ci:android=...]",
+            warn_unknown=True,
         )
+        special_android = bool(special_scenarios)
         raw_backend = tags.get("backend", raw_backend)
 
     special_android_backend = raw_backend.strip().lower() or "auto"

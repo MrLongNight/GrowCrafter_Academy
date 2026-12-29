@@ -163,7 +163,11 @@ jobs:
             export CHANGED_FILES
           fi
 
-          COMMIT_MESSAGE="$(git log -1 --pretty=%B)"
+          if [[ "$EVENT_NAME" == "push" && -n "$base" && ! "$base" =~ ^0+$ ]]; then
+            COMMIT_MESSAGE="$(git log --format=%B "$base"..HEAD)"
+          else
+            COMMIT_MESSAGE="$(git log -1 --pretty=%B)"
+          fi
           export COMMIT_MESSAGE
           python3 tool/ci/parse_scope.py
 

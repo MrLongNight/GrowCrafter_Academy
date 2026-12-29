@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import unittest
+from contextlib import redirect_stderr
+from io import StringIO
 
 from parse_scope import evaluate_scope, parse_commit_tags
 
@@ -60,6 +62,31 @@ class ParseScopeTest(unittest.TestCase):
         self.assertEqual(decision.special_scenarios, "03_s02_seedshop")
         self.assertEqual(decision.special_android_backend, "ftl_virtual")
 
+    def test_commit_tags_merge_across_push_commit_messages(self) -> None:
+        tags = parse_commit_tags("[DEV-07] [ci:screenshots=city_map]\n[GAME-03] [ci:screenshots=s10_entsorgung] [ci:android=05_s04_grow_room]")
+        self.assertEqual(tags["screenshots"], "city_map,s10_entsorgung")
+        self.assertEqual(tags["android"], "05_s04_grow_room")
+
+    def test_s10_entsorgung_is_a_known_capture_target(self) -> None:
+        decision = evaluate_scope(event_name="push", changed_files=["test_screenshots/capture_screens_test.dart"], commit_message="[DEV-07] [ci:screenshots=s10_entsorgung]")
+        self.assertTrue(decision.special_screenshots)
+        self.assertEqual(decision.special_screens, "s10_entsorgung")
+
+    def test_unknown_screen_ids_warn_and_are_ignored(self) -> None:
+        stderr = StringIO()
+        with redirect_stderr(stderr):
+            decision = evaluate_scope(event_name="push", changed_files=["lib/ui/game/city_map_screen.dart"], commit_message="[DEV-07] [ci:screenshots=city_map,unknown_screen]")
+        self.assertTrue(decision.special_screenshots)
+        self.assertEqual(decision.special_screens, "city_map")
+        self.assertIn("::warning::Unknown", stderr.getvalue())
+
+    def test_unknown_only_screen_ids_warn_without_capture(self) -> None:
+        stderr = StringIO()
+        with redirect_stderr(stderr):
+            decision = evaluate_scope(event_name="push", changed_files=["lib/ui/game/city_map_screen.dart"], commit_message="[DEV-07] [ci:screenshots=unknown_screen]")
+        self.assertFalse(decision.special_screenshots)
+        self.assertEqual(decision.special_screens, "")
+
     def test_goldens_commit_tag_sets_golden_update_mode(self) -> None:
         decision = evaluate_scope(
             event_name="push",
@@ -100,14 +127,6 @@ class ParseScopeTest(unittest.TestCase):
         )
         self.assertTrue(decision.special_screenshots)
         self.assertEqual(decision.special_screens, "s04_grow_room_open")
-
-    def test_rejects_unknown_screen_id(self) -> None:
-        with self.assertRaises(ValueError):
-            evaluate_scope(
-                event_name="push",
-                changed_files=["lib/ui/game/city_map_screen.dart"],
-                commit_message="[UI] test [ci:screenshots=nonexistent_screen]",
-            )
 
     def test_schedule_event_runs_only_nightly_android_smoke(self) -> None:
         decision = evaluate_scope(
