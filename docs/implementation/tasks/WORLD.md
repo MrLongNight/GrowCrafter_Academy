@@ -27,7 +27,7 @@
 - HUD/Tagebuchhöhe + `[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` + `[ci:android=05_s04_grow_room]` prüfen.
 
 ## `WORLD-03` · `P1` · `OPEN` — `S10` Entsorgung anbinden
-- Layout, Freigabe-Flag und Entsorgungs-Flow (`GAME-09`); nach `DEV-07` mit `[ci:screenshots=s10_entsorgung]`.
+- Layout, Freigabe-Flag und Entsorgungs-Flow (`GAME-09`); mit `[ci:screenshots=s10_entsorgung]`.
 
 ## `CHAR-13` · `P1` · `OPEN` — Texturierten Charakter `c01_textured_v1.glb` einbinden (Animationen, Mimik, Hand-Socket)
 - Asset bereit (`game_assets/runtime/characters/C01_textured/c01_textured_v1.glb`, 22 Bones, 21 CC0-UAL-Clips inkl. `Walk_Loop`, `Dance_Loop`, `PickUp_Table`, `Fixing_Kneeling`, `Interact`, `Jump_*`, `Roll`; Pipeline: `tools/character_factory/rig_image_to_3d_glb.py`).
