@@ -136,5 +136,77 @@ class SceneActionTests(unittest.TestCase):
             resolve_scene(self.root, self.scene, self.docs)
 
 
+    def test_loads_and_validates_scene_layout_json(self):
+        layout = {
+            "scene_id": self.scene,
+            "canvas": {"width": 1920, "height": 1080},
+            "full_layers": {"base": ["street"]},
+            "clips": {},
+            "moving_tracks": [],
+            "slots": [{
+                "slot_id": "poster",
+                "pool": ["cell:street:r0_c0"],
+            }],
+        }
+        manifest = {
+            "scene_id": self.scene,
+            "assets": [{
+                "id": "street",
+                "repo_target_path": f"game_assets/scenes/{self.scene}/l1_base/street__full__raw_NEW.png",
+                "columns": 1,
+                "rows": 1,
+            }],
+        }
+        self.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        (self.docs / f"{self.scene}_layout.json").write_text(json.dumps(layout), encoding="utf-8")
+
+        result = resolve_scene(self.root, self.scene, self.docs)
+
+        self.assertEqual(result["layout"]["scene_id"], self.scene)
+        self.assertEqual(result["layout"]["slot_count"], 1)
+        self.assertEqual(result["layout"]["reference_validation"], "passed")
+
+    def test_rejects_scene_layout_with_unknown_asset_reference(self):
+        layout = {
+            "scene_id": self.scene,
+            "canvas": {"width": 1920, "height": 1080},
+            "full_layers": {"base": ["missing_asset"]},
+            "clips": {},
+            "moving_tracks": [],
+            "slots": [],
+        }
+        (self.docs / f"{self.scene}_layout.json").write_text(json.dumps(layout), encoding="utf-8")
+
+        with self.assertRaisesRegex(ValueError, "unknown manifest asset"):
+            resolve_scene(self.root, self.scene, self.docs)
+
+    def test_rejects_scene_layout_cell_outside_manifest_grid(self):
+        layout = {
+            "scene_id": self.scene,
+            "canvas": {"width": 1920, "height": 1080},
+            "full_layers": {"base": ["street"]},
+            "clips": {},
+            "moving_tracks": [],
+            "slots": [{
+                "slot_id": "poster",
+                "pool": ["cell:street:r1_c0"],
+            }],
+        }
+        manifest = {
+            "scene_id": self.scene,
+            "assets": [{
+                "id": "street",
+                "repo_target_path": f"game_assets/scenes/{self.scene}/l1_base/street__full__raw_NEW.png",
+                "columns": 1,
+                "rows": 1,
+            }],
+        }
+        self.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        (self.docs / f"{self.scene}_layout.json").write_text(json.dumps(layout), encoding="utf-8")
+
+        with self.assertRaisesRegex(ValueError, "exceeds asset grid"):
+            resolve_scene(self.root, self.scene, self.docs)
+
+
 if __name__ == "__main__":
     unittest.main()
