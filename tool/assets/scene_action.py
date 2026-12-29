@@ -157,6 +157,11 @@ def _validate_scene_layout(layout: dict[str, Any], scene: str, manifest: dict[st
             raise ValueError(f"{source}: unsupported layout reference {reference!r}.")
         asset_id, row_text, col_text = match.groups()
         asset = require_asset(asset_id, source)
+        if str(asset.get("mode") or "").casefold() == "trans":
+            raise ValueError(
+                f"{source}: {reference!r} targets a mode: trans asset; "
+                "convert the reference to asset:<asset-id>."
+            )
         row, col = int(row_text), int(col_text)
         rows, columns = asset.get("rows", 1), asset.get("columns", 1)
         if row >= rows or col >= columns:
