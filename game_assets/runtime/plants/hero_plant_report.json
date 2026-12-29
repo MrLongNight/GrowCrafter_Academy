@@ -2,7 +2,7 @@
   "glb_path": "game_assets/runtime/plants/hero_cannabis_v1.glb",
   "glb_bytes": 1999700,
   "glb_mb": 1.907,
-  "mask_path": "game_assets/runtime/plants/plant_symptom_mask.png",
+  "mask_path": "game_assets/runtime/plants/plant_symptom_mask.webp",
   "mask_bytes": 23430,
   "vertices": 12060,
   "triangles": 17706,

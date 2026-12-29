@@ -11,11 +11,6 @@
 ## `CHAR` — Ausgelagert nach [`CHAR.md`](CHAR.md)
 - `CHAR-08`, `CHAR-09`, `CHAR-12`, `CHAR-13`, `CHAR-14` wurden durch **`CHAR-15A`–`15E`** in [`docs/implementation/tasks/CHAR.md`](CHAR.md) ersetzt (aktuell `CHAR-15A` `BLOCKED` auf Lizenz-Entscheidungen in [`CHAR-15-bestand.md`](../char/CHAR-15-bestand.md)).
 
-## `ASSETS-05` · `P0` · `OPEN` — Hero-Timelapse-Pflanzen-GLB (`hero_cannabis_v1.glb`) per Blender-Action bauen
-- Spec: `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` (Abschnitt 2). Bestehenden `char-07-compare-plant-sources.yml` behalten und neuen Blender-4.2-Build-Workflow + `tools/plant_factory/build_hero_plant.py` ergänzen.
-- Kombiniert `sativa_plant_mods.blend` (`stem.001`, ~200–240× 40-Tri-`leaf`, 6 separate 3D-Buds, Comic-harmonisierter 1024px-Atlas) + aufrechte Blattstellung/Wind-Prinzip aus `hemp_bs.blend` (CC0) + prozedurales `stage_seedling` & `cutting_base` — **ohne Topf** (`Z = 0` am Stammfuß), mit **16-Bone-Rig**, **3 Morph Targets** (`droop`, `taco_curl`, `bud_swell`), **3 Clips** (`grow_cycle` 0→1 inkl. `KHR_node_visibility` für Samen vs. Steckling, `circadian_breath`, `wind_sway`), Vertex-Color (`R=height`, `G=wind`, `B=zone`) und `plant_symptom_mask.png` (512 px).
-- Output sauber unter `game_assets/runtime/plants/` (`hero_cannabis_v1.glb` ≤ 1,8 MB, `plant_symptom_mask.png`, `LICENSE.txt`) + Manifest/`pubspec.yaml` eintragen. Abnahme: Python-/Action-Build grün.
-
 ## `WORLD-06` · `P0` · `OPEN` — 3D-Timelapse-Pflanzen per `flutter_scene` (`^0.25.1`) direkt in die 2D-Shop-Töpfe im Growzelt einbinden
 - Nach `ASSETS-05` + `GAME-12` (Spec: `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` Abschnitt 4): `flutter_scene` auf `^0.25.1` (Flutter-Minimum 3.47.6) inkl. `.fmat` Custom-Material (`assets/shaders/plant_comic.fmat` für Comic-Look, Sorten-Tint, Reife-/Herbst-Fade & stufenlose Symptome) und optionalem `.fsceneb`-Build-Hook einbinden.
 - In `lib/game/tent_interior_stage.dart` & `lib/ui/game/grow_room_screen.dart` die bestehenden 2D-Zelt- & 2D-Shop-Topf-Assets (automatisch `dry`/`normal`/`wet` über `PlantVisualParams.potMoistureState`) beibehalten und die 3D-Pflanzen (1–3 Slots) per `SceneView` + Kontakt-Schatten darüber legen; `AnimationPlayer`-Blending für `grow_cycle` + `circadian_breath` + `wind_sway` + Morphs an `PlantVisualParams` anbinden, inkl. Headless-Test-Fallback für `flutter test`.

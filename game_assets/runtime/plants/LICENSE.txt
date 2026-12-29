@@ -3,7 +3,7 @@ GrowCrafter Academy — 3D Hero Plant Asset Provenance & License Notes
 
 Generated files:
 - hero_cannabis_v1.glb (built via tools/plant_factory/build_hero_plant.py)
-- plant_symptom_mask.png (auto-generated UV/edge mask for runtime shader symptoms)
+- plant_symptom_mask.webp (auto-generated UV/edge mask for runtime shader symptoms)
 
 Sources:
 1. sativa_plant_mods.blend (Google Drive ID: 1Rxvz6Gyy0cv1sQPjFz8S2qp1XZX_I0DT)
