@@ -8,6 +8,7 @@
 - **Explizit freigegebene Lese-Quelle:** `docs/architecture/SIM_PARAMS_REFERENCE.md` (Teil 2.1–2.7 aus `00_Master_Curriculum_SimParams.pdf`) gegen `lib/core/config/*` und `lib/core/automation/smart_monitor_evaluator.dart` prüfen; konkrete Abweichungen (z. B. Magnus-`SVP`, `VPD_Luft` vs. `VPD_Blatt`, Taupunkt, Phasen-Optima) dokumentieren und fehlende Formeln/Konstanten inkl. Unit-Tests ergänzen. *(Keine `.md`-CI-Blocker eintragen — direkt Code+Test committen, CI läuft automatisch.)*
 
 ## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
+- BLOCKED: Die vier Aktionen liegen in getrennten UI-/Service-Flows (Academy-Abschluss, Growshop-Kauf, Seedshop-Saat und Grow-Room-Pflege); ihre bestätigten Erfolgs-/Persistenzpunkte sind in den geprüften Screens allein noch nicht durchgängig bis zur zentralen Session-Event-Pipeline nachgewiesen, daher wäre eine Emission an UI-Tap-Callbacks nicht zuverlässig.
 - Fehlende 4 `GameEvent`-Typen (`Kurs-Abschluss`, `Equipment-Kauf`, `Samen-Saat`, `Pflegeaktion`) in `lib/core/events/game_event.dart` ergänzen, an den echten Auslösepunkten emittieren und mit den 5 Schritten in `lib/app/my_app.dart` + Unit-Test verbinden (`[ci:screenshots=city_map,s04_grow_room]`).
 
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
