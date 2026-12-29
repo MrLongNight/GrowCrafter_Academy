@@ -1718,9 +1718,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
       _sceneId,
       'door_security_trans_g01_f',
     );
-    final doorFps = doorFrames.isEmpty
-        ? 6
-        : doorFrames.first.fps?.round() ?? 6;
+    final doorFps = doorFrames.isEmpty ? 6 : doorFrames.first.fps?.round() ?? 6;
     final doorFrameIndex =
         doorFrames.isEmpty ||
             !widget.doorOpen ||
@@ -1731,8 +1729,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
               .clamp(0, doorFrames.length - 1)
               .toInt();
     final door = doorFrames.isEmpty ? null : doorFrames[doorFrameIndex];
-    final doorBehindPlayer =
-        widget.playerY != null && 0.80 < widget.playerY!;
+    final doorBehindPlayer = widget.playerY != null && 0.80 < widget.playerY!;
     final camera = _frame(
       'door_security_trans_g02_f',
       reducedMotion: reducedMotion,

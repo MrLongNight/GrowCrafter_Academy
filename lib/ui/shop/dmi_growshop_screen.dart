@@ -998,10 +998,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       if (widget.onOpenSeedshop != null)
         WalkerHotspot(
           id: 'growshop-seedshop-door',
-          // Keep the walk target on the floor directly in front of the
-          // door sensor; arriving here opens the door once, without polling.
-          bounds: const Rect.fromLTWH(0.805, 0.78, 0.14, 0.20),
-          destination: const Offset(0.875, 0.88),
+          bounds: const Rect.fromLTWH(0.76, 0.18, 0.20, 0.68),
+          destination: const Offset(0.84, 0.88),
           label: seedshopLabel,
           interaction: const GameplayInteraction(
             actionId: 'world.open_seedshop',
