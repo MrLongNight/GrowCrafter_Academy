@@ -115,6 +115,13 @@ def _runtime_metadata(record: dict[str, Any] | None) -> dict[str, Any]:
         values["displayWidthPx"] = record.get("display_width_px")
     if record.get("display_height_px") is not None:
         values["displayHeightPx"] = record.get("display_height_px")
+    if record.get("visible_width_px") is not None and record.get("visible_height_px") is not None:
+        if record.get("w") is not None:
+            values["canvasWidth"] = record.get("w")
+        if record.get("h") is not None:
+            values["canvasHeight"] = record.get("h")
+        values["visibleWidth"] = record.get("visible_width_px")
+        values["visibleHeight"] = record.get("visible_height_px")
     # Keep explicit null values: null means "known to be unspecified", not "field absent".
     return values
 

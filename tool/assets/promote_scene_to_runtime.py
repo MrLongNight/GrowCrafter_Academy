@@ -13,11 +13,30 @@ import re
 from pathlib import Path
 from typing import Any
 
+from PIL import Image
+
 import sync_ok_to_runtime
 
 QA_FILE = re.compile(r"^(?P<stem>.+)_QA\.webp$", re.I)
 LAYERS = ("l0_behind", "l1_base", "l2_dynamic", "l3_occlusion", "l4_fx_light")
 INTERIOR_ZOOM_LAYERS = {"l2_dynamic", "l3_occlusion"}
+
+
+def _measure_visible_bounds(path: Path) -> tuple[int, int, int, int] | None:
+    """Return (canvas_w, canvas_h, visible_w, visible_h) for an image file."""
+    try:
+        with Image.open(path) as img:
+            rgba = img.convert("RGBA")
+            cw, ch = rgba.size
+            alpha = rgba.getchannel("A")
+            # Mask out near-zero alpha fringe (<= 16) for tight visible bounds.
+            mask = alpha.point(lambda a: 255 if a > 16 else 0)
+            bbox = mask.getbbox()
+            if bbox is None:
+                return cw, ch, cw, ch
+            return cw, ch, bbox[2] - bbox[0], bbox[3] - bbox[1]
+    except OSError:
+        return None
 
 
 def _sha(path: Path) -> str:
@@ -110,6 +129,15 @@ def _promote_layer_dir(
             continue
         if filename:
             seen_files.add(filename)
+            file_path = layer_dir / filename
+            if file_path.is_file():
+                bounds = _measure_visible_bounds(file_path)
+                if bounds is not None:
+                    cw, ch, vw, vh = bounds
+                    item["w"] = cw
+                    item["h"] = ch
+                    item["visible_width_px"] = vw
+                    item["visible_height_px"] = vh
         integration = item.get("integration")
         if isinstance(integration, dict):
             asset_id = integration.get("id")

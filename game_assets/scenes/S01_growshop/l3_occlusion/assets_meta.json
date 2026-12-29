@@ -3692,7 +3692,9 @@
         "anchor_source": "top_left",
         "blend_mode": "normal",
         "background": "transparent"
-      }
+      },
+      "visible_width_px": 1536,
+      "visible_height_px": 864
     }
   ]
 }

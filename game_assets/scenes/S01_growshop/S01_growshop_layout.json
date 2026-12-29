@@ -375,13 +375,13 @@
       "layer": "l0_behind",
       "start_x": 920,
       "end_x": 1900,
-      "y": 738,
+      "y": 748,
       "speed_px_per_sec": 195,
-      "scale": 0.78,
+      "scale": 0.68,
       "anchor": "bottom_center",
       "spawn_interval_sec": {
-        "min": 9,
-        "max": 20
+        "min": 9.0,
+        "max": 20.0
       },
       "max_active": 1,
       "pool": [
@@ -389,22 +389,20 @@
         "clip:vehicle_van_white_drive",
         "clip:vehicle_cargobike_ride",
         "clip:vehicle_scooter_ride"
-      ],
-      "sprite_width_px": 360,
-      "sprite_height_px": 210
+      ]
     },
     {
       "track_id": "sidewalk_pedestrians",
       "layer": "l0_behind",
       "start_x": 950,
       "end_x": 1870,
-      "y": 756,
+      "y": 760,
       "speed_px_per_sec": 68,
-      "scale": 0.74,
+      "scale": 0.72,
       "anchor": "bottom_center",
       "spawn_interval_sec": {
-        "min": 7,
-        "max": 16
+        "min": 7.0,
+        "max": 16.0
       },
       "max_active": 1,
       "pool": [
@@ -412,20 +410,18 @@
         "clip:pedestrian_dogwalker_walk",
         "clip:pedestrian_skater_ride",
         "clip:pedestrian_wagon3pots_walk"
-      ],
-      "sprite_width_px": 150,
-      "sprite_height_px": 280
+      ]
     }
   ],
   "slots": [
     {
       "slot_id": "wall_chalkboard",
       "layer": "l2_dynamic",
-      "x": 596,
-      "y": 415,
-      "scale": 1,
+      "x": 617,
+      "y": 408,
+      "scale": 1.0,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "random_one",
       "interaction_id": "inspect_daily_tip",
       "pool": [
@@ -438,11 +434,11 @@
     {
       "slot_id": "wall_poster",
       "layer": "l2_dynamic",
-      "x": 858,
-      "y": 417,
-      "scale": 1,
+      "x": 857,
+      "y": 416,
+      "scale": 1.0,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "random_one",
       "interaction_id": "inspect_poster",
       "pool": [
@@ -483,7 +479,7 @@
       "y": 652,
       "scale": 0.92,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "random_one",
       "interaction_id": "open_shop_nutrients_substrates",
       "pool": [
@@ -560,7 +556,7 @@
       "y": 652,
       "scale": 0.92,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "random_one",
       "interaction_id": "open_shop_lighting_climate",
       "pool": [
@@ -616,9 +612,9 @@
       "layer": "l2_dynamic",
       "x": 185,
       "y": 935,
-      "scale": 1,
+      "scale": 1.0,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "state_driven",
       "interaction_id": "toggle_demo_tent_and_shop_tents",
       "pool": [
@@ -674,7 +670,7 @@
       "y": 882,
       "scale": 0.88,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "state_driven",
       "interaction_id": "inspect_umbrella_stand",
       "pool": [
@@ -688,7 +684,7 @@
       "y": 732,
       "scale": 0.95,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "state_driven",
       "interaction_id": "talk_to_shopkeeper",
       "pool": [
@@ -705,7 +701,7 @@
       "y": 918,
       "scale": 0.96,
       "anchor": "bottom_center",
-      "spawn_chance": 0,
+      "spawn_chance": 0.0,
       "pick_mode": "state_driven",
       "interaction_id": "talk_to_shopkeeper",
       "pool": [
@@ -764,7 +760,7 @@
       "y": 724,
       "scale": 0.82,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "fixed",
       "interaction_id": "open_shop_catalog",
       "pool": [
@@ -864,7 +860,7 @@
       "y": 896,
       "scale": 0.85,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "state_driven",
       "interaction_id": "pet_shop_cat",
       "state_chain": [
@@ -881,11 +877,11 @@
     {
       "slot_id": "shop_glass_door",
       "layer": "l3_occlusion",
-      "x": 1662,
-      "y": 856,
-      "scale": 1,
+      "x": 1659,
+      "y": 859,
+      "scale": 1.0,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "state_driven",
       "interaction_id": "exit_growshop_to_street",
       "pool": [
@@ -901,7 +897,7 @@
       "y": 408,
       "scale": 0.72,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "state_driven",
       "interaction_id": "trigger_door_sensor",
       "pool": [
@@ -915,7 +911,7 @@
       "y": 248,
       "scale": 0.76,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "fixed",
       "interaction_id": "inspect_security_camera",
       "pool": [
@@ -929,7 +925,7 @@
       "y": 825,
       "scale": 0.45,
       "anchor": "bottom_center",
-      "spawn_chance": 1,
+      "spawn_chance": 1.0,
       "pick_mode": "fixed",
       "interaction_id": "open_order_terminal",
       "pool": [
@@ -941,13 +937,13 @@
       "layer": "l3_occlusion",
       "x": 0,
       "y": 0,
-      "scale": 1,
+      "scale": 1.0,
       "anchor": "top_left",
-      "spawn_chance": 0,
+      "spawn_chance": 0.0,
       "pick_mode": "state_driven",
       "interaction_id": "close_order_terminal",
       "pool": [
-        "asset:order_terminal_pov_frame_fulltrans.webp"
+        "cell:order_terminal_pov_frame:r0_c0"
       ]
     }
   ],

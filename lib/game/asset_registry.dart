@@ -23,6 +23,10 @@ final class AssetManifestEntry {
     this.frames,
     this.displayWidthPx,
     this.displayHeightPx,
+    this.canvasWidth,
+    this.canvasHeight,
+    this.visibleWidth,
+    this.visibleHeight,
   });
 
   /// Parses an entry from a decoded JSON object.
@@ -44,6 +48,10 @@ final class AssetManifestEntry {
         frames: (json['frames'] as num?)?.toInt(),
         displayWidthPx: (json['displayWidthPx'] as num?)?.toDouble(),
         displayHeightPx: (json['displayHeightPx'] as num?)?.toDouble(),
+        canvasWidth: (json['canvasWidth'] as num?)?.toDouble(),
+        canvasHeight: (json['canvasHeight'] as num?)?.toDouble(),
+        visibleWidth: (json['visibleWidth'] as num?)?.toDouble(),
+        visibleHeight: (json['visibleHeight'] as num?)?.toDouble(),
       );
 
   /// Stable manifest identifier.
@@ -105,6 +113,18 @@ final class AssetManifestEntry {
 
   /// Optional Schema-2.0 display height in 1920x1080 reference pixels.
   final double? displayHeightPx;
+
+  /// Full WebP canvas width in pixels.
+  final double? canvasWidth;
+
+  /// Full WebP canvas height in pixels.
+  final double? canvasHeight;
+
+  /// Tight visible non-transparent sprite width in pixels.
+  final double? visibleWidth;
+
+  /// Tight visible non-transparent sprite height in pixels.
+  final double? visibleHeight;
 
   /// Whether this entry is approved for runtime display.
   bool get isApproved => status == 'approved' && file.isNotEmpty;

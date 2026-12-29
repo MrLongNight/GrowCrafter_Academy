@@ -821,8 +821,8 @@ final class SceneLayoutSlot {
         return 95;
       case 's':
         return switch (slotId) {
-          'wall_chalkboard' => 300,
-          'wall_poster' => 125,
+          'wall_chalkboard' => 330,
+          'wall_poster' => 115,
           'cat_spot_window_floor' => 160,
           _ => 145,
         };
@@ -832,9 +832,9 @@ final class SceneLayoutSlot {
         return slotId == 'shopkeeper_behind_counter' ? 210 : 220;
       case 'xl':
         return switch (slotId) {
-          'corner_left_demo_tent' => 340,
-          'shop_glass_door' => 303,
-          'wall_security_camera' => 130,
+          'corner_left_demo_tent' => 410,
+          'shop_glass_door' => 242,
+          'wall_security_camera' => 85,
           'door_frame_person_sensor' => 60,
           _ => 340,
         };
@@ -852,8 +852,8 @@ final class SceneLayoutSlot {
         return 95;
       case 's':
         return switch (slotId) {
-          'wall_chalkboard' => 150,
-          'wall_poster' => 165,
+          'wall_chalkboard' => 152,
+          'wall_poster' => 162,
           'cat_spot_window_floor' => 110,
           _ => 90,
         };
@@ -863,9 +863,9 @@ final class SceneLayoutSlot {
         return slotId == 'shopkeeper_behind_counter' ? 270 : 470;
       case 'xl':
         return switch (slotId) {
-          'corner_left_demo_tent' => 560,
-          'shop_glass_door' => 480,
-          'wall_security_camera' => 100,
+          'corner_left_demo_tent' => 580,
+          'shop_glass_door' => 460,
+          'wall_security_camera' => 65,
           'door_frame_person_sensor' => 60,
           _ => 560,
         };
