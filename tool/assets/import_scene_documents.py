@@ -521,7 +521,7 @@ def import_scene_documents(
                 layout_data, layout_adjustments = _merge_s01_layout_with_runtime_baseline(
                     layout_data, data, root / "scenes" / scene / f"{scene}_layout.json"
                 )
-                layout_bytes = (json.dumps(layout_data, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+                layout_bytes = (json.dumps(layout_data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
             inferred_layouts = _infer_explicit_sequence_layouts(data, guide)
             for asset_id, layout in inferred_layouts:
