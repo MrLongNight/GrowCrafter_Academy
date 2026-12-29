@@ -195,8 +195,16 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
         ? placement.slot
         : inspector.effectiveSlot(placement.slot);
     final scale = stageRect.width / layout.canvasWidth * slot.scale;
-    final width = slot.maxSpriteWidthFor(placement.reference) * scale;
-    final height = slot.maxSpriteHeightFor(placement.reference) * scale;
+    final targetW =
+        (entry.displayWidthPx ?? slot.maxSpriteWidthFor(placement.reference)) *
+        scale;
+    final targetH =
+        (entry.displayHeightPx ??
+            slot.maxSpriteHeightFor(placement.reference)) *
+        scale;
+    final resolved = resolveVisibleSpriteBox(entry, targetW, targetH);
+    final width = resolved.width;
+    final height = resolved.height;
     final left = stageRect.left + slot.x / layout.canvasWidth * stageRect.width;
     final top = stageRect.top + slot.y / layout.canvasHeight * stageRect.height;
     // The asset's manifest anchor is its actual pivot. Use the same

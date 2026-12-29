@@ -4,12 +4,13 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`) — maßgeblich ist nur `DEV · Build Pipeline`.
 
 ## `ASSETS-08` · `P0` · `OPEN` — Generische Szenen-Pipeline & Renderer für S01–S10 (kein manuelles Nachfummeln!)
-- **SOFORT CODE SCHREIBEN (keine weiteren CI-Protokolle in `WORLD.md`!):** `51b3b384` ist längst überholt. Arbeite diese konkreten Code-Schritte nacheinander ab (je 1 Einzeldatei-Commit ist OK):
-  1. `lib/game/growshop_scene_stage.dart`: generische Z-Sortierung (`slot.y` vs. `playerY`, damit die Tür hinter dem Charakter liegt) + Proximity-Trigger für `shop_glass_door`/`door_frame_person_sensor` (öffnet nur im Sensorbereich, kein Dauer-Loop) + `_resolveVisibleSpriteBox` auch für Moving Tracks. *(Widget-Key bleibt fest `s01-l2-wall_order_terminal`.)*
-  2. `game_assets/scenes/S01_growshop/S01_growshop_layout.json` & `lib/game/scene_layout_config.dart`: S01-Überlappungen aus Nutzer-Screenshot beheben (`wall_order_terminal` raus aus `corner_left_demo_tent`, `wall_chalkboard`-Inhalt exakt im Holzrahmen zentrieren).
-  3. `lib/game/seedshop_scene_stage.dart`: denselben gemeinsamen `_resolveVisibleSpriteBox`-Helfer für S02 einbinden.
-  4. `tool/assets/import_scene_documents.py` + `scene_action.py`: Drive-Schema-2.0-Manifest übernehmen, `cell:`→`asset:` bei `mode: trans` abfangen, Warnung bei überlappenden `l2_dynamic`-Slots.
+- **Schritte 1–3 erledigt** (`1f733766`–`f6b568a2` + S01-Layout `wall_chalkboard`/`wall_order_terminal` + `resolveVisibleSpriteBox` in S02).
+- **Noch offen (Schritt 4):** `tool/assets/import_scene_documents.py` + `scene_action.py` — Drive-Schema-2.0-Manifest übernehmen, `cell:`→`asset:` bei `mode: trans` abfangen, Warnung bei überlappenden `l2_dynamic`-Slots.
 - Abnahme nach Code-Push: `[ci:screenshots=s01_growshop,s02_seedshop]` grün.
+
+## `CHAR-13` · `P0` · `OPEN` — Alten 3D-Charakter durch `c01_trellis2_v1.glb` ersetzen
+- **Nutzer-Priorität:** `c01_trellis2_v1.glb` (2,48 MB, **TRELLIS.2-Turbo MIT**, EU-sauber, 22 Bones, 21 CC0-UAL-Clips; Pfad: `game_assets/runtime/characters/C01_textured/c01_trellis2_v1.glb`) soll das alte hässliche `modular_humanoid_v1.glb` in `lib/game/character/glb_character_model.dart` / Runtime-Renderer **komplett ersetzen**.
+- `c01_textured_v1.glb` (Hunyuan3D — **EU-Lizenzsperre**) bleibt nur intern als Prototyp, bis der Nutzer ein Entfernen freigibt. Inkl. **2D-Mimik-Overlay** am `DEF-head`-Bone und **`hand_socket`-Anker** an `DEF-hand.R`/`.L`.
 
 ## `ASSETS-05` · `P0` · `OPEN` — Hero-Timelapse-Pflanzen-GLB (`hero_cannabis_v1.glb`) per Blender-Action bauen
 - Spec: `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` (Abschnitt 2). Bestehenden `char-07-compare-plant-sources.yml` behalten und neuen Blender-4.2-Build-Workflow + `tools/plant_factory/build_hero_plant.py` ergänzen.
@@ -32,10 +33,6 @@
 
 ## `WORLD-03` · `P1` · `OPEN` — `S10` Entsorgung anbinden
 - Layout, Freigabe-Flag und Entsorgungs-Flow (`GAME-09`); mit `[ci:screenshots=s10_entsorgung]`.
-
-## `CHAR-13` · `P1` · `OPEN` — Texturierte Charakter-GLBs einbinden (`c01_textured_v1.glb` & `c01_trellis2_v1.glb`)
-- Beide vorläufig übernommen unter `game_assets/runtime/characters/C01_textured/` (je 22 Bones, 21 CC0-UAL-Clips; Pipeline: `tools/character_factory/rig_image_to_3d_glb.py`): `c01_textured_v1.glb` (1,73 MB, Hunyuan3D — **EU-Lizenzsperre**, nur intern/Prototyp) und `c01_trellis2_v1.glb` (2,48 MB, **TRELLIS.2-Turbo MIT**, 16k Tris, 1,90 m).
-- Einbindung nach `DEV-05` per `flutter_scene` (oder `baseColorTexture`-Support in `GlbCharacterModel`), inkl. **2D-Mimik-Overlay** am `DEF-head`-Bone und **`hand_socket`-Anker** an `DEF-hand.R`/`.L` für Props (Gießkanne, Schere, Handy).
 
 ## `CHAR-10` · `P1` · `OPEN` — Touch-Steuerung & persistenter Kleiderschrank
 - Lücken bei Laufwegen und Outfit-Persistenz schließen (`[ci:screenshots=s03_wohnzimmer]`).

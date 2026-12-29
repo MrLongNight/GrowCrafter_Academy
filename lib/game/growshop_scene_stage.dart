@@ -18,7 +18,8 @@ enum GrowshopCustomerMode { browse, idle }
 /// Shopkeeper presentation states selected by the interaction layer.
 enum GrowshopShopkeeperMode { idle, talk, wave, clipboard, explain, react }
 
-Size _resolveVisibleSpriteBox(
+/// Scales a sprite box so its measured visible alpha bounds fit inside [targetWidth] x [targetHeight].
+Size resolveVisibleSpriteBox(
   AssetManifestEntry entry,
   double targetWidth,
   double targetHeight,
@@ -867,7 +868,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     final targetH =
         (entry.displayHeightPx ?? slot.maxSpriteHeightFor(reference)) *
         viewportScale;
-    final resolved = _resolveVisibleSpriteBox(entry, targetW, targetH);
+    final resolved = resolveVisibleSpriteBox(entry, targetW, targetH);
     final width = resolved.width;
     final height = resolved.height;
     final left = stageRect.left + slot.x / layout.canvasWidth * stageRect.width;
@@ -1012,7 +1013,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
           (entry.displayHeightPx ??
               (track.trackId == 'street_vehicles' ? 210.0 : 280.0)) *
           trackScale;
-      final visibleBox = _resolveVisibleSpriteBox(entry, boxWidth, boxHeight);
+      final visibleBox = resolveVisibleSpriteBox(entry, boxWidth, boxHeight);
       result.add(
         Positioned(
           left: left,
@@ -1507,7 +1508,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
         (entry.displayWidthPx ?? slot.maxSpriteWidthFor(reference)) * scale;
     final targetH =
         (entry.displayHeightPx ?? slot.maxSpriteHeightFor(reference)) * scale;
-    final resolved = _resolveVisibleSpriteBox(entry, targetW, targetH);
+    final resolved = resolveVisibleSpriteBox(entry, targetW, targetH);
     final width = resolved.width;
     final height = resolved.height;
     final left = stageRect.left + slot.x / layout.canvasWidth * stageRect.width;
@@ -1720,10 +1721,7 @@ class _GrowshopSceneForegroundState extends State<GrowshopSceneForeground> {
     );
     final doorFps = doorFrames.isEmpty ? 6 : doorFrames.first.fps?.round() ?? 6;
     final doorFrameIndex =
-        doorFrames.isEmpty ||
-            !widget.doorOpen ||
-            reducedMotion ||
-            doorFps <= 0
+        doorFrames.isEmpty || !widget.doorOpen || reducedMotion || doorFps <= 0
         ? 0
         : (_elapsedMs * doorFps ~/ 1000)
               .clamp(0, doorFrames.length - 1)

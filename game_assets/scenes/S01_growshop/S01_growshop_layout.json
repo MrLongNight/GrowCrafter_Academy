@@ -417,7 +417,7 @@
     {
       "slot_id": "wall_chalkboard",
       "layer": "l2_dynamic",
-      "x": 617,
+      "x": 572,
       "y": 408,
       "scale": 1.0,
       "anchor": "bottom_center",
@@ -921,9 +921,9 @@
     {
       "slot_id": "wall_order_terminal",
       "layer": "l2_dynamic",
-      "x": 195,
-      "y": 825,
-      "scale": 0.45,
+      "x": 445,
+      "y": 695,
+      "scale": 0.52,
       "anchor": "bottom_center",
       "spawn_chance": 1.0,
       "pick_mode": "fixed",
