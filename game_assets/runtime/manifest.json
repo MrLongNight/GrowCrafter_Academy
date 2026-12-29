@@ -36083,8 +36083,8 @@
       "supersedesOk": null
     },
     {
-      "id": "scenes_s06_stadtstrasse_02_l2_dynamic_street_signal_states_01_trans",
-      "file": "game_assets/runtime/scenes/S06_stadtstrasse_02/l2_dynamic/street_signal_states_01_trans.webp",
+      "id": "scenes_s06_stadtstrasse_02_l2_dynamic_traffic_light_states_01_trans",
+      "file": "game_assets/runtime/scenes/S06_stadtstrasse_02/l2_dynamic/traffic_light_states_01_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -36116,8 +36116,8 @@
       "supersedesOk": null
     },
     {
-      "id": "scenes_s06_stadtstrasse_02_l2_dynamic_street_signal_states_02_trans",
-      "file": "game_assets/runtime/scenes/S06_stadtstrasse_02/l2_dynamic/street_signal_states_02_trans.webp",
+      "id": "scenes_s06_stadtstrasse_02_l2_dynamic_traffic_light_states_02_trans",
+      "file": "game_assets/runtime/scenes/S06_stadtstrasse_02/l2_dynamic/traffic_light_states_02_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -36149,8 +36149,8 @@
       "supersedesOk": null
     },
     {
-      "id": "scenes_s06_stadtstrasse_02_l2_dynamic_street_signal_states_03_trans",
-      "file": "game_assets/runtime/scenes/S06_stadtstrasse_02/l2_dynamic/street_signal_states_03_trans.webp",
+      "id": "scenes_s06_stadtstrasse_02_l2_dynamic_traffic_light_states_03_trans",
+      "file": "game_assets/runtime/scenes/S06_stadtstrasse_02/l2_dynamic/traffic_light_states_03_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -36182,8 +36182,8 @@
       "supersedesOk": null
     },
     {
-      "id": "scenes_s06_stadtstrasse_02_l2_dynamic_street_signal_states_04_trans",
-      "file": "game_assets/runtime/scenes/S06_stadtstrasse_02/l2_dynamic/street_signal_states_04_trans.webp",
+      "id": "scenes_s06_stadtstrasse_02_l2_dynamic_traffic_light_states_04_trans",
+      "file": "game_assets/runtime/scenes/S06_stadtstrasse_02/l2_dynamic/traffic_light_states_04_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -36215,8 +36215,8 @@
       "supersedesOk": null
     },
     {
-      "id": "scenes_s06_stadtstrasse_02_l2_dynamic_street_signal_states_05_trans",
-      "file": "game_assets/runtime/scenes/S06_stadtstrasse_02/l2_dynamic/street_signal_states_05_trans.webp",
+      "id": "scenes_s06_stadtstrasse_02_l2_dynamic_traffic_light_states_05_trans",
+      "file": "game_assets/runtime/scenes/S06_stadtstrasse_02/l2_dynamic/traffic_light_states_05_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
@@ -36248,8 +36248,8 @@
       "supersedesOk": null
     },
     {
-      "id": "scenes_s06_stadtstrasse_02_l2_dynamic_street_signal_states_06_trans",
-      "file": "game_assets/runtime/scenes/S06_stadtstrasse_02/l2_dynamic/street_signal_states_06_trans.webp",
+      "id": "scenes_s06_stadtstrasse_02_l2_dynamic_traffic_light_states_06_trans",
+      "file": "game_assets/runtime/scenes/S06_stadtstrasse_02/l2_dynamic/traffic_light_states_06_trans.webp",
       "status": "approved",
       "managedBy": "game_assets_sync",
       "source": "game_assets",
