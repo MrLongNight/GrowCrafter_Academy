@@ -30,46 +30,29 @@ final class AssetManifestEntry {
   });
 
   /// Parses an entry from a decoded JSON object.
-  factory AssetManifestEntry.fromJson(Map<String, Object?> json) {
-    final file = (json['file'] as String?) ?? '';
-    final zoom = _cameraZoom(file);
-    final displayWidth = (json['displayWidthPx'] as num?)?.toDouble();
-    final displayHeight = (json['displayHeightPx'] as num?)?.toDouble();
-    return AssetManifestEntry(
-      id: (json['id'] as String?) ?? '',
-      file: file,
-      status: (json['status'] as String?) ?? 'unknown',
-      role: (json['role'] as String?) ?? 'unknown',
-      sha256: (json['sha256'] as String?) ?? '',
-      layer: json['layer'] as String?,
-      blendMode: json['blendMode'] as String?,
-      anchor: json['anchor'] as String?,
-      anchorSource: json['anchorSource'] as String?,
-      anchorApplied: json['anchorApplied'] as String?,
-      background: json['background'] as String?,
-      fps: (json['fps'] as num?)?.toDouble(),
-      playback: json['playback'] as String?,
-      frames: (json['frames'] as num?)?.toInt(),
-      displayWidthPx: displayWidth == null ? null : displayWidth * zoom,
-      displayHeightPx: displayHeight == null ? null : displayHeight * zoom,
-      canvasWidth: (json['canvasWidth'] as num?)?.toDouble(),
-      canvasHeight: (json['canvasHeight'] as num?)?.toDouble(),
-      visibleWidth: (json['visibleWidth'] as num?)?.toDouble(),
-      visibleHeight: (json['visibleHeight'] as num?)?.toDouble(),
-    );
-  }
-
-  /// S01 interior camera zoom: the cleanplate shows a 3 m wall on 705 px,
-  /// while manifest sizes use the global 120 px per metre.
-  static const double s01InteriorZoom = 705 / 3 / 120;
-
-  /// Only interior sprites are zoomed; street sprites and full layers are not.
-  static double _cameraZoom(String file) {
-    final isInterior =
-        file.contains('/S01_growshop/l2_dynamic/') ||
-        file.contains('/S01_growshop/l3_occlusion/');
-    return isInterior ? s01InteriorZoom : 1;
-  }
+  factory AssetManifestEntry.fromJson(Map<String, Object?> json) =>
+      AssetManifestEntry(
+        id: (json['id'] as String?) ?? '',
+        file: (json['file'] as String?) ?? '',
+        status: (json['status'] as String?) ?? 'unknown',
+        role: (json['role'] as String?) ?? 'unknown',
+        sha256: (json['sha256'] as String?) ?? '',
+        layer: json['layer'] as String?,
+        blendMode: json['blendMode'] as String?,
+        anchor: json['anchor'] as String?,
+        anchorSource: json['anchorSource'] as String?,
+        anchorApplied: json['anchorApplied'] as String?,
+        background: json['background'] as String?,
+        fps: (json['fps'] as num?)?.toDouble(),
+        playback: json['playback'] as String?,
+        frames: (json['frames'] as num?)?.toInt(),
+        displayWidthPx: (json['displayWidthPx'] as num?)?.toDouble(),
+        displayHeightPx: (json['displayHeightPx'] as num?)?.toDouble(),
+        canvasWidth: (json['canvasWidth'] as num?)?.toDouble(),
+        canvasHeight: (json['canvasHeight'] as num?)?.toDouble(),
+        visibleWidth: (json['visibleWidth'] as num?)?.toDouble(),
+        visibleHeight: (json['visibleHeight'] as num?)?.toDouble(),
+      );
 
   /// Stable manifest identifier.
   final String id;
