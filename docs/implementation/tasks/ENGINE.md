@@ -3,10 +3,9 @@
 > Vereint `DEV` + `GAME`. **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**`.
 
 ## `DEV-05` · `P0` · `OPEN` — `flutter_scene` im Hauptspiel für Android & CI scharfstellen
-- BLOCKED: Android-Manifest enthält noch kein `io.flutter.embedding.android.EnableFlutterGPU=true`; das texturierte GLB ist nicht in `pubspec.yaml` registriert, und der zugehörige Headless-Test-Fallback konnte in den betroffenen Dateien nicht eindeutig lokalisiert werden; keine sichere vollständige Änderung ohne gezielte Codeprüfung.
-- `pubspec.yaml` (`flutter_scene: ^0.25.0` / `0.25.1`), `pubspec.lock`, `android/app/src/main/AndroidManifest.xml` (`io.flutter.embedding.android.EnableFlutterGPU=true`), Headless-Test-Fallback für `flutter test`.
-- `game_assets/runtime/characters/C01_textured/c01_textured_v1.glb` (texturiertes Skin/Animation-GLB) im Asset-Check/`pubspec.yaml` mit berücksichtigen (`CHAR-13`).
-- Abnahme: APK-Build grün + `[ci:android=05_s04_grow_room]`.
+- `android/app/src/main/AndroidManifest.xml` (`EnableFlutterGPU=true`) und `pubspec.yaml` (`c01_textured_v1.glb`) sind eingetragen.
+- Offen: Headless-Test-Fallback für `flutter test` anlegen, sobald `WORLD-06` `flutter_scene` in `lib/game/tent_interior_stage.dart` einbindet; `flutter_scene: ^0.25.0` ist bereits in `pubspec.yaml:33`.
+- Abnahme: APK-Build grün + `[ci:android=05_s04_grow_room]`. Danach weiter mit **`GAME-07`**.
 
 ## `GAME-07` · `P0` · `OPEN` — `skill_tree.json` als einzige Kursquelle
 - `D-061/D-062` abschließen + Save-Migration testen; Alt-Kataloge erst nach Nutzer-`JA` löschen.
