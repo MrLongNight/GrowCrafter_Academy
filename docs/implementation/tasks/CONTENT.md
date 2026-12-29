@@ -15,37 +15,7 @@
 
 - Öffentliche Kontrollsuche 29.12.2026 (21:58 CET) nach neuen CC0-Growzelt-/Ventilations-Raumtönen: Die Suche lieferte keine Treffer. Daher kein neuer Kandidat, keine Matrix-Zuordnung und keine Änderung an der P0-Bewertung; `s04.ambience.tent` bleibt **fehlt**. Suchlauf: https://www.google.com/search?q=site%3Afreesound.org+%22grow+tent%22+ventilation+ambience+CC0 .
 
-## `AUDIO-05` · `P1` · `OPEN` — Runtime-Integration (OGG)
-- Freigegebene Cues als OGG einbinden inkl. Lautstärke/Mute, Audio-Fokus, Pause/Resume & fehlende-Datei-Test.
-
-## `CONTENT-05` · `P1` · `OPEN` — Release-Gate Inhalte
-- Prüfskript für vollständige Units, erreichbare Quellen, Fragenpools und `approved`-Status.
-
-## `CONTENT-06` · `P1` · `OPEN` — `T1`-Einsteiger-Übersicht + 2 SVG-Infografiken (Single Source of Truth)
-- **Eine Basisdatei pro Kursbaustein** als Source of Truth für **eBook**, **Podcast „Weedify“** und **Video „WeedTube“** (gleiche Fakten/Regeln; XP fest aus `skill_tree.json`: **`+60 XP`** / **`+250 XP`**; `T1_E04` inkl. `seedshop_starter_bridge`).
-- Gemini-PDF-Export wird nicht weiter verfolgt: die 2 fehlenden Infografiken (1. Lernpfad `T1_E01–E06`, 2. 3-Stufen-/Freischalt-Ablauf) sauber als **SVG** mit exakten deutschen Labels in `docs/content_review/` anlegen (optional später HTML/SVG→PDF per Workflow).
-
-## `CONTENT-02` · `P0` · `BLOCKED` — T1 komplett (DE + EN + Fragenpools)
-- **GESTOPPT:** Vorzeitige `t1_e01_*`-Entwürfe aus `7ecff7d2` wurden gelöscht. `00_Master_Curriculum_SimParams.pdf` (1:1-Match, 157/157 Einheiten) und `T2–T5` (v1.1+) liegen vor; es fehlt noch das **Einzel-Dossier `01_` (T1)** vom Nutzer. Keine eigenen Kurstexte/Fragen schreiben!
-
-## `CONTENT-03` · `P1` · `BLOCKED` — T9 (Ernte, Trocknung, Curing)
-- Wartet auf das **Einzel-Dossier `09_` (T9)** vom Nutzer — keine Fragen vorab erstellen.
-
-## `CONTENT-04` · `P1` · `BLOCKED` — T8 (Genetik/Samen, ohne Klone in 1.0)
-- Wartet auf das **Einzel-Dossier `08_` (T8)** vom Nutzer (`seeds_genetics.md` bereits vorhanden).
-
-## `AUDIO-03` · `P2` · `BLOCKED` — TTS / Voice (`qwen3-tts`)
-- Geparkt für Stufe 3/5 (nicht gestrichen).
-
-- Quellenfund 29.12.2026: Freesound „Air vent (looped)“ von lfyaudio (24.03.2026), 2:09, WAV 48 kHz/16-bit/Stereo, ausdrücklich CC0 und laut Beschreibung nahtlos loopbar. Als gemeinsamer Ventilator-/Luftstrom-Rohkandidat für `s01.fan.loop`, `s02.fan.loop` und `s04.tent.fan.loop` eingetragen. Noch ungehört; Gerätecharakter, Perspektive, Pegel und Loop-Naht müssen geprüft werden. Keine QA-, Nutzer-Hör- oder Runtime-Freigabe. Quelle: https://freesound.org/people/lfyaudio/sounds/848969/ .
-
-- Quellenfund 29.12.2026: Freesound „Room Tone, Deep Ventilation“ von Kinoton (23.01.2020), 3:05.414, WAV 48 kHz/24-bit/Stereo, CC0. Als vorläufigen Rohkandidaten für `s02.ambience.cleanroom` eingetragen. Lüftungs-/Raumton passt grundsätzlich, bildet aber die akustische Hygiene-Schleuse/Vorraum-Perspektive nicht nachweislich ab; Download und Hör-/Mixprüfung offen. Keine QA-, Nutzer-Hör- oder Runtime-Freigabe. Quelle: https://freesound.org/people/Kinoton/sounds/503255/ .
-
-- Recherche 29.12.2026 für `s04.ambience.tent`: „room big fan“ (Yuval, Freesound über SoundSpool) ist zwar als CC0 ausgewiesen (WAV, 48 kHz/24-bit/Stereo, 1:25), enthält aber laut Beschreibung einen großen Raum mit lautem Ventilator und entfernter tickender Uhr; eine geschlossene Growzelt-Perspektive ist nicht belegt. Deshalb ausdrücklich **nicht** als Rohkandidat zugeordnet. Quelle: https://soundspool.com/sounds/room-big-fan . Der einzige weiterhin vollständig fehlende P0-Cue bleibt `s04.ambience.tent`; keine Hör-, QA- oder Runtime-Freigabe.
-
-- Recherche 29.12.2026 für `s04.ambience.tent`: „Greenhouse Ambience“ von BM007 beschreibt einen großen, weitgehend leeren Gewächshausraum mit Lüftung und Vögeln, ist aber unter Attribution-NonCommercial 3.0 veröffentlicht und damit kein geeigneter CC0-Rohkandidat für den kommerziell nutzbaren Bestand. Quelle: https://freesound.org/people/BM007/sounds/540966/ . „small cellar room-tone“ von Yuval ist CC0 (WAV, 48 kHz/24-bit/Stereo, 1:40) und beschreibt einen kleinen Kellerraum mit elektrischem Brummen und mechanischer Lüftung; die geschlossene Growzelt-Akustik ist jedoch nicht belegt. Daher ebenfalls nicht zugeordnet. Quelle: https://soundspool.com/sounds/small-cellar-room-tone . `s04.ambience.tent` bleibt **fehlt**; keine Hör-, QA-, Nutzer- oder Runtime-Freigabe.
-
-- Recherche 29.12.2026 für `s04.ambience.tent`: Freesound „Room tone air conditioning equipment 4“ von mbezzola (05.10.2022), 3:09.474, WAV 48 kHz/24-bit/Stereo, CC0. Die Beschreibung verortet die Aufnahme ausdrücklich in einem Kontroll-/Serverraum einer großen Rundfunkanlage. Trotz passender Lüftungsgeräusche belegt sie keine geschlossene Growzelt-Perspektive und wird daher **nicht** als Rohkandidat zugeordnet. Quelle: https://beta.freesound.org/people/mbezzola/sounds/652477/ . `s04.ambience.tent` bleibt **fehlt**; keine Hör-, QA-, Nutzer- oder Runtime-Freigabe.
+- Quellenfund 29.12.2026 für `s04.ambience.tent`: Freesound „Room tone air conditioning equipment 4“ von mbezzola (05.10.2022), 3:09.474, WAV 48 kHz/24-bit/Stereo, CC0. Die Beschreibung verortet die Aufnahme ausdrücklich in einem Kontroll-/Serverraum einer großen Rundfunkanlage. Trotz passender Lüftungsgeräusche belegt sie keine geschlossene Growzelt-Perspektive und wird daher **nicht** als Rohkandidat zugeordnet. Quelle: https://beta.freesound.org/people/mbezzola/sounds/652477/ . `s04.ambience.tent` bleibt **fehlt**; keine Hör-, QA-, Nutzer- oder Runtime-Freigabe.
 
 - Recherche 29.12.2026 für `s04.ambience.tent`: „large indoor fan on low - 1“ von FOSSarts (27.10.2024), 10.562 s, WAV 96 kHz/32-bit/Stereo, ausdrücklich Public Domain/CC0. Laut Beschreibung direkt hinter einem großen Indoor-Ventilator mit Windschutz aufgenommen. Möglicher Geräte-/Ventilator-Foley-Kandidat, belegt aber kein geschlossenes Growzelt-Grundbett und wird deshalb **nicht** `s04.ambience.tent` zugeordnet. Quelle: https://freesound.org/people/FOSSarts/sounds/761929/ . `s04.ambience.tent` bleibt **fehlt**; keine Hör-, QA-, Nutzer- oder Runtime-Freigabe.
 
@@ -88,3 +58,36 @@
 - Öffentliche Kontrollsuche 29.12.2026 (23:22 CET): Freesound „24h ambiance pt-06 - 2025 04 16 07h41 - 09H00 Gergueil Greenhouse“ von Sadiquecat (19.04.2025), 79:00, OGG 48 kHz/174 kbps/Stereo, ausdrücklich CC0. Weitere Teilaufnahme derselben bereits dokumentierten 24h-Gewächshausserie; sie belegt eine reale Gewächshausumgebung, aber keinen geschlossenen Growzelt-Innenraum und kein kontinuierliches Growzelt-Lüfter-Grundbett. Daher kein neuer P0-Rohkandidat und keine Zuordnung zu `s04.ambience.tent`; kein Download und keine Hör-/QA-/Runtime-Freigabe. Quelle: https://freesound.org/people/Sadiquecat/sounds/799574/ . `s04.ambience.tent` bleibt **fehlt**.
 
 - Öffentliche Kontrollsuche 29.12.2026 (23:28 CET): Neue Abfrage nach „Freesound CC0 grow tent ventilation fan room tone indoor grow tent ambience“ und „CC0 grow tent fan ambience sound effect Freesound ventilation tent interior“. Die Treffer „Ventilation #5“ (BigSoundBank; CC0, 1:17, Stereo, 48 kHz/24-bit) ist ausdrücklich **Outdoor** und daher keine passende Innenraumaufnahme; „Greenhouse Ambience“ (BM007) ist Attribution-NonCommercial 3.0; die übrigen einschlägigen Treffer („room big fan“, „Hotel-Plant-Room-CloseUP“, „small cellar room-tone“, „Room Tone, Sci Fi, Large Hall“, „RoomTone05“) sind bereits dokumentiert und fachlich ausgeschlossen. Keine neue eindeutige Growzelt-Innenraumquelle gefunden, keine Matrix-Zuordnung. Quellen: https://bigsoundbank.com/ventilation-5-s3598.html ; https://freesound.org/people/BM007/sounds/540966/ ; https://soundspool.com/sounds/room-big-fan ; https://soundspool.com/sounds/hotel-plant-room-closeup . `s04.ambience.tent` bleibt **fehlt**; kein Download, keine Hör-, QA-, Nutzer- oder Runtime-Freigabe.
+
+- Öffentliche Kontrollsuche 29.12.2026 (23:44 CET): SFXMint „Space Outpost Night Ambience 09“ ist ein kurzer (9,7 s) KI-generierter CC0-Clip mit stetigem mechanischem Ventilationsbrummen in einer ausdrücklich Science-Fiction-/Raumstationsperspektive. Trotz CC0 und kontinuierlichem Lüftergeräusch belegt die synthetische Raumstationskulisse weder eine reale geschlossene Growzelt-Innenraumaufnahme noch ein passendes Growzelt-Raumtonbett; daher nicht als P0-Rohkandidat für `s04.ambience.tent` zugeordnet. Kein Download, keine Hör-, QA-, Nutzer- oder Runtime-Freigabe. Quelle: https://sfxmint.com/sounds/night-ambience-09 . `s04.ambience.tent` bleibt **fehlt**.
+
+## `AUDIO-05` · `P1` · `OPEN` — Runtime-Integration (OGG)
+- Freigegebene Cues als OGG einbinden inkl. Lautstärke/Mute, Audio-Fokus, Pause/Resume & fehlende-Datei-Test.
+
+## `CONTENT-05` · `P1` · `OPEN` — Release-Gate Inhalte
+- Prüfskript für vollständige Units, erreichbare Quellen, Fragenpools und `approved`-Status.
+
+## `CONTENT-06` · `P1` · `OPEN` — `T1`-Einsteiger-Übersicht + 2 SVG-Infografiken (Single Source of Truth)
+- **Eine Basisdatei pro Kursbaustein** als Source of Truth für **eBook**, **Podcast „Weedify“** und **Video „WeedTube“** (gleiche Fakten/Regeln; XP fest aus `skill_tree.json`: **`+60 XP`** / **`+250 XP`**; `T1_E04` inkl. `seedshop_starter_bridge`).
+- Gemini-PDF-Export wird nicht weiter verfolgt: die 2 fehlenden Infografiken (1. Lernpfad `T1_E01–E06`, 2. 3-Stufen-/Freischalt-Ablauf) sauber als **SVG** mit exakten deutschen Labels in `docs/content_review/` anlegen (optional später HTML/SVG→PDF per Workflow).
+
+## `CONTENT-02` · `P0` · `BLOCKED` — T1 komplett (DE + EN + Fragenpools)
+- **GESTOPPT:** Vorzeitige `t1_e01_*`-Entwürfe aus `7ecff7d2` wurden gelöscht. `00_Master_Curriculum_SimParams.pdf` (1:1-Match, 157/157 Einheiten) und `T2–T5` (v1.1+) liegen vor; es fehlt noch das **Einzel-Dossier `01_` (T1)** vom Nutzer. Keine eigenen Kurstexte/Fragen schreiben!
+
+## `CONTENT-03` · `P1` · `BLOCKED` — T9 (Ernte, Trocknung, Curing)
+- Wartet auf das **Einzel-Dossier `09_` (T9)** vom Nutzer — keine Fragen vorab erstellen.
+
+## `CONTENT-04` · `P1` · `BLOCKED` — T8 (Genetik/Samen, ohne Klone in 1.0)
+- Wartet auf das **Einzel-Dossier `08_` (T8)** vom Nutzer (`seeds_genetics.md` bereits vorhanden).
+
+## `AUDIO-03` · `P2` · `BLOCKED` — TTS / Voice (`qwen3-tts`)
+- Geparkt für Stufe 3/5 (nicht gestrichen).
+
+- Quellenfund 29.12.2026: Freesound „Air vent (looped)“ von lfyaudio (24.03.2026), 2:09, WAV 48 kHz/16-bit/Stereo, ausdrücklich CC0 und laut Beschreibung nahtlos loopbar. Als gemeinsamer Ventilator-/Luftstrom-Rohkandidat für `s01.fan.loop`, `s02.fan.loop` und `s04.tent.fan.loop` eingetragen. Noch ungehört; Gerätecharakter, Perspektive, Pegel und Loop-Naht müssen geprüft werden. Keine QA-, Nutzer-Hör- oder Runtime-Freigabe. Quelle: https://freesound.org/people/lfyaudio/sounds/848969/ .
+
+- Quellenfund 29.12.2026: Freesound „Room Tone, Deep Ventilation“ von Kinoton (23.01.2020), 3:05.414, WAV 48 kHz/24-bit/Stereo, CC0. Als vorläufigen Rohkandidaten für `s02.ambience.cleanroom` eingetragen. Lüftungs-/Raumton passt grundsätzlich, bildet aber die akustische Hygiene-Schleuse/Vorraum-Perspektive nicht nachweislich ab; Download und Hör-/Mixprüfung offen. Keine QA-, Nutzer-Hör- oder Runtime-Freigabe. Quelle: https://freesound.org/people/Kinoton/sounds/503255/ .
+
+- Recherche 29.12.2026 für `s04.ambience.tent`: Freesound „room big fan“ (Yuval, Freesound über SoundSpool) ist zwar als CC0 ausgewiesen (WAV, 48 kHz/24-bit/Stereo, 1:25), enthält aber laut Beschreibung einen großen Raum mit lautem Ventilator und entfernter tickender Uhr; eine geschlossene Growzelt-Perspektive ist nicht belegt. Deshalb ausdrücklich **nicht** als Rohkandidat zugeordnet. Quelle: https://soundspool.com/sounds/room-big-fan . Der einzige weiterhin vollständig fehlende P0-Cue bleibt `s04.ambience.tent`; keine Hör-, QA- oder Runtime-Freigabe.
+
+- Recherche 29.12.2026 für `s04.ambience.tent`: „Greenhouse Ambience“ von BM007 beschreibt einen großen, weitgehend leeren Gewächshausraum mit Lüftung und Vögeln, ist aber unter Attribution-NonCommercial 3.0 veröffentlicht und damit kein geeigneter CC0-Rohkandidat für den kommerziell nutzbaren Bestand. Quelle: https://freesound.org/people/BM007/sounds/540966/ . „small cellar room-tone“ von Yuval ist CC0 (WAV, 48 kHz/24-bit/Stereo, 1:40) und beschreibt einen kleinen Kellerraum mit elektrischem Brummen und mechanischer Lüftung; die geschlossene Growzelt-Akustik ist jedoch nicht belegt. Daher ebenfalls nicht zugeordnet. Quelle: https://soundspool.com/sounds/small-cellar-room-tone . `s04.ambience.tent` bleibt **fehlt**; keine Hör-, QA-, Nutzer- oder Runtime-Freigabe.
+
