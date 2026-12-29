@@ -127,7 +127,7 @@ jobs:
           mkdir -p ../../build/logs
           exec > >(tee -a "../../build/logs/unit_tests.log") 2>&1
           trap 'status=$?; { echo "### Fehlerursache: unit_tests"; echo ""; printf "Fehlgeschlagener Befehl: %s\\n" "$BASH_COMMAND"; printf "Shell-Zeile: %s\\n" "$LINENO"; printf "Exitcode: %s\\n" "$status"; echo ""; echo "Log-Auszug:"; tail -n 60 "../../build/logs/unit_tests.log"; echo ""; } >> ../../build/step_failure_diagnosis.md; exit "$status"' ERR
-          python -m unittest -v test_scene_action test_sync_drive_transfer test_two_pass_keyer test_plan_game_assets test_process_game_assets test_one_scene_workflow
+          python -m unittest -v test_scene_action test_import_scene_documents test_sync_drive_transfer test_two_pass_keyer test_plan_game_assets test_process_game_assets test_one_scene_workflow
       - name: Download selected scene from Drive using the established transfer pipeline
         id: download_scene
         env:
@@ -142,6 +142,9 @@ jobs:
           set +e
           if [[ -n "$DRIVE_FOLDER_ID_OVERRIDE" ]]; then
             folder_args=(--folder-id "$DRIVE_FOLDER_ID_OVERRIDE" --folder-is-scene)
+          elif [[ "$SCENE_ID" == "S01_growshop" ]]; then
+            # S01 uses its dedicated Drive folder, which contains the scene manifest, summary and layout JSON.
+            folder_args=(--folder-id "1Y6lujH06PgDpumPP8jOMbO9mTOF087KD" --folder-is-scene)
           elif [[ "$SCENE_ID" == "S08_stadtpark" ]]; then
             # The supplied S08 link points directly to the scene folder, not the shared Drive root.
             folder_args=(--folder-id "1vov9oKKXZAclQNyD7powsxxQa86aBTQY" --folder-is-scene)
@@ -357,6 +360,7 @@ jobs:
             build/step_failure_diagnosis.md
             game_assets/scenes/${{ inputs.scene_id || 'S08_stadtpark' }}/${{ inputs.scene_id }}_manifest.json
             game_assets/scenes/${{ inputs.scene_id || 'S08_stadtpark' }}/${{ inputs.scene_id }}_summary.md
+            game_assets/scenes/${{ inputs.scene_id || 'S08_stadtpark' }}/${{ inputs.scene_id }}_layout.json
             build/asset-qa/
             game_assets/scenes/${{ inputs.scene_id || 'S08_stadtpark' }}/
           if-no-files-found: warn
