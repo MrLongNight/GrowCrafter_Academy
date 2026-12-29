@@ -83,7 +83,8 @@ void main() {
       expect(
         tester.widget<FractionalTranslation>(chartAnchorFinder).translation,
         const Offset(-0.5, -0.5),
-        reason: 'center asset pivot must be used instead of the slot bottom anchor',
+        reason:
+            'center asset pivot must be used instead of the slot bottom anchor',
       );
 
       expect(tester.takeException(), isNull);
