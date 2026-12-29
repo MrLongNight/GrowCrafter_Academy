@@ -13,6 +13,8 @@
 
 - Recherche 29.12.2026 für `s04.ambience.tent`: Freesound „RoomTone05“ von richwise, 9:58, WAV 48 kHz/32-bit/Stereo, ausdrücklich CC0. Die Beschreibung verortet die Aufnahme in einem großen klimatisierten Engineering-/Serverraum mit wechselnden Lüfterdrehzahlen, Brummen und Surren; trotz langer Laufzeit und CC0 ist die Serverraum-Perspektive kein belegter geschlossener Growzelt-Innenraum. Daher nicht als P0-Rohkandidat zugeordnet; kein Download und keine Hör-/QA-/Runtime-Freigabe. Quelle: https://soundspool.com/sounds/roomtone05 . `s04.ambience.tent` bleibt **fehlt**.
 
+- Öffentliche Kontrollsuche 29.12.2026 (21:58 CET) nach neuen CC0-Growzelt-/Ventilations-Raumtönen: Die Suche lieferte keine Treffer. Daher kein neuer Kandidat, keine Matrix-Zuordnung und keine Änderung an der P0-Bewertung; `s04.ambience.tent` bleibt **fehlt**. Suchlauf: https://www.google.com/search?q=site%3Afreesound.org+%22grow+tent%22+ventilation+ambience+CC0 .
+
 ## `AUDIO-05` · `P1` · `OPEN` — Runtime-Integration (OGG)
 - Freigegebene Cues als OGG einbinden inkl. Lautstärke/Mute, Audio-Fokus, Pause/Resume & fehlende-Datei-Test.
 
