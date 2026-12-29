@@ -607,6 +607,15 @@ jobs:
               if isinstance(s,dict):
                   details.append(f"- Manifest: {s.get('manifest','—')}; Guide: {s.get('guide','—')}; Asset-Einträge: {s.get('assets',0)}")
           sel=read("build/scene_selection.json")
+          layout=sel.get("layout")
+          if isinstance(layout,dict):
+              details.append(
+                  f"- Layout: {layout.get('slot_count',0)} Slots, "
+                  f"{layout.get('clip_count',0)} Clips, "
+                  f"{layout.get('moving_track_count',0)} Moving Tracks, "
+                  f"{layout.get('fx_preset_count',0)} FX-Presets "
+                  f"({layout.get('atlas_columns_source','Atlas-Spalten nicht geprüft')})"
+              )
           src=sel.get("sources",[])
           if src:
               missing=[x.get("declared","?") for x in src if isinstance(x,dict) and not x.get("available_locally")]
