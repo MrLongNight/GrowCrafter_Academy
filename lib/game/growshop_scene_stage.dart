@@ -2,8 +2,10 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:growcrafter_academy/game/asset_registry.dart';
+import 'package:growcrafter_academy/game/debug/scene_inspector_controller.dart';
 import 'package:growcrafter_academy/game/scene_layout_config.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
+import 'package:growcrafter_academy/ui/game/scene_inspector_drawer.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Weather variants represented by the approved S01 sky and window overlays.
@@ -65,6 +67,7 @@ class GrowshopSceneStage extends StatefulWidget {
     this.layoutConfig,
     this.variationSeed,
     this.discoMode = false,
+    this.inspector,
     super.key,
   });
 
@@ -134,6 +137,9 @@ class GrowshopSceneStage extends StatefulWidget {
   /// Disco presentation state shared with the foreground FX layer.
   final bool discoMode;
 
+  /// Optional live QA Scene Inspector controller (`WORLD-11`).
+  final SceneInspectorController? inspector;
+
   @override
   State<GrowshopSceneStage> createState() => _GrowshopSceneStageState();
 }
@@ -149,20 +155,30 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   List<SceneLayoutTrackPlacement>? _cachedLayoutTracks;
   String? _layoutTracksCacheKey;
 
+  void _onInspectorChanged() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void initState() {
     super.initState();
+    widget.inspector?.addListener(_onInspectorChanged);
     _syncTimer();
   }
 
   @override
   void didUpdateWidget(covariant GrowshopSceneStage oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.inspector != widget.inspector) {
+      oldWidget.inspector?.removeListener(_onInspectorChanged);
+      widget.inspector?.addListener(_onInspectorChanged);
+    }
     if (oldWidget.animate != widget.animate) _syncTimer();
   }
 
   @override
   void dispose() {
+    widget.inspector?.removeListener(_onInspectorChanged);
     _timer?.cancel();
     super.dispose();
   }
@@ -683,25 +699,36 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   bool get _usesDataDrivenLayout =>
       widget.variationSeed != null && widget.layoutConfig != null;
 
+  int get _effectiveVariationSeed =>
+      widget.inspector?.seedOverride ?? widget.variationSeed!;
+
+  bool get _effectiveDiscoMode =>
+      widget.discoMode || (widget.inspector?.discoModeOverride ?? false);
+
   List<SceneLayoutPlacement> _selectedLayoutPlacements() {
     final layout = widget.layoutConfig!;
-    final cacheKey = <Object>[
+    final inspector = widget.inspector;
+    final cacheKey = <Object?>[
       identityHashCode(layout),
       identityHashCode(widget.registry),
-      widget.variationSeed!,
-      widget.discoMode,
+      _effectiveVariationSeed,
+      _effectiveDiscoMode,
       widget.tentDemoVariant,
       widget.shopkeeperMode,
       widget.catMode,
+      inspector?.cacheSignature,
     ].join(':');
     if (_layoutPlacementsCacheKey == cacheKey &&
         _cachedLayoutPlacements != null) {
       return _cachedLayoutPlacements!;
     }
+    final tentOpen =
+        inspector?.tentOpenOverride ??
+        (widget.tentDemoVariant.clamp(1, 2).toInt() == 2);
     final placements = layout.selectPlacements(
       registry: widget.registry,
-      seed: widget.variationSeed! + (widget.discoMode ? 104729 : 0),
-      demoTentOpen: widget.tentDemoVariant.clamp(1, 2).toInt() == 2,
+      seed: _effectiveVariationSeed + (_effectiveDiscoMode ? 104729 : 0),
+      demoTentOpen: tentOpen,
       stateOverrides: _layoutStateOverrides(),
     );
     _layoutPlacementsCacheKey = cacheKey;
@@ -714,15 +741,15 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
     final cacheKey = <Object>[
       identityHashCode(layout),
       identityHashCode(widget.registry),
-      widget.variationSeed!,
-      widget.discoMode,
+      _effectiveVariationSeed,
+      _effectiveDiscoMode,
     ].join(':');
     if (_layoutTracksCacheKey == cacheKey && _cachedLayoutTracks != null) {
       return _cachedLayoutTracks!;
     }
     final tracks = layout.selectMovingTracks(
       registry: widget.registry,
-      seed: widget.variationSeed! + (widget.discoMode ? 130363 : 0),
+      seed: _effectiveVariationSeed + (_effectiveDiscoMode ? 130363 : 0),
     );
     _layoutTracksCacheKey = cacheKey;
     _cachedLayoutTracks = tracks;
@@ -730,14 +757,29 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
   }
 
   Map<String, String> _layoutStateOverrides() {
-    final tentOpen = widget.tentDemoVariant.clamp(1, 2).toInt() == 2;
-    final shopkeeperMode = switch (widget.shopkeeperMode) {
+    final inspector = widget.inspector;
+    final tentOpen =
+        inspector?.tentOpenOverride ??
+        (widget.tentDemoVariant.clamp(1, 2).toInt() == 2);
+    final effectiveShopkeeper = inspector?.shopkeeperModeIndex != null
+        ? GrowshopShopkeeperMode.values[inspector!.shopkeeperModeIndex!.clamp(
+            0,
+            GrowshopShopkeeperMode.values.length - 1,
+          )]
+        : widget.shopkeeperMode;
+    final shopkeeperMode = switch (effectiveShopkeeper) {
       GrowshopShopkeeperMode.talk => 'talk',
       GrowshopShopkeeperMode.explain => 'explain',
       GrowshopShopkeeperMode.react => 'react',
       _ => 'idle',
     };
-    final catMode = switch (widget.catMode) {
+    final effectiveCat = inspector?.catModeIndex != null
+        ? GrowshopCatMode.values[inspector!.catModeIndex!.clamp(
+            0,
+            GrowshopCatMode.values.length - 1,
+          )]
+        : widget.catMode;
+    final catMode = switch (effectiveCat) {
       GrowshopCatMode.sleep => 'sleep',
       GrowshopCatMode.wakeGreet => 'wake_greet',
       GrowshopCatMode.groomSettle => 'groom_settle',
@@ -747,6 +789,7 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       'shopkeeper_behind_counter': 'clip:shopkeeper_upper_' + shopkeeperMode,
       'cat_spot_window_floor': 'clip:cat_' + catMode,
       if (tentOpen) 'floor_left_demo_prop': 'clip:dwc_bucket',
+      ...?inspector?.buildStateOverrides(),
     };
   }
 
@@ -809,12 +852,14 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
 
   Widget _placeLayoutEntry(
     AssetManifestEntry entry,
-    SceneLayoutSlot slot,
+    SceneLayoutSlot rawSlot,
     Rect stageRect, {
     required Key key,
     required String reference,
   }) {
     final layout = widget.layoutConfig!;
+    final inspector = widget.inspector;
+    final slot = inspector == null ? rawSlot : inspector.effectiveSlot(rawSlot);
     final viewportScale = stageRect.width / layout.canvasWidth * slot.scale;
     final targetW =
         (entry.displayWidthPx ?? slot.maxSpriteWidthFor(reference)) *
@@ -832,6 +877,11 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       'center' => const Offset(-0.5, -0.5),
       _ => const Offset(-0.5, -1),
     };
+    final anchorAlignment = switch (slot.anchor) {
+      'top_left' => Alignment.topLeft,
+      'center' => Alignment.center,
+      _ => Alignment.bottomCenter,
+    };
     final image = Image.asset(
       entry.file,
       key: key,
@@ -842,20 +892,27 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
       gaplessPlayback: true,
       errorBuilder: (_, _, _) => const SizedBox.shrink(),
     );
+    Widget sprite = SizedBox(
+      width: width,
+      height: height,
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: ExcludeSemantics(child: image),
+      ),
+    );
+    if (inspector != null && inspector.showBoundsOverlay) {
+      sprite = SceneSlotBoundsOverlay(
+        slot: slot,
+        isSelected: inspector.selectedSlotId == slot.slotId,
+        anchorAlignment: anchorAlignment,
+        onTapSelect: () => inspector.selectSlot(slot.slotId),
+        child: sprite,
+      );
+    }
     return Positioned(
       left: left,
       top: top,
-      child: FractionalTranslation(
-        translation: alignment,
-        child: SizedBox(
-          width: width,
-          height: height,
-          child: Align(
-            alignment: Alignment.bottomCenter,
-            child: ExcludeSemantics(child: image),
-          ),
-        ),
-      ),
+      child: FractionalTranslation(translation: alignment, child: sprite),
     );
   }
 
@@ -990,8 +1047,16 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
 
   Widget? _sceneSkyLayer(String fallbackFile) {
     if (_usesDataDrivenLayout) {
-      final period = SceneManager.dayPeriodForHour(widget.hourOfDay);
-      final variant = widget.weather == GrowshopSceneWeather.rain
+      final inspector = widget.inspector;
+      final effectiveHour = inspector?.hourOverride ?? widget.hourOfDay;
+      final effectiveWeather = inspector != null && inspector.weatherIndex > 0
+          ? GrowshopSceneWeather.values[inspector.weatherIndex.clamp(
+              0,
+              GrowshopSceneWeather.values.length - 1,
+            )]
+          : widget.weather;
+      final period = SceneManager.dayPeriodForHour(effectiveHour);
+      final variant = effectiveWeather == GrowshopSceneWeather.rain
           ? 'rain'
           : period.name;
       final entry = widget.layoutConfig!.resolveTimeWeatherVariant(

@@ -11,13 +11,6 @@
   4. `tool/assets/import_scene_documents.py` + `scene_action.py`: Drive-Schema-2.0-Manifest übernehmen, `cell:`→`asset:` bei `mode: trans` abfangen, Warnung bei überlappenden `l2_dynamic`-Slots.
 - Abnahme nach Code-Push: `[ci:screenshots=s01_growshop,s02_seedshop]` grün.
 
-## `WORLD-11` · `P0` · `OPEN` — Ausklappbares Dev-QA-Menü („Scene Inspector Drawer“) für alle Szenen
-- Nur im Debug-/Dev-Modus (`kDebugMode`) ein schmaler Reiter am Bildschirmrand, der in **jeder** Szene ein kompaktes Kontroll-Panel ausklappt:
-  1. **Varianten-Stepper (`< | >`) + Auto-Karussell:** alle nicht-permanenten/varianten-basierten Assets, Clips, Wetter, Tageszeit, Tür/Sensor und NPC-Modi durchklicken.
-  2. **Box-/Anker-Overlay (Toggle):** grüne Zielbox, roter `bottom_center`-Ankerpunkt, `slot_id` + `(x, y, scale)` direkt über jedem Sprite.
-  3. **Live-Finetuning + JSON-Kopieren:** gewählten Slot per `±1 / ±5 px` & Scale testen und die geänderte Layout-JSON-Zeile in die Zwischenablage kopieren.
-- Abnahme: Widget-Tests + `[ci:screenshots=s01_growshop]`.
-
 ## `ASSETS-05` · `P0` · `OPEN` — Hero-Timelapse-Pflanzen-GLB (`hero_cannabis_v1.glb`) per Blender-Action bauen
 - Spec: `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` (Abschnitt 2). Bestehenden `char-07-compare-plant-sources.yml` behalten und neuen Blender-4.2-Build-Workflow + `tools/plant_factory/build_hero_plant.py` ergänzen.
 - Kombiniert `sativa_plant_mods.blend` (`stem.001`, ~200–240× 40-Tri-`leaf`, 6 separate 3D-Buds, Comic-harmonisierter 1024px-Atlas) + aufrechte Blattstellung/Wind-Prinzip aus `hemp_bs.blend` (CC0) + prozedurales `stage_seedling` & `cutting_base` — **ohne Topf** (`Z = 0` am Stammfuß), mit **16-Bone-Rig**, **3 Morph Targets** (`droop`, `taco_curl`, `bud_swell`), **3 Clips** (`grow_cycle` 0→1 inkl. `KHR_node_visibility` für Samen vs. Steckling, `circadian_breath`, `wind_sway`), Vertex-Color (`R=height`, `G=wind`, `B=zone`) und `plant_symptom_mask.png` (512 px).

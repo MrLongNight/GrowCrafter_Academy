@@ -13,6 +13,7 @@ import 'package:growcrafter_academy/core/economy/product_catalog.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/collapsible_game_hud_bar.dart';
+import 'package:growcrafter_academy/game/debug/scene_inspector_controller.dart';
 import 'package:growcrafter_academy/game/equipment_frames_catalog.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
@@ -20,6 +21,7 @@ import 'package:growcrafter_academy/game/scene_layout_config.dart'
     as scene_layout;
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/game/scene_inspector_drawer.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Growshop (`S01_growshop`) running on `growshop_catalog.json` +
@@ -98,6 +100,8 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
   );
   String? _selectedCategory;
   bool _doorOpen = false;
+  final SceneInspectorController _inspectorController =
+      SceneInspectorController(sceneId: 'S01_growshop');
 
   @override
   void initState() {
@@ -108,6 +112,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
 
   @override
   void dispose() {
+    _inspectorController.dispose();
     _tabs.dispose();
     super.dispose();
   }
@@ -336,6 +341,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                     return const Center(child: CircularProgressIndicator());
                   }
                   final data = snapshot.data!;
+                  _inspectorController.attachLayout(data.layoutConfig);
                   if (widget.terminalMode) {
                     return _buildTerminalDisplay(context, data, game);
                   }
@@ -356,6 +362,11 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
                         ),
                       ),
                       _buildShopHud(context, game),
+                      if (_tabs.index == 0)
+                        SceneInspectorDrawer(
+                          controller: _inspectorController,
+                          showNpcControls: true,
+                        ),
                     ],
                   );
                 },
@@ -953,6 +964,7 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
       layoutConfig: data.layoutConfig,
       variationSeed: _variationSeed,
       discoMode: widget.discoMode,
+      inspector: _inspectorController,
     );
     final hotspots = <WalkerHotspot>[
       WalkerHotspot(

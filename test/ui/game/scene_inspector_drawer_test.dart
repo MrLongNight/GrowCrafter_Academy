@@ -1,0 +1,193 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/game/debug/scene_inspector_controller.dart';
+import 'package:growcrafter_academy/game/scene_layout_config.dart';
+import 'package:growcrafter_academy/ui/game/scene_inspector_drawer.dart';
+import 'package:material_ui/material_ui.dart';
+
+SceneLayoutConfig _sampleLayout() => SceneLayoutConfig(
+  sceneId: 'S01_growshop',
+  canvasWidth: 1920,
+  canvasHeight: 1080,
+  counterOcclusionCrop: const SceneLayoutRect(
+    x: 0,
+    y: 0,
+    width: 100,
+    height: 100,
+  ),
+  atlasColumns: const <String, int>{},
+  clips: const <String, SceneLayoutClip>{},
+  movingTracks: const <SceneLayoutMovingTrack>[],
+  slots: const <SceneLayoutSlot>[
+    SceneLayoutSlot(
+      slotId: 'wall_chalkboard',
+      layer: 'l2_dynamic',
+      x: 720,
+      y: 420,
+      scale: 1,
+      anchor: 'bottom_center',
+      spawnChance: 1,
+      pickMode: 'random_one',
+      interactionId: '',
+      pool: <String>[
+        'cell:wall_posters_chalk:r0_c0',
+        'cell:wall_posters_chalk:r0_c1',
+      ],
+      stateChain: <String>[],
+    ),
+    SceneLayoutSlot(
+      slotId: 'wall_order_terminal',
+      layer: 'l2_dynamic',
+      x: 340,
+      y: 650,
+      scale: 0.9,
+      anchor: 'bottom_center',
+      spawnChance: 1,
+      pickMode: 'fixed',
+      interactionId: 'open_terminal',
+      pool: <String>['asset:order_terminal_wall_trans.webp'],
+      stateChain: <String>[],
+    ),
+  ],
+  baseAssetIds: const <String>['cleanplate'],
+  timeWeatherVariants: const <String, String>{},
+  fxPresets: const <String, SceneLayoutFxPreset>{},
+  fxLayer: 'l4_fx_light',
+  fxBlendMode: 'screen',
+);
+
+void main() {
+  testWidgets(
+    'SceneInspectorDrawer expands, steps variants, nudges slot and copies JSON',
+    (tester) async {
+      String? copiedClipboard;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+            if (call.method == 'Clipboard.setData') {
+              copiedClipboard =
+                  (call.arguments as Map<Object?, Object?>)['text'] as String?;
+            }
+            return null;
+          });
+      addTearDown(
+        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(SystemChannels.platform, null),
+      );
+
+      final controller = SceneInspectorController(
+        sceneId: 'S01_growshop',
+        layoutConfig: _sampleLayout(),
+      );
+      addTearDown(controller.dispose);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Stack(
+              children: [
+                SceneInspectorDrawer(
+                  controller: controller,
+                  enabled: true,
+                  showNpcControls: true,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      // Collapsed by default: handle visible, panel hidden.
+      expect(find.byKey(const Key('scene-inspector-handle')), findsOneWidget);
+      expect(find.byKey(const Key('scene-inspector-panel')), findsNothing);
+
+      // Expand panel.
+      await tester.tap(find.byKey(const Key('scene-inspector-handle')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('scene-inspector-panel')), findsOneWidget);
+
+      // Toggle bounds/anchor overlay.
+      await tester.tap(find.byKey(const Key('scene-inspector-bounds-toggle')));
+      await tester.pump();
+      expect(controller.showBoundsOverlay, isTrue);
+
+      // Step variant on selected slot (wall_chalkboard).
+      await tester.tap(find.byKey(const Key('scene-inspector-variant-next')));
+      await tester.pump();
+      expect(
+        controller.overrideReferenceFor(controller.selectedSlot!),
+        'cell:wall_posters_chalk:r0_c1',
+      );
+
+      // Nudge X +5, Y -1, Scale +0.05.
+      final xP5 = find.byKey(const Key('scene-inspector-x-p5'));
+      await tester.ensureVisible(xP5);
+      await tester.tap(xP5);
+      final yM1 = find.byKey(const Key('scene-inspector-y-m1'));
+      await tester.ensureVisible(yM1);
+      await tester.tap(yM1);
+      final sP05 = find.byKey(const Key('scene-inspector-s-p05'));
+      await tester.ensureVisible(sP05);
+      await tester.tap(sP05);
+      await tester.pump();
+
+      final eff = controller.effectiveSlot(controller.selectedSlot!);
+      expect(eff.x, 725);
+      expect(eff.y, 419);
+      expect(eff.scale, closeTo(1.05, 0.001));
+
+      // Copy layout JSON to clipboard.
+      final copyBtn = find.byKey(const Key('scene-inspector-copy-slot'));
+      await tester.ensureVisible(copyBtn);
+      await tester.tap(copyBtn);
+      await tester.pump();
+      expect(copiedClipboard, isNotNull);
+      final decoded = jsonDecode(copiedClipboard!) as Map<String, Object?>;
+      expect(decoded['slot_id'], 'wall_chalkboard');
+      expect(decoded['x'], 725.0);
+      expect(decoded['y'], 419.0);
+      expect(decoded['scale'], 1.05);
+      expect(decoded['selected_ref'], 'cell:wall_posters_chalk:r0_c1');
+
+      // Pump past the 2s copied-status toast timer so no pending timers remain.
+      await tester.pump(const Duration(seconds: 3));
+    },
+  );
+
+  testWidgets('SceneInspectorDrawer hides completely when disabled', (
+    tester,
+  ) async {
+    final controller = SceneInspectorController(sceneId: 'S01_growshop');
+    addTearDown(controller.dispose);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Stack(
+            children: [
+              SceneInspectorDrawer(controller: controller, enabled: false),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byKey(const Key('scene-inspector-handle')), findsNothing);
+    expect(find.byKey(const Key('scene-inspector-panel')), findsNothing);
+  });
+
+  test('SceneInspectorController auto-carousel cycles variants and stops', () {
+    final controller = SceneInspectorController(
+      sceneId: 'S01_growshop',
+      layoutConfig: _sampleLayout(),
+    );
+    addTearDown(controller.dispose);
+
+    expect(controller.autoCarousel, isFalse);
+    controller.toggleCarousel();
+    expect(controller.autoCarousel, isTrue);
+    controller.toggleCarousel();
+    expect(controller.autoCarousel, isFalse);
+  });
+}

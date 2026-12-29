@@ -23,11 +23,13 @@ import 'package:growcrafter_academy/core/sim/diagnosis/diagnosis.dart';
 import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/game/debug/scene_inspector_controller.dart';
 import 'package:growcrafter_academy/game/equipment_frames_catalog.dart';
 import 'package:growcrafter_academy/game/interaction/interaction_controller.dart';
 import 'package:growcrafter_academy/game/tent_interior_stage.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/comic/comic_speech_bubble.dart';
+import 'package:growcrafter_academy/ui/game/scene_inspector_drawer.dart';
 import 'package:growcrafter_academy/ui/phone/growlink_phone_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -84,6 +86,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   late final Future<GrowshopEquipmentMapping> _equipmentMappingFuture;
   late final Future<EquipmentFramesCatalog> _equipmentFramesFuture;
   late final InteractionController _interactionController;
+  final SceneInspectorController _inspectorController =
+      SceneInspectorController(sceneId: 'S04_schlafzimmer_growzelt');
 
   @override
   void initState() {
@@ -106,6 +110,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
 
   @override
   void dispose() {
+    _inspectorController.dispose();
     _interactionController.dispose();
     super.dispose();
   }
@@ -403,7 +408,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       alignment: Alignment.bottomCenter,
                       child: SizedBox(
                         key: const Key('grow-room-status-panel'),
-                        height: (MediaQuery.sizeOf(context).height * 0.22).clamp(112.0, 200.0),
+                        height: (MediaQuery.sizeOf(context).height * 0.22)
+                            .clamp(112.0, 200.0),
                         child: Container(
                           width: double.infinity,
                           decoration: BoxDecoration(
@@ -435,6 +441,10 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                 ],
               ),
             ),
+          ),
+          SceneInspectorDrawer(
+            controller: _inspectorController,
+            showDoorControl: false,
           ),
         ],
       ),

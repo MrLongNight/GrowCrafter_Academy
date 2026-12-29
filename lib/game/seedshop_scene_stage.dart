@@ -3,9 +3,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
+import 'package:growcrafter_academy/game/debug/scene_inspector_controller.dart';
 import 'package:growcrafter_academy/game/growshop_scene_stage.dart';
 import 'package:growcrafter_academy/game/scene_layout_config.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
+import 'package:growcrafter_academy/ui/game/scene_inspector_drawer.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Interactive 16:9 visual stage for `S02_seedshop` (`W3.2` / `M9.3`).
@@ -29,6 +31,7 @@ class SeedshopSceneStage extends StatefulWidget {
     this.airlockOpen = false,
     this.vegLightsOn = true,
     this.propagationLightsOn = true,
+    this.inspector,
     super.key,
   });
 
@@ -66,6 +69,9 @@ class SeedshopSceneStage extends StatefulWidget {
   /// Whether the propagation shelf lights are active.
   final bool propagationLightsOn;
 
+  /// Optional live QA Scene Inspector controller (`WORLD-11`).
+  final SceneInspectorController? inspector;
+
   @override
   State<SeedshopSceneStage> createState() => _SeedshopSceneStageState();
 }
@@ -78,15 +84,24 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
   String? _layoutPlacementsCacheKey;
   bool _counterCloseup = false;
 
+  void _onInspectorChanged() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void initState() {
     super.initState();
+    widget.inspector?.addListener(_onInspectorChanged);
     _syncTimer();
   }
 
   @override
   void didUpdateWidget(covariant SeedshopSceneStage oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.inspector != widget.inspector) {
+      oldWidget.inspector?.removeListener(_onInspectorChanged);
+      widget.inspector?.addListener(_onInspectorChanged);
+    }
     if (oldWidget.animate != widget.animate ||
         (oldWidget.layoutConfig != null && oldWidget.variationSeed != null) !=
             _usesDataDrivenLayout) {
@@ -96,6 +111,7 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
 
   @override
   void dispose() {
+    widget.inspector?.removeListener(_onInspectorChanged);
     _frameTimer?.cancel();
     super.dispose();
   }
@@ -115,12 +131,17 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
 
   List<SceneLayoutPlacement> _selectedLayoutPlacements() {
     final layout = widget.layoutConfig!;
-    final cacheKey = <Object>[
+    final inspector = widget.inspector;
+    final effectiveSeed = inspector?.seedOverride ?? widget.variationSeed!;
+    final effectiveAirlockOpen =
+        widget.airlockOpen || (inspector?.forceDoorOpen ?? false);
+    final cacheKey = <Object?>[
       identityHashCode(layout),
       identityHashCode(widget.registry),
-      widget.variationSeed!,
-      widget.airlockOpen,
+      effectiveSeed,
+      effectiveAirlockOpen,
       widget.vegLightsOn,
+      inspector?.cacheSignature,
     ].join(':');
     if (_layoutPlacementsCacheKey == cacheKey &&
         _cachedLayoutPlacements != null) {
@@ -128,10 +149,10 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
     }
     final placements = layout.selectPlacements(
       registry: widget.registry,
-      seed: widget.variationSeed!,
+      seed: effectiveSeed,
       demoTentOpen: false,
       stateOverrides: <String, String>{
-        'cellar_airlock_door': widget.airlockOpen
+        'cellar_airlock_door': effectiveAirlockOpen
             ? 'clip:airlock_door_open'
             : 'cell:airlock_door_states:r0_c0',
         'ceiling_led_bar_left': widget.vegLightsOn
@@ -140,6 +161,7 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
         'ceiling_led_bar_right': widget.vegLightsOn
             ? 'cell:led_bars_climate_xl:r0_c1'
             : 'cell:led_bars_climate_xl:r0_c0',
+        ...?inspector?.buildStateOverrides(),
       },
     );
     _layoutPlacementsCacheKey = cacheKey;
@@ -168,7 +190,10 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
     Rect stageRect,
   ) {
     final layout = widget.layoutConfig!;
-    final slot = placement.slot;
+    final inspector = widget.inspector;
+    final slot = inspector == null
+        ? placement.slot
+        : inspector.effectiveSlot(placement.slot);
     final scale = stageRect.width / layout.canvasWidth * slot.scale;
     final width = slot.maxSpriteWidthFor(placement.reference) * scale;
     final height = slot.maxSpriteHeightFor(placement.reference) * scale;
@@ -191,20 +216,27 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
       gaplessPlayback: true,
       errorBuilder: (_, _, _) => const SizedBox.shrink(),
     );
+    Widget sprite = SizedBox(
+      width: width,
+      height: height,
+      child: Align(
+        alignment: assetAlignment,
+        child: ExcludeSemantics(child: image),
+      ),
+    );
+    if (inspector != null && inspector.showBoundsOverlay) {
+      sprite = SceneSlotBoundsOverlay(
+        slot: slot,
+        isSelected: inspector.selectedSlotId == slot.slotId,
+        anchorAlignment: assetAlignment,
+        onTapSelect: () => inspector.selectSlot(slot.slotId),
+        child: sprite,
+      );
+    }
     return Positioned(
       left: left,
       top: top,
-      child: FractionalTranslation(
-        translation: translation,
-        child: SizedBox(
-          width: width,
-          height: height,
-          child: Align(
-            alignment: assetAlignment,
-            child: ExcludeSemantics(child: image),
-          ),
-        ),
-      ),
+      child: FractionalTranslation(translation: translation, child: sprite),
     );
   }
 

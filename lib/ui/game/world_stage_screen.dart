@@ -1,11 +1,13 @@
 import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
+import 'package:growcrafter_academy/game/debug/scene_inspector_controller.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:growcrafter_academy/game/world_scene_stages.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
 import 'package:growcrafter_academy/ui/game/first_grow_checklist.dart';
 import 'package:growcrafter_academy/ui/comic/comic_speech_bubble.dart';
+import 'package:growcrafter_academy/ui/game/scene_inspector_drawer.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Resolves only scene/material pairs backed by the current audio specification.
@@ -229,6 +231,41 @@ class WorldStageScreen extends StatefulWidget {
 }
 
 class _WorldStageScreenState extends State<WorldStageScreen> {
+  late SceneInspectorController _inspectorController;
+
+  void _onInspectorChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _inspectorController = SceneInspectorController(
+      sceneId: widget.scene.folderName,
+    )..addListener(_onInspectorChanged);
+  }
+
+  @override
+  void didUpdateWidget(covariant WorldStageScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.scene != widget.scene) {
+      _inspectorController
+        ..removeListener(_onInspectorChanged)
+        ..dispose();
+      _inspectorController = SceneInspectorController(
+        sceneId: widget.scene.folderName,
+      )..addListener(_onInspectorChanged);
+    }
+  }
+
+  @override
+  void dispose() {
+    _inspectorController
+      ..removeListener(_onInspectorChanged)
+      ..dispose();
+    super.dispose();
+  }
+
   List<WalkerHotspot> _hotspots() => switch (widget.scene) {
     SceneId.s03Wohnzimmer => [
       WalkerHotspot(
@@ -347,11 +384,15 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
       disposeSurplus: widget.labels.disposeSurplus,
       sceneTitle: widget.labels.scenes[widget.scene] ?? widget.scene.folderName,
     );
+    final effectiveHour =
+        _inspectorController.hourOverride ?? widget.nowUtc.toLocal().hour;
+    final effectiveRaining =
+        widget.isRaining || _inspectorController.weatherIndex == 1;
     final stage = WorldSceneStages(
       registry: widget.registry,
       scene: widget.scene,
-      hourOfDay: widget.nowUtc.toLocal().hour,
-      isRaining: widget.isRaining,
+      hourOfDay: effectiveHour,
+      isRaining: effectiveRaining,
       labels: sceneLabels,
     );
     return Scaffold(
@@ -375,7 +416,7 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                   foreground: WorldSceneForeground(
                     registry: widget.registry,
                     scene: widget.scene,
-                    isRaining: widget.isRaining,
+                    isRaining: effectiveRaining,
                   ),
                   hotspots: _hotspots(),
                   child: stage,
@@ -503,6 +544,10 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                   ),
                 ],
               ),
+            ),
+            SceneInspectorDrawer(
+              controller: _inspectorController,
+              showDoorControl: false,
             ),
           ],
         ),

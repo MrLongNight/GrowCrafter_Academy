@@ -12,11 +12,13 @@ import 'package:growcrafter_academy/core/economy/seedshop_service.dart';
 import 'package:growcrafter_academy/core/economy/seedshop_strain_mapping.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
+import 'package:growcrafter_academy/game/debug/scene_inspector_controller.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:growcrafter_academy/game/scene_layout_config.dart';
 import 'package:growcrafter_academy/game/seedshop_scene_stage.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
+import 'package:growcrafter_academy/ui/game/scene_inspector_drawer.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Seedshop (`S02_seedshop`) backed by `seedshop_catalog.json` (`D-065`).
@@ -58,6 +60,8 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
       DraggableScrollableController();
 
   late final int _variationSeed;
+  final SceneInspectorController _inspectorController =
+      SceneInspectorController(sceneId: 'S02_seedshop');
 
   @override
   void initState() {
@@ -67,6 +71,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
 
   @override
   void dispose() {
+    _inspectorController.dispose();
     _offersSheetController.dispose();
     super.dispose();
   }
@@ -228,6 +233,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                 final data = snapshot.data!;
                 final service = data.service;
                 final registry = data.registry;
+                _inspectorController.attachLayout(data.layoutConfig);
                 final seeds = service.catalog.products
                     .where((p) => p.unitType == 'seeds')
                     .toList();
@@ -290,6 +296,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                             variationSeed: _variationSeed,
                             animate: widget.animateScene,
                             enableCounterHotspot: false,
+                            inspector: _inspectorController,
                             counterViewLabel:
                                 l10n.seedshop_viewing_window_switch_to_counter,
                             cleanroomViewLabel:
@@ -391,6 +398,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                         ),
                       ),
                     ),
+                    SceneInspectorDrawer(controller: _inspectorController),
                   ],
                 );
               },
