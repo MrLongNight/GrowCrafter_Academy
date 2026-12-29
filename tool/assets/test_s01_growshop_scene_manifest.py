@@ -53,7 +53,7 @@ class S01GrowshopSceneManifestTests(unittest.TestCase):
                     f"S01/{asset_id}/{frame['file']}: metadata layer mismatch.",
                 )
 
-    def test_every_approved_frame_is_present_in_runtime_bundle(self):
+    def test_source_frames_are_ok_and_removed_runtime_bundle_stays_clean(self):
         for layer, frame in self.metadata:
             self.assertEqual(
                 frame["status"],
@@ -62,49 +62,24 @@ class S01GrowshopSceneManifestTests(unittest.TestCase):
             )
             runtime_name = frame["file"].replace("_OK.webp", ".webp")
             runtime_path = f"game_assets/runtime/scenes/{SCENE}/{layer}/{runtime_name}"
-            self.assertIn(
+            self.assertNotIn(
                 runtime_path,
                 self.runtime_by_file,
-                f"S01/{frame['integration']['id']}/{frame['file']}: missing runtime frame.",
+                f"S01/{frame['integration']['id']}/{frame['file']}: stale runtime frame registered.",
             )
-            self.assertTrue(
-                (ROOT / runtime_path).is_file(),
-                f"S01/{frame['integration']['id']}/{runtime_name}: runtime file absent.",
-            )
-            runtime = self.runtime_by_file[runtime_path]
-            self.assertEqual(runtime["status"], "approved", f"S01/{frame['file']}: not approved.")
-            self.assertEqual(runtime["layer"], layer, f"S01/{frame['file']}: wrong runtime layer.")
-            self.assertEqual(
-                runtime["anchorSource"],
-                frame["anchor_source"],
-                f"S01/{frame['file']}: source anchor not propagated.",
-            )
-            self.assertEqual(
-                runtime["anchorApplied"],
-                frame["anchor_applied"],
-                f"S01/{frame['file']}: processor anchor history changed.",
-            )
-            self.assertEqual(
-                runtime["blendMode"],
-                frame["blend_mode"],
-                f"S01/{frame['file']}: blend mode mismatch.",
+            self.assertFalse(
+                (ROOT / runtime_path).exists(),
+                f"S01/{frame['integration']['id']}/{runtime_name}: stale runtime file present.",
             )
 
     def test_layer_coverage_and_runtime_sequence_frames(self):
-        expected = {
-            "l0_behind": 44,
-            "l1_base": 1,
-            "l2_dynamic": 225,
-            "l3_occlusion": 14,
-            "l4_fx_light": 14,
-        }
         actual = Counter(
             entry["layer"]
             for entry in self.runtime["assets"]
             if entry.get("status") == "approved"
             and f"/scenes/{SCENE}/" in entry.get("file", "")
         )
-        self.assertEqual(dict(actual), expected, f"S01 layer coverage mismatch: {dict(actual)}")
+        self.assertEqual(dict(actual), {}, f"S01 runtime entries should be empty: {dict(actual)}")
         for layer, frame in self.metadata:
             sequence = frame.get("sequence")
             if not sequence:
