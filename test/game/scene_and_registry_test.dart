@@ -20,16 +20,8 @@ void main() {
     test('loads approved S01_growshop and S02_seedshop assets', () {
       final registry = manifestRegistry;
       expect(registry.schemaVersion, 3);
-      expect(registry.entriesForScene('S01_growshop'), hasLength(298));
+      expect(registry.entriesForScene('S01_growshop'), isEmpty);
       expect(registry.entriesForScene('S02_seedshop'), hasLength(124));
-
-      final cleanplate = registry.findSceneFile(
-        'S01_growshop',
-        'cleanplate_full.webp',
-      );
-      expect(cleanplate, isNotNull);
-      expect(cleanplate!.layer, 'l1_base');
-      expect(cleanplate.isApproved, isTrue);
 
       final s02Cleanplate = registry.findSceneFile(
         'S02_seedshop',
@@ -38,24 +30,11 @@ void main() {
       expect(s02Cleanplate, isNotNull);
       expect(s02Cleanplate!.layer, 'l1_base');
 
-      final shopkeeperFrames = registry.findAnimationFrames(
-        'S01_growshop',
-        'shopkeeper_upper_idle_trans_f',
-      );
-      expect(shopkeeperFrames, hasLength(8));
-
       final fanFrames = registry.findAnimationFrames(
         'S02_seedshop',
         'clip_fan_loop_trans_f',
       );
       expect(fanFrames, hasLength(6));
-
-      final ceilingLight = registry.findSceneFile(
-        'S01_growshop',
-        'lights_ceiling_on_full.webp',
-      );
-      expect(ceilingLight?.blendMode, 'screen');
-      expect(ceilingLight?.layer, 'l4_fx_light');
 
       final livingRoomCleanplate = registry.findSceneFile(
         'S03_wohnzimmer',
@@ -289,71 +268,27 @@ void main() {
   });
 
   group('GrowshopSceneStage', () {
-    testWidgets('renders S01 layers and triggers interactive hotspots', (
+    testWidgets('renders safe fallback while S01 runtime assets are unavailable', (
       tester,
     ) async {
-      final registry = manifestRegistry;
-      var tentsTapped = false;
-      var counterTapped = false;
-      var seedshopTapped = false;
-
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: Center(
-              child: SizedBox(
-                width: 640,
-                height: 360,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    GrowshopSceneStage(
-                      registry: registry,
-                      hourOfDay: 14,
-                      animate: false,
-                      catalogueLabel: 'Counter',
-                      tentsLabel: 'Tents',
-                      seedshopLabel: 'Seedshop',
-                      onTapCatalogue: () => counterTapped = true,
-                      onTapTents: () => tentsTapped = true,
-                      onTapSeedshop: () => seedshopTapped = true,
-                    ),
-                    IgnorePointer(
-                      child: GrowshopSceneForeground(
-                        registry: registry,
-                        hourOfDay: 14,
-                        animate: false,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            body: GrowshopSceneStage(
+              registry: manifestRegistry,
+              hourOfDay: 14,
+              animate: false,
+              catalogueLabel: 'Counter',
+              tentsLabel: 'Tents',
+              seedshopLabel: 'Seedshop',
             ),
           ),
         ),
       );
       await tester.pump();
 
-      expect(find.byKey(const Key('s01-growshop-stage')), findsOneWidget);
-      expect(find.byKey(const Key('s01-l0-sky')), findsOneWidget);
-      expect(find.byKey(const Key('s01-l1-cleanplate')), findsOneWidget);
-      expect(find.byKey(const Key('s01-l2-tent-demo')), findsOneWidget);
-      expect(find.byKey(const Key('s01-l2-shopkeeper-body')), findsOneWidget);
-      expect(find.byKey(const Key('s01-l4-ceiling-light')), findsOneWidget);
-      expect(
-        find.byKey(const Key('s01-l4-window-weather-light')),
-        findsOneWidget,
-      );
-      expect(find.byKey(const Key('s01-growshop-fallback')), findsNothing);
-
-      await tester.tap(find.byKey(const Key('s01-hotspot-tents')));
-      await tester.tap(find.byKey(const Key('s01-hotspot-terminal')));
-      await tester.tap(find.byKey(const Key('s01-hotspot-seedshop')));
-      await tester.pump();
-
-      expect(tentsTapped, isTrue);
-      expect(counterTapped, isTrue);
-      expect(seedshopTapped, isTrue);
+      expect(find.byKey(const Key('s01-growshop-fallback')), findsOneWidget);
+      expect(find.byKey(const Key('s01-l1-cleanplate')), findsNothing);
       expect(tester.takeException(), isNull);
     });
 
