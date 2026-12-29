@@ -45,7 +45,7 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: GrowshopSceneStage(
-            registry: registry,
+            registry: AssetRegistry.empty,
             hourOfDay: 14,
             animate: false,
             catalogueLabel: 'Counter',

@@ -20,7 +20,9 @@ void main() {
     test('loads approved S01_growshop and S02_seedshop assets', () {
       final registry = manifestRegistry;
       expect(registry.schemaVersion, 3);
-      expect(registry.entriesForScene('S01_growshop'), isEmpty);
+      final s01Entries = registry.entriesForScene('S01_growshop');
+      expect(s01Entries, isNotEmpty);
+      expect(s01Entries.every((entry) => entry.isApproved), isTrue);
       expect(registry.entriesForScene('S02_seedshop'), hasLength(124));
 
       final s02Cleanplate = registry.findSceneFile(
@@ -275,7 +277,7 @@ void main() {
           MaterialApp(
             home: Scaffold(
               body: GrowshopSceneStage(
-                registry: manifestRegistry,
+                registry: AssetRegistry.empty,
                 hourOfDay: 14,
                 animate: false,
                 catalogueLabel: 'Counter',
