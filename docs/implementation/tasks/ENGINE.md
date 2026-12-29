@@ -7,6 +7,7 @@
 
 ## `DEV-05` · `P0` · `OPEN` — `flutter_scene` im Hauptspiel für Android & CI scharfstellen
 - `pubspec.yaml` (`flutter_scene: ^0.25.0` / `0.25.1`), `pubspec.lock`, `android/app/src/main/AndroidManifest.xml` (`io.flutter.embedding.android.EnableFlutterGPU=true`), Headless-Test-Fallback für `flutter test`.
+- `game_assets/runtime/characters/C01_textured/c01_textured_v1.glb` (texturiertes Skin/Animation-GLB) im Asset-Check/`pubspec.yaml` mit berücksichtigen (`CHAR-13`).
 - Abnahme: APK-Build grün + `[ci:android=05_s04_grow_room]`.
 
 ## `GAME-07` · `P0` · `OPEN` — `skill_tree.json` als einzige Kursquelle
