@@ -386,6 +386,33 @@ def import_scene_documents(
             if not guide.strip():
                 raise ValueError(f"Scene {scene}: Markdown guide is empty")
 
+            layout_candidates = sorted(
+                path for path in source_dir.rglob(f"{scene}_layout.json") if path.is_file()
+            )
+            if len(layout_candidates) > 1:
+                raise ValueError(
+                    f"Scene {scene}: expected at most one {scene}_layout.json, found {len(layout_candidates)}"
+                )
+            layout_path = layout_candidates[0] if layout_candidates else None
+            layout_bytes = layout_path.read_bytes() if layout_path else None
+            if layout_path is not None:
+                try:
+                    layout_data = json.loads(layout_bytes.decode("utf-8-sig"))
+                except (UnicodeError, json.JSONDecodeError) as exc:
+                    raise ValueError(f"Scene {scene}: invalid layout JSON {layout_path.name}: {exc}") from exc
+                if not isinstance(layout_data, dict):
+                    raise ValueError(f"Scene {scene}: layout root must be a JSON object.")
+                if layout_data.get("scene_id") != scene:
+                    raise ValueError(
+                        f"Scene {scene}: layout scene_id {layout_data.get('scene_id')!r} does not match."
+                    )
+                canvas = layout_data.get("canvas")
+                if not isinstance(canvas, dict) or not all(
+                    isinstance(canvas.get(key), int) and not isinstance(canvas.get(key), bool)
+                    and canvas.get(key) > 0 for key in ("width", "height")
+                ):
+                    raise ValueError(f"Scene {scene}: layout canvas requires positive integer width and height.")
+
             inferred_layouts = _infer_explicit_sequence_layouts(data, guide)
             for asset_id, layout in inferred_layouts:
                 warnings.append(
@@ -416,13 +443,16 @@ def import_scene_documents(
             )
             scene_dir = root / "scenes" / scene
             archive_dir = scene_dir / "_batches" / batch
+            archive_payloads = [
+                ("ASSET_MANIFEST.json", raw_bytes),
+                ("INTEGRATION_GUIDE.md", guide_bytes),
+            ]
+            if layout_path is not None and layout_bytes is not None:
+                archive_payloads.append((layout_path.name, layout_bytes))
             collision = any(
                 (archive_dir / archived_name).exists()
                 and (archive_dir / archived_name).read_bytes() != payload
-                for archived_name, payload in (
-                    ("ASSET_MANIFEST.json", raw_bytes),
-                    ("INTEGRATION_GUIDE.md", guide_bytes),
-                )
+                for archived_name, payload in archive_payloads
             )
             if collision:
                 if explicit_batch:
@@ -437,8 +467,10 @@ def import_scene_documents(
                 "scene": scene,
                 "manifest_path": manifest_path,
                 "guide_path": guide_path,
+                "layout_path": layout_path,
                 "manifest_bytes": raw_bytes,
                 "guide_bytes": guide_bytes,
+                "layout_bytes": layout_bytes,
                 "data": data,
                 "compiled": compiled,
                 "batch": batch,
@@ -474,6 +506,9 @@ def import_scene_documents(
         (archive_dir / "INTEGRATION_GUIDE.md").write_bytes(item["guide_bytes"])
         (scene_dir / "ASSET_MANIFEST.json").write_bytes(item["manifest_bytes"])
         (scene_dir / "INTEGRATION_GUIDE.md").write_bytes(item["guide_bytes"])
+        if item["layout_path"] is not None and item["layout_bytes"] is not None:
+            (archive_dir / item["layout_path"].name).write_bytes(item["layout_bytes"])
+            (scene_dir / item["layout_path"].name).write_bytes(item["layout_bytes"])
 
         index_path = scene_dir / "ASSET_IMPORT_INDEX.json"
         previous = _load_optional_json(index_path, {})
@@ -536,6 +571,7 @@ def import_scene_documents(
             "batch": item["batch"],
             "source_manifest": item["manifest_path"].name,
             "source_guide": item["guide_path"].name,
+            "layout_file": item["layout_path"].name if item["layout_path"] is not None else previous.get("layout_file"),
             "asset_count": len(merged_assets),
             "assets": merged_assets,
             "scene_metadata": scene_metadata,
@@ -552,6 +588,7 @@ def import_scene_documents(
             "total_index_assets": len(merged_assets),
             "manifest": item["manifest_path"].name,
             "guide": item["guide_path"].name,
+            "layout": item["layout_path"].name if item["layout_path"] is not None else None,
             "batch": item["batch"],
         })
 
