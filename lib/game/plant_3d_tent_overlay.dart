@@ -41,7 +41,7 @@ class Plant3DTentOverlay extends StatefulWidget {
 }
 
 class _Plant3DTentOverlayState extends State<Plant3DTentOverlay> {
-  final scene3d.Scene _scene = scene3d.Scene();
+  scene3d.Scene? _scene;
   final List<_PlantSlotRig> _rigs = [];
 
   scene3d.Node? _templateRoot;
@@ -77,18 +77,21 @@ class _Plant3DTentOverlayState extends State<Plant3DTentOverlay> {
   void dispose() {
     _disposed = true;
     _clearRigs();
-    _scene.removeAll();
+    _scene?.removeAll();
     super.dispose();
   }
 
   Future<void> _initScene() async {
     try {
+      scene3d.FlutterScene.ensureInitialized();
+      final scene = scene3d.Scene();
+      _scene = scene;
       await scene3d.Scene.initializeStaticResources();
       if (_disposed) return;
 
       // Overhead grow-LED directional light + soft studio IBL bounce; keep
       // skybox null so the 2D comic tent & 2D shop pots show seamlessly behind.
-      _scene
+      scene
         ..skybox = null
         ..environment = scene3d.EnvironmentMap.studio()
         ..environmentIntensity = 0.85
@@ -121,12 +124,13 @@ class _Plant3DTentOverlayState extends State<Plant3DTentOverlay> {
 
   void _syncPlantSlots() {
     final template = _templateRoot;
-    if (template == null) return;
+    final scene = _scene;
+    if (template == null || scene == null) return;
 
     final visibleCount = math.min(3, widget.plants.length);
     if (_rigs.length != visibleCount) {
       _clearRigs();
-      _scene.removeAll();
+      scene.removeAll();
       final xSlots = _slotXPositions(visibleCount);
       for (var i = 0; i < visibleCount; i++) {
         final instance = template.clone();
@@ -136,7 +140,7 @@ class _Plant3DTentOverlayState extends State<Plant3DTentOverlay> {
           baseX: xSlots[i],
         );
         _rigs.add(rig);
-        _scene.add(instance);
+        scene.add(instance);
       }
     }
 
@@ -155,7 +159,8 @@ class _Plant3DTentOverlayState extends State<Plant3DTentOverlay> {
   Widget build(BuildContext context) {
     if (widget.plants.isEmpty) return const SizedBox.shrink();
 
-    if (_useFallback || !_sceneReady) {
+    final scene = _scene;
+    if (_useFallback || !_sceneReady || scene == null) {
       return IgnorePointer(
         child: _HeadlessPlantFallback(
           key: const Key('tent-3d-plant-fallback'),
@@ -166,7 +171,7 @@ class _Plant3DTentOverlayState extends State<Plant3DTentOverlay> {
 
     return IgnorePointer(
       child: scene3d.SceneView(
-        _scene,
+        scene,
         key: const Key('tent-3d-plant-scene'),
         camera: scene3d.PerspectiveCamera(
           fovRadiansY: 36 * math.pi / 180,
