@@ -4,7 +4,7 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`. **Mehrere aufeinanderfolgende Einzeldatei-Commits sind ausdrücklich erlaubt** (kein atomarer Multi-File-Commit nötig).
 
 ## `GAME-11` · `P0` · `IN_PROGRESS` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
-BLOCKED: Der verbleibende rH/pH-/Stress-/DIF-Abgleich kann unter der aktuellen Vorgabe, ausschließlich ENGINE.md und betroffene Code-Dateien zu lesen, nicht gegen die maßgebliche SIM_PARAMS_REFERENCE.md verifiziert werden.
+BLOCKED: Der vollständige rH/pH-/Stress-/DIF-Abgleich ist nicht belegbar, solange die Prüfung auf ENGINE.md und betroffene Code-Dateien beschränkt bleibt und SIM_PARAMS_REFERENCE.md nicht gelesen werden darf.
 - `climate_physics.dart` + `smart_monitor_evaluator.dart` (`58dfc359`, Remote-VPD & Taupunkt-Alarme) sind formatiert & getestet. Stichprobe `plant_config.dart` vs. `SIM_PARAMS_REFERENCE.md` S. 76: Tagestemp-Ziele passen (Seedling `24 °C` ∈ `23–26`, Veg `25 °C` ∈ `24–28`, Flower `23 °C` ∈ `23–26`/`20–24`). **Hinweis:** `docs/architecture/SIM_PARAMS_REFERENCE.md` ist in Zeile 3 ausdrücklich als Lese-Quelle freigegeben; Rest-Abgleich (rH/pH/Stress-Grenzen/DIF) kann ohne Blocker abgeschlossen werden.
 
 ## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
