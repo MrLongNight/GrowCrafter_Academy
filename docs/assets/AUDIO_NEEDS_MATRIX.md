@@ -70,7 +70,7 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | `s03.journal.open` | ui | S03 · Journal/Notebook öffnen, Papier umblättern | P0-MVP | CC0-Rohkandidat vorhanden | `book-page-flip.wav`, `props-page-turn.wav`, `foley-paper-slide.wav` / `foley-paper-touch.wav`; Paper-Flip getrennt prüfen. |
 | `s03.world.doors` | sfx | S03 · Schlafzimmertür/Wohnungsausgang | P1-Polish | fehlt | Nur Tür-Foley wenn sichtbare Türanimation tatsächlich abgespielt wird; reine Navigation stumm. |
 | `s04.ambience.bedroom` | ambience | S04 · Schlafzimmer Tag/Abend/Nacht, Fensterhof | P1-Polish | CC0-Rohkandidat vorhanden | fs-329569-roomtone-bedroom-yew.ogg (barty-motion-graphics/ambience); Rohkandidat, Mix-/Hörprüfung offen. |
-| `s04.ambience.tent` | ambience | S04 · Growzelt-Innenraum Grundbett | P0-MVP | fehlt | Leises geschlossenes Zelt-/Raumtonbett; nach Innen-/Außenansicht mischen. |
+| `s04.ambience.tent` | ambience | S04 · Growzelt-Innenraum Grundbett | P0-MVP | CC0-Rohkandidat vorhanden | Rohkandidat gemäß Nutzerentscheidung: „Air vent (looped)“ (lfyaudio, Freesound 848969, 2:09, WAV 48 kHz/16-bit/Stereo, CC0; https://freesound.org/people/lfyaudio/sounds/848969/). Leiser Grundbett-Kandidat; Innen-/Außenperspektive, Pegel und Loop-Naht vor QA prüfen. Nicht gehört, nicht importiert, keine QA-/Nutzer-Hör-/Runtime-Freigabe. |
 | `s04.diffuser.loop` | loop | S04 · Aroma-Diffuser vernebelt | P1-Polish | fehlt | Leiser Geräte-Hum, solange aktiv. |
 | `s04.alarm.clock` | sfx | S04 · Retro-Doppelglockenwecker klingelt | P1-Polish | fehlt | Weckerevent als One-shot/kurze Klingelphase; nur beim Trigger. |
 | `s04.curtain.air` | loop | S04 · Gardine weht | P1-Polish | fehlt | Optionaler Luftzug; visuelle Bewegung allein kein Muss. |
