@@ -14,7 +14,7 @@
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Nie auf fehlende CI-Runs bei `.md`-Commits warten.)*
 
 ## `GAME-12` · `P0` · `IN_PROGRESS` — Stufenlose Timelapse- & 3D-Pflanzen-Visual-Brücke (`PlantVisualParams`)
-BLOCKED: DEV-Builds #397/#398 scheitern im Grow-Room-Widget-Test `plants a seed from inventory into an empty grow slot` (fehlender Key `plant-seed-option-seed_t1_01`, Zeile 427; Android-APK jeweils SKIPPED); aktueller Main-HEAD `30e9458ad99c0759b228f96b15195797c2630e96` hat 0 DEV-Push-Runs und 0 Check-Runs, Combined Status enthält ausschließlich den laut Lane-Hinweis zu ignorierenden Pre-Commit-Fehler. Ein vollständiger grüner DEV-/APK-Nachweis fehlt.
+BLOCKED: Für den zuletzt dokumentierten GAME-12-Commit `53795996fc8ccae3e8abc9cc7b2d946f23d4c251` liefert GitHub 0 Push-Runs; Combined Status enthält nur `pre-commit.ci - push: error` (laut Lane-Hinweis ignorieren). Der reproduzierte DEV-QA-Blocker bleibt der Grow-Room-Widget-Test `plants a seed from inventory into an empty grow slot` (fehlender Key `plant-seed-option-seed_t1_01`, Zeile 427; Android-APK SKIPPED); ein vollständiger grüner DEV-/APK-Nachweis fehlt.
 - Implementiert in `5c1c727` (`lib/core/sim/plant/plant_visual_params.dart` + Test, `dart format` sauber, inkl. `lerp()`, `timeAccelerationFactor` & `extraSymptoms`). CI-Lauf `52559224487` steht noch aus. `strainTintRgb` ist im Konstruktor und bei `lerp()` bereits durch unveränderliche Snapshots geschützt; Regressionstest vorhanden.
 
 ## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene`-Android-GPU-Abnahme
