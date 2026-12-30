@@ -16,7 +16,7 @@ from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-MAX_ARCHIVE_BYTES = 95_000_000
+MAX_ARCHIVE_BYTES = 99_900_000
 MANAGED_BY = "growcrafter-gemini-context-sync"
 DRIVE_API = "https://www.googleapis.com/drive/v3"
 TEXT_SUFFIXES = {
@@ -121,7 +121,7 @@ def build_archive(repository: Path, destination: Path) -> dict[str, Any]:
     if size > MAX_ARCHIVE_BYTES:
         destination.unlink(missing_ok=True)
         raise RuntimeError(
-            f"Snapshot is {size} bytes; limit is {MAX_ARCHIVE_BYTES} bytes (95 MiB). "
+            f"Snapshot is {size} bytes; limit is {MAX_ARCHIVE_BYTES} bytes (99.9 MB decimal). "
             "Reduce the allowlist rather than uploading an oversized archive."
         )
     return {"file_count": len(manifest), "archive_bytes": size}
