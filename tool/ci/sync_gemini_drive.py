@@ -11,6 +11,7 @@ import sys
 import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Any
+from urllib.request import Request as UrlRequest, urlopen
 
 from google.auth.transport.requests import Request
 from google.oauth2.service_account import Credentials
@@ -88,7 +89,54 @@ def tracked_files(repository: Path) -> list[Path]:
     return sorted(path for path in paths if path.is_file())
 
 
-def build_archive(repository: Path, destination: Path) -> dict[str, Any]:
+def fetch_git_history(token: str, limit: int = 500) -> str:
+    """Fetch recent commit metadata through the GitHub API without deepening checkout."""
+    if not token:
+        raise RuntimeError("GITHUB_TOKEN is required to include commit history.")
+    commits: list[dict[str, Any]] = []
+    page = 1
+    while len(commits) < limit:
+        page_size = min(100, limit - len(commits))
+        request = UrlRequest(
+            "https://api.github.com/repos/MrLongNight/GrowCrafter_Academy/commits"
+            f"?per_page={page_size}&page={page}",
+            headers={
+                "Accept": "application/vnd.github+json",
+                "Authorization": f"Bearer {token}",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "User-Agent": "GrowCrafter-Gemini-Context-Sync",
+            },
+        )
+        with urlopen(request, timeout=30) as response:
+            batch = json.loads(response.read().decode("utf-8"))
+        if not batch:
+            break
+        commits.extend(batch)
+        if len(batch) < page_size:
+            break
+        page += 1
+    lines = [
+        "# Git-Commit-Historie",
+        "",
+        f"Enthalten sind die letzten {len(commits)} Commits (maximal {limit}).",
+        "Quelle: GitHub-Commit-API; keine Diffs und keine Autor-E-Mail-Adressen.",
+        "",
+    ]
+    for item in commits:
+        details = item.get("commit", {})
+        author = details.get("author") or {}
+        date = (author.get("date") or "Datum unbekannt")[:10]
+        message = (details.get("message") or "(ohne Commit-Nachricht)").splitlines()[0]
+        message = message.replace("|", "\\|").strip()
+        sha = item.get("sha", "")[:12]
+        url = item.get("html_url", "")
+        lines.append(f"- {date} · {sha} · {message} ([Commit]({url}))")
+    return "\n".join(lines) + "\n"
+
+
+def build_archive(
+    repository: Path, destination: Path, extra_files: dict[str, bytes] | None = None
+) -> dict[str, Any]:
     files = tracked_files(repository)
     if not files:
         raise RuntimeError("The allowlist selected no tracked project files.")
@@ -103,6 +151,15 @@ def build_archive(repository: Path, destination: Path) -> dict[str, Any]:
             # Git LFS pointer files are not useful context and can mislead Gemini.
             if content.startswith(b"version https://git-lfs.github.com/spec/v1\n"):
                 continue
+            archive.writestr(relative, content)
+            manifest.append({
+                "path": relative,
+                "size_bytes": len(content),
+                "sha256": hashlib.sha256(content).hexdigest(),
+            })
+        for relative, content in sorted((extra_files or {}).items()):
+            if relative in {item["path"] for item in manifest}:
+                raise RuntimeError(f"Generated snapshot path collides with repository file: {relative}")
             archive.writestr(relative, content)
             manifest.append({
                 "path": relative,
@@ -184,10 +241,15 @@ def sync_archive(service: Any, folder_id: str, archive_path: Path) -> dict[str, 
 def main() -> int:
     folder_id = os.environ.get("GEMINI_DRIVE_FOLDER_ID", "").strip()
     service_json = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
+    github_token = os.environ.get("GITHUB_TOKEN", "").strip()
     repository = Path(os.environ.get("GITHUB_WORKSPACE", ".")).resolve()
     archive_path = repository / "build" / "gemini-context" / "GrowCrafter_Academy_Gemini_Context.zip"
     try:
-        summary = build_archive(repository, archive_path)
+        history = fetch_git_history(github_token)
+        summary = build_archive(
+            repository, archive_path,
+            {"GEMINI_GIT_HISTORY.md": history.encode("utf-8")},
+        )
         if not folder_id or not service_json:
             print(
                 "::notice::Gemini snapshot size check only: "
