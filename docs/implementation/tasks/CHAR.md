@@ -42,3 +42,12 @@
 1. An die vorhandene Rig-Stufe (`tools/character_factory/rig_image_to_3d_glb.py`) übergeben, `idle` und `walk` (inkl. JPEG-`baseColorTexture`- & Clip-Name-Anbindung in `lib/game/character/glb_character_model.dart` / Renderer).
 2. Toon-Shader mit Outline, Lauf-GIF und Bild in `S01`.
 - **Abnahme:** keine verzerrten Gelenke, keine rutschenden Füße; Nutzer nimmt Optik und finalen Pipeline-Workflow ab.
+
+## `CHAR-15F` · `P0` · `OPEN` — Gesicht nachträglich im Blender-Runner (kein neuer Kaggle-Lauf)
+- Neuer GitHub-Blender-Schritt nach `CHAR-15D`: Kopf-Region des GLB isolieren, Gesichtstextur aus dem Referenzbild (Frontal-Projektion) neu aufziehen, Mesh im Gesicht glätten/remeshen (Laplace, kein Rauschen); Vergleichsblatt Default- + Nahansicht. Kaggle-Parameter bleiben unverändert, solange das Ergebnis reicht.
+
+## `CHAR-15G` · `P1` · `OPEN` — Gesichts-Rig: Visemes/Ausdrücke als Blendshapes
+- Im Blender-Runner Shape Keys (Viseme A/E/I/O/U/M, Blinzeln, Lächeln, Brauen) auf dem bereinigten Kopf erzeugen und als GLB-Morph-Targets exportieren; Test: GLB lädt in `flutter_scene`, Morph-Targets vorhanden. Bildet Grundlage für Sprechanimation.
+
+## `CHAR-15H` · `P1` · `OPEN` — Pipeline-Cache: Kaggle nur bei geänderten Inputs
+- Zwischenergebnisse (Roh-GLB, Textur) als Artifact/Cache pro Input-Hash; Rig/Animation/Gesicht laufen ausschließlich im Blender-Runner (CPU, billig), Kaggle-GPU nur noch bei neuem Referenzbild oder Parameteränderung.
