@@ -5,6 +5,7 @@
 > **Batch- & Entblockungs-Regel:** Alle in dieser Lane referenzierten Docs/Specs unter `docs/` sind ausdrücklich zum **Lesen** freigegeben. Pro Stundenlauf **möglichst mehrere unabhängige `OPEN`-Tasks** abarbeiten — ist ein Task blockiert, Blocker in 1 Bullet dokumentieren und **sofort mit dem nächsten unblockierten `OPEN`-Task fortfahren** (nie den Lauf still beenden).
 
 ## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
+BLOCKED: Die Implementierung benötigt vor einem sicheren Multi-File-Commit noch die vollständige Prüfung aller aktuellen Konstruktor-, Copy-/JSON- und AdvanceMinute-Aufrufstellen von PlantState und TentClimate sowie der zugehörigen Simulationstests; die bisherige Dateiprüfung deckt diese Integrationsstellen nicht vollständig ab.
 - **Lesefreigabe (QM):** `docs/architecture/SIM_PARAMS_REFERENCE.md` ist für `GAME-11` ausdrücklich zum Lesen freigegeben. Umsetzung gemäß Datenvertrag unten + `SIM_PARAMS_REFERENCE.md`.
 - **Datenvertrag (verbindlich, rückwärtskompatibel):**
   - `PlantState`: optionales Feld `growingMedium` (`soil` | `soilless` | `hydro`, Default `soil` für Legacy-Saves). pH-Schwellen: `soil` `6.0–7.0`, `soilless`/`hydro` `5.5–6.2`.
