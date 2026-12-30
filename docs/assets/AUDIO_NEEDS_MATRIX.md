@@ -186,6 +186,8 @@ Diese Matrix ist die vollständige Bedarfsübersicht für **S01–S10, City-Map 
 | Nutzer-Hörfreigaben | 0 |
 | Runtime-Freigaben | 0 |
 
+**P0-Abgleich für AUDIO-02 (30.12.2026):** 25/25 P0-Cues sind zugeordnet: 11 `QA vorhanden`, 14 `CC0-Rohkandidat vorhanden`, 0 `fehlt`. Die 14 Rohkandidaten bleiben ungeprüft; diese Zuordnung ist weder Hörfreigabe noch Runtime-Freigabe. Die übrigen Bestandszahlen oben beziehen sich weiterhin auf alle 139 Cue-Zeilen.
+
 **Interpretation:** Die Matrix zählt Anforderungen/Cue-Familien, nicht fertige Dateien. Eine Tabellenzeile mit QA-Bestand kann mehrere Varianten/Takes benötigen; eine CC0-Zeile bleibt bis zur Hör-/Lizenzprüfung fehlend im Sinne eines freigegebenen Assets. Die 14 vorhandenen QA-Dateien sind gegen die Matrix zuzuordnen; alle anderen fehlenden Einträge erfordern Produktion/Beschaffung oder bewusste spätere Priorisierung. Die konkrete Dateistückzahl wird pro Cue-Familie, Variante, Loop-Stem und Medien-Track im Produktionsplan festgelegt.
 
 ## Technische, kreative und Integrationsregeln
