@@ -693,6 +693,60 @@ class SceneDocumentImportTests(unittest.TestCase):
             self.assertEqual(layouts["buddy_alex_idle_handover"], "row_groups")
             self.assertEqual(layouts["patrol_officer_walk"], "single_sequence")
 
+    def test_import_report_warns_about_overlapping_l2_dynamic_slots(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            source = base / "transfer"
+            source.mkdir()
+            root = base / "game_assets"
+            scene = "S01_growshop"
+            manifest = {
+                "scene_id": scene,
+                "assets": [
+                    {
+                        "id": "left_asset",
+                        "repo_target_path": f"game_assets/scenes/{scene}/l2_dynamic/left__full__raw_NEW.png",
+                        "layer": "l2_dynamic", "mode": "full", "columns": 1, "rows": 1,
+                        "frame_count": 1, "anchor": "bottom_center",
+                        "visible_dimensions_px": {"width_px": 200, "height_px": 100},
+                    },
+                    {
+                        "id": "right_asset",
+                        "repo_target_path": f"game_assets/scenes/{scene}/l2_dynamic/right__full__raw_NEW.png",
+                        "layer": "l2_dynamic", "mode": "full", "columns": 1, "rows": 1,
+                        "frame_count": 1, "anchor": "bottom_center",
+                        "visible_dimensions_px": {"width_px": 200, "height_px": 100},
+                    },
+                ],
+            }
+            layout = {
+                "scene_id": scene,
+                "canvas": {"width": 1920, "height": 1080},
+                "full_layers": {"base": []},
+                "clips": {},
+                "moving_tracks": [],
+                "slots": [
+                    {
+                        "slot_id": "left_prop", "layer": "l2_dynamic",
+                        "x": 400, "y": 500, "scale": 1, "anchor": "bottom_center",
+                        "pool": ["cell:left_asset:r0_c0"],
+                    },
+                    {
+                        "slot_id": "right_prop", "layer": "l2_dynamic",
+                        "x": 550, "y": 500, "scale": 1, "anchor": "bottom_center",
+                        "pool": ["cell:right_asset:r0_c0"],
+                    },
+                ],
+            }
+            (source / f"{scene}_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            (source / f"{scene}_summary.md").write_text("# Scene", encoding="utf-8")
+            (source / f"{scene}_layout.json").write_text(json.dumps(layout), encoding="utf-8")
+
+            result = import_scene_documents(source, root, scene_id=scene, report_path=None)
+
+            self.assertTrue(any("left_prop" in warning and "right_prop" in warning
+                                for warning in result["warnings"]))
+
     def test_imports_and_archives_scene_layout_json(self):
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
