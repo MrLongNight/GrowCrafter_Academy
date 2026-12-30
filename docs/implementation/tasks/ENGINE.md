@@ -4,6 +4,7 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`. **Mehrere aufeinanderfolgende Einzeldatei-Commits sind ausdrücklich erlaubt** (kein atomarer Multi-File-Commit nötig).
 
 ## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
+BLOCKED: Die pH-Grenzen sind nun freigegeben, aber für den ebenfalls verpflichtenden DIF-Teil fehlt im freigegebenen ENGINE-/Code-Scope ein eindeutiger Datenvertrag: Es ist nicht festgelegt, ob TentClimate gemessene Tag-/Nachtwerte, Sollwerte oder Tagesextrema persistieren soll und wie diese bei wechselnden Lampenzyklen entstehen; ohne diese Semantik wäre eine rückwärtskompatible Migration samt Regressionstests spekulativ.
 - **Nutzer-Freigabe (30.12.2026):** Rückwärtskompatibles neues Medium-Feld (`soil` vs. `soilless`/`hydro`, Legacy-Fallback über `substrateType`) sowie Tag-/Nacht-Temperatur in `TentClimate` für DIF sind ausdrücklich freigegeben.
 - **Bereits umgesetzt:** `climate_physics.dart` + `smart_monitor_evaluator.dart` (`58dfc359`, Remote-VPD & Taupunkt-Alarme), `15 °C`, `35 % rH` und blütephasige `75 % rH`-Grenze.
 - **Restarbeit:** (1) Substrat-pH-Schwellen (`Erde 6,0–7,0`, `Soilless/Hydro 5,5–6,2`) über das neue Medium-Feld inkl. Legacy-Migration & Tests; (2) Tag-/Nacht-/DIF-Abbildung in `TentClimate` rückwärtskompatibel + Tests. *(Keine bestehenden Saves verfälschen.)*
