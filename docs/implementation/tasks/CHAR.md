@@ -44,16 +44,17 @@
 2. Toon-Shader mit Outline, Lauf-GIF und Bild in `S01`.
 - **Abnahme:** keine verzerrten Gelenke, keine rutschenden Füße; Nutzer nimmt Optik und finalen Pipeline-Workflow ab.
 
-## `CHAR-15F` · `P0` · `OPEN` — GitHub-Blender-Action: Gesicht des Test-3D-Modells nachbearbeiten
-- Neuen CPU-Schritt (GitHub-Runner Blender-Action) nach `CHAR-15D` in die Pipeline einbauen und direkt am **bestehenden Test-Modell** (`char15d_apose_clean.glb`) testen (0 s Kaggle-GPU).
-- Kopf-/Gesichtsregion isolieren, Gesichtstextur per Frontal-Projektion aus dem Referenzbild neu aufziehen, Mesh im Gesicht leicht glätten (Laplace, kein Rauschen) und ein Vergleichsblatt (Default- + Nahansicht vorher/nachher) erzeugen.
+## `CHAR-15F` · `P0` · `OPEN` — GitHub-Blender-Action: Cleanup + Gesichts-Frontalprojektion (0 s GPU)
+- `cleanup_and_compare.py` + neuen Gesichtsschritt als CPU-Mode `cleanup_and_face` in `.github/workflows/char-kaggle.yml` integrieren (Input via `source_run_id` aus bestehendem `char-15c-trellis2-output`-Artifact oder direkt nach `trellis2_collect`, 0 s Kaggle-GPU).
+- Direkt am bestehenden Test-Modell (`char15c_apose_raw.glb` aus Run `52791613073` + `game_assets/source/characters/test/apose.png`) ausführen: Kopf-/Gesichtsregion isolieren, leichtes Laplace-Glätten, Gesichtstextur per Frontal-Projektion aus dem hochauflösenden Originalbild (`1500×2000`) neu aufbaken, UV-Texeldichte am Kopf erhöhen (`tex_size=2048` / Kopf-Priorität) und Vorher/Nachher-Vergleichsblatt (Default + Gesichts-Nahaufnahme) als Artifact hochladen.
 
 ## `CHAR-15G` · `P1` · `OPEN` — Gesichts-Rig: Visemes/Ausdrücke als Blendshapes
 - Im Blender-Runner Shape Keys (Viseme A/E/I/O/U/M, Blinzeln, Lächeln, Brauen) auf dem bereinigten Kopf erzeugen und als GLB-Morph-Targets exportieren; Test: GLB lädt in `flutter_scene`, Morph-Targets vorhanden. Bildet Grundlage für Sprechanimation.
 
-## `CHAR-15H` · `P1` · `OPEN` — Pipeline-Cache: Kaggle nur bei geänderten Inputs
-- Zwischenergebnisse (Roh-GLB, Textur) als Artifact/Cache pro Input-Hash; Rig/Animation/Gesicht laufen ausschließlich im Blender-Runner (CPU, billig), Kaggle-GPU nur noch bei neuem Referenzbild oder Parameteränderung.
+## `CHAR-15H` · `P1` · `OPEN` — Pipeline-Skalierung: `character_id`, Hash-Cache & Batch/Dual-T4
+- Feste Dateinamen (`char15c_apose_raw.glb` / `apose_trellis2_1024.png`) auf `character_id` umstellen + Input-Hash-Cache (Kaggle läuft nur bei neuem Bild oder Parameteränderung; Cleanup/Gesicht/Rig laufen rein auf GitHub-CPU).
+- `trellis2_infer.py` für Multi-Charakter-Batches vorbereiten (1× Setup/Queue für mehrere Bilder, optional 2 parallele ComfyUI-Worker auf `CUDA_VISIBLE_DEVICES=0` und `1`).
 
 ## `CHAR-15I` · `P0` · `OPEN` — TRELLIS.2-Parameter optimieren & 2. Testlauf mit nächstem Charakterbild
-- Günstige Parameter-Optimierung der Kaggle-GPU-Action für höhere Detail-/Gesichtstreue näher am Originalbild prüfen und anpassen (etwas längere GPU-Laufzeit ist ausdrücklich OK, wenn dadurch weniger Testläufe nötig sind).
-- **2. Pipeline-Testlauf** mit dem **nächsten** Charakter-Referenzbild (nicht erneut `apose.png`) ausführen und Ergebnis anschließend ebenfalls durch `CHAR-15D` + `CHAR-15F` (Blender-Gesichtsschritt) laufen lassen.
+- In `tools/character_factory/kaggle/trellis2_infer.py` konkrete Qualitäts-Hebel umsetzen (Peak-VRAM war nur `10,06 / 14,91 GiB`, also ~5 GiB Luft): `remesh_resolution` `512` → `768` (mit OOM-Fallback `512`), `KSampler` Steps `12` → `16–20`, `Trellis2TextureStage` CFG-Tuning (`>1.0` mit `RescaleCFG` prüfen) sowie optionalen Test von nicht-quantisierten Gewichten falls innerhalb T4-VRAM machbar.
+- **Hinweis Input:** Unter `game_assets/source/characters/` liegt aktuell nur `test/apose.png` — Parameter-Tuning direkt vorbereiten; der **2. Kaggle-Testlauf** startet sobald das nächste Charakter-Referenzbild (`game_assets/source/characters/<id>/apose.png`) vom Nutzer bzw. per Bild-Step eingecheckt ist, und läuft dann durch `CHAR-15D` + `CHAR-15F`.
