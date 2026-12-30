@@ -7,6 +7,7 @@
 - **Schritte 1–3 erledigt** (`1f733766`–`f6b568a2` + S01-Layout `wall_chalkboard`/`wall_order_terminal` + `resolveVisibleSpriteBox` in S02).
 - **Noch offen (Schritt 4):** `tool/assets/import_scene_documents.py` + `scene_action.py` — Drive-Schema-2.0-Manifest übernehmen, `cell:`→`asset:` bei `mode: trans` abfangen, Warnung bei überlappenden `l2_dynamic`-Slots.
 - Abnahme nach Code-Push: `[ci:screenshots=s01_growshop,s02_seedshop]` grün.
+- **Ausführungsblocker:** In dieser Session stehen kein lokaler Git-Checkout und kein GitHub-Actions-Dispatch zur Verfügung. Die neuen Main-Commits müssen daher in einer Git-fähigen Repository-Umgebung geprüft werden; weitere Änderungen erst nach `git pull --rebase`, Freigabe von ASSETS-08 erst nach regulärer DEV-Prüfung.
 
 ## `WORLD-13` · `P0` · `OPEN` — Szenen-Verdrahtung S03: Tür zum Schlafzimmer (S04) + Balkontür (S07)
 - S03 braucht sichtbare, funktionierende Tür → S04 (Grow-Raum) und Balkontür → S07; Positionen gegen echtes `S03.../cleanplate_full.webp` prüfen (ggf. Tür-Asset/Layout via Szenen-Pipeline). S04 nur über S03, S07 nur über S03 (kein eigenes Gebäude). `[ci:screenshots=s03_wohnzimmer]`
