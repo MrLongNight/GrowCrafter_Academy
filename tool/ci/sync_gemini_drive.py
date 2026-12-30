@@ -183,16 +183,18 @@ def sync_archive(service: Any, folder_id: str, archive_path: Path) -> dict[str, 
 def main() -> int:
     folder_id = os.environ.get("GEMINI_DRIVE_FOLDER_ID", "").strip()
     service_json = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
-    if not folder_id or not service_json:
-        print(
-            "::warning::Gemini Drive sync skipped: configure repository variable "
-            "GEMINI_DRIVE_FOLDER_ID and secret GOOGLE_SERVICE_ACCOUNT_JSON."
-        )
-        return 0
     repository = Path(os.environ.get("GITHUB_WORKSPACE", ".")).resolve()
     archive_path = repository / "build" / "gemini-context" / "GrowCrafter_Academy_Gemini_Context.zip"
     try:
         summary = build_archive(repository, archive_path)
+        if not folder_id or not service_json:
+            print(
+                "::notice::Gemini snapshot size check only: "
+                f"{summary['file_count']} files, {summary['archive_bytes']} bytes "
+                f"({summary['archive_bytes'] / 1_000_000:.3f} MB). "
+                "Upload skipped because Drive credentials are not configured."
+            )
+            return 0
         result = sync_archive(drive_service(service_json), folder_id, archive_path)
         print(
             "Gemini Drive snapshot synchronized: "
