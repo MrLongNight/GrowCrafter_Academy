@@ -35,6 +35,7 @@ BLOCKED: Der Starterkatalog ist bereits auf 457 Coins bei 500 Startcoins geteste
 - Startset + erste Samen mit 500 Coins, zweiter Grow über Ernte/Jobs erreichbar (`lib/core/config/`).
 
 ## `GAME-08` · `P1` · `OPEN` — Feature-Flag `kEnableCosmeticIap`
+BLOCKED: Im aktuellen Anwendungscode ist weder ein Cosmetic-IAP-Feature-Entry-Point noch ein entsprechendes UI-Widget vorhanden (Suche nach `kEnableCosmeticIap`/`cosmetic` ohne Treffer; `SettingsScreen` enthält keine Kosmetik-/IAP-Sektion); der Task fordert aber Widget-Tests für `false` und `true`, ohne den Zielscreen bzw. das zu steuernde bestehende Widget zu benennen. Ohne festgelegten UI-Einstieg wäre eine neue Shop-/Kosmetikoberfläche eine nicht spezifizierte Funktionserweiterung.
 - Default `false` (im Release 1.0 unsichtbar, Code bleibt erhalten); Widget-Test für `false`/`true`.
 
 ## `DEV-09` · `P1` · `OPEN` — Release-Signing & `.aab`-Workflow
