@@ -4,7 +4,7 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`. **Mehrere aufeinanderfolgende Einzeldatei-Commits sind ausdrücklich erlaubt** (kein atomarer Multi-File-Commit nötig).
 
 ## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
-BLOCKED: GAME-11 verlangt ausdrücklich den Abgleich mit docs/architecture/SIM_PARAMS_REFERENCE.md, die aktuelle Arbeitsfreigabe erlaubt jedoch ausschließlich docs/implementation/tasks/ENGINE.md und betroffene Code-Dateien. Die betroffenen Modelle (PlantState und TentClimate) sind identifiziert; vor einer fachlich vollständigen Änderung muss die Parameterreferenz ausdrücklich in den erlaubten Lesebereich aufgenommen werden. Bis dahin keine Teilimplementierung und keine READY_FOR_QM-Freigabe.
+- **Lesefreigabe (QM):** `docs/architecture/SIM_PARAMS_REFERENCE.md` ist für `GAME-11` ausdrücklich zum Lesen freigegeben. Umsetzung gemäß Datenvertrag unten + `SIM_PARAMS_REFERENCE.md`.
 - **Datenvertrag (verbindlich, rückwärtskompatibel):**
   - `PlantState`: optionales Feld `growingMedium` (`soil` | `soilless` | `hydro`, Default `soil` für Legacy-Saves). pH-Schwellen: `soil` `6.0–7.0`, `soilless`/`hydro` `5.5–6.2`.
   - `TentClimate`: optionale nullable Felder `dayTempCelsius` / `nightTempCelsius` (letzter gemessener Wert je `lampOn`-Phase, wird bei jedem `lampOn`-Tick aktualisiert; Legacy-Fallback `null`, `temperatureCelsius` bleibt erhalten). `difCelsius` = `dayTempCelsius - nightTempCelsius`, falls beide gesetzt, sonst `null`.
