@@ -5,7 +5,7 @@
 > **Batch- & Entblockungs-Regel (Ziel: bis zu 6 Tasks/Stundenlauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Stundenlauf **bis zu 6 unabhängige `OPEN`-Tasks** (überschneidungsfreie Ziel-Dateien) direkt als Code/Tests auf `main` committen. Ist ein Task blockiert, max. 1 Bullet notieren und sofort mit dem nächsten `OPEN`-Task fortfahren. **GitHub-Connector:** Kein lokales Git/Flutter/Rebase nötig — direkt per GitHub-API auf `main` committen (CI prüft automatisch; nie wegen Docs/`[skip ci]`-Commits blocken).
 
 ## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
-- **Ziel-Dateien:** `lib/core/sim/plant_state.dart`, `lib/core/sim/tent_climate.dart`, `lib/core/sim/simulation_engine.dart`, `test/core/sim/*`
+- **Ziel-Dateien:** `lib/core/sim/plant_state.dart`, `lib/core/sim/climate/tent_climate.dart`, `lib/core/sim/simulation_engine.dart`, `test/core/sim/*`
 - **Datenvertrag (verbindlich, rückwärtskompatibel):** `PlantState.growingMedium` (`soil` | `soilless` | `hydro`, Default `soil`; pH `soil` `6.0–7.0`, `soilless`/`hydro` `5.5–6.2`); `TentClimate.dayTempCelsius` / `nightTempCelsius` (nullable, je `lampOn`-Phase aktualisiert, Legacy-Fallback `null`) + `difCelsius` = `dayTempCelsius - nightTempCelsius` (oder `null`).
 - **Umsetzen:** Beide optionalen Felder inkl. `copyWith`/JSON-Save-Fallback + Unit-Tests direkt committen (CI verifiziert).
 
