@@ -2,22 +2,41 @@
 
 > Vereint `CONTENT` + `AUDIO`. **Scope:** `lib/data/content/**`, `game_assets/runtime/content/**`, `docs/content_review/**`, `docs/audio/**`, `docs/assets/AUDIO_NEEDS_MATRIX.md`, `game_assets/audio/**`, `game_assets/runtime/audio/**`, `lib/core/audio/**`.
 > KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer. `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`).
-> **Batch- & Entblockungs-Regel:** Alle in dieser Lane referenzierten Docs/Specs unter `docs/` sind ausdrücklich zum **Lesen** freigegeben. Pro Stundenlauf **möglichst mehrere unabhängige `OPEN`-Tasks** abarbeiten — ist ein Task blockiert, Blocker in 1 Bullet dokumentieren und **sofort mit dem nächsten unblockierten `OPEN`-Task fortfahren** (nie den Lauf still beenden). **GitHub-Connector:** Kein lokales Git/Flutter/Rebase nötig — direkt per GitHub-Connector auf `main` committen (CI prüft automatisch nach Code-Push; nie wegen fehlender CI-Läufe auf Docs/`[skip ci]`-Commits blocken).
+> **Batch- & Entblockungs-Regel (Ziel: bis zu 6 Tasks/Stundenlauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Stundenlauf **bis zu 6 unabhängige `OPEN`-Tasks** (überschneidungsfreie Ziel-Dateien) direkt als Code/Tests auf `main` committen. Ist ein Task blockiert, max. 1 Bullet notieren und sofort mit dem nächsten `OPEN`-Task fortfahren. **GitHub-Connector:** Kein lokales Git/Flutter/Rebase nötig — direkt per GitHub-API auf `main` committen (CI prüft automatisch; nie wegen Docs/`[skip ci]`-Commits blocken).
 
-## `AUDIO-05` · `P1` · `OPEN` — Runtime-Integration (OGG)
-- Freigegebene Cues als OGG einbinden inkl. Lautstärke/Mute, Audio-Fokus, Pause/Resume & fehlende-Datei-Test.
+## `CONTENT-05` · `P0` · `OPEN` — Release-Gate Inhalte (Prüfskript + Tests)
+- **Ziel-Dateien:** `tool/content/validate_content_release_gate.py`, `tool/content/test_validate_content_release_gate.py`
+- Read-only & fail-closed Prüfskript + Unit-Tests für DE+EN-Units (`game_assets/runtime/content/<lang>/<courseId>/<partId>.md`), Frontmatter, `approved`-Status und Fragenpools (exakt **20 Fragen/Unit** unter `<partId>_pool.json`, **35 Fragen/Stufen-Exam** unter `<courseId>_exam_pool.json`, Schema `ExamPool`/`ExamQuestion` in `lib/core/courses/exam_question.dart`). Offline-Default prüft `https://`-Syntax; Flag `--check-urls` prüft HTTP live (10 s Timeout). Setzt niemals `approved`.
 
-## `CONTENT-05` · `P1` · `OPEN` — Release-Gate Inhalte
-- Read-only & fail-closed Prüfskript (Dart oder Python unter `tool/`) + Unit-Tests für DE+EN-Units (`game_assets/runtime/content/<lang>/<courseId>/<partId>.md`), Frontmatter, `approved`-Status und Fragenpools (exakt **20 Fragen/Unit**, **35 Fragen/Stufen-Exam**; Schema gemäß `ExamPool`/`ExamQuestion` in `lib/core/courses/exam_question.dart`; setzt niemals `approved`).
-- **Verbindliche QM-Vorgaben (entblockt 30.12.2026):** (1) Kanonischer Pfad für Unit-Fragenpools: `game_assets/runtime/content/<lang>/<courseId>/<partId>_pool.json` (Stufen-Exams: `<courseId>_exam_pool.json`); (2) Quellen-Prüfung: im Offline-Default `https://`-Syntaxprüfung (deterministisch für CI), mit optionalem Flag `--check-urls` Live-HTTP-Prüfung (10 s Timeout, Redirects folgen).
-- `docs/content_review/README.md`, `CONTENT_MATRIX.md` & `skill_tree.json` sind bereits auf 20 Fragen/Unit vereinheitlicht (`f7bc152a`). Jetzt Prüfskript + Tests direkt implementieren und pushen.
+## `AUDIO-05A` · `P0` · `OPEN` — Audio-Engine-Service & OGG-Playback-Interface (ohne Cue-Freigabe-Abhängigkeit)
+- **Ziel-Dateien:** `lib/core/audio/audio_service.dart`, `lib/data/audio/ogg_audio_service.dart`, `test/data/audio/ogg_audio_service_test.dart`
+- Reines Dart-Interface (`AudioService` in `lib/core/audio/`, ohne Flutter/dart:io) + Implementierung in `lib/data/audio/` für Musik/SFX/Ambience-Kanäle, Lautstärke/Mute, Audio-Fokus, App-Pause/Resume und fehlersicheren Fallback bei fehlender `.ogg`-Datei (vollständig per Mock-/Fake-Backend testbar — wartet **nicht** auf Nutzer-Hörfreigabe!).
 
-## `CONTENT-06` · `P1` · `OPEN` — `T1`-Einsteiger-Übersicht + 2 SVG-Infografiken (Single Source of Truth)
-- **Eine Basisdatei pro Kursbaustein** als Source of Truth für **eBook**, **Podcast „Weedify“** und **Video „WeedTube“** (gleiche Fakten/Regeln; XP fest aus `skill_tree.json`: **`+60 XP`** / **`+250 XP`**; `T1_E04` inkl. `seedshop_starter_bridge`).
-- Gemini-PDF-Export wird nicht weiter verfolgt: die 2 fehlenden Infografiken (1. Lernpfad `T1_E01–E06`, 2. 3-Stufen-/Freischalt-Ablauf) sauber als **SVG** mit exakten deutschen Labels in `docs/content_review/` anlegen (optional später HTML/SVG→PDF per Workflow).
+## `CONTENT-06` · `P0` · `OPEN` — 2 SVG-Infografiken für `T1`-Einsteiger-Übersicht
+- **Ziel-Dateien:** `docs/content_review/svg/t1_learning_path.svg`, `docs/content_review/svg/t1_three_tier_unlock.svg`
+- Beide fehlenden Übersichts-Infografiken sauber als **SVG** mit exakten deutschen Labels anlegen: (1) Lernpfad `T1_E01–E06` inkl. `T1_E04` (`seedshop_starter_bridge`), (2) 3-Stufen-/Freischalt-Ablauf mit XP-Werten direkt aus `game_assets/runtime/data/skill_tree.json` (**`+60 XP`** / **`+250 XP`**). Keine eigenen Kurstexte erfinden; wartet **nicht** auf Dossier `01_`.
+
+## `CONTENT-07` · `P1` · `OPEN` — Single-Source-of-Truth Kurs-Exporter (eBook / Weedify / WeedTube)
+- **Ziel-Dateien:** `tool/content/export_course_formats.py`, `tool/content/test_export_course_formats.py`
+- Deterministischer Python-Konverter + Unit-Tests: liest eine kanonische Kurs-Markdown-Datei nach `docs/content_review/part_template.md` und erzeugt strukturierte JSON-Ableitungen für **eBook** (Abschnitte/Metadaten), **Podcast „Weedify“** (Sprecherskript + Kapitelmarker) und **Video „WeedTube“** (Storyboard-Szenen). Ändert niemals `reviewStatus`.
+
+## `CONTENT-08` · `P1` · `OPEN` — Runtime-Fragenpool-Loader & deterministischer Fragen-Zieher
+- **Ziel-Dateien:** `lib/data/content/exam_pool_loader.dart`, `test/data/content/exam_pool_loader_test.dart`
+- Lädt `<partId>_pool.json` und `<courseId>_exam_pool.json` über `AssetBundle`, parst via `ExamPool.fromJson`, zieht deterministisch mit `SeededRng` 5 Fragen (Tier 1/2) bzw. 6 Fragen (Tier 3) ohne Duplikate und liefert bei fehlendem/unvollständigem Pool ein sauberes Fehler-Ergebnis.
+
+## `CONTENT-09` · `P1` · `OPEN` — ARB- & l10n-Konsistenzprüfer (DE ↔ EN + Compliance)
+- **Ziel-Dateien:** `tool/content/check_l10n_parity.py`, `tool/content/test_check_l10n_parity.py`
+- Prüft `lib/l10n/app_de.arb` gegen `lib/l10n/app_en.arb` auf Key-Parität, identische ICU-Platzhalter, nicht-leere Texte und verbotene Händler-/Verkaufsbegriffe (`docs/legal/COMPLIANCE.md` §5).
+
+## `AUDIO-06` · `P1` · `OPEN` — Audio-Manifest-Builder & OGG-Budget-Validator
+- **Ziel-Dateien:** `tool/audio/build_audio_manifest.py`, `tool/audio/test_build_audio_manifest.py`
+- Prüft `docs/assets/AUDIO_NEEDS_MATRIX.md` gegen `game_assets/runtime/audio/` (Cue-IDs, OGG-Format, Dateigrößen-Budget) und generiert ein deterministisches Manifest (`pending_approval` für nicht freigegebene Cues; setzt niemals Freigaben).
+
+## `AUDIO-05B` · `P1` · `BLOCKED` *(wartet auf Nutzer-Hörfreigabe der OGG-Cues)* — Freigegebene OGG-Cues anbinden
+- Sobald Cues vom Nutzer freigegeben sind, über `OggAudioService` (`AUDIO-05A`) und `audio_manifest.json` (`AUDIO-06`) einbinden.
 
 ## `CONTENT-02` · `P0` · `BLOCKED` — T1 komplett (DE + EN + Fragenpools)
-- **GESTOPPT:** Vorzeitige `t1_e01_*`-Entwürfe aus `7ecff7d2` wurden gelöscht. `00_Master_Curriculum_SimParams.pdf` (1:1-Match, 157/157 Einheiten) und `T2–T5` (v1.1+) liegen vor; es fehlt noch das **Einzel-Dossier `01_` (T1)** vom Nutzer. Keine eigenen Kurstexte/Fragen schreiben!
+- Wartet auf das **Einzel-Dossier `01_` (T1)** vom Nutzer (`00_Master_Curriculum_SimParams.pdf` und `T2–T5` liegen vor). Keine eigenen Kurstexte/Fragen vorab schreiben!
 
 ## `CONTENT-03` · `P1` · `BLOCKED` — T9 (Ernte, Trocknung, Curing)
 - Wartet auf das **Einzel-Dossier `09_` (T9)** vom Nutzer — keine Fragen vorab erstellen.
@@ -27,4 +46,3 @@
 
 ## `AUDIO-03` · `P2` · `BLOCKED` — TTS / Voice (`qwen3-tts`)
 - Geparkt für Stufe 3/5 (nicht gestrichen).
-- **Folgeprüfung 30.12.2026, 19:49 CET:** Aktueller `main`-HEAD: `d6a5257afc5d043187de31d3b53543ef1169ac19` ([Commit](https://github.com/MrLongNight/GrowCrafter_Academy/commit/d6a5257afc5d043187de31d3b53543ef1169ac19)). Für exakt diesen SHA liefert die GitHub-Actions-Push-Abfrage keine Workflow-Runs. Der einzige gemeldete Commit-Status ist `pre-commit.ci - push: error` ([Status](https://results.pre-commit.ci/run/github/1486432070/1798656433.JGB8fy06StClVyusmfEytw)); dieser wird gemäß Lane-Regel wegen fehlender `.pre-commit-config.yaml` nicht als fachlicher Gate-Run gewertet. Es liegt somit kein vollständig grüner CI-Nachweis vor. `READY_FOR_QM` ist ausgeschlossen. Die zuvor dokumentierten drei fachlichen Eingaben für `CONTENT-05` fehlen weiterhin; es gibt deshalb keine belastbare Implementierung des Poolvalidators/Quellenchecks. `AUDIO-05` wartet auf Cue-Freigaben, `CONTENT-06` auf das T1-Einzeldossier `01_`. Kein Inhaltsartefakt wurde erzeugt oder freigegeben; KI-Inhalte bleiben `needsReview`.

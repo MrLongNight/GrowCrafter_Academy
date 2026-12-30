@@ -2,35 +2,47 @@
 
 > Vereint `DEV` + `GAME`. **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**`. **Lese-Quelle:** `docs/architecture/SIM_PARAMS_REFERENCE.md`, `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` (explizit freigegeben).
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`. **Mehrere aufeinanderfolgende Einzeldatei-Commits sind ausdrücklich erlaubt** (kein atomarer Multi-File-Commit nötig).
-> **Batch- & Entblockungs-Regel:** Alle in dieser Lane referenzierten Docs/Specs unter `docs/` sind ausdrücklich zum **Lesen** freigegeben. Pro Stundenlauf **möglichst mehrere unabhängige `OPEN`-Tasks** abarbeiten — ist ein Task blockiert, Blocker in 1 Bullet dokumentieren und **sofort mit dem nächsten unblockierten `OPEN`-Task fortfahren** (nie den Lauf still beenden). **GitHub-Connector:** Kein lokales Git/Flutter/Rebase nötig — direkt per GitHub-Connector auf `main` committen (CI prüft automatisch nach Code-Push; nie wegen fehlender CI-Läufe auf Docs/`[skip ci]`-Commits blocken).
+> **Batch- & Entblockungs-Regel (Ziel: bis zu 6 Tasks/Stundenlauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Stundenlauf **bis zu 6 unabhängige `OPEN`-Tasks** (überschneidungsfreie Ziel-Dateien) direkt als Code/Tests auf `main` committen. Ist ein Task blockiert, max. 1 Bullet notieren und sofort mit dem nächsten `OPEN`-Task fortfahren. **GitHub-Connector:** Kein lokales Git/Flutter/Rebase nötig — direkt per GitHub-API auf `main` committen (CI prüft automatisch; nie wegen Docs/`[skip ci]`-Commits blocken).
 
 ## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
-- **Datenvertrag (verbindlich, rückwärtskompatibel):**
-  - `PlantState`: optionales Feld `growingMedium` (`soil` | `soilless` | `hydro`, Default `soil` für Legacy-Saves). pH-Schwellen: `soil` `6.0–7.0`, `soilless`/`hydro` `5.5–6.2`.
-  - `TentClimate`: optionale nullable Felder `dayTempCelsius` / `nightTempCelsius` (letzter gemessener Wert je `lampOn`-Phase, wird bei jedem `lampOn`-Tick aktualisiert; Legacy-Fallback `null`, `temperatureCelsius` bleibt erhalten). `difCelsius` = `dayTempCelsius - nightTempCelsius`, falls beide gesetzt, sonst `null`.
-- **Bereits umgesetzt:** `climate_physics.dart` + `smart_monitor_evaluator.dart` (`58dfc359`), `15 °C`, `35 % rH` und blütephasige `75 % rH`-Grenze.
-- **Umsetzen:** Beide optionalen Felder inkl. `copyWith`/JSON-Save-Fallback + Unit-Tests in `test/core/sim/` direkt umsetzen und pushen (CI verifiziert).
+- **Ziel-Dateien:** `lib/core/sim/plant_state.dart`, `lib/core/sim/tent_climate.dart`, `lib/core/sim/simulation_engine.dart`, `test/core/sim/*`
+- **Datenvertrag (verbindlich, rückwärtskompatibel):** `PlantState.growingMedium` (`soil` | `soilless` | `hydro`, Default `soil`; pH `soil` `6.0–7.0`, `soilless`/`hydro` `5.5–6.2`); `TentClimate.dayTempCelsius` / `nightTempCelsius` (nullable, je `lampOn`-Phase aktualisiert, Legacy-Fallback `null`) + `difCelsius` = `dayTempCelsius - nightTempCelsius` (oder `null`).
+- **Umsetzen:** Beide optionalen Felder inkl. `copyWith`/JSON-Save-Fallback + Unit-Tests direkt committen (CI verifiziert).
 
-## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
-- Fehlende 4 `GameEvent`-Typen (`Kurs-Abschluss`, `Equipment-Kauf`, `Samen-Saat`, `Pflegeaktion`) in `lib/core/events/game_event.dart` ergänzen, an den echten Zustands-/Session-Auslösepunkten emittieren und mit den 5 Schritten in `lib/app/my_app.dart` + Unit-Test verbinden (`[ci:screenshots=city_map,s04_grow_room]`).
+## `GAME-03` · `P0` · `OPEN` — Guided First Grow (automatische Checkliste)
+- **Ziel-Dateien:** `lib/core/events/game_event.dart`, `lib/app/my_app.dart`, `test/core/events/*`
+- Fehlende 4 `GameEvent`-Typen (`Kurs-Abschluss`, `Equipment-Kauf`, `Samen-Saat`, `Pflegeaktion`) ergänzen, an den echten Zustands-/Session-Auslösepunkten emittieren und mit den 5 Schritten + Unit-Test verbinden (`[ci:screenshots=city_map,s04_grow_room]`).
 
 ## `GAME-08` · `P1` · `OPEN` — Feature-Flag `kEnableCosmeticIap`
-- Konstante `kEnableCosmeticIap = false` in `lib/core/config/feature_flags.dart` (oder bestehender Config) anlegen; zugehörige Kosmetik-Sektion in `SettingsScreen` nur rendern wenn Flag `true` (im Release 1.0 unsichtbar); Widget-Test für `false` und `true`.
+- **Ziel-Dateien:** `lib/core/config/feature_flags.dart`, `lib/ui/settings/settings_screen.dart`, `test/ui/settings/settings_screen_test.dart`
+- Konstante `kEnableCosmeticIap = false` anlegen; zugehörige Kosmetik-Sektion in `SettingsScreen` nur rendern wenn Flag `true` (im Release 1.0 unsichtbar); Widget-Test für `false` und `true`.
 
 ## `GAME-02` · `P1` · `OPEN` — Economy-Balance
-- Startset + erste Samen mit 500 Coins (getestet: 457 Coins); zusätzlich Unit-Test absichern, dass zweiter Grow (1× Starter-Samen + Substrat-Nachkauf) aus ≤ 2 Lager-Schichten oder 1 Ernte erreichbar ist (`lib/core/config/`).
+- **Ziel-Dateien:** `lib/core/config/*`, `test/core/economy/economy_balance_test.dart`
+- Startset + erste Samen mit 500 Coins (getestet: 457 Coins); zusätzlich Unit-Test absichern, dass zweiter Grow (1× Starter-Samen + Substrat-Nachkauf) aus ≤ 2 Lager-Schichten oder 1 Ernte erreichbar ist.
 
 ## `GAME-09` · `P1` · `OPEN` — Vertical-Slice-Journey
-- Deterministischer Integration-/Service-Test T1 → Kauf → Aufbau → Saat → Ernte → Trocknung → Curing → Entsorgung inkl. Save/Load. (Alt-Kataloge wie `strains.json` erst nach Nutzer-`JA` löschen.)
+- **Ziel-Dateien:** `test/core/vertical_slice_journey_test.dart`
+- Deterministischer Integration-/Service-Test T1 → Kauf → Aufbau → Saat → Ernte → Trocknung → Curing → Entsorgung inkl. Save/Load-Roundtrip. (Alt-Kataloge wie `strains.json` nicht löschen.)
 
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
-- Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed per Widget-/Unit-Test + `[ci:screenshots=s04_grow_room]` absichern.
+- **Ziel-Dateien:** `lib/core/sim/smart_monitor_evaluator.dart`, `test/ui/game/grow_link_alerts_test.dart`
+- Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed per Unit-/Widget-Test + `[ci:screenshots=s04_grow_room]` absichern.
+
+## `DEV-11` · `P1` · `OPEN` — App-Größen- & Runtime-Asset-Budget-Check
+- **Ziel-Dateien:** `tool/ci/check_bundle_budget.py`, `tool/ci/test_check_bundle_budget.py`
+- Read-only Python-Check + Unit-Tests für `game_assets/runtime/`: prüft Gesamtgröße (Budget < 120 MB Runtime-Assets für < 150 MB AAB), Einzeldatei-Limit und verbotene Nicht-Runtime-Formate (`.png`/`.jpg`/`.wav` außerhalb erlaubter Ausnahmen); klare JSON-/CLI-Ausgabe.
+
+## `DEV-12` · `P1` · `OPEN` — Compliance- & Store-Metadaten-Check
+- **Ziel-Dateien:** `tool/ci/check_store_compliance.py`, `tool/ci/test_check_store_compliance.py`
+- Read-only Python-Check + Unit-Tests gegen `docs/legal/COMPLIANCE.md`: prüft `AndroidManifest.xml` (keine verbotenen Tracking-/Location-Permissions), zentrale KCanG-Grenzwerte in `lib/core/legal/cang_rules.dart` und verbotene Händler-/Verkaufsbegriffe in `lib/l10n/*.arb`.
+
+## `DEV-04` · `P2` · `OPEN` — E2E-Report-Helfer
+- **Ziel-Dateien:** `tool/ci/*e2e*`, `.github/workflows/dev-e2e-android.yml`
+- Code und Unit-Tests vorhanden; verifizieren, dass der Report-Helper sauber in `dev-e2e-android.yml` aufgerufen wird.
 
 ## `DEV-05` · `P0` · `REVIEW` *(wartet auf Nutzer-Sichtprüfung am Android-Gerät)* — `flutter_scene`-Android-GPU-Abnahme
-- `EnableFlutterGPU=true`, `flutter_scene: 0.25.1`, `hero_cannabis_v1.glb`, `PlantVisualParams` und `Plant3DTentOverlay` sind grün in `52599987400` & `52771808261`. Kein weiterer Code-Task nötig; wartet nur auf visuelle Prüfung am echten Gerät.
+- `EnableFlutterGPU=true`, `flutter_scene: 0.25.1`, `hero_cannabis_v1.glb`, `PlantVisualParams` und `Plant3DTentOverlay` sind grün in `52599987400` & `52851352989`. Kein weiterer Code-Task nötig.
 
 ## `DEV-09` · `P1` · `BLOCKED` *(wartet auf Upload-Keystore-Secrets vom Nutzer)* — Release-Signing & `.aab`-Workflow
 - `android/app/build.gradle.kts` + Release-Workflow (Upload-Key aus CI-Secrets, R8, `versionCode`, 16-KB-Page-Size) — erst umsetzen, sobald Upload-Keystore & Secret-Namen bereitstehen.
-
-## `DEV-04` · `P2` · `OPEN` — E2E-Report-Helfer
-- Code und Unit-Tests vorhanden; grünen Lauf von `dev-e2e-android.yml` prüfen.

@@ -2,47 +2,54 @@
 
 > Vereint `WORLD` + `ASSETS` + `CHAR`. **Scope:** `lib/game/**`, `lib/ui/game/**`, `tool/assets/**`, `tools/**`, `assets/shaders/**`, `game_assets/scenes/**`, `game_assets/runtime/scenes/**`, `game_assets/runtime/characters/**`, `game_assets/runtime/plants/**`, `.github/workflows/assets-build-hero-plant.yml`, `pubspec.yaml`, `test_screenshots/**`. **Lese-Quelle:** `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` (explizit freigegeben).
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`) — maßgeblich ist nur `DEV · Build Pipeline`.
-> **Batch- & Entblockungs-Regel:** Alle in dieser Lane referenzierten Docs/Specs unter `docs/` sind ausdrücklich zum **Lesen** freigegeben. Pro Stundenlauf **möglichst mehrere unabhängige `OPEN`-Tasks** abarbeiten — ist ein Task blockiert, Blocker in 1 Bullet dokumentieren und **sofort mit dem nächsten unblockierten `OPEN`-Task fortfahren** (nie den Lauf still beenden). **GitHub-Connector:** Kein lokales Git/Flutter/Rebase nötig — direkt per GitHub-Connector auf `main` committen (CI prüft automatisch nach Code-Push; nie wegen fehlender CI-Läufe auf Docs/`[skip ci]`-Commits blocken).
+> **Batch- & Entblockungs-Regel (Ziel: bis zu 6 Tasks/Stundenlauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Stundenlauf **bis zu 6 unabhängige `OPEN`-Tasks** (überschneidungsfreie Ziel-Dateien) direkt als Code/Tests auf `main` committen. Ist ein Task blockiert, max. 1 Bullet notieren und sofort mit dem nächsten `OPEN`-Task fortfahren. **GitHub-Connector:** Kein lokales Git/Flutter/Rebase nötig — direkt per GitHub-API auf `main` committen (CI prüft automatisch; nie wegen Docs/`[skip ci]`-Commits blocken).
 
 ## `WORLD-13` · `P0` · `OPEN` — Szenen-Verdrahtung S03: Tür zum Schlafzimmer (S04) + Balkontür (S07)
-- S03 braucht sichtbare, funktionierende Tür → S04 (Grow-Raum) und Balkontür → S07; Positionen gegen echtes `S03.../cleanplate_full.webp` prüfen (ggf. Tür-Asset/Layout via Szenen-Pipeline). S04 nur über S03, S07 nur über S03 (kein eigenes Gebäude). `[ci:screenshots=s03_wohnzimmer]`
+- **Ziel-Dateien:** `lib/ui/game/world_stage_screen.dart`, `lib/game/walker_character.dart`, `test/game/walker_and_world_stage_test.dart`
+- S03 braucht sichtbare, funktionierende Tür → S04 (Grow-Raum) und Balkontür → S07; Positionen gegen echtes `S03.../cleanplate_full.webp` prüfen (Badges sichtbar). S04 nur über S03, S07 nur über S03 (kein eigenes Gebäude). `[ci:screenshots=s03_wohnzimmer]`
 
 ## `WORLD-14` · `P0` · `OPEN` — Stadtkarte: Pins korrekt, keine gesperrten Szenen, kein 7-Icon-Menü
-- Pins an `city_master.webp` kalibrieren (Stadtpark liegt oben links im Park), S07-Pin entfernen, gesperrte Szenen nicht anzeigen, Aktions-Toolbar aus `CityMapScreen` entfernen (Funktionen über Welt-HUD erreichbar). Startpunkt: [`qm-draft-world13-15.patch`](../qm-draft-world13-15.patch) (`git apply`, QM-Entwurf; Analyzer sauber, nur 1 Test rot: `my_app_navigation_test` „wires default warehouse job…“ – Szenenwechsel nach S03 greift bei gesetzter Arbeitsschicht nicht, Karte bleibt oben; Ursache klären, Test nicht abschwächen). Tests in `city_map_screen_test`, `widget_test`, `my_app_navigation_test` anpassen. `[ci:screenshots=city_map]`
+- **Ziel-Dateien:** `lib/ui/game/city_map_screen.dart`, `lib/app/my_app.dart`, `test/ui/game/city_map_screen_test.dart`, `test/widget_test.dart`, `test/app/my_app_navigation_test.dart`
+- Pins an `city_master.webp` kalibrieren (Stadtpark oben links im Park), S07-Pin entfernen, gesperrte Szenen ausblenden, Aktions-Toolbar entfernen (Funktionen über Welt-HUD). Referenz-Entwurf: [`qm-draft-world13-15.patch`](../qm-draft-world13-15.patch) (dort nur 1 Test offen: `my_app_navigation_test` „wires default warehouse job…“ — Ursache sauber lösen, Test nicht abschwächen). `[ci:screenshots=city_map]`
 
 ## `WORLD-15` · `P0` · `OPEN` — S04 Grow-Raum: echte Szene statt Code-Zelt, Tagebuch-Panel prüfen
-- `TentInteriorStage` nutzt `S04.../cleanplate_full.webp` / `tent_interior_cleanplate_full.webp` statt `_TentRoomPainter` (nur Fallback). Platzhalter-Panel „Grow-Tagebuch" im `GrowRoomScreen` entfernen oder mit echten Daten füllen (siehe `WORLD-04`). 3D-Pflanzen sichtbar sobald gepflanzt. `[ci:screenshots=s04_schlafzimmer]`
-
-## `CHAR` — Ausgelagert nach [`CHAR.md`](CHAR.md)
-- `CHAR-08`, `CHAR-09`, `CHAR-12`, `CHAR-13`, `CHAR-14` wurden durch **`CHAR-15A`–`15E`** in [`docs/implementation/tasks/CHAR.md`](CHAR.md) ersetzt (aktuell `CHAR-15A` `DONE`; die Bestands- und Lizenzdokumentation liegt vor).
-
-## `WORLD-12` · `P1` · `OPEN` — 360°-Pflanzen-Inspektor (Lupe) für Diagnose & Ernte-Check
-- Freigegeben (`WORLD-06` grün in `52599987400` & `52771808261`): Beim Antippen einer Pflanze im Growzelt öffnet sich eine Zoom-Ansicht, die nur die gewählte 3D-Pflanze mit `OrbitCameraController` (360° drehbar) und Raycast-Picking auf Blätter/Buds zeigt (trotz fester 2D-Töpfe im Zelt). Abnahme: Widget-Test + `[ci:screenshots=s04_grow_room_open]`.
-
-## `WORLD-06B` · `P2` · `OPEN` — Optionales Custom-`.fmat`-Shader-Upgrade für 3D-Pflanzen
-- Basis-Integration (`Plant3DTentOverlay` via `flutter_scene` 0.25.1, 3-Clip-Blending, 3 Morph-Targets, PBR-Tint, 2D-Topf-Feuchte-Sync & Headless-Fallback) ist abgeschlossen (`4a4f6c6`–`dad5ade`, grün in `52599987400` & `52771808261`). Optionales Upgrade: `assets/shaders/plant_comic.fmat` mit `plant_symptom_mask.webp` + Vertex-Color `Col` (lokale Blattspitzen-Verbrennung, Mehltau-Rauschen, Herbst-Fade) und `.fsceneb`-Build-Hook.
+- **Ziel-Dateien:** `lib/game/tent_interior_stage.dart`, `lib/ui/game/grow_room_screen.dart`, `test/ui/game/grow_room_screen_test.dart`
+- `TentInteriorStage` nutzt `S04.../cleanplate_full.webp` / `tent_interior_cleanplate_full.webp` statt `_TentRoomPainter` (nur Fallback). Platzhalter-Panel „Grow-Tagebuch“ im `GrowRoomScreen` entfernen oder mit echten Verlaufsdaten füllen (`WORLD-04`). 3D-Pflanzen sichtbar sobald gepflanzt. `[ci:screenshots=s04_grow_room]`
 
 ## `WORLD-01` · `P0` · `OPEN` — S02 Seedshop (separates Gebäude, 3 Subszenen)
-- **Nutzer-Entscheidung (29.12.2026):** Seedshop wird als **separates Gebäude** getrennt (kein Hinterzimmer im Growshop) mit **3 Subszenen**:
-  1. **Tresen** (Verkaufs-/Beratungsbereich),
-  2. **Blick Mutterpflanzenraum von außen** (Schaufenster/Schleuse),
-  3. **Mutterpflanzenraum innen** (Mutterpflanzen/Stecklinge).
-- `S02_seedshop`-Übergänge, Assets & 16:9/20:9-Screenshots entsprechend aufsetzen (`[ci:screenshots=s02_seedshop]`, `[ci:android=03_s02_seedshop]`).
+- **Ziel-Dateien:** `lib/ui/shop/dmi_seedshop_screen.dart`, `lib/game/seedshop_scene_stage.dart`, `test/ui/shop/seedshop_screen_test.dart`
+- Seedshop als **separates Gebäude** (kein Hinterzimmer im Growshop) mit **3 Subszenen**: (1) Tresen, (2) Blick Mutterpflanzenraum von außen, (3) Mutterpflanzenraum innen; Übergänge, Hotspots & 16:9/20:9-Screenshots aufsetzen (`[ci:screenshots=s02_seedshop]`, `[ci:android=03_s02_seedshop]`).
 
-## `WORLD-04` · `P1` · `OPEN` — S04 Zelt-HUD/Tagebuch
-- HUD/Tagebuchhöhe + `[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` + `[ci:android=05_s04_grow_room]` prüfen.
+## `WORLD-12` · `P1` · `OPEN` — 360°-Pflanzen-Inspektor (Lupe) für Diagnose & Ernte-Check
+- **Ziel-Dateien:** `lib/game/plant_3d_inspector_modal.dart`, `test/game/plant_3d_inspector_modal_test.dart`
+- Beim Antippen einer Pflanze im Growzelt öffnet sich eine Zoom-Ansicht der gewählten 3D-Pflanze mit `OrbitCameraController` (360° drehbar) und Raycast-Picking auf Blätter/Buds (mit Headless-Fallback für Tests). Widget-Test + `[ci:screenshots=s04_grow_room_open]`.
 
 ## `WORLD-03` · `P1` · `OPEN` — `S10` Entsorgung anbinden
-- Layout, Freigabe-Flag und Entsorgungs-Flow (`GAME-09`); mit `[ci:screenshots=s10_entsorgung]`.
-
-## `CHAR-10` · `P1` · `OPEN` — Touch-Steuerung & persistenter Kleiderschrank
-- Lücken bei Laufwegen und Outfit-Persistenz schließen (`[ci:screenshots=s03_wohnzimmer]`).
+- **Ziel-Dateien:** `lib/ui/game/disposal_screen.dart`, `test/ui/game/disposal_screen_test.dart`
+- Layout, Freigabe-Flag und Entsorgungs-Flow (`GAME-09`) mit Widget-Test + `[ci:screenshots=s10_entsorgung]`.
 
 ## `ASSETS-06` · `P1` · `OPEN` — Grafik-Lückenliste
-- `docs/implementation/assets/ASSET_GAPS.md`: fehlende Grafiken getrennt nach 1.0 vs. v1.1+.
+- **Ziel-Dateien:** `docs/implementation/assets/ASSET_GAPS.md`
+- Fehlende Grafiken über S01–S10 und Charaktere getrennt nach 1.0 vs. v1.1+ erfassen (`[skip ci]`).
+
+## `CHAR-10` · `P1` · `OPEN` — Touch-Steuerung & persistenter Kleiderschrank
+- **Ziel-Dateien:** `lib/game/character/wardrobe_persistence.dart`, `test/game/character/wardrobe_persistence_test.dart`
+- Lücken bei Laufwegen und Outfit-Persistenz schließen (`[ci:screenshots=s03_wohnzimmer]`).
+
+## `WORLD-04` · `P1` · `OPEN` — S04 Zelt-HUD/Tagebuch
+- **Ziel-Dateien:** `lib/ui/game/grow_room_screen.dart`, `test/ui/game/grow_room_screen_test.dart` *(nach `WORLD-15`)*
+- HUD-/Tagebuchhöhe auf 16:9 & 20:9 prüfen (`[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` `[ci:android=05_s04_grow_room]`).
 
 ## `WORLD-10` · `P2` · `OPEN` — Hotspot-/Viewport-Durchgang aller 1.0-Szenen
-- Hotspots ≥ 48 dp, keine Sackgassen, `[ci:viewport=all]`.
+- **Ziel-Dateien:** `test/ui/game/scene_hotspots_accessibility_test.dart`
+- Automatisierter Check: alle Hotspots ≥ 48 dp, keine Sackgassen, `[ci:viewport=all]`.
+
+## `WORLD-06B` · `P2` · `OPEN` — Optionales Custom-`.fmat`-Shader-Upgrade für 3D-Pflanzen
+- **Ziel-Dateien:** `assets/shaders/plant_comic.fmat`, `tool/assets/*shader*`
+- Optionales Upgrade auf `plant_comic.fmat` mit `plant_symptom_mask.webp` + Vertex-Color `Col` (Blattspitzen-Verbrennung, Mehltau-Rauschen, Herbst-Fade) und `.fsceneb`-Build-Hook.
+
+## `CHAR` — Ausgelagert nach [`CHAR.md`](CHAR.md)
+- 3D-Charakter-Pipeline (`CHAR-15F`, `CHAR-15I`, `CHAR-15G`, `CHAR-15H` offen in [`docs/implementation/tasks/CHAR.md`](CHAR.md)).
 
 ## `CHAR-11` · `P2` · `BLOCKED` — 2D-C01-Altlasten entfernen
 - Erst nach Referenzsuche + Nutzer-`JA`.
