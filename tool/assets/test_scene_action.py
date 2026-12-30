@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scene_action import resolve_scene
+from scene_action import l2_dynamic_overlap_warnings, resolve_scene
 
 
 class SceneActionTests(unittest.TestCase):
@@ -248,6 +248,73 @@ class SceneActionTests(unittest.TestCase):
         self.assertEqual(result["layout"]["trans_asset_references_converted"], 3)
 
 
+
+    def test_warns_when_l2_dynamic_slot_bounds_overlap(self):
+        layout = {
+            "scene_id": self.scene,
+            "canvas": {"width": 1920, "height": 1080},
+            "full_layers": {"base": ["base"]},
+            "clips": {},
+            "moving_tracks": [],
+            "slots": [
+                {
+                    "slot_id": "left_prop",
+                    "layer": "l2_dynamic",
+                    "x": 400, "y": 500, "scale": 1,
+                    "anchor": "bottom_center",
+                    "pool": ["cell:left_asset:r0_c0"],
+                },
+                {
+                    "slot_id": "right_prop",
+                    "layer": "l2_dynamic",
+                    "x": 550, "y": 500, "scale": 1,
+                    "anchor": "bottom_center",
+                    "pool": ["cell:right_asset:r0_c0"],
+                },
+                {
+                    "slot_id": "base_decoration",
+                    "layer": "l1_base",
+                    "x": 450, "y": 500, "scale": 1,
+                    "pool": ["cell:left_asset:r0_c0"],
+                },
+            ],
+        }
+        manifest = {
+            "scene_id": self.scene,
+            "assets": [
+                {
+                    "id": "left_asset",
+                    "anchor": "bottom_center",
+                    "visible_dimensions_px": {"width_px": 200, "height_px": 100},
+                },
+                {
+                    "id": "right_asset",
+                    "anchor": "bottom_center",
+                    "visible_dimensions_px": {"width_px": 200, "height_px": 100},
+                },
+            ],
+        }
+
+        warnings = l2_dynamic_overlap_warnings(layout, manifest)
+
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("left_prop", warnings[0])
+        self.assertIn("right_prop", warnings[0])
+        self.assertIn("50.0", warnings[0])
+
+    def test_overlap_analysis_skips_slots_without_explicit_dimensions(self):
+        layout = {
+            "scene_id": self.scene,
+            "slots": [{
+                "slot_id": "legacy_slot", "layer": "l2_dynamic",
+                "x": 10, "y": 10, "scale": 1, "pool": ["cell:legacy:r0_c0"],
+            }],
+        }
+        warnings = l2_dynamic_overlap_warnings(layout, {
+            "scene_id": self.scene, "assets": [{"id": "legacy"}],
+        })
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("skipped 1 l2_dynamic slot", warnings[0])
 
     def test_validates_moving_track_pool_clip_references(self):
         layout = {
