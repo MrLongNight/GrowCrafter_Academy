@@ -417,13 +417,24 @@ void main() {
     await tester.ensureVisible(plantButton);
     await tester.pump();
     await tester.tap(plantButton);
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 50)),
-    );
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
 
     final option = find.byKey(const Key('plant-seed-option-seed_t1_01'));
+    final emptyNotice = find.byKey(const Key('plant-seed-empty-notice'));
+    // The dialog loads and parses two rootBundle assets before it is shown.
+    // Wait for either terminal dialog state instead of assuming 50 ms is enough.
+    for (var attempt = 0;
+        attempt < 80 &&
+            option.evaluate().isEmpty &&
+            emptyNotice.evaluate().isEmpty;
+        attempt++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 25)),
+      );
+      await tester.pump();
+    }
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(emptyNotice, findsNothing);
     expect(option, findsOneWidget);
     await tester.tap(
       find.descendant(of: option, matching: find.byType(FilledButton)),
