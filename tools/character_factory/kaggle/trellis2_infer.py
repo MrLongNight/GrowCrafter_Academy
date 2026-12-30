@@ -182,6 +182,20 @@ def install_comfyui(scratch: Path) -> Path:
     req_file = scratch / "filtered_requirements.txt"
     req_file.write_text("\n".join(filtered) + "\n", encoding="utf-8")
     run_cmd([sys.executable, "-m", "pip", "install", "-q", "--disable-pip-version-check", "--no-cache-dir", "-r", str(req_file)])
+
+    # Workaround for PyTorch 2.11+cu130 on Tesla T4 (sm_75): cuSOLVER lacks sm_75 kernel image
+    # for batched torch.linalg.solve in UnwrapMesh (LSCM charts). Solving the small dense chart
+    # systems on CPU takes <1s and avoids cudaErrorNoKernelImageForDevice.
+    param_py = comfy_dir / "comfy_extras" / "mesh3d" / "uv_unwrap" / "parameterize.py"
+    if param_py.is_file():
+        src = param_py.read_text(encoding="utf-8")
+        old = "x = torch.linalg.solve(AtA, Atb).cpu().numpy()"
+        new = "x = torch.linalg.solve(AtA.cpu(), Atb.cpu()).numpy()"
+        if old in src:
+            param_py.write_text(src.replace(old, new, 1), encoding="utf-8")
+            log("Patched parameterize.py: LSCM torch.linalg.solve routed to CPU for sm_75 compatibility.")
+        else:
+            log("WARNING: Expected torch.linalg.solve pattern not found in parameterize.py")
     return comfy_dir
 
 
