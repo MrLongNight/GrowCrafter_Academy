@@ -13,6 +13,7 @@ from typing import Any
 from scene_spec import compile_scene_spec
 from scene_registry import validate_scene_id
 from s01_pipeline_gates import validate_l3_references, validate_manifest_counts
+from scene_action import l2_dynamic_overlap_warnings
 
 
 def _safe_scene(value: Any) -> str:
@@ -403,6 +404,7 @@ def import_scene_documents(
                     raise ValueError(f"Scene {scene}: invalid layout JSON {layout_path.name}: {exc}") from exc
                 if not isinstance(layout_data, dict):
                     raise ValueError(f"Scene {scene}: layout root must be a JSON object.")
+                warnings.extend(l2_dynamic_overlap_warnings(layout_data, data))
                 if layout_data.get("scene_id") != scene:
                     raise ValueError(
                         f"Scene {scene}: layout scene_id {layout_data.get('scene_id')!r} does not match."
