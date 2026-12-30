@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import hashlib
-import io
 import json
 import os
 import subprocess
@@ -11,20 +10,19 @@ import sys
 import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Any
-from urllib.parse import quote
 
 from google.auth.transport.requests import Request
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-MAX_ARCHIVE_BYTES = 95 * 1024 * 1024
+MAX_ARCHIVE_BYTES = 95_000_000
 MANAGED_BY = "growcrafter-gemini-context-sync"
 DRIVE_API = "https://www.googleapis.com/drive/v3"
 TEXT_SUFFIXES = {
     ".dart", ".py", ".yml", ".yaml", ".json", ".md", ".txt", ".toml",
     ".xml", ".gradle", ".properties", ".sh", ".kt", ".java", ".swift",
-    ".html", ".css", ".js", ".ts", ".sql", ".arb", ".lock", ".cfg",
+    ".html", ".css", ".js", ".ts", ".sql", ".arb", ".lock", ".cfg", ".csv",
 }
 ROOT_FILES = {
     "README.md", "CHANGELOG.md", "agents.md", "pubspec.yaml", "pubspec.lock",
@@ -32,7 +30,7 @@ ROOT_FILES = {
 }
 ALLOWED_ROOT_DIRS = {
     ".github", "docs", "lib", "tool", "tools", "test", "test_journeys",
-    "integration_test", "android", "ios", "web", "game_assets",
+    "integration_test", "android", "ios", "web", "assets", "game_assets",
 }
 DENIED_PARTS = {
     ".git", ".dart_tool", "build", "node_modules", ".idea", ".gradle",
@@ -55,9 +53,9 @@ def is_candidate(raw_path: str) -> bool:
         return False
     name = path.name
     lowered = name.casefold()
-    if lowered.startswith(".env") or lowered in {
+    if lowered.startswith(".env") or "secret" in lowered or "credential" in lowered or lowered in {
         "credentials.json", "service-account.json", "id_rsa", "id_ed25519",
-        "secrets.yaml", "secrets.yml",
+        "secrets.yaml", "secrets.yml", "key.properties", "local.properties", ".npmrc", ".pypirc",
     }:
         return False
     if path.suffix.casefold() in DENIED_SUFFIXES:
