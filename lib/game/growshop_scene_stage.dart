@@ -901,14 +901,25 @@ class _GrowshopSceneStageState extends State<GrowshopSceneStage> {
         child: ExcludeSemantics(child: image),
       ),
     );
-    if (inspector != null && inspector.showBoundsOverlay) {
-      sprite = SceneSlotBoundsOverlay(
-        slot: slot,
-        isSelected: inspector.selectedSlotId == slot.slotId,
-        anchorAlignment: anchorAlignment,
-        onTapSelect: () => inspector.selectSlot(slot.slotId),
-        child: sprite,
-      );
+    if (inspector != null &&
+        (inspector.isOpen || inspector.showBoundsOverlay)) {
+      final isSelected = inspector.selectedSlotId == slot.slotId;
+      if (isSelected || inspector.showBoundsOverlay) {
+        sprite = SceneSlotBoundsOverlay(
+          slot: slot,
+          isSelected: isSelected,
+          showDetails: inspector.showBoundsOverlay,
+          anchorAlignment: anchorAlignment,
+          onTapSelect: () => inspector.selectSlot(slot.slotId),
+          onDragDelta: stageRect.width > 0 && stageRect.height > 0
+              ? (delta) => inspector.nudgeSelected(
+                  dx: delta.dx * layout.canvasWidth / stageRect.width,
+                  dy: delta.dy * layout.canvasHeight / stageRect.height,
+                )
+              : null,
+          child: sprite,
+        );
+      }
     }
     return Positioned(
       left: left,

@@ -36,6 +36,7 @@ class SceneInspectorDrawer extends StatefulWidget {
 
 class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
   String? _copiedStatus;
+  double _dpadStepPx = 1;
 
   Future<void> _copyJson({required bool allModified}) async {
     final payload = widget.controller.exportLayoutJson(
@@ -301,6 +302,12 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
                   ),
                 ),
                 const SizedBox(height: 6),
+                _DpadControls(
+                  stepPx: _dpadStepPx,
+                  onStepChanged: (step) => setState(() => _dpadStepPx = step),
+                  onNudge: (dx, dy) => ctrl.nudgeSelected(dx: dx, dy: dy),
+                ),
+                const SizedBox(height: 6),
                 _NudgeRow(
                   label: 'X',
                   keys: const [
@@ -412,24 +419,29 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
   }
 }
 
-/// Visual box + red anchor dot + coordinate label drawn over a sprite when
-/// [SceneInspectorController.showBoundsOverlay] is enabled.
+/// Visual selection outline (white for the active asset), optional green bounds
+/// box, red anchor dot, coordinate badge, and touch-drag handle for a slot.
 class SceneSlotBoundsOverlay extends StatelessWidget {
-  /// Wraps [child] with a debug target box and anchor marker.
+  /// Wraps [child] with selection outline, optional debug box, and drag handle.
   const SceneSlotBoundsOverlay({
     required this.slot,
     required this.isSelected,
     required this.child,
     this.anchorAlignment = Alignment.bottomCenter,
+    this.showDetails = true,
     this.onTapSelect,
+    this.onDragDelta,
     super.key,
   });
 
   /// Effective slot (including live inspector tweaks).
   final SceneLayoutSlot slot;
 
-  /// Highlights the border in amber when this slot is selected.
+  /// Highlights this slot with a crisp white outline and enables dragging.
   final bool isSelected;
+
+  /// When `true`, also renders non-selected boxes, anchor dot and badge.
+  final bool showDetails;
 
   /// Normalized anchor alignment inside the sprite box.
   final Alignment anchorAlignment;
@@ -437,72 +449,222 @@ class SceneSlotBoundsOverlay extends StatelessWidget {
   /// Optional tap handler to select this slot in the drawer.
   final VoidCallback? onTapSelect;
 
+  /// Optional pan-update handler receiving screen-space drag deltas.
+  final ValueChanged<Offset>? onDragDelta;
+
   /// Underlying sprite widget.
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final borderColor = isSelected
-        ? Colors.amberAccent
-        : Colors.lightGreenAccent;
+    final borderColor = isSelected ? Colors.white : Colors.lightGreenAccent;
+    final showBorder = isSelected || showDetails;
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
       onTap: onTapSelect,
+      onPanUpdate: isSelected && onDragDelta != null
+          ? (details) => onDragDelta!(details.delta)
+          : null,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
           child,
-          Positioned.fill(
-            child: IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: borderColor,
-                    width: isSelected ? 2 : 1,
+          if (showBorder)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  key: isSelected
+                      ? Key('scene-inspector-outline-${slot.slotId}')
+                      : null,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: borderColor,
+                      width: isSelected ? 2.5 : 1,
+                    ),
+                    boxShadow: isSelected
+                        ? const [
+                            BoxShadow(
+                              color: Color(0xAA000000),
+                              blurRadius: 3,
+                              spreadRadius: 0.5,
+                            ),
+                          ]
+                        : null,
                   ),
                 ),
               ),
             ),
-          ),
-          // Red anchor dot at the authored anchor alignment.
-          Positioned.fill(
-            child: IgnorePointer(
-              child: Align(
-                alignment: anchorAlignment,
+          if (showDetails) ...[
+            // Red anchor dot at the authored anchor alignment.
+            Positioned.fill(
+              child: IgnorePointer(
+                child: Align(
+                  alignment: anchorAlignment,
+                  child: Container(
+                    width: 7,
+                    height: 7,
+                    decoration: const BoxDecoration(
+                      color: Colors.redAccent,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            // Compact slot_id + coordinates badge.
+            Positioned(
+              left: 0,
+              top: -14,
+              child: IgnorePointer(
                 child: Container(
-                  width: 7,
-                  height: 7,
-                  decoration: const BoxDecoration(
-                    color: Colors.redAccent,
-                    shape: BoxShape.circle,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 3,
+                    vertical: 1,
+                  ),
+                  color: const Color(0xCC000000),
+                  // l10n-ignore: Dev-only sprite overlay coordinate label
+                  child: Text(
+                    '${slot.slotId} (${slot.x.toStringAsFixed(0)},${slot.y.toStringAsFixed(0)} s${slot.scale.toStringAsFixed(2)})',
+                    style: TextStyle(
+                      color: borderColor,
+                      fontSize: 8.5,
+                      fontFamily: 'monospace',
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          // Compact slot_id + coordinates badge.
-          Positioned(
-            left: 0,
-            top: -14,
-            child: IgnorePointer(
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
-                color: const Color(0xCC000000),
-                // l10n-ignore: Dev-only sprite overlay coordinate label
-                child: Text(
-                  '${slot.slotId} (${slot.x.toStringAsFixed(0)},${slot.y.toStringAsFixed(0)} s${slot.scale.toStringAsFixed(2)})',
-                  style: TextStyle(
-                    color: borderColor,
-                    fontSize: 8.5,
-                    fontFamily: 'monospace',
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ),
-          ),
+          ],
         ],
       ),
+    );
+  }
+}
+
+class _DpadControls extends StatelessWidget {
+  const _DpadControls({
+    required this.stepPx,
+    required this.onStepChanged,
+    required this.onNudge,
+  });
+
+  final double stepPx;
+  final ValueChanged<double> onStepChanged;
+  final void Function(double dx, double dy) onNudge;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget dirButton(Key key, IconData icon, double dx, double dy) => InkWell(
+      key: key,
+      onTap: () => onNudge(dx, dy),
+      borderRadius: BorderRadius.circular(6),
+      child: Container(
+        width: 30,
+        height: 28,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: Colors.white12,
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(color: Colors.white30),
+        ),
+        child: Icon(icon, size: 18, color: Colors.white),
+      ),
+    );
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // l10n-ignore: Dev-only D-pad step size label
+            const Text(
+              'Schritt',
+              style: TextStyle(color: Colors.white70, fontSize: 10.5),
+            ),
+            const SizedBox(height: 4),
+            Row(
+              children: [
+                for (final s in const [1.0, 5.0, 20.0])
+                  Padding(
+                    padding: const EdgeInsets.only(right: 4),
+                    child: InkWell(
+                      key: Key('scene-inspector-dpad-step-${s.toInt()}'),
+                      onTap: () => onStepChanged(s),
+                      borderRadius: BorderRadius.circular(4),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 5,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: stepPx == s
+                              ? Colors.lightGreenAccent.withValues(alpha: 0.25)
+                              : Colors.white10,
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(
+                            color: stepPx == s
+                                ? Colors.lightGreenAccent
+                                : Colors.white24,
+                          ),
+                        ),
+                        // l10n-ignore: Dev-only pixel step button
+                        child: Text(
+                          '${s.toInt()}px',
+                          style: TextStyle(
+                            color: stepPx == s
+                                ? Colors.lightGreenAccent
+                                : Colors.white70,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ),
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            dirButton(
+              const Key('scene-inspector-dpad-up'),
+              Icons.keyboard_arrow_up,
+              0,
+              -stepPx,
+            ),
+            const SizedBox(height: 3),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                dirButton(
+                  const Key('scene-inspector-dpad-left'),
+                  Icons.keyboard_arrow_left,
+                  -stepPx,
+                  0,
+                ),
+                const SizedBox(width: 18),
+                dirButton(
+                  const Key('scene-inspector-dpad-right'),
+                  Icons.keyboard_arrow_right,
+                  stepPx,
+                  0,
+                ),
+              ],
+            ),
+            const SizedBox(height: 3),
+            dirButton(
+              const Key('scene-inspector-dpad-down'),
+              Icons.keyboard_arrow_down,
+              0,
+              stepPx,
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

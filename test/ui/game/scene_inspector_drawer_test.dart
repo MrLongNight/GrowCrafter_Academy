@@ -190,4 +190,83 @@ void main() {
     controller.toggleCarousel();
     expect(controller.autoCarousel, isFalse);
   });
+
+  testWidgets(
+    'D-pad nudges by selected pixel step and selected overlay shows white outline and drags',
+    (tester) async {
+      final controller = SceneInspectorController(
+        sceneId: 'S01_growshop',
+        layoutConfig: _sampleLayout(),
+        initiallyOpen: true,
+      );
+      addTearDown(controller.dispose);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Stack(
+              children: [
+                Positioned(
+                  left: 100,
+                  top: 100,
+                  width: 120,
+                  height: 120,
+                  child: AnimatedBuilder(
+                    animation: controller,
+                    builder: (context, _) {
+                      final slot = controller.effectiveSlot(
+                        controller.selectedSlot!,
+                      );
+                      return SceneSlotBoundsOverlay(
+                        slot: slot,
+                        isSelected: true,
+                        showDetails: false,
+                        onDragDelta: (delta) => controller.nudgeSelected(
+                          dx: delta.dx,
+                          dy: delta.dy,
+                        ),
+                        child: const SizedBox.expand(),
+                      );
+                    },
+                  ),
+                ),
+                SceneInspectorDrawer(controller: controller, enabled: true),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      // White selection outline is visible even when showDetails (Box/Anker) is off.
+      final outlineFinder = find.byKey(
+        const Key('scene-inspector-outline-wall_chalkboard'),
+      );
+      expect(outlineFinder, findsOneWidget);
+      final box = tester.widget<DecoratedBox>(outlineFinder);
+      final decoration = box.decoration as BoxDecoration;
+      expect((decoration.border! as Border).top.color, Colors.white);
+
+      // D-pad nudges 1px by default and 5px after switching step size.
+      await tester.tap(find.byKey(const Key('scene-inspector-dpad-right')));
+      await tester.tap(find.byKey(const Key('scene-inspector-dpad-up')));
+      await tester.pump();
+      expect(controller.tweakFor('wall_chalkboard').dx, 1);
+      expect(controller.tweakFor('wall_chalkboard').dy, -1);
+
+      await tester.tap(find.byKey(const Key('scene-inspector-dpad-step-5')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('scene-inspector-dpad-down')));
+      await tester.pump();
+      expect(controller.tweakFor('wall_chalkboard').dy, 4);
+
+      // Touch drag directly on the selected asset moves it.
+      await tester.drag(
+        find.byType(SceneSlotBoundsOverlay),
+        const Offset(25, -10),
+      );
+      await tester.pump();
+      expect(controller.tweakFor('wall_chalkboard').dx, greaterThan(1));
+      expect(controller.tweakFor('wall_chalkboard').dy, lessThan(4));
+    },
+  );
 }

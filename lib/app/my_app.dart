@@ -622,9 +622,10 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     final rawCompleted = checklist['completed'];
     final completed = List<bool>.generate(
       5,
-      (index) => rawCompleted is List &&
-              index < rawCompleted.length &&
-              rawCompleted[index] == true,
+      (index) =>
+          rawCompleted is List &&
+          index < rawCompleted.length &&
+          rawCompleted[index] == true,
     );
     if (toggleIndex != null && toggleIndex >= 0 && toggleIndex < 5) {
       completed[toggleIndex] = !completed[toggleIndex];
@@ -641,8 +642,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
   void _toggleFirstGrowStep(int index) =>
       _updateFirstGrowChecklist(toggleIndex: index);
 
-  void _dismissFirstGrowChecklist() =>
-      _updateFirstGrowChecklist(dismiss: true);
+  void _dismissFirstGrowChecklist() => _updateFirstGrowChecklist(dismiss: true);
 
   Widget _buildRoute(_AppRoute route) => switch (route) {
     _AppRoute.sceneTransition => SceneTransitionScreen(
@@ -834,7 +834,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         onOpenMap: () => _pushRoute(_AppRoute.cityMap),
         onOpenGrowLink: () => _pushRoute(_AppRoute.growLink),
         onOpenSettings: _openSettings,
-        onOpenSeedshop: () => _pushRoute(_AppRoute.seedshop),
         onPlayAudio: _playAudioCue,
       ),
     ),
@@ -850,7 +849,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         onOpenMap: () => _pushRoute(_AppRoute.cityMap),
         onOpenGrowLink: () => _pushRoute(_AppRoute.growLink),
         onOpenSettings: _openSettings,
-        onOpenSeedshop: () => _pushRoute(_AppRoute.seedshop),
         onPlayAudio: _playAudioCue,
       ),
     ),
