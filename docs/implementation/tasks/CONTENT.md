@@ -3,10 +3,11 @@
 > Vereint `CONTENT` + `AUDIO`. **Scope:** `lib/data/content/**`, `game_assets/runtime/content/**`, `docs/content_review/**`, `docs/audio/**`, `docs/assets/AUDIO_NEEDS_MATRIX.md`, `game_assets/audio/**`, `game_assets/runtime/audio/**`, `lib/core/audio/**`.
 > KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer. `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`).
 
-## `AUDIO-02` · `P0` · `OPEN` — Fehlende P0-Cues (Abschluss freigegeben)
+## `AUDIO-02` · `P0` · `IN_PROGRESS` — Fehlende P0-Cues (Abschluss fachlich dokumentiert; CI-Nachweis offen)
 - **Nutzer-Entscheidung (30.12.2026):** Web-Suche nach `s04.ambience.tent` **sofort stoppen**. Vorhandenen CC0-Lüfter-Loop **Freesound `848969` („Air vent (looped)“, lfyaudio, 2:09, WAV 48 kHz/16-bit/Stereo, CC0)** bzw. einen leisen Eigen-Loop als Rohkandidat für `s04.ambience.tent` in `docs/assets/AUDIO_NEEDS_MATRIX.md` eintragen.
 - **Weitere offene Rohkandidaten-Hinweise (aus Matrix):** `s02.ambience.cleanroom` (`503255`, Kinoton, CC0), `s01.fan.loop` / `s02.fan.loop` / `s04.tent.fan.loop` (`848969`, CC0).
-- **Ziel:** Matrix auf **25/25** zugeordnete P0-Cues aktualisieren (11 QA + 14 CC0-Rohkandidat, 0 fehlt), danach `AUDIO-02` als `READY_FOR_QM` melden und sofort mit **`CONTENT-06`** weitermachen. *(Keine weiteren Websuchen zu `s04.ambience.tent`!)*
+- **P0-Bilanz:** 25/25 Cue-Zeilen sind in der Matrix zugeordnet: 11 mit QA-Bestand und 14 mit CC0-Rohkandidat. Das ist eine Bestands-/Zuordnungsbilanz, keine Nutzer-Hör- oder Runtime-Freigabe; diese bleiben bei 0. Die Matrix enthält weiterhin 114 P1-Zeilen und 0 P2-Zeilen.
+- **Nächster Gate-Schritt:** `AUDIO-02` erst nach vollständig grüner CI für den exakten Commit-SHA auf `READY_FOR_QM` setzen. Der letzte geprüfte SHA `d5aadc718f3eaa1bcdb414529d1df42a3fd4e4e7` hat Combined Status `failure` (pre-commit.ci-Konfigurationsfehler; 0 GitHub Actions Check-Runs). Die dokumentierte Ausnahme ist kein grüner Gesamtnachweis. Danach mit **`CONTENT-06`** weitermachen. *(Keine weiteren Websuchen zu `s04.ambience.tent`!)*
 
 ## `AUDIO-05` · `P1` · `OPEN` — Runtime-Integration (OGG)
 - Freigegebene Cues als OGG einbinden inkl. Lautstärke/Mute, Audio-Fokus, Pause/Resume & fehlende-Datei-Test.
