@@ -3,7 +3,7 @@
 > Vereint `DEV` + `GAME`. **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**`. **Lese-Quelle:** `docs/architecture/SIM_PARAMS_REFERENCE.md`, `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` (explizit freigegeben).
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`. **Mehrere aufeinanderfolgende Einzeldatei-Commits sind ausdrücklich erlaubt** (kein atomarer Multi-File-Commit nötig).
 
-## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
+## `GAME-11` · `P0` · `IN_PROGRESS` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
 - `climate_physics.dart` + `smart_monitor_evaluator.dart` (`58dfc359`, Remote-VPD & Taupunkt-Alarme) sind formatiert & getestet. Stichprobe `plant_config.dart` vs. `SIM_PARAMS_REFERENCE.md` S. 76: Tagestemp-Ziele passen (Seedling `24 °C` ∈ `23–26`, Veg `25 °C` ∈ `24–28`, Flower `23 °C` ∈ `23–26`/`20–24`). **Hinweis:** `docs/architecture/SIM_PARAMS_REFERENCE.md` ist in Zeile 3 ausdrücklich als Lese-Quelle freigegeben; Rest-Abgleich (rH/pH/Stress-Grenzen/DIF) kann ohne Blocker abgeschlossen werden.
 
 ## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
@@ -13,7 +13,7 @@
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Nie auf fehlende CI-Runs bei `.md`-Commits warten.)*
 
-## `GAME-12` · `P0` · `IN_PROGRESS` — Stufenlose Timelapse- & 3D-Pflanzen-Visual-Brücke (`PlantVisualParams`)
+## `GAME-12` · `P0` · `BLOCKED` — Stufenlose Timelapse- & 3D-Pflanzen-Visual-Brücke (`PlantVisualParams`)
 BLOCKED: Für den Implementierungs-SHA `5c1c7271d95e3e7b48d7fee9f11b6cfa0b2a8dd9` ist weiterhin nur DEV-Lauf #381 (`52559224487`, `cancelled`) dokumentiert; ein vollständig grüner DEV-/APK-Nachweis fehlt, daher keine QM-Freigabe.
 - Implementiert in `5c1c727` (`lib/core/sim/plant/plant_visual_params.dart` + Test, `dart format` sauber, inkl. `lerp()`, `timeAccelerationFactor` & `extraSymptoms`). CI-Lauf `52559224487` steht noch aus. `strainTintRgb` ist im Konstruktor und bei `lerp()` bereits durch unveränderliche Snapshots geschützt; Regressionstest vorhanden.
 
