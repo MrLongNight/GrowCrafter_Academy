@@ -13,7 +13,7 @@ class GeminiSnapshotTests(unittest.TestCase):
         self.assertTrue(is_candidate(".github/workflows/dev-build-pipeline.yml"))
         self.assertTrue(is_candidate("game_assets/scenes/S01/manifest.json"))
         self.assertTrue(is_candidate("assets/data/catalog.json"))
-        self.assertEqual(MAX_ARCHIVE_BYTES, 95_000_000)
+        self.assertEqual(MAX_ARCHIVE_BYTES, 99_900_000)
         self.assertFalse(is_candidate("game_assets/scenes/S01/hero.webp"))
         self.assertFalse(is_candidate("assets/images/hero.png"))
         self.assertFalse(is_candidate(".env.production"))
