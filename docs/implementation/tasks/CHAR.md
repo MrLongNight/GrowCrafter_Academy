@@ -2,6 +2,7 @@
 
 > **Scope:** `tools/character_factory/**`, `.github/workflows/char-kaggle.yml`, `game_assets/source/characters/**`, `game_assets/runtime/characters/**`, `docs/implementation/char/**`, `lib/game/character/**`.
 > **Ersetzt:** `CHAR-08`, `CHAR-09`, `CHAR-12`, `CHAR-13`, `CHAR-14` (kein altes Asset löschen ohne Nutzer-`JA`).
+> **Batch- & Entblockungs-Regel:** Alle in dieser Lane referenzierten Docs/Specs unter `docs/` sind ausdrücklich zum **Lesen** freigegeben. Pro Stundenlauf **möglichst mehrere unabhängige `OPEN`-Tasks** abarbeiten (z. B. `CHAR-15F` auf CPU parallel zu `CHAR-15I`-Vorbereitung) — ist ein Task blockiert, Blocker in 1 Bullet dokumentieren und **sofort mit dem nächsten unblockierten `OPEN`-Task fortfahren**.
 
 ## Verbindliche Regeln
 1. **Strikte Reihenfolge:** Immer nur den nächsten Schritt beginnen, wenn der vorige nachweislich **grün** ist.
