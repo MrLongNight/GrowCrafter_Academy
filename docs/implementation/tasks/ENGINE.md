@@ -18,6 +18,7 @@ BLOCKED: Die Implementierung benötigt vor einem sicheren Multi-File-Commit noch
 - Fehlende 4 `GameEvent`-Typen (`Kurs-Abschluss`, `Equipment-Kauf`, `Samen-Saat`, `Pflegeaktion`) in `lib/core/events/game_event.dart` ergänzen, an den echten Auslösepunkten emittieren und mit den 5 Schritten in `lib/app/my_app.dart` + Unit-Test verbinden (`[ci:screenshots=city_map,s04_grow_room]`).
 
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
+BLOCKED: Die Codepfade für Remote-Telemetrie, Alarm-Auswertung und GrowLink-Anzeige sind vorhanden; die geforderte Prüfung des Zeitschaltuhr-Feedbacks und des vollständigen Feeds im echten Spiel benötigt eine laufende Geräte-/Emulator-Session, die in diesem Lauf nicht verfügbar ist. Ohne diese Runtime-Prüfung wäre eine weitere UI- oder Alarmänderung nicht belastbar.
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Nie auf fehlende CI-Runs bei `.md`-Commits warten.)*
 
 ## `DEV-05` · `P0` · `OPEN` — `flutter_scene`-Android-GPU-Abnahme
