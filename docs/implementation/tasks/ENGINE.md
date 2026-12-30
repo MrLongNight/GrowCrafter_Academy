@@ -22,6 +22,7 @@ BLOCKED: Die Codepfade für Remote-Telemetrie, Alarm-Auswertung und GrowLink-Anz
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Nie auf fehlende CI-Runs bei `.md`-Commits warten.)*
 
 ## `DEV-05` · `P0` · `OPEN` — `flutter_scene`-Android-GPU-Abnahme
+BLOCKED: Die verbleibende Abnahme ist ausdrücklich eine visuelle Prüfung der 3D-Pflanze auf echtem Android-Gerät oder GPU-Emulator; in diesem Lauf steht keine solche Runtime-Session bzw. kein verifizierbares Gerätebild/Video zur Verfügung. CI-Builds allein ersetzen diese Sichtprüfung nicht.
 - `EnableFlutterGPU=true`, `flutter_scene: 0.25.1`, `hero_cannabis_v1.glb` (`ASSETS-05`), `PlantVisualParams` (`GAME-12`) und `Plant3DTentOverlay` (`WORLD-06`) sind drin.
 - **Bereits grün:** `Special · Android UI-Interaction E2E (05_s04_grow_room)` in Lauf `52599987400` sowie vollständige `DEV · Build Pipeline` inkl. Release-APK (`growcrafter-academy-android-apk`) in Lauf `52771808261`. Ausstehend: visuelle Sichtprüfung der 3D-Pflanze auf echtem Android-Gerät / GPU-Emulator.
 
