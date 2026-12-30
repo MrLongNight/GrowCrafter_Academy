@@ -43,6 +43,7 @@ BLOCKED: `android/app/build.gradle.kts` signiert `release` weiterhin mit der Deb
 - `android/app/build.gradle.kts` + Release-Workflow (Upload-Key aus CI-Secrets, R8, `versionCode`, 16-KB-Page-Size).
 
 ## `DEV-04` · `P2` · `OPEN` — E2E-Report-Helfer
+BLOCKED: Der Report-Helper und seine drei Unit-Tests sind vorhanden; der geforderte grüne Lauf von `dev-e2e-android.yml` konnte in den verfügbaren Actions-Ergebnissen nicht als eigenständiger erfolgreicher Lauf verifiziert werden. Der Workflow ist als `workflow_call`/`workflow_dispatch` definiert, und die jüngsten gelisteten Push-Runs weisen keinen eigenständigen Lauf dieser Workflow-Datei aus; ohne verifizierbaren erfolgreichen Lauf darf DEV-04 nicht als abgeschlossen gelten.
 - Code und Unit-Tests vorhanden; grünen Lauf von `dev-e2e-android.yml` prüfen.
 
 ## `GAME-10` · `P2` · `OPEN` — Save-Robustheit
