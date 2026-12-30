@@ -7,25 +7,38 @@ on:
         description: "Pipeline step to run"
         required: true
         type: choice
-        default: "smoke_test"
+        default: "preprocess_and_stage"
         options:
+          - "preprocess_and_stage"
+          - "trellis2_infer"
+          - "trellis2_collect"
           - "smoke_test"
           - "collect_only"
+      input_image:
+        description: "Repo path to source A-pose PNG (for preprocess_and_stage)"
+        required: false
+        type: string
+        default: "game_assets/source/characters/test/apose.png"
+      dataset_slug:
+        description: "Private Kaggle dataset slug for staged cutout input"
+        required: false
+        type: string
+        default: "gca-char-15c-input"
       kaggle_username:
         description: "Optional Kaggle username override (auto-detected if empty)"
         required: false
         type: string
         default: ""
       kernel_slug:
-        description: "Private Kaggle kernel slug (keeps user notebooks untouched)"
+        description: "Private Kaggle kernel slug override (auto per mode if empty)"
         required: false
         type: string
-        default: "gca-char-15b-gpu-check"
+        default: ""
       timeout_seconds:
         description: "Max wait time for Kaggle kernel run (seconds)"
         required: false
         type: string
-        default: "1200"
+        default: "1800"
 
 permissions:
   contents: read
@@ -35,16 +48,192 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  kaggle-gpu-smoke:
-    name: CHAR-15B · Kaggle GPU T4x2 smoke test
-    if: ${{ inputs.mode == 'smoke_test' || inputs.mode == 'collect_only' }}
+  preprocess-and-stage:
+    name: CHAR-15C · CPU BiRefNet cutout & Kaggle dataset stage
+    if: ${{ inputs.mode == 'preprocess_and_stage' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      INPUT_IMAGE: ${{ inputs.input_image }}
+      INPUT_DATASET_SLUG: ${{ inputs.dataset_slug }}
+      INPUT_KAGGLE_USERNAME: ${{ inputs.kaggle_username }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU BiRefNet & Kaggle CLI dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check \
+            "kaggle>=2.2.6" \
+            "rembg[cpu]" \
+            "onnxruntime" \
+            "pillow>=10.1.0" \
+            "numpy>=1.25.0" \
+            "scipy"
+          kaggle --version
+
+      - name: Run CPU BiRefNet (MIT) cutout & 1024x1024 TRELLIS.2 framing
+        run: |
+          set -euo pipefail
+          python tools/character_factory/preprocess_apose.py \
+            --input "${INPUT_IMAGE}" \
+            --out-dir preprocess-out \
+            --size 1024 \
+            --pad-factor 1.06
+
+      - name: Stage cutout into private Kaggle dataset (zero GPU used)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${KAGGLE_API_TOKEN:-}" ]; then
+            echo "::error::Missing GitHub Secret KAGGLE_API_TOKEN."
+            exit 1
+          fi
+
+          python - <<'PY'
+          import csv
+          import io
+          import json
+          import os
+          import re
+          import shutil
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          def detect_username() -> str:
+              override = os.environ.get("INPUT_KAGGLE_USERNAME", "").strip()
+              if override:
+                  return override
+              try:
+                  from kaggle.api.kaggle_api_extended import KaggleApi
+                  api = KaggleApi()
+                  api.authenticate()
+                  cfg_user = api.get_config_value("username")
+                  if isinstance(cfg_user, str) and cfg_user.strip():
+                      return cfg_user.strip()
+              except Exception:
+                  pass
+              cache = Path.home() / ".kaggle" / "access_token_cache.json"
+              if cache.is_file():
+                  try:
+                      data = json.loads(cache.read_text(encoding="utf-8"))
+                      for key in ("username", "userName"):
+                          val = data.get(key)
+                          if isinstance(val, str) and val.strip():
+                              return val.strip()
+                  except Exception:
+                      pass
+              proc = subprocess.run(
+                  ["kaggle", "kernels", "list", "--mine", "--csv"],
+                  capture_output=True,
+                  text=True,
+                  timeout=30,
+                  check=False,
+              )
+              if proc.returncode == 0 and proc.stdout.strip():
+                  for row in csv.DictReader(io.StringIO(proc.stdout)):
+                      ref = (row.get("ref") or "").strip()
+                      if "/" in ref:
+                          return ref.split("/", 1)[0].strip()
+              return ""
+
+          username = detect_username()
+          if not username:
+              print("::error::Could not detect Kaggle username.")
+              sys.exit(1)
+
+          raw_slug = os.environ.get("INPUT_DATASET_SLUG", "gca-char-15c-input")
+          slug = re.sub(r"[^a-z0-9-]+", "-", raw_slug.strip().lower()).strip("-")
+          dataset_id = f"{username}/{slug}"
+
+          stage_dir = Path("/tmp/gca-kaggle-dataset")
+          if stage_dir.exists():
+              shutil.rmtree(stage_dir)
+          stage_dir.mkdir(parents=True)
+
+          for fname in ("apose_trellis2_1024.png", "apose_cutout_rgba.png", "preprocess_report.json"):
+              shutil.copy2(Path("preprocess-out") / fname, stage_dir / fname)
+
+          meta = {
+              "title": slug,
+              "id": dataset_id,
+              "licenses": [{"name": "other"}],
+          }
+          (stage_dir / "dataset-metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+
+          # Check if private dataset already exists.
+          chk = subprocess.run(
+              ["kaggle", "datasets", "status", dataset_id],
+              capture_output=True,
+              text=True,
+              timeout=30,
+              check=False,
+          )
+          if chk.returncode == 0 and "error" not in (chk.stdout + chk.stderr).lower():
+              print(f"Updating existing private Kaggle dataset: {dataset_id}")
+              res = subprocess.run(
+                  ["kaggle", "datasets", "version", "-p", str(stage_dir), "-m", "Update CHAR-15C BiRefNet cutout"],
+                  capture_output=True,
+                  text=True,
+                  timeout=120,
+                  check=False,
+              )
+          else:
+              print(f"Creating new private Kaggle dataset: {dataset_id}")
+              res = subprocess.run(
+                  ["kaggle", "datasets", "create", "-p", str(stage_dir)],
+                  capture_output=True,
+                  text=True,
+                  timeout=120,
+                  check=False,
+              )
+          print(res.stdout)
+          if res.stderr:
+              print(res.stderr)
+          if res.returncode != 0:
+              sys.exit(res.returncode)
+
+          gh_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if gh_summary:
+              rep = json.loads(Path("preprocess-out/preprocess_report.json").read_text(encoding="utf-8"))
+              with Path(gh_summary).open("a", encoding="utf-8") as f:
+                  f.write("## CHAR-15C · CPU BiRefNet Cutout & Staging\n\n")
+                  f.write(f"- **Private Kaggle Dataset:** `{dataset_id}`\n")
+                  f.write(f"- **Model:** `{rep.get('model')}`\n")
+                  f.write(f"- **Source Size:** `{rep.get('source_size')}` -> Output `{rep.get('output_size')}`\n")
+                  f.write(f"- **Foreground Coverage:** `{rep.get('foreground_coverage_ratio')}`\n")
+                  f.write(f"- **Elapsed (CPU):** `{rep.get('elapsed_seconds')}s`\n")
+          PY
+
+      - name: Upload CPU preprocess preview & outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: char-15c-preprocess
+          path: preprocess-out/
+          retention-days: 14
+
+  kaggle-gpu-run:
+    name: CHAR-15B/C · Kaggle GPU T4x2 (${{ inputs.mode }})
+    if: ${{ inputs.mode != 'preprocess_and_stage' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       INPUT_MODE: ${{ inputs.mode }}
       INPUT_KAGGLE_USERNAME: ${{ inputs.kaggle_username }}
       INPUT_KERNEL_SLUG: ${{ inputs.kernel_slug }}
+      INPUT_DATASET_SLUG: ${{ inputs.dataset_slug }}
       INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
     steps:
       - name: Checkout repository
@@ -87,18 +276,15 @@ jobs:
           def clean_slug(val: str) -> str:
               slug = re.sub(r"[^a-z0-9-]+", "-", val.strip().lower()).strip("-")
               if not slug:
-                  raise SystemExit("::error::Invalid kernel_slug.")
+                  raise SystemExit("::error::Invalid slug.")
               return slug
 
           def detect_username() -> str:
               override = os.environ.get("INPUT_KAGGLE_USERNAME", "").strip()
               if override:
                   return override
-
-              # Try official KaggleApi config/introspection first (never prints token).
               try:
                   from kaggle.api.kaggle_api_extended import KaggleApi
-
                   api = KaggleApi()
                   api.authenticate()
                   cfg_user = api.get_config_value("username")
@@ -106,8 +292,6 @@ jobs:
                       return cfg_user.strip()
               except Exception as exc:
                   print(f"Info: KaggleApi username lookup skipped ({type(exc).__name__}).")
-
-              # Check token cache populated by kaggle-cli 2.2.x.
               cache = Path.home() / ".kaggle" / "access_token_cache.json"
               if cache.is_file():
                   try:
@@ -118,8 +302,6 @@ jobs:
                               return val.strip()
                   except Exception:
                       pass
-
-              # Fallback: list own kernels via CLI and extract <owner> from ref column.
               try:
                   proc = subprocess.run(
                       ["kaggle", "kernels", "list", "--mine", "--csv"],
@@ -136,15 +318,10 @@ jobs:
                               owner = ref.split("/", 1)[0].strip()
                               if owner:
                                   return owner
-                  else:
-                      err_line = (proc.stderr or proc.stdout).strip().splitlines()[:3]
-                      print("Info: kaggle kernels list --mine status:", proc.returncode, " | ".join(err_line))
               except Exception as exc:
                   print(f"Info: CLI kernel list fallback failed ({type(exc).__name__}).")
-
               return ""
 
-          # Check quota first (also validates token auth without leaking it).
           q_proc = subprocess.run(
               ["kaggle", "quota"],
               capture_output=True,
@@ -157,41 +334,54 @@ jobs:
           print("Quota exit code:", q_proc.returncode)
           if q_proc.returncode == 0:
               print(quota_text)
-          else:
-              print("::warning::kaggle quota failed (exit " + str(q_proc.returncode) + "). Check quota.txt artifact.")
 
           username = detect_username()
           if not username:
-              print(
-                  "::error::Could not auto-detect Kaggle username from KAGGLE_API_TOKEN. "
-                  "Re-run workflow with input 'kaggle_username' (your Kaggle handle from "
-                  "https://www.kaggle.com/settings/account -> Profile URL) or add repository "
-                  "variable/secret KAGGLE_USERNAME."
-              )
+              print("::error::Could not auto-detect Kaggle username from KAGGLE_API_TOKEN.")
               sys.exit(1)
 
-          slug = clean_slug(os.environ.get("INPUT_KERNEL_SLUG", "gca-char-15b-gpu-check"))
+          mode = os.environ["INPUT_MODE"]
+          default_slug = "gca-char-15c-trellis2" if mode in ("trellis2_infer", "trellis2_collect") else "gca-char-15b-gpu-check"
+          raw_slug = os.environ.get("INPUT_KERNEL_SLUG", "").strip() or default_slug
+          slug = clean_slug(raw_slug)
           kernel_id = f"{username}/{slug}"
-          print(f"Resolved private kernel target: {kernel_id}")
 
-          gh_out = Path(os.environ["GITHUB_OUTPUT"])
-          with gh_out.open("a", encoding="utf-8") as f:
+          ds_slug = clean_slug(os.environ.get("INPUT_DATASET_SLUG", "gca-char-15c-input"))
+          dataset_id = f"{username}/{ds_slug}"
+
+          artifact_name = "char-15c-trellis2-output" if mode in ("trellis2_infer", "trellis2_collect") else "char-15b-kaggle-gpu-check"
+
+          print(f"Mode={mode} | Kernel={kernel_id} | Dataset={dataset_id}")
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as f:
               f.write(f"username={username}\n")
               f.write(f"slug={slug}\n")
               f.write(f"kernel_id={kernel_id}\n")
+              f.write(f"dataset_id={dataset_id}\n")
+              f.write(f"artifact_name={artifact_name}\n")
           PY
 
-      - name: Push private GPU T4x2 kernel (skipped in collect_only mode)
-        if: ${{ inputs.mode == 'smoke_test' }}
+      - name: Push private GPU T4x2 kernel (skipped in collect modes)
+        if: ${{ inputs.mode == 'smoke_test' || inputs.mode == 'trellis2_infer' }}
         shell: bash
         run: |
           set -euo pipefail
           KERNEL_ID="${{ steps.kaggle_meta.outputs.kernel_id }}"
           SLUG="${{ steps.kaggle_meta.outputs.slug }}"
-          TIMEOUT_SEC="${INPUT_TIMEOUT_SECONDS:-1200}"
+          DATASET_ID="${{ steps.kaggle_meta.outputs.dataset_id }}"
+          TIMEOUT_SEC="${INPUT_TIMEOUT_SECONDS:-1800}"
 
+          rm -rf /tmp/gca-kaggle-kernel
           mkdir -p /tmp/gca-kaggle-kernel
-          cp tools/character_factory/kaggle/gpu_check.py /tmp/gca-kaggle-kernel/gpu_check.py
+
+          if [ "${INPUT_MODE}" = "trellis2_infer" ]; then
+            cp tools/character_factory/kaggle/trellis2_infer.py /tmp/gca-kaggle-kernel/trellis2_infer.py
+            CODE_FILE="trellis2_infer.py"
+            DS_JSON="[\"${DATASET_ID}\"]"
+          else
+            cp tools/character_factory/kaggle/gpu_check.py /tmp/gca-kaggle-kernel/gpu_check.py
+            CODE_FILE="gpu_check.py"
+            DS_JSON="[]"
+          fi
 
           python - <<PY
           import json
@@ -200,7 +390,7 @@ jobs:
           meta = {
               "id": "${KERNEL_ID}",
               "title": "${SLUG}",
-              "code_file": "gpu_check.py",
+              "code_file": "${CODE_FILE}",
               "language": "python",
               "kernel_type": "script",
               "is_private": True,
@@ -208,7 +398,7 @@ jobs:
               "enable_tpu": False,
               "enable_internet": True,
               "machine_shape": "NvidiaTeslaT4",
-              "dataset_sources": [],
+              "dataset_sources": ${DS_JSON},
               "competition_sources": [],
               "kernel_sources": [],
               "model_sources": [],
@@ -219,10 +409,10 @@ jobs:
           )
           PY
 
-          echo "Pushing private kernel ${KERNEL_ID} (GPU T4 x2, internet=true, timeout=${TIMEOUT_SEC}s)..."
+          echo "Pushing private kernel ${KERNEL_ID} (mode=${INPUT_MODE}, GPU T4 x2, internet=true)..."
           push_out="$(kaggle kernels push -p /tmp/gca-kaggle-kernel -t "${TIMEOUT_SEC}" 2>&1)" || {
             echo "${push_out}" | tee kaggle-out/push_error.log
-            echo "::error::kaggle kernels push failed. If it mentions phone verification or permissions, verify your phone at https://www.kaggle.com/settings/account and ensure your token has kernels.update / kernels.execute."
+            echo "::error::kaggle kernels push failed."
             exit 1
           }
           echo "${push_out}" | tee kaggle-out/push.log
@@ -232,7 +422,7 @@ jobs:
         run: |
           set -euo pipefail
           KERNEL_ID="${{ steps.kaggle_meta.outputs.kernel_id }}"
-          TIMEOUT_SEC="${INPUT_TIMEOUT_SECONDS:-1200}"
+          TIMEOUT_SEC="${INPUT_TIMEOUT_SECONDS:-1800}"
           START_TS="$(date +%s)"
           poll_interval=20
           final_status=""
@@ -260,17 +450,17 @@ jobs:
           echo "Final status: ${final_status:-timeout}"
           if [ "${final_status}" != "complete" ]; then
             kaggle kernels output "${KERNEL_ID}" -p kaggle-out || true
-            echo "::error::Kaggle kernel did not complete cleanly (status=${final_status:-timeout}). Inspect artifact logs."
+            echo "::error::Kaggle kernel did not complete cleanly (status=${final_status:-timeout}). If still QUEUED/RUNNING, re-run with mode=trellis2_collect (or collect_only) instead of pushing a duplicate."
             exit 1
           fi
 
-      - name: Download kernel outputs and validate GPU report
+      - name: Download kernel outputs and validate report
         shell: bash
         run: |
           set -euo pipefail
           KERNEL_ID="${{ steps.kaggle_meta.outputs.kernel_id }}"
           kaggle kernels output "${KERNEL_ID}" -p kaggle-out
-          ls -la kaggle-out
+          ls -lh kaggle-out
 
           python - <<'PY'
           import json
@@ -278,48 +468,68 @@ jobs:
           import sys
           from pathlib import Path
 
-          report_path = Path("kaggle-out/gpu_check_report.json")
-          if not report_path.is_file():
-              print("::error::gpu_check_report.json missing from kernel outputs.")
-              sys.exit(1)
-          report = json.loads(report_path.read_text(encoding="utf-8"))
-          gpus = report.get("gpus", [])
-          if not gpus:
-              print("::error::Report contains no GPU entries.")
-              sys.exit(1)
-
-          summary_lines = [
-              "## CHAR-15B · Kaggle GPU Smoke Test",
-              "",
-              "| GPU # | Name | VRAM (MiB) | Driver |",
-              "| --- | --- | --- | --- |",
-          ]
-          for g in gpus:
-              summary_lines.append(
-                  f"| {g.get('index')} | {g.get('name')} | {g.get('vram_mib')} | {g.get('driver_version')} |"
-              )
-          summary_lines.extend(
-              [
-                  "",
-                  f"- **Internet OK:** `{report.get('internet', {}).get('ok')}`",
-                  f"- **RAM available:** `{report.get('memory_gb', {}).get('MemAvailable')} GB`",
-                  f"- **Disk free (`/kaggle/working`):** `{report.get('disk_working_gb', {}).get('free')} GB`",
-                  f"- **PyTorch CUDA available:** `{report.get('torch', {}).get('cuda_is_available')}`",
-                  f"- **HF_TOKEN in Kaggle kernel:** `{report.get('env_flags', {}).get('has_hf_token')}`",
-              ]
-          )
-          summary = "\n".join(summary_lines) + "\n"
-          print(summary)
+          mode = os.environ["INPUT_MODE"]
           gh_summary_env = os.environ.get("GITHUB_STEP_SUMMARY")
-          if gh_summary_env:
-              with Path(gh_summary_env).open("a", encoding="utf-8") as f:
-                  f.write(summary)
+
+          if mode in ("trellis2_infer", "trellis2_collect"):
+              report_path = Path("kaggle-out/infer_report.json")
+              if not report_path.is_file():
+                  print("::error::infer_report.json missing from kernel outputs.")
+                  sys.exit(1)
+              report = json.loads(report_path.read_text(encoding="utf-8"))
+              glb_path = Path("kaggle-out/char15c_apose_raw.glb")
+              metrics = report.get("glb_metrics", {})
+              summary = "\n".join(
+                  [
+                      "## CHAR-15C · TRELLIS.2 Image-to-3D Result",
+                      "",
+                      f"- **Status:** `{report.get('status')}`",
+                      f"- **Tier:** `{report.get('selected_tier')}`",
+                      f"- **Total Runtime:** `{report.get('total_runtime_seconds')}s` (setup `{report.get('setup_seconds')}s`, inference `{report.get('inference_seconds')}s`)",
+                      f"- **Peak VRAM:** `{report.get('max_peak_vram_mib')} MiB`",
+                      f"- **Triangles / Vertices:** `{metrics.get('triangles')}` / `{metrics.get('vertices')}`",
+                      f"- **GLB Size:** `{metrics.get('file_mb')} MB` (`{metrics.get('file_bytes')}` B), Images: `{metrics.get('images')}`",
+                      f"- **Pinned ComfyUI / HF:** `{report.get('pinned', {}).get('comfyui_tag')}` / `{report.get('pinned', {}).get('hf_revision', '')[:12]}` / seed `{report.get('pinned', {}).get('base_seed')}`",
+                  ]
+              ) + "\n"
+              print(summary)
+              if gh_summary_env:
+                  with Path(gh_summary_env).open("a", encoding="utf-8") as f:
+                      f.write(summary)
+              if report.get("status") != "success" or not glb_path.is_file():
+                  print(f"::error::TRELLIS.2 inference failed or GLB missing. Error: {report.get('error')}")
+                  sys.exit(1)
+          else:
+              report_path = Path("kaggle-out/gpu_check_report.json")
+              if not report_path.is_file():
+                  print("::error::gpu_check_report.json missing from kernel outputs.")
+                  sys.exit(1)
+              report = json.loads(report_path.read_text(encoding="utf-8"))
+              gpus = report.get("gpus", [])
+              if not gpus:
+                  print("::error::Report contains no GPU entries.")
+                  sys.exit(1)
+              summary_lines = [
+                  "## CHAR-15B · Kaggle GPU Smoke Test",
+                  "",
+                  "| GPU # | Name | VRAM (MiB) | Driver |",
+                  "| --- | --- | --- | --- |",
+              ]
+              for g in gpus:
+                  summary_lines.append(
+                      f"| {g.get('index')} | {g.get('name')} | {g.get('vram_mib')} | {g.get('driver_version')} |"
+                  )
+              summary = "\n".join(summary_lines) + "\n"
+              print(summary)
+              if gh_summary_env:
+                  with Path(gh_summary_env).open("a", encoding="utf-8") as f:
+                      f.write(summary)
           PY
 
-      - name: Upload Kaggle GPU check artifact
+      - name: Upload Kaggle output artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: char-15b-kaggle-gpu-check
+          name: ${{ steps.kaggle_meta.outputs.artifact_name || 'char-kaggle-output' }}
           path: kaggle-out/
           retention-days: 14
