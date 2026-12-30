@@ -48,7 +48,7 @@ def _sha(path: Path) -> str:
 
 
 def _load_display_sizes(scene_dir: Path, scene_id: str) -> dict[str, tuple[float, float]]:
-    """Read optional Schema-2.0 visible_dimensions_px scaled for interior zoom."""
+    """Compute display sizes from physical_dimensions_m * global_scale (or visible_dimensions_px fallback)."""
     manifest: dict[str, Any] | None = None
     for candidate in (
         scene_dir / "ASSET_MANIFEST.json",
@@ -67,6 +67,12 @@ def _load_display_sizes(scene_dir: Path, scene_id: str) -> dict[str, tuple[float
                     break
     if not isinstance(manifest, dict):
         return {}
+    global_scale = manifest.get("global_scale")
+    ppm = 120.0
+    if isinstance(global_scale, dict):
+        raw_ppm = global_scale.get("virtual_pixels_per_game_meter")
+        if isinstance(raw_ppm, (int, float)) and raw_ppm > 0:
+            ppm = float(raw_ppm)
     perspective = manifest.get("perspective_presentation")
     zoom = 1.0
     if isinstance(perspective, dict):
@@ -78,16 +84,30 @@ def _load_display_sizes(scene_dir: Path, scene_id: str) -> dict[str, tuple[float
         if not isinstance(asset, dict):
             continue
         asset_id = asset.get("id")
-        vis = asset.get("visible_dimensions_px")
-        if not isinstance(asset_id, str) or not isinstance(vis, dict):
+        if not isinstance(asset_id, str):
             continue
-        w = vis.get("width_px")
-        h = vis.get("height_px")
-        if not isinstance(w, (int, float)) or not isinstance(h, (int, float)):
+        w: float | None = None
+        h: float | None = None
+        phys = asset.get("physical_dimensions_m")
+        if isinstance(phys, dict):
+            wm = phys.get("width_m")
+            hm = phys.get("height_m")
+            if isinstance(wm, (int, float)) and isinstance(hm, (int, float)) and wm > 0 and hm > 0:
+                w = float(wm) * ppm
+                h = float(hm) * ppm
+        if w is None or h is None:
+            vis = asset.get("visible_dimensions_px")
+            if isinstance(vis, dict):
+                vw = vis.get("width_px")
+                vh = vis.get("height_px")
+                if isinstance(vw, (int, float)) and isinstance(vh, (int, float)) and vw > 0 and vh > 0:
+                    w = float(vw)
+                    h = float(vh)
+        if w is None or h is None:
             continue
         layer = str(asset.get("layer") or "")
         factor = zoom if layer in INTERIOR_ZOOM_LAYERS else 1.0
-        result[asset_id] = (round(float(w) * factor, 2), round(float(h) * factor, 2))
+        result[asset_id] = (round(w * factor, 2), round(h * factor, 2))
     return result
 
 
@@ -157,6 +177,49 @@ def _promote_layer_dir(
         updated_assets.append(item)
 
     updated_assets.reverse()
+
+    # Unify visible bounds across all frames belonging to the same sheet/animation
+    # so the runtime renderer applies one constant scale per sheet instead of
+    # resizing each frame individually (which causes scale pumping).
+    sheet_max_bounds: dict[tuple[str, int, int], tuple[int, int]] = {}
+    for item in updated_assets:
+        if not isinstance(item, dict):
+            continue
+        integration = item.get("integration")
+        asset_id = integration.get("id") if isinstance(integration, dict) else None
+        cw = item.get("w")
+        ch = item.get("h")
+        vw = item.get("visible_width_px")
+        vh = item.get("visible_height_px")
+        if (
+            isinstance(asset_id, str)
+            and isinstance(cw, int)
+            and isinstance(ch, int)
+            and isinstance(vw, int)
+            and isinstance(vh, int)
+            and vw > 0
+            and vh > 0
+        ):
+            key = (asset_id, cw, ch)
+            prev = sheet_max_bounds.get(key)
+            sheet_max_bounds[key] = (
+                max(prev[0], vw) if prev else vw,
+                max(prev[1], vh) if prev else vh,
+            )
+
+    for item in updated_assets:
+        if not isinstance(item, dict):
+            continue
+        integration = item.get("integration")
+        asset_id = integration.get("id") if isinstance(integration, dict) else None
+        cw = item.get("w")
+        ch = item.get("h")
+        if isinstance(asset_id, str) and isinstance(cw, int) and isinstance(ch, int):
+            shared = sheet_max_bounds.get((asset_id, cw, ch))
+            if shared is not None:
+                item["visible_width_px"] = shared[0]
+                item["visible_height_px"] = shared[1]
+
     meta["assets"] = updated_assets
     meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return len(renamed_map)
