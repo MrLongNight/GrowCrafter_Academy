@@ -1,6 +1,11 @@
 name: "GEMINI · Sync Project Context to Drive"
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "tool/ci/sync_gemini_drive.py"
   workflow_run:
     workflows:
       - "DEV · Build Pipeline"
