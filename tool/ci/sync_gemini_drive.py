@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build and synchronize a compact, current Gemini context snapshot to Google Drive."""
+# Commit metadata is retrieved through the GitHub API; checkout remains shallow.
 # A missing Drive credential intentionally leaves a measurable local size-check run.
 from __future__ import annotations
 
