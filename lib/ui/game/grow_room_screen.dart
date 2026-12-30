@@ -146,6 +146,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
       final raw = jsonDecode(
         await rootBundle.loadString(
           'game_assets/runtime/data/seedshop_strain_mapping.json',
+          cache: false,
         ),
       ) as Map<String, Object?>;
       if (!mounted) return;
@@ -728,16 +729,21 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     final catalogJson = jsonDecode(
       await rootBundle.loadString(
         'game_assets/runtime/data/seedshop_catalog.json',
+        cache: false,
       ),
     ) as Map<String, Object?>;
-    final mappingJson = jsonDecode(
-      await rootBundle.loadString(
-        'game_assets/runtime/data/seedshop_strain_mapping.json',
-      ),
-    ) as Map<String, Object?>;
+    final mapping =
+        _strainMapping ??
+        SeedshopStrainMapping.fromJson(
+          jsonDecode(
+            await rootBundle.loadString(
+              'game_assets/runtime/data/seedshop_strain_mapping.json',
+              cache: false,
+            ),
+          ) as Map<String, Object?>,
+        );
     if (!mounted) return;
     final catalog = ProductCatalog.fromJson(catalogJson);
-    final mapping = SeedshopStrainMapping.fromJson(mappingJson);
     final owned = parseInventory(game.inventory);
     final candidates =
         <({ProductCatalogProduct product, StrainDef strain, int seedsLeft})>[];
