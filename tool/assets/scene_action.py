@@ -59,6 +59,144 @@ def _resolve_source(root_path: Path, relative: PurePosixPath, target: str) -> tu
 
 
 
+
+def _asset_visible_dimensions(
+    asset: dict[str, Any], global_scale: dict[str, Any]
+) -> tuple[float, float] | None:
+    """Return dimensions in scene reference pixels when the manifest defines them."""
+    visible = asset.get("visible_dimensions_px")
+    if isinstance(visible, dict):
+        width, height = visible.get("width_px"), visible.get("height_px")
+        if (
+            isinstance(width, (int, float)) and not isinstance(width, bool) and width > 0
+            and isinstance(height, (int, float)) and not isinstance(height, bool) and height > 0
+        ):
+            return float(width), float(height)
+
+    width, height = asset.get("display_width_px"), asset.get("display_height_px")
+    if (
+        isinstance(width, (int, float)) and not isinstance(width, bool) and width > 0
+        and isinstance(height, (int, float)) and not isinstance(height, bool) and height > 0
+    ):
+        return float(width), float(height)
+
+    physical = asset.get("physical_dimensions_m")
+    pixels_per_meter = global_scale.get("virtual_pixels_per_game_meter")
+    if isinstance(physical, dict) and (
+        isinstance(pixels_per_meter, (int, float))
+        and not isinstance(pixels_per_meter, bool) and pixels_per_meter > 0
+    ):
+        width_m, height_m = physical.get("width_m"), physical.get("height_m")
+        if (
+            isinstance(width_m, (int, float)) and not isinstance(width_m, bool) and width_m > 0
+            and isinstance(height_m, (int, float)) and not isinstance(height_m, bool) and height_m > 0
+        ):
+            return float(width_m) * float(pixels_per_meter), float(height_m) * float(pixels_per_meter)
+    return None
+
+
+def l2_dynamic_overlap_warnings(
+    layout: dict[str, Any], manifest: dict[str, Any]
+) -> list[str]:
+    """Report intersecting l2_dynamic slot bounds using explicit manifest geometry only."""
+    raw_assets = manifest.get("assets", [])
+    if not isinstance(raw_assets, list):
+        return []
+    assets = {
+        asset["id"]: asset
+        for asset in raw_assets
+        if isinstance(asset, dict) and isinstance(asset.get("id"), str)
+    }
+    clips = layout.get("clips", {})
+    if not isinstance(clips, dict):
+        clips = {}
+    global_scale = manifest.get("global_scale", {})
+    if not isinstance(global_scale, dict):
+        global_scale = {}
+
+    positioned: list[tuple[str, float, float, float, float]] = []
+    unmeasured = 0
+    for slot in layout.get("slots", []):
+        if not isinstance(slot, dict) or slot.get("layer") != "l2_dynamic":
+            continue
+        x, y, scale = slot.get("x"), slot.get("y"), slot.get("scale", 1)
+        if any(
+            not isinstance(value, (int, float)) or isinstance(value, bool)
+            for value in (x, y, scale)
+        ) or scale <= 0:
+            continue
+
+        references = slot.get("pool", [])
+        if not isinstance(references, list):
+            continue
+        bounds: list[tuple[float, float, float, float]] = []
+        for reference in references:
+            asset_id = None
+            match = re.fullmatch(r"cell:([^:]+):r\d+_c\d+", str(reference))
+            if match:
+                asset_id = match.group(1)
+            else:
+                match = re.fullmatch(r"asset:([^:]+)", str(reference))
+                if match:
+                    asset_id = match.group(1)
+                elif str(reference).startswith("clip:"):
+                    clip = clips.get(str(reference)[5:])
+                    if isinstance(clip, dict):
+                        asset_id = clip.get("asset_id")
+            asset = assets.get(asset_id) if isinstance(asset_id, str) else None
+            if not isinstance(asset, dict):
+                continue
+            dimensions = _asset_visible_dimensions(asset, global_scale)
+            if dimensions is None:
+                continue
+            width, height = dimensions
+            width *= float(scale)
+            height *= float(scale)
+            anchor = asset.get("anchor") or slot.get("anchor") or "bottom_center"
+            if anchor == "top_left":
+                left, top = float(x), float(y)
+            elif anchor == "top_center":
+                left, top = float(x) - width / 2, float(y)
+            elif anchor == "center":
+                left, top = float(x) - width / 2, float(y) - height / 2
+            elif anchor == "center_left":
+                left, top = float(x), float(y) - height / 2
+            elif anchor == "center_right":
+                left, top = float(x) - width, float(y) - height / 2
+            else:
+                # Match AssetManifestEntry.placementAlignment's bottom-center fallback.
+                left, top = float(x) - width / 2, float(y) - height
+            bounds.append((left, top, left + width, top + height))
+
+        if not bounds:
+            unmeasured += 1
+            continue
+        positioned.append((
+            str(slot.get("slot_id") or "?"),
+            min(rect[0] for rect in bounds),
+            min(rect[1] for rect in bounds),
+            max(rect[2] for rect in bounds),
+            max(rect[3] for rect in bounds),
+        ))
+
+    warnings: list[str] = []
+    scene = str(layout.get("scene_id") or manifest.get("scene_id") or "scene")
+    for index, first in enumerate(positioned):
+        for second in positioned[index + 1:]:
+            overlap_width = min(first[3], second[3]) - max(first[1], second[1])
+            overlap_height = min(first[4], second[4]) - max(first[2], second[2])
+            if overlap_width > 0 and overlap_height > 0:
+                warnings.append(
+                    f"{scene}: l2_dynamic slots {first[0]!r} and {second[0]!r} "
+                    f"overlap by {overlap_width:.1f}×{overlap_height:.1f} reference pixels."
+                )
+    if unmeasured:
+        warnings.append(
+            f"{scene}: overlap analysis skipped {unmeasured} l2_dynamic slot(s) "
+            "because their pool assets have no explicit visible/display dimensions."
+        )
+    return warnings
+
 def _validate_scene_layout(layout: dict[str, Any], scene: str, manifest: dict[str, Any]) -> dict[str, Any]:
     """Validate the runtime layout against the exact scene manifest before image processing."""
     if layout.get("scene_id") != scene:
@@ -299,6 +437,7 @@ def _validate_scene_layout(layout: dict[str, Any], scene: str, manifest: dict[st
         "atlas_columns_source": "explicit" if atlas_columns else "inferred_and_verified_against_manifest",
         "reference_validation": "passed",
         "trans_asset_references_converted": converted_trans_references,
+        "warnings": l2_dynamic_overlap_warnings(layout, manifest),
     }
 
 def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None = None, *, allow_missing_sources: bool = False) -> dict[str, Any]:
@@ -343,6 +482,8 @@ def resolve_scene(root: str | Path, scene_id: str, docs_dir: str | Path | None =
     selectors: list[str] = []
     sources: list[dict[str, Any]] = []
     warnings: list[str] = []
+    if layout_summary is not None:
+        warnings.extend(layout_summary.get("warnings", []))
     seen: set[str] = set()
     seen_stems: set[str] = set()
     for index, asset in enumerate(assets):
