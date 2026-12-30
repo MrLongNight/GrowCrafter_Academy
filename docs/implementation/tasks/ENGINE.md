@@ -47,4 +47,5 @@ BLOCKED: Der Report-Helper und seine drei Unit-Tests sind vorhanden; der geforde
 - Code und Unit-Tests vorhanden; grünen Lauf von `dev-e2e-android.yml` prüfen.
 
 ## `GAME-10` · `P2` · `OPEN` — Save-Robustheit
+BLOCKED: Implementierung und vorhandene Tests decken Migration v1→v10, Backup-Wiederherstellung bei beschädigtem/fehlendem Primärsave sowie Export/Import einschließlich ungültiger Imports ab; der vorgeschriebene DEV · Build Pipeline-Lauf für den aktuellen Main-Commit ist in diesem Lauf jedoch nicht vollständig grün verifizierbar, daher keine QM-Freigabe.
 - Migrationskette v1→aktuell, `.bak` bei korrupter Datei, Export/Import-Tests.
