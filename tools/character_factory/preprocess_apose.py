@@ -56,7 +56,8 @@ def keep_significant_components(alpha: np.ndarray, threshold: int, min_fraction:
 def make_checkerboard(size: int, tile: int = 32) -> Image.Image:
     ys, xs = np.indices((size, size))
     board = (((xs // tile) + (ys // tile)) % 2 == 0)
-    rgb = np.where(board[..., None], 210, 165).astype(np.uint8)
+    gray = np.where(board, 210, 165).astype(np.uint8)
+    rgb = np.stack([gray, gray, gray], axis=-1)
     return Image.fromarray(rgb, mode="RGB")
 
 
