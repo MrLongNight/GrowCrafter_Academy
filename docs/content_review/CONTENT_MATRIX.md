@@ -48,10 +48,10 @@ Aus `unit_quiz_rules_by_tier`:
 | Tier | Fragen pro Versuch | Poolgröße | Bestehensgrenze | Zeitlimit | XP bei Erstbestehen |
 |---|---:|---:|---:|---:|---:|
 | 1 – Einsteiger | 5 | 20 | 80% | 180 s | 60 |
-| 2 – Standard | 5 | 25 | 80% | 180 s | 100 |
-| 3 – Experte | 6 | 25 | 80% | 180 s | 150 |
+| 2 – Standard | 5 | 20 | 80% | 180 s | 100 |
+| 3 – Experte | 6 | 20 | 80% | 180 s | 150 |
 
-**Abgrenzung:** Der Unit-Quizpool je Kursteil ist nicht der Stufen-Abschlussexam-Pool. Der Skill-Tree definiert die beiden getrennt. Das Review-Template und der Review-Prompt nennen derzeit 20 Fragen je Kursteil; für Tier 2/3 verlangt die Runtime-Konfiguration dagegen 25. Diese Abweichung ist vor der Erstellung der Tier-2/3-Pools mit der zuständigen Daten-/Produktentscheidung zu klären. Die hier ausgewiesenen Sollwerte folgen für die Runtime-Pools dem Skill-Tree; keine Poolgröße wird stillschweigend geändert.
+**Abgrenzung (Entscheidung 30.12.2026):** Jeder Unit-Quizpool umfasst unabhängig vom Tier einheitlich 20 Fragen. Die Anzahl der pro Versuch gezogenen Fragen bleibt eine separate Gameplay-Regel (Tier 1/2: 5; Tier 3: 6). Der Stufen-Abschlussexam-Pool ist davon getrennt und umfasst 35 Fragen.
 
 ## Unit-Verzeichnis und Sprach-/Fragenstatus
 
@@ -65,20 +65,20 @@ Aus `unit_quiz_rules_by_tier`:
 | `T1_E04` | T1_S1 / T1 | Pflanzsubstrat, Topfwahl und Keimung auf Erde | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T1_E05` | T1_S1 / T1 | Richtig Gießen, Klima-Leitplanken und Basis-Düngung | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T1_E06` | T1_S1 / T1 | Vom Blütenansatz bis zur rechtskonformen Basis-Ernte | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T1_S01` | T1_S2 / T2 | Substrat-pH, Wasseralkalinität und Säure-Pufferung | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T1_S02` | T1_S2 / T2 | EC-Messung, Salzakkumulation und Drain-Management | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T1_S03` | T1_S2 / T2 | Sättigungsdampfdruckdefizit (VPD) und Mikroklima-Führung | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T1_S04` | T1_S2 / T2 | PPFD, DLI und räumliche Lichtverteilung optimieren | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T1_S05` | T1_S2 / T2 | Systematische Diagnose: Echter Mangel vs. Nährstoff-Lockout | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T1_S06` | T1_S2 / T2 | Gefäßgeometrie, Wurzelbelüftung und Umtopf-Strategie | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T1_S07` | T1_S2 / T2 | AKF-Feuchtephysik und prophylaktische Raumhygiene | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T1_X01` | T1_S3 / T3 | Stoffbilanz-Fertigation und phasenabhängige Nährstoff-Allokation | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T1_X02` | T1_S3 / T3 | Stickstoff-Formen (NH4+/NO3-), Phosphor-Effizienz und Ionome | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T1_X03` | T1_S3 / T3 | Blatttemperatur-Energiebilanz, DIF und Transpirations-Kopplung | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T1_X04` | T1_S3 / T3 | Photobiologie am Limit: ePAR, Blau-Anteil und Photoinhibition | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T1_X05` | T1_S3 / T3 | Kontrollierter Trocken- und Salzstress: Potenziale und Grenzen | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T1_X06` | T1_S3 / T3 | Evidenz-Audit: Flushing und Dunkelphasen vor der Ernte | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T1_X07` | T1_S3 / T3 | Energie-, Wasser- und Klimabilanz im geschlossenen Indoor-Anbau | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_S01` | T1_S2 / T2 | Substrat-pH, Wasseralkalinität und Säure-Pufferung | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_S02` | T1_S2 / T2 | EC-Messung, Salzakkumulation und Drain-Management | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_S03` | T1_S2 / T2 | Sättigungsdampfdruckdefizit (VPD) und Mikroklima-Führung | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_S04` | T1_S2 / T2 | PPFD, DLI und räumliche Lichtverteilung optimieren | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_S05` | T1_S2 / T2 | Systematische Diagnose: Echter Mangel vs. Nährstoff-Lockout | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_S06` | T1_S2 / T2 | Gefäßgeometrie, Wurzelbelüftung und Umtopf-Strategie | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_S07` | T1_S2 / T2 | AKF-Feuchtephysik und prophylaktische Raumhygiene | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_X01` | T1_S3 / T3 | Stoffbilanz-Fertigation und phasenabhängige Nährstoff-Allokation | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_X02` | T1_S3 / T3 | Stickstoff-Formen (NH4+/NO3-), Phosphor-Effizienz und Ionome | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_X03` | T1_S3 / T3 | Blatttemperatur-Energiebilanz, DIF und Transpirations-Kopplung | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_X04` | T1_S3 / T3 | Photobiologie am Limit: ePAR, Blau-Anteil und Photoinhibition | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_X05` | T1_S3 / T3 | Kontrollierter Trocken- und Salzstress: Potenziale und Grenzen | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_X06` | T1_S3 / T3 | Evidenz-Audit: Flushing und Dunkelphasen vor der Ernte | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T1_X07` | T1_S3 / T3 | Energie-, Wasser- und Klimabilanz im geschlossenen Indoor-Anbau | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 
 ### T8 – Units
 
@@ -88,19 +88,19 @@ Aus `unit_quiz_rules_by_tier`:
 | `T8_E02` | T8_S1 / T1 | Geschlechtsausprägung: Weiblich, männlich, regulär und feminisiert | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T8_E03` | T8_S1 / T1 | Photoperiodische vs. Autoflowering-Genetik | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T8_E04` | T8_S1 / T1 | Saatgut-Lagerung, Keimphysiologie und frühe Sämlings-Sicherheit | 20 | DE: Teilmaterial in `seeds_genetics.md` zugeordnet; vollständige Unit offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T8_S01` | T8_S2 / T2 | Chemotypen (I-V) statt Indica/Sativa-Mythen | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T8_S02` | T8_S2 / T2 | Genetik der Blüteinduktion: Kritische Tageslänge und Autoflower1 | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T8_S03` | T8_S2 / T2 | Stecklings-Physiologie und vegetative Bewurzelung | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T8_S04` | T8_S2 / T2 | Phänotyp-Streuung, Heterosis (F1) und GxE | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T8_S05` | T8_S2 / T2 | Intersexualität (Zwitter): Genetik, Stress und Ertragsfolgen | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T8_S06` | T8_S2 / T2 | Agronomische Trait-Selektion: Blütezeit, Stretch und Schimmelresistenz | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T8_X01` | T8_S3 / T3 | Populationsgenetik, Inzuchtlinien (IBL) und Backcross | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T8_X02` | T8_S3 / T3 | Polyploidie: Diploide (2n), Triploide (3n) und Tetraploide (4n) | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T8_X03` | T8_S3 / T3 | Chemische Geschlechtsumkehr (STS) und Feminisierungs-Physiologie | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T8_X04` | T8_S3 / T3 | Somatische Mutationen, Mosaizismus und Clonal Decay | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T8_X05` | T8_S3 / T3 | Molekulare Marker-Diagnostik (SCAR, SNP/PACE) | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T8_X06` | T8_S3 / T3 | Genetische Krankheitsresistenzen und Pathogen-Freiheit (HLVd) | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T8_X07` | T8_S3 / T3 | Biochemische Genetik: Trichom-Entwicklung und Biosynthesewege | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T8_S01` | T8_S2 / T2 | Chemotypen (I-V) statt Indica/Sativa-Mythen | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T8_S02` | T8_S2 / T2 | Genetik der Blüteinduktion: Kritische Tageslänge und Autoflower1 | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T8_S03` | T8_S2 / T2 | Stecklings-Physiologie und vegetative Bewurzelung | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T8_S04` | T8_S2 / T2 | Phänotyp-Streuung, Heterosis (F1) und GxE | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T8_S05` | T8_S2 / T2 | Intersexualität (Zwitter): Genetik, Stress und Ertragsfolgen | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T8_S06` | T8_S2 / T2 | Agronomische Trait-Selektion: Blütezeit, Stretch und Schimmelresistenz | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T8_X01` | T8_S3 / T3 | Populationsgenetik, Inzuchtlinien (IBL) und Backcross | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T8_X02` | T8_S3 / T3 | Polyploidie: Diploide (2n), Triploide (3n) und Tetraploide (4n) | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T8_X03` | T8_S3 / T3 | Chemische Geschlechtsumkehr (STS) und Feminisierungs-Physiologie | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T8_X04` | T8_S3 / T3 | Somatische Mutationen, Mosaizismus und Clonal Decay | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T8_X05` | T8_S3 / T3 | Molekulare Marker-Diagnostik (SCAR, SNP/PACE) | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T8_X06` | T8_S3 / T3 | Genetische Krankheitsresistenzen und Pathogen-Freiheit (HLVd) | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T8_X07` | T8_S3 / T3 | Biochemische Genetik: Trichom-Entwicklung und Biosynthesewege | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 
 ### T9 – Units
 
@@ -111,19 +111,19 @@ Aus `unit_quiz_rules_by_tier`:
 | `T9_E03` | T9_S1 / T1 | Sauberes Ernten, Grob-Trimmen und Masseverlust-Kalkulation | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T9_E04` | T9_S1 / T1 | Sicheres Trocknen im Dunkeln (Klima und Luftbewegung) | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 | `T9_E05` | T9_S1 / T1 | Einstieg in das Curing und sichere Lagerung im Glas | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T9_S01` | T9_S2 / T2 | Quantitative Reifekinetik: Masse- vs. Cannabinoid-Verlauf | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T9_S02` | T9_S2 / T2 | Nass- vs. Trockentrimmen: Cannabinoid- und Terpen-Zielkonflikte | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T9_S03` | T9_S2 / T2 | Trocknungsphysik: Konstante vs. fallende Trocknungsrate | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T9_S04` | T9_S2 / T2 | Biochemie des Curings: Chlorophyll-, Stärke- und Zuckerabbau | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T9_S05` | T9_S2 / T2 | Zwei-Wege-Feuchtigkeitsregulierung und Gleichgewichtsfeuchte | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T9_S06` | T9_S2 / T2 | Lagerfaktoren: Licht, Temperatur und Zerkleinerungsgrad | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T9_X01` | T9_S3 / T3 | Wasseraktivität (aw) vs. Feuchtegehalt und Sorptionsisothermen | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T9_X02` | T9_S3 / T3 | Mikrobiologische Kontamination, TYM-Schwellen und Hygiene | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T9_X03` | T9_S3 / T3 | Terpen-Verflüchtigungskinetik: Monoterpene vs. Sesquiterpene | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T9_X04` | T9_S3 / T3 | Reaktionskinetik 1. Ordnung: Decarboxylierung und Oxidation | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T9_X05` | T9_S3 / T3 | Fortschrittliche Trocknungstechnologien im Vergleich | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T9_X06` | T9_S3 / T3 | Langzeit-Konservierung: Schutzgas (MAP / N2) und Tieftemperatur | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
-| `T9_X07` | T9_S3 / T3 | Zerstörungsfreie Endpunkt-Kontrolle und Standardisierung | 25 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T9_S01` | T9_S2 / T2 | Quantitative Reifekinetik: Masse- vs. Cannabinoid-Verlauf | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T9_S02` | T9_S2 / T2 | Nass- vs. Trockentrimmen: Cannabinoid- und Terpen-Zielkonflikte | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T9_S03` | T9_S2 / T2 | Trocknungsphysik: Konstante vs. fallende Trocknungsrate | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T9_S04` | T9_S2 / T2 | Biochemie des Curings: Chlorophyll-, Stärke- und Zuckerabbau | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T9_S05` | T9_S2 / T2 | Zwei-Wege-Feuchtigkeitsregulierung und Gleichgewichtsfeuchte | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T9_S06` | T9_S2 / T2 | Lagerfaktoren: Licht, Temperatur und Zerkleinerungsgrad | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T9_X01` | T9_S3 / T3 | Wasseraktivität (aw) vs. Feuchtegehalt und Sorptionsisothermen | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T9_X02` | T9_S3 / T3 | Mikrobiologische Kontamination, TYM-Schwellen und Hygiene | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T9_X03` | T9_S3 / T3 | Terpen-Verflüchtigungskinetik: Monoterpene vs. Sesquiterpene | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T9_X04` | T9_S3 / T3 | Reaktionskinetik 1. Ordnung: Decarboxylierung und Oxidation | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T9_X05` | T9_S3 / T3 | Fortschrittliche Trocknungstechnologien im Vergleich | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T9_X06` | T9_S3 / T3 | Langzeit-Konservierung: Schutzgas (MAP / N2) und Tieftemperatur | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
+| `T9_X07` | T9_S3 / T3 | Zerstörungsfreie Endpunkt-Kontrolle und Standardisierung | 20 | DE: offen | EN: fehlt | Pool: fehlt | ≥3 Quellen/Teil; ≥2 je Frage |
 
 ## Quellhinweis
 
@@ -150,7 +150,7 @@ Aus `unit_quiz_rules_by_tier`:
 2. Für jede Unit DE und EN mit Frontmatter, Lernzielen, Basiswissen, Vertiefung und mindestens drei geprüften Quellen erstellen; Status jeweils `needsReview`.
 3. Je Unit einen Fragenpool mit vier Antwortoptionen, genau einer richtigen Antwort, Erklärung, Schwierigkeit, Abschnittsreferenz und mindestens zwei Quellen pro Frage erstellen.
 4. Für jede der neun Stufen-Abschlussprüfungen den im Skill-Tree konfigurierten Pool separat planen und befüllen.
-5. Die Diskrepanz 20-vs-25 Fragen je Unit zwischen Review-Vorlage und Runtime-Tierregeln klären, bevor Tier-2/3-Pools als vollständig gelten.
+5. Für alle Unit-Quizpools die einheitliche Sollgröße von 20 Fragen verwenden; Stufen-Abschlussexamen mit 35 Fragen separat behandeln.
 
 ## Quellenprüfung – T1_E01 (29.12.2026)
 

@@ -69,7 +69,7 @@
     "2": {
       "tier_label": "Standard",
       "questions_per_attempt": 5,
-      "pool_size": 25,
+      "pool_size": 20,
       "passing_score_percent": 80,
       "time_limit_seconds": 180,
       "xp_reward": 100
@@ -77,7 +77,7 @@
     "3": {
       "tier_label": "Experte",
       "questions_per_attempt": 6,
-      "pool_size": 25,
+      "pool_size": 20,
       "passing_score_percent": 80,
       "time_limit_seconds": 180,
       "xp_reward": 150
