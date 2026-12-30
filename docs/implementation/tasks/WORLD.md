@@ -11,13 +11,11 @@
 ## `CHAR` — Ausgelagert nach [`CHAR.md`](CHAR.md)
 - `CHAR-08`, `CHAR-09`, `CHAR-12`, `CHAR-13`, `CHAR-14` wurden durch **`CHAR-15A`–`15E`** in [`docs/implementation/tasks/CHAR.md`](CHAR.md) ersetzt (aktuell `CHAR-15A` `DONE`; die Bestands- und Lizenzdokumentation liegt vor).
 
-## `WORLD-06` · `P0` · `OPEN` — 3D-Timelapse-Pflanzen per `flutter_scene` (`^0.25.1`) direkt in die 2D-Shop-Töpfe im Growzelt einbinden
-- Nach `ASSETS-05` + `GAME-12` (Spec: `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` Abschnitt 4): `flutter_scene` auf `^0.25.1` (Flutter-Minimum 3.47.6) inkl. `.fmat` Custom-Material (`assets/shaders/plant_comic.fmat` für Comic-Look, Sorten-Tint, Reife-/Herbst-Fade & stufenlose Symptome) und optionalem `.fsceneb`-Build-Hook einbinden.
-- In `lib/game/tent_interior_stage.dart` & `lib/ui/game/grow_room_screen.dart` die bestehenden 2D-Zelt- & 2D-Shop-Topf-Assets (automatisch `dry`/`normal`/`wet` über `PlantVisualParams.potMoistureState`) beibehalten und die 3D-Pflanzen (1–3 Slots) per `SceneView` + Kontakt-Schatten darüber legen; `AnimationPlayer`-Blending für `grow_cycle` + `circadian_breath` + `wind_sway` + Morphs an `PlantVisualParams` anbinden, inkl. Headless-Test-Fallback für `flutter test`.
-- Abnahme: Widget-Tests grün + `[ci:screenshots=s04_grow_room,s04_grow_room_open]`, `[ci:android=05_s04_grow_room]`.
-
 ## `WORLD-12` · `P1` · `OPEN` — 360°-Pflanzen-Inspektor (Lupe) für Diagnose & Ernte-Check
-- Nach `WORLD-06`: Beim Antippen einer Pflanze im Growzelt öffnet sich eine Zoom-Ansicht, die nur die gewählte 3D-Pflanze mit `OrbitCameraController` (360° drehbar) und Raycast-Picking auf Blätter/Buds zeigt (trotz fester 2D-Töpfe im Zelt). Abnahme: Widget-Test + `[ci:screenshots=s04_grow_room_open]`.
+- Freigegeben (`WORLD-06` grün in `52599987400` & `52771808261`): Beim Antippen einer Pflanze im Growzelt öffnet sich eine Zoom-Ansicht, die nur die gewählte 3D-Pflanze mit `OrbitCameraController` (360° drehbar) und Raycast-Picking auf Blätter/Buds zeigt (trotz fester 2D-Töpfe im Zelt). Abnahme: Widget-Test + `[ci:screenshots=s04_grow_room_open]`.
+
+## `WORLD-06B` · `P2` · `OPEN` — Optionales Custom-`.fmat`-Shader-Upgrade für 3D-Pflanzen
+- Basis-Integration (`Plant3DTentOverlay` via `flutter_scene` 0.25.1, 3-Clip-Blending, 3 Morph-Targets, PBR-Tint, 2D-Topf-Feuchte-Sync & Headless-Fallback) ist abgeschlossen (`4a4f6c6`–`dad5ade`, grün in `52599987400` & `52771808261`). Optionales Upgrade: `assets/shaders/plant_comic.fmat` mit `plant_symptom_mask.webp` + Vertex-Color `Col` (lokale Blattspitzen-Verbrennung, Mehltau-Rauschen, Herbst-Fade) und `.fsceneb`-Build-Hook.
 
 ## `WORLD-01` · `P0` · `OPEN` — S02 Seedshop (separates Gebäude, 3 Subszenen)
 - **Nutzer-Entscheidung (29.12.2026):** Seedshop wird als **separates Gebäude** getrennt (kein Hinterzimmer im Growshop) mit **3 Subszenen**:

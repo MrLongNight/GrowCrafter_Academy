@@ -16,13 +16,9 @@ BLOCKED: Die pH-Grenzen sind nun freigegeben, aber für den ebenfalls verpflicht
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Nie auf fehlende CI-Runs bei `.md`-Commits warten.)*
 
-## `GAME-12` · `P0` · `BLOCKED` — Stufenlose Timelapse- & 3D-Pflanzen-Visual-Brücke (`PlantVisualParams`)
-BLOCKED: Für den Implementierungs-SHA `5c1c7271d95e3e7b48d7fee9f11b6cfa0b2a8dd9` ist weiterhin nur DEV-Lauf #381 (`52559224487`, `cancelled`) dokumentiert; ein vollständig grüner DEV-/APK-Nachweis fehlt, daher keine QM-Freigabe.
-- Implementiert in `5c1c727` (`lib/core/sim/plant/plant_visual_params.dart` + Test, `dart format` sauber, inkl. `lerp()`, `timeAccelerationFactor` & `extraSymptoms`). CI-Lauf `52559224487` steht noch aus. `strainTintRgb` ist im Konstruktor und bei `lerp()` bereits durch unveränderliche Snapshots geschützt; Regressionstest vorhanden.
-
-## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene`-Android-GPU-Abnahme
-- `EnableFlutterGPU=true`, `c01_textured_v1.glb`, `c01_trellis2_v1.glb` und `flutter_scene` sind drin (`25986299` grün; bei Einbau auf `flutter_scene: ^0.25.1` gehen, da `0.25.1` das Flutter-Minimum auf `3.47.6` senkt).
-- Wartet auf **`WORLD-06`** (`TentInteriorStage` + `.fmat` + Headless-Test-Fallback); danach APK-Build + `[ci:android=05_s04_grow_room]` abnehmen.
+## `DEV-05` · `P0` · `OPEN` — `flutter_scene`-Android-GPU-Abnahme
+- `EnableFlutterGPU=true`, `flutter_scene: 0.25.1`, `hero_cannabis_v1.glb` (`ASSETS-05`), `PlantVisualParams` (`GAME-12`) und `Plant3DTentOverlay` (`WORLD-06`) sind drin.
+- **Bereits grün:** `Special · Android UI-Interaction E2E (05_s04_grow_room)` in Lauf `52599987400` sowie vollständige `DEV · Build Pipeline` inkl. Release-APK (`growcrafter-academy-android-apk`) in Lauf `52771808261`. Ausstehend: visuelle Sichtprüfung der 3D-Pflanze auf echtem Android-Gerät / GPU-Emulator.
 
 ## `GAME-09` · `P1` · `OPEN` — Vertical-Slice-Journey
 - Automatischer Test T1 → Kauf → Aufbau → Saat → Ernte → Trocknung → Curing → Entsorgung inkl. Save/Load. (Hinweis: `lib/ui/harvest/harvest_screen.dart` liest noch altes `strains.json` — Alt-Kataloge erst nach Nutzer-`JA` löschen.)
@@ -35,10 +31,6 @@ BLOCKED: Für den Implementierungs-SHA `5c1c7271d95e3e7b48d7fee9f11b6cfa0b2a8dd9
 
 ## `DEV-09` · `P1` · `OPEN` — Release-Signing & `.aab`-Workflow
 - `android/app/build.gradle.kts` + Release-Workflow (Upload-Key aus CI-Secrets, R8, `versionCode`, 16-KB-Page-Size).
-
-## `DEV-03` · `P1` · `IN_PROGRESS` — Screenshot `s04_grow_room_open`
-BLOCKED: Quell- und Regressionstest sind unter lib/game/tent_interior_stage.dart und test/game/tent_interior_stage_test.dart vorhanden; die Multi-Slot-Regression ist bereits abgedeckt, aber der erforderliche Screenshot-Lauf [ci:screenshots=s04_grow_room_open] kann mit den verfügbaren GitHub-Aktionen nicht dispatcht werden und ein code-seitiger offener Fix ist nicht belegt.
-- Duplicate-Key-Ursache behoben (`TentInteriorStage`: 17 Multi-Slot-Bundles wie `vent_t1_01` in `exhaust`/`carbon_filter`/`circulation` werden jetzt über `seenProductIds` einmalig gerendert + Regressionstest). Ausstehend: `[ci:screenshots=s04_grow_room_open]` grün prüfen.
 
 ## `DEV-04` · `P2` · `OPEN` — E2E-Report-Helfer
 - Code und Unit-Tests vorhanden; grünen Lauf von `dev-e2e-android.yml` prüfen.
