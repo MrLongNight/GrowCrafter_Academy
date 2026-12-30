@@ -39,6 +39,7 @@ BLOCKED: Im aktuellen Anwendungscode ist weder ein Cosmetic-IAP-Feature-Entry-Po
 - Default `false` (im Release 1.0 unsichtbar, Code bleibt erhalten); Widget-Test für `false`/`true`.
 
 ## `DEV-09` · `P1` · `OPEN` — Release-Signing & `.aab`-Workflow
+BLOCKED: `android/app/build.gradle.kts` signiert `release` weiterhin mit der Debug-Signatur; bevor der Release-Workflow sicher auf CI-Upload-Signing umgestellt werden kann, fehlen bestätigte Secret-Namen und die Bereitstellung des Upload-Keystores samt Alias/Passwort als GitHub-Actions-Secrets. Diese Secret-Metadaten/-Werte sind aus Sicherheitsgründen nicht lesbar und wurden in den freigegebenen Code-Dateien nicht dokumentiert; ohne verbindlichen Secret-Vertrag darf kein Release-Signing mit geratenen Variablennamen konfiguriert werden.
 - `android/app/build.gradle.kts` + Release-Workflow (Upload-Key aus CI-Secrets, R8, `versionCode`, 16-KB-Page-Size).
 
 ## `DEV-04` · `P2` · `OPEN` — E2E-Report-Helfer
