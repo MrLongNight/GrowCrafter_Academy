@@ -248,5 +248,39 @@ class SceneActionTests(unittest.TestCase):
         self.assertEqual(result["layout"]["trans_asset_references_converted"], 3)
 
 
+
+    def test_validates_moving_track_pool_clip_references(self):
+        layout = {
+            "scene_id": self.scene,
+            "canvas": {"width": 1920, "height": 1080},
+            "full_layers": {"base": ["street"]},
+            "clips": {
+                "street_loop": {
+                    "asset_id": "street", "row": 0, "start_col": 0,
+                    "frame_count": 1, "fps": 4, "loop": True,
+                }
+            },
+            "moving_tracks": [{
+                "track_id": "street_traffic",
+                "pool": ["clip:street_loop"],
+            }],
+            "slots": [],
+        }
+        manifest = {
+            "scene_id": self.scene,
+            "assets": [{
+                "id": "street",
+                "repo_target_path": f"game_assets/scenes/{self.scene}/l1_base/street__full__raw_NEW.png",
+                "columns": 1, "rows": 1,
+            }],
+        }
+        self.manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        (self.docs / f"{self.scene}_layout.json").write_text(json.dumps(layout), encoding="utf-8")
+
+        result = resolve_scene(self.root, self.scene, self.docs)
+
+        self.assertEqual(result["layout"]["moving_track_count"], 1)
+        self.assertEqual(result["layout"]["reference_validation"], "passed")
+
 if __name__ == "__main__":
     unittest.main()
