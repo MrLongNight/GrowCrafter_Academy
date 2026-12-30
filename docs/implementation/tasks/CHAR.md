@@ -43,11 +43,16 @@
 2. Toon-Shader mit Outline, Lauf-GIF und Bild in `S01`.
 - **Abnahme:** keine verzerrten Gelenke, keine rutschenden Füße; Nutzer nimmt Optik und finalen Pipeline-Workflow ab.
 
-## `CHAR-15F` · `P0` · `OPEN` — Gesicht nachträglich im Blender-Runner (kein neuer Kaggle-Lauf)
-- Neuer GitHub-Blender-Schritt nach `CHAR-15D`: Kopf-Region des GLB isolieren, Gesichtstextur aus dem Referenzbild (Frontal-Projektion) neu aufziehen, Mesh im Gesicht glätten/remeshen (Laplace, kein Rauschen); Vergleichsblatt Default- + Nahansicht. Kaggle-Parameter bleiben unverändert, solange das Ergebnis reicht.
+## `CHAR-15F` · `P0` · `OPEN` — GitHub-Blender-Action: Gesicht des Test-3D-Modells nachbearbeiten
+- Neuen CPU-Schritt (GitHub-Runner Blender-Action) nach `CHAR-15D` in die Pipeline einbauen und direkt am **bestehenden Test-Modell** (`char15d_apose_clean.glb`) testen (0 s Kaggle-GPU).
+- Kopf-/Gesichtsregion isolieren, Gesichtstextur per Frontal-Projektion aus dem Referenzbild neu aufziehen, Mesh im Gesicht leicht glätten (Laplace, kein Rauschen) und ein Vergleichsblatt (Default- + Nahansicht vorher/nachher) erzeugen.
 
 ## `CHAR-15G` · `P1` · `OPEN` — Gesichts-Rig: Visemes/Ausdrücke als Blendshapes
 - Im Blender-Runner Shape Keys (Viseme A/E/I/O/U/M, Blinzeln, Lächeln, Brauen) auf dem bereinigten Kopf erzeugen und als GLB-Morph-Targets exportieren; Test: GLB lädt in `flutter_scene`, Morph-Targets vorhanden. Bildet Grundlage für Sprechanimation.
 
 ## `CHAR-15H` · `P1` · `OPEN` — Pipeline-Cache: Kaggle nur bei geänderten Inputs
 - Zwischenergebnisse (Roh-GLB, Textur) als Artifact/Cache pro Input-Hash; Rig/Animation/Gesicht laufen ausschließlich im Blender-Runner (CPU, billig), Kaggle-GPU nur noch bei neuem Referenzbild oder Parameteränderung.
+
+## `CHAR-15I` · `P0` · `OPEN` — TRELLIS.2-Parameter optimieren & 2. Testlauf mit nächstem Charakterbild
+- Günstige Parameter-Optimierung der Kaggle-GPU-Action für höhere Detail-/Gesichtstreue näher am Originalbild prüfen und anpassen (etwas längere GPU-Laufzeit ist ausdrücklich OK, wenn dadurch weniger Testläufe nötig sind).
+- **2. Pipeline-Testlauf** mit dem **nächsten** Charakter-Referenzbild (nicht erneut `apose.png`) ausführen und Ergebnis anschließend ebenfalls durch `CHAR-15D` + `CHAR-15F` (Blender-Gesichtsschritt) laufen lassen.
