@@ -20,8 +20,12 @@ Es werden keine Zugangsdaten in das Repository oder Snapshot-Archiv geschrieben.
 
 - Der Snapshot enthält getrackte Quellcode-, Dokumentations-, Test-, Konfigurations- und
   textbasierte Asset-Dateien aus den freigegebenen Verzeichnissen.
-- Binäre Medien, Build-Ausgaben, Git-Historie, LFS-Pointer, lokale Konfigurationen,
-  bekannte Credential-Dateien und Secrets werden ausgeschlossen.
+- Binäre Medien, Build-Ausgaben, LFS-Pointer, lokale Konfigurationen, bekannte
+  Credential-Dateien und Secrets werden ausgeschlossen.
+- `GEMINI_GIT_HISTORY.md` enthält die letzten bis zu 500 Commit-Metadaten aus der
+  GitHub-API (Datum, Kurz-SHA, Betreff und Commit-Link), ohne Diffs oder E-Mail-Adressen.
+  Der Checkout bleibt dafür flach; die Historie wird separat per API geladen.
+- Issues und Pull Requests werden bewusst nicht aufgenommen.
 - Das ZIP-Archiv darf höchstens 99.900.000 Bytes (99,9 MB dezimal) groß sein. Die fertige ZIP-Datei wird nach der Komprimierung bytegenau geprüft. Bei Überschreitung
   wird das lokale Archiv verworfen und der Upload abgebrochen; ein unvollständiger Snapshot
   wird niemals hochgeladen.
