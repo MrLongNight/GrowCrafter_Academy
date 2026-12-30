@@ -8,6 +8,15 @@
 - **Noch offen (Schritt 4):** `tool/assets/import_scene_documents.py` + `scene_action.py` — Drive-Schema-2.0-Manifest übernehmen, `cell:`→`asset:` bei `mode: trans` abfangen, Warnung bei überlappenden `l2_dynamic`-Slots.
 - Abnahme nach Code-Push: `[ci:screenshots=s01_growshop,s02_seedshop]` grün.
 
+## `WORLD-13` · `P0` · `OPEN` — Szenen-Verdrahtung S03: Tür zum Schlafzimmer (S04) + Balkontür (S07)
+- S03 braucht sichtbare, funktionierende Tür → S04 (Grow-Raum) und Balkontür → S07; Positionen gegen echtes `S03.../cleanplate_full.webp` prüfen (ggf. Tür-Asset/Layout via Szenen-Pipeline). S04 nur über S03, S07 nur über S03 (kein eigenes Gebäude). `[ci:screenshots=s03_wohnzimmer]`
+
+## `WORLD-14` · `P0` · `OPEN` — Stadtkarte: Pins korrekt, keine gesperrten Szenen, kein 7-Icon-Menü
+- Pins an `city_master.webp` kalibrieren (Stadtpark liegt oben links im Park), S07-Pin entfernen, gesperrte Szenen nicht anzeigen, Aktions-Toolbar aus `CityMapScreen` entfernen (Funktionen über Welt-HUD erreichbar). Tests in `city_map_screen_test`, `widget_test`, `my_app_navigation_test` anpassen. `[ci:screenshots=city_map]`
+
+## `WORLD-15` · `P0` · `OPEN` — S04 Grow-Raum: echte Szene statt Code-Zelt, Tagebuch-Panel prüfen
+- `TentInteriorStage` nutzt `S04.../cleanplate_full.webp` / `tent_interior_cleanplate_full.webp` statt `_TentRoomPainter` (nur Fallback). Platzhalter-Panel „Grow-Tagebuch" im `GrowRoomScreen` entfernen oder mit echten Daten füllen (siehe `WORLD-04`). 3D-Pflanzen sichtbar sobald gepflanzt. `[ci:screenshots=s04_schlafzimmer]`
+
 ## `CHAR` — Ausgelagert nach [`CHAR.md`](CHAR.md)
 - `CHAR-08`, `CHAR-09`, `CHAR-12`, `CHAR-13`, `CHAR-14` wurden durch **`CHAR-15A`–`15E`** in [`docs/implementation/tasks/CHAR.md`](CHAR.md) ersetzt (aktuell `CHAR-15A` `DONE`; die Bestands- und Lizenzdokumentation liegt vor).
 
