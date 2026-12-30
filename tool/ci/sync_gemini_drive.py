@@ -13,9 +13,10 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import quote
 
-import requests
 from google.auth.transport.requests import Request
 from google.oauth2.service_account import Credentials
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
 
 MAX_ARCHIVE_BYTES = 95 * 1024 * 1024
 MANAGED_BY = "growcrafter-gemini-context-sync"
@@ -128,69 +129,51 @@ def build_archive(repository: Path, destination: Path) -> dict[str, Any]:
     return {"file_count": len(manifest), "archive_bytes": size}
 
 
-def drive_session(service_account_json: str) -> requests.Session:
+def drive_service(service_account_json: str):
     credentials = Credentials.from_service_account_info(
         json.loads(service_account_json),
         scopes=["https://www.googleapis.com/auth/drive"],
     )
     credentials.refresh(Request())
-    session = requests.Session()
-    session.headers.update({"Authorization": f"Bearer {credentials.token}"})
-    return session
+    return build("drive", "v3", credentials=credentials, cache_discovery=False)
 
 
-def sync_archive(session: requests.Session, folder_id: str, archive_path: Path) -> dict[str, Any]:
+def sync_archive(service: Any, folder_id: str, archive_path: Path) -> dict[str, Any]:
     query = (
         f"'{folder_id}' in parents and trashed = false and "
         f"appProperties has {{ key='managed_by' and value='{MANAGED_BY}' }}"
     )
-    response = session.get(
-        f"{DRIVE_API}/files",
-        params={
-            "q": query,
-            "pageSize": 100,
-            "fields": "files(id,name,modifiedTime,appProperties)",
-            "supportsAllDrives": "true",
-            "includeItemsFromAllDrives": "true",
-        },
-        timeout=30,
-    )
-    response.raise_for_status()
-    existing = response.json().get("files", [])
+    existing = service.files().list(
+        q=query, pageSize=100,
+        fields="files(id,name,modifiedTime,appProperties)",
+        supportsAllDrives=True, includeItemsFromAllDrives=True,
+    ).execute().get("files", [])
     metadata = {
         "name": "GrowCrafter_Academy_Gemini_Context.zip",
         "mimeType": "application/zip",
         "appProperties": {"managed_by": MANAGED_BY},
     }
     target = next((item for item in existing if item.get("name") == metadata["name"]), None)
-    endpoint = (
-        f"{DRIVE_API}/files/{quote(target['id'], safe='')}"
-        if target else f"{DRIVE_API}/files"
-    )
-    method = session.patch if target else session.post
-    if not target:
+    media = MediaFileUpload(str(archive_path), mimetype="application/zip", resumable=True)
+    if target:
+        uploaded = service.files().update(
+            fileId=target["id"], media_body=media, body=metadata,
+            fields="id,name", supportsAllDrives=True,
+        ).execute()
+    else:
         metadata["parents"] = [folder_id]
-    with archive_path.open("rb") as handle:
-        upload = method(
-            endpoint,
-            params={"uploadType": "multipart", "supportsAllDrives": "true"},
-            data={"metadata": json.dumps(metadata)},
-            files={"file": (archive_path.name, handle, "application/zip")},
-            timeout=(30, 300),
-        )
-    upload.raise_for_status()
-    uploaded = upload.json()
-    # Remove only duplicate archives carrying this script's ownership marker.
+        uploaded = service.files().create(
+            body=metadata, media_body=media, fields="id,name",
+            supportsAllDrives=True,
+        ).execute()
+    # Delete only duplicate archives carrying this script's ownership marker.
     # No other file in the user's Drive folder is ever touched.
     deleted: list[str] = []
     for stale in existing:
         if stale.get("id") != uploaded.get("id") and stale.get("id"):
-            deletion = session.delete(
-                f"{DRIVE_API}/files/{quote(stale['id'], safe='')}",
-                params={"supportsAllDrives": "true"},
-                timeout=30,
-            )
-            deletion.raise_for_status()
+            service.files().delete(
+                fileId=stale["id"], supportsAllDrives=True
+            ).execute()
             deleted.append(stale["id"])
     return {
         "file_id": uploaded.get("id"),
@@ -212,7 +195,7 @@ def main() -> int:
     archive_path = repository / "build" / "gemini-context" / "GrowCrafter_Academy_Gemini_Context.zip"
     try:
         summary = build_archive(repository, archive_path)
-        result = sync_archive(drive_session(service_json), folder_id, archive_path)
+        result = sync_archive(drive_service(service_json), folder_id, archive_path)
         print(
             "Gemini Drive snapshot synchronized: "
             f"{summary['file_count']} files, {summary['archive_bytes']} bytes, "
