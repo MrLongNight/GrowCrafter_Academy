@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build and synchronize a compact, current Gemini context snapshot to Google Drive."""
+# A missing Drive credential intentionally leaves a measurable local size-check run.
 from __future__ import annotations
 
 import hashlib
