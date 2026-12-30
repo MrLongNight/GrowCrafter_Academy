@@ -187,6 +187,7 @@ Future<void> takeAndroidScreenshot(
   if (!kIsWeb && Platform.isAndroid && !_surfaceConverted) {
     await binding.convertFlutterSurfaceToImage();
     _surfaceConverted = true;
+    addTearDown(() => _surfaceConverted = false);
     await tester.pumpAndSettle(const Duration(milliseconds: 200));
   }
   await tester.pump(const Duration(milliseconds: 150));
