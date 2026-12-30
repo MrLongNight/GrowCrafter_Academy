@@ -40,6 +40,9 @@ jobs:
       - name: Validate synchronizer syntax
         run: python -m py_compile tool/ci/sync_gemini_drive.py
 
+      - name: Run Gemini snapshot tests
+        run: python -m unittest discover -s tool/ci -p 'test_sync_gemini_drive.py' -v
+
       - name: Build and upload current Gemini snapshot
         env:
           GEMINI_DRIVE_FOLDER_ID: ${{ vars.GEMINI_DRIVE_FOLDER_ID }}
