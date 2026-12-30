@@ -27,6 +27,7 @@ BLOCKED: Die verbleibende Abnahme ist ausdrücklich eine visuelle Prüfung der 3
 - **Bereits grün:** `Special · Android UI-Interaction E2E (05_s04_grow_room)` in Lauf `52599987400` sowie vollständige `DEV · Build Pipeline` inkl. Release-APK (`growcrafter-academy-android-apk`) in Lauf `52771808261`. Ausstehend: visuelle Sichtprüfung der 3D-Pflanze auf echtem Android-Gerät / GPU-Emulator.
 
 ## `GAME-09` · `P1` · `OPEN` — Vertical-Slice-Journey
+BLOCKED: Die vorhandenen gezielten Tests decken nur die isolierte Harvest-Überschussentsorgung und Navigation ab; ein durchgängiger deterministischer T1→Kauf→Aufbau→Saat→Ernte→Trocknung→Curing→Entsorgung-Test benötigt zunächst belegte stabile Test-Einstiegspunkte und Persistenz-Assertions über die getrennten Shop-, Grow-Room- und Harvest-Flows. Diese Einstiegspunkte sind in den für GAME-09 geprüften Dateien noch nicht vollständig nachgewiesen; eine ad-hoc-UI-Klicksequenz wäre keine belastbare Save/Load-Regression.
 - Automatischer Test T1 → Kauf → Aufbau → Saat → Ernte → Trocknung → Curing → Entsorgung inkl. Save/Load. (Hinweis: `lib/ui/harvest/harvest_screen.dart` liest noch altes `strains.json` — Alt-Kataloge erst nach Nutzer-`JA` löschen.)
 
 ## `GAME-02` · `P1` · `OPEN` — Economy-Balance
