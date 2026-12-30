@@ -76,6 +76,7 @@ final class PlantSimulation {
       lightFactor: lightFactor,
       lightOn: lightOn,
       substratePh: plant.substratePh,
+      stage: plant.stage,
     );
     final stressTolerance = _phenotypeValue(
       plant,
@@ -190,6 +191,7 @@ final class PlantSimulation {
         lightFactor: lightFactor,
         lightOn: lightOn,
         substratePh: plant.substratePh,
+        stage: plant.stage,
         mold: moldDetected,
         germinationFailed: germinationFailed,
       );
@@ -274,6 +276,7 @@ List<String> _contributingFactors({
   required double lightFactor,
   required bool lightOn,
   required double substratePh,
+  required PlantStage stage,
   required bool mold,
   required bool germinationFailed,
 }) {
@@ -299,7 +302,7 @@ List<String> _contributingFactors({
   if (humidity < plantLowHumidityStressPercent) {
     factors.add('lowHumidity');
   }
-  if (humidity > plantUpperHumidityStressPercent) {
+  if (humidity > _upperHumidityStressLimit(stage)) {
     factors.add('highHumidity');
   }
   if (lightOn && lightFactor < plantLowLightStressFactor) {
@@ -321,6 +324,9 @@ double _nutrientPhaseMultiplier(PlantStage stage) => switch (stage) {
   PlantStage.ripe => plantRipeNutrientMultiplier,
 };
 
+double _upperHumidityStressLimit(PlantStage stage) =>
+    stage == PlantStage.flowering ? 75 : plantUpperHumidityStressPercent;
+
 double _stressPressure({
   required double moisture,
   required double nutrients,
@@ -329,6 +335,7 @@ double _stressPressure({
   required double lightFactor,
   required bool lightOn,
   required double substratePh,
+  required PlantStage stage,
 }) {
   var pressure = 0.0;
   if (moisture < plantLowMoistureStressPercent ||
@@ -346,7 +353,7 @@ double _stressPressure({
   if (humidity < plantLowHumidityStressPercent) {
     pressure += plantLowHumidityStressWeight;
   }
-  if (humidity > plantUpperHumidityStressPercent) {
+  if (humidity > _upperHumidityStressLimit(stage)) {
     pressure += plantUpperHumidityStressWeight;
   }
   if (substratePh < plantLowSubstratePhStress ||

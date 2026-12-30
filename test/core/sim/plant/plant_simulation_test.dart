@@ -119,6 +119,32 @@ void main() {
     expect(result.plant.stage, PlantStage.flowering);
   });
 
+  test('flowering uses the lower upper-humidity stress threshold', () {
+    const humidClimate = TentClimate(
+      temperatureCelsius: 24,
+      relativeHumidityPercent: 77,
+      airExchangeEffectiveness: 0.5,
+    );
+    final vegetative = PlantSimulation.advanceMinute(
+      plant: plant(stage: PlantStage.vegetative),
+      strain: strain,
+      climate: humidClimate,
+      lightFactor: 1,
+      lightHoursPerDay: 18,
+      rng: SeededRng(71),
+    );
+    final flowering = PlantSimulation.advanceMinute(
+      plant: plant(stage: PlantStage.flowering),
+      strain: strain,
+      climate: humidClimate,
+      lightFactor: 1,
+      lightHoursPerDay: 12,
+      rng: SeededRng(71),
+    );
+
+    expect(flowering.plant.stress, greaterThan(vegetative.plant.stress));
+  });
+
   test('excess moisture damages roots and severe stress damages health', () {
     final result = PlantSimulation.advanceMinute(
       plant: plant(moisture: 99, nutrients: 0),
