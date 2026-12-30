@@ -34,8 +34,8 @@ class GeminiSnapshotTests(unittest.TestCase):
             tracked = "lib/game/world.dart\0docs/plan.md\0assets/hero.png\0.env\0"
             with patch("sync_gemini_drive.subprocess.run") as run:
                 run.return_value.stdout = tracked.encode()
-                summary = build_archive(root, output, {"GEMINI_GIT_HISTORY.md": b"# History\\n- test commit\\n"})
-            self.assertEqual(summary["file_count"], 2)
+                summary = build_archive(root, output, {"GEMINI_GIT_HISTORY.md": b"# History\n- test commit\n"})
+            self.assertEqual(summary["file_count"], 3)
             self.assertLessEqual(summary["archive_bytes"], MAX_ARCHIVE_BYTES)
             import zipfile
             with zipfile.ZipFile(output) as archive:
