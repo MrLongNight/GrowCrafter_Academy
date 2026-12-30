@@ -4,10 +4,11 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`. **Mehrere aufeinanderfolgende Einzeldatei-Commits sind ausdrücklich erlaubt** (kein atomarer Multi-File-Commit nötig).
 
 ## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
-BLOCKED: Der DIF-Datenvertrag ist trotz Freigabe des Features nicht definiert: TentClimate persistiert derzeit nur temperatureCelsius; calculate()/advanceMinute() liefern einen lampOn-abhängigen Einzelwert, aber weder getrennte Tages-/Nachtwerte noch deren Aggregationsregel. Unklar bleibt, ob Sollwerte, Messwerte oder Tagesextrema gespeichert werden und wie ein Lampenwechsel innerhalb eines Simulations-Tages zugeordnet wird. Ohne diese Semantik sind Feldnamen, Save-Migration und Regressionstests nicht belastbar festlegbar.
-- **Nutzer-Freigabe (30.12.2026):** Rückwärtskompatibles neues Medium-Feld (`soil` vs. `soilless`/`hydro`, Legacy-Fallback über `substrateType`) sowie Tag-/Nacht-Temperatur in `TentClimate` für DIF sind ausdrücklich freigegeben.
-- **Bereits umgesetzt:** `climate_physics.dart` + `smart_monitor_evaluator.dart` (`58dfc359`, Remote-VPD & Taupunkt-Alarme), `15 °C`, `35 % rH` und blütephasige `75 % rH`-Grenze.
-- **Restarbeit:** (1) Substrat-pH-Schwellen (`Erde 6,0–7,0`, `Soilless/Hydro 5,5–6,2`) über das neue Medium-Feld inkl. Legacy-Migration & Tests; (2) Tag-/Nacht-/DIF-Abbildung in `TentClimate` rückwärtskompatibel + Tests. *(Keine bestehenden Saves verfälschen.)*
+- **Datenvertrag (verbindlich, rückwärtskompatibel):**
+  - `PlantState`: optionales Feld `growingMedium` (`soil` | `soilless` | `hydro`, Default `soil` für Legacy-Saves). pH-Schwellen: `soil` `6.0–7.0`, `soilless`/`hydro` `5.5–6.2`.
+  - `TentClimate`: optionale nullable Felder `dayTempCelsius` / `nightTempCelsius` (letzter gemessener Wert je `lampOn`-Phase, wird bei jedem `lampOn`-Tick aktualisiert; Legacy-Fallback `null`, `temperatureCelsius` bleibt erhalten). `difCelsius` = `dayTempCelsius - nightTempCelsius`, falls beide gesetzt, sonst `null`.
+- **Bereits umgesetzt:** `climate_physics.dart` + `smart_monitor_evaluator.dart` (`58dfc359`), `15 °C`, `35 % rH` und blütephasige `75 % rH`-Grenze.
+- **Umsetzen:** Beide optionalen Felder inkl. Save-Fallback + Unit-Tests in `test/core/sim/` ergänzen.
 
 ## `GAME-03` · `P1` · `OPEN` — Guided First Grow (automatische Checkliste)
 - BLOCKED: Die vier Aktionen liegen in getrennten UI-/Service-Flows (Academy-Abschluss, Growshop-Kauf, Seedshop-Saat und Grow-Room-Pflege); ihre bestätigten Erfolgs-/Persistenzpunkte sind in den geprüften Screens allein noch nicht durchgängig bis zur zentralen Session-Event-Pipeline nachgewiesen, daher wäre eine Emission an UI-Tap-Callbacks nicht zuverlässig.
