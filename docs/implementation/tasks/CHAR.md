@@ -31,10 +31,12 @@
   - **Artifact:** `char-15c-trellis2-output` (`char15c_apose_raw.glb`, `infer_report.json`, `comfyui.log`, `vram_trace.csv`).
   - **Messwerte:** Laufzeit **`322,26 s`** (`54,31 s` Setup + `231,34 s` Inferenz/Export), Spitzen-VRAM **`10.057 MiB`** (`9,82 GiB` / `15,00 GiB` T4, kein OOM), **`149.978` Tris** (`95.755` Verts, `1` Mesh, `2` Bilder), Dateigröße **`7,14 MB`** (`7.489.852` B).
 
-## `CHAR-15D` · `P0` · `OPEN` *(freigegeben durch grünes `CHAR-15C`)* — Bereinigen und prüfen
-1. Blender-Skript: lose Teile entfernen, Polygone auf das Budget aus `CHAR-15A` reduzieren (`14.000–16.000` Tris), Höhe (`1,90 m`), Ausrichtung (Front `-Y` in Blender / glTF `Y-up`) und Fußpunkt (`Z = 0`) normieren, Textur erhalten.
-2. Vergleichsblatt rendern: Referenz, vorn, Seite, hinten, Nahaufnahmen von Gesicht und Händen.
-- **Abnahme:** GLB plus Vergleichsblatt. Nutzer sagt Ja oder Nein.
+## `CHAR-15D` · `P0` · `REVIEW` *(wartet auf Nutzer-Ja oder -Nein)* — Bereinigen und prüfen
+- **Skript:** `tools/character_factory/cleanup_and_compare.py` (100 % CPU, Blender `4.0.2`, **0 s Kaggle-GPU**, Laufzeit `20,58 s`):
+  - Schweißt gesplittete UV-Nahtkanten (`20.810` Verts), prüft auf lose Teile (`1` wasserdichtes Teil, `0` gelöscht), dezimiert auf **`14.999` Tris** (`7.465` Verts), normiert Höhe (`1,90 m`), Ausrichtung (`-Y` vorn / glTF `Y-up`), Fußpunkt (`Z = 0,0000 m`), und backt eine nahtfreie `1024×1024` `BaseColor`-Textur (Cycles `EMIT`, `16 px` Margin).
+  - **Dateigröße:** `7,14 MB` → **`1,29 MB`** (`1.354.908` Bytes, −82 %).
+- **Abnahme:** Bereinigtes GLB (`char15d_apose_clean.glb`) und 6-Panel-Vergleichsblatt (`char15d_comparison_sheet.png`: Referenz, vorn, Seite, hinten, Nahaufnahme Gesicht & Hand) liegen vor.
+  - **Hinweis zur Gesicht-Nahaufnahme:** Mesh, Hände, Körper, Kleidung, Rückansicht und UVs sind rissfrei; `TRELLIS.2` hat aus der Einzelansicht aber eine durchgehende dunkle Brauenlinie sowie dunkle, leicht vertiefte Augenhöhlen erzeugt. **Wartet auf Nutzer-Ja/Nein.**
 
 ## `CHAR-15E` · `P1` · `BLOCKED` *(bis zum Nutzer-Ja aus `CHAR-15D`)* — Rig und Animation
 1. An die vorhandene Rig-Stufe (`tools/character_factory/rig_image_to_3d_glb.py`) übergeben, `idle` und `walk` (inkl. JPEG-`baseColorTexture`- & Clip-Name-Anbindung in `lib/game/character/glb_character_model.dart` / Renderer).
