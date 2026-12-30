@@ -10,6 +10,9 @@
 - Prüfskript für vollständige Units, erreichbare Quellen, Fragenpools und `approved`-Status.
 - Gate muss read-only und fail-closed prüfen: Frontmatter/Reviewstatus, Unit-Vollständigkeit DE+EN, Quellen-URLs sowie Tier-Poolgrößen und Fragefelder gemäß Review-Vertrag; es darf niemals Inhalte auf `approved` setzen.
 - Vor Implementierung fehlen im aktuellen Bestand eindeutige Unit-Dateipfade und ein nachgewiesenes maschinenlesbares Fragenpool-Artefaktformat; bis dahin keine Vollständigkeits- oder Release-Freigabe behaupten.
+- **Blocker-Kommunikation (verbindlich, 30.12.2026):** Jeder nicht lösbare Blocker, fehlende Input, CI-Fehler und Grund für ausbleibende Umsetzung wird vor Ende des Arbeitslaufs hier in `CONTENT.md` dokumentiert. Ein Arbeitslauf darf nicht stillschweigend mit „keine ausführbare Aufgabe“ enden.
+- **Zum Auflösen dieses Blockers benötigt:** (1) kanonische Pfad-/Namenskonvention für die DE- und EN-Unit-Artefakte, (2) mindestens ein repräsentatives maschinenlesbares Fragenpool-Beispiel, (3) verbindliche Tier-Poolgrößen und Pflichtfelder bzw. die Stelle im Review-Vertrag, die diese definiert. Bis diese Angaben im Repository eindeutig nachweisbar sind, keine Dateipfade oder Inhalte erfinden und kein Release-Gate als vollständig behaupten.
+- **Nächster Schritt:** Bei jedem Folge-Lauf zuerst prüfen, ob diese Angaben inzwischen in den für CONTENT-05 relevanten Dateien vorliegen. Falls ja, das read-only/fail-closed Prüfskript implementieren; falls nein, den konkreten fehlenden Punkt und die benötigte Entscheidung erneut knapp hier dokumentieren.
 
 ## `CONTENT-06` · `P1` · `OPEN` — `T1`-Einsteiger-Übersicht + 2 SVG-Infografiken (Single Source of Truth)
 - **Eine Basisdatei pro Kursbaustein** als Source of Truth für **eBook**, **Podcast „Weedify“** und **Video „WeedTube“** (gleiche Fakten/Regeln; XP fest aus `skill_tree.json`: **`+60 XP`** / **`+250 XP`**; `T1_E04` inkl. `seedshop_starter_bridge`).
