@@ -78,13 +78,13 @@ const double plantVegetativeTargetHumidityPercent = 58;
 const double plantFloweringTargetHumidityPercent = 45;
 
 /// Temperature bounds that add environmental stress.
-const double plantLowTemperatureStressCelsius = 16;
+const double plantLowTemperatureStressCelsius = 15;
 
 /// Configured plant upper temperature stress celsius.
 const double plantUpperTemperatureStressCelsius = 30;
 
 /// Relative humidity bounds that add environmental stress.
-const double plantLowHumidityStressPercent = 25;
+const double plantLowHumidityStressPercent = 35;
 
 /// Configured plant upper humidity stress percent.
 const double plantUpperHumidityStressPercent = 80;
