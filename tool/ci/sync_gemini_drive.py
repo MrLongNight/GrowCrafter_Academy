@@ -14,11 +14,6 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.request import Request as UrlRequest, urlopen
 
-from google.auth.transport.requests import Request
-from google.oauth2.service_account import Credentials
-from googleapiclient.discovery import build
-from googleapiclient.http import MediaFileUpload
-
 MAX_ARCHIVE_BYTES = 99_900_000
 MANAGED_BY = "growcrafter-gemini-context-sync"
 DRIVE_API = "https://www.googleapis.com/drive/v3"
@@ -187,6 +182,10 @@ def build_archive(
 
 
 def drive_service(service_account_json: str):
+    from google.auth.transport.requests import Request
+    from google.oauth2.service_account import Credentials
+    from googleapiclient.discovery import build
+
     credentials = Credentials.from_service_account_info(
         json.loads(service_account_json),
         scopes=["https://www.googleapis.com/auth/drive"],
@@ -196,6 +195,8 @@ def drive_service(service_account_json: str):
 
 
 def sync_archive(service: Any, folder_id: str, archive_path: Path) -> dict[str, Any]:
+    from googleapiclient.http import MediaFileUpload
+
     query = (
         f"'{folder_id}' in parents and trashed = false and "
         f"appProperties has {{ key='managed_by' and value='{MANAGED_BY}' }}"
