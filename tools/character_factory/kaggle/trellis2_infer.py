@@ -767,6 +767,9 @@ def main() -> int:
                         http_json("POST", "/free", {"unload_models": True, "free_memory": True}, timeout=15)
                     except Exception:
                         pass
+                    if not any(tok in err_text.lower() for tok in ("out of memory", "outofmemory", "oom")):
+                        log("Non-OOM failure detected; skipping lower-resolution fallback to save GPU quota.")
+                        break
 
             if produced_glb is None:
                 raise RuntimeError("All TRELLIS.2 tiers failed. Inspect comfyui.log and infer_report.json.")

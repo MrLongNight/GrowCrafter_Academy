@@ -24,13 +24,14 @@
 - **Wichtige Erkenntnisse für `CHAR-15C`:** `Warteschlange` kann abends ~50 Min. dauern (erst nach Abschluss abholen, **nie** doppelt pushen!). Außerdem ist `HF_TOKEN` im Kaggle-Kernel **nicht** automatisch gesetzt (`has_hf_token: false`) — für gegatetes `DINOv3` entweder als Kaggle User Secret oder über ein privates Kaggle-Dataset bereitstellen.
 - **CPU-Regel:** Alle CPU-Aufgaben (Freistellen/Crop, Blender-Cleanup, Decimation, Vergleichsblatt, Rigging) laufen auf dem **GitHub Runner**; Kaggle-GPU läuft ausschließlich für die 3D-Inferenz.
 
-## `CHAR-15C` · `P0` · `OPEN` *(wartet auf grünes `CHAR-15B`)* — Ein Bild zu einem 3D-Modell
-1. Eingabe: `game_assets/source/characters/test/apose.png`
-2. `TRELLIS.2` speichersparend (T4 `16 GB`, `fp16` — kein natives `bf16`!) mit festen Versionen und Seed.
-3. Passt es nicht in den Speicher: Log sichern, dann das erste `TRELLIS` (`microsoft/TRELLIS-image-large`, Lizenzprüfung in `CHAR-15-bestand.md` beachten!) testen.
-- **Abnahme:** texturiertes GLB als Artifact, dazu Laufzeit, Spitzen-VRAM, Polygonzahl, Dateigröße.
+## `CHAR-15C` · `P0` · `DONE` — Ein Bild zu einem 3D-Modell
+- **Abnahme erfüllt (`52777251618` CPU-Freistellung + `52791613073` Kaggle-GPU `trellis2_collect` grün):**
+  - **CPU-Freistellung (GitHub Runner, 0 s GPU):** `tools/character_factory/preprocess_apose.py` (`ZhengPeng7/BiRefNet`, MIT) auf `game_assets/source/characters/test/apose.png` → `apose_trellis2_1024.png` (`1024×1024`, gestaged in privatem Kaggle-Dataset `vinylkulturtv/gca-char-15c-input`).
+  - **GPU-Inferenz (Kaggle `T4 x2`, Kernel `vinylkulturtv/gca-char-15c-trellis2` v2):** Native ComfyUI `v0.50.0` Core-Nodes (ohne `nvdiffrast`/`nvdiffrec`), `Comfy-Org/TRELLIS.2@430a9d09b241` (`trellis_2_int8_convrot.safetensors`), Seed `42`, Tier `trellis2_1024` (`1024³`, `2048×2048`-Textur), `--lowvram --force-fp16 --fp16-vae` + `sm_75`-CPU-Solve-Patch in `parameterize.py`.
+  - **Artifact:** `char-15c-trellis2-output` (`char15c_apose_raw.glb`, `infer_report.json`, `comfyui.log`, `vram_trace.csv`).
+  - **Messwerte:** Laufzeit **`322,26 s`** (`54,31 s` Setup + `231,34 s` Inferenz/Export), Spitzen-VRAM **`10.057 MiB`** (`9,82 GiB` / `15,00 GiB` T4, kein OOM), **`149.978` Tris** (`95.755` Verts, `1` Mesh, `2` Bilder), Dateigröße **`7,14 MB`** (`7.489.852` B).
 
-## `CHAR-15D` · `P0` · `OPEN` *(wartet auf grünes `CHAR-15C`)* — Bereinigen und prüfen
+## `CHAR-15D` · `P0` · `OPEN` *(freigegeben durch grünes `CHAR-15C`)* — Bereinigen und prüfen
 1. Blender-Skript: lose Teile entfernen, Polygone auf das Budget aus `CHAR-15A` reduzieren (`14.000–16.000` Tris), Höhe (`1,90 m`), Ausrichtung (Front `-Y` in Blender / glTF `Y-up`) und Fußpunkt (`Z = 0`) normieren, Textur erhalten.
 2. Vergleichsblatt rendern: Referenz, vorn, Seite, hinten, Nahaufnahmen von Gesicht und Händen.
 - **Abnahme:** GLB plus Vergleichsblatt. Nutzer sagt Ja oder Nein.
