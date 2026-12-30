@@ -14,7 +14,7 @@
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed im echten Spiel prüfen (`[ci:screenshots=s04_grow_room]`). *(Nie auf fehlende CI-Runs bei `.md`-Commits warten.)*
 
 ## `GAME-12` · `P0` · `IN_PROGRESS` — Stufenlose Timelapse- & 3D-Pflanzen-Visual-Brücke (`PlantVisualParams`)
-BLOCKED: Der DEV-Lauf #381 (SHA `5c1c7271d95e3e7b48d7fee9f11b6cfa0b2a8dd9`, Run `52559224487`) wurde am 29.12.2026 abgebrochen (`cancelled`); für den GAME-12-Implementierungs-Commit liegt damit kein vollständig grüner DEV-/APK-Nachweis vor.
+BLOCKED: GitHub bestätigt für den GAME-12-Implementierungs-SHA `5c1c7271d95e3e7b48d7fee9f11b6cfa0b2a8dd9` ausschließlich DEV-Lauf #381 (Run `52559224487`, abgeschlossen am 29.12.2026 mit `cancelled`); es gibt keinen erfolgreichen DEV-/APK-Lauf als QM-Nachweis.
 - Implementiert in `5c1c727` (`lib/core/sim/plant/plant_visual_params.dart` + Test, `dart format` sauber, inkl. `lerp()`, `timeAccelerationFactor` & `extraSymptoms`). CI-Lauf `52559224487` steht noch aus. `strainTintRgb` ist im Konstruktor und bei `lerp()` bereits durch unveränderliche Snapshots geschützt; Regressionstest vorhanden.
 
 ## `DEV-05` · `P0` · `BLOCKED` — `flutter_scene`-Android-GPU-Abnahme
