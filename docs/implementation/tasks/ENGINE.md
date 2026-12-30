@@ -35,6 +35,7 @@ BLOCKED: Für den Implementierungs-SHA `5c1c7271d95e3e7b48d7fee9f11b6cfa0b2a8dd9
 - `android/app/build.gradle.kts` + Release-Workflow (Upload-Key aus CI-Secrets, R8, `versionCode`, 16-KB-Page-Size).
 
 ## `DEV-03` · `P1` · `IN_PROGRESS` — Screenshot `s04_grow_room_open`
+BLOCKED: Die konkreten TentInteriorStage-Quelldatei und zugehörige Screenshot-Testdatei lassen sich aus den ENGINE-Angaben nicht sicher bestimmen; die geprüften Kandidatpfade liefern 404, daher kann der Screenshot-Lauf nicht belastbar vorbereitet oder verifiziert werden.
 - Duplicate-Key-Ursache behoben (`TentInteriorStage`: 17 Multi-Slot-Bundles wie `vent_t1_01` in `exhaust`/`carbon_filter`/`circulation` werden jetzt über `seenProductIds` einmalig gerendert + Regressionstest). Ausstehend: `[ci:screenshots=s04_grow_room_open]` grün prüfen.
 
 ## `DEV-04` · `P2` · `OPEN` — E2E-Report-Helfer
