@@ -22,8 +22,9 @@ Es werden keine Zugangsdaten in das Repository oder Snapshot-Archiv geschrieben.
   textbasierte Asset-Dateien aus den freigegebenen Verzeichnissen.
 - Binäre Medien, Build-Ausgaben, Git-Historie, LFS-Pointer, lokale Konfigurationen,
   bekannte Credential-Dateien und Secrets werden ausgeschlossen.
-- Das ZIP-Archiv darf höchstens 95.000.000 Bytes groß sein. Bei Überschreitung wird
-  der Upload abgebrochen; es wird kein unvollständiger Snapshot hochgeladen.
+- Das ZIP-Archiv darf höchstens 99.900.000 Bytes (99,9 MB dezimal) groß sein. Die fertige ZIP-Datei wird nach der Komprimierung bytegenau geprüft. Bei Überschreitung
+  wird das lokale Archiv verworfen und der Upload abgebrochen; ein unvollständiger Snapshot
+  wird niemals hochgeladen.
 - Das Archiv wird für den exakten Commit des abgeschlossenen DEV-Laufs gebaut.
 - In Drive wird genau ein von dieser Action verwaltetes Archiv aktualisiert.
   Doppelte, ebenfalls von dieser Action markierte Archive werden entfernt.
