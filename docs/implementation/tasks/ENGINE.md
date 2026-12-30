@@ -34,6 +34,3 @@
 
 ## `DEV-04` · `P2` · `OPEN` — E2E-Report-Helfer
 - Code und Unit-Tests vorhanden; grünen Lauf von `dev-e2e-android.yml` prüfen.
-
-## `GAME-10` · `P2` · `OPEN` — Save-Robustheit
-- Migrationskette v1→aktuell, `.bak` bei korrupter Datei, Export/Import-Tests — nach nächstem grünen `DEV · Build Pipeline`-Lauf von QM abschließbar.
