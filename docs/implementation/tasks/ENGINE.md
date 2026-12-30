@@ -31,6 +31,7 @@ BLOCKED: Die vorhandenen gezielten Tests decken nur die isolierte Harvest-Übers
 - Automatischer Test T1 → Kauf → Aufbau → Saat → Ernte → Trocknung → Curing → Entsorgung inkl. Save/Load. (Hinweis: `lib/ui/harvest/harvest_screen.dart` liest noch altes `strains.json` — Alt-Kataloge erst nach Nutzer-`JA` löschen.)
 
 ## `GAME-02` · `P1` · `OPEN` — Economy-Balance
+BLOCKED: Der Starterkatalog ist bereits auf 457 Coins bei 500 Startcoins getestet (43 Coins Rest); für die geforderte Erreichbarkeit eines zweiten Grows fehlen im Task jedoch ein konkretes Ziel-Setup bzw. ein definierter Verkaufserlös-/Jobzeitraum als Abnahmekriterium. Ohne diese Referenz wäre jede Preisänderung spekulativ und könnte den bestehenden Starterbudget-Test brechen.
 - Startset + erste Samen mit 500 Coins, zweiter Grow über Ernte/Jobs erreichbar (`lib/core/config/`).
 
 ## `GAME-08` · `P1` · `OPEN` — Feature-Flag `kEnableCosmeticIap`
