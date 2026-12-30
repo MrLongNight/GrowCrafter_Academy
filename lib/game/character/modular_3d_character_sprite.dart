@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
+import 'package:growcrafter_academy/game/character/flutter_scene_character_view.dart';
 import 'package:growcrafter_academy/game/character/glb_character_model.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -261,18 +262,22 @@ class _Modular3DCharacterSpriteState extends State<Modular3DCharacterSprite> {
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<GlbCharacterModel?>(
-    future: _modelFuture,
-    builder: (context, snapshot) => CustomPaint(
-      painter: _HumanoidPainter(
-        appearance: widget.appearance,
-        action: widget.animationActionId,
-        yaw: widget.yawDegrees,
-        phase: widget.animationPhase,
-        model: snapshot.data,
-        inkAtlas: _inkAtlas,
+  Widget build(BuildContext context) => FlutterSceneCharacterView(
+    animationActionId: widget.animationActionId,
+    yawDegrees: widget.yawDegrees,
+    fallback: FutureBuilder<GlbCharacterModel?>(
+      future: _modelFuture,
+      builder: (context, snapshot) => CustomPaint(
+        painter: _HumanoidPainter(
+          appearance: widget.appearance,
+          action: widget.animationActionId,
+          yaw: widget.yawDegrees,
+          phase: widget.animationPhase,
+          model: snapshot.data,
+          inkAtlas: _inkAtlas,
+        ),
+        child: const SizedBox.expand(),
       ),
-      child: const SizedBox.expand(),
     ),
   );
 }
