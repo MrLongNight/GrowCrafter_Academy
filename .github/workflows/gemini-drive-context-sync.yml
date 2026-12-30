@@ -26,7 +26,7 @@ jobs:
       - name: Checkout the exact DEV build commit (or current main for manual runs)
         uses: actions/checkout@v5
         with:
-          ref: \${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           fetch-depth: 1
 
       - name: Set up Python
@@ -42,6 +42,6 @@ jobs:
 
       - name: Build and upload current Gemini snapshot
         env:
-          GEMINI_DRIVE_FOLDER_ID: \${{ vars.GEMINI_DRIVE_FOLDER_ID }}
-          GOOGLE_SERVICE_ACCOUNT_JSON: \${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GEMINI_DRIVE_FOLDER_ID: ${{ vars.GEMINI_DRIVE_FOLDER_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: python tool/ci/sync_gemini_drive.py
