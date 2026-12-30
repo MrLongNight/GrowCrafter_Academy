@@ -190,7 +190,7 @@ def _validate_scene_layout(layout: dict[str, Any], scene: str, manifest: dict[st
         if not isinstance(pool, list) or not pool:
             raise ValueError(f"Moving track {track_id} requires a non-empty pool.")
         for reference in pool:
-            validate_reference(reference, f"moving track {track_id}", clips_only=True)
+            normalize_reference(reference, f"moving track {track_id}", clips_only=True)
 
     slots = layout.get("slots", [])
     if not isinstance(slots, list):
