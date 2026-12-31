@@ -15,7 +15,8 @@
 - DEV #521 / Run-ID `52931088770` scheiterte ausschließlich an Dart-Formatierung in `test/game/walker_and_world_stage_test.dart`; Formatierung korrigiert, erneuter DEV-Nachweis steht aus.
 - Entblockt (Cleanplates visuell geprüft): `S03_wohnzimmer/l1_base/cleanplate_full.webp` Balkontür links (→ S07, gesperrt-Hinweis bis S07-Runtime vorliegt): Rahmen `x=0.125–0.402, y=0.245–0.790` (Türflügel `x=0.268–0.398, y=0.378–0.775`, Griff `0.278, 0.585`). `opposite_view_full.webp` Schlafzimmertür rechts (→ S04): `x=0.863–0.955, y=0.210–0.895` (Griff `0.883, 0.585`). `[ci:screenshots=s03_wohnzimmer]`
 
-## `WORLD-14` · `P0` · `OPEN` — Stadtkarte: Pins korrekt, keine gesperrten Szenen, kein 7-Icon-Menü
+## `WORLD-14` · `P0` · `IN_PROGRESS` — Stadtkarte: Pins korrekt, keine gesperrten Szenen, kein 7-Icon-Menü
+- Code-SHA: `d127ed09b7c185c14080966772e426a73f490e53` (DEV #529 / Run-ID `52934331987`, queued).
 - **Ziel-Dateien:** `lib/ui/game/city_map_screen.dart`, `lib/app/my_app.dart`, `test/ui/game/city_map_screen_test.dart`, `test/widget_test.dart`, `test/app/my_app_navigation_test.dart`
 - Entblockt (exakter Patch-Pfad: [`docs/implementation/qm-draft-world13-15.patch`](../qm-draft-world13-15.patch)). `actionPill` (7-Icon-Menü) und gesperrte Szenen-Pins ausblenden; kalibrierte `city_master.webp`-Pins: `S08` `(0.24, 0.25)`, `S10` `(0.55, 0.29)`, `S09` `(0.78, 0.20)`, `S03` `(0.31, 0.67)`, `S01` `(0.57, 0.57)`, `S02` `(0.72, 0.68)`. Offenen `my_app_navigation_test` sauber lösen, nicht abschwächen. `[ci:screenshots=city_map]`
 
