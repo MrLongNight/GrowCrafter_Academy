@@ -168,15 +168,21 @@ jobs:
 
           if [[ "$EVENT_NAME" == "push" ]]; then
             base="$BASE_SHA"
+            if [[ -n "$base" && ! "$base" =~ ^0+$ ]] && ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+              git fetch --no-tags origin "$base" || true
+            fi
             if [[ -z "$base" || "$base" =~ ^0+$ ]]; then
               CHANGED_FILES="$(git diff-tree --no-commit-id --name-only -r HEAD)"
-            else
+            elif git cat-file -e "${base}^{commit}" 2>/dev/null; then
               CHANGED_FILES="$(git diff --name-only "$base"...HEAD)"
+            else
+              echo "::warning::Push base $base is unavailable; using files from HEAD commit."
+              CHANGED_FILES="$(git diff-tree --no-commit-id --name-only -r HEAD)"
             fi
             export CHANGED_FILES
           fi
 
-          if [[ "$EVENT_NAME" == "push" && -n "$base" && ! "$base" =~ ^0+$ ]]; then
+          if [[ "$EVENT_NAME" == "push" && -n "$base" && ! "$base" =~ ^0+$ ]] && git cat-file -e "${base}^{commit}" 2>/dev/null; then
             COMMIT_MESSAGE="$(git log --format=%B "$base"..HEAD)"
           else
             COMMIT_MESSAGE="$(git log -1 --pretty=%B)"

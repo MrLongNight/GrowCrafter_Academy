@@ -41,3 +41,9 @@
 
 ## `DEV-09` · `P1` · `BLOCKED` *(wartet auf Upload-Keystore-Secrets vom Nutzer)* — Release-Signing & `.aab`-Workflow
 - `android/app/build.gradle.kts` + Release-Workflow (Upload-Key aus CI-Secrets, R8, `versionCode`, 16-KB-Page-Size) — erst umsetzen, sobald Upload-Keystore & Secret-Namen bereitstehen.
+
+## Laufnotiz 31.12.2026 — DEV-13 CI-Fix
+- Frisch ermittelter main-HEAD vor diesem Fix: dc2d1a796c3f043fe4f8535fd58c59fcdd315711.
+- DEV · Build Pipeline #452 (Run-ID 52885652822) für exakt daf9f121e4ca21a6301642f8d213183d8fdef4b8 endete FAILURE. Schicht 0: Parser-Unit-Tests (20) erfolgreich, Gemini-ZIP gebaut und Artifact 18296852412 hochgeladen; Schritt „Evaluate changed paths and Commit-Tags“ scheiterte mit „fatal: Invalid symmetric difference expression f06368bf0f8593a7a1f3bc7030aa808c3df0a513...HEAD“. Der Push-Basis-Commit war im Checkout nicht vorhanden.
+- Korrektur: fehlenden BASE_SHA-Commit zuerst gezielt fetchen; wenn er weiterhin nicht verfügbar ist, Warnung ausgeben und für Scope/Commit-Tags auf die Dateien bzw. Nachricht des HEAD-Commits zurückfallen. Keine CI-Umgehung und kein READY_FOR_QM.
+- Für den Korrektur-SHA müssen Push-Runs, alle Jobs und Combined Status erneut exakt geprüft werden; pre-commit.ci bleibt nicht maßgeblich.
