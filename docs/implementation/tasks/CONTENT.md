@@ -16,9 +16,10 @@
 - **Ziel-Dateien (neu anlegen):** `lib/data/content/exam_pool_loader.dart`, `test/data/content/exam_pool_loader_test.dart`
 - Lädt `<partId>_pool.json` und `<courseId>_exam_pool.json` über `AssetBundle`, parst via `ExamPool.fromJson`, zieht deterministisch mit `SeededRng` 5 Fragen (Tier 1/2) bzw. 6 Fragen (Tier 3) ohne Duplikate (Test nutzt `package:flutter_test/flutter_test.dart`) und liefert bei fehlendem/unvollständigem Pool ein sauberes Fehler-Ergebnis.
 
-## `CONTENT-09` · `P1` · `OPEN` — ARB- & l10n-Konsistenzprüfer (DE ↔ EN + Compliance)
+## `CONTENT-09` · `P1` · `IN_PROGRESS` — ARB- & l10n-Konsistenzprüfer (DE ↔ EN + Compliance)
 - **Ziel-Dateien (neu anlegen):** `tool/content/check_l10n_parity.py`, `tool/content/test_check_l10n_parity.py`
 - Prüft `lib/l10n/app_de.arb` gegen `lib/l10n/app_en.arb` auf Key-Parität, identische ICU-Platzhalter, nicht-leere Texte und verbotene Händler-/Verkaufsbegriffe (`docs/legal/COMPLIANCE.md` §5).
+- **Aktueller Code-SHA:** `710a6b4e9aa531a3a15d09240c4cb77d2bad1b57` (ARB-Keys werden jetzt ebenso wie Übersetzungswerte gegen COMPLIANCE.md §5 geprüft; Regressionstest ergänzt).
 
 ## `AUDIO-06` · `P1` · `IN_PROGRESS` — Audio-Manifest-Builder & OGG-Budget-Validator
 - **Ziel-Dateien (neu anlegen):** `tool/audio/build_audio_manifest.py`, `tool/audio/test_build_audio_manifest.py`
