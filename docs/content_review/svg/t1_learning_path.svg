@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1540" viewBox="0 0 1200 1540" role="img" aria-labelledby="title desc">
+  <title id="title">T1 Lernpfad – Einsteiger</title>
+  <desc id="desc">Die sechs Lerneinheiten T1_E01 bis T1_E06 in Reihenfolge. T1_E04 schaltet zusätzlich seedshop_starter_bridge frei.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.panel{fill:#fff;stroke:#d7e0eb;stroke-width:2}.ink{fill:#172b4d;font-family:Arial,sans-serif}.muted{fill:#53657d;font-family:Arial,sans-serif}.id{fill:#176b87;font-family:Arial,sans-serif;font-weight:700;font-size:23px}.heading{font-size:42px;font-weight:700}.sub{font-size:22px}.unit{font-size:25px;font-weight:700}.small{font-size:18px}.tag{fill:#e5f4f7;stroke:#9bcbd4;stroke-width:1.5}.accent{fill:#176b87}.line{stroke:#9bb2c7;stroke-width:5;stroke-linecap:round}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="1540" rx="28"/>
+  <text class="ink heading" x="72" y="92">T1 · Lernpfad Einsteiger</text>
+  <text class="muted sub" x="74" y="135">Erde und Indoor-Bedarf · T1_S1 · Reihenfolge T1_E01–T1_E06</text>
+  <path class="line" d="M600 220 V1370"/>
+  <g transform="translate(60 190)">
+    <rect class="panel" width="500" height="330" rx="22"/>
+    <text class="id" x="28" y="48">T1_E01</text>
+    <text class="ink unit" x="28" y="104">Rechtsrahmen KCanG im</text>
+    <text class="ink unit" x="28" y="140">privaten Eigenanbau</text>
+  </g>
+  <g transform="translate(640 190)">
+    <rect class="panel" width="500" height="330" rx="22"/>
+    <text class="id" x="28" y="48">T1_E02</text>
+    <text class="ink unit" x="28" y="104">Basis-Setup: Growzelt, Abluft</text>
+    <text class="ink unit" x="28" y="140">und Geruchsfilterung</text>
+  </g>
+  <g transform="translate(60 570)">
+    <rect class="panel" width="500" height="330" rx="22"/>
+    <text class="id" x="28" y="48">T1_E03</text>
+    <text class="ink unit" x="28" y="104">Grundprinzipien der LED-</text>
+    <text class="ink unit" x="28" y="140">Beleuchtung und Lichtzyklen</text>
+  </g>
+  <g transform="translate(640 570)">
+    <rect x="0" y="0" width="500" height="330" rx="22" fill="#f1faf6" stroke="#4d9b78" stroke-width="3"/>
+    <text class="id" x="28" y="48">T1_E04</text>
+    <text class="ink unit" x="28" y="104">Pflanzsubstrat, Topfwahl</text>
+    <text class="ink unit" x="28" y="140">und Keimung auf Erde</text>
+    <rect x="28" y="184" width="444" height="108" rx="14" fill="#e0f2e8" stroke="#8ac4a5"/>
+    <text class="ink small" x="48" y="220">Zusätzliche Freischaltung</text>
+    <text class="ink" x="48" y="258" font-size="21" font-weight="700">seedshop_starter_bridge</text>
+  </g>
+  <g transform="translate(60 950)">
+    <rect class="panel" width="500" height="330" rx="22"/>
+    <text class="id" x="28" y="48">T1_E05</text>
+    <text class="ink unit" x="28" y="104">Richtig Gießen, Klima-Leitplanken</text>
+    <text class="ink unit" x="28" y="140">und Basis-Düngung</text>
+  </g>
+  <g transform="translate(640 950)">
+    <rect class="panel" width="500" height="330" rx="22"/>
+    <text class="id" x="28" y="48">T1_E06</text>
+    <text class="ink unit" x="28" y="104">Vom Blütenansatz bis zur</text>
+    <text class="ink unit" x="28" y="140">rechtskonformen Basis-Ernte</text>
+  </g>
+  <text class="muted small" x="72" y="1415">Quelle: game_assets/runtime/data/skill_tree.json · Track T1 · Stage T1_S1</text>
+  <text class="muted small" x="72" y="1450">Einheiten und Bezeichnungen entsprechen den Einträgen im Skill-Tree.</text>
+</svg>

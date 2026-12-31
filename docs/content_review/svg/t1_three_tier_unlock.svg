@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1180" viewBox="0 0 1200 1180" role="img" aria-labelledby="title desc">
+  <title id="title">T1 – Drei Stufen bis zur Freischaltung</title>
+  <desc id="desc">Tier-1-Quiz mit plus 60 XP, T1_S1-Abschlussprüfung mit plus 250 XP und anschließende Freischaltung von T1_S2 Standard.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.card{fill:#fff;stroke:#d7e0eb;stroke-width:2}.ink{fill:#172b4d;font-family:Arial,sans-serif}.muted{fill:#53657d;font-family:Arial,sans-serif}.heading{font-size:42px;font-weight:700}.sub{font-size:22px}.step{font-size:27px;font-weight:700}.detail{font-size:21px}.xp{font-size:44px;font-weight:700;fill:#176b87;font-family:Arial,sans-serif}.num{font-size:22px;font-weight:700;fill:#fff;font-family:Arial,sans-serif}.circle{fill:#176b87}.arrow{stroke:#7893aa;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}.unlock{fill:#e6f4eb;stroke:#83b99a;stroke-width:2}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="1180" rx="28"/>
+  <text class="ink heading" x="72" y="92">T1 · Drei Stufen zur Freischaltung</text>
+  <text class="muted sub" x="74" y="136">Tier 1 · Einsteiger · Werte aus dem Skill-Tree</text>
+
+  <rect class="card" x="110" y="190" width="980" height="230" rx="24"/>
+  <circle class="circle" cx="170" cy="250" r="32"/>
+  <text class="num" x="170" y="258" text-anchor="middle">1</text>
+  <text class="ink step" x="225" y="246">Einheiten-Quiz · Tier 1</text>
+  <text class="muted detail" x="225" y="292">Einsteiger · 5 Fragen je Versuch · Bestehensgrenze 80 %</text>
+  <text class="xp" x="225" y="365">+60 XP</text>
+  <text class="muted detail" x="485" y="356">bei bestandenem Quiz</text>
+
+  <path class="arrow" d="M600 432 V486 M582 468 L600 488 L618 468"/>
+  <rect class="card" x="110" y="510" width="980" height="230" rx="24"/>
+  <circle class="circle" cx="170" cy="570" r="32"/>
+  <text class="num" x="170" y="578" text-anchor="middle">2</text>
+  <text class="ink step" x="225" y="566">Abschlussprüfung · T1_S1</text>
+  <text class="muted detail" x="225" y="612">10 Fragen je Versuch · Bestehensgrenze 80 %</text>
+  <text class="xp" x="225" y="685">+250 XP</text>
+  <text class="muted detail" x="485" y="676">bei bestandenem Stage-Exam</text>
+
+  <path class="arrow" d="M600 752 V806 M582 788 L600 808 L618 788"/>
+  <rect class="unlock" x="110" y="830" width="980" height="230" rx="24"/>
+  <circle class="circle" cx="170" cy="890" r="32"/>
+  <text class="num" x="170" y="898" text-anchor="middle">3</text>
+  <text class="ink step" x="225" y="886">Freischaltung · T1_S2</text>
+  <text class="ink detail" x="225" y="936">Tier 2 · Standard</text>
+  <text class="muted detail" x="225" y="980">Voraussetzung: T1_S1 abgeschlossen</text>
+  <text class="muted detail" x="225" y="1020">T1_S2.prerequisite_stage_ids: T1_S1</text>
+  <text class="muted detail" x="72" y="1125">Quelle: game_assets/runtime/data/skill_tree.json · unit_quiz_rules_by_tier[1], T1_S1 und T1_S2</text>
+</svg>

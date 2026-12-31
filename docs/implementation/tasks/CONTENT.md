@@ -4,7 +4,7 @@
 > KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer. `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`).
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
-## `CONTENT-06` · `P0` · `OPEN` — 2 SVG-Infografiken für `T1`-Einsteiger-Übersicht
+## `CONTENT-06` · `P0` · `IN_PROGRESS` — 2 SVG-Infografiken für `T1`-Einsteiger-Übersicht
 - **Ziel-Dateien (neu anlegen, Einzeldatei-Commits erlaubt — 1 Commit je SVG):** `docs/content_review/svg/t1_learning_path.svg`, `docs/content_review/svg/t1_three_tier_unlock.svg`
 - Beide fehlenden Übersichts-Infografiken sauber als **SVG** mit exakten deutschen Labels anlegen: (1) Lernpfad `T1_E01–E06` inkl. `T1_E04` (`seedshop_starter_bridge`), (2) 3-Stufen-/Freischalt-Ablauf mit XP-Werten direkt aus `game_assets/runtime/data/skill_tree.json` (**`+60 XP`** / **`+250 XP`**). Keine eigenen Kurstexte erfinden; wartet **nicht** auf Dossier `01_`.
 
@@ -46,3 +46,12 @@
 
 ## `AUDIO-03` · `P2` · `BLOCKED` — TTS / Voice (`qwen3-tts`)
 - Geparkt für Stufe 3/5 (nicht gestrichen).
+
+
+## Laufnotiz 31.12.2026 — CONTENT-06
+- Task-Auswahl: kein REWORK- und kein IN_PROGRESS-Task; CONTENT-06 ist der höchste OPEN-Task mit erfüllten Abhängigkeiten (P0).
+- Aktueller main-HEAD vor Umsetzung: `50015cdd6470a5773274fb01276b317f697f3b04`; zugehöriger Base-Tree: `572c9eafc95ed4ea287249d0dc2d524ff0e3b205`. Der zuvor dokumentierte Blocker ist damit behoben: Git-Ref und Git-Commit-Tree wurden über die Git-Data-API gelesen; der bestehende Tree kann sicher als Basis verwendet werden.
+- `game_assets/runtime/data/skill_tree.json` frisch auf main geprüft. T1_S1 enthält T1_E01–T1_E06; T1_E04 schaltet `seedshop_starter_bridge` frei; Tier-1-Quiz = 5 Fragen, 80 % Bestehensgrenze, 60 XP; T1_S1-Abschlussprüfung = 10 Fragen, 80 % Bestehensgrenze, 250 XP; T1_S2 benötigt T1_S1.
+- Beide Ziel-SVGs waren auf main nicht vorhanden (HTTP 404). In diesem Commit werden beide Infografiken neu angelegt. Es werden ausschließlich IDs, Titel, Voraussetzungen und XP-/Prüfungswerte aus dem Skill-Tree verwendet; keine Lerninhalte oder Reviewstatus werden geändert.
+- CI für den neuen Commit-SHA wird nach dem Push exakt über GitHub Actions (event=push) und Combined Status geprüft. Der Lane-Status bleibt bis zum vollständig grünen DEV-Gate `IN_PROGRESS`; `READY_FOR_QM` wird nicht vorweggenommen.
+- KI-Lerninhalte bleiben `needsReview`; kein `approved` gesetzt.
