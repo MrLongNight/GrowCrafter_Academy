@@ -46,3 +46,10 @@
 
 ## `AUDIO-03` · `P2` · `BLOCKED` — TTS / Voice (`qwen3-tts`)
 - Geparkt für Stufe 3/5 (nicht gestrichen).
+
+
+### Laufnotiz 31.12.2026 – CONTENT-05
+- Befund: Das Release-Gate verlangte bisher `approved` für Markdown und Fragen, obwohl die verbindliche Lane-Regel KI-Lerninhalte dauerhaft auf `needsReview` belässt. Das ist ein Sicherheits-/Freigabewiderspruch.
+- Korrektur: Gate akzeptiert ausschließlich `needsReview` und weist jeden anderen Reviewstatus zurück; es ändert keine Inhalte und setzt niemals `approved`. Tests decken gültiges `needsReview` sowie Zurückweisung von `approved` ab.
+- CI-Befund vor Änderung für `08e470735ecb209771c46e73d0830ad55d7f86c0`: keine GitHub-Actions-Push-Runs; Combined Status enthält nur `pre-commit.ci - push: error during ci config` (laut Lane-Regel ignoriert). Dieser Befund ist kein grüner CI-Nachweis.
+- CI des neuen Commits muss für dessen exakten SHA geprüft werden. Bis vollständig grüner maßgeblicher CI: Task bleibt OPEN, kein READY_FOR_QM.

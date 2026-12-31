@@ -95,10 +95,8 @@ def validate_question(item, expected_part, check_urls: bool) -> list[str]:
         errors.append("at least two sources are required")
     errors.extend(validate_urls(sources, check_urls))
     status = item.get("reviewStatus")
-    if status not in ("draft", "needsReview", "approved"):
-        errors.append("invalid reviewStatus")
-    elif status != "approved":
-        errors.append(f"question {item.get('id', '<unknown>')} is not approved")
+    if status != "needsReview":
+        errors.append(f"question {item.get('id', '<unknown>')} must remain needsReview")
     return errors
 
 
@@ -141,10 +139,8 @@ def validate_markdown(path: Path, root: Path, part_id: str,
     if meta.get("id") != part_id:
         errors.append(f"{name}: frontmatter id must be {part_id}")
     status = meta.get("reviewStatus")
-    if status not in ("draft", "needsReview", "approved"):
-        errors.append(f"{name}: invalid reviewStatus")
-    elif status != "approved":
-        errors.append(f"{name}: reviewStatus is {status}, not approved")
+    if status != "needsReview":
+        errors.append(f"{name}: reviewStatus must remain needsReview")
     goals = meta.get("learningGoals")
     if not isinstance(goals, list) or not goals or any(
         not isinstance(goal, str) or not goal.strip() for goal in goals):

@@ -43,8 +43,15 @@ class ReleaseGateTests(unittest.TestCase):
         item["answers"] = ["A", "A", "", "D"]
         errors = validate_question(item, "T1_E01", False)
         self.assertTrue(any("four non-empty unique" in e for e in errors))
-        self.assertTrue(any("not approved" in e for e in errors))
+        self.assertTrue(any("four non-empty unique" in e for e in errors))
+        self.assertFalse(any("must remain needsReview" in e for e in errors))
         self.assertEqual(item["reviewStatus"], "needsReview")
+
+    def test_approved_question_is_rejected_without_mutating_status(self):
+        item = question("T1_E01", "approved")
+        errors = validate_question(item, "T1_E01", False)
+        self.assertTrue(any("must remain needsReview" in e for e in errors))
+        self.assertEqual(item["reviewStatus"], "approved")
 
     def test_unit_pool_exactly_twenty(self):
         with tempfile.TemporaryDirectory() as tmp:
