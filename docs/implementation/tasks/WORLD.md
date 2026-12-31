@@ -50,9 +50,9 @@
 - **Ziel-Dateien:** `lib/ui/game/grow_room_screen.dart`, `test/ui/game/grow_room_screen_test.dart` *(nach `WORLD-15`)*
 - HUD-/Tagebuchhöhe auf 16:9 & 20:9 prüfen (`[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` `[ci:android=05_s04_grow_room]`).
 
-## `WORLD-10` · `P2` · `IN_PROGRESS` — Hotspot-/Viewport-Durchgang aller 1.0-Szenen
+## `WORLD-10` · `P2` · `READY_FOR_QM` — Hotspot-/Viewport-Durchgang aller 1.0-Szenen
 - Code-SHA: `66006e61b35aebf285a604f4655e28d58f357e5b`
-- DEV · Build Pipeline: Push-Run für den neuen Code-SHA wird erwartet; vorheriger Run #516 / `52925461733` FAILURE wegen falscher `SemanticsNode`-API (`actions`/`flagsCollection`). Korrektur nutzt `getSemanticsData().hasAction/hasFlag`.
+- DEV · Build Pipeline: Run #517 / Run-ID `52926926267` SUCCESS (Push-Run für den exakten Code-SHA).
 - **Ziel-Dateien:** `test/ui/game/scene_hotspots_accessibility_test.dart`
 - Automatisierter Check: Mindest-Hitfläche ≥ 48 dp in Phone-Portrait, Phone-Landscape und Tablet-Landscape sowie Button-Semantics/Label; `[ci:viewport=all]`.
 
