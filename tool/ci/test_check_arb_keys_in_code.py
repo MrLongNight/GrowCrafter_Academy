@@ -74,10 +74,10 @@ class CheckArbKeysInCodeTest(unittest.TestCase):
             root = Path(temporary)
             _project(
                 root,
-                "final raw = r'l10n.raw_literal';\\n"
-                "final multiline = \"\"\"\\n"
-                "  l10n.multiline_literal\\n"
-                "  \"\"\";\\n"
+                "final raw = r'l10n.raw_literal';\n"
+                "final multiline = \"\"\"\n"
+                "  l10n.multiline_literal\n"
+                "  \"\"\";\n"
                 "Text(l10n.actual_key);",
                 {"actual_key": "Actual"},
             )
