@@ -4,21 +4,7 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`) — maßgeblich ist nur `DEV · Build Pipeline`.
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
-- **BLOCKED:** `docs/implementation/tasks/CHAR.md` fehlt auf `main` (CHAR-Tasks ausgesetzt); für `WORLD-06B` fehlen sowohl `assets/shaders/plant_comic.fmat` als auch ein vorhandener Shader-Validator/Build-Hook unter `tool/assets/`, sodass Materialformat und `.fsceneb`-Build ohne verifizierbare Toolchain nicht sicher implementiert werden können.
-
-## `WORLD-12` · `P1` · `IN_PROGRESS` — 360°-Pflanzen-Inspektor (Lupe): Raycast-Key & Einstiegspunkt
-- **Ziel-Dateien:** `lib/game/plant_3d_inspector_modal.dart`, `test/game/plant_3d_inspector_modal_test.dart`
-- Code-SHA: `f63b6c0f3f08c912d7961a4504d87ef1b6131c99` (`_viewerKey` an `SceneView` gebunden; wartet auf Ergebnis von `DEV · Build Pipeline` `52945312782`).
-- `showPlant3DInspectorModal` bietet bereits den optionalen `onPartSelected`-Callback; die spätere Zelt-Verdrahtung folgt nach `WORLD-04`. `[ci:screenshots=s04_grow_room_open]`
-
-## `WORLD-01` · `P0` · `IN_PROGRESS` — S02 Seedshop (separates Gebäude, 3 Subszenen)
-- **Ziel-Dateien:** `lib/ui/shop/seedshop_screen.dart`, `lib/game/seedshop_scene_stage.dart`, `test/ui/shop/seedshop_screen_test.dart`
-- Code-SHA: `3e13478fd2d6427231598241a6de64eb1acde032` (QM-Fix: Airlock-Hotspot oberhalb von `WalkerCharacter` platziert, `enableAirlockHotspot: false` + `airlockOpenOverride`; wartet auf `DEV · Build Pipeline` `52945312782`).
-- Entblockt (alle 3 Hintergründe unter `game_assets/runtime/scenes/S02_seedshop/`): (1) Tresen = `l0_behind/commercial_counter_closeup_full.webp`, (2) Showroom/Schleuse = `l0_behind/commercial_showroom_airlock_full.webp`, (3) Mutterpflanzenraum innen = `l1_base/cleanplate_full.webp`. `[ci:screenshots=s02_seedshop]` `[ci:android=03_s02_seedshop]`
-
-## `WORLD-03` · `P1` · `IN_PROGRESS` — `S10` Entsorgung anbinden
-- **Ziel-Dateien:** `lib/ui/game/disposal_screen.dart`, `test/ui/game/disposal_screen_test.dart`
-- Code-SHA: `3e13478fd2d6427231598241a6de64eb1acde032` (QM-Fix: Dialog-Überschrift gezielt in `AlertDialog` geprüft; wartet auf `DEV · Build Pipeline` `52945312782`). `[ci:screenshots=s10_entsorgung]`
+- **BLOCKED-Hinweis:** Für `WORLD-06B` fehlen sowohl `assets/shaders/plant_comic.fmat` als auch ein vorhandener Shader-Validator/Build-Hook unter `tool/assets/`.
 
 ## `CHAR-15I` · `P0` · `IN_PROGRESS` — TRELLIS.2-Parameter optimieren & 2. Testlauf mit nächstem Charakterbild
 - **Ziel-Dateien:** `tools/character_factory/kaggle/trellis2_infer.py`
@@ -33,14 +19,13 @@
 - **Ziel-Dateien:** `lib/ui/game/grow_room_screen.dart`, `test/ui/game/grow_room_screen_test.dart`
 - HUD-/Tagebuchhöhe auf 16:9 & 20:9 prüfen und sicherstellen, dass nichts die 3D-Pflanzenansicht verdeckt (`[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` `[ci:android=05_s04_grow_room]`).
 
+## `WORLD-17` · `P2` · `OPEN` — `SceneLayoutConfig`-Invarianten-Tests
+- **Ziel-Dateien (neu anlegen):** `test/game/scene_layout_config_test.dart` (nur lesend: `lib/game/scene_layout_config.dart`)
+- Deterministische Unit-Tests für `SceneLayoutConfig`: normierte Koordinaten `[0, 1]`, positive Hitbox-Größen, keine doppelten Hotspot-IDs je Szene und gültige Boden-/Walkline-Grenzen.
+
 ## `WORLD-06B` · `P2` · `BLOCKED` — Optionales Custom-`.fmat`-Shader-Upgrade für 3D-Pflanzen
 - **Ziel-Dateien:** `assets/shaders/plant_comic.fmat`, `tool/assets/*shader*`
 - Optionales Upgrade auf `plant_comic.fmat` mit `plant_symptom_mask.webp` + Vertex-Color `Col` (Blattspitzen-Verbrennung, Mehltau-Rauschen, Herbst-Fade) und `.fsceneb`-Build-Hook.
-
-## `WORLD-16` · `P2` · `IN_PROGRESS` — Hotspot-A11y-Prüfung auf echten Szenen-Widgets
-- **Ziel-Dateien:** `test/ui/game/real_scenes_hotspots_test.dart`
-- Code-SHA: `47771c5560cc9395c63c332cd5caa713e1ec0d31` — Format-Fix für DEV · Build Pipeline; neuer Push-Run wird erwartet.
-- Ergänzt `WORLD-10`: prüft reale Hotspots von `CityMapScreen`, `SeedshopScreen` und `TentInteriorStage` auf Mindest-Hitfläche ≥ 48 dp in 16:9 und 20:9 sowie vorhandene Semantics-Labels.
 
 ## `CHAR-15F` · `P0` · `OPEN` — GitHub-Blender-Action: Cleanup + Gesichts-Frontalprojektion (0 s GPU)
 - **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/cleanup_and_compare.py`
