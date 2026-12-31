@@ -6,7 +6,7 @@ import 'package:growcrafter_academy/ui/game/world_stage_screen.dart';
 import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 void main() {
   test('S03 doors use calibrated cleanplate hit areas', () {
