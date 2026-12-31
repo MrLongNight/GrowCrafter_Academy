@@ -55,9 +55,6 @@ void main() {
 
   test('returns an empty allowlist when cues are absent or malformed', () {
     expect(AudioCueManifestBridge.approvedCueIds({}), isEmpty);
-    expect(
-      AudioCueManifestBridge.approvedCueIds({'cues': 'invalid'}),
-      isEmpty,
-    );
+    expect(AudioCueManifestBridge.approvedCueIds({'cues': 'invalid'}), isEmpty);
   });
 }

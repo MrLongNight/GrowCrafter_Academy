@@ -33,122 +33,125 @@ void main() {
   testWidgets(
     'city map destination hotspots meet the touch and semantics contract',
     (tester) async {
-    final semantics = tester.ensureSemantics();
-    addTearDown(semantics.dispose);
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
+      final semantics = tester.ensureSemantics();
+      addTearDown(semantics.dispose);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-    for (final viewport in _viewports) {
-      _setViewport(tester, viewport);
-      await tester.pumpWidget(
-        MaterialApp(
-          home: CityMapScreen(
-            sceneLabels: const {
-              SceneId.s01Growshop: 'Growshop',
-              SceneId.s02Seedshop: 'Seedshop',
-              SceneId.s03Wohnzimmer: 'Wohnzimmer',
-              SceneId.s08Stadtpark: 'Stadtpark',
-            },
-            currentScene: SceneId.s03Wohnzimmer,
-            title: 'Stadtkarte',
-            onSelect: (_) {},
+      for (final viewport in _viewports) {
+        _setViewport(tester, viewport);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: CityMapScreen(
+              sceneLabels: const {
+                SceneId.s01Growshop: 'Growshop',
+                SceneId.s02Seedshop: 'Seedshop',
+                SceneId.s03Wohnzimmer: 'Wohnzimmer',
+                SceneId.s08Stadtpark: 'Stadtpark',
+              },
+              currentScene: SceneId.s03Wohnzimmer,
+              title: 'Stadtkarte',
+              onSelect: (_) {},
+            ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      for (final scene in [
-        SceneId.s01Growshop,
-        SceneId.s02Seedshop,
-        SceneId.s03Wohnzimmer,
-        SceneId.s08Stadtpark,
-      ]) {
-        _expectAccessibleTarget(
-          tester,
-          find.byKey(Key('city-map-destination-${scene.name}')),
         );
+        await tester.pumpAndSettle();
+
+        for (final scene in [
+          SceneId.s01Growshop,
+          SceneId.s02Seedshop,
+          SceneId.s03Wohnzimmer,
+          SceneId.s08Stadtpark,
+        ]) {
+          _expectAccessibleTarget(
+            tester,
+            find.byKey(Key('city-map-destination-${scene.name}')),
+          );
+        }
+        expect(tester.takeException(), isNull);
       }
-      expect(tester.takeException(), isNull);
-    }
-  });
+    },
+  );
 
   testWidgets(
     'seedshop airlock hotspot meets the touch and semantics contract',
     (tester) async {
-    final semantics = tester.ensureSemantics();
-    addTearDown(semantics.dispose);
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
+      final semantics = tester.ensureSemantics();
+      addTearDown(semantics.dispose);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-    final container = ProviderContainer(
-      overrides: [gameSessionProvider.overrideWith(GameSession.new)],
-    );
-    addTearDown(container.dispose);
-    container.read(gameSessionProvider.notifier).currentState =
-        GameState.initial(nowUtc: DateTime.utc(2026), rng: SeededRng(1));
+      final container = ProviderContainer(
+        overrides: [gameSessionProvider.overrideWith(GameSession.new)],
+      );
+      addTearDown(container.dispose);
+      container.read(gameSessionProvider.notifier).currentState =
+          GameState.initial(nowUtc: DateTime.utc(2026), rng: SeededRng(1));
 
-    for (final viewport in _viewports) {
-      _setViewport(tester, viewport);
-      await tester.pumpWidget(
-        UncontrolledProviderScope(
-          container: container,
-          child: MaterialApp(
-            locale: const Locale('de'),
-            theme: AcademyTheme.light(),
-            localizationsDelegates: const [
-              AppLocalizations.delegate,
-              ...GlobalMaterialLocalizations.delegates,
-            ],
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: SeedshopScreen(onBack: () {}, animateScene: false),
+      for (final viewport in _viewports) {
+        _setViewport(tester, viewport);
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: MaterialApp(
+              locale: const Locale('de'),
+              theme: AcademyTheme.light(),
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                ...GlobalMaterialLocalizations.delegates,
+              ],
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: SeedshopScreen(onBack: () {}, animateScene: false),
+            ),
           ),
-        ),
-      );
-      await tester.pump();
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 100)),
-      );
-      await tester.pump();
+        );
+        await tester.pump();
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 100)),
+        );
+        await tester.pump();
 
-      _expectAccessibleTarget(
-        tester,
-        find.byKey(const Key('s02-hotspot-airlock')),
-      );
-      expect(tester.takeException(), isNull);
-    }
-  });
+        _expectAccessibleTarget(
+          tester,
+          find.byKey(const Key('s02-hotspot-airlock')),
+        );
+        expect(tester.takeException(), isNull);
+      }
+    },
+  );
 
   testWidgets(
     'tent entry and all five zones meet the touch and semantics contract',
     (tester) async {
-    final semantics = tester.ensureSemantics();
-    addTearDown(semantics.dispose);
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
+      final semantics = tester.ensureSemantics();
+      addTearDown(semantics.dispose);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-    for (final viewport in _viewports) {
-      _setViewport(tester, viewport);
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Center(child: TentInteriorStage(onZoneSelected: (_) {})),
+      for (final viewport in _viewports) {
+        _setViewport(tester, viewport);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: Center(child: TentInteriorStage(onZoneSelected: (_) {})),
+            ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      _expectAccessibleTarget(tester, find.byKey(const Key('tent-open')));
-      await tester.tap(find.byKey(const Key('tent-open')));
-      await tester.pumpAndSettle();
-
-      for (final zone in TentZone.values) {
-        _expectAccessibleTarget(
-          tester,
-          find.byKey(Key('tent-zone-${zone.name}')),
         );
+        await tester.pumpAndSettle();
+
+        _expectAccessibleTarget(tester, find.byKey(const Key('tent-open')));
+        await tester.tap(find.byKey(const Key('tent-open')));
+        await tester.pumpAndSettle();
+
+        for (final zone in TentZone.values) {
+          _expectAccessibleTarget(
+            tester,
+            find.byKey(Key('tent-zone-${zone.name}')),
+          );
+        }
+        _expectAccessibleTarget(tester, find.byKey(const Key('tent-close')));
+        expect(tester.takeException(), isNull);
       }
-      _expectAccessibleTarget(tester, find.byKey(const Key('tent-close')));
-      expect(tester.takeException(), isNull);
-    }
-  });
+    },
+  );
 }
