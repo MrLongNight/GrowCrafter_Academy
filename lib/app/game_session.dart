@@ -74,9 +74,7 @@ final class GameSession extends Notifier<GameState?> {
         : <String, Object?>{};
     final rawCompleted = checklist['completed'];
     final completed = rawCompleted is List
-        ? rawCompleted
-            .map((value) => value == true)
-            .toList(growable: false)
+        ? rawCompleted.map((value) => value == true).toList(growable: false)
         : const <bool>[];
 
     var next = completed;
