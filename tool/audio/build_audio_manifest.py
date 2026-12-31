@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-ROW = re.compile(r"^\\| `([^`]+)` \\| (sfx|loop|ambience|ui|music|voice|media) \\|.*?\\| (P[0-2]-(?:MVP|Polish|Nice)) \\| ([^|]+) \\|", re.MULTILINE)
+ROW = re.compile(r"^\| `([^`]+)` \| (sfx|loop|ambience|ui|music|voice|media) \|.*?\| (P[0-2]-(?:MVP|Polish|Nice)) \| ([^|]+) \|", re.MULTILINE)
 
 def read_cues(matrix: Path) -> list[dict[str, str]]:
     text = matrix.read_text(encoding="utf-8")
@@ -46,7 +46,7 @@ def main() -> int:
     except (OSError, ValueError) as error:
         print(error, file=sys.stderr); return 2
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Built {len(manifest['cues'])} cues; all remain pending_approval.")
     return 0
 
