@@ -22,14 +22,15 @@
 - Fehlenden finalen LF-Zeilenumbruch in beiden SVGs ergänzen (von `validate_svgs.py` gemeldet), damit `python3 tool/content/validate_svgs.py` Exit 0 liefert.
 - Read-only Python-Check + Unit-Tests ergänzen, der XP-Werte in den SVGs gegen `game_assets/runtime/data/skill_tree.json` abgleicht und Abweichungen meldet (keine Kurs-/XP-Werte blind umschreiben).
 
-## `CONTENT-18` · `P1` · `IN_PROGRESS` — Laufzeit-Content-Bundle-Validator
+## `CONTENT-18` · `P1` · `READY_FOR_QM` — Laufzeit-Content-Bundle-Validator
 - **Ziel-Dateien:** `tool/content/check_runtime_content_bundle.py`, `tool/content/test_check_runtime_content_bundle.py`
 - Read-only Validator prüft UTF-8/LF, erforderliche Frontmatter-Felder, eindeutige Feldnamen, Dateiname/ID-Parität, verbietet `reviewStatus: approved` und meldet fehlende EN-Spiegelungen. Vorhandenes DE-Dossier `seeds_genetics.md` bleibt unverändert und `needsReview`.
-- Code-SHA: `731f44561af99337048f93db332827b4c0d0d042`; DEV · Build Pipeline #577 (Run-ID `52950399050`) queued.
+- Code-SHA: `731f44561af99337048f93db332827b4c0d0d042`; DEV · Build Pipeline #577 (Run-ID `52950399050`) SUCCESS.
 
-## `CONTENT-19` · `P1` · `OPEN` — Exam-Pool-Schema- & Quellen-Audit
+## `CONTENT-19` · `P1` · `IN_PROGRESS` — Exam-Pool-Schema- & Quellen-Audit
 - **Ziel-Dateien (neu anlegen):** `tool/content/audit_exam_pools.py`, `tool/content/test_audit_exam_pools.py`
-- Read-only Python-Audit + Unit-Tests passend zu `lib/data/content/exam_pool_loader.dart`: prüft Pflichtfelder, eindeutige Fragen-/Antwort-IDs, ≥ 3 unabhängige Quellen und Default `needsReview`.
+- Read-only Python-Audit + Unit-Tests passend zu `lib/data/content/exam_pool_loader.dart`: prüft Pflichtfelder, eindeutige Fragen-IDs und Antwortoptionen, ≥ 3 unabhängige Quellen-Hosts und Default `needsReview`. Die Runtime-JSON-Struktur enthält keine separaten Antwort-IDs; daher werden Antworttexte auf Eindeutigkeit geprüft.
+- Code-SHA: `df35048b0fa50ae83ae7527dfcd58a10fcc6020f`; DEV · Build Pipeline #580 (Run-ID `52952401779`) pending.
 
 ## `CONTENT-20` · `P2` · `OPEN` — `CourseContentLoader`-Randfall-Tests
 - **Ziel-Dateien (neu anlegen):** `test/data/content/course_content_loader_edge_cases_test.dart`
@@ -46,8 +47,9 @@
 ## `AUDIO-05B` · `P1` · `BLOCKED` *(wartet auf Nutzer-Hörfreigabe der OGG-Cues)* — Freigegebene OGG-Cues anbinden
 - Sobald Cues vom Nutzer freigegeben sind, über `OggAudioService` (`AUDIO-05A`, erledigt), `audio_manifest.json` (`AUDIO-06`, erledigt) und `AudioCueDispatcher` (`AUDIO-09`) einbinden.
 
-## `CONTENT-02` · `P0` · `OPEN` — T1 Basis-Textdateien (Single Source of Truth, DE + EN + Fragenpools)
+## `CONTENT-02` · `P0` · `BLOCKED` — T1 Basis-Textdateien (Single Source of Truth, DE + EN + Fragenpools)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/01_Recherche_Track1_Erde_Indoor.md`, `docs/content_review/part_template.md`
+- **BLOCKED:** Für die rechtsverbindlichen T1_E01-Aussagen fehlen verifizierbare Primärquellen (amtlicher Gesetzestext in der maßgeblichen Fassung und zitierte Gerichtsentscheidungen); die Dossiers enthalten hierzu nur Zusammenfassungen und Fundstellen.
 - **Ziel-Dateien:** `docs/content_review/t1/**` (kanonische Markdown-eBook-Basis je Einheit `T1_E01–E06` inkl. DE/EN & Fragenpool, `reviewStatus: needsReview` — dient per Code als eBook und via Drive-Transfer als Vorlage für Gemini Podcast/Video).
 
 ## `CONTENT-03` · `P1` · `OPEN` — T9 Basis-Textdateien (Ernte, Trocknung, Curing — DE + EN + Fragenpools)
