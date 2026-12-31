@@ -20,7 +20,7 @@
 - **Ziel-Dateien (neu anlegen):** `tool/content/check_l10n_parity.py`, `tool/content/test_check_l10n_parity.py`
 - Prüft `lib/l10n/app_de.arb` gegen `lib/l10n/app_en.arb` auf Key-Parität, identische ICU-Platzhalter, nicht-leere Texte und verbotene Händler-/Verkaufsbegriffe (`docs/legal/COMPLIANCE.md` §5).
 
-## `AUDIO-06` · `P1` · `OPEN` — Audio-Manifest-Builder & OGG-Budget-Validator
+## `AUDIO-06` · `P1` · `IN_PROGRESS` — Audio-Manifest-Builder & OGG-Budget-Validator
 - **Ziel-Dateien (neu anlegen):** `tool/audio/build_audio_manifest.py`, `tool/audio/test_build_audio_manifest.py`
 - Prüft `docs/assets/AUDIO_NEEDS_MATRIX.md` gegen `game_assets/runtime/audio/` (Cue-IDs, OGG-Format, Dateigrößen-Budget) und generiert ein deterministisches Manifest (`pending_approval` für nicht freigegebene Cues; setzt niemals Freigaben).
 
@@ -108,3 +108,12 @@
 - Keine KI-Lerninhalte oder Reviewstatus geändert; kein `approved` gesetzt. Lokale Ausführung war nicht Teil dieses Connector-only-Laufs.
 
 - Nach dem Code-Push wurde DEV · Build Pipeline #481 (Run-ID `52897764642`) für exakt den Code-SHA `edf3ac0aae36988261e47f6bd86db303dfdadf89` gefunden; Event `push`, Branch `main`, Status bei Prüfung `in_progress`. Der Lauf ist noch nicht terminal: CONTENT-09 bleibt `IN_PROGRESS`, keine QM-Freigabe. [DEV Build Pipeline #481](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/52897764642).
+
+
+## Laufnotiz 31.12.2026 05:12 CET — AUDIO-06 gestartet
+- CONTENT-09 DEV · Build Pipeline #481 (Run-ID `52897764642`) für den exakten Code-SHA `edf3ac0aae36988261e47f6bd86db303dfdadf89` ist inzwischen `failure`; Formatierung, Analyse, Unit-/Widget-Tests und UI/Game/App-Tests waren erfolgreich, fehlgeschlagen ist ausschließlich der nachgelagerte Schritt `Enforce per-file and aggregate Core coverage`. Der Fehler liegt im Core-Coverage-Gate und nicht in den AUDIO-06-Zieldateien; CONTENT-09 bleibt daher `IN_PROGRESS`, kein `READY_FOR_QM`.
+- AUDIO-06 gewählt, da seine Ziel-Dateien unabhängig von CONTENT-09 sind. `docs/assets/AUDIO_NEEDS_MATRIX.md` und der Runtime-Audio-Bestand wurden gelesen: 139 Cue-Zeilen; `game_assets/runtime/audio/{sfx,equipment,music}` enthält aktuell nur `.gitkeep`, keine Runtime-OGGs.
+- Implementiert: `tool/audio/build_audio_manifest.py` liest die Cue-Tabelle, prüft eindeutige IDs, OGG-Endungen und ein pro Datei vorgegebenes Größenbudget; der Größenwert ist als verpflichtender `--budget-bytes`-Parameter ausgelegt, da die Matrix keinen numerischen Grenzwert festlegt. Jeder Eintrag bleibt ausdrücklich `pending_approval`; technische Prüfung bewirkt keine Freigabe.
+- Tests: `tool/audio/test_build_audio_manifest.py` deckt Matrix-Parsing, exakte Dateizuordnung, OGG-/Budget-Prüfung, positive Budgetwerte, doppelte IDs und den unveränderten `pending_approval`-Status ab.
+- Code-Commits auf `main`: `f4ae6c0a7102fe32794a8d0d777dd24f8874cb6b` (Builder), `e89562acee150a9e68db748d22768ebda9e07c94` (Parser-/Newline-Korrektur), `bdaaf665b27f09ce638d7de34857df53eb68a641` (Tests). AUDIO-06 bleibt `IN_PROGRESS`; letzter Code-SHA: `bdaaf665b27f09ce638d7de34857df53eb68a641`. DEV-CI ist für diesen exakten SHA nach dem Push zu prüfen.
+- Keine Audio-Datei wurde als QA, Nutzer-Hörfreigabe oder Runtime-Freigabe deklariert; keine KI-Lerninhalte geändert, kein `approved` gesetzt.
