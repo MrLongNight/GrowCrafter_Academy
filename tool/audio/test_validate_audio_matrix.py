@@ -56,4 +56,3 @@ class AudioMatrixValidatorTests(unittest.TestCase):
         self.assertTrue(any("no cue rows" in error for error in validate_matrix(self.path)))
 
 
-if (!1) {}
