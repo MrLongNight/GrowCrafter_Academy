@@ -40,7 +40,7 @@
 - Read-only Python-Check + Unit-Tests über `.github/workflows/*.yml`: prüft gültiges YAML, gesetzte `permissions`, `timeout-minutes` bei Jobs und keine versehentlich hartcodierten Secrets.
 
 ## `DEV-17` · `P2` · `IN_PROGRESS` — Save-Migration- & Restore-Randfalltests
-- **Code-SHA:** `34634a51f19cf6f533690a4547bdce1b4a6f04e0`
+- **Code-SHA:** `123dd755639cf2f32ce8e0257ccabd30bd35499e`
 - **Ziel-Datei:** `test/core/state/save_migrator_edge_cases_test.dart`
 - Deterministische Regressionstests für `save_migrator.dart` und `save_restore_validator.dart` (unbekannte Schema-Version, korrupte JSON-Struktur, negativer Wallet-Stand, ungültige Besitzmengen).
 
