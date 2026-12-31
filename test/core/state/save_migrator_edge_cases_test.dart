@@ -153,4 +153,32 @@ void main() {
       expect(total, 12.5);
     });
   });
+
+    test('migration preserves unknown metadata without mutating its input', () {
+      final source = <String, Object?>{
+        'schemaVersion': 9,
+        'customMetadata': <String, Object?>{'origin': 'legacy'},
+      };
+      final migrated = SaveMigrator.migrate(source);
+
+      expect(migrated['schemaVersion'], SaveMigrator.currentVersion);
+      expect(migrated['customMetadata'], source['customMetadata']);
+      expect(migrated['smartMonitor'], isA<Map>());
+      expect(source, {
+        'schemaVersion': 9,
+        'customMetadata': <String, Object?>{'origin': 'legacy'},
+      });
+    });
+
+    test('rejects malformed settings keys during v2 migration', () {
+      expect(
+        () => SaveMigrator.migrate({
+          'schemaVersion': 2,
+          'settings': <Object, Object?>{1: 'invalid-key'},
+        }),
+        throwsFormatException,
+      );
+    });
+
+  });
 }
