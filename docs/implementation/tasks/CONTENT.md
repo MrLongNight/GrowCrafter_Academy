@@ -20,8 +20,8 @@
 ## `CONTENT-14` · `P1` · `IN_PROGRESS` — Katalog- & Skill-Tree-Integritätscheck
 - **Ziel-Dateien:** `tool/content/check_catalog_integrity.py`, `tool/content/test_check_catalog_integrity.py`
 - Cross-checkt eindeutige Produkt-/Brand-/Breeder-/Stage-/Unit-/Seminar-IDs, positive Preise, gültige Prerequisites und Unlock-Referenzen sowie vollständige Growshop-Equipment-Zuordnungen und Slot-Abhängigkeiten.
-- Code-SHA: `3a794100d845bcb0302153ce3b3e1ac8a2798093` (Validator: `be4ce25df6684fef8dd28c88b8a772c904f8672f`; Tests: `3a794100d845bcb0302153ce3b3e1ac8a2798093`).
-- DEV · Build Pipeline: Push-Run für den neuen Code-SHA noch nicht abgefragt.
+- Code-SHA: `cb123b7b973815cebdeae2b9c1bc2759f04885b4` (Validator: `cb123b7b973815cebdeae2b9c1bc2759f04885b4`; Tests: `3a794100d845bcb0302153ce3b3e1ac8a2798093`).
+- DEV · Build Pipeline: Für den finalen Code-SHA wurde unmittelbar nach dem Push noch kein Run angelegt.
 
 ## `CONTENT-14` · `P1` · `OPEN` — Katalog- & Skill-Tree-Integritätscheck (historischer Task-Eintrag ersetzt durch IN_PROGRESS oben)
 - **Ziel-Dateien (neu anlegen):** `tool/content/check_catalog_integrity.py`, `tool/content/test_check_catalog_integrity.py`
