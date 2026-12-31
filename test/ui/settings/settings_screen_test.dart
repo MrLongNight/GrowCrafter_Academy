@@ -1,6 +1,7 @@
 import 'dart:ui' show Tristate;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/config/feature_flags.dart';
 import 'package:growcrafter_academy/core/state/game_state_models.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
@@ -15,7 +16,7 @@ void main() {
     final examsEnabled = ValueNotifier(true);
     final timeFactor = ValueNotifier(SpeedFactor.x1);
 
-    Widget buildSettings({bool showCosmeticIap = false}) => MaterialApp(
+    Widget buildSettings({bool? showCosmeticIap}) => MaterialApp(
       locale: const Locale('de'),
       localizationsDelegates: const [
         AppLocalizations.delegate,
@@ -30,10 +31,11 @@ void main() {
         timeFactor: timeFactor,
         onTimeFactorChanged: (_) {},
         onDeleteSave: () async {},
-        showCosmeticIap: showCosmeticIap,
+        showCosmeticIap: showCosmeticIap ?? kEnableCosmeticIap,
       ),
     );
 
+    expect(kEnableCosmeticIap, isFalse);
     await tester.pumpWidget(buildSettings());
     expect(
       find.byKey(const Key('settings-cosmetic-iap-section')),
