@@ -1,6 +1,6 @@
 import 'package:flutter/semantics.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 
 void main() {
@@ -13,9 +13,9 @@ void main() {
   );
 
   for (final viewport in [
-    (name: 'phone portrait', size: Size(360, 800)),
-    (name: 'phone landscape', size: Size(800, 360)),
-    (name: 'tablet landscape', size: Size(1024, 768)),
+    (name: 'phone portrait', size: const Size(360, 800)),
+    (name: 'phone landscape', size: const Size(800, 360)),
+    (name: 'tablet landscape', size: const Size(1024, 768)),
   ]) {
     testWidgets('hotspots meet the 48 dp minimum on ${viewport.name}', (
       tester,
@@ -76,8 +76,9 @@ void main() {
       find.byKey(const ValueKey<String>('walker-hotspot-small-target')),
     );
     expect(semantics.label, 'Accessible target');
-    expect(semantics.actions.contains(SemanticsAction.tap), isTrue);
-    expect(semantics.flagsCollection.contains(SemanticsFlag.isButton), isTrue);
+    final data = semantics.getSemanticsData();
+    expect(data.hasAction(SemanticsAction.tap), isTrue);
+    expect(data.hasFlag(SemanticsFlag.isButton), isTrue);
   });
 }
 
