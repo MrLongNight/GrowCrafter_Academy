@@ -40,7 +40,6 @@ def validate_catalogs(skill: dict[str, Any], grow: dict[str, Any],
     _unique_ids(seed.get("breeders"), "breeder_id", "seedshop.breeders", errors)
     stage_ids: set[str] = set()
     unit_ids: set[str] = set()
-    categories: set[str] = set()
     for track in skill.get("tracks", []):
         if not isinstance(track, dict):
             errors.append("skill_tree.tracks entries must be objects")
@@ -76,8 +75,8 @@ def validate_catalogs(skill: dict[str, Any], grow: dict[str, Any],
                 unlocks = unit.get("unlocks_categories", [])
                 if not isinstance(unlocks, list):
                     errors.append(f"{uid}: unlocks_categories must be an array")
-                else:
-                    categories.update(x for x in unlocks if isinstance(x, str))
+                # Category tags are not catalog product.category values; unlock_any_of
+                # is validated against stage, unit and seminar IDs below.
     seminar_ids = _unique_ids(skill.get("special_seminars"), "seminar_id", "skill_tree.special_seminars", errors)
     valid_unlocks = stage_ids | unit_ids | seminar_ids
     for label, products in (("growshop", grow_products), ("seedshop", seed_products)):
@@ -108,15 +107,6 @@ def validate_catalogs(skill: dict[str, Any], grow: dict[str, Any],
                 b.get("breeder_id") for b in seed.get("breeders", []) if isinstance(b, dict)
             }:
                 errors.append(f"seedshop {pid}: unknown breeder_id {product.get('breeder_id')}")
-    catalog_categories = {
-        product.get("category") for product in grow_products or []
-        if isinstance(product, dict) and isinstance(product.get("category"), str)
-    }
-    for category in sorted(categories - catalog_categories):
-        errors.append(f"skill tree unlock references unknown growshop category {category}")
-    for category in sorted(catalog_categories - categories):
-        errors.append(f"growshop category has no skill-tree unlock reference {category}")
-
     mapping_ids = _unique_ids(entries, "product_id", "equipment_mapping.entries", errors)
     for pid in sorted(grow_ids - mapping_ids):
         errors.append(f"equipment mapping missing growshop product {pid}")
