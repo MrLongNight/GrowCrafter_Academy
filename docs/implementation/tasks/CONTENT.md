@@ -117,3 +117,5 @@
 - Tests: `tool/audio/test_build_audio_manifest.py` deckt Matrix-Parsing, exakte Dateizuordnung, OGG-/Budget-Prüfung, positive Budgetwerte, doppelte IDs und den unveränderten `pending_approval`-Status ab.
 - Code-Commits auf `main`: `f4ae6c0a7102fe32794a8d0d777dd24f8874cb6b` (Builder), `e89562acee150a9e68db748d22768ebda9e07c94` (Parser-/Newline-Korrektur), `bdaaf665b27f09ce638d7de34857df53eb68a641` (Tests). AUDIO-06 bleibt `IN_PROGRESS`; letzter Code-SHA: `bdaaf665b27f09ce638d7de34857df53eb68a641`. DEV-CI ist für diesen exakten SHA nach dem Push zu prüfen.
 - Keine Audio-Datei wurde als QA, Nutzer-Hörfreigabe oder Runtime-Freigabe deklariert; keine KI-Lerninhalte geändert, kein `approved` gesetzt.
+
+- DEV · Build Pipeline #484 (Run-ID `52899726979`) wurde für den exakten AUDIO-06-Code-SHA `bdaaf665b27f09ce638d7de34857df53eb68a641` mit Event `push` auf `main` gefunden; Status bei Prüfung `queued`. AUDIO-06 bleibt `IN_PROGRESS`, bis dieser Lauf vollständig grün abgeschlossen ist. [DEV Build Pipeline #484](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/52899726979).
