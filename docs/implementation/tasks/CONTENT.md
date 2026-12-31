@@ -11,13 +11,19 @@
 - DEV · Build Pipeline: Run-ID `52932722662` — FAILURE; der Analyzer bricht wegen zahlreicher bereits bestehender Fehler in `test/game/walker_and_world_stage_test.dart` (u. a. mehrdeutige Flutter-/material_ui-Imports) ab; CONTENT-12-Dateien sind nicht betroffen.
 - **BLOCKED:** Grünes DEV-Gate wird durch Flutter-Analysefehler außerhalb der CONTENT-12-Zieldateien verhindert; Behebung gehört in die zuständige Test-/UI-Lane.
 
-## `CONTENT-13` · `P1` · `IN_PROGRESS` — Export-Schema-Validator (`eBook` / `Weedify` / `WeedTube`)
+## `CONTENT-13` · `P1` · `READY_FOR_QM` — Export-Schema-Validator (`eBook` / `Weedify` / `WeedTube`)
 - **Ziel-Dateien:** `tool/content/validate_exported_formats.py`, `tool/content/test_validate_exported_formats.py`
 - Prüft die JSON-Ausgaben von `tool/content/export_course_formats.py` auf Pflichtfelder, übereinstimmende Metadaten, deterministische Kapitel-/Szenen-Reihenfolge und verbietet `reviewStatus: approved`.
 - Code-SHA: `980f8059c73d499b23036d4902525ff1781d4c3f` (Validator: `b3750f61ba18d88f08d0110c95b70cf0a187e374`; Tests: `980f8059c73d499b23036d4902525ff1781d4c3f`).
-- DEV · Build Pipeline: Für den exakten Push-SHA wurde bei der Abfrage noch kein Run angelegt.
+- DEV · Build Pipeline: Run-ID `52935849684` — SUCCESS (Run #534; Format, Analyze, Unit/Widget/UI-Tests, Core-Coverage und Guardrails erfolgreich).
 
-## `CONTENT-14` · `P1` · `OPEN` — Katalog- & Skill-Tree-Integritätscheck
+## `CONTENT-14` · `P1` · `IN_PROGRESS` — Katalog- & Skill-Tree-Integritätscheck
+- **Ziel-Dateien:** `tool/content/check_catalog_integrity.py`, `tool/content/test_check_catalog_integrity.py`
+- Cross-checkt eindeutige Produkt-/Brand-/Breeder-/Stage-/Unit-/Seminar-IDs, positive Preise, gültige Prerequisites und Unlock-Referenzen sowie vollständige Growshop-Equipment-Zuordnungen und Slot-Abhängigkeiten.
+- Code-SHA: `3a794100d845bcb0302153ce3b3e1ac8a2798093` (Validator: `be4ce25df6684fef8dd28c88b8a772c904f8672f`; Tests: `3a794100d845bcb0302153ce3b3e1ac8a2798093`).
+- DEV · Build Pipeline: Push-Run für den neuen Code-SHA noch nicht abgefragt.
+
+## `CONTENT-14` · `P1` · `OPEN` — Katalog- & Skill-Tree-Integritätscheck (historischer Task-Eintrag ersetzt durch IN_PROGRESS oben)
 - **Ziel-Dateien (neu anlegen):** `tool/content/check_catalog_integrity.py`, `tool/content/test_check_catalog_integrity.py`
 - Cross-checkt `game_assets/runtime/data/skill_tree.json`, `growshop_catalog.json`, `seedshop_catalog.json` und `growshop_equipment_mapping.json` auf eindeutige IDs, positive Preise, gültige Prerequisites und konsistente Slot-/Kategorie-Referenzen.
 
