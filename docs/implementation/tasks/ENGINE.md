@@ -10,6 +10,7 @@
 - **Umsetzen:** Beide optionalen Felder inkl. `copyWith`/JSON-Save-Fallback + Unit-Tests direkt committen (CI verifiziert).
 
 ## `GAME-03` · `P0` · `OPEN` — Guided First Grow (automatische Checkliste)
+- **BLOCKED:** Die vier Ereignisse können in `MyApp` nicht an den geforderten fachlichen Mutationspunkten ausgelöst werden: Kursabschluss, Equipment-Kauf, Saat und Pflege werden außerhalb der beiden freigegebenen Ziel-Dateien verwaltet; die Task nennt weder diese zuständigen Session-/Service-Dateien noch deren verbindliche Trigger-API.
 - **Ziel-Dateien:** `lib/core/events/game_event.dart`, `lib/app/my_app.dart`, `test/core/events/*`
 - Fehlende 4 `GameEvent`-Typen (`Kurs-Abschluss`, `Equipment-Kauf`, `Samen-Saat`, `Pflegeaktion`) ergänzen, an den echten Zustands-/Session-Auslösepunkten emittieren und mit den 5 Schritten + Unit-Test verbinden (`[ci:screenshots=city_map,s04_grow_room]`).
 
