@@ -10,7 +10,8 @@
 - Fehlendes Ereignis für `FirstGrowStepId.openGrowTent` ergänzen (inkl. l10n-Mapper-Abdeckung, falls neuer Event-Typ) und `applyFirstGrowEvent` in `GameSession` anbinden, sodass abgeschlossene Checklisten-Schritte automatisch persistiert werden.
 - Unit-/Session-Test weist nach, dass Ereignisse alle Schritte idempotent setzen, ohne manuell abgehakte Flags zu löschen.
 
-## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
+## `GAME-04` · `P1` · `IN_PROGRESS` — Smart-Grow-Alarme
+- **Code-SHA:** `880f97dabf9ee0f76e669dfef558c069c56416be`
 - **Ziel-Dateien:** `lib/core/automation/smart_monitor_evaluator.dart`, `test/ui/game/grow_link_alerts_test.dart`
 - Pfad korrigiert (`lib/core/automation/`, nicht `lib/core/sim/`): Remote-Alarme aus `remoteTelemetry`, Zeitschaltuhr-Feedback & `GrowLinkPhoneSheet`-Feed per Unit-/Widget-Test + `[ci:screenshots=s04_grow_room]` absichern.
 
