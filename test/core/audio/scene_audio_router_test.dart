@@ -79,10 +79,7 @@ void main() {
     test('exam pass remains unmapped until a P0 exam cue exists', () {
       for (final scene in SceneId.values) {
         expect(
-          SceneAudioRouter.cueFor(
-            scene.folderName,
-            SceneAudioAction.examPass,
-          ),
+          SceneAudioRouter.cueFor(scene.folderName, SceneAudioAction.examPass),
           isNull,
         );
       }
