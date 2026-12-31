@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/economy/inventory.dart';
-import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/economy/wallet.dart';
+import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/legal/possession_policy.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
@@ -156,6 +156,7 @@ void main() {
     });
   });
 
+  group('save schema migration edge cases', () {
     test('migration preserves unknown metadata without mutating its input', () {
       final source = <String, Object?>{
         'schemaVersion': 9,
@@ -165,7 +166,7 @@ void main() {
 
       expect(migrated['schemaVersion'], SaveMigrator.currentVersion);
       expect(migrated['customMetadata'], source['customMetadata']);
-      expect(migrated['smartMonitor'], isA<Map>());
+      expect(migrated['smartMonitor'], isA<Map<String, Object?>>());
       expect(source, {
         'schemaVersion': 9,
         'customMetadata': <String, Object?>{'origin': 'legacy'},
@@ -181,7 +182,6 @@ void main() {
         throwsFormatException,
       );
     });
-
   });
 
   group('save restore timestamp validation', () {
@@ -189,8 +189,7 @@ void main() {
       final json = GameState.initial(
         nowUtc: createdAt,
         rng: SeededRng(91),
-      ).toJson()
-        ..['lastSeenUtc'] = lastSeen.toUtc().toIso8601String();
+      ).toJson()..['lastSeenUtc'] = lastSeen.toUtc().toIso8601String();
       return GameState.fromJson(json);
     }
 
@@ -227,5 +226,4 @@ void main() {
       );
     });
   });
-
 }
