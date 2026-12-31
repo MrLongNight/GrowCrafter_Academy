@@ -20,6 +20,7 @@
 - `TentInteriorStage` nutzt `S04.../cleanplate_full.webp` / `tent_interior_cleanplate_full.webp` statt `_TentRoomPainter` (nur Fallback). Platzhalter-Panel „Grow-Tagebuch“ im `GrowRoomScreen` entfernen oder mit echten Verlaufsdaten füllen (`WORLD-04`). 3D-Pflanzen sichtbar sobald gepflanzt. `[ci:screenshots=s04_grow_room]`
 
 ## `WORLD-01` · `P0` · `OPEN` — S02 Seedshop (separates Gebäude, 3 Subszenen)
+- BLOCKED: Für die geforderten Ansichten „Mutterpflanzenraum von außen“ und „Mutterpflanzenraum innen“ ist in den geprüften S02-Quellen kein freigegebenes eigenständiges Raum-Cleanplate nachgewiesen; vorhandene Mutterpflanzen-Sprites allein belegen keine passende Raumansicht.
 - **Ziel-Dateien:** `lib/ui/shop/dmi_seedshop_screen.dart`, `lib/game/seedshop_scene_stage.dart`, `test/ui/shop/seedshop_screen_test.dart`
 - Seedshop als **separates Gebäude** (kein Hinterzimmer im Growshop) mit **3 Subszenen**: (1) Tresen, (2) Blick Mutterpflanzenraum von außen, (3) Mutterpflanzenraum innen; Übergänge, Hotspots & 16:9/20:9-Screenshots aufsetzen (`[ci:screenshots=s02_seedshop]`, `[ci:android=03_s02_seedshop]`).
 
