@@ -5,7 +5,7 @@ on:
   workflow_call:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -48,3 +48,42 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish rolling latest-dev-apk pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          APK_PATH="build/app/outputs/flutter-apk/app-release.apk"
+          SHORT_SHA="${SHA:0:7}"
+          NOTES="Aktuellste gruene DEV-APK (Commit ${SHORT_SHA}, Run ${RUN_ID})."
+          if gh release view latest-dev-apk >/dev/null 2>&1; then
+            gh release upload latest-dev-apk "$APK_PATH" --clobber
+            gh release edit latest-dev-apk --title "Latest DEV APK (${SHORT_SHA})" --notes "$NOTES" --prerelease
+          else
+            gh release create latest-dev-apk "$APK_PATH" --title "Latest DEV APK (${SHORT_SHA})" --notes "$NOTES" --prerelease --latest=false
+          fi
+
+      - name: Write APK job summary
+        env:
+          SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          {
+            echo "### ✅ APK gebaut"
+            echo ""
+            echo "- **Commit:** \`${SHA:0:7}\`"
+            echo "- **Fester Download:** https://github.com/${REPO}/releases/tag/latest-dev-apk"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Send optional ntfy push (APK ready)
+        if: success()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [[ -z "${NTFY_TOPIC:-}" ]]; then
+            echo "NTFY_TOPIC secret not configured; skipping push."
+            exit 0
+          fi
+          curl -fsS -H "Title: Status-Hinweis" -H "Priority: low" -d "APK fertig" "https://ntfy.sh/${NTFY_TOPIC}" >/dev/null || echo "::warning::ntfy push failed"

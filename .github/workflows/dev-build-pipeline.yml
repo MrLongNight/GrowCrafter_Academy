@@ -243,6 +243,8 @@ jobs:
 
   android-build:
     name: Schicht 3 · Build Android APK
+    permissions:
+      contents: write
     needs: [scope, qa, asset-tests, world-scene-tests, app-journeys]
     if: >-
       ${{
@@ -254,6 +256,7 @@ jobs:
         contains(fromJSON('["success","skipped"]'), needs.app-journeys.result)
       }}
     uses: ./.github/workflows/dev-build-android-apk.yml
+    secrets: inherit
 
   # Special-Schiene (0 runner minutes when inactive; triggered via Commit-Tag or manual dispatch)
   special-screenshots:
