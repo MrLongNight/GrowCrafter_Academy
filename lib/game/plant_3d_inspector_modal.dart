@@ -135,7 +135,10 @@ class _Plant3DInspectorModalState extends State<Plant3DInspectorModal> {
     final local = box.globalToLocal(details.globalPosition);
     final size = box.size;
     if (size.isEmpty || !Rect.fromLTWH(0, 0, size.width, size.height).contains(local)) return;
-    final ray = camera.toCamera().screenPointToRay(local, size);
+    final ray = camera.toCamera().screenPointToRay(
+      scene3d.Vector2(local.dx, local.dy),
+      scene3d.Size2D(size.width, size.height),
+    );
     final hit = scene.raycast(
       ray,
       where: (node) => node.mesh != null && node.raycastable,
