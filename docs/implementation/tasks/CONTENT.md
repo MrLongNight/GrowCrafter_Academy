@@ -16,17 +16,18 @@
 - **Ziel-Dateien (neu anlegen):** `lib/data/content/exam_pool_loader.dart`, `test/data/content/exam_pool_loader_test.dart`
 - Lädt `<partId>_pool.json` und `<courseId>_exam_pool.json` über `AssetBundle`, parst via `ExamPool.fromJson`, zieht deterministisch mit `SeededRng` 5 Fragen (Tier 1/2) bzw. 6 Fragen (Tier 3) ohne Duplikate (Test nutzt `package:flutter_test/flutter_test.dart`) und liefert bei fehlendem/unvollständigem Pool ein sauberes Fehler-Ergebnis.
 
-## `CONTENT-09` · `P1` · `IN_PROGRESS` — ARB- & l10n-Konsistenzprüfer (DE ↔ EN + Compliance)
+## `CONTENT-09` · `P1` · `READY_FOR_QM` — ARB- & l10n-Konsistenzprüfer (DE ↔ EN + Compliance)
 - **Ziel-Dateien (neu anlegen):** `tool/content/check_l10n_parity.py`, `tool/content/test_check_l10n_parity.py`
 - Prüft `lib/l10n/app_de.arb` gegen `lib/l10n/app_en.arb` auf Key-Parität, identische ICU-Platzhalter, nicht-leere Texte und verbotene Händler-/Verkaufsbegriffe (`docs/legal/COMPLIANCE.md` §5).
-- **Aktueller Code-SHA:** `710a6b4e9aa531a3a15d09240c4cb77d2bad1b57` (ARB-Keys werden jetzt ebenso wie Übersetzungswerte gegen COMPLIANCE.md §5 geprüft; Regressionstest ergänzt).
+- **QM-Nachweis:** Code-SHA `710a6b4e9aa531a3a15d09240c4cb77d2bad1b57`; DEV · Build Pipeline #489, Run-ID `52902889041` — `success`.
+- ARB-Keys werden ebenso wie Übersetzungswerte gegen COMPLIANCE.md §5 geprüft; Regressionstest ergänzt.
 
 ## `AUDIO-06` · `P1` · `IN_PROGRESS` — Audio-Manifest-Builder & OGG-Budget-Validator
 - **Ziel-Dateien (neu anlegen):** `tool/audio/build_audio_manifest.py`, `tool/audio/test_build_audio_manifest.py`
 - Prüft `docs/assets/AUDIO_NEEDS_MATRIX.md` gegen `game_assets/runtime/audio/` (Cue-IDs, OGG-Format, Dateigrößen-Budget) und generiert ein deterministisches Manifest (`pending_approval` für nicht freigegebene Cues; setzt niemals Freigaben).
 - **Aktueller Code-SHA:** `fb8b4ee218868eaf8a28be5039b197fe25d80430` (CI-Fix für den fehlenden `coverage: declaration-only`-Marker in `lib/core/config/feature_flags.dart`; DEV-Lauf #486 / `52899888131` war für den vorherigen SHA fehlgeschlagen).
 
-## `CONTENT-10` · `P1` · `OPEN` — Content-Loader-Tests & Markdown-Parser-Hardening
+## `CONTENT-10` · `P1` · `IN_PROGRESS` — Content-Loader-Tests & Markdown-Parser-Hardening
 - **Ziel-Dateien:** `lib/data/content/course_content_loader.dart`, `test/data/content/course_content_loader_test.dart`
 - Unit-Tests (`package:flutter_test/flutter_test.dart`) für DE/EN-Auflösung, Frontmatter-Parsing (`id`, `title`, `reviewStatus`, ≥ 3 unabhängige `sources`), Ablehnung unvollständiger Units und sauberes Fehler-Result bei fehlender Datei.
 
@@ -125,3 +126,11 @@
 - Für den aktualisierten exakten Code-SHA `8dd944581d6ff5405acc28a35cd55be0ab707719` ergab die Push-Abfrage unmittelbar nach dem Push noch keinen DEV-Run (`workflow_runs=[]`). Der zuvor gestartete DEV-Lauf #484 / Run-ID `52899726979` gehört ausschließlich zum älteren SHA `bdaaf665b27f09ce638d7de34857df53eb68a641` (Status zuletzt `in_progress`) und ist kein CI-Nachweis für den aktuellen SHA. AUDIO-06 bleibt `IN_PROGRESS`; erneute Prüfung für den aktuellen SHA erforderlich.
 
 - DEV · Build Pipeline #486 (Run-ID `52899888131`) wurde für den exakten AUDIO-06-Code-SHA `8dd944581d6ff5405acc28a35cd55be0ab707719` mit Event `push` auf `main` gestartet; Status bei letzter Prüfung `in_progress`. Kein `READY_FOR_QM`, solange der Lauf nicht vollständig grün ist. [DEV Build Pipeline #486](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/52899888131).
+
+
+## Laufnotiz 31.12.2026 05:50 CET — CONTENT-10 gestartet
+- CONTENT-09 wurde nach vollständig grüner DEV · Build Pipeline #489 (Run-ID 52902889041) für den exakten Code-SHA 710a6b4e9aa531a3a15d09240c4cb77d2bad1b57 auf READY_FOR_QM gesetzt.
+- CONTENT-10 gewählt. Bestehende Loader-Implementierung, Tests und docs/content_review/part_template.md gelesen. Parser akzeptierte zuvor drei gleiche Quellen als drei Quellen; Validierung auf mindestens drei unterschiedliche Quellen-URLs verschärft.
+- Tests ergänzt: stabile ID-Prüfung, drei unabhängige Quellen, Zurückweisung duplizierter Quellen und klares Fehlerresultat bei fehlendem Asset. Test-Fixtures nutzen weiterhin ausschließlich synthetische Metadaten; keine Kurstexte ergänzt.
+- Code-Commits auf main: aec96b450407680e5213bbeec3ba20ce883ef87f (Loader), ed37ca63fa7cf22959f9cf0807c528aca0325ba8 (Tests). CONTENT-10 bleibt IN_PROGRESS; DEV Push-CI für den letzten Code-SHA wird separat geprüft.
+- KI-Lerninhalte bleiben needsReview; kein approved gesetzt.
