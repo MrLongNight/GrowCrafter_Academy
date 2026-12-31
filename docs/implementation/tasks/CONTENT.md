@@ -32,7 +32,7 @@
 - Unit-Tests (`package:flutter_test/flutter_test.dart`) für DE/EN-Auflösung, Frontmatter-Parsing (`id`, `title`, `reviewStatus`, ≥ 3 unabhängige `sources`), Ablehnung unvollständiger Units und sauberes Fehler-Result bei fehlender Datei.
 
 ## `AUDIO-07` · `P1` · `IN_PROGRESS` — Szenen-Audio-Cue-Router (Szene/Event → Cue-ID)
-- **Aktueller Code-SHA:** `40f13f3a5526c71573a8f1e1849d172570d12548` (Testdatei korrigiert: alle Router-Aufrufe verwenden `SceneId.folderName`; Formatierung angepasst).
+- **Aktueller Code-SHA:** `def818bd1f70d57464b4428ac491653fb6d5e1e7` (Formatter-Fix in der Testdatei; DEV · Build Pipeline #500 / Run-ID `52911049229` läuft).
 - **Ziel-Dateien (neu anlegen):** `lib/core/audio/scene_audio_router.dart`, `test/core/audio/scene_audio_router_test.dart`
 - Reines Dart-Mapping von `SceneId` und Spiel-Aktionen (`plant`, `water`, `harvest`, `purchase`, `examPass`, `alert`) auf die P0-Cue-IDs aus `docs/assets/AUDIO_NEEDS_MATRIX.md` + Unit-Test (`package:flutter_test/flutter_test.dart`). Nicht belegte Scene/Action-Kombinationen liefern `null`; keine semantisch unpassenden Ersatz-Cues.
 
