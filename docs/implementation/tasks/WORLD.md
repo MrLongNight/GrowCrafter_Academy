@@ -39,7 +39,7 @@
 
 ## `WORLD-16` · `P2` · `IN_PROGRESS` — Hotspot-A11y-Prüfung auf echten Szenen-Widgets
 - **Ziel-Dateien:** `test/ui/game/real_scenes_hotspots_test.dart`
-- Code-SHA: `24e196d3043f833120c2801e892bed942e2193d1` — DEV · Build Pipeline #588 / Run-ID `52959603038` (`queued`).
+- Code-SHA: `47771c5560cc9395c63c332cd5caa713e1ec0d31` — Format-Fix für DEV · Build Pipeline; neuer Push-Run wird erwartet.
 - Ergänzt `WORLD-10`: prüft reale Hotspots von `CityMapScreen`, `SeedshopScreen` und `TentInteriorStage` auf Mindest-Hitfläche ≥ 48 dp in 16:9 und 20:9 sowie vorhandene Semantics-Labels.
 
 ## `CHAR-15F` · `P0` · `OPEN` — GitHub-Blender-Action: Cleanup + Gesichts-Frontalprojektion (0 s GPU)
