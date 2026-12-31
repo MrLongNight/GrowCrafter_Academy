@@ -56,7 +56,11 @@ def compare_xp(svg_paths: tuple[Path, ...], skill_tree_path: Path) -> list[str]:
     errors: list[str] = []
     for path in svg_paths:
         try:
-            actual.update(svg_stage_xp(path))
+            for stage_id, xp in svg_stage_xp(path).items():
+                if stage_id in actual:
+                    errors.append(f"{stage_id}: duplicate stage across SVGs")
+                else:
+                    actual[stage_id] = xp
         except (OSError, ET.ParseError, ValueError) as error:
             errors.append(str(error))
     for stage_id in sorted(set(expected) | set(actual)):
