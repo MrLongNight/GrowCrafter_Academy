@@ -488,7 +488,8 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                 widget.onFirstGrowToggle != null &&
                 widget.onFirstGrowHide != null)
               Positioned(
-                right: 10,
+                left: widget.scene == SceneId.s03Wohnzimmer ? 10 : null,
+                right: widget.scene == SceneId.s03Wohnzimmer ? null : 10,
                 top: 76,
                 width: 280,
                 child: FirstGrowChecklist(

@@ -13,7 +13,9 @@ void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await rootBundle.loadString('game_assets/runtime/manifest.json');
-    await rootBundle.loadString('game_assets/scenes/S10_entsorgung/S10_processed_index.json');
+    await rootBundle.loadString(
+      'game_assets/scenes/S10_entsorgung/S10_processed_index.json',
+    );
     await rootBundle.loadString(
       'game_assets/runtime/data/growshop_catalog.json',
     );
@@ -211,16 +213,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 800));
     await tester.pump();
-    expect(find.byKey(const Key('city-map-artwork')), findsOneWidget);
-
-    await tester.tap(
-      find.byKey(const Key('city-map-destination-s03Wohnzimmer')),
-    );
-    await tester.pump();
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 7001));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const Key('world-hud-growlink')), findsOneWidget);
     await tester.tap(find.byKey(const Key('world-hud-growlink')));
     for (var attempt = 0; attempt < 40; attempt++) {
       await tester.pump(const Duration(milliseconds: 50));
@@ -364,9 +357,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 7001));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      await tester.tap(
-        find.byKey(const Key('walker-hotspot-bedroom-door')),
-      );
+      await tester.tap(find.byKey(const Key('walker-hotspot-bedroom-door')));
       for (var attempt = 0; attempt < 40; attempt++) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 20)),

@@ -332,8 +332,9 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(
+      expect(
         find.byKey(const Key('city-map-destination-s08Stadtpark')),
+        findsNothing,
       );
       expect(selected, isNull);
       expect(tester.takeException(), isNull);
