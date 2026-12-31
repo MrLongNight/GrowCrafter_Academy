@@ -13,8 +13,8 @@ learningGoals:
   - Understand the course structure
 sources:
   - https://example.org/one
-  - https://example.org/two
-  - https://example.org/three
+  - https://example.edu/two
+  - https://reference.net/three
 ---
 # Welcome
 
@@ -31,8 +31,8 @@ learningGoals:
   - Understand the course structure
 sources:
   - https://example.org/one
-  - https://example.org/two
-  - https://example.org/three
+  - https://example.edu/two
+  - https://reference.net/three
 ---
 # Welcome
 Draft content.
@@ -54,6 +54,7 @@ void main() {
         partId: 'part_1',
         language: 'en',
       );
+      expect(result.id, 'indoor_basics_intro');
       expect(result.title, 'Introduction EN');
       expect(result.language, 'en');
       expect(result.usedFallback, isFalse);
@@ -113,7 +114,7 @@ void main() {
     test('rejects content with fewer than three sources', () async {
       final loader = CourseContentLoader(
         readAsset: (_) async =>
-            _approved.replaceAll('  - https://example.org/three\n', ''),
+            _approved.replaceAll('  - https://reference.net/three\n', ''),
         logger: MemoryAppLogger(),
         releaseBuild: false,
       );
@@ -140,6 +141,49 @@ void main() {
           language: 'de',
         ),
         throwsArgumentError,
+      );
+    });
+
+
+    test('rejects fewer than three independent sources', () async {
+      final duplicateSources = _approved.replaceAll(
+        'https://reference.net/three',
+        'https://example.org/one',
+      );
+      final loader = CourseContentLoader(
+        readAsset: (_) async => duplicateSources,
+        logger: MemoryAppLogger(),
+        releaseBuild: false,
+      );
+      await expectLater(
+        loader.loadPart(
+          courseId: 'indoor_basics',
+          partId: 'part_1',
+          language: 'de',
+        ),
+        throwsFormatException,
+      );
+    });
+
+    test('returns a clear error when the asset is missing', () async {
+      final loader = CourseContentLoader(
+        readAsset: (_) async => null,
+        logger: MemoryAppLogger(),
+        releaseBuild: false,
+      );
+      await expectLater(
+        loader.loadPart(
+          courseId: 'indoor_basics',
+          partId: 'part_1',
+          language: 'de',
+        ),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('Course content not found'),
+          ),
+        ),
       );
     });
 
