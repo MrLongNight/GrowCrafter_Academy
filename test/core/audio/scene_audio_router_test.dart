@@ -28,7 +28,7 @@ void main() {
       );
       expect(
         SceneAudioRouter.cueFor(
-          SceneId.s04SchlafzimmerGrowzelt,
+          SceneId.s04SchlafzimmerGrowzelt.folderName,
           SceneAudioAction.water,
         ),
         's04.water',
@@ -45,14 +45,14 @@ void main() {
       );
       expect(
         SceneAudioRouter.cueFor(
-          SceneId.s04SchlafzimmerGrowzelt,
+          SceneId.s04SchlafzimmerGrowzelt.folderName,
           SceneAudioAction.purchase,
         ),
         isNull,
       );
       expect(
         SceneAudioRouter.cueFor(
-          SceneId.s01Growshop,
+          SceneId.s01Growshop.folderName,
           SceneAudioAction.examPass,
         ),
         isNull,
@@ -79,7 +79,10 @@ void main() {
     test('exam pass remains unmapped until a P0 exam cue exists', () {
       for (final scene in SceneId.values) {
         expect(
-          SceneAudioRouter.cueFor(scene.folderName, SceneAudioAction.examPass),
+          SceneAudioRouter.cueFor(
+            scene.folderName,
+            SceneAudioAction.examPass,
+          ),
           isNull,
         );
       }
