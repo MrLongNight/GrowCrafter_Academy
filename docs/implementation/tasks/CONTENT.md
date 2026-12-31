@@ -60,3 +60,11 @@
 - Prüfung des vorherigen main-HEAD f315c8f67ed7bafc5c5b21d129b9d58cbbdc50d9: Commit ist ein reiner Dokumentations-/Manager-Commit mit [skip ci]; GitHub Actions hat dafür keine Push-Runs und Combined Status ist pending ohne Statuskontexte. Das ist kein CI-Fehler des Release-Gates und kein grüner Nachweis für CONTENT-05.
 - Korrektur im Test-Fixture: Fragen-Testdaten verwenden standardmäßig reviewStatus=needsReview statt approved; redundante doppelte Assertion entfernt und Default explizit getestet. Keine Runtime-Lerninhalte geändert, kein Reviewstatus freigegeben.
 - Neuer Code-Commit: CI muss für den exakten SHA ausgewertet werden. CONTENT-05 bleibt OPEN, bis DEV · Build Pipeline vollständig erfolgreich ist; pre-commit.ci-Konfigurationsfehler bleibt gemäß Lane-Regel ausgenommen.
+
+
+### Laufnotiz 31.12.2026 – AUDIO-05A
+- Task-Auswahl: CONTENT-05 blieb OPEN; sein DEV-Run #438 (Commit `95153b1e4b644b50e36bddefb70371812223e478`) lief noch. Gemäß Lane-Regel wurde der nächste OPEN-P0-Task mit getrennten Ziel-Dateien gewählt: AUDIO-05A (keine Cue-Freigabe-Abhängigkeit).
+- Umsetzung: plattformunabhängiges `AudioService`-Interface ohne Flutter/`dart:io`, injizierbarer `AudioBackend`, defensive OGG-Service-Implementierung für Musik/SFX/Ambience, Lautstärke/Mute, Audio-Fokus, App-Pause/Resume und `false`-Fallback bei fehlender Datei oder Backendfehler; Fake-Backend-Unit-Tests ergänzt.
+- Prüfung vor Änderung: Die drei AUDIO-05A-Zieldateien waren auf `main` nicht vorhanden (GitHub Contents 404); daher neu angelegt. Keine Audio-Cues eingebunden oder freigegeben.
+- CI-Kontext vor Änderung: HEAD `fc3c9be655a2d6026eddd97e0361461cf03ebaf2`, DEV-Run #439 `pending`; einziger Statuskontext `pre-commit.ci - push: error during ci config` wird gemäß Lane-Regel ignoriert. Für den AUDIO-05A-Commit ist CI anhand des exakten SHA zu prüfen.
+- Review-Schutz: Keine KI-Lerninhalte geändert; kein Status auf `approved` gesetzt. Cue-Freigaben bleiben unberührt.
