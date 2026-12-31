@@ -1,27 +1,49 @@
-import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/core/audio/scene_audio_router.dart';
+
+/// Pure Core identifiers for approved runtime SFX cues routed by
+/// [SceneAudioRouter].
+enum AudioCueTarget {
+  /// Planting a seed in S04.
+  plantSeed,
+
+  /// Watering a plant in S04.
+  waterSplash,
+
+  /// Toggling a fan in S04.
+  fanSwitch,
+
+  /// Generic UI confirmation cue.
+  uiConfirm,
+
+  /// Generic UI error cue.
+  uiError,
+
+  /// Academy exam/stage completion cue.
+  levelUp,
+}
 
 /// Dispatches routed scene cues only when their stable IDs are explicitly
 /// included in the caller's approved allowlist.
 ///
 /// A cue in `pending_approval` is not approved and therefore remains silent.
 final class AudioCueDispatcher {
+  /// Creates a cue dispatcher that forwards approved cues to [onPlayCue].
   AudioCueDispatcher({
-    required AudioService audioService,
+    required Future<void> Function(AudioCueTarget cue) onPlayCue,
     required Set<String> approvedCueIds,
-  }) : _audioService = audioService,
+  }) : _onPlayCue = onPlayCue,
        _approvedCueIds = Set<String>.unmodifiable(approvedCueIds);
 
-  final AudioService _audioService;
+  final Future<void> Function(AudioCueTarget cue) _onPlayCue;
   final Set<String> _approvedCueIds;
 
-  static const Map<String, AudioCue> _audioCues = {
-    's04.seed.plant': AudioCue.plantSeed,
-    's04.water': AudioCue.waterSplash,
-    's04.fan.switch': AudioCue.fanSwitch,
-    'global.ui.button': AudioCue.uiConfirm,
-    'global.ui.error': AudioCue.uiError,
-    'global.academy.pass': AudioCue.levelUp,
+  static const Map<String, AudioCueTarget> _audioCues = {
+    's04.seed.plant': AudioCueTarget.plantSeed,
+    's04.water': AudioCueTarget.waterSplash,
+    's04.fan.switch': AudioCueTarget.fanSwitch,
+    'global.ui.button': AudioCueTarget.uiConfirm,
+    'global.ui.error': AudioCueTarget.uiError,
+    'global.academy.pass': AudioCueTarget.levelUp,
   };
 
   /// Plays a scene/action cue when it is routed, mapped and explicitly allowed.
@@ -36,7 +58,7 @@ final class AudioCueDispatcher {
     if (cueId == null || !_approvedCueIds.contains(cueId)) return false;
     final cue = _audioCues[cueId];
     if (cue == null) return false;
-    await _audioService.play(cue);
+    await _onPlayCue(cue);
     return true;
   }
 }

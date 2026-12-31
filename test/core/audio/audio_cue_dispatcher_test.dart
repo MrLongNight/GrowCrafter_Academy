@@ -31,18 +31,23 @@ final class _FakeAudioBackend implements AudioBackend {
   Future<void> dispose() async {}
 }
 
+AudioCue _toAudioCue(AudioCueTarget target) => switch (target) {
+  AudioCueTarget.plantSeed => AudioCue.plantSeed,
+  AudioCueTarget.waterSplash => AudioCue.waterSplash,
+  AudioCueTarget.fanSwitch => AudioCue.fanSwitch,
+  AudioCueTarget.uiConfirm => AudioCue.uiConfirm,
+  AudioCueTarget.uiError => AudioCue.uiError,
+  AudioCueTarget.levelUp => AudioCue.levelUp,
+};
+
 void main() {
-  const plantAsset =
-      'game_assets/runtime/audio/sfx/plant_seed_oneshot.ogg';
+  const plantAsset = 'game_assets/runtime/audio/sfx/plant_seed_oneshot.ogg';
 
   test('dispatches an explicitly approved routed cue', () async {
     final backend = _FakeAudioBackend();
-    final audio = AudioService(
-      backend: backend,
-      availableAssets: {plantAsset},
-    );
+    final audio = AudioService(backend: backend, availableAssets: {plantAsset});
     final dispatcher = AudioCueDispatcher(
-      audioService: audio,
+      onPlayCue: (target) => audio.play(_toAudioCue(target)),
       approvedCueIds: {'s04.seed.plant'},
     );
 
@@ -58,12 +63,9 @@ void main() {
 
   test('keeps pending approval cues silent when not allowlisted', () async {
     final backend = _FakeAudioBackend();
-    final audio = AudioService(
-      backend: backend,
-      availableAssets: {plantAsset},
-    );
+    final audio = AudioService(backend: backend, availableAssets: {plantAsset});
     final dispatcher = AudioCueDispatcher(
-      audioService: audio,
+      onPlayCue: (target) => audio.play(_toAudioCue(target)),
       approvedCueIds: const {},
     );
 
@@ -79,12 +81,9 @@ void main() {
 
   test('does not substitute audio for unmapped scene actions', () async {
     final backend = _FakeAudioBackend();
-    final audio = AudioService(
-      backend: backend,
-      availableAssets: {plantAsset},
-    );
+    final audio = AudioService(backend: backend, availableAssets: {plantAsset});
     final dispatcher = AudioCueDispatcher(
-      audioService: audio,
+      onPlayCue: (target) => audio.play(_toAudioCue(target)),
       approvedCueIds: {'s04.seed.plant'},
     );
 
@@ -98,24 +97,27 @@ void main() {
     audio.dispose();
   });
 
-  test('does not play routed IDs without an explicit runtime mapping', () async {
-    final backend = _FakeAudioBackend();
-    final audio = AudioService(
-      backend: backend,
-      availableAssets: {plantAsset},
-    );
-    final dispatcher = AudioCueDispatcher(
-      audioService: audio,
-      approvedCueIds: {'s01.shop.transaction'},
-    );
+  test(
+    'does not play routed IDs without an explicit runtime mapping',
+    () async {
+      final backend = _FakeAudioBackend();
+      final audio = AudioService(
+        backend: backend,
+        availableAssets: {plantAsset},
+      );
+      final dispatcher = AudioCueDispatcher(
+        onPlayCue: (target) => audio.play(_toAudioCue(target)),
+        approvedCueIds: {'s01.shop.transaction'},
+      );
 
-    final played = await dispatcher.dispatch(
-      sceneFolderName: SceneId.s01Growshop.folderName,
-      action: SceneAudioAction.purchase,
-    );
+      final played = await dispatcher.dispatch(
+        sceneFolderName: SceneId.s01Growshop.folderName,
+        action: SceneAudioAction.purchase,
+      );
 
-    expect(played, isFalse);
-    expect(backend.played, isEmpty);
-    audio.dispose();
-  });
+      expect(played, isFalse);
+      expect(backend.played, isEmpty);
+      audio.dispose();
+    },
+  );
 }
