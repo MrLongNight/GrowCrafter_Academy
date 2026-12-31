@@ -29,6 +29,12 @@ class L10nParityTests(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn("forbidden wording", errors[0])
 
+    def test_forbidden_wording_in_arb_identifier_is_reported(self):
+        errors = check_compliance({"EN": {"sell_action": "Continue"}})
+        self.assertEqual(len(errors), 1)
+        self.assertIn("(key)", errors[0])
+        self.assertIn("sell", errors[0])
+
     def test_metadata_is_excluded_when_loading_arb(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "sample.arb"
