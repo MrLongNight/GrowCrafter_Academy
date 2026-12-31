@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:growcrafter_academy/core/courses/exam_question.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';

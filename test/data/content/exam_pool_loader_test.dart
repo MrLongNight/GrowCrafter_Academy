@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/courses/course_models.dart';
@@ -10,6 +11,16 @@ class _MapAssetBundle extends CachingAssetBundle {
   _MapAssetBundle(this.assets);
 
   final Map<String, String> assets;
+
+  @override
+  Future<ByteData> load(String key) async {
+    final value = assets[key];
+    if (value == null) {
+      throw FlutterError('Asset not found: $key');
+    }
+    final bytes = utf8.encode(value);
+    return ByteData.sublistView(Uint8List.fromList(bytes));
+  }
 
   @override
   Future<String> loadString(String key, {bool cache = true}) async {
@@ -36,16 +47,11 @@ Map<String, Object?> _question(int index, {String partId = 'T1_E01'}) =>
     };
 
 Map<String, Object?> _pool(int count, {String id = 'T1_E01_pool'}) =>
-    <String, Object?>{
-      'id': id,
-      'questions': List.generate(count, _question),
-    };
+    <String, Object?>{'id': id, 'questions': List.generate(count, _question)};
 
 void main() {
-  const partPath =
-      'game_assets/runtime/content/de/T1_S1/T1_E01_pool.json';
-  const examPath =
-      'game_assets/runtime/content/de/T1_S1/T1_S1_exam_pool.json';
+  const partPath = 'game_assets/runtime/content/de/T1_S1/T1_E01_pool.json';
+  const examPath = 'game_assets/runtime/content/de/T1_S1/T1_S1_exam_pool.json';
 
   group('ExamPoolLoader', () {
     test('selects five unique tier-1 questions deterministically', () async {
@@ -105,31 +111,30 @@ void main() {
       }
     });
 
-    test('loads the course exam pool and selects six tier-3 questions', () async {
-      final bundle = _MapAssetBundle({
-        examPath: jsonEncode(_pool(35, id: 'T1_S1_exam')),
-      });
-      final result = await ExamPoolLoader(bundle: bundle).loadCourseExamPool(
-        courseId: 'T1_S1',
-        language: 'de',
-        seed: 99,
-      );
+    test(
+      'loads the course exam pool and selects six tier-3 questions',
+      () async {
+        final bundle = _MapAssetBundle({
+          examPath: jsonEncode(_pool(35, id: 'T1_S1_exam')),
+        });
+        final result = await ExamPoolLoader(bundle: bundle)
+            .loadCourseExamPool(courseId: 'T1_S1', language: 'de', seed: 99);
 
-      expect(result.isSuccess, isTrue);
-      expect(result.pool?.questions, hasLength(35));
-      expect(result.questions, hasLength(6));
-    });
+        expect(result.isSuccess, isTrue);
+        expect(result.pool?.questions, hasLength(35));
+        expect(result.questions, hasLength(6));
+      },
+    );
 
     test('returns a clean missing-asset failure', () async {
-      final result = await ExamPoolLoader(
-        bundle: _MapAssetBundle(const {}),
-      ).loadPartPool(
-        courseId: 'T1_S1',
-        partId: 'T1_E01',
-        language: 'de',
-        tier: 1,
-        seed: 1,
-      );
+      final result = await ExamPoolLoader(bundle: _MapAssetBundle(const {}))
+          .loadPartPool(
+            courseId: 'T1_S1',
+            partId: 'T1_E01',
+            language: 'de',
+            tier: 1,
+            seed: 1,
+          );
 
       expect(result.isSuccess, isFalse);
       expect(result.error, ExamPoolLoadError.missingAsset);
@@ -137,56 +142,60 @@ void main() {
     });
 
     test('rejects malformed JSON and incomplete pools', () async {
-      final malformed = await ExamPoolLoader(
-        bundle: _MapAssetBundle({partPath: '{invalid'}),
-      ).loadPartPool(
-        courseId: 'T1_S1',
-        partId: 'T1_E01',
-        language: 'de',
-        tier: 1,
-        seed: 1,
-      );
-      final incomplete = await ExamPoolLoader(
-        bundle: _MapAssetBundle({partPath: jsonEncode(_pool(19))}),
-      ).loadPartPool(
-        courseId: 'T1_S1',
-        partId: 'T1_E01',
-        language: 'de',
-        tier: 1,
-        seed: 1,
-      );
+      final malformed =
+          await ExamPoolLoader(bundle: _MapAssetBundle({partPath: '{invalid'}))
+              .loadPartPool(
+                courseId: 'T1_S1',
+                partId: 'T1_E01',
+                language: 'de',
+                tier: 1,
+                seed: 1,
+              );
+      final incomplete =
+          await ExamPoolLoader(
+            bundle: _MapAssetBundle({partPath: jsonEncode(_pool(19))}),
+          ).loadPartPool(
+            courseId: 'T1_S1',
+            partId: 'T1_E01',
+            language: 'de',
+            tier: 1,
+            seed: 1,
+          );
 
       expect(malformed.error, ExamPoolLoadError.invalidJson);
       expect(incomplete.error, ExamPoolLoadError.insufficientQuestions);
       expect(incomplete.questions, isEmpty);
     });
 
-    test('rejects a pool containing another part or invalid arguments', () async {
-      final mixed = _pool(20)
-        ..['questions'] = [
-          ...List.generate(19, _question),
-          _question(20, partId: 'T1_E02'),
-        ];
-      final loader = ExamPoolLoader(
-        bundle: _MapAssetBundle({partPath: jsonEncode(mixed)}),
-      );
-      final wrongPart = await loader.loadPartPool(
-        courseId: 'T1_S1',
-        partId: 'T1_E01',
-        language: 'de',
-        tier: 1,
-        seed: 1,
-      );
-      final invalidTier = await loader.loadPartPool(
-        courseId: 'T1_S1',
-        partId: 'T1_E01',
-        language: 'de',
-        tier: 4,
-        seed: 1,
-      );
+    test(
+      'rejects a pool containing another part or invalid arguments',
+      () async {
+        final mixed = _pool(20)
+          ..['questions'] = [
+            ...List.generate(19, _question),
+            _question(20, partId: 'T1_E02'),
+          ];
+        final loader = ExamPoolLoader(
+          bundle: _MapAssetBundle({partPath: jsonEncode(mixed)}),
+        );
+        final wrongPart = await loader.loadPartPool(
+          courseId: 'T1_S1',
+          partId: 'T1_E01',
+          language: 'de',
+          tier: 1,
+          seed: 1,
+        );
+        final invalidTier = await loader.loadPartPool(
+          courseId: 'T1_S1',
+          partId: 'T1_E01',
+          language: 'de',
+          tier: 4,
+          seed: 1,
+        );
 
-      expect(wrongPart.error, ExamPoolLoadError.insufficientQuestions);
-      expect(invalidTier.error, ExamPoolLoadError.invalidPool);
-    });
+        expect(wrongPart.error, ExamPoolLoadError.insufficientQuestions);
+        expect(invalidTier.error, ExamPoolLoadError.invalidPool);
+      },
+    );
   });
 }
