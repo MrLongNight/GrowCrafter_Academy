@@ -39,6 +39,39 @@ class CheckWorkflowsTest(unittest.TestCase):
             report = inspect_workflows(root)
         self.assertTrue(any(v["rule"] == "invalid_yaml" for v in report["violations"]))
 
+    def test_job_scoped_permissions_are_accepted(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            _workflow(
+                root,
+                "job-permissions.yml",
+                "name: CI\\njobs:\\n  build:\\n    permissions:\\n"
+                "      contents: read\\n    runs-on: ubuntu-latest\\n"
+                "    timeout-minutes: 5\\n    steps: []\\n",
+            )
+            report = inspect_workflows(root)
+        self.assertNotIn(
+            "permissions_missing",
+            {item["rule"] for item in report["violations"]},
+        )
+
+    def test_each_job_needs_permissions_when_workflow_scope_is_absent(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            _workflow(
+                root,
+                "partial-job-permissions.yml",
+                "name: CI\\njobs:\\n  build:\\n    permissions: read-all\\n"
+                "    runs-on: ubuntu-latest\\n    timeout-minutes: 5\\n"
+                "    steps: []\\n  test:\\n    runs-on: ubuntu-latest\\n"
+                "    timeout-minutes: 5\\n    steps: []\\n",
+            )
+            report = inspect_workflows(root)
+        self.assertIn(
+            "permissions_missing",
+            {item["rule"] for item in report["violations"]},
+        )
+
     def test_missing_permissions_and_job_timeout_are_reported(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
