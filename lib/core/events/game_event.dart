@@ -36,6 +36,9 @@ enum GameEventMessageKey {
   /// The player unlocked the grow simulation mode.
   growModeUnlocked,
 
+  /// The player opened the grow tent.
+  growTentOpened,
+
   /// The player completed a course part or exam.
   courseCompleted,
 
@@ -398,6 +401,21 @@ final class GrowModeUnlocked extends GameEvent {
 
   @override
   GameEventMessageKey get messageKey => GameEventMessageKey.growModeUnlocked;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.success;
+
+  @override
+  Map<String, Object?> get parameters => const {};
+}
+
+/// Emitted when the player opens the grow tent.
+final class GrowTentOpened extends GameEvent {
+  /// Creates a grow-tent-opened event.
+  const new({super.learnLinkId});
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.growTentOpened;
 
   @override
   GameEventSeverity get severity => GameEventSeverity.success;
