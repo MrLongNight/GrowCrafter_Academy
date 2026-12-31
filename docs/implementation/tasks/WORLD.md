@@ -9,8 +9,9 @@
 - `_viewerKey` (`plant_3d_inspector_modal.dart:57`) ist in `_buildViewer()` nicht an `SceneView`/Viewer-Widget angehängt (`_pickPart` bricht auf echten Geräten immer früh ab) — Key sauber anbinden und testen.
 - `showPlant3DInspectorModal` per optionalem Callback/Hook aufrufbar machen (Verdrahtung im Zelt folgt nach `WORLD-04`). `[ci:screenshots=s04_grow_room_open]`
 
-## `WORLD-13` · `P0` · `OPEN` — Szenen-Verdrahtung S03: Tür zum Schlafzimmer (S04) + Balkontür (S07)
+## `WORLD-13` · `P0` · `IN_PROGRESS` — Szenen-Verdrahtung S03: Tür zum Schlafzimmer (S04) + Balkontür (S07)
 - **Ziel-Dateien:** `lib/ui/game/world_stage_screen.dart`, `lib/game/walker_character.dart`, `test/game/walker_and_world_stage_test.dart`
+- Code-SHA: `3e2854ad8c848aa1353a615749432785037fbcc8` (Implementierung + Regressionstest auf `main`).
 - Entblockt (Cleanplates visuell geprüft): `S03_wohnzimmer/l1_base/cleanplate_full.webp` Balkontür links (→ S07, gesperrt-Hinweis bis S07-Runtime vorliegt): Rahmen `x=0.125–0.402, y=0.245–0.790` (Türflügel `x=0.268–0.398, y=0.378–0.775`, Griff `0.278, 0.585`). `opposite_view_full.webp` Schlafzimmertür rechts (→ S04): `x=0.863–0.955, y=0.210–0.895` (Griff `0.883, 0.585`). `[ci:screenshots=s03_wohnzimmer]`
 
 ## `WORLD-14` · `P0` · `OPEN` — Stadtkarte: Pins korrekt, keine gesperrten Szenen, kein 7-Icon-Menü
