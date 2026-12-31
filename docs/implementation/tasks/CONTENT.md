@@ -38,9 +38,10 @@
 - Ergänzt fünf gezielte Tests für fehlendes Frontmatter, ungültige Struktur, fehlende Asset-Pfade, DE/EN-Fallback und Normalisierung nicht unterstützter Sprachen; Runtime-Loader unverändert.
 - Code-SHA: `57e64ae959b4c011c7e526378c0d6c28289de2cb` (Formatkorrektur nach DEV #585; neuer DEV-Lauf #586 queued, Run-ID `52958560938`).
 
-## `AUDIO-10` · `P2` · `OPEN` — Audio-Matrix-Validator
-- **Ziel-Dateien (neu anlegen):** `tool/audio/validate_audio_matrix.py`, `tool/audio/test_validate_audio_matrix.py`
-- Read-only Python-Validator + Unit-Tests für `docs/assets/AUDIO_NEEDS_MATRIX.md`: prüft eindeutige Cue-IDs, gültige Prioritäten (`P0`/`P1`/`P2`), `.ogg`-Dateinamen ohne Leerzeichen und konsistente Tabellenspalten.
+## `AUDIO-10` · `P2` · `IN_PROGRESS` — Audio-Matrix-Validator
+- **Ziel-Dateien (neu angelegt):** `tool/audio/validate_audio_matrix.py`, `tool/audio/test_validate_audio_matrix.py`
+- Read-only Python-Validator + Unit-Tests für `docs/assets/AUDIO_NEEDS_MATRIX.md`: prüft eindeutige Cue-IDs, gültige Prioritäten (`P0-MVP`/`P1-Polish`/`P2-Nice`), OGG-Dateinamen ohne Leerzeichen und sechs konsistente Tabellenspalten.
+- Code-SHA (letzter Commit): `20d67b5de031d714d2df2058f1c8d1cd8256c02b` (Validator: `9e0ede11acdda7091804c936e0293bf6f3e2b22a`; Tests: `301a758471553c185033c05921b671b646458864`; abschließende Testdatei-Korrektur: `20d67b5de031d714d2df2058f1c8d1cd8256c02b`).
 
 ## `AUDIO-11` · `P2` · `OPEN` — Audio-Manifest-zu-Dispatcher-Bridge
 - **Ziel-Dateien (neu anlegen):** `lib/core/audio/audio_cue_manifest_bridge.dart`, `test/core/audio/audio_cue_manifest_bridge_test.dart`
