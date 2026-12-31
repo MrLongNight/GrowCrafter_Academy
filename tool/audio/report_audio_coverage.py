@@ -9,12 +9,12 @@ import re
 from pathlib import Path
 
 CUE_ROW = re.compile(
-    r"^\\| \\x60(?P<id>[^\\x60]+)\\x60 \\| (?P<type>sfx|loop|ambience|ui|music|voice|media) "
-    r"\\|.*?\\| (?P<priority>P[0-2]-(?:MVP|Polish|Nice)) \\| (?P<inventory>[^|]+) \\|",
+    r"^\| [\\x60](?P<id>[^\\x60]+)[\\x60] \| (?P<type>sfx|loop|ambience|ui|music|voice|media) "
+    r"\|.*?\| (?P<priority>P[0-2]-(?:MVP|Polish|Nice)) \| (?P<inventory>[^|]+) \|",
     re.MULTILINE,
 )
-ROUTE = re.compile(r"['\\\"](?P<scene>[^'\\\"]+)['\\\"]\\s*:\\s*\\{(?P<body>[^{}]*)\\}", re.DOTALL)
-ACTION = re.compile(r"SceneAudioAction\\.(?P<action>\\w+)\\s*:\\s*['\\\"](?P<cue>[^'\\\"]+)['\\\"]")
+ROUTE = re.compile(r"['\"](?P<scene>[^'\"]+)['\"]\s*:\s*\{(?P<body>[^{}]*)\}", re.DOTALL)
+ACTION = re.compile(r"SceneAudioAction\.(?P<action>\w+)\s*:\s*['\"](?P<cue>[^'\"]+)['\"]")
 
 
 def read_matrix(path: Path) -> list[dict[str, str]]:
