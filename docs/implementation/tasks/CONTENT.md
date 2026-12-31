@@ -21,7 +21,7 @@
 ## `CONTENT-17` · `P1` · `IN_PROGRESS` — SVG-Hygiene & `skill_tree.json`-XP-Abgleich
 - **Ziel-Dateien:** `docs/content_review/svg/t8_seed_track_overview.svg`, `docs/content_review/svg/t9_harvest_curing_overview.svg`, `tool/content/check_svg_xp_parity.py`, `tool/content/test_check_svg_xp_parity.py`
 - Fehlenden finalen LF-Zeilenumbruch in beiden SVGs ergänzen (von `validate_svgs.py` gemeldet), damit `python3 tool/content/validate_svgs.py` Exit 0 liefert.
-- Read-only Python-Check + Unit-Tests gleichen XP-Werte in den SVGs gegen `game_assets/runtime/data/skill_tree.json` ab; doppelte Stage-IDs über mehrere SVGs werden ebenfalls erkannt. Code-SHA: `c4408995d20ddb4703feb841dce7fd151bc7b249` (Testdatei: `c4408995d20ddb4703feb841dce7fd151bc7b249`).
+- Read-only Python-Check + Unit-Tests gleichen XP-Werte in den SVGs gegen `game_assets/runtime/data/skill_tree.json` ab; doppelte Stage-IDs über mehrere SVGs werden ebenfalls erkannt. Code-SHA: `b2678e7fcd10b5eab9836c1a9f24e18645850477` (Validator); Test-SHA: `c4408995d20ddb4703feb841dce7fd151bc7b249`.
 
 ## `CONTENT-18` · `P1` · `READY_FOR_QM` — Laufzeit-Content-Bundle-Validator
 - **Ziel-Dateien:** `tool/content/check_runtime_content_bundle.py`, `tool/content/test_check_runtime_content_bundle.py`
