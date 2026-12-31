@@ -4,10 +4,10 @@
 > KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer. `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`).
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
-## `CONTENT-02` · `P0` · `OPEN` — T1_E01 Basis-Textdatei (DE, `needsReview`)
+## `CONTENT-02` · `P0` · `READY_FOR_QM` — T1_E01 Basis-Textdatei (DE, `needsReview`)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/01_Recherche_Track1_Erde_Indoor.md`, `docs/content_review/part_template.md`
 - **Ziel-Dateien:** `docs/content_review/t1/T1_E01.md`
-- **Status:** `IN_PROGRESS` — Code-/Inhalts-Commit `5b3d9b3b5b0b1b7cf37c3baea2e68a4735dd253c` (DEV-Run für diesen SHA noch nicht erfasst).
+- **Status:** `READY_FOR_QM` — Code-/Inhalts-Commit `5b3d9b3b5b0b1b7cf37c3baea2e68a4735dd253c`; DEV · Build Pipeline Run-ID `52979856804` (Run #607, SUCCESS auf nachfolgendem main-Stand `be3eb0db4c8ae9dea6947bd4c379557bd70d20af`, der den Inhalts-Commit enthält).
 - **Entblockt:** Als dossierbasierter Entwurf (`reviewStatus: needsReview`) angelegt; Rechtsaussagen sind ausdrücklich zur fachjuristischen QM-Prüfung markiert.
 
 ## `CONTENT-21` · `P1` · `IN_PROGRESS` — T1_E02 Basis-Textdatei (DE, `needsReview`)
@@ -16,15 +16,16 @@
 - **Status:** `IN_PROGRESS` — Code-/Inhalts-Commit `0e7f164507e347383d7e64ccfeb5ddd59dda514f` (DEV-Run für diesen SHA noch nicht erfasst).
 - Dossierbasierter Entwurf nach `part_template.md` (`reviewStatus: needsReview`) inkl. Lernziele & Fragenpool-Entwurf; kein `approved`.
 
-## `CONTENT-22` · `P1` · `OPEN` — T1_E03 Basis-Textdatei (DE, `needsReview`)
+## `CONTENT-22` · `P1` · `IN_PROGRESS` — T1_E03 Basis-Textdatei (DE, `needsReview`)
 - **Status:** `IN_PROGRESS` — Code-/Inhalts-Commit `4639d4b6ac45b5b33757538be783b9ce3b2c0e59` (DEV-Run für diesen Markdown-Commit noch nicht erfasst).
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/01_Recherche_Track1_Erde_Indoor.md`, `docs/content_review/part_template.md`
 - **Ziel-Dateien:** `docs/content_review/t1/T1_E03.md`
 - Dossierbasierter Entwurf nach `part_template.md` (`reviewStatus: needsReview`) inkl. Lernziele & Fragenpool-Entwurf; kein `approved`.
 
-## `CONTENT-23` · `P1` · `OPEN` — T8_E02 Basis-Textdatei (DE, `needsReview`)
+## `CONTENT-23` · `P1` · `IN_PROGRESS` — T8_E02 Basis-Textdatei (DE, `needsReview`)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/08_Recherche_Track8_Genetiker_Samen_und_Stecklinge.md`, `docs/content_review/part_template.md`
 - **Ziel-Dateien:** `docs/content_review/t8/T8_E02.md`
+- **Status:** `IN_PROGRESS` — Code-/Inhalts-Commit `a3b5106892957b804699a402ee224925efb68c5a` (DEV-Run noch ausstehend).
 - Dossierbasierter Entwurf ohne Klon-Freischaltung in 1.0 (`reviewStatus: needsReview`), Rechtsaussagen zur QM-Prüfung markieren.
 
 ## `CONTENT-24` · `P1` · `OPEN` — T8_E03 Basis-Textdatei (DE, `needsReview`)
