@@ -170,6 +170,7 @@ class _Plant3DInspectorModalState extends State<Plant3DInspectorModal> {
               Row(
                 children: [
                   Expanded(
+                    // l10n-ignore: plant id is diagnostic context, not UI copy.
                     child: Text(
                       'Plant inspection · ${widget.plantId}',
                       key: const Key('plant-3d-inspector-title'),
@@ -196,6 +197,7 @@ class _Plant3DInspectorModalState extends State<Plant3DInspectorModal> {
               const SizedBox(height: 8),
               Align(
                 alignment: Alignment.centerLeft,
+                // l10n-ignore: concise interaction hint and runtime mesh name.
                 child: Text(
                   _selectedPart == null
                       ? 'Drag to rotate · pinch or scroll to zoom · tap a leaf or bud to inspect'
