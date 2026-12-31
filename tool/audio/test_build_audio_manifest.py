@@ -72,5 +72,19 @@ class AudioManifestTests(unittest.TestCase):
                 read_cues(matrix)
 
 
+    def test_ignores_its_generated_manifest_on_rebuild(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            matrix = root / "matrix.md"
+            matrix.write_text(
+                "| `s01.fan.loop` | loop | S01 | P0-MVP | fehlt | note |\n",
+                encoding="utf-8",
+            )
+            runtime = root / "runtime"
+            runtime.mkdir()
+            (runtime / "audio_manifest.json").write_text("{}", encoding="utf-8")
+            self.assertEqual(len(build_manifest(matrix, runtime, 1024)["cues"]), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
