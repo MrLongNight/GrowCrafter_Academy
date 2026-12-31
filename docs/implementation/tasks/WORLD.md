@@ -43,6 +43,7 @@
 - Fehlende Grafiken über S01–S10 und Charaktere getrennt nach 1.0 vs. v1.1+ erfasst; offene Detail-QA und Asset-Lieferungen bleiben als solche gekennzeichnet.
 
 ## `CHAR-10` · `P1` · `OPEN` — Touch-Steuerung & persistenter Kleiderschrank
+- BLOCKED: Beide verbindlichen Ziel-Dateien (`lib/game/character/wardrobe_persistence.dart`, `test/game/character/wardrobe_persistence_test.dart`) fehlen auf `main` (GitHub Contents API: 404); eine Implementierung ohne vorhandenen Touch-/Outfit-Vertrag wäre spekulativ.
 - **Ziel-Dateien:** `lib/game/character/wardrobe_persistence.dart`, `test/game/character/wardrobe_persistence_test.dart`
 - Lücken bei Laufwegen und Outfit-Persistenz schließen (`[ci:screenshots=s03_wohnzimmer]`).
 
