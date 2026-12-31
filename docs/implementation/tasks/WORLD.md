@@ -4,7 +4,7 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`) — maßgeblich ist nur `DEV · Build Pipeline`.
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
-- **BLOCKED-Hinweis:** Für `WORLD-06B` fehlen sowohl `assets/shaders/plant_comic.fmat` als auch ein vorhandener Shader-Validator/Build-Hook unter `tool/assets/`.
+- **BLOCKED-Hinweis:** `WORLD-06B` benötigt die fehlende `assets/shaders/plant_comic.fmat`-Datei und einen Shader-Validator/Build-Hook; `WORLD-17` beschreibt Hotspot-/Hitbox-/Walkline-Invarianten, die das aktuelle `SceneLayoutConfig`-Datenmodell nicht enthält (keine Hotspots, Hitboxes oder Boden-/Walkline-Grenzen; Slot-Koordinaten sind Pixelwerte statt normierter Werte).
 
 ## `CHAR-15I` · `P0` · `IN_PROGRESS` — TRELLIS.2-Parameter optimieren & 2. Testlauf mit nächstem Charakterbild
 - **Ziel-Dateien:** `tools/character_factory/kaggle/trellis2_infer.py`
@@ -19,7 +19,7 @@
 - **Ziel-Dateien:** `lib/ui/game/grow_room_screen.dart`, `test/ui/game/grow_room_screen_test.dart`
 - HUD-/Tagebuchhöhe auf 16:9 & 20:9 prüfen und sicherstellen, dass nichts die 3D-Pflanzenansicht verdeckt (`[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` `[ci:android=05_s04_grow_room]`).
 
-## `WORLD-17` · `P2` · `OPEN` — `SceneLayoutConfig`-Invarianten-Tests
+## `WORLD-17` · `P2` · `BLOCKED` — `SceneLayoutConfig`-Invarianten-Tests
 - **Ziel-Dateien (neu anlegen):** `test/game/scene_layout_config_test.dart` (nur lesend: `lib/game/scene_layout_config.dart`)
 - Deterministische Unit-Tests für `SceneLayoutConfig`: normierte Koordinaten `[0, 1]`, positive Hitbox-Größen, keine doppelten Hotspot-IDs je Szene und gültige Boden-/Walkline-Grenzen.
 
