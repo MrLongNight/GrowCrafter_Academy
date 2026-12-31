@@ -4,7 +4,7 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`) — maßgeblich ist nur `DEV · Build Pipeline`.
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
-- **BLOCKED (CHAR-Lane):** `docs/implementation/tasks/CHAR.md` fehlt auf `main`; deshalb sind CHAR-Tasks einschließlich `CHAR-15F` bis zur Wiederherstellung dieser verbindlichen Task-Referenz nicht sicher ausführbar.
+- **BLOCKED:** `docs/implementation/tasks/CHAR.md` fehlt auf `main` (CHAR-Tasks ausgesetzt); für `WORLD-06B` fehlen sowohl `assets/shaders/plant_comic.fmat` als auch ein vorhandener Shader-Validator/Build-Hook unter `tool/assets/`, sodass Materialformat und `.fsceneb`-Build ohne verifizierbare Toolchain nicht sicher implementiert werden können.
 
 ## `WORLD-12` · `P1` · `IN_PROGRESS` — 360°-Pflanzen-Inspektor (Lupe): Raycast-Key & Einstiegspunkt
 - **Ziel-Dateien:** `lib/game/plant_3d_inspector_modal.dart`, `test/game/plant_3d_inspector_modal_test.dart`
@@ -33,7 +33,7 @@
 - **Ziel-Dateien:** `lib/ui/game/grow_room_screen.dart`, `test/ui/game/grow_room_screen_test.dart`
 - HUD-/Tagebuchhöhe auf 16:9 & 20:9 prüfen und sicherstellen, dass nichts die 3D-Pflanzenansicht verdeckt (`[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` `[ci:android=05_s04_grow_room]`).
 
-## `WORLD-06B` · `P2` · `OPEN` — Optionales Custom-`.fmat`-Shader-Upgrade für 3D-Pflanzen
+## `WORLD-06B` · `P2` · `BLOCKED` — Optionales Custom-`.fmat`-Shader-Upgrade für 3D-Pflanzen
 - **Ziel-Dateien:** `assets/shaders/plant_comic.fmat`, `tool/assets/*shader*`
 - Optionales Upgrade auf `plant_comic.fmat` mit `plant_symptom_mask.webp` + Vertex-Color `Col` (Blattspitzen-Verbrennung, Mehltau-Rauschen, Herbst-Fade) und `.fsceneb`-Build-Hook.
 
