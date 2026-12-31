@@ -21,7 +21,7 @@ def read_cues(matrix: Path) -> list[dict[str, str]]:
 def build_manifest(matrix: Path, runtime_dir: Path, budget_bytes: int) -> dict[str, object]:
     if budget_bytes <= 0: raise ValueError("budget_bytes must be greater than zero")
     cues = read_cues(matrix)
-    runtime_files = sorted(p for p in runtime_dir.rglob("*") if p.is_file() and p.name != ".gitkeep")
+    runtime_files = sorted(p for p in runtime_dir.rglob("*") if p.is_file() and p.name not in {".gitkeep", "audio_manifest.json"})
     invalid = [p for p in runtime_files if p.suffix.lower() != ".ogg"]
     oversized = [p for p in runtime_files if p.suffix.lower() == ".ogg" and p.stat().st_size > budget_bytes]
     if invalid: raise ValueError("runtime audio contains non-OGG files: " + ", ".join(map(str, invalid)))
