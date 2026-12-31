@@ -30,9 +30,9 @@ void _expectAccessibleTarget(WidgetTester tester, Finder finder) {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('city map destination hotspots meet the touch and semantics contract', (
-    tester,
-  ) async {
+  testWidgets(
+    'city map destination hotspots meet the touch and semantics contract',
+    (tester) async {
     final semantics = tester.ensureSemantics();
     addTearDown(semantics.dispose);
     addTearDown(tester.view.resetPhysicalSize);
@@ -72,9 +72,9 @@ void main() {
     }
   });
 
-  testWidgets('seedshop airlock hotspot meets the touch and semantics contract', (
-    tester,
-  ) async {
+  testWidgets(
+    'seedshop airlock hotspot meets the touch and semantics contract',
+    (tester) async {
     final semantics = tester.ensureSemantics();
     addTearDown(semantics.dispose);
     addTearDown(tester.view.resetPhysicalSize);
@@ -84,10 +84,8 @@ void main() {
       overrides: [gameSessionProvider.overrideWith(GameSession.new)],
     );
     addTearDown(container.dispose);
-    container.read(gameSessionProvider.notifier).currentState = GameState.initial(
-      nowUtc: DateTime.utc(2026),
-      rng: SeededRng(1),
-    );
+    container.read(gameSessionProvider.notifier).currentState =
+        GameState.initial(nowUtc: DateTime.utc(2026), rng: SeededRng(1));
 
     for (final viewport in _viewports) {
       _setViewport(tester, viewport);
@@ -120,9 +118,9 @@ void main() {
     }
   });
 
-  testWidgets('tent entry and all five zones meet the touch and semantics contract', (
-    tester,
-  ) async {
+  testWidgets(
+    'tent entry and all five zones meet the touch and semantics contract',
+    (tester) async {
     final semantics = tester.ensureSemantics();
     addTearDown(semantics.dispose);
     addTearDown(tester.view.resetPhysicalSize);
@@ -133,9 +131,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: Center(
-              child: TentInteriorStage(onZoneSelected: (_) {}),
-            ),
+            body: Center(child: TentInteriorStage(onZoneSelected: (_) {})),
           ),
         ),
       );
