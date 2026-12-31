@@ -6,7 +6,7 @@ from check_catalog_integrity import validate_catalogs
 def fixture():
     skill = {"tracks": [{"track_id": "T1", "stages": [
         {"stage_id": "T1_S1", "prerequisite_stage_ids": [], "units": [
-            {"unit_id": "T1_E1", "unlocks_categories": ["soil"]}
+            {"unit_id": "T1_E1", "unlocks_categories": ["soil_unlock_tag"]}
         ]},
         {"stage_id": "T1_S2", "prerequisite_stage_ids": ["T1_S1"], "units": []},
     ]}], "special_seminars": [{"seminar_id": "SEM_1"}]}
@@ -25,6 +25,14 @@ def fixture():
 class CatalogIntegrityTest(unittest.TestCase):
     def test_accepts_consistent_catalogs(self):
         self.assertEqual(validate_catalogs(*fixture()), [])
+
+    def test_accepts_distinct_skill_unlock_tags_and_catalog_categories(self):
+        docs = fixture()
+        docs[0]["tracks"][0]["stages"][0]["units"][0]["unlocks_categories"] = [
+            "tents_indoor_t1", "seedshop_tier1_auto_photo"
+        ]
+        docs[1]["products"][0]["category"] = "tents_structures"
+        self.assertEqual(validate_catalogs(*docs), [])
 
     def test_rejects_duplicate_product_ids(self):
         docs = fixture()
