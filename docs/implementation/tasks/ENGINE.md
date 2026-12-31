@@ -41,6 +41,7 @@
 - Read-only Python-Check + Unit-Tests für `game_assets/runtime/`: prüft Gesamtgröße (Budget < 120 MB Runtime-Assets für < 150 MB AAB), Einzeldatei-Limit und verbotene Nicht-Runtime-Formate (`.png`/`.jpg`/`.wav` außerhalb erlaubter Ausnahmen); klare JSON-/CLI-Ausgabe.
 
 ## `DEV-12` · `P1` · `OPEN` — Compliance- & Store-Metadaten-Check
+- **BLOCKED:** Beide benannten Ziel-Dateien (`tool/ci/check_store_compliance.py`, `tool/ci/test_check_store_compliance.py`) liefern auf dem aktuellen `main` HTTP 404; der bestehende Compliance-Checker und seine Testverträge fehlen, sodass keine sichere inkrementelle Änderung möglich ist.
 - **Ziel-Dateien:** `tool/ci/check_store_compliance.py`, `tool/ci/test_check_store_compliance.py`
 - Read-only Python-Check + Unit-Tests gegen `docs/legal/COMPLIANCE.md`: prüft `AndroidManifest.xml` (keine verbotenen Tracking-/Location-Permissions), zentrale KCanG-Grenzwerte in `lib/core/legal/cang_rules.dart` und verbotene Händler-/Verkaufsbegriffe in `lib/l10n/*.arb`.
 
@@ -116,3 +117,9 @@
 - Nach GAME-09 und GAME-04 wurde gemäß Entblockungsregel DEV-11 als nächster OPEN-P1-Task geprüft.
 - Beide benannten Zielpfade wurden direkt auf `main` abgefragt und liefern HTTP 404: `tool/ci/check_bundle_budget.py` sowie `tool/ci/test_check_bundle_budget.py`. Damit fehlen sowohl der bestehende Prüfer als auch die referenzierte Teststruktur; eine neue Implementierung würde außerhalb eines belegten vorhandenen Vertrags erfolgen.
 - DEV-11 wird mit genau einer BLOCKED-Zeile übersprungen. Kein lokales Flutter.
+
+
+### Laufnotiz 31.12.2026 – DEV-12 (Zieldateien nicht vorhanden)
+- Nach den dokumentierten Blockaden von GAME-09, GAME-04 und DEV-11 wurde gemäß Entblockungsregel DEV-12 als nächster OPEN-P1-Task geprüft.
+- Beide benannten Zielpfade wurden direkt auf `main` abgefragt und liefern HTTP 404: `tool/ci/check_store_compliance.py` sowie `tool/ci/test_check_store_compliance.py`. Der geforderte Checker und seine Teststruktur sind nicht vorhanden; keine inkrementelle Implementierung ohne vorhandenen Vertrag begonnen.
+- DEV-12 wird mit genau einer BLOCKED-Zeile übersprungen. Kein lokales Flutter.
