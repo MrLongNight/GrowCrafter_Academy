@@ -33,13 +33,15 @@
 - **Ziel-Dateien:** `tool/ci/check_arb_keys_in_code.py`, `tool/ci/test_check_arb_keys_in_code.py`
 - Read-only Python-Check + Unit-Tests: gleicht genutzte `l10n.<key>`-Referenzen in `lib/` gegen `lib/l10n/app_de.arb` ab (meldet fehlende oder ungenutzte Keys als JSON-/CLI-Bericht).
 
-## `DEV-16` · `P2` · `IN_PROGRESS` — GitHub-Workflow-Sanity-Check
-- **Code-SHA:** `bb46776f9b8796e49c08df99c9c6b79b7df12bf2`
+## `DEV-16` · `P2` · `READY_FOR_QM` — GitHub-Workflow-Sanity-Check
+- **Code-SHA:** `365e692b0f2277fe4650372bda735d38b75eeae1`
+- **DEV · Build Pipeline:** SUCCESS · Run-ID `53036057563` (#631)
 - **Ziel-Dateien:** `tool/ci/check_workflows.py`, `tool/ci/test_check_workflows.py`
 - Read-only Python-Check + Unit-Tests über `.github/workflows/*.yml`: prüft gültiges YAML, gesetzte `permissions`, `timeout-minutes` bei Jobs und keine versehentlich hartcodierten Secrets.
 
-## `DEV-17` · `P2` · `OPEN` — Save-Migration- & Restore-Randfalltests
-- **Ziel-Dateien (neu anlegen):** `test/core/state/save_migrator_edge_cases_test.dart`
+## `DEV-17` · `P2` · `IN_PROGRESS` — Save-Migration- & Restore-Randfalltests
+- **Code-SHA:** `34634a51f19cf6f533690a4547bdce1b4a6f04e0`
+- **Ziel-Datei:** `test/core/state/save_migrator_edge_cases_test.dart`
 - Deterministische Regressionstests für `save_migrator.dart` und `save_restore_validator.dart` (unbekannte Schema-Version, korrupte JSON-Struktur, negativer Wallet-Stand, ungültige Besitzmengen).
 
 ## `DEV-05` · `P0` · `REVIEW` *(wartet auf Nutzer-Sichtprüfung am Android-Gerät)* — `flutter_scene`-Android-GPU-Abnahme
