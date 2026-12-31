@@ -47,7 +47,7 @@ void main() {
     );
     expect(
       find.byKey(const Key('city-map-destination-s09JobLager')),
-      findsOneWidget,
+      findsNothing,
     );
     expect(
       find.byKey(const Key('city-map-destination-s05Stadtstrasse01')),
@@ -59,7 +59,7 @@ void main() {
     );
     expect(
       find.byKey(const Key('city-map-destination-s07Balkon')),
-      findsOneWidget,
+      findsNothing,
     );
     expect(
       find.byKey(const Key('city-map-destination-s08Stadtpark')),
@@ -72,12 +72,8 @@ void main() {
       greaterThanOrEqualTo(48),
     );
     expect(
-      find.byKey(const Key('city-map-destination-s09JobLager')),
-      findsOneWidget,
-    );
-    expect(
       find.byKey(const Key('city-map-destination-s10Entsorgung')),
-      findsOneWidget,
+      findsNothing,
     );
     expect(tester.takeException(), isNull);
   });
@@ -110,7 +106,10 @@ void main() {
       );
       await tester.pumpAndSettle();
       for (final scene in [SceneId.s07Balkon, SceneId.s09JobLager]) {
-        await tester.tap(find.byKey(Key('city-map-destination-${scene.name}')));
+        expect(
+          find.byKey(Key('city-map-destination-${scene.name}')),
+          findsNothing,
+        );
       }
       expect(selected, isNull);
       expect(tester.takeException(), isNull);
@@ -213,10 +212,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(
+    expect(
       find.byKey(const Key('city-map-destination-s10Entsorgung')),
+      findsNothing,
     );
-    await tester.pump();
 
     expect(selected, isNull);
     expect(tester.takeException(), isNull);
@@ -300,7 +299,10 @@ void main() {
         SceneId.s09JobLager,
         SceneId.s10Entsorgung,
       ]) {
-        await tester.tap(find.byKey(Key('city-map-destination-${scene.name}')));
+        expect(
+          find.byKey(Key('city-map-destination-${scene.name}')),
+          findsNothing,
+        );
       }
       await tester.tap(
         find.byKey(const Key('city-map-destination-s08Stadtpark')),
