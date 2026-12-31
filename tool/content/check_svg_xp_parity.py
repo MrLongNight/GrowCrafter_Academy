@@ -15,8 +15,8 @@ DEFAULT_SVGS = (
     Path("docs/content_review/svg/t8_seed_track_overview.svg"),
     Path("docs/content_review/svg/t9_harvest_curing_overview.svg"),
 )
-STAGE_ID = re.compile(r"^(T[0-9]+_S[0-9]+)\\s")
-XP_VALUE = re.compile(r"\\+(\\d+)\\s*XP\\b")
+STAGE_ID = re.compile(r"^(T[0-9]+_S[0-9]+)\s")
+XP_VALUE = re.compile(r"\+(\d+)\s*XP\b")
 
 
 def svg_stage_xp(path: Path) -> dict[str, int]:
@@ -76,7 +76,7 @@ def main() -> int:
     args = parser.parse_args()
     errors = compare_xp(tuple(args.svgs or DEFAULT_SVGS), args.skill_tree)
     if errors:
-        print("\\n".join(errors), file=sys.stderr)
+        print("\n".join(errors), file=sys.stderr)
         return 1
     print("SVG XP values match skill_tree.json.")
     return 0
