@@ -29,7 +29,7 @@
 - Regressionstests für Rückwärts-Uhr (`ClockMovedBackwards`), Catch-Up-Deckel (`CatchUpCapped`) und wiederholte Catch-Up-Aufrufe ohne Zustandsdrift.
 
 ## `DEV-15` · `P2` · `IN_PROGRESS` — l10n-Referenz-Check (`AppLocalizations` in `lib/`)
-- **Code-SHA:** `71e4ee5d4104f7d22be46b0cb24c16a743564e39`
+- **Code-SHA:** `23764c9978d12f7a44906f14cc8ed96c9313a175`
 - **Ziel-Dateien:** `tool/ci/check_arb_keys_in_code.py`, `tool/ci/test_check_arb_keys_in_code.py`
 - Read-only Python-Check + Unit-Tests: gleicht genutzte `l10n.<key>`-Referenzen in `lib/` gegen `lib/l10n/app_de.arb` ab (meldet fehlende oder ungenutzte Keys als JSON-/CLI-Bericht).
 
