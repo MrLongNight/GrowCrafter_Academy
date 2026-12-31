@@ -51,7 +51,8 @@
 - HUD-/Tagebuchhöhe auf 16:9 & 20:9 prüfen (`[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` `[ci:android=05_s04_grow_room]`).
 
 ## `WORLD-10` · `P2` · `IN_PROGRESS` — Hotspot-/Viewport-Durchgang aller 1.0-Szenen
-- Code-SHA: `c85e84726b0b3b5a848a6b7ff490eb8aee12232a`
+- Code-SHA: `c474df9c75f24dbecc87c73ad9c447198985c215`
+- DEV · Build Pipeline: neuer Push-Run für den Code-SHA; Ergebnis ausstehend.
 - **Ziel-Dateien:** `test/ui/game/scene_hotspots_accessibility_test.dart`
 - Automatisierter Check: Mindest-Hitfläche ≥ 48 dp in Phone-Portrait, Phone-Landscape und Tablet-Landscape sowie Button-Semantics/Label; `[ci:viewport=all]`.
 
