@@ -186,8 +186,13 @@ void main() {
           tester
               .getSize(find.byKey(const Key('grow-room-status-panel')))
               .height,
-          closeTo((size.height * 0.22).clamp(112.0, 200.0), 0.1),
+          closeTo((size.height * 0.18).clamp(88.0, 176.0), 0.1),
         );
+        final panelRect = tester.getRect(
+          find.byKey(const Key('grow-room-status-panel')),
+        );
+        expect(panelRect.bottom, lessThanOrEqualTo(size.height));
+        expect(panelRect.top, greaterThanOrEqualTo(size.height * 0.55));
         expect(tester.takeException(), isNull);
       }
       tester.view.resetPhysicalSize();
