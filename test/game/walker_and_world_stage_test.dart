@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/audio_service.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
@@ -9,6 +10,11 @@ import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  test('S03 doors use calibrated cleanplate hit areas', () {
+    expect(s03BedroomDoorBounds, const Rect.fromLTRB(0.863, 0.210, 0.955, 0.895));
+    expect(s03BalconyDoorBounds, const Rect.fromLTRB(0.125, 0.245, 0.402, 0.790));
+  });
+
   test('footstep material mapping only uses confirmed scene surfaces', () {
     expect(footstepCueForScene(SceneId.s01Growshop), AudioCue.footstepWood);
     expect(
