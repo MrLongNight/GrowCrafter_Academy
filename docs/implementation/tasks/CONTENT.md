@@ -62,3 +62,11 @@
 - GitHub Actions Push-Abfrage für diesen SHA am 31.12.2026 ergab `workflow_runs=[]`; es existiert somit kein DEV-Build-Lauf für diesen Commit.
 - Combined Status für denselben SHA enthält ausschließlich `pre-commit.ci - push` mit `error` / Beschreibung `error during ci config` (Status erstellt 2026-12-31T02:34:17Z). Dieser Check ist gemäß Lane-Kopfnotiz ausdrücklich zu ignorieren, da keine `.pre-commit-config.yaml` vorhanden ist. Ein grüner DEV-CI-Nachweis liegt nicht vor.
 - Konsequenz: CONTENT-06 bleibt `IN_PROGRESS`; `READY_FOR_QM` wird nicht gesetzt. Fehlender Nachweis ist ein ausstehender DEV-Workflow-Lauf, nicht ein Fehler der beiden SVG-Dateien. Keine Änderung an Lerninhalten oder Reviewstatus; KI-Lerninhalte bleiben `needsReview`, kein `approved` gesetzt.
+
+
+## Laufnotiz 31.12.2026 03:49 CET — CONTENT-06 erneute CI-Prüfung
+- Task-Auswahl: CONTENT-06 bleibt der einzige `IN_PROGRESS`-Task und hat daher Vorrang; gemäß Nutzerregel wird genau dieser Task bearbeitet. Ziel-SVGs und Skill-Tree wurden in diesem Lauf erneut frisch gelesen.
+- Für den Implementierungs-SHA `caea8c0a51d578df2c63585b27c883186d5b623f` ergab die GitHub-Actions-Abfrage mit `event=push` erneut `workflow_runs=[]`.
+- Combined Status desselben SHA: ausschließlich `pre-commit.ci - push` = `error`, Ziel `https://results.pre-commit.ci/run/github/1486432070/1798684439.W-Tsei-UTSOhuwgZMBofOw`. Dieser Check ist gemäß Lane-Kopfnotiz zu ignorieren (`error during ci config`, keine `.pre-commit-config.yaml`).
+- Die zwei SVG-Dateien sind auf main vorhanden; die Skill-Tree-Werte stimmen weiterhin mit den Labels überein (T1_E01–T1_E06, E04-Freischaltung `seedshop_starter_bridge`, +60 XP Tier-1-Quiz, +250 XP T1_S1-Abschlussprüfung). Keine Änderung an SVGs oder Lerninhalten erforderlich.
+- Konsequenz: Kein maßgeblicher DEV-Workflow-Lauf und kein vollständig grüner CI-Nachweis für den Implementierungs-SHA. CONTENT-06 bleibt `IN_PROGRESS`; `READY_FOR_QM` wird nicht gesetzt. KI-Lerninhalte bleiben `needsReview`; kein `approved` gesetzt.
