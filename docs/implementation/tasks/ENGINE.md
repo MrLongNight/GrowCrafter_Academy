@@ -28,8 +28,9 @@
 - **Ziel-Datei:** `test/core/sim/offline_catchup_edge_cases_test.dart`
 - Regressionstests für Rückwärts-Uhr (`ClockMovedBackwards`), Catch-Up-Deckel (`CatchUpCapped`) und wiederholte Catch-Up-Aufrufe ohne Zustandsdrift.
 
-## `DEV-15` · `P2` · `IN_PROGRESS` — l10n-Referenz-Check (`AppLocalizations` in `lib/`)
+## `DEV-15` · `P2` · `READY_FOR_QM` — l10n-Referenz-Check (`AppLocalizations` in `lib/`)
 - **Code-SHA:** `4488b6210bda9fb737d337ee30fbde1c1751758e`
+- **DEV · Build Pipeline:** SUCCESS · Run-ID `53040841847` (#637)
 - **Ziel-Dateien:** `tool/ci/check_arb_keys_in_code.py`, `tool/ci/test_check_arb_keys_in_code.py`
 - Read-only Python-Check + Unit-Tests: gleicht genutzte `l10n.<key>`-Referenzen in `lib/` gegen `lib/l10n/app_de.arb` ab (meldet fehlende oder ungenutzte Keys als JSON-/CLI-Bericht).
 
