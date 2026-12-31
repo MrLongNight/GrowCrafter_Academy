@@ -41,6 +41,35 @@ EquipmentSetup _equipment({required int onHour, required int offHour}) =>
     );
 
 void main() {
+  test('remote telemetry triggers configured temperature alarms', () {
+    final evaluator = SmartMonitorEvaluator(capabilities: _capabilities());
+    final remoteTelemetry = <String, Object?>{'temperatureCelsius': 35};
+    final events = evaluator.evaluate(
+      nowUtc: DateTime.utc(2026, 12, 31, 12),
+      equipment: _equipment(onHour: 6, offHour: 18),
+      roomClimate: const RoomClimate(
+        temperatureCelsius: 22,
+        relativeHumidityPercent: 55,
+      ),
+      remoteReadings: remoteTelemetry,
+      config: SmartMonitorConfig(
+        rules: [
+          SmartAlertRule(
+            channel: SmartTelemetryChannel.tempHigh,
+            enabled: true,
+          ),
+        ],
+        quietHoursStartHour: 0,
+        quietHoursEndHour: 0,
+      ),
+    );
+
+    expect(events, hasLength(1));
+    expect(events.single.channel, SmartTelemetryChannel.tempHigh);
+    expect(events.single.observedValue, 35);
+    expect(events.single.occurredAtUtc, DateTime.utc(2026, 12, 31, 12));
+  });
+
   test('timer feedback detects a light that contradicts its schedule', () {
     final evaluator = SmartMonitorEvaluator(capabilities: _capabilities());
     final events = evaluator.evaluate(
