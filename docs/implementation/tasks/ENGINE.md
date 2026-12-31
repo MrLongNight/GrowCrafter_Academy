@@ -4,14 +4,10 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`. **Mehrere aufeinanderfolgende Einzeldatei-Commits sind ausdrücklich erlaubt** (kein atomarer Multi-File-Commit nötig).
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
-## `GAME-03` · `P0` · `IN_PROGRESS` — Guided First Grow (automatische Checkliste)
-- **Ziel-Dateien:** `lib/core/events/game_event.dart`, `lib/core/events/first_grow_checklist_reducer.dart`, `lib/ui/events/game_event_mapper.dart`, `lib/l10n/app_de.arb`, `lib/l10n/app_en.arb`, `test/core/events/game_event_test.dart`, `test/core/events/game_event_checklist_test.dart`
-- Entblockt & Kern umgesetzt: 4 `GameEvent`-Typen (`CourseCompleted`, `EquipmentPurchased`, `SeedPlanted`, `PlantCarePerformed`), l10n-Keys (DE/EN), `localizeGameEvent`-Switch und reiner Reducer `FirstGrowStepId` / `applyFirstGrowEvent` (Schritte `0..4`). Wartet auf grüne `DEV · Build Pipeline` für Abnahme.
-
-## `GAME-02` · `P1` · `IN_PROGRESS` — Economy-Balance
-- **Ziel-Dateien:** `lib/core/config/job_config.dart`, `test/core/economy/economy_balance_test.dart`
-- Implementiert auf `main`: Default-Warehouse-Schichtlohn `100` Coins und Katalog-basierte Budget-Startset-/Zweitgrow-Regressionstests; CI-Nachweis für den exakten Code-SHA steht aus (`49c546981285f618954b02eae26910b419010c8d`).
-- Entblockt: Autoritativer Standard-Lagerlohn steht in `lib/app/my_app.dart:163-166` (`id: 'warehouse'`, `payPerShift: 100`). Als `const int kDefaultWarehousePayPerShift = 100;` in `job_config.dart` definieren und in `economy_balance_test.dart` gegen echte Katalog-JSONs (`growshop_catalog.json`/`seedshop_catalog.json`) prüfen: Startset + erste Samen ≤ 500 Coins, zweiter Grow ≤ 2 Schichten.
+## `GAME-03B` · `P0` · `OPEN` — Guided First Grow Runtime-Verdrahtung
+- **Ziel-Dateien:** `lib/core/events/game_event.dart`, `lib/core/events/first_grow_checklist_reducer.dart`, `lib/ui/events/game_event_mapper.dart`, `lib/app/game_session.dart`, `test/app/first_grow_checklist_session_test.dart`
+- Fehlendes Ereignis für `FirstGrowStepId.openGrowTent` ergänzen (inkl. l10n-Mapper-Abdeckung, falls neuer Event-Typ) und `applyFirstGrowEvent` in `GameSession` anbinden, sodass abgeschlossene Checklisten-Schritte automatisch persistiert werden.
+- Unit-/Session-Test weist nach, dass Ereignisse alle Schritte idempotent setzen, ohne manuell abgehakte Flags zu löschen.
 
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
 - **Ziel-Dateien:** `lib/core/automation/smart_monitor_evaluator.dart`, `test/ui/game/grow_link_alerts_test.dart`
@@ -32,6 +28,10 @@
 ## `DEV-16` · `P2` · `OPEN` — GitHub-Workflow-Sanity-Check
 - **Ziel-Dateien (neu anlegen):** `tool/ci/check_workflows.py`, `tool/ci/test_check_workflows.py`
 - Read-only Python-Check + Unit-Tests über `.github/workflows/*.yml`: prüft gültiges YAML, gesetzte `permissions`, `timeout-minutes` bei Jobs und keine versehentlich hartcodierten Secrets.
+
+## `DEV-17` · `P2` · `OPEN` — Save-Migration- & Restore-Randfalltests
+- **Ziel-Dateien (neu anlegen):** `test/core/state/save_migrator_edge_cases_test.dart`
+- Deterministische Regressionstests für `save_migrator.dart` und `save_restore_validator.dart` (unbekannte Schema-Version, korrupte JSON-Struktur, negativer Wallet-Stand, ungültige Besitzmengen).
 
 ## `DEV-05` · `P0` · `REVIEW` *(wartet auf Nutzer-Sichtprüfung am Android-Gerät)* — `flutter_scene`-Android-GPU-Abnahme
 - `EnableFlutterGPU=true`, `flutter_scene: 0.25.1`, `hero_cannabis_v1.glb`, `PlantVisualParams` und `Plant3DTentOverlay` sind grün in `52599987400` & `52851352989`. Kein weiterer Code-Task nötig.
