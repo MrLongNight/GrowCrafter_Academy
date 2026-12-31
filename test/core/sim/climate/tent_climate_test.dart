@@ -5,17 +5,10 @@ import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
 import 'package:growcrafter_academy/core/sim/equipment_setup.dart';
 
 void main() {
-  const room = RoomClimate(
-    temperatureCelsius: 22,
-    relativeHumidityPercent: 55,
-  );
+  const room = RoomClimate(temperatureCelsius: 22, relativeHumidityPercent: 55);
   const equipment = ClimateEquipmentSetup(
     tentVolumeCubicMeters: 1,
-    lamp: LedLamp(
-      powerWatts: 100,
-      efficiency: 0.4,
-      distanceCentimeters: 30,
-    ),
+    lamp: LedLamp(powerWatts: 100, efficiency: 0.4, distanceCentimeters: 30),
     exhaust: ExhaustFan(airflowCubicMetersPerHour: 30),
     filter: CarbonFilter(resistance: 0.15),
     circulation: CirculationFan(airMovement: 0.35),
@@ -43,20 +36,18 @@ void main() {
     );
     expect(night.dayTempCelsius, day.dayTempCelsius);
     expect(night.nightTempCelsius, night.temperatureCelsius);
-    expect(
-      night.difCelsius,
-      day.dayTempCelsius! - night.nightTempCelsius!,
-    );
+    expect(night.difCelsius, day.dayTempCelsius! - night.nightTempCelsius!);
   });
 
   test('legacy JSON defaults phase samples to null', () {
-    final legacy = TentClimate(
-      temperatureCelsius: 22,
-      relativeHumidityPercent: 55,
-      airExchangeEffectiveness: 0.5,
-    ).toJson()
-      ..remove('dayTempCelsius')
-      ..remove('nightTempCelsius');
+    final legacy =
+        TentClimate(
+            temperatureCelsius: 22,
+            relativeHumidityPercent: 55,
+            airExchangeEffectiveness: 0.5,
+          ).toJson()
+          ..remove('dayTempCelsius')
+          ..remove('nightTempCelsius');
 
     final restored = TentClimate.fromJson(legacy);
     expect(restored.dayTempCelsius, isNull);

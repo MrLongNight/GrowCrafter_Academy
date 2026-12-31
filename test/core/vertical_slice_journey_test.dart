@@ -11,7 +11,7 @@ import 'package:growcrafter_academy/core/sim/harvest/harvest_process.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 
-const _now = DateTime.utc(2026, 12, 31, 1);
+final _now = DateTime.utc(2026, 12, 31, 1);
 
 ShopCatalog _catalog() => ShopCatalog.fromJson({
   'schemaVersion': ShopCatalog.schemaVersion,
@@ -130,10 +130,7 @@ void main() {
       status: StrainReviewStatus.approved,
       reviewNote: 'Approved test fixture.',
     );
-    const context = ActionContext(
-      realNowUtc: _now,
-      utcOffset: Duration.zero,
-    );
+    final context = ActionContext(realNowUtc: _now, utcOffset: Duration.zero);
     final planted = PlantActions.plantSeed(
       state: state,
       context: context,
@@ -162,17 +159,18 @@ void main() {
     expect(state.plants, isEmpty);
     expect(state.harvests, hasLength(1));
 
-    final drying = HarvestProcess.start(
-      id: 'journey-harvest',
-      plantId: ripePlant.id,
-      strainId: strain.id,
-      harvestedAtUtc: _now,
-      harvest: _harvestResult(),
-    ).advanceDrying(
-      elapsed: const Duration(days: 10),
-      temperatureCelsius: 20,
-      relativeHumidityPercent: 60,
-    );
+    final drying =
+        HarvestProcess.start(
+          id: 'journey-harvest',
+          plantId: ripePlant.id,
+          strainId: strain.id,
+          harvestedAtUtc: _now,
+          harvest: _harvestResult(),
+        ).advanceDrying(
+          elapsed: const Duration(days: 10),
+          temperatureCelsius: 20,
+          relativeHumidityPercent: 60,
+        );
     expect(drying.stage, HarvestProcessStage.readyForCuring);
 
     final curing = drying.startCuring().advanceCuring(
@@ -194,17 +192,18 @@ void main() {
     expect(restored.journal, hasLength(2));
     expect(restoredProcess.stage, HarvestProcessStage.completed);
 
-    final spoiled = HarvestProcess.start(
-      id: 'journey-spoiled',
-      plantId: 'plant-spoiled',
-      strainId: strain.id,
-      harvestedAtUtc: _now,
-      harvest: _harvestResult(),
-    ).advanceDrying(
-      elapsed: const Duration(days: 4),
-      temperatureCelsius: 20,
-      relativeHumidityPercent: 75,
-    );
+    final spoiled =
+        HarvestProcess.start(
+          id: 'journey-spoiled',
+          plantId: 'plant-spoiled',
+          strainId: strain.id,
+          harvestedAtUtc: _now,
+          harvest: _harvestResult(),
+        ).advanceDrying(
+          elapsed: const Duration(days: 4),
+          temperatureCelsius: 20,
+          relativeHumidityPercent: 75,
+        );
     expect(spoiled.stage, HarvestProcessStage.spoiled);
     final disposed = spoiled.disposeSpoiled();
     expect(disposed.stage, HarvestProcessStage.disposed);

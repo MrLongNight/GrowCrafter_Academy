@@ -14,7 +14,8 @@ final class OggAudioService implements AudioService {
   bool _disposed = false;
 
   @override
-  Future<bool> play(String assetPath, {
+  Future<bool> play(
+    String assetPath, {
     required AudioChannel channel,
     bool loop = false,
   }) async {
@@ -24,7 +25,10 @@ final class OggAudioService implements AudioService {
         _hasFocus = await _backend.requestFocus();
         if (!_hasFocus) return false;
       }
-      await _backend.setVolume(channel, _muted.contains(channel) ? 0 : _volumes[channel]!);
+      await _backend.setVolume(
+        channel,
+        _muted.contains(channel) ? 0 : _volumes[channel]!,
+      );
       return await _backend.play(assetPath, channel: channel, loop: loop);
     } catch (_) {
       return false;
@@ -34,7 +38,9 @@ final class OggAudioService implements AudioService {
   @override
   Future<void> stop(AudioChannel channel) async {
     if (_disposed) return;
-    try { await _backend.stop(channel); } catch (_) {}
+    try {
+      await _backend.stop(channel);
+    } catch (_) {}
   }
 
   @override
@@ -44,7 +50,9 @@ final class OggAudioService implements AudioService {
     }
     if (_disposed) return;
     _volumes[channel] = volume;
-    try { await _backend.setVolume(channel, _muted.contains(channel) ? 0 : volume); } catch (_) {}
+    try {
+      await _backend.setVolume(channel, _muted.contains(channel) ? 0 : volume);
+    } catch (_) {}
   }
 
   @override
@@ -53,8 +61,14 @@ final class OggAudioService implements AudioService {
   @override
   Future<void> setMuted(AudioChannel channel, bool muted) async {
     if (_disposed) return;
-    if (muted) { _muted.add(channel); } else { _muted.remove(channel); }
-    try { await _backend.setVolume(channel, muted ? 0 : _volumes[channel]!); } catch (_) {}
+    if (muted) {
+      _muted.add(channel);
+    } else {
+      _muted.remove(channel);
+    }
+    try {
+      await _backend.setVolume(channel, muted ? 0 : _volumes[channel]!);
+    } catch (_) {}
   }
 
   @override
@@ -64,9 +78,13 @@ final class OggAudioService implements AudioService {
   Future<void> onAppPaused() async {
     if (_disposed || _paused) return;
     _paused = true;
-    try { await _backend.pause(); } catch (_) {}
+    try {
+      await _backend.pause();
+    } catch (_) {}
     if (_hasFocus) {
-      try { await _backend.releaseFocus(); } catch (_) {}
+      try {
+        await _backend.releaseFocus();
+      } catch (_) {}
       _hasFocus = false;
     }
   }
@@ -75,7 +93,9 @@ final class OggAudioService implements AudioService {
   Future<void> onAppResumed() async {
     if (_disposed || !_paused) return;
     _paused = false;
-    try { await _backend.resume(); } catch (_) {}
+    try {
+      await _backend.resume();
+    } catch (_) {}
   }
 
   @override

@@ -6,7 +6,8 @@ enum AudioChannel { music, sfx, ambience }
 /// Minimal playback port implemented by the platform audio adapter.
 abstract interface class AudioBackend {
   /// Starts an asset and returns false when the asset is unavailable.
-  Future<bool> play(String assetPath, {
+  Future<bool> play(
+    String assetPath, {
     required AudioChannel channel,
     required bool loop,
   });
@@ -20,7 +21,8 @@ abstract interface class AudioBackend {
 
 /// Application-facing audio service contract.
 abstract interface class AudioService {
-  Future<bool> play(String assetPath, {
+  Future<bool> play(
+    String assetPath, {
     required AudioChannel channel,
     bool loop = false,
   });

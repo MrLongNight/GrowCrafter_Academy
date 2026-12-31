@@ -136,10 +136,10 @@ final class TentClimate {
       nightTempCelsius: lampOn ? previous?.nightTempCelsius : temperature,
       relativeHumidityPercent:
           (previous?.relativeHumidityPercent ??
-                  target.relativeHumidityPercent) +
-              (target.relativeHumidityPercent -
-                      (previous?.relativeHumidityPercent ??
-                          target.relativeHumidityPercent)) *
+              target.relativeHumidityPercent) +
+          (target.relativeHumidityPercent -
+                  (previous?.relativeHumidityPercent ??
+                      target.relativeHumidityPercent)) *
               climateSmoothingFactor,
       airExchangeEffectiveness: target.airExchangeEffectiveness,
     );
