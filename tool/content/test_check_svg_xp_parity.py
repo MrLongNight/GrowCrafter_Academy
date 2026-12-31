@@ -55,6 +55,22 @@ class SvgXpParityTests(unittest.TestCase):
             errors = compare_xp((svg,), tree)
             self.assertIn("T9_S1: missing from SVGs", errors)
 
+    def test_reports_duplicate_stage_across_svg_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            first = root / "t8.svg"
+            second = root / "t9.svg"
+            tree = root / "skill_tree.json"
+            write_svg(first, "T8_S1", 200)
+            write_svg(second, "T8_S1", 200)
+            tree.write_text(json.dumps({"tracks": [{"stages": [
+                {"stage_id": "T8_S1", "exam": {"xp_reward": 200}}
+            ]}]}), encoding="utf-8")
+            self.assertIn(
+                "T8_S1: duplicate stage across SVGs",
+                compare_xp((first, second), tree),
+            )
+
     def test_reports_malformed_svg(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
