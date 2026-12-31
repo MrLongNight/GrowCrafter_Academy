@@ -69,6 +69,22 @@ class CheckArbKeysInCodeTest(unittest.TestCase):
             report = inspect_localizations(root)
         self.assertEqual(report["status"], "passed")
 
+    def test_raw_and_multiline_string_literals_are_not_references(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            _project(
+                root,
+                "final raw = r'l10n.raw_literal';\\n"
+                "final multiline = \"\"\"\\n"
+                "  l10n.multiline_literal\\n"
+                "  \"\"\";\\n"
+                "Text(l10n.actual_key);",
+                {"actual_key": "Actual"},
+            )
+            report = inspect_localizations(root)
+        self.assertEqual(report["status"], "passed")
+        self.assertEqual(report["referencedKeyCount"], 1)
+
     def test_invalid_arb_json_is_reported(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
