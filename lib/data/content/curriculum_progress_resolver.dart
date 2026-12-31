@@ -51,13 +51,19 @@ abstract final class CurriculumProgressResolver {
         final stageId = stage['stage_id'];
         if (stageId is! String || stageId.trim().isEmpty) continue;
         final rawPrerequisites = stage['prerequisite_stage_ids'];
-        if (rawPrerequisites != null && rawPrerequisites is! List) continue;
-        final List<String> prerequisites = rawPrerequisites == null
-            ? const <String>[]
-            : rawPrerequisites.whereType<String>().toList(growable: false);
-        if (rawPrerequisites is List &&
-            prerequisites.length != rawPrerequisites.length) {
+        if (rawPrerequisites != null && rawPrerequisites is! List<Object?>) {
           continue;
+        }
+        final List<String> prerequisites;
+        if (rawPrerequisites is List<Object?>) {
+          prerequisites = rawPrerequisites.whereType<String>().toList(
+            growable: false,
+          );
+          if (prerequisites.length != rawPrerequisites.length) {
+            continue;
+          }
+        } else {
+          prerequisites = const <String>[];
         }
         if (!prerequisites.every(passedStageIds.contains)) continue;
 
