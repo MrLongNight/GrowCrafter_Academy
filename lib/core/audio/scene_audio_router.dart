@@ -1,14 +1,7 @@
 import 'package:growcrafter_academy/game/scene_manager.dart';
 
 /// Gameplay events that may request a sound cue.
-enum SceneAudioAction {
-  plant,
-  water,
-  harvest,
-  purchase,
-  examPass,
-  alert,
-}
+enum SceneAudioAction { plant, water, harvest, purchase, examPass, alert }
 
 /// Resolves gameplay events to the stable cue IDs in AUDIO_NEEDS_MATRIX.
 ///
@@ -20,9 +13,7 @@ abstract final class SceneAudioRouter {
       SceneAudioAction.purchase: 's01.shop.transaction',
       SceneAudioAction.alert: 'global.ui.error',
     },
-    SceneId.s02Seedshop: {
-      SceneAudioAction.purchase: 's02.purchase',
-    },
+    SceneId.s02Seedshop: {SceneAudioAction.purchase: 's02.purchase'},
     SceneId.s04SchlafzimmerGrowzelt: {
       SceneAudioAction.plant: 's04.seed.plant',
       SceneAudioAction.water: 's04.water',
@@ -34,6 +25,5 @@ abstract final class SceneAudioRouter {
       _routes[scene]?[action];
 
   /// Returns every scene/action route, keyed by its stable scene and action.
-  static Map<SceneId, Map<SceneAudioAction, String>> get routes =>
-      _routes;
+  static Map<SceneId, Map<SceneAudioAction, String>> get routes => _routes;
 }
