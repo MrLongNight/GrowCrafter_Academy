@@ -3,20 +3,33 @@ import 'package:growcrafter_academy/core/events/first_grow_checklist_reducer.dar
 import 'package:growcrafter_academy/core/events/game_event.dart';
 
 void main() {
+  test('identifies checklist and non-checklist domain events', () {
+    expect(isFirstGrowChecklistEvent(const EquipmentPurchased()), isTrue);
+    expect(isFirstGrowChecklistEvent(const GrowModeUnlocked()), isTrue);
+    expect(isFirstGrowChecklistEvent(const SeedPlanted()), isTrue);
+    expect(isFirstGrowChecklistEvent(const PlantCarePerformed()), isTrue);
+    expect(isFirstGrowChecklistEvent(const CourseCompleted()), isTrue);
+    expect(isFirstGrowChecklistEvent(const BoostExpired()), isFalse);
+    expect(isFirstGrowChecklistEvent(const SaveFailed()), isFalse);
+  });
+
   test('maps each GAME-03 event to its canonical checklist step', () {
     var steps = const [false, false, false, false, false];
 
     steps = applyFirstGrowEvent(steps, const EquipmentPurchased());
     expect(steps, [true, false, false, false, false]);
 
+    steps = applyFirstGrowEvent(steps, const GrowModeUnlocked());
+    expect(steps, [true, true, false, false, false]);
+
     steps = applyFirstGrowEvent(steps, const SeedPlanted());
-    expect(steps, [true, false, true, false, false]);
+    expect(steps, [true, true, true, false, false]);
 
     steps = applyFirstGrowEvent(steps, const PlantCarePerformed());
-    expect(steps, [true, false, true, true, false]);
+    expect(steps, [true, true, true, true, false]);
 
     steps = applyFirstGrowEvent(steps, const CourseCompleted());
-    expect(steps, [true, false, true, true, true]);
+    expect(steps, [true, true, true, true, true]);
   });
 
   test('preserves manual checkmarks and ignores unrelated events', () {
@@ -26,7 +39,7 @@ void main() {
       false,
       false,
       false,
-    ], const GrowModeUnlocked());
+    ], const BoostExpired());
     expect(next, [false, true, false, false, false]);
 
     final normalized = applyFirstGrowEvent(const [
