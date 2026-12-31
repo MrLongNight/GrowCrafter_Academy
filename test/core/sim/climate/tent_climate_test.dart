@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/core/sim/climate/climate_equipment.dart';
 import 'package:growcrafter_academy/core/sim/climate/room_climate.dart';
 import 'package:growcrafter_academy/core/sim/climate/tent_climate.dart';
 import 'package:growcrafter_academy/core/sim/equipment_setup.dart';

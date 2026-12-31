@@ -49,3 +49,9 @@
 
 ## `DEV-09` · `P1` · `BLOCKED` *(wartet auf Upload-Keystore-Secrets vom Nutzer)* — Release-Signing & `.aab`-Workflow
 - `android/app/build.gradle.kts` + Release-Workflow (Upload-Key aus CI-Secrets, R8, `versionCode`, 16-KB-Page-Size) — erst umsetzen, sobald Upload-Keystore & Secret-Namen bereitstehen.
+
+
+### Laufnotiz 31.12.2026 – GAME-11
+- Implementierungs-Commit: `9febfd85075a98b34f1c07fba19a948e0eb258a1` — `TentClimate.copyWith` mit explizitem Löschen der Phasenwerte ergänzt; erste Minute ohne vorherigen Snapshot sicher gemacht; Lampenphase einmalig bestimmt; Tag-/Nacht-Sampling und Legacy-JSON-/copyWith-Tests ergänzt.
+- Exakte CI-Prüfung für diesen SHA: Push-Workflow-Runs leer; Combined Status enthält nur `pre-commit.ci - push: pending`. Kein Nachweis für einen erfolgreichen `DEV · Build Pipeline`-Lauf; `GAME-11` bleibt `OPEN`, kein `READY_FOR_QM`.
+- Nachprüfung des neu angelegten Tests ergab einen fehlenden Import für `ClimateEquipmentSetup`; wird im folgenden Korrektur-Commit ergänzt. Kein lokales Flutter ausgeführt.
