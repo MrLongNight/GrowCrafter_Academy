@@ -32,7 +32,7 @@
 - Unit-Tests (`package:flutter_test/flutter_test.dart`) für DE/EN-Auflösung, Frontmatter-Parsing (`id`, `title`, `reviewStatus`, ≥ 3 unabhängige `sources`), Ablehnung unvollständiger Units und sauberes Fehler-Result bei fehlender Datei.
 
 ## `AUDIO-07` · `P1` · `IN_PROGRESS` — Szenen-Audio-Cue-Router (Szene/Event → Cue-ID)
-- **Aktueller Code-SHA:** `65c2d7aad1a6515e86d499fbbedfa8177af783cc` (Router); Tests: `c9d96d722d1bc18d3f0422cd901079012cd75621`.
+- **Aktueller Code-SHA:** `86f84a1e2e913e93976830359e70e8b53a19e068` (formatierter Router); Tests: `c9d96d722d1bc18d3f0422cd901079012cd75621`.
 - **Ziel-Dateien (neu anlegen):** `lib/core/audio/scene_audio_router.dart`, `test/core/audio/scene_audio_router_test.dart`
 - Reines Dart-Mapping von `SceneId` und Spiel-Aktionen (`plant`, `water`, `harvest`, `purchase`, `examPass`, `alert`) auf die P0-Cue-IDs aus `docs/assets/AUDIO_NEEDS_MATRIX.md` + Unit-Test (`package:flutter_test/flutter_test.dart`). Nicht belegte Scene/Action-Kombinationen liefern `null`; keine semantisch unpassenden Ersatz-Cues.
 
@@ -149,3 +149,9 @@
 - Router `lib/core/audio/scene_audio_router.dart` und Tests `test/core/audio/scene_audio_router_test.dart` angelegt. Abgebildet sind nur semantisch belegte P0-Paare (Growshop-Kauf, Seedshop-Kauf, Zelt-Pflanzen, Zelt-Gießen und globaler Fehler); nicht belegte Paare bleiben null. Keine erfundenen P1-zu-P0-Ersatz-Cues.
 - Code-Commits auf main: `5a89a94eafb98ba9fd5315d1f63d2c7ac806213b` (Router), `c9d96d722d1bc18d3f0422cd901079012cd75621` (Tests), `65c2d7aad1a6515e86d499fbbedfa8177af783cc` (Entfernung semantisch unpassender Zuordnungen). AUDIO-07 bleibt `IN_PROGRESS`; DEV-CI für den letzten Code-SHA ist nach Push zu prüfen.
 - KI-Lerninhalte bleiben `needsReview`; kein `approved` gesetzt.
+
+
+## Laufnotiz 31.12.2026 06:19 CET — AUDIO-07 Format-Fix
+- DEV · Build Pipeline #495 (Run-ID `52906637846`) für Code-SHA `65c2d7aad1a6515e86d499fbbedfa8177af783cc` schlug ausschließlich bei `dart format --set-exit-if-changed` fehl. Der Job-Log weist `lib/core/audio/scene_audio_router.dart` als einzige geänderte Dart-Datei aus; die Formatter-Diff betraf nur Enum-Zeilenumbruch, Map-Formatierung und Getter-Zeilenumbruch.
+- Ausschließlich den Router mit dem vom Formatter erwarteten Layout korrigiert. Code-Commit auf main: `86f84a1e2e913e93976830359e70e8b53a19e068`. AUDIO-07 bleibt `IN_PROGRESS`, bis DEV · Build Pipeline für genau diesen SHA vollständig erfolgreich ist.
+- Routing-Semantik und Cue-IDs unverändert; nicht belegte Kombinationen bleiben null. Keine Audiofreigabe und keine KI-Lerninhalte geändert; Lerninhalte bleiben `needsReview`, kein `approved` gesetzt.
