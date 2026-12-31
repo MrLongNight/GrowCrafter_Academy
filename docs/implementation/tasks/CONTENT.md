@@ -31,8 +31,8 @@
 - **Ziel-Dateien:** `lib/data/content/course_content_loader.dart`, `test/data/content/course_content_loader_test.dart`
 - Unit-Tests (`package:flutter_test/flutter_test.dart`) für DE/EN-Auflösung, Frontmatter-Parsing (`id`, `title`, `reviewStatus`, ≥ 3 unabhängige `sources`), Ablehnung unvollständiger Units und sauberes Fehler-Result bei fehlender Datei.
 
-## `AUDIO-07` · `P1` · `IN_PROGRESS` — Szenen-Audio-Cue-Router (Szene/Event → Cue-ID)
-- **Aktueller Code-SHA:** `def818bd1f70d57464b4428ac491653fb6d5e1e7` (Formatter-Fix in der Testdatei; DEV · Build Pipeline #500 / Run-ID `52911049229` läuft).
+## `AUDIO-07` · `P1` · `READY_FOR_QM` — Szenen-Audio-Cue-Router (Szene/Event → Cue-ID)
+- **QM-Nachweis:** Code-SHA `def818bd1f70d57464b4428ac491653fb6d5e1e7`; DEV · Build Pipeline #500, Run-ID `52911049229` — `success`.
 - **Ziel-Dateien (neu anlegen):** `lib/core/audio/scene_audio_router.dart`, `test/core/audio/scene_audio_router_test.dart`
 - Reines Dart-Mapping von `SceneId` und Spiel-Aktionen (`plant`, `water`, `harvest`, `purchase`, `examPass`, `alert`) auf die P0-Cue-IDs aus `docs/assets/AUDIO_NEEDS_MATRIX.md` + Unit-Test (`package:flutter_test/flutter_test.dart`). Nicht belegte Scene/Action-Kombinationen liefern `null`; keine semantisch unpassenden Ersatz-Cues.
 
@@ -172,3 +172,9 @@
 - DEV · Build Pipeline #499 (Run-ID `52909865252`) für den Code-SHA `40f13f3a5526c71573a8f1e1849d172570d12548` schlug ausschließlich bei `Verify Dart formatting` fehl. Der Job-Log zeigte genau eine betroffene Datei: `test/core/audio/scene_audio_router_test.dart`; ein mehrzeiliger `cueFor`-Aufruf wurde vom Formatter auf eine Zeile reduziert. Analyse, Tests und nachgelagerte Gates wurden dadurch übersprungen.
 - Ausschließlich die Formatter-Abweichung in der Testdatei korrigiert. Code-Commit auf `main`: `def818bd1f70d57464b4428ac491653fb6d5e1e7`. AUDIO-07 bleibt `IN_PROGRESS`, bis DEV · Build Pipeline für genau diesen SHA vollständig `success` meldet.
 - `docs/assets/AUDIO_NEEDS_MATRIX.md`, `docs/gameplay/INTERACTION_MATRIX.md` und den Router geprüft; die belegten P0-Zuordnungen bleiben unverändert. Keine Audiofreigabe und keine KI-Lerninhalte geändert; Lerninhalte bleiben `needsReview`, kein `approved` gesetzt.
+
+
+## Laufnotiz 31.12.2026 06:57 CET — AUDIO-07 QM-Nachweis
+- DEV · Build Pipeline #500 (Run-ID `52911049229`) für den exakten Code-SHA `def818bd1f70d57464b4428ac491653fb6d5e1e7`, Event `push`, Branch `main`: `success`. AUDIO-07 auf `READY_FOR_QM` gesetzt; kein Nutzer-/Audio-Cue-Approval behauptet.
+- Weitere offene Status geprüft: CONTENT-06 (`caea8c0a51d578df2c63585b27c883186d5b623f`) und CONTENT-08 (`4a80e5e739e8afec194d7ed8cea1dbacc60573a5`) haben keine DEV-Push-Runs; CONTENT-07 (`c6009c140658109da58e9320cf300e96ec594682`) DEV #468 / Run-ID `52892709500` ist `failure`; AUDIO-06 (`fb8b4ee218868eaf8a28be5039b197fe25d80430`) DEV #487 / Run-ID `52901668154` ist `cancelled`. Diese Tasks bleiben unverändert.
+- KI-Lerninhalte bleiben `needsReview`; kein `approved` gesetzt.
