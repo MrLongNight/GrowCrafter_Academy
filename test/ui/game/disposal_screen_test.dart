@@ -9,7 +9,9 @@ import 'package:growcrafter_academy/ui/game/disposal_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('S10 fallback disposes surplus and persists the retained weight', (tester) async {
+  testWidgets(
+    'S10 fallback disposes surplus and persists the retained weight',
+    (tester) async {
     final now = DateTime.utc(2026, 12, 31);
     final state = GameState.initial(nowUtc: now, rng: SeededRng(7));
     final session = ProviderContainer(
@@ -62,7 +64,8 @@ void main() {
     expect(cues, [AudioCue.uiConfirm]);
     expect(find.byKey(const Key('disposal-open')), findsNothing);
 
-    await tester.tap(find.byKey(const Key('disposal-back')));
-    expect(backed, isTrue);
-  });
+      await tester.tap(find.byKey(const Key('disposal-back')));
+      expect(backed, isTrue);
+    },
+  );
 }
