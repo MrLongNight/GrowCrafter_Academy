@@ -1,3 +1,4 @@
+// coverage: declaration-only
 /// Platform-independent audio controls used by the application core.
 ///
 /// This file intentionally has no Flutter or dart:io dependencies.
