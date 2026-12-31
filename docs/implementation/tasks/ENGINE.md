@@ -77,3 +77,10 @@
 - Combined Status für denselben SHA: ausschließlich `pre-commit.ci - push: error`, laut Lane-Regel nicht maßgeblich.
 - Workflow-Jobdetails bestätigen den Formatierungsschritt als Fehler; der konkrete Diff-/Step-Output ist über den verfügbaren Connector-Abruf nicht verfügbar. Das Workflow-Log-Endpunkt lieferte keinen lesbaren Inhalt. Keine ungezielte Formatänderung vorgenommen.
 - GAME-11 bleibt OPEN und wird bis zur Verfügbarkeit des konkreten Format-Diffs als blockiert behandelt. Kein READY_FOR_QM.
+
+
+### Laufnotiz 31.12.2026 – GAME-09 (Vertical-Slice-Journey)
+- Task-Auswahl: kein REWORK und kein IN_PROGRESS; GAME-11 ist durch die vorhandene BLOCKED-Zeile übersprungen. GAME-03, GAME-08 und GAME-02 sind ebenfalls dokumentiert blockiert. GAME-09 ist der nächste OPEN-P1-Task in der Lane.
+- Implementiert: neuer deterministischer Service-/Integrations-Test `test/core/vertical_slice_journey_test.dart`. Er setzt T1-Kursfortschritt und Kategorien voraus, kauft und installiert Zelt/Topf/Schere, kauft Saatgut, pflanzt mit `PlantActions`, simuliert Ernte, Trocknung, Curing und Abschluss sowie einen separaten Schimmel-/Entsorgungszweig.
+- Save-/Load-Roundtrip prüft Wallet-Ledger, Action-Journal und serialisierten Post-Harvest-Prozess.
+- Test wurde nicht lokal ausgeführt (kein lokales Flutter gemäß Lane-Regel). CI für den neuen exakten Commit-SHA ist maßgeblich; bis zum vollständig grünen DEV · Build Pipeline-Lauf bleibt GAME-09 OPEN.
