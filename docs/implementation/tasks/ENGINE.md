@@ -16,11 +16,6 @@
 - **Ziel-Dateien:** `lib/core/automation/smart_monitor_evaluator.dart`, `test/ui/game/grow_link_alerts_test.dart`
 - Pfad korrigiert (`lib/core/automation/`, nicht `lib/core/sim/`): Remote-Alarme aus `remoteTelemetry`, Zeitschaltuhr-Feedback & `GrowLinkPhoneSheet`-Feed per Unit-/Widget-Test + `[ci:screenshots=s04_grow_room]` absichern.
 
-## `DEV-11` · `P1` · `OPEN` — App-Größen- & Runtime-Asset-Budget-Check
-- IN_PROGRESS: Code-SHA `225075fba311122540567e18d0cb181987029c6b` (`tool/ci/check_bundle_budget.py`, `tool/ci/test_check_bundle_budget.py`); CI-Nachweis für diesen SHA ausstehend (Push-Runs: 0; `pre-commit.ci` nicht maßgeblich).
-- **Ziel-Dateien (neu anlegen):** `tool/ci/check_bundle_budget.py`, `tool/ci/test_check_bundle_budget.py`
-- Read-only Python-Check + Unit-Tests für `game_assets/runtime/`: prüft Gesamtgröße (Budget < 120 MB Runtime-Assets für < 150 MB AAB), Einzeldatei-Limit und verbotene Nicht-Runtime-Formate (`.png`/`.jpg`/`.wav` außerhalb erlaubter Ausnahmen); klare JSON-/CLI-Ausgabe.
-
 ## `DEV-12` · `P1` · `OPEN` — Compliance- & Store-Metadaten-Check
 - **Ziel-Dateien (neu anlegen):** `tool/ci/check_store_compliance.py`, `tool/ci/test_check_store_compliance.py`
 - Read-only Python-Check + Unit-Tests gegen `docs/legal/COMPLIANCE.md`: prüft `AndroidManifest.xml` (keine verbotenen Tracking-/Location-Permissions), zentrale KCanG-Grenzwerte in `lib/core/legal/cang_rules.dart` und verbotene Händler-/Verkaufsbegriffe in `lib/l10n/*.arb`.
@@ -32,6 +27,10 @@
 ## `DEV-15` · `P2` · `OPEN` — l10n-Referenz-Check (`AppLocalizations` in `lib/`)
 - **Ziel-Dateien (neu anlegen):** `tool/ci/check_arb_keys_in_code.py`, `tool/ci/test_check_arb_keys_in_code.py`
 - Read-only Python-Check + Unit-Tests: gleicht genutzte `l10n.<key>`-Referenzen in `lib/` gegen `lib/l10n/app_de.arb` ab (meldet fehlende oder ungenutzte Keys als JSON-/CLI-Bericht).
+
+## `DEV-16` · `P2` · `OPEN` — GitHub-Workflow-Sanity-Check
+- **Ziel-Dateien (neu anlegen):** `tool/ci/check_workflows.py`, `tool/ci/test_check_workflows.py`
+- Read-only Python-Check + Unit-Tests über `.github/workflows/*.yml`: prüft gültiges YAML, gesetzte `permissions`, `timeout-minutes` bei Jobs und keine versehentlich hartcodierten Secrets.
 
 ## `DEV-05` · `P0` · `REVIEW` *(wartet auf Nutzer-Sichtprüfung am Android-Gerät)* — `flutter_scene`-Android-GPU-Abnahme
 - `EnableFlutterGPU=true`, `flutter_scene: 0.25.1`, `hero_cannabis_v1.glb`, `PlantVisualParams` und `Plant3DTentOverlay` sind grün in `52599987400` & `52851352989`. Kein weiterer Code-Task nötig.

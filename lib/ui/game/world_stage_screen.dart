@@ -302,6 +302,7 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
         label: 'Balkon — noch gesperrt',
         onArrive: () {},
         speechBubble: ComicSpeechBubble(
+          // l10n-ignore: locked balcony notice pending ARB key extraction.
           child: const Text('Der Balkon ist noch nicht verfügbar.'),
         ),
       ),

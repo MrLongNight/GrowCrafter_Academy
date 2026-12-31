@@ -4,11 +4,6 @@
 > KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer. `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`).
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
-## `CONTENT-11` · `P0` · `IN_PROGRESS` — 2 Struktur-SVGs für `T8` (Samen/Genetik) & `T9` (Ernte/Curing)
-- **Ziel-Dateien (neu anlegen, 1 Commit je SVG erlaubt):** `docs/content_review/svg/t8_seed_track_overview.svg`, `docs/content_review/svg/t9_harvest_curing_overview.svg`
-- Nur Struktur, IDs, Voraussetzungen, XP-Werte und KCanG-Leitplanken direkt aus `game_assets/runtime/data/skill_tree.json` und `lib/core/legal/cang_rules.dart` darstellen (T8 ohne Klone in 1.0). Keine eigenen Kurstexte erfinden; wartet nicht auf Dossiers `08_`/`09_`.
-- Code-SHA: `f5656e9cea9dd47c9b68e9835ee45e434a2e32d9` (zweiter SVG-Commit; erster SVG-Commit: `f5cdf5ca3ea47be901579c7444c235a65c96a39f`).
-
 ## `CONTENT-12` · `P0` · `OPEN` — SVG-Validator & A11y-Check für `docs/content_review/svg/`
 - **Ziel-Dateien (neu anlegen):** `tool/content/validate_svgs.py`, `tool/content/test_validate_svgs.py`
 - Deterministischer Python-Check + Unit-Tests: prüft XML-Wohlgeformtheit, `viewBox`, `<title>`/`<desc>`-Barrierefreiheit, keine `<script>`-Tags oder externen URLs, sowie konsistente UTF-8-Zeilenenden.
@@ -38,6 +33,10 @@
 ## `AUDIO-09` · `P2` · `OPEN` — Szenen-Audio-Cue-Dispatcher (Vorbereitung `AUDIO-05B`)
 - **Ziel-Dateien (neu anlegen):** `lib/core/audio/audio_cue_dispatcher.dart`, `test/core/audio/audio_cue_dispatcher_test.dart`
 - Koppelt `SceneAudioRouter` an `AudioService`: spielt nur explizit freigegebene Cue-IDs aus einer injizierten Allowlist ab (`pending_approval` bleibt stumm), mit Unit-Tests ohne Audio-Hardware.
+
+## `CONTENT-16` · `P2` · `OPEN` — Review-Frontmatter- & `needsReview`-Batch-Report
+- **Ziel-Dateien (neu anlegen):** `tool/content/report_review_status.py`, `tool/content/test_report_review_status.py`
+- Read-only Python-Report + Unit-Tests über `docs/content_review/**`: zählt `reviewStatus`-Werte (`needsReview`, `approved`, fehlend) je Track und meldet fehlende Pflicht-Frontmatter-Felder ohne Dateien zu ändern.
 
 ## `AUDIO-05B` · `P1` · `BLOCKED` *(wartet auf Nutzer-Hörfreigabe der OGG-Cues)* — Freigegebene OGG-Cues anbinden
 - Sobald Cues vom Nutzer freigegeben sind, über `OggAudioService` (`AUDIO-05A`, erledigt), `audio_manifest.json` (`AUDIO-06`, erledigt) und `AudioCueDispatcher` (`AUDIO-09`) einbinden.
