@@ -14,7 +14,8 @@
 - **Ziel-Dateien:** `lib/core/events/game_event.dart`, `lib/app/game_session_notifier.dart`, `lib/app/my_app.dart`, `test/core/events/*`
 - Fehlende 4 `GameEvent`-Typen (`Kurs-Abschluss`, `Equipment-Kauf`, `Samen-Saat`, `Pflegeaktion`) in `game_event.dart` ergänzen, im zuständigen Session-Notifier / Service-Aufruf emittieren und mit den 5 Checklisten-Schritten + Unit-Test verbinden (`[ci:screenshots=city_map,s04_grow_room]`).
 
-## `GAME-08` · `P1` · `OPEN` — Feature-Flag `kEnableCosmeticIap`
+## `GAME-08` · `P1` · `IN_PROGRESS` — Feature-Flag `kEnableCosmeticIap`
+- Implementierung auf `main`: Code-SHA `eff9f5a42c3e9cc67e2a16d8f23585a389e17447` (Feature-Flag, Settings-Sektion und Sichtbarkeitstest); DEV · Build Pipeline für den Code-SHA noch nicht abgeschlossen.
 - **Ziel-Dateien:** `lib/core/config/feature_flags.dart`, `lib/ui/settings/settings_screen.dart`, `test/ui/settings/settings_screen_test.dart`
 - `const bool kEnableCosmeticIap = false;` anlegen; in `SettingsScreen` eine optionale Kosmetik-Sektion (`Key('settings-cosmetic-iap-section')`, per Konstruktor-Flag überschreibbar für Tests, Default `kEnableCosmeticIap`) nur rendern wenn `true` (im Release 1.0 unsichtbar); Widget-Test für `false` und `true`.
 
