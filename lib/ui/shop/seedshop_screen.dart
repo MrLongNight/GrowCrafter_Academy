@@ -15,6 +15,7 @@ import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/debug/scene_inspector_controller.dart';
 import 'package:growcrafter_academy/game/gameplay_interaction.dart';
 import 'package:growcrafter_academy/game/scene_layout_config.dart';
+import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:growcrafter_academy/game/seedshop_scene_stage.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
@@ -60,8 +61,13 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
       DraggableScrollableController();
 
   late final int _variationSeed;
+  bool _airlockOpen = true;
   final SceneInspectorController _inspectorController =
       SceneInspectorController(sceneId: 'S02_seedshop');
+
+  void _toggleAirlock() {
+    setState(() => _airlockOpen = !_airlockOpen);
+  }
 
   @override
   void initState() {
@@ -247,61 +253,136 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                     Center(
                       child: AspectRatio(
                         aspectRatio: 16 / 9,
-                        child: WalkerCharacter(
-                          key: const Key('seedshop-walker'),
-                          walkablePolygon: const [
-                            Offset(0.08, 0.68),
-                            Offset(0.92, 0.68),
-                            Offset(0.98, 0.78),
-                            Offset(0.02, 0.78),
-                          ],
-                          initialPosition: const Offset(0.50, 0.76),
-                          foregroundBuilder: (playerY) =>
-                              SeedshopSceneForeground(
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            WalkerCharacter(
+                              key: const Key('seedshop-walker'),
+                              walkablePolygon: const [
+                                Offset(0.08, 0.68),
+                                Offset(0.92, 0.68),
+                                Offset(0.98, 0.78),
+                                Offset(0.02, 0.78),
+                              ],
+                              initialPosition: const Offset(0.50, 0.76),
+                              foregroundBuilder: _airlockOpen
+                                  ? (playerY) => SeedshopSceneForeground(
+                                      registry: registry,
+                                      layoutConfig: data.layoutConfig,
+                                      variationSeed: _variationSeed,
+                                      animate: widget.animateScene,
+                                      playerY: playerY,
+                                    )
+                                  : null,
+                              characterLabel: l10n.seedshop_seed_shop_s02,
+                              onInteraction: (interaction) =>
+                                  widget.onGameplayInteraction?.call(
+                                    interaction,
+                                  ) ??
+                                  true,
+                              hotspots: [
+                                WalkerHotspot(
+                                  id: 'seedshop-counter',
+                                  bounds: const Rect.fromLTWH(
+                                    0.34,
+                                    0.22,
+                                    0.32,
+                                    0.42,
+                                  ),
+                                  destination: const Offset(0.50, 0.76),
+                                  label: l10n
+                                      .seedshop_viewing_window_switch_to_counter,
+                                  interaction: const GameplayInteraction(
+                                    actionId: 'seedshop.open_offers',
+                                    targetId: 'seedshop-counter',
+                                    sceneId: 'S02_seedshop',
+                                    resultId: 'offers.open',
+                                    characterAnimationActionId: 'inspect',
+                                  ),
+                                  onArrive: _expandOffers,
+                                ),
+                              ],
+                              child: SeedshopSceneStage(
                                 registry: registry,
                                 layoutConfig: data.layoutConfig,
                                 variationSeed: _variationSeed,
                                 animate: widget.animateScene,
-                                playerY: playerY,
+                                enableCounterHotspot: false,
+                                enableAirlockHotspot: false,
+                                airlockOpenOverride: _airlockOpen,
+                                inspector: _inspectorController,
+                                counterViewLabel: l10n
+                                    .seedshop_viewing_window_switch_to_counter,
+                                cleanroomViewLabel:
+                                    l10n.seedshop_back_to_cleanroom_view,
                               ),
-                          characterLabel: l10n.seedshop_seed_shop_s02,
-                          onInteraction: (interaction) =>
-                              widget.onGameplayInteraction?.call(interaction) ??
-                              true,
-                          hotspots: [
-                            WalkerHotspot(
-                              id: 'seedshop-counter',
-                              bounds: const Rect.fromLTWH(
-                                0.34,
-                                0.22,
-                                0.32,
-                                0.42,
-                              ),
-                              destination: const Offset(0.50, 0.76),
-                              label: l10n
-                                  .seedshop_viewing_window_switch_to_counter,
-                              interaction: const GameplayInteraction(
-                                actionId: 'seedshop.open_offers',
-                                targetId: 'seedshop-counter',
-                                sceneId: 'S02_seedshop',
-                                resultId: 'offers.open',
-                                characterAnimationActionId: 'inspect',
-                              ),
-                              onArrive: _expandOffers,
+                            ),
+                            LayoutBuilder(
+                              builder: (context, constraints) {
+                                final stageRect =
+                                    SceneViewport.fitReferenceRect(
+                                      constraints.biggest,
+                                    );
+                                final box = SceneViewport.resolveNormalizedRect(
+                                  stageRect,
+                                  const Rect.fromLTWH(0.12, 0.25, 0.17, 0.60),
+                                );
+                                final width = math.max(box.width, 48.0);
+                                final height = math.max(box.height, 48.0);
+                                var left = box.center.dx - width / 2;
+                                var top = box.center.dy - height / 2;
+                                if (stageRect.width >= width) {
+                                  left = left
+                                      .clamp(
+                                        stageRect.left,
+                                        stageRect.right - width,
+                                      )
+                                      .toDouble();
+                                }
+                                if (stageRect.height >= height) {
+                                  top = top
+                                      .clamp(
+                                        stageRect.top,
+                                        stageRect.bottom - height,
+                                      )
+                                      .toDouble();
+                                }
+                                return Stack(
+                                  fit: StackFit.expand,
+                                  children: [
+                                    Positioned.fromRect(
+                                      rect: Rect.fromLTWH(
+                                        left,
+                                        top,
+                                        width,
+                                        height,
+                                      ),
+                                      child: Semantics(
+                                        button: true,
+                                        label: 'Mother plant room airlock',
+                                        excludeSemantics: true,
+                                        child: Tooltip(
+                                          message: 'Mother plant room airlock',
+                                          child: Material(
+                                            color: Colors.transparent,
+                                            child: InkWell(
+                                              key: const Key(
+                                                's02-hotspot-airlock',
+                                              ),
+                                              onTap: _toggleAirlock,
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                              splashColor: Colors.white24,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
                             ),
                           ],
-                          child: SeedshopSceneStage(
-                            registry: registry,
-                            layoutConfig: data.layoutConfig,
-                            variationSeed: _variationSeed,
-                            animate: widget.animateScene,
-                            enableCounterHotspot: false,
-                            inspector: _inspectorController,
-                            counterViewLabel:
-                                l10n.seedshop_viewing_window_switch_to_counter,
-                            cleanroomViewLabel:
-                                l10n.seedshop_back_to_cleanroom_view,
-                          ),
                         ),
                       ),
                     ),

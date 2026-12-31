@@ -60,7 +60,13 @@ void main() {
       expect(find.byKey(const Key('disposal-open')), findsOneWidget);
       await tester.tap(find.byKey(const Key('disposal-open')));
       await tester.pumpAndSettle();
-      expect(find.text('Überschussentsorgung'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.text('Überschussentsorgung'),
+        ),
+        findsOneWidget,
+      );
       await tester.tap(find.byKey(const Key('disposal-confirm')));
       await tester.pumpAndSettle();
 

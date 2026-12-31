@@ -25,10 +25,12 @@ class SeedshopSceneStage extends StatefulWidget {
     required this.cleanroomViewLabel,
     this.onTapCounter,
     this.enableCounterHotspot = true,
+    this.enableAirlockHotspot = true,
     this.animate = true,
     this.layoutConfig,
     this.variationSeed,
     this.airlockOpen = false,
+    this.airlockOpenOverride,
     this.vegLightsOn = true,
     this.propagationLightsOn = true,
     this.inspector,
@@ -51,6 +53,10 @@ class SeedshopSceneStage extends StatefulWidget {
   /// tap-to-walk controller handles scene interaction.
   final bool enableCounterHotspot;
 
+  /// Whether this stage owns the airlock hotspot. Disable when an outer
+  /// tap-to-walk controller places the airlock hotspot above its floor layer.
+  final bool enableAirlockHotspot;
+
   /// Enables periodic sprite-frame playback (disabled when reduced motion).
   final bool animate;
 
@@ -62,6 +68,9 @@ class SeedshopSceneStage extends StatefulWidget {
 
   /// Whether the airlock door is open.
   final bool airlockOpen;
+
+  /// Optional external airlock state override controlled by an outer screen.
+  final bool? airlockOpenOverride;
 
   /// Whether the vegetation lights are active.
   final bool vegLightsOn;
@@ -84,6 +93,8 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
   String? _layoutPlacementsCacheKey;
   bool _counterCloseup = false;
   bool _airlockOpen = true;
+
+  bool get _effectiveAirlockOpen => widget.airlockOpenOverride ?? _airlockOpen;
 
   void _onInspectorChanged() {
     if (mounted) setState(() {});
@@ -135,7 +146,7 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
     final inspector = widget.inspector;
     final effectiveSeed = inspector?.seedOverride ?? widget.variationSeed!;
     final effectiveAirlockOpen =
-        _airlockOpen ||
+        _effectiveAirlockOpen ||
         widget.airlockOpen ||
         (inspector?.forceDoorOpen ?? false);
     final cacheKey = <Object?>[
@@ -296,18 +307,19 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
       );
     }
 
-    if (!_airlockOpen) {
+    if (!_effectiveAirlockOpen) {
       return Stack(
         fit: StackFit.expand,
         children: [
           _fullLayoutLayer(showroom, key: const Key('s02-l0-showroom')),
-          _hotspot(
-            stageRect: stageRect,
-            normalized: const Rect.fromLTWH(0.12, 0.25, 0.17, 0.60),
-            key: const Key('s02-hotspot-airlock'),
-            label: 'Mother plant room airlock',
-            onTap: _toggleAirlock,
-          ),
+          if (widget.enableAirlockHotspot)
+            _hotspot(
+              stageRect: stageRect,
+              normalized: const Rect.fromLTWH(0.12, 0.25, 0.17, 0.60),
+              key: const Key('s02-hotspot-airlock'),
+              label: 'Mother plant room airlock',
+              onTap: _toggleAirlock,
+            ),
         ],
       );
     }
@@ -341,13 +353,14 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
         _fullLayoutLayer(showroom, key: const Key('s02-l0-showroom')),
         _fullLayoutLayer(cleanplate, key: const Key('s02-l1-cleanplate')),
         ...dynamicLayers,
-        _hotspot(
-          stageRect: stageRect,
-          normalized: const Rect.fromLTWH(0.12, 0.25, 0.17, 0.60),
-          key: const Key('s02-hotspot-airlock'),
-          label: 'Mother plant room airlock',
-          onTap: _toggleAirlock,
-        ),
+        if (widget.enableAirlockHotspot)
+          _hotspot(
+            stageRect: stageRect,
+            normalized: const Rect.fromLTWH(0.12, 0.25, 0.17, 0.60),
+            key: const Key('s02-hotspot-airlock'),
+            label: 'Mother plant room airlock',
+            onTap: _toggleAirlock,
+          ),
         if (counterCloseup != null && widget.enableCounterHotspot)
           _hotspot(
             stageRect: stageRect,
