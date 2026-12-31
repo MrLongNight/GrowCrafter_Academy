@@ -219,6 +219,7 @@ class _Plant3DInspectorModalState extends State<Plant3DInspectorModal> {
     final orbit = _orbit;
     if (_fallback || scene == null || camera == null || orbit == null) {
       return const Center(
+        // l10n-ignore: fixed fallback status for headless/test rendering.
         child: Text(
           '3D preview is unavailable in headless mode.',
           key: Key('plant-3d-inspector-fallback'),
