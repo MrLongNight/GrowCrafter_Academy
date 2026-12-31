@@ -80,6 +80,17 @@ void main() {
           findsOneWidget,
         );
         expect(tester.takeException(), isNull);
+
+        final airlock = find.byKey(const Key('s02-hotspot-airlock'));
+        expect(airlock, findsOneWidget);
+        await tester.tap(airlock);
+        await tester.pump();
+        expect(find.byKey(const Key('s02-l1-cleanplate')), findsNothing);
+        expect(find.byKey(const Key('s02-l0-showroom')), findsOneWidget);
+
+        await tester.tap(airlock);
+        await tester.pump();
+        expect(find.byKey(const Key('s02-l1-cleanplate')), findsOneWidget);
       }
     },
   );
