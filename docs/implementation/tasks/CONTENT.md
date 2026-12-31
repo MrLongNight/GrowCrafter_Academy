@@ -53,3 +53,10 @@
 - Korrektur: Gate akzeptiert ausschließlich `needsReview` und weist jeden anderen Reviewstatus zurück; es ändert keine Inhalte und setzt niemals `approved`. Tests decken gültiges `needsReview` sowie Zurückweisung von `approved` ab.
 - CI-Befund vor Änderung für `08e470735ecb209771c46e73d0830ad55d7f86c0`: keine GitHub-Actions-Push-Runs; Combined Status enthält nur `pre-commit.ci - push: error during ci config` (laut Lane-Regel ignoriert). Dieser Befund ist kein grüner CI-Nachweis.
 - CI des neuen Commits muss für dessen exakten SHA geprüft werden. Bis vollständig grüner maßgeblicher CI: Task bleibt OPEN, kein READY_FOR_QM.
+
+
+### Laufnotiz 31.12.2026 – CONTENT-05
+- Task-Auswahl: kein REWORK und kein IN_PROGRESS in dieser Lane; CONTENT-05 ist der höchste OPEN-Task (P0) mit erfüllten Abhängigkeiten.
+- Prüfung des vorherigen main-HEAD f315c8f67ed7bafc5c5b21d129b9d58cbbdc50d9: Commit ist ein reiner Dokumentations-/Manager-Commit mit [skip ci]; GitHub Actions hat dafür keine Push-Runs und Combined Status ist pending ohne Statuskontexte. Das ist kein CI-Fehler des Release-Gates und kein grüner Nachweis für CONTENT-05.
+- Korrektur im Test-Fixture: Fragen-Testdaten verwenden standardmäßig reviewStatus=needsReview statt approved; redundante doppelte Assertion entfernt und Default explizit getestet. Keine Runtime-Lerninhalte geändert, kein Reviewstatus freigegeben.
+- Neuer Code-Commit: CI muss für den exakten SHA ausgewertet werden. CONTENT-05 bleibt OPEN, bis DEV · Build Pipeline vollständig erfolgreich ist; pre-commit.ci-Konfigurationsfehler bleibt gemäß Lane-Regel ausgenommen.

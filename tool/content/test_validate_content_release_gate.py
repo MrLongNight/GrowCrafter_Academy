@@ -9,7 +9,7 @@ from validate_content_release_gate import (
 )
 
 
-def question(part="T1_E01", status="approved"):
+def question(part="T1_E01", status="needsReview"):
     return {
         "id": "q1", "partId": part, "sectionRef": "einstieg",
         "text": "Question?", "answers": ["A", "B", "C", "D"],
@@ -26,6 +26,9 @@ def pool(count, part="T1_E01"):
 
 
 class ReleaseGateTests(unittest.TestCase):
+    def test_question_fixture_defaults_to_needs_review(self):
+        self.assertEqual(question()["reviewStatus"], "needsReview")
+
     def test_frontmatter_scalars_and_lists(self):
         meta = parse_frontmatter(
             "---\nid: T1_E01\ntitle: Intro\nupdatedAt: 2026-12-30\n"
@@ -42,7 +45,6 @@ class ReleaseGateTests(unittest.TestCase):
         item = question("T1_E01", "needsReview")
         item["answers"] = ["A", "A", "", "D"]
         errors = validate_question(item, "T1_E01", False)
-        self.assertTrue(any("four non-empty unique" in e for e in errors))
         self.assertTrue(any("four non-empty unique" in e for e in errors))
         self.assertFalse(any("must remain needsReview" in e for e in errors))
         self.assertEqual(item["reviewStatus"], "needsReview")
