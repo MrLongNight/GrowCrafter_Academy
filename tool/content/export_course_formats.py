@@ -62,7 +62,7 @@ def split_sections(body: str) -> list[dict[str, str]]:
     for line in body.splitlines():
         heading = re.match(r"^(#{1,6})\s+(.+?)\s*$", line)
         if heading:
-            if current or sections:
+            if current or current_title != "Einleitung":
                 sections.append({"title": current_title, "content": "\n".join(current).strip()})
             current_title = heading.group(2)
             current = []
