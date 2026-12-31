@@ -72,3 +72,14 @@
 - Die fehlerhafte Analyse liegt laut dem zuvor dokumentierten Run #443 in `test/data/audio/ogg_audio_service_test.dart` (AUDIO-05A; fehlende Test-Framework-Bezeichner wie `test` und `expect`). Diese Datei liegt außerhalb der CONTENT-05-Zieldateien und wird in diesem Lauf nicht geändert. Damit ist der Workflow für den CONTENT-05-SHA nicht vollständig grün.
 - Kein erfolgreicher CI-Nachweis für den aktuellen CONTENT-05-Code-Stand; CONTENT-05 bleibt `OPEN`. Die Dokumentationsänderung selbst erhält einen neuen SHA und benötigt einen eigenen DEV-Lauf; dessen Ergebnis wird nicht vorweggenommen.
 - Review-Schutz: keine Runtime-Lerninhalte oder Reviewstatus geändert. KI-Lerninhalte bleiben `needsReview`; `approved` wurde nicht gesetzt.
+
+
+### Laufnotiz 31.12.2026 – CONTENT-05 (Quellen-Unabhängigkeit / Connector-Blocker)
+- Task-Auswahl: kein REWORK und kein IN_PROGRESS; CONTENT-05 ist der höchste OPEN-P0-Task mit erfüllten Abhängigkeiten.
+- Befund in den gelesenen CONTENT-05-Dateien: Die Mindestanzahl der Quellen wird nur anhand der Listenlänge geprüft. Doppelte URL-Einträge können daher fälschlich als mehrere unabhängige Quellen zählen. Betroffen sind `validate_markdown` (mindestens drei Quellen) und `validate_question` (mindestens zwei Quellen).
+- Geplante kleinstmögliche Korrektur: Mindestanzahl anhand unterschiedlicher URL-Strings prüfen und Regressionstests für doppelte Quellen ergänzen.
+- Umsetzung in diesem Lauf nicht sicher abgeschlossen: Der GitHub-Connector stellt beim Commit-Abruf keinen Tree-SHA bereit. Ohne Base-Tree kann kein vollständiger Mehrdatei-Commit sicher erzeugt werden; ein Tree nur aus den drei geänderten Dateien würde den übrigen Repository-Baum verwerfen. Es wurden keine Branch-Refs verschoben und kein Code-Commit erstellt. Die vorbereiteten, nicht referenzierten Git-Objekte ändern `main` nicht.
+- CI-Ausgangslage: Für vorherigen SHA `958b356c4f91c6f8dab75c1d23ea03fbdafef61c` wurden keine GitHub-Actions-Push-Runs gefunden. Combined Status enthält nur `pre-commit.ci - push: error`, der laut Lane-Regel ignoriert wird. Das ist kein grüner DEV-Nachweis.
+- Benötigte Voraussetzung: Ein GitHub-Connector-Zugriff, der den aktuellen Commit-Tree-SHA bzw. den vollständigen Git-Tree von `main` bereitstellt, damit die drei Änderungen in genau einem Commit sicher aufgesetzt werden können.
+- CONTENT-05 bleibt `OPEN`; keine Statusänderung auf `READY_FOR_QM`.
+- Keine Runtime-Lerninhalte oder Reviewstatus geändert. KI-Lerninhalte bleiben `needsReview`; `approved` wurde nicht gesetzt.
