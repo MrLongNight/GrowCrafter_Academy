@@ -61,7 +61,7 @@
 - Optionales Upgrade auf `plant_comic.fmat` mit `plant_symptom_mask.webp` + Vertex-Color `Col` (Blattspitzen-Verbrennung, Mehltau-Rauschen, Herbst-Fade) und `.fsceneb`-Build-Hook.
 
 ## `CHAR` — Ausgelagert nach [`CHAR.md`](CHAR.md)
-- 3D-Charakter-Pipeline (`CHAR-15F`, `CHAR-15I`, `CHAR-15G`, `CHAR-15H` offen in [`docs/implementation/tasks/CHAR.md`](CHAR.md)).
+- 3D-Charakter-Pipeline: `CHAR-15I` **IN_PROGRESS** (Code-SHA `4b3a261d9a1e505921df2855c31ce27c0bcd9a80`); `CHAR-15F`, `CHAR-15G`, `CHAR-15H` offen in [`docs/implementation/tasks/CHAR.md`](CHAR.md).
 - BLOCKED: `CHAR-15F` — die Frontalprojektion muss anhand des echten `apose.png` pixelgenau auf die Gesichtsregion kalibriert werden; der GitHub-Datei-Connector liefert für das binäre PNG hier keinen visuellen Bildinhalt, daher wäre eine unüberprüfte UV-/Crop-Zuordnung spekulativ.
 
 ## `CHAR-11` · `P2` · `BLOCKED` — 2D-C01-Altlasten entfernen
