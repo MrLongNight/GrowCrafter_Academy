@@ -4,10 +4,11 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`) — maßgeblich ist nur `DEV · Build Pipeline`.
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
-## `WORLD-12` · `P1` · `REWORK` — 360°-Pflanzen-Inspektor (Lupe): Raycast-Key & Einstiegspunkt
+## `WORLD-12` · `P1` · `IN_PROGRESS` — 360°-Pflanzen-Inspektor (Lupe): Raycast-Key & Einstiegspunkt
 - **Ziel-Dateien:** `lib/game/plant_3d_inspector_modal.dart`, `test/game/plant_3d_inspector_modal_test.dart`
-- `_viewerKey` (`plant_3d_inspector_modal.dart:57`) ist in `_buildViewer()` nicht an `SceneView`/Viewer-Widget angehängt (`_pickPart` bricht auf echten Geräten immer früh ab) — Key sauber anbinden und testen.
-- `showPlant3DInspectorModal` per optionalem Callback/Hook aufrufbar machen (Verdrahtung im Zelt folgt nach `WORLD-04`). `[ci:screenshots=s04_grow_room_open]`
+- Code-SHA: `f63b6c0f3f08c912d7961a4504d87ef1b6131c99` (DEV-Lauf nach Fix des Raycast-Key ausstehend).
+- `_viewerKey` ist jetzt direkt an `SceneView` gebunden, sodass `_pickPart` den tatsächlichen Viewer-RenderBox auflösen kann.
+- `showPlant3DInspectorModal` bietet bereits den optionalen `onPartSelected`-Callback; die spätere Zelt-Verdrahtung folgt nach `WORLD-04`. `[ci:screenshots=s04_grow_room_open]`
 
 ## `WORLD-13` · `P0` · `IN_PROGRESS` — Szenen-Verdrahtung S03: Tür zum Schlafzimmer (S04) + Balkontür (S07)
 - **Ziel-Dateien:** `lib/ui/game/world_stage_screen.dart`, `lib/game/walker_character.dart`, `test/game/walker_and_world_stage_test.dart`
