@@ -27,7 +27,7 @@
 
 ## `WORLD-03` · `P1` · `IN_PROGRESS` — `S10` Entsorgung anbinden
 - **Ziel-Dateien:** `lib/ui/game/disposal_screen.dart`, `test/ui/game/disposal_screen_test.dart`
-- Code-SHA: `dd54e29f22364039070cd191408dcb4919c42b18` · DEV #550 / Run-ID `52940387606` (pending).
+- Code-SHA: `2c84f899eecbdb15ecb5ba415c18d6c1381b3459` (Formatkorrektur des Regressionstests; DEV-Neulauf ausstehend).
 - Eigenständiger `DisposalScreen` mit funktionalem UI-Fallback ohne S10-Runtime-Szene; verwendet den bestehenden `disposeSurplus`-Vertrag, bewahrt gespeicherte Harvest-Einträge und persistiert den Restbestand. Widget-Test deckt Fallback, Bestätigung, Persistenz und Zurück-Navigation ab. `[ci:screenshots=s10_entsorgung]`.
 
 ## `CHAR-10` · `P1` · `OPEN` — Touch-Steuerung & persistenter Kleiderschrank
