@@ -182,7 +182,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('city-map-inventory')));
+    await tester.tap(
+      find.byKey(const Key('city-map-destination-s03Wohnzimmer')),
+    );
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 7001));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.byKey(const Key('world-hud-backpack')));
     // Shop UI loads manifest.json asynchronously and contains ongoing animations.
     for (var attempt = 0; attempt < 250; attempt++) {
       await tester.pump(const Duration(milliseconds: 50));
@@ -205,7 +213,15 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('city-map-artwork')), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('city-map-growlink')));
+    await tester.tap(
+      find.byKey(const Key('city-map-destination-s03Wohnzimmer')),
+    );
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 7001));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.byKey(const Key('world-hud-growlink')));
     for (var attempt = 0; attempt < 40; attempt++) {
       await tester.pump(const Duration(milliseconds: 50));
       if (find.byKey(const Key('growlink-no-sensor')).evaluate().isNotEmpty) {
@@ -287,7 +303,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('city-map-settings')));
+    await tester.tap(
+      find.byKey(const Key('city-map-destination-s03Wohnzimmer')),
+    );
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 7001));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.byKey(const Key('world-hud-settings')));
     await tester.pumpAndSettle();
 
     expect(container.read(gameSessionProvider)?.settings.language, 'de');
@@ -332,10 +356,17 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final growRoomButton = find.byKey(const Key('city-map-work'));
-      await tester.ensureVisible(growRoomButton);
-      await tester.pumpAndSettle();
-      await tester.tap(growRoomButton);
+      await tester.tap(
+        find.byKey(const Key('city-map-destination-s03Wohnzimmer')),
+      );
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 7001));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.tap(
+        find.byKey(const Key('walker-hotspot-bedroom-door')),
+      );
       for (var attempt = 0; attempt < 40; attempt++) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 20)),
