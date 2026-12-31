@@ -15,6 +15,17 @@ void main() {
     expect(ids, {'s04.seed.plant'});
   });
 
+  test('requires the exact lowercase approved status', () {
+    final ids = AudioCueManifestBridge.approvedCueIds({
+      'cues': [
+        {'id': 's04.seed.plant', 'status': 'APPROVED'},
+        {'id': 's04.water', 'status': 'Approved'},
+      ],
+    });
+
+    expect(ids, isEmpty);
+  });
+
   test('does not infer approval from a bundled file path', () {
     final ids = AudioCueManifestBridge.approvedCueIds({
       'cues': [
