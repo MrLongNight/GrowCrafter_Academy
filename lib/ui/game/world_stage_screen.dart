@@ -10,6 +10,10 @@ import 'package:growcrafter_academy/ui/comic/comic_speech_bubble.dart';
 import 'package:growcrafter_academy/ui/game/scene_inspector_drawer.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Calibrated S03 door hit areas in normalized 16:9 coordinates.
+const Rect s03BedroomDoorBounds = Rect.fromLTRB(0.863, 0.210, 0.955, 0.895);
+const Rect s03BalconyDoorBounds = Rect.fromLTRB(0.125, 0.245, 0.402, 0.790);
+
 /// Resolves only scene/material pairs backed by the current audio specification.
 AudioCue? footstepCueForScene(SceneId scene) => switch (scene) {
   // The only confirmed wooden route is the Growshop staircase.
@@ -285,11 +289,21 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
       ),
       WalkerHotspot(
         id: 'bedroom-door',
-        bounds: const Rect.fromLTWH(0.76, 0.16, 0.18, 0.62),
+        bounds: s03BedroomDoorBounds,
         destination: const Offset(0.83, 0.87),
         label: widget.labels.bedroomDoor,
         onArrive: () => widget.onOpenGrowRoom?.call(),
         speechBubble: ComicSpeechBubble(child: Text(widget.labels.bedroomDoor)),
+      ),
+      WalkerHotspot(
+        id: 'balcony-door',
+        bounds: s03BalconyDoorBounds,
+        destination: const Offset(0.20, 0.87),
+        label: 'Balkon — noch gesperrt',
+        onArrive: () {},
+        speechBubble: ComicSpeechBubble(
+          child: const Text('Der Balkon ist noch nicht verfügbar.'),
+        ),
       ),
       WalkerHotspot(
         id: 'apartment-door',
