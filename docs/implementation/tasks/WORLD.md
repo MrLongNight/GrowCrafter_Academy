@@ -33,6 +33,7 @@
 - Beim Antippen einer Pflanze im Growzelt öffnet sich eine Zoom-Ansicht der gewählten 3D-Pflanze mit `OrbitCameraController` (360° drehbar) und Raycast-Picking auf Blätter/Buds (mit Headless-Fallback für Tests). Widget-Test + `[ci:screenshots=s04_grow_room_open]`.
 
 ## `WORLD-03` · `P1` · `OPEN` — `S10` Entsorgung anbinden
+- BLOCKED: Die im Task benannten Dateien `lib/ui/game/disposal_screen.dart` und `test/ui/game/disposal_screen_test.dart` fehlen auf `main`; auch `docs/implementation/tasks/GAME.md` (Referenz für `GAME-09`) ist nicht vorhanden. Vor einer belastbaren Integration muss der tatsächliche GAME-09-Vertrag identifiziert werden.
 - **Ziel-Dateien:** `lib/ui/game/disposal_screen.dart`, `test/ui/game/disposal_screen_test.dart`
 - Layout, Freigabe-Flag und Entsorgungs-Flow (`GAME-09`) mit Widget-Test + `[ci:screenshots=s10_entsorgung]`.
 
