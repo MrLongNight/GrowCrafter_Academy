@@ -92,53 +92,45 @@ final class CityMapScreen extends StatelessWidget {
                       _point(
                         context,
                         SceneId.s03Wohnzimmer,
-                        left: mapConstraints.maxWidth * 0.17,
-                        top: mapConstraints.maxHeight * 0.35,
+                        left: mapConstraints.maxWidth * 0.19,
+                        top: mapConstraints.maxHeight * 0.44,
                         icon: Icons.home_outlined,
                       ),
                       _point(
                         context,
                         SceneId.s01Growshop,
-                        left: mapConstraints.maxWidth * 0.67,
-                        top: mapConstraints.maxHeight * 0.38,
+                        left: mapConstraints.maxWidth * 0.54,
+                        top: mapConstraints.maxHeight * 0.50,
                         icon: Icons.storefront_outlined,
                       ),
                       _point(
                         context,
                         SceneId.s02Seedshop,
-                        left: mapConstraints.maxWidth * 0.76,
-                        top: mapConstraints.maxHeight * 0.58,
+                        left: mapConstraints.maxWidth * 0.70,
+                        top: mapConstraints.maxHeight * 0.62,
                         icon: Icons.local_florist_outlined,
                       ),
                       _point(
                         context,
-                        SceneId.s07Balkon,
-                        left: mapConstraints.maxWidth * 0.16,
-                        top: mapConstraints.maxHeight * 0.13,
-                        icon: Icons.deck_outlined,
-                        disabledReason: disabledReasons[SceneId.s07Balkon],
-                      ),
-                      _point(
-                        context,
                         SceneId.s08Stadtpark,
-                        left: mapConstraints.maxWidth * 0.51,
-                        top: mapConstraints.maxHeight * 0.60,
+                        left: mapConstraints.maxWidth * 0.24,
+                        top: mapConstraints.maxHeight * 0.18,
                         icon: Icons.nature_people_outlined,
                         disabledReason: disabledReasons[SceneId.s08Stadtpark],
                       ),
                       _point(
                         context,
                         SceneId.s09JobLager,
-                        left: mapConstraints.maxWidth * 0.70,
-                        top: mapConstraints.maxHeight * 0.80,
+                        left: mapConstraints.maxWidth * 0.74,
+                        top: mapConstraints.maxHeight * 0.20,
                         icon: Icons.warehouse_outlined,
                         disabledReason: disabledReasons[SceneId.s09JobLager],
                       ),
                       _point(
                         context,
                         SceneId.s10Entsorgung,
-                        left: mapConstraints.maxWidth * 0.43,
-                        top: mapConstraints.maxHeight * 0.82,
+                        left: mapConstraints.maxWidth * 0.55,
+                        top: mapConstraints.maxHeight * 0.29,
                         icon: Icons.recycling_outlined,
                         disabledReason: disabledReasons[SceneId.s10Entsorgung],
                       ),
@@ -240,6 +232,21 @@ final class CityMapScreen extends StatelessWidget {
                     ),
                   ),
                 );
+                final hasActions =
+                    (academyLabel != null && onOpenAcademy != null) ||
+                    (journalLabel != null && onOpenJournal != null) ||
+                    (inventoryLabel != null && onOpenInventory != null) ||
+                    (growLinkLabel != null && onOpenGrowLink != null) ||
+                    (workLabel != null && onOpenWork != null) ||
+                    (characterLabel != null &&
+                        onOpenCharacterDesigner != null) ||
+                    (settingsLabel != null && onOpenSettings != null);
+                if (!hasActions) {
+                  return Align(
+                    alignment: Alignment.centerLeft,
+                    child: titlePill,
+                  );
+                }
                 if (constraints.maxWidth < 580) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -301,6 +308,9 @@ final class CityMapScreen extends StatelessWidget {
     final status = sceneStatuses[scene] ?? SceneManager.defaultStatusFor(scene);
     final enabled =
         disabledReason == null && status == SceneRuntimeStatus.playable;
+    if (!enabled) {
+      return const SizedBox.shrink();
+    }
     final semanticLabel = enabled || disabledReason == null
         ? label
         : '$label. $disabledReason';
