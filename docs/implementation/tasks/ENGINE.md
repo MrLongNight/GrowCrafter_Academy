@@ -31,6 +31,7 @@
 - Deterministischer Integration-/Service-Test T1 → Kauf → Aufbau → Saat → Ernte → Trocknung → Curing → Entsorgung inkl. Save/Load-Roundtrip. (Alt-Kataloge wie `strains.json` nicht löschen.)
 
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
+- **BLOCKED:** Beide ausdrücklich benannten Ziel-Dateien (`lib/core/sim/smart_monitor_evaluator.dart`, `test/ui/game/grow_link_alerts_test.dart`) liefern auf dem aktuellen `main` HTTP 404; ohne die bestehenden Telemetrie-/Timer-/GrowLink-Verträge und deren tatsächlichen Integrationspunkte ist eine sichere Implementierung nicht bestimmbar.
 - **Ziel-Dateien:** `lib/core/sim/smart_monitor_evaluator.dart`, `test/ui/game/grow_link_alerts_test.dart`
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed per Unit-/Widget-Test + `[ci:screenshots=s04_grow_room]` absichern.
 
@@ -102,3 +103,9 @@
 - Exakte Push-Runs für `b324804a9da4176dfb06e77cef8706265c4334cd` und `732e7d8aac745d14fbbf661060b280ea6ecb7b33`: DEV · Build Pipeline #448 (`52881529969`) bzw. #449 (`52881589168`), beide `completed/failure`. Combined Status beider SHAs enthält ausschließlich `pre-commit.ci - push: error`, laut Lane-Regel nicht maßgeblich.
 - Abruf der Workflow-Jobs für beide Run-IDs über den verbundenen GitHub-Zugang scheitert mit HTTP 404; der konkrete `Verify Dart formatting`-Diff bleibt daher nicht verfügbar. Der aktuelle `test/core/vertical_slice_journey_test.dart`-Inhalt wurde geprüft; keine spekulative Formatänderung vorgenommen.
 - GAME-09 wird mit der oben direkt unter dem Task ergänzten einzelnen BLOCKED-Zeile übersprungen. Kein READY_FOR_QM; kein lokales Flutter.
+
+
+### Laufnotiz 31.12.2026 – GAME-04 (Zieldateien nicht vorhanden)
+- Nach GAME-09 wurde gemäß Entblockungsregel GAME-04 als nächster OPEN-P1-Task geprüft.
+- Beide benannten Zielpfade wurden direkt auf `main` abgefragt und liefern HTTP 404: `lib/core/sim/smart_monitor_evaluator.dart` sowie `test/ui/game/grow_link_alerts_test.dart`. Die tatsächlichen Remote-Telemetry-, Timer-Feedback- und GrowLink-Feed-APIs lassen sich damit aus den freigegebenen betroffenen Dateien nicht prüfen.
+- GAME-04 wird mit genau einer BLOCKED-Zeile übersprungen; keine Implementierung ohne belegte Integrationsverträge. Kein lokales Flutter.
