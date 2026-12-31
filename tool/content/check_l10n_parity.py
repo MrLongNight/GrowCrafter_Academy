@@ -73,13 +73,19 @@ def check_compliance(locales: dict[str, dict[str, object]]) -> list[str]:
     errors: list[str] = []
     for locale, entries in locales.items():
         for key, value in entries.items():
-            if not isinstance(value, str):
-                continue
-            for pattern in FORBIDDEN:
-                match = pattern.search(value)
-                if match:
-                    errors.append(f"{locale}:{key}: forbidden wording {match.group(0)!r}")
-                    break
+            # ARB keys are code identifiers; values are user-visible wording.
+            # Both are covered by COMPLIANCE.md §5.
+            candidates = (("key", key), ("value", value))
+            for field, candidate in candidates:
+                if not isinstance(candidate, str):
+                    continue
+                for pattern in FORBIDDEN:
+                    match = pattern.search(candidate)
+                    if match:
+                        errors.append(
+                            f"{locale}:{key} ({field}): forbidden wording {match.group(0)!r}"
+                        )
+                        break
     return errors
 
 
