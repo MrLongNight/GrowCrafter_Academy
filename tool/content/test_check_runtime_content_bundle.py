@@ -46,12 +46,12 @@ class RuntimeContentBundleTest(unittest.TestCase):
         self.assertTrue(any("approved is forbidden" in error for error in errors))
 
     def test_reports_missing_required_frontmatter(self) -> None:
-        broken = FRONTMATTER.replace("title: Lesson\\n", "")
+        broken = FRONTMATTER.replace("title: Lesson\n", "")
         errors = validate_bundle(self.make_root(de=broken))
         self.assertTrue(any("missing frontmatter field title" in error for error in errors))
 
     def test_rejects_crlf_and_missing_final_lf(self) -> None:
-        broken = FRONTMATTER.replace("\\n", "\\r\\n").rstrip("\\r\\n")
+        broken = FRONTMATTER.replace("\n", "\r\n").rstrip("\r\n")
         errors = validate_bundle(self.make_root(de=broken))
         self.assertTrue(any("line endings must be LF" in error for error in errors))
         self.assertTrue(any("missing final LF" in error for error in errors))
