@@ -116,14 +116,25 @@ def inspect_workflows(root: Path) -> dict[str, Any]:
             if isinstance(permissions, str)
             else isinstance(permissions, dict) and bool(permissions)
         )
+
+        jobs = document.get("jobs")
+        if not valid_permissions and isinstance(jobs, dict) and jobs:
+            valid_permissions = all(
+                isinstance(job, dict)
+                and (
+                    job.get("permissions") in {"read-all", "write-all"}
+                    if isinstance(job.get("permissions"), str)
+                    else isinstance(job.get("permissions"), dict) and bool(job.get("permissions"))
+                )
+                for job in jobs.values()
+            )
         if not valid_permissions:
             violations.append({
                 "path": relative,
                 "rule": "permissions_missing",
-                "detail": "top-level permissions must be explicitly configured",
+                "detail": "permissions must be set at workflow level or explicitly on every job",
             })
 
-        jobs = document.get("jobs")
         if not isinstance(jobs, dict) or not jobs:
             violations.append({
                 "path": relative,
