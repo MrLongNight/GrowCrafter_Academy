@@ -46,7 +46,7 @@ ShopCatalog _catalog() => ShopCatalog.fromJson({
       'nameKey': 'test_seed',
       'basePrice': 15,
       'starterSetup': false,
-      'specs': {'packCount': 2},
+      'specs': {'packCount': 1},
     },
   ],
 });

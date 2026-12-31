@@ -84,3 +84,5 @@
 - Implementiert: neuer deterministischer Service-/Integrations-Test `test/core/vertical_slice_journey_test.dart`. Er setzt T1-Kursfortschritt und Kategorien voraus, kauft und installiert Zelt/Topf/Schere, kauft Saatgut, pflanzt mit `PlantActions`, simuliert Ernte, Trocknung, Curing und Abschluss sowie einen separaten Schimmel-/Entsorgungszweig.
 - Save-/Load-Roundtrip prüft Wallet-Ledger, Action-Journal und serialisierten Post-Harvest-Prozess.
 - Test wurde nicht lokal ausgeführt (kein lokales Flutter gemäß Lane-Regel). CI für den neuen exakten Commit-SHA ist maßgeblich; bis zum vollständig grünen DEV · Build Pipeline-Lauf bleibt GAME-09 OPEN.
+
+- Fixture-Nachkorrektur im Folgecommit: Seed-Pack enthält genau eine Saat, damit `PlantActions` den Inventareintrag vollständig verbraucht und die explizite Leer-Inventar-Assertion korrekt bleibt. Der erste Commit enthielt hier `packCount: 2`; dies wurde vor der CI-Auswertung korrigiert.
