@@ -58,9 +58,10 @@
 - **Ziel-Dateien:** `docs/content_review/t9/**` (kanonische Markdown-eBook-Basis + Fragenpools, `reviewStatus: needsReview`).
 - Erster dossierbasierter Review-Entwurf: `docs/content_review/t9/T9_E01.md`; Commit-SHA: `45190db40f3a1c90d69bbbf8562fab555a96e090`. Rechtsaussagen explizit zur fachjuristischen QM-Prüfung markiert.
 
-## `CONTENT-04` · `P1` · `OPEN` — T8 Basis-Textdateien (Genetik/Samen ohne Klone in 1.0 — DE + EN + Fragenpools)
+## `CONTENT-04` · `P1` · `IN_PROGRESS` — T8 Basis-Textdateien (Genetik/Samen ohne Klone in 1.0 — DE + EN + Fragenpools)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/08_Recherche_Track8_Genetiker_Samen_und_Stecklinge.md`, `docs/content_review/part_template.md`
 - **Ziel-Dateien:** `docs/content_review/t8/**` (kanonische Markdown-eBook-Basis ohne Klon-Freischaltung in 1.0 + Fragenpools, `reviewStatus: needsReview`).
+- Erster dossierbasierter Review-Entwurf: `docs/content_review/t8/T8_E01.md`; Code-/Inhalts-Commit-SHA: `17d7e46bf8af3dbdbcd24f5e6ea80a3a23bb68fd`. Rechtsaussagen bleiben bis zur Prüfung der Originalentscheidungen `needsReview`.
 
 ## `AUDIO-03` · `P2` · `BLOCKED` — TTS / Voice (`qwen3-tts`)
 - Geparkt für Stufe 3/5 (nicht gestrichen).
