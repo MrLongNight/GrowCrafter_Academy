@@ -6,6 +6,7 @@ void main() {
   test('identifies checklist and non-checklist domain events', () {
     expect(isFirstGrowChecklistEvent(const EquipmentPurchased()), isTrue);
     expect(isFirstGrowChecklistEvent(const GrowModeUnlocked()), isTrue);
+    expect(isFirstGrowChecklistEvent(const GrowTentOpened()), isTrue);
     expect(isFirstGrowChecklistEvent(const SeedPlanted()), isTrue);
     expect(isFirstGrowChecklistEvent(const PlantCarePerformed()), isTrue);
     expect(isFirstGrowChecklistEvent(const CourseCompleted()), isTrue);
@@ -30,6 +31,17 @@ void main() {
 
     steps = applyFirstGrowEvent(steps, const CourseCompleted());
     expect(steps, [true, true, true, true, true]);
+  });
+
+  test('maps GrowTentOpened to the open-grow-tent step', () {
+    final steps = applyFirstGrowEvent(const [
+      true,
+      false,
+      false,
+      false,
+      false,
+    ], const GrowTentOpened());
+    expect(steps, [true, true, false, false, false]);
   });
 
   test('preserves manual checkmarks and ignores unrelated events', () {

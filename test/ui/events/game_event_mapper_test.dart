@@ -19,6 +19,7 @@ void main() {
     ),
     const SurplusDisposed(disposedGrams: 10, remainingGrams: 50),
     const SaveRestoreWarning(reason: SaveRestoreWarningReason.lastSeenInFuture),
+    const GrowTentOpened(),
   ];
 
   test(
