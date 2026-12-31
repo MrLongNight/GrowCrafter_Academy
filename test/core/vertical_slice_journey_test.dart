@@ -38,7 +38,7 @@ ShopCatalog _catalog() => ShopCatalog.fromJson({
       'nameKey': 'test_shears',
       'basePrice': 8,
       'starterSetup': false,
-      'specs': {},
+      'specs': <String, dynamic>{},
     },
     {
       'id': 'amber_drift_seed_pack',
