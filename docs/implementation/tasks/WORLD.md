@@ -11,8 +11,8 @@
 
 ## `WORLD-13` · `P0` · `IN_PROGRESS` — Szenen-Verdrahtung S03: Tür zum Schlafzimmer (S04) + Balkontür (S07)
 - **Ziel-Dateien:** `lib/ui/game/world_stage_screen.dart`, `lib/game/walker_character.dart`, `test/game/walker_and_world_stage_test.dart`
-- Code-SHA: `f6e6d00aebff00fc2828b8c13c207af32a7edbf9` (Formatter-Korrektur nach DEV #521).
-- DEV #521 / Run-ID `52931088770` scheiterte ausschließlich an Dart-Formatierung in `test/game/walker_and_world_stage_test.dart`; Formatierung korrigiert, erneuter DEV-Nachweis steht aus.
+- Code-SHA: `3b3310741b8d611420a64ff970fa14490939974e` (DEV-Neulauf nach Analyzer-Fix ausstehend).
+- DEV #522 / Run-ID `52932376051` scheiterte im Analyzer wegen doppelter Flutter-Material-Symbole durch `package:material_ui/material_ui.dart`; Import auf `package:flutter/material.dart` umgestellt.
 - Entblockt (Cleanplates visuell geprüft): `S03_wohnzimmer/l1_base/cleanplate_full.webp` Balkontür links (→ S07, gesperrt-Hinweis bis S07-Runtime vorliegt): Rahmen `x=0.125–0.402, y=0.245–0.790` (Türflügel `x=0.268–0.398, y=0.378–0.775`, Griff `0.278, 0.585`). `opposite_view_full.webp` Schlafzimmertür rechts (→ S04): `x=0.863–0.955, y=0.210–0.895` (Griff `0.883, 0.585`). `[ci:screenshots=s03_wohnzimmer]`
 
 ## `WORLD-14` · `P0` · `IN_PROGRESS` — Stadtkarte: Pins korrekt, keine gesperrten Szenen, kein 7-Icon-Menü
