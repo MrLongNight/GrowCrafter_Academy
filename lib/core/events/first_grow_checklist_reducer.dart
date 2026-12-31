@@ -22,6 +22,7 @@ enum FirstGrowStepId {
 bool isFirstGrowChecklistEvent(GameEvent event) =>
     event is EquipmentPurchased ||
     event is GrowModeUnlocked ||
+    event is GrowTentOpened ||
     event is SeedPlanted ||
     event is PlantCarePerformed ||
     event is CourseCompleted;
@@ -38,6 +39,8 @@ List<bool> applyFirstGrowEvent(List<bool> current, GameEvent event) {
     case EquipmentPurchased():
       next[FirstGrowStepId.buyStarterItems.index] = true;
     case GrowModeUnlocked():
+      next[FirstGrowStepId.openGrowTent.index] = true;
+    case GrowTentOpened():
       next[FirstGrowStepId.openGrowTent.index] = true;
     case SeedPlanted():
       next[FirstGrowStepId.startPlant.index] = true;
