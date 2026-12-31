@@ -36,7 +36,7 @@
 ## `CONTENT-20` · `P2` · `IN_PROGRESS` — `CourseContentLoader`-Randfall-Tests
 - **Ziel-Dateien:** `test/data/content/course_content_loader_edge_cases_test.dart`
 - Ergänzt fünf gezielte Tests für fehlendes Frontmatter, ungültige Struktur, fehlende Asset-Pfade, DE/EN-Fallback und Normalisierung nicht unterstützter Sprachen; Runtime-Loader unverändert.
-- Code-SHA: `03d8bd92ca941a9c7dfe90cf998e5c7847a87497`.
+- Code-SHA: `57e64ae959b4c011c7e526378c0d6c28289de2cb` (Formatkorrektur nach DEV #585; neuer DEV-Lauf #586 queued, Run-ID `52958560938`).
 
 ## `AUDIO-10` · `P2` · `OPEN` — Audio-Matrix-Validator
 - **Ziel-Dateien (neu anlegen):** `tool/audio/validate_audio_matrix.py`, `tool/audio/test_validate_audio_matrix.py`
