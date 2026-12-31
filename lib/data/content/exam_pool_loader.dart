@@ -100,7 +100,6 @@ final class ExamPoolLoader {
         'game_assets/runtime/content/$language/$courseId/${courseId}_exam_pool.json';
     return _load(
       path: path,
-      expectedId: null,
       expectedPartId: null,
       tier: 3,
       seed: seed,
@@ -177,5 +176,5 @@ final class ExamPoolLoader {
       value != '.' &&
       value != '..' &&
       !value.contains('/') &&
-      !value.contains(r'\\');
+      !value.contains(String.fromCharCode(92));
 }
