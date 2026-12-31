@@ -12,7 +12,7 @@
 - **Ziel-Dateien (neu anlegen):** `tool/content/export_course_formats.py`, `tool/content/test_export_course_formats.py`
 - Deterministischer Python-Konverter + Unit-Tests: liest eine kanonische Kurs-Markdown-Datei nach `docs/content_review/part_template.md` und erzeugt strukturierte JSON-Ableitungen für **eBook** (Abschnitte/Metadaten), **Podcast „Weedify“** (Sprecherskript + Kapitelmarker) und **Video „WeedTube“** (Storyboard-Szenen). Ändert niemals `reviewStatus`.
 
-## `CONTENT-08` · `P1` · `OPEN` — Runtime-Fragenpool-Loader & deterministischer Fragen-Zieher
+## `CONTENT-08` · `P1` · `IN_PROGRESS` — Runtime-Fragenpool-Loader & deterministischer Fragen-Zieher
 - **Ziel-Dateien (neu anlegen):** `lib/data/content/exam_pool_loader.dart`, `test/data/content/exam_pool_loader_test.dart`
 - Lädt `<partId>_pool.json` und `<courseId>_exam_pool.json` über `AssetBundle`, parst via `ExamPool.fromJson`, zieht deterministisch mit `SeededRng` 5 Fragen (Tier 1/2) bzw. 6 Fragen (Tier 3) ohne Duplikate (Test nutzt `package:flutter_test/flutter_test.dart`) und liefert bei fehlendem/unvollständigem Pool ein sauberes Fehler-Ergebnis.
 
@@ -92,3 +92,9 @@
 ## Laufnotiz 31.12.2026 04:23 CET — CONTENT-07 DEV-CI-Prüfung
 - CONTENT-07 bleibt `IN_PROGRESS`, Code-SHA `c6009c140658109da58e9320cf300e96ec594682`. DEV · Build Pipeline #468 (Run-ID `52892709500`) ist `FAILURE`: Job „Schicht 1 · QA …“ fehlgeschlagen; Formatierung, Analyse und Unit/Widget-Coverage erfolgreich, danach UI/Game/App-Tests fehlgeschlagen. Drei Fehler liegen außerhalb der CONTENT-07-Zieldateien: `test/ui/game/city_map_screen_test.dart: an assets-missing override disables an otherwise playable scene`; `test/app/my_app_navigation_test.dart: world HUD opens backpack inventory and GrowLink directly` (fehlender Key `city-map-artwork`, Zeile 214); `test/app/my_app_navigation_test.dart: wires default warehouse job and UTC offset from MyApp to GrowRoomScreen` (erwarteter Sperrtext fehlt, Zeile 383). Die Fehler betreffen City-Map-/Navigation-Verhalten, nicht den Exporter oder dessen Unit-Tests; deshalb keine Änderung an fremden Task-Zieldateien in diesem CONTENT-Lauf. Der Exporter, seine vier Unit-Tests und `docs/content_review/part_template.md` wurden geprüft; keine belegte CONTENT-07-Codekorrektur erforderlich. 
 - DEV-Lauf: https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/52892709500 . `pre-commit.ci` bleibt gemäß Lane-Kopfnotiz ignoriert. CONTENT-07 bleibt `IN_PROGRESS`; kein `READY_FOR_QM` ohne grünen DEV-Gate-Nachweis. KI-Lerninhalte bleiben `needsReview`; kein `approved` gesetzt.
+
+
+## Laufnotiz 31.12.2026 04:50 CET — CONTENT-08 gestartet
+- Implementierung auf `main`: `lib/data/content/exam_pool_loader.dart` lädt Unit- und Kurs-Prüfungspools über `AssetBundle`, validiert mit `ExamPool.fromJson` und zieht reproduzierbar 5 Fragen für Tier 1/2 bzw. 6 für Tier 3 mit `SeededRng`; fehlende, ungültige oder unvollständige Pools liefern typisierte Fehler ohne Teilresultate.
+- Regressionstests in `test/data/content/exam_pool_loader_test.dart` decken deterministische Auswahl, eindeutige Fragen, Tier-Größen, Kursprüfung, fehlende Assets, ungültiges JSON, unvollständige und gemischte Pools ab. Testdaten verwenden ausschließlich synthetische Fragen mit `reviewStatus: needsReview`; keine Kursinhalte wurden erstellt oder freigegeben.
+- Code-SHA (letzter Code-Commit auf main): `862703ed0edd53e62f3dc09d004e0a6ef93b219e`. CONTENT-08 bleibt `IN_PROGRESS`, bis DEV · Build Pipeline für genau diesen SHA vollständig erfolgreich ist.
