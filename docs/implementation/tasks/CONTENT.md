@@ -27,10 +27,10 @@
 - Read-only Validator prüft UTF-8/LF, erforderliche Frontmatter-Felder, eindeutige Feldnamen, Dateiname/ID-Parität, verbietet `reviewStatus: approved` und meldet fehlende EN-Spiegelungen. Vorhandenes DE-Dossier `seeds_genetics.md` bleibt unverändert und `needsReview`.
 - Code-SHA: `731f44561af99337048f93db332827b4c0d0d042`; DEV · Build Pipeline #577 (Run-ID `52950399050`) SUCCESS.
 
-## `CONTENT-19` · `P1` · `IN_PROGRESS` — Exam-Pool-Schema- & Quellen-Audit
+## `CONTENT-19` · `P1` · `READY_FOR_QM` — Exam-Pool-Schema- & Quellen-Audit
 - **Ziel-Dateien (neu anlegen):** `tool/content/audit_exam_pools.py`, `tool/content/test_audit_exam_pools.py`
 - Read-only Python-Audit + Unit-Tests passend zu `lib/data/content/exam_pool_loader.dart`: prüft Pflichtfelder, eindeutige Fragen-IDs und Antwortoptionen, ≥ 3 unabhängige Quellen-Hosts und Default `needsReview`. Die Runtime-JSON-Struktur enthält keine separaten Antwort-IDs; daher werden Antworttexte auf Eindeutigkeit geprüft.
-- Code-SHA: `df35048b0fa50ae83ae7527dfcd58a10fcc6020f`; DEV · Build Pipeline #580 (Run-ID `52952401779`) pending.
+- Code-SHA: `df35048b0fa50ae83ae7527dfcd58a10fcc6020f`; DEV · Build Pipeline #580 (Run-ID `52952401779`) SUCCESS.
 
 ## `CONTENT-20` · `P2` · `OPEN` — `CourseContentLoader`-Randfall-Tests
 - **Ziel-Dateien (neu anlegen):** `test/data/content/course_content_loader_edge_cases_test.dart`
@@ -52,9 +52,10 @@
 - **BLOCKED:** Für die rechtsverbindlichen T1_E01-Aussagen fehlen verifizierbare Primärquellen (amtlicher Gesetzestext in der maßgeblichen Fassung und zitierte Gerichtsentscheidungen); die Dossiers enthalten hierzu nur Zusammenfassungen und Fundstellen.
 - **Ziel-Dateien:** `docs/content_review/t1/**` (kanonische Markdown-eBook-Basis je Einheit `T1_E01–E06` inkl. DE/EN & Fragenpool, `reviewStatus: needsReview` — dient per Code als eBook und via Drive-Transfer als Vorlage für Gemini Podcast/Video).
 
-## `CONTENT-03` · `P1` · `OPEN` — T9 Basis-Textdateien (Ernte, Trocknung, Curing — DE + EN + Fragenpools)
+## `CONTENT-03` · `P1` · `IN_PROGRESS` — T9 Basis-Textdateien (Ernte, Trocknung, Curing — DE + EN + Fragenpools)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/09_Recherche_Track9_Ernte_Trocknung_Curing_und_Lagerung.md`, `docs/content_review/part_template.md`
 - **Ziel-Dateien:** `docs/content_review/t9/**` (kanonische Markdown-eBook-Basis + Fragenpools, `reviewStatus: needsReview`).
+- Erster dossierbasierter Review-Entwurf: `docs/content_review/t9/T9_E01.md`; Commit-SHA: `45190db40f3a1c90d69bbbf8562fab555a96e090`. Rechtsaussagen explizit zur fachjuristischen QM-Prüfung markiert.
 
 ## `CONTENT-04` · `P1` · `OPEN` — T8 Basis-Textdateien (Genetik/Samen ohne Klone in 1.0 — DE + EN + Fragenpools)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/08_Recherche_Track8_Genetiker_Samen_und_Stecklinge.md`, `docs/content_review/part_template.md`
