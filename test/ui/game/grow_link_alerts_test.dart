@@ -134,6 +134,47 @@ void main() {
     expect(expectedOff, isEmpty);
   });
 
+  test('remote alarms ignore unsupported readings and respect cooldown', () {
+    final evaluator = SmartMonitorEvaluator(capabilities: _capabilities());
+    final config = SmartMonitorConfig(
+      rules: [
+        SmartAlertRule(
+          channel: SmartTelemetryChannel.tempHigh,
+          enabled: true,
+          cooldownMinutes: 30,
+        ),
+      ],
+      quietHoursStartHour: 0,
+      quietHoursEndHour: 0,
+    );
+    final equipment = _equipment(onHour: 6, offHour: 18);
+    const climate = RoomClimate(
+      temperatureCelsius: 22,
+      relativeHumidityPercent: 55,
+    );
+
+    final unsupportedOnly = evaluator.evaluate(
+      nowUtc: DateTime.utc(2026, 12, 31, 12),
+      equipment: equipment,
+      roomClimate: climate,
+      remoteReadings: const {'privateTemperature': 40},
+      config: config,
+    );
+    final coolingDown = evaluator.evaluate(
+      nowUtc: DateTime.utc(2026, 12, 31, 12, 15),
+      equipment: equipment,
+      roomClimate: climate,
+      remoteReadings: const {'temperatureCelsius': 35},
+      config: config,
+      lastFiredAt: {
+        SmartTelemetryChannel.tempHigh: DateTime.utc(2026, 12, 31, 12),
+      },
+    );
+
+    expect(unsupportedOnly, isEmpty);
+    expect(coolingDown, isEmpty);
+  });
+
   testWidgets('GrowLink feed displays only supported remote readings', (
     tester,
   ) async {
