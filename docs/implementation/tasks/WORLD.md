@@ -42,8 +42,31 @@
 - **Ziel-Dateien (neu anlegen):** `test/ui/game/real_scenes_hotspots_test.dart`
 - Ergänzt `WORLD-10`: prüft reale Hotspots von `CityMapScreen`, `SeedshopScreen` und `TentInteriorStage` auf Mindest-Hitfläche ≥ 48 dp in 16:9 und 20:9 sowie vorhandene Semantics-Labels.
 
-## `CHAR` — Ausgelagert nach [`CHAR.md`](CHAR.md)
-- 3D-Charakter-Pipeline (`CHAR-15F` mit verifizierten Gesichts-Koordinaten entblockt, `CHAR-15I`, `CHAR-15G`, `CHAR-15H` offen in [`docs/implementation/tasks/CHAR.md`](CHAR.md)).
+## `CHAR-15F` · `P0` · `OPEN` — GitHub-Blender-Action: Cleanup + Gesichts-Frontalprojektion (0 s GPU)
+- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/cleanup_and_compare.py`
+- CPU-Mode `cleanup_and_face` integrieren (`source_run_id` aus `char-15c-trellis2-output`, 0 s Kaggle-GPU) und am Test-Modell (`char15c_apose_raw.glb`, Run `52791613073` + `game_assets/source/characters/test/apose.png`, `1500×2000` RGB) ausführen: Kopf-/Gesichtsregion isolieren, leichtes Laplace-Glätten, Frontal-Projektion (`tex_size=2048`), Vorher/Nachher-Vergleichsblatt als Artifact. **Entblockt — vermessener Frontal-Crop (`apose.png`):** `x=[660, 840]` (`0.440–0.560`), `y=[240, 410]` (`0.120–0.205`: Brauen `y≈272`, Augen `y≈292`, Nase `y≈345`, Mund `y≈375`, Kinn `y≈395`).
+
+## `CHAR-15I` · `P0` · `IN_PROGRESS` — TRELLIS.2-Parameter optimieren & 2. Testlauf mit nächstem Charakterbild
+- **Ziel-Dateien:** `tools/character_factory/kaggle/trellis2_infer.py`
+- Code-SHA: `4b3a261d9a1e505921df2855c31ce27c0bcd9a80`
+- Qualitäts-Hebel (`remesh_resolution` `512` → `768` mit OOM-Fallback `512`, `KSampler` Steps `12` → `16–20`, `Trellis2TextureStage` CFG-Tuning) sowie 2. Testlauf mit `game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg`.
+
+## `CHAR-15G` · `P1` · `OPEN` — Gesichts-Rig: Visemes/Ausdrücke als Blendshapes
+- **Ziel-Dateien:** `tools/character_factory/**`
+- Im Blender-Runner Shape Keys (Viseme A/E/I/O/U/M, Blinzeln, Lächeln, Brauen) auf dem bereinigten Kopf erzeugen und als GLB-Morph-Targets exportieren (Test: GLB lädt in `flutter_scene`, Morph-Targets vorhanden).
+
+## `CHAR-15H` · `P1` · `OPEN` — Pipeline-Skalierung: `character_id`, Hash-Cache & Batch/Dual-T4
+- **Ziel-Dateien:** `tools/character_factory/kaggle/trellis2_infer.py`, `.github/workflows/char-kaggle.yml`
+- Feste Dateinamen auf `character_id` + Input-Hash-Cache umstellen; `trellis2_infer.py` für Multi-Charakter-Batches vorbereiten (optional 2 parallele ComfyUI-Worker auf `CUDA_VISIBLE_DEVICES=0/1`).
+
+## `CHAR-15D` · `P0` · `REVIEW` *(wartet auf Nutzer-Ja/-Nein)* — Bereinigen und prüfen
+- `cleanup_and_compare.py` (`20,58 s` CPU, `14.999` Tris, `1,29 MB`) und 6-Panel-Vergleichsblatt liegen vor; Gesichts-Nahaufnahme zeigt noch dunkle Brauen/Augenhöhlen aus der Einzelansicht.
+
+## `CHAR-15E` · `P1` · `BLOCKED` *(bis zum Nutzer-Ja aus `CHAR-15D`)* — Rig und Animation
+- `tools/character_factory/rig_image_to_3d_glb.py` + `lib/game/character/glb_character_model.dart`: `idle`/`walk`, Toon-Shader mit Outline, Lauf-GIF & Bild in `S01`.
+
+## `CHAR-15J` · `P2` · `BLOCKED` *(wartet auf Gemini-API-Guthaben)* — Optionale A-Pose-Generierung via Nano Banana 3
+- Geparkt bis Guthaben auf `GITHUB2GEMINI_API_KEY` verfügbar (`HTTP 402` am 30.12.2026 bestätigt).
 
 ## `CHAR-11` · `P2` · `BLOCKED` — 2D-C01-Altlasten entfernen
 - Erst nach Referenzsuche + Nutzer-`JA`.

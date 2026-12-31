@@ -2,7 +2,7 @@
 
 Stand: 31.12.2026  
 Quelle der Runtime-Szenenbestände: `docs/archive/SCENE_RUNTIME_INVENTORY.md` (Manifest-basierter Snapshot).  
-Charakter-Pipeline: `docs/implementation/tasks/CHAR.md`.
+Charakter-Pipeline: `docs/implementation/tasks/WORLD.md`.
 
 ## Szenen S01–S10
 
