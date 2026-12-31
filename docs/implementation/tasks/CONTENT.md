@@ -83,3 +83,13 @@
 - Benötigte Voraussetzung: Ein GitHub-Connector-Zugriff, der den aktuellen Commit-Tree-SHA bzw. den vollständigen Git-Tree von `main` bereitstellt, damit die drei Änderungen in genau einem Commit sicher aufgesetzt werden können.
 - CONTENT-05 bleibt `OPEN`; keine Statusänderung auf `READY_FOR_QM`.
 - Keine Runtime-Lerninhalte oder Reviewstatus geändert. KI-Lerninhalte bleiben `needsReview`; `approved` wurde nicht gesetzt.
+
+
+### Laufnotiz 31.12.2026 – CONTENT-05 (Quellen-Deduplizierung)
+- Task-Auswahl: kein REWORK und kein IN_PROGRESS; CONTENT-05 ist der höchste OPEN-P0-Task mit erfüllten Abhängigkeiten.
+- Ausgangs-HEAD auf main: `3baffebe791e62db592b086eaa6570745d31d245`; zu diesem SHA wurden keine Push-Workflow-Runs gefunden.
+- Befund: Die Mindestquellenzahlen wurden zuvor anhand der Listenlänge geprüft. Wiederholte identische HTTPS-URLs konnten dadurch als mehrere Quellen zählen.
+- Korrektur: `count_distinct_sources` zählt unterschiedliche, nicht-leere URL-Strings. Markdown-Units benötigen weiterhin mindestens drei unterschiedliche Quellen; Fragen mindestens zwei. Ungültige URL-Formate werden weiterhin separat durch `validate_urls` abgewiesen.
+- Regressionstests: identische URLs erfüllen weder die Mindestzahl für Markdown-Units noch für Fragen.
+- Verifikation: Kein lokaler Testlauf verfügbar. Der DEV-CI-Lauf für den nachfolgenden exakten Commit-SHA ist maßgeblich; bis zum vollständig grünen Ergebnis bleibt CONTENT-05 OPEN.
+- Review-Schutz: ausschließlich validiert wird `needsReview`; kein Inhalt und kein Reviewstatus wurde geändert oder freigegeben. `approved` wurde nicht gesetzt.

@@ -68,6 +68,14 @@ def validate_urls(values, check_urls: bool) -> list[str]:
     return errors
 
 
+def count_distinct_sources(values) -> int:
+    """Count distinct non-empty source URL strings without changing review data."""
+    if not isinstance(values, list):
+        return 0
+    return len({value.strip() for value in values
+                if isinstance(value, str) and value.strip()})
+
+
 def validate_question(item, expected_part, check_urls: bool) -> list[str]:
     if not isinstance(item, dict):
         return ["question must be an object"]
@@ -91,8 +99,8 @@ def validate_question(item, expected_part, check_urls: bool) -> list[str]:
     if item.get("difficulty") not in ("easy", "medium", "hard"):
         errors.append("difficulty must be easy, medium or hard")
     sources = item.get("sources")
-    if not isinstance(sources, list) or len(sources) < 2:
-        errors.append("at least two sources are required")
+    if count_distinct_sources(sources) < 2:
+        errors.append("at least two distinct sources are required")
     errors.extend(validate_urls(sources, check_urls))
     status = item.get("reviewStatus")
     if status != "needsReview":
@@ -146,7 +154,7 @@ def validate_markdown(path: Path, root: Path, part_id: str,
         not isinstance(goal, str) or not goal.strip() for goal in goals):
         errors.append(f"{name}: learningGoals must be a non-empty list")
     sources = meta.get("sources")
-    if not isinstance(sources, list) or len(sources) < 3:
+    if count_distinct_sources(sources) < 3:
         errors.append(f"{name}: at least three independent sources are required")
     errors.extend(f"{name}: {error}" for error in validate_urls(sources, check_urls))
     if not re.search(r"^#{1,6}\s+\S", markdown, re.M):

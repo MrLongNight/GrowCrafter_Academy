@@ -72,6 +72,26 @@ class ReleaseGateTests(unittest.TestCase):
             errors = validate_markdown(path, root, "T1_E01", False)
             self.assertFalse(any("at least three independent sources" in e for e in errors))
 
+    def test_markdown_rejects_duplicate_sources(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "T1_E01.md"
+            path.write_text(
+                "---\nid: T1_E01\ntitle: Intro\nupdatedAt: 2026-12-30\n"
+                "reviewStatus: needsReview\nlearningGoals:\n  - Goal one\n"
+                "sources:\n  - https://example.org/a\n"
+                "  - https://example.org/a\n"
+                "  - https://example.org/b\n---\n# Intro\nBody\n",
+                encoding="utf-8")
+            errors = validate_markdown(path, root, "T1_E01", False)
+            self.assertTrue(any("at least three independent sources" in e for e in errors))
+
+    def test_question_rejects_duplicate_sources(self):
+        item = question()
+        item["sources"] = ["https://example.org/a", "https://example.org/a"]
+        errors = validate_question(item, "T1_E01", False)
+        self.assertTrue(any("at least two distinct sources" in e for e in errors))
+
     def test_unit_pool_exactly_twenty(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
