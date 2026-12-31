@@ -1,10 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/economy/inventory.dart';
+import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/economy/wallet.dart';
 import 'package:growcrafter_academy/core/legal/possession_policy.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/core/state/save_migrator.dart';
+import 'package:growcrafter_academy/core/state/save_restore_validator.dart';
 
 Map<String, Object?> _validSave() => GameState.initial(
   nowUtc: DateTime.utc(2026, 12, 31),
@@ -181,4 +183,49 @@ void main() {
     });
 
   });
+
+  group('save restore timestamp validation', () {
+    GameState stateWithDates(DateTime createdAt, DateTime lastSeen) {
+      final json = GameState.initial(
+        nowUtc: createdAt,
+        rng: SeededRng(91),
+      ).toJson()
+        ..['lastSeenUtc'] = lastSeen.toUtc().toIso8601String();
+      return GameState.fromJson(json);
+    }
+
+    test('accepts the exact future clock-skew boundary', () {
+      final state = stateWithDates(
+        DateTime.utc(2026, 12, 31),
+        DateTime.utc(2026, 12, 31, 0, 5),
+      );
+
+      expect(
+        SaveRestoreValidator.inspect(
+          state: state,
+          nowUtc: DateTime.utc(2026, 12, 31),
+        ),
+        isEmpty,
+      );
+    });
+
+    test('reports future creation and last-seen timestamps independently', () {
+      final state = stateWithDates(
+        DateTime.utc(2026, 12, 31, 0, 10),
+        DateTime.utc(2026, 12, 31, 0, 11),
+      );
+
+      expect(
+        SaveRestoreValidator.inspect(
+          state: state,
+          nowUtc: DateTime.utc(2026, 12, 31),
+        ),
+        [
+          SaveRestoreWarningReason.createdAtInFuture,
+          SaveRestoreWarningReason.lastSeenInFuture,
+        ],
+      );
+    });
+  });
+
 }
