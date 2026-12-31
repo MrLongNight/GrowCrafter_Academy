@@ -39,6 +39,12 @@
 - **Ziel-Dateien:** `docs/content_review/t9/T9_E03.md`
 - Dossierbasierter Entwurf nach `part_template.md` (`reviewStatus: needsReview`) inkl. Lernziele & Fragenpool-Entwurf; kein `approved`.
 
+## `CONTENT-25` · `P1` · `IN_PROGRESS` — T9_E03 hygienisches Ernten und Masseverlust (DE, `needsReview`)
+- **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/09_Recherche_Track9_Ernte_Trocknung_Curing_und_Lagerung.md`, `docs/content_review/part_template.md`
+- **Ziel-Dateien:** `docs/content_review/t9/T9_E03.md`
+- **Status:** `IN_PROGRESS` — Code-/Inhalts-Commit `874416e2b6c418aa684b3b357fd4477b0a77d15e` (DEV-Push-Run noch nicht erfasst).
+- Dossierbasierter Entwurf mit Hygienegrundlagen und studiengebundener Massenbilanz; `reviewStatus: needsReview`; keine Veröffentlichung oder Freigabe.
+
 ## `CONTENT-03` · `P1` · `IN_PROGRESS` — T9 Basis-Textdateien (Ernte, Trocknung, Curing — DE + EN + Fragenpools)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/09_Recherche_Track9_Ernte_Trocknung_Curing_und_Lagerung.md`, `docs/content_review/part_template.md`
 - **Ziel-Dateien:** `docs/content_review/t9/T9_E01.md`, `docs/content_review/t9/T9_E02.md` (bereits angelegt, `reviewStatus: needsReview`; weitere Einheiten separat als `CONTENT-25`).
