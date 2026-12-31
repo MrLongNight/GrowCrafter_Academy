@@ -29,7 +29,7 @@ void main() {
 
     const events = <GameEvent>[
       EquipmentPurchased(),
-      GrowModeUnlocked(),
+      GrowTentOpened(),
       SeedPlanted(),
       PlantCarePerformed(),
       CourseCompleted(),
