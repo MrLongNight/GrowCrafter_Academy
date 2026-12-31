@@ -20,6 +20,7 @@
 - `const bool kEnableCosmeticIap = false;` anlegen; in `SettingsScreen` eine optionale Kosmetik-Sektion (`Key('settings-cosmetic-iap-section')`, per Konstruktor-Flag überschreibbar für Tests, Default `kEnableCosmeticIap`) nur rendern wenn `true` (im Release 1.0 unsichtbar); Widget-Test für `false` und `true`.
 
 ## `GAME-02` · `P1` · `OPEN` — Economy-Balance
+- BLOCKED: Es gibt keine kanonische Warehouse-Jobdefinition bzw. keinen verbindlichen Schichtlohn in `lib/core/config/`: `job_config.dart` enthält nur Jobwechsel-Payout und Cooldown; `JobDef.payPerShift` wird injiziert. Ohne autoritativen Warehouse-Lohn wäre die ≤2-Schichten-Balance-Assertion erfunden.
 - **Ziel-Dateien:** `test/core/economy/economy_balance_test.dart`
 - Neue Testdatei anlegen (nutzt `package:flutter_test/flutter_test.dart` und die echten Katalog-JSONs `growshop_catalog.json`/`seedshop_catalog.json` + Lager-Schicht-Lohn aus `lib/core/config/`): verifiziert Startset + erste Samen ≤ 500 Coins sowie zweiter Grow (günstigster Samen + Substrat-Nachkauf) erreichbar aus ≤ 2 Lager-Schichten.
 
