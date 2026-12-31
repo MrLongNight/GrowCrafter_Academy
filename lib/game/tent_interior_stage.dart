@@ -92,7 +92,19 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
         child: Stack(
           children: [
             Positioned.fill(
-              child: CustomPaint(painter: _TentRoomPainter(isOpen: _isOpen)),
+              child: Image.asset(
+                _isOpen
+                    ? 'game_assets/runtime/scenes/S04_schlafzimmer_growzelt/'
+                          'l1_base/tent_interior_cleanplate_full.webp'
+                    : 'game_assets/runtime/scenes/S04_schlafzimmer_growzelt/'
+                          'l1_base/cleanplate_full.webp',
+                key: ValueKey<String>(
+                  _isOpen ? 's04-tent-interior-bg' : 's04-bedroom-bg',
+                ),
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) =>
+                    CustomPaint(painter: _TentRoomPainter(isOpen: _isOpen)),
+              ),
             ),
             _tentShellImage(),
             if (_isOpen &&
