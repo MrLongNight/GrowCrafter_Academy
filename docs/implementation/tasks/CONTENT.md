@@ -27,11 +27,13 @@
 - **Ziel-Dateien (neu anlegen):** `lib/data/content/curriculum_progress_resolver.dart`, `test/data/content/curriculum_progress_resolver_test.dart`
 - Reines Dart-Mapping über die `skill_tree.json`-Struktur (`Track`/`Stage`/`Unit`/`prerequisite_stage_ids`/`unlocks_categories`): berechnet freigeschaltete Kursteile und Shop-Kategorien aus bestandenen IDs; Unit-Tests nutzen `package:flutter_test/flutter_test.dart`.
 - Code-SHA: `7c4a735146a50b7ceb008e65863bd680c9989248` (Resolver initial: `2854b0fc8ae3903f24d76c3a254c9fda08f2900a`; API-Dokumentation: `5eb0a0f86acfec17dae68672587f20b74af7d295`; Tests: `7c4a735146a50b7ceb008e65863bd680c9989248`).
-- DEV · Build Pipeline: Run-ID `52938080025` — pending.
+- DEV · Build Pipeline: Run-ID `52938080025` — CANCELLED (Run #541; Schicht 0 erfolgreich, Analyze in Schicht 1 abgebrochen, Tests/Coverage übersprungen). Kein grüner Nachweis für diesen SHA.
 
-## `AUDIO-08` · `P1` · `OPEN` — Audio-Cue-Abdeckungsreport (Matrix vs. Router vs. Runtime)
-- **Ziel-Dateien (neu anlegen):** `tool/audio/report_audio_coverage.py`, `tool/audio/test_report_audio_coverage.py`
-- Read-only Report + Unit-Tests: gleicht `docs/assets/AUDIO_NEEDS_MATRIX.md` gegen `lib/core/audio/scene_audio_router.dart` und `game_assets/runtime/audio/` ab; listet fehlende P0-Cues und ungeroutete Aktionen ohne Audio zu erfinden oder freizugeben.
+## `AUDIO-08` · `P1` · `IN_PROGRESS` — Audio-Cue-Abdeckungsreport (Matrix vs. Router vs. Runtime)
+- **Ziel-Dateien:** `tool/audio/report_audio_coverage.py`, `tool/audio/test_report_audio_coverage.py`
+- Read-only Report + Unit-Tests vergleichen Cue-IDs/P0-Prioritäten der Matrix mit Router-Zuordnungen und vorhandenen Runtime-OGGs; melden fehlende P0-Cues, ungeroutete P0-Cues und Router-Verweise ohne Matrixeintrag. Es werden keine Audiodateien erzeugt, verändert oder freigegeben.
+- Code-SHA: `9dda5943fff1d02f1d58884542bdf06875c86d24` (Report); Tests-Commit: `8886caf36c4bb06a0460bb176c1e29b7c3d4971b`.
+- DEV · Build Pipeline: Run-ID `52939601991` — QUEUED für den exakten Code-SHA.
 
 ## `AUDIO-09` · `P2` · `OPEN` — Szenen-Audio-Cue-Dispatcher (Vorbereitung `AUDIO-05B`)
 - **Ziel-Dateien (neu anlegen):** `lib/core/audio/audio_cue_dispatcher.dart`, `test/core/audio/audio_cue_dispatcher_test.dart`
