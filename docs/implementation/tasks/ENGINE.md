@@ -17,6 +17,7 @@
 - Pfad korrigiert (`lib/core/automation/`, nicht `lib/core/sim/`): Remote-Alarme aus `remoteTelemetry`, Zeitschaltuhr-Feedback & `GrowLinkPhoneSheet`-Feed per Unit-/Widget-Test + `[ci:screenshots=s04_grow_room]` absichern.
 
 ## `DEV-11` · `P1` · `OPEN` — App-Größen- & Runtime-Asset-Budget-Check
+- IN_PROGRESS: Code-SHA `225075fba311122540567e18d0cb181987029c6b` (`tool/ci/check_bundle_budget.py`, `tool/ci/test_check_bundle_budget.py`); CI-Nachweis für diesen SHA ausstehend (Push-Runs: 0; `pre-commit.ci` nicht maßgeblich).
 - **Ziel-Dateien (neu anlegen):** `tool/ci/check_bundle_budget.py`, `tool/ci/test_check_bundle_budget.py`
 - Read-only Python-Check + Unit-Tests für `game_assets/runtime/`: prüft Gesamtgröße (Budget < 120 MB Runtime-Assets für < 150 MB AAB), Einzeldatei-Limit und verbotene Nicht-Runtime-Formate (`.png`/`.jpg`/`.wav` außerhalb erlaubter Ausnahmen); klare JSON-/CLI-Ausgabe.
 
