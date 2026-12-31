@@ -63,3 +63,12 @@
 - Korrektur: Fixture auf echte Newline-Zeichen umgestellt. Die zwei-Quellen-Variante muss nun gezielt an der Mindestquellen-Regel scheitern, die Drei-Quellen-Variante diese Regel passieren. Keine Lerninhalte und keine Reviewstatus geändert.
 - Verifikation: Kein lokaler Python-/CI-Lauf in dieser Sitzung ausgeführt. Nach dem Commit muss die DEV · Build Pipeline für den exakten neuen SHA vollständig SUCCESS melden; bis dahin bleibt CONTENT-05 OPEN.
 - Review-Schutz: KI-Lerninhalte bleiben `needsReview`; das Gate setzt niemals `approved`.
+
+
+### Laufnotiz 31.12.2026 – CONTENT-05 (CI-Nachprüfung)
+- Task-Auswahl gemäß Lane-Reihenfolge: kein REWORK und kein IN_PROGRESS ausgewiesen; CONTENT-05 ist der höchste OPEN-P0-Task. Die Zielimplementierung und Tests wurden gelesen; in den beiden CONTENT-05-Dateien wurde in diesem Lauf kein neuer Funktionsfehler festgestellt, daher keine unbelegte Codeänderung.
+- Aktueller main-HEAD vor dieser Dokumentation: `3db5ad92e1de5cb27f99185c18d619c06cdeef02` (Commit `[GAME-11] Fix remaining climate formatting`, 31.12.2026 01:14:37 UTC).
+- Exakter CI-Nachweis für den letzten CONTENT-05-Code-Commit `6bc86cbeb227779c80df27616dd2347182e74818`: DEV · Build Pipeline #445, Run-ID `52876558885`, abgeschlossen am 31.12.2026 01:13:12 UTC mit `failure`. Schicht 0 Scope/Commit-Tag-Weiche: SUCCESS. Schicht 1 QA: FAILURE; Schritt `Verify Dart formatting`: SUCCESS; Schritt `Analyze Flutter project`: FAILURE; Unit-/Widget-Tests, Coverage und Guardrails wurden dadurch SKIPPED. Die übrigen bedingten Jobs (World Scenes, App-Journey, Android UI E2E, Asset Tooling, Golden-Diff, APK) waren SKIPPED.
+- Die fehlerhafte Analyse liegt laut dem zuvor dokumentierten Run #443 in `test/data/audio/ogg_audio_service_test.dart` (AUDIO-05A; fehlende Test-Framework-Bezeichner wie `test` und `expect`). Diese Datei liegt außerhalb der CONTENT-05-Zieldateien und wird in diesem Lauf nicht geändert. Damit ist der Workflow für den CONTENT-05-SHA nicht vollständig grün.
+- Kein erfolgreicher CI-Nachweis für den aktuellen CONTENT-05-Code-Stand; CONTENT-05 bleibt `OPEN`. Die Dokumentationsänderung selbst erhält einen neuen SHA und benötigt einen eigenen DEV-Lauf; dessen Ergebnis wird nicht vorweggenommen.
+- Review-Schutz: keine Runtime-Lerninhalte oder Reviewstatus geändert. KI-Lerninhalte bleiben `needsReview`; `approved` wurde nicht gesetzt.
