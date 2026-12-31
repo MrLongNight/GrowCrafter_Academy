@@ -26,6 +26,7 @@
 - Startset + erste Samen mit 500 Coins (getestet: 457 Coins); zusätzlich Unit-Test absichern, dass zweiter Grow (1× Starter-Samen + Substrat-Nachkauf) aus ≤ 2 Lager-Schichten oder 1 Ernte erreichbar ist.
 
 ## `GAME-09` · `P1` · `OPEN` — Vertical-Slice-Journey
+- **BLOCKED:** Die exakten DEV-Runs #448 (`52881529969`) und #449 (`52881589168`) scheitern beide bei `Verify Dart formatting`; der Step-Diff ist nicht abrufbar und der GitHub-Connector liefert für beide Run-Job-Abfragen 404. Für die gezielte Formatkorrektur fehlt damit der konkrete CI-Step-Output bzw. Job-Log.
 - **Ziel-Dateien:** `test/core/vertical_slice_journey_test.dart`
 - Deterministischer Integration-/Service-Test T1 → Kauf → Aufbau → Saat → Ernte → Trocknung → Curing → Entsorgung inkl. Save/Load-Roundtrip. (Alt-Kataloge wie `strains.json` nicht löschen.)
 
@@ -94,3 +95,10 @@
 - Exakte Push-Prüfung für `732e7d8aac745d14fbbf661060b280ea6ecb7b33`: DEV · Build Pipeline Run #449 (`52881589168`) ebenfalls FAILURE. Schicht 0 SUCCESS; Schicht 1 QA scheiterte bei `Verify Dart formatting`; Analyze und Tests wurden übersprungen. Combined Status enthält ausschließlich `pre-commit.ci - push: error` (nicht maßgeblich).
 - Der aktuelle Test `test/core/vertical_slice_journey_test.dart` wurde gelesen. Der GitHub-Job meldet den Formatierungsschritt als Fehler; der konkrete Format-Diff bzw. Step-Output ist über den verfügbaren Connector nicht abrufbar. Ohne den konkreten Diff keine spekulative Quelltextänderung. Keine lokale Flutter-Ausführung.
 - GAME-09 bleibt `OPEN`; kein `READY_FOR_QM`. Die vorhandenen beiden GAME-09-Code-Commits bleiben dokumentiert; es wird kein weiterer Code-Commit ohne belastbaren Format-Diff erzeugt.
+
+
+### Laufnotiz 31.12.2026 – GAME-09 (erneute exakte CI-Prüfung)
+- Frischer main-HEAD zu Laufbeginn: `f9027d361e23a056786869b831467f12fe84edb3` (`[CONTENT-05] Record exact-SHA workflow verification`, 31.12.2026 02:05:15 UTC).
+- Exakte Push-Runs für `b324804a9da4176dfb06e77cef8706265c4334cd` und `732e7d8aac745d14fbbf661060b280ea6ecb7b33`: DEV · Build Pipeline #448 (`52881529969`) bzw. #449 (`52881589168`), beide `completed/failure`. Combined Status beider SHAs enthält ausschließlich `pre-commit.ci - push: error`, laut Lane-Regel nicht maßgeblich.
+- Abruf der Workflow-Jobs für beide Run-IDs über den verbundenen GitHub-Zugang scheitert mit HTTP 404; der konkrete `Verify Dart formatting`-Diff bleibt daher nicht verfügbar. Der aktuelle `test/core/vertical_slice_journey_test.dart`-Inhalt wurde geprüft; keine spekulative Formatänderung vorgenommen.
+- GAME-09 wird mit der oben direkt unter dem Task ergänzten einzelnen BLOCKED-Zeile übersprungen. Kein READY_FOR_QM; kein lokales Flutter.
