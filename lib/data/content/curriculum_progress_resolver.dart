@@ -3,14 +3,18 @@
 /// A stage is available when every prerequisite stage has been passed.
 /// Units and shop categories are exposed only through available stages.
 final class CurriculumProgress {
+  /// Creates an immutable curriculum availability snapshot.
   const CurriculumProgress({
     required this.unlockedStageIds,
     required this.unlockedUnitIds,
     required this.unlockedCategories,
   });
 
+  /// Stage IDs whose prerequisites have been satisfied.
   final Set<String> unlockedStageIds;
+  /// Unit IDs contained in available stages.
   final Set<String> unlockedUnitIds;
+  /// Shop categories unlocked by units in available stages.
   final Set<String> unlockedCategories;
 }
 
