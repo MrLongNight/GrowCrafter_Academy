@@ -358,6 +358,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                                         height,
                                       ),
                                       child: Semantics(
+                                        container: true,
                                         button: true,
                                         label: 'Mother plant room airlock',
                                         excludeSemantics: true,

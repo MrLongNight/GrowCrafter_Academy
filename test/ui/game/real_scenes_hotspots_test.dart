@@ -108,16 +108,16 @@ void main() {
             ),
           ),
         );
+        final airlockFinder = find.byKey(const Key('s02-hotspot-airlock'));
         await tester.pump();
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 100)),
-        );
-        await tester.pump();
+        for (var i = 0; i < 40 && airlockFinder.evaluate().isEmpty; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)),
+          );
+          await tester.pump();
+        }
 
-        _expectAccessibleTarget(
-          tester,
-          find.byKey(const Key('s02-hotspot-airlock')),
-        );
+        _expectAccessibleTarget(tester, airlockFinder);
         expect(tester.takeException(), isNull);
       }
     },

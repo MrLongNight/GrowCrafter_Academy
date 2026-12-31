@@ -78,7 +78,7 @@ void main() {
 
     expect(played, isTrue);
     expect(backend.played, [plantAsset]);
-    await audio.dispose();
+    audio.dispose();
   });
 
   test('keeps pending approval cues silent when not allowlisted', () async {
