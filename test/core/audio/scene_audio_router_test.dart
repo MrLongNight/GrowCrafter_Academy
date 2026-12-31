@@ -7,21 +7,21 @@ void main() {
     test('routes matrix-backed actions to exact cue IDs', () {
       expect(
         SceneAudioRouter.cueFor(
-          SceneId.s01Growshop,
+          SceneId.s01Growshop.folderName,
           SceneAudioAction.purchase,
         ),
         's01.shop.transaction',
       );
       expect(
         SceneAudioRouter.cueFor(
-          SceneId.s02Seedshop,
+          SceneId.s02Seedshop.folderName,
           SceneAudioAction.purchase,
         ),
         's02.purchase',
       );
       expect(
         SceneAudioRouter.cueFor(
-          SceneId.s04SchlafzimmerGrowzelt,
+          SceneId.s04SchlafzimmerGrowzelt.folderName,
           SceneAudioAction.plant,
         ),
         's04.seed.plant',
@@ -38,7 +38,7 @@ void main() {
     test('does not substitute cues for unsupported scene/action pairs', () {
       expect(
         SceneAudioRouter.cueFor(
-          SceneId.s03Wohnzimmer,
+          SceneId.s03Wohnzimmer.folderName,
           SceneAudioAction.plant,
         ),
         isNull,
@@ -79,7 +79,7 @@ void main() {
     test('exam pass remains unmapped until a P0 exam cue exists', () {
       for (final scene in SceneId.values) {
         expect(
-          SceneAudioRouter.cueFor(scene, SceneAudioAction.examPass),
+          SceneAudioRouter.cueFor(scene.folderName, SceneAudioAction.examPass),
           isNull,
         );
       }
