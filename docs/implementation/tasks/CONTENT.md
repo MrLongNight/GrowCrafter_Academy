@@ -28,9 +28,10 @@
 - **Status:** `IN_PROGRESS` — Code-/Inhalts-Commit `a3b5106892957b804699a402ee224925efb68c5a` (DEV-Run noch ausstehend).
 - Dossierbasierter Entwurf ohne Klon-Freischaltung in 1.0 (`reviewStatus: needsReview`), Rechtsaussagen zur QM-Prüfung markieren.
 
-## `CONTENT-24` · `P1` · `OPEN` — T8_E03 Basis-Textdatei (DE, `needsReview`)
+## `CONTENT-24` · `P1` · `IN_PROGRESS` — T8_E03 Basis-Textdatei (DE, `needsReview`)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/08_Recherche_Track8_Genetiker_Samen_und_Stecklinge.md`, `docs/content_review/part_template.md`
 - **Ziel-Dateien:** `docs/content_review/t8/T8_E03.md`
+- **Status:** `IN_PROGRESS` — Code-/Inhalts-Commit `5dbb027540ca07664bcda38a53562ad5c2a8c0e7` (DEV-Run für diesen Markdown-Commit noch nicht erfasst).
 - Dossierbasierter Entwurf ohne Klon-Freischaltung in 1.0 (`reviewStatus: needsReview`), Rechtsaussagen zur QM-Prüfung markieren.
 
 ## `CONTENT-25` · `P1` · `OPEN` — T9_E03 Basis-Textdatei (DE, `needsReview`)
