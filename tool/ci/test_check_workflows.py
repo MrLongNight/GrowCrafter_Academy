@@ -45,15 +45,12 @@ class CheckWorkflowsTest(unittest.TestCase):
             _workflow(
                 root,
                 "job-permissions.yml",
-                "name: CI\\njobs:\\n  build:\\n    permissions:\\n"
-                "      contents: read\\n    runs-on: ubuntu-latest\\n"
-                "    timeout-minutes: 5\\n    steps: []\\n",
+                "name: CI\njobs:\n  build:\n    permissions:\n"
+                "      contents: read\n    runs-on: ubuntu-latest\n"
+                "    timeout-minutes: 5\n    steps: []\n",
             )
             report = inspect_workflows(root)
-        self.assertNotIn(
-            "permissions_missing",
-            {item["rule"] for item in report["violations"]},
-        )
+        self.assertEqual(report["status"], "passed")
 
     def test_each_job_needs_permissions_when_workflow_scope_is_absent(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -61,10 +58,10 @@ class CheckWorkflowsTest(unittest.TestCase):
             _workflow(
                 root,
                 "partial-job-permissions.yml",
-                "name: CI\\njobs:\\n  build:\\n    permissions: read-all\\n"
-                "    runs-on: ubuntu-latest\\n    timeout-minutes: 5\\n"
-                "    steps: []\\n  test:\\n    runs-on: ubuntu-latest\\n"
-                "    timeout-minutes: 5\\n    steps: []\\n",
+                "name: CI\njobs:\n  build:\n    permissions: read-all\n"
+                "    runs-on: ubuntu-latest\n    timeout-minutes: 5\n"
+                "    steps: []\n  test:\n    runs-on: ubuntu-latest\n"
+                "    timeout-minutes: 5\n    steps: []\n",
             )
             report = inspect_workflows(root)
         self.assertIn(
