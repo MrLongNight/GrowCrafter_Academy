@@ -108,6 +108,15 @@ def validate_catalogs(skill: dict[str, Any], grow: dict[str, Any],
                 b.get("breeder_id") for b in seed.get("breeders", []) if isinstance(b, dict)
             }:
                 errors.append(f"seedshop {pid}: unknown breeder_id {product.get('breeder_id')}")
+    catalog_categories = {
+        product.get("category") for product in grow_products or []
+        if isinstance(product, dict) and isinstance(product.get("category"), str)
+    }
+    for category in sorted(categories - catalog_categories):
+        errors.append(f"skill tree unlock references unknown growshop category {category}")
+    for category in sorted(catalog_categories - categories):
+        errors.append(f"growshop category has no skill-tree unlock reference {category}")
+
     mapping_ids = _unique_ids(entries, "product_id", "equipment_mapping.entries", errors)
     for pid in sorted(grow_ids - mapping_ids):
         errors.append(f"equipment mapping missing growshop product {pid}")
