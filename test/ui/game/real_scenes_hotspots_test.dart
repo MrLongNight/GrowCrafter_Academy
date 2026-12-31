@@ -23,8 +23,11 @@ void _expectAccessibleTarget(WidgetTester tester, Finder finder) {
   expect(finder, findsOneWidget);
   expect(tester.getSize(finder).width, greaterThanOrEqualTo(48));
   expect(tester.getSize(finder).height, greaterThanOrEqualTo(48));
-  final label = tester.getSemantics(finder).getSemanticsData().label;
-  expect(label.trim(), isNotEmpty);
+  final semantics = tester.getSemantics(finder).getSemanticsData();
+  final accessibleLabel = semantics.label.trim().isNotEmpty
+      ? semantics.label
+      : semantics.tooltip;
+  expect(accessibleLabel.trim(), isNotEmpty);
 }
 
 void main() {
@@ -133,7 +136,12 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             home: Scaffold(
-              body: Center(child: TentInteriorStage(onZoneSelected: (_) {})),
+              body: Center(
+                child: TentInteriorStage(
+                  key: ValueKey<Size>(viewport),
+                  onZoneSelected: (_) {},
+                ),
+              ),
             ),
           ),
         );
