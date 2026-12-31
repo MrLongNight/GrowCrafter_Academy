@@ -123,3 +123,9 @@
 - Nach den dokumentierten Blockaden von GAME-09, GAME-04 und DEV-11 wurde gemäß Entblockungsregel DEV-12 als nächster OPEN-P1-Task geprüft.
 - Beide benannten Zielpfade wurden direkt auf `main` abgefragt und liefern HTTP 404: `tool/ci/check_store_compliance.py` sowie `tool/ci/test_check_store_compliance.py`. Der geforderte Checker und seine Teststruktur sind nicht vorhanden; keine inkrementelle Implementierung ohne vorhandenen Vertrag begonnen.
 - DEV-12 wird mit genau einer BLOCKED-Zeile übersprungen. Kein lokales Flutter.
+
+
+### Laufnotiz 31.12.2026 – DEV-04 (E2E-Report-Integration verifiziert)
+- Nach den dokumentierten Blockaden von GAME-09, GAME-04, DEV-11 und DEV-12 wurde gemäß Entblockungsregel DEV-04 geprüft.
+- `tool/ci/build_e2e_report.py` und `tool/ci/test_build_e2e_report.py` sind vorhanden. Der Unit-Test wird in `.github/workflows/dev-e2e-android.yml` vor Backend-Auflösung und Android-Ausführung aufgerufen (`python3 -m unittest discover -s tool/ci -p 'test_build_e2e_report.py' -v`). Der Report-Helper wird anschließend im Schritt `Build standardized agent-verify-feedback report` mit `E2E_BACKEND_USED` und `E2E_EXIT_CODE` aufgerufen; der abschließende Schritt erzwingt den E2E-Exit-Code. Die Integrationskette ist damit bereits korrekt verdrahtet; keine Codeänderung erforderlich.
+- Die vorhandenen Unit-Tests decken leere Eingabe, fehlerhafte Logmarker/Exit-Codes sowie grünes Szenario mit Screenshot-Erkennung ab. Keine lokale Ausführung vorgenommen.
