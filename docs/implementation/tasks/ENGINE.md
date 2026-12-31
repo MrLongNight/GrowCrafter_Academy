@@ -33,8 +33,9 @@
 - **Ziel-Dateien:** `tool/ci/check_arb_keys_in_code.py`, `tool/ci/test_check_arb_keys_in_code.py`
 - Read-only Python-Check + Unit-Tests: gleicht genutzte `l10n.<key>`-Referenzen in `lib/` gegen `lib/l10n/app_de.arb` ab (meldet fehlende oder ungenutzte Keys als JSON-/CLI-Bericht).
 
-## `DEV-16` · `P2` · `OPEN` — GitHub-Workflow-Sanity-Check
-- **Ziel-Dateien (neu anlegen):** `tool/ci/check_workflows.py`, `tool/ci/test_check_workflows.py`
+## `DEV-16` · `P2` · `IN_PROGRESS` — GitHub-Workflow-Sanity-Check
+- **Code-SHA:** `bb46776f9b8796e49c08df99c9c6b79b7df12bf2`
+- **Ziel-Dateien:** `tool/ci/check_workflows.py`, `tool/ci/test_check_workflows.py`
 - Read-only Python-Check + Unit-Tests über `.github/workflows/*.yml`: prüft gültiges YAML, gesetzte `permissions`, `timeout-minutes` bei Jobs und keine versehentlich hartcodierten Secrets.
 
 ## `DEV-17` · `P2` · `OPEN` — Save-Migration- & Restore-Randfalltests
