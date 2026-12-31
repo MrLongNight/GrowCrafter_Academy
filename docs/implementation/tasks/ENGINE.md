@@ -8,8 +8,9 @@
 - **Ziel-Dateien:** `lib/core/events/game_event.dart`, `lib/app/game_session.dart`, `lib/ui/game/first_grow_checklist.dart`, `test/core/events/game_event_checklist_test.dart`
 - BLOCKED: `FirstGrowChecklist` enthält nur caller-gelieferte Texte und Bool-Werte, aber keine stabilen IDs oder fachliche Zuordnung der fünf Schritte zu den vier Events; ein Event→Schritt-Reducer wäre daher spekulativ.
 
-## `GAME-02` · `P1` · `OPEN` — Economy-Balance
+## `GAME-02` · `P1` · `IN_PROGRESS` — Economy-Balance
 - **Ziel-Dateien:** `lib/core/config/job_config.dart`, `test/core/economy/economy_balance_test.dart`
+- Implementiert auf `main`: Default-Warehouse-Schichtlohn `100` Coins und Katalog-basierte Budget-Startset-/Zweitgrow-Regressionstests; CI-Nachweis für den exakten Code-SHA steht aus (`49c546981285f618954b02eae26910b419010c8d`).
 - Entblockt: Autoritativer Standard-Lagerlohn steht in `lib/app/my_app.dart:163-166` (`id: 'warehouse'`, `payPerShift: 100`). Als `const int kDefaultWarehousePayPerShift = 100;` in `job_config.dart` definieren und in `economy_balance_test.dart` gegen echte Katalog-JSONs (`growshop_catalog.json`/`seedshop_catalog.json`) prüfen: Startset + erste Samen ≤ 500 Coins, zweiter Grow ≤ 2 Schichten.
 
 ## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
