@@ -86,3 +86,11 @@
 - Test wurde nicht lokal ausgeführt (kein lokales Flutter gemäß Lane-Regel). CI für den neuen exakten Commit-SHA ist maßgeblich; bis zum vollständig grünen DEV · Build Pipeline-Lauf bleibt GAME-09 OPEN.
 
 - Fixture-Nachkorrektur im Folgecommit: Seed-Pack enthält genau eine Saat, damit `PlantActions` den Inventareintrag vollständig verbraucht und die explizite Leer-Inventar-Assertion korrekt bleibt. Der erste Commit enthielt hier `packCount: 2`; dies wurde vor der CI-Auswertung korrigiert.
+
+
+### Laufnotiz 31.12.2026 – GAME-09 (exakte CI-Nachprüfung)
+- Frischer main-HEAD zu Laufbeginn: `96a0a0e6edb7aff7eb2294fb40e568054e0c1e49`.
+- Exakte Push-Prüfung für `b324804a9da4176dfb06e77cef8706265c4334cd`: DEV · Build Pipeline Run #448 (`52881529969`) abgeschlossen mit FAILURE. Schicht 0 SUCCESS; Schicht 1 QA scheiterte bei `Verify Dart formatting`; Analyze und Tests wurden übersprungen. Combined Status enthält ausschließlich `pre-commit.ci - push: error` (laut Lane-Regel nicht maßgeblich).
+- Exakte Push-Prüfung für `732e7d8aac745d14fbbf661060b280ea6ecb7b33`: DEV · Build Pipeline Run #449 (`52881589168`) ebenfalls FAILURE. Schicht 0 SUCCESS; Schicht 1 QA scheiterte bei `Verify Dart formatting`; Analyze und Tests wurden übersprungen. Combined Status enthält ausschließlich `pre-commit.ci - push: error` (nicht maßgeblich).
+- Der aktuelle Test `test/core/vertical_slice_journey_test.dart` wurde gelesen. Der GitHub-Job meldet den Formatierungsschritt als Fehler; der konkrete Format-Diff bzw. Step-Output ist über den verfügbaren Connector nicht abrufbar. Ohne den konkreten Diff keine spekulative Quelltextänderung. Keine lokale Flutter-Ausführung.
+- GAME-09 bleibt `OPEN`; kein `READY_FOR_QM`. Die vorhandenen beiden GAME-09-Code-Commits bleiben dokumentiert; es wird kein weiterer Code-Commit ohne belastbaren Format-Diff erzeugt.
