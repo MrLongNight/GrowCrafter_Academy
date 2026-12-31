@@ -50,7 +50,7 @@ abstract final class CurriculumProgressResolver {
         if (stageId is! String || stageId.trim().isEmpty) continue;
         final rawPrerequisites = stage['prerequisite_stage_ids'];
         if (rawPrerequisites != null && rawPrerequisites is! List) continue;
-        final prerequisites = rawPrerequisites == null
+        final List<String> prerequisites = rawPrerequisites == null
             ? const <String>[]
             : rawPrerequisites.whereType<String>().toList(growable: false);
         if (rawPrerequisites is List &&
