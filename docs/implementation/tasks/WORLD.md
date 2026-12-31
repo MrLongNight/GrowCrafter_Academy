@@ -26,8 +26,9 @@
 - Seedshop als **separates Gebäude** (kein Hinterzimmer im Growshop) mit **3 Subszenen**: (1) Tresen, (2) Blick Mutterpflanzenraum von außen, (3) Mutterpflanzenraum innen; Übergänge, Hotspots & 16:9/20:9-Screenshots aufsetzen (`[ci:screenshots=s02_seedshop]`, `[ci:android=03_s02_seedshop]`).
 
 ## `WORLD-12` · `P1` · `IN_PROGRESS` — 360°-Pflanzen-Inspektor (Lupe) für Diagnose & Ernte-Check
-- Code-SHA: `8307bf84021bf554eac06273b81ed97e93f4faf7`
-- Commits: `de2c193a6e718782f065692d3a48826fe6b820b8`, `9d3eaf87b048bf2ad35bdbee34e9f734d42f354b`, `2ebcf22f9fcb849cf5532523bede38e65d137e02`, `4b9b05a35ddec0e35cc292c18c5b02cca57f4daf`
+- Code-SHA: `fabcad9ceefbcb4ffa44e91aa1deb4a16a5ce905`
+- DEV · Build Pipeline: Run-ID `52914343138` (Run #505, Formatfehler behoben; neue Prüfung ausstehend)
+- Commits: `de2c193a6e718782f065692d3a48826fe6b820b8`, `9d3eaf87b048bf2ad35bdbee34e9f734d42f354b`, `2ebcf22f9fcb849cf5532523bede38e65d137e02`, `4b9b05a35ddec0e35cc292c18c5b02cca57f4daf`, `fabcad9ceefbcb4ffa44e91aa1deb4a16a5ce905`
 - **Ziel-Dateien:** `lib/game/plant_3d_inspector_modal.dart`, `test/game/plant_3d_inspector_modal_test.dart`
 - Beim Antippen einer Pflanze im Growzelt öffnet sich eine Zoom-Ansicht der gewählten 3D-Pflanze mit `OrbitCameraController` (360° drehbar) und Raycast-Picking auf Blätter/Buds (mit Headless-Fallback für Tests). Widget-Test + `[ci:screenshots=s04_grow_room_open]`.
 
