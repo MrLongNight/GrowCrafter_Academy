@@ -166,3 +166,9 @@
 - DEV · Build Pipeline #498 (Run-ID `52909140656`) für SHA `deed1c595bff531b7082a3ca85b00609e30628cb` war `failure`: ausschließlich `Verify Dart formatting` schlug in `test/core/audio/scene_audio_router_test.dart` fehl; der Formatter zeigte zusätzlich die zuvor übersehene Übergabe von `SceneId` statt `scene.folderName` an den String-Parameter. Der Router-Vertrag bleibt unverändert.
 - Testdatei minimal korrigiert und formatiert; neuer Code-SHA `40f13f3a5526c71573a8f1e1849d172570d12548`. AUDIO-07 bleibt `IN_PROGRESS`, bis DEV · Build Pipeline für genau diesen SHA vollständig `success` meldet. `pre-commit.ci` wird ignoriert.
 - `docs/assets/AUDIO_NEEDS_MATRIX.md` und `lib/core/audio/scene_audio_router.dart` geprüft; Cue-Zuordnungen stimmen mit der Matrix überein. KI-Lerninhalte bleiben `needsReview`; kein `approved` gesetzt.
+
+
+## Laufnotiz 31.12.2026 06:46 CET — AUDIO-07 Formatter-Fix
+- DEV · Build Pipeline #499 (Run-ID `52909865252`) für den Code-SHA `40f13f3a5526c71573a8f1e1849d172570d12548` schlug ausschließlich bei `Verify Dart formatting` fehl. Der Job-Log zeigte genau eine betroffene Datei: `test/core/audio/scene_audio_router_test.dart`; ein mehrzeiliger `cueFor`-Aufruf wurde vom Formatter auf eine Zeile reduziert. Analyse, Tests und nachgelagerte Gates wurden dadurch übersprungen.
+- Ausschließlich die Formatter-Abweichung in der Testdatei korrigiert. Code-Commit auf `main`: `def818bd1f70d57464b4428ac491653fb6d5e1e7`. AUDIO-07 bleibt `IN_PROGRESS`, bis DEV · Build Pipeline für genau diesen SHA vollständig `success` meldet.
+- `docs/assets/AUDIO_NEEDS_MATRIX.md`, `docs/gameplay/INTERACTION_MATRIX.md` und den Router geprüft; die belegten P0-Zuordnungen bleiben unverändert. Keine Audiofreigabe und keine KI-Lerninhalte geändert; Lerninhalte bleiben `needsReview`, kein `approved` gesetzt.
