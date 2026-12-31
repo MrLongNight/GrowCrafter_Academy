@@ -11,9 +11,11 @@
 - DEV · Build Pipeline: Run-ID `52932722662` — FAILURE; der Analyzer bricht wegen zahlreicher bereits bestehender Fehler in `test/game/walker_and_world_stage_test.dart` (u. a. mehrdeutige Flutter-/material_ui-Imports) ab; CONTENT-12-Dateien sind nicht betroffen.
 - **BLOCKED:** Grünes DEV-Gate wird durch Flutter-Analysefehler außerhalb der CONTENT-12-Zieldateien verhindert; Behebung gehört in die zuständige Test-/UI-Lane.
 
-## `CONTENT-13` · `P1` · `OPEN` — Export-Schema-Validator (`eBook` / `Weedify` / `WeedTube`)
-- **Ziel-Dateien (neu anlegen):** `tool/content/validate_exported_formats.py`, `tool/content/test_validate_exported_formats.py`
-- Prüft die JSON-Ausgaben von `tool/content/export_course_formats.py` auf Pflichtfelder, deterministische Kapitel-/Szenen-Reihenfolge und stellt sicher, dass `reviewStatus` niemals automatisch auf `approved` gesetzt wird.
+## `CONTENT-13` · `P1` · `IN_PROGRESS` — Export-Schema-Validator (`eBook` / `Weedify` / `WeedTube`)
+- **Ziel-Dateien:** `tool/content/validate_exported_formats.py`, `tool/content/test_validate_exported_formats.py`
+- Prüft die JSON-Ausgaben von `tool/content/export_course_formats.py` auf Pflichtfelder, übereinstimmende Metadaten, deterministische Kapitel-/Szenen-Reihenfolge und verbietet `reviewStatus: approved`.
+- Code-SHA: `980f8059c73d499b23036d4902525ff1781d4c3f` (Validator: `b3750f61ba18d88f08d0110c95b70cf0a187e374`; Tests: `980f8059c73d499b23036d4902525ff1781d4c3f`).
+- DEV · Build Pipeline: Für den exakten Push-SHA wurde bei der Abfrage noch kein Run angelegt.
 
 ## `CONTENT-14` · `P1` · `OPEN` — Katalog- & Skill-Tree-Integritätscheck
 - **Ziel-Dateien (neu anlegen):** `tool/content/check_catalog_integrity.py`, `tool/content/test_check_catalog_integrity.py`
