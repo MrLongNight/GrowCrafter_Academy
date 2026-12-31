@@ -27,7 +27,7 @@
 ## `AUDIO-06` · `P1` · `IN_PROGRESS` — Audio-Manifest-Builder & OGG-Budget-Validator
 - **Ziel-Dateien (neu anlegen):** `tool/audio/build_audio_manifest.py`, `tool/audio/test_build_audio_manifest.py`
 - Prüft `docs/assets/AUDIO_NEEDS_MATRIX.md` gegen `game_assets/runtime/audio/` (Cue-IDs, OGG-Format, Dateigrößen-Budget) und generiert ein deterministisches Manifest (`pending_approval` für nicht freigegebene Cues; setzt niemals Freigaben).
-- **Aktueller Code-SHA:** `fb8b4ee218868eaf8a28be5039b197fe25d80430` (CI-Fix für den fehlenden `coverage: declaration-only`-Marker in `lib/core/config/feature_flags.dart`; DEV-Lauf #486 / `52899888131` war für den vorherigen SHA fehlgeschlagen).
+- **Aktueller Code-SHA:** `8dd944581d6ff5405acc28a35cd55be0ab707719` (letzter AUDIO-06-Code-Commit; DEV · Build Pipeline #486 / Run-ID `52899888131` ist fehlgeschlagen: Core-Coverage-Gate; Task bleibt `IN_PROGRESS`).
 
 ## `CONTENT-10` · `P1` · `READY_FOR_QM` — Content-Loader-Tests & Markdown-Parser-Hardening
 - **Ziel-Dateien:** `lib/data/content/course_content_loader.dart`, `test/data/content/course_content_loader_test.dart`
