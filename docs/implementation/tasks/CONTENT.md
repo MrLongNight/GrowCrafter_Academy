@@ -16,8 +16,8 @@
 - **Status:** `READY_FOR_QM` — Code-/Inhalts-Commit `0e7f164507e347383d7e64ccfeb5ddd59dda514f`; DEV · Build Pipeline Run-ID `53046711986` (Run #642, SUCCESS auf nachfolgendem main-Stand `a9f815b2859fa070697f4a364e3e7616561329c1`, der den Inhalts-Commit enthält).
 - Dossierbasierter Entwurf nach `part_template.md` (`reviewStatus: needsReview`) inkl. Lernziele & Fragenpool-Entwurf; kein `approved`.
 
-## `CONTENT-22` · `P1` · `IN_PROGRESS` — T1_E03 Basis-Textdatei (DE, `needsReview`)
-- **Status:** `IN_PROGRESS` — Code-/Inhalts-Commit `4639d4b6ac45b5b33757538be783b9ce3b2c0e59` (DEV-Run für diesen Markdown-Commit noch nicht erfasst).
+## `CONTENT-22` · `P1` · `READY_FOR_QM` — T1_E03 Basis-Textdatei (DE, `needsReview`)
+- **Status:** `READY_FOR_QM` — Code-/Inhalts-Commit `4639d4b6ac45b5b33757538be783b9ce3b2c0e59`; DEV · Build Pipeline Run-ID `53046711986` (Run #642, SUCCESS auf `a9f815b2859fa070697f4a364e3e7616561329c1`, der den Inhalts-Commit enthält).
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/01_Recherche_Track1_Erde_Indoor.md`, `docs/content_review/part_template.md`
 - **Ziel-Dateien:** `docs/content_review/t1/T1_E03.md`
 - Dossierbasierter Entwurf nach `part_template.md` (`reviewStatus: needsReview`) inkl. Lernziele & Fragenpool-Entwurf; kein `approved`.
