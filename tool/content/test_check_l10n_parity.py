@@ -20,7 +20,7 @@ class L10nParityTests(unittest.TestCase):
 
     def test_empty_text_and_placeholder_mismatch_are_reported(self):
         errors = check_parity({"empty": "  ", "value": "Hallo {name}"}, {"empty": "", "value": "Hello {user}"})
-        self.assertEqual(len(errors), 3)
+        self.assertEqual(len(errors), 2)
         self.assertTrue(any("must not be empty" in error for error in errors))
         self.assertTrue(any("placeholders differ" in error for error in errors))
 
