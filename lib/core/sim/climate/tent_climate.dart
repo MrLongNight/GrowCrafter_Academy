@@ -122,16 +122,21 @@ final class TentClimate {
       lampOn: lampOn,
       plantTranspirationLoad: plantTranspirationLoad,
     );
-    final temperature = previous == null ? target.temperatureCelsius : previous.temperatureCelsius + (target.temperatureCelsius - previous.temperatureCelsius) * climateSmoothingFactor;
+    final temperature = previous == null
+        ? target.temperatureCelsius
+        : previous.temperatureCelsius +
+              (target.temperatureCelsius - previous.temperatureCelsius) *
+                  climateSmoothingFactor;
     return TentClimate(
       temperatureCelsius: temperature,
       dayTempCelsius: lampOn ? temperature : previous?.dayTempCelsius,
       nightTempCelsius: lampOn ? previous?.nightTempCelsius : temperature,
       relativeHumidityPercent:
-          (previous?.relativeHumidityPercent ?? target.relativeHumidityPercent) +
-          (target.relativeHumidityPercent -
-                  (previous?.relativeHumidityPercent ??
-                      target.relativeHumidityPercent)) *
+          (previous?.relativeHumidityPercent ??
+                  target.relativeHumidityPercent) +
+              (target.relativeHumidityPercent -
+                      (previous?.relativeHumidityPercent ??
+                          target.relativeHumidityPercent)) *
               climateSmoothingFactor,
       airExchangeEffectiveness: target.airExchangeEffectiveness,
     );
