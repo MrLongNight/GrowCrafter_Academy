@@ -94,10 +94,10 @@ on:
 permissions:
   contents: read
 
-# Serialize all main-branch build pipelines without cancelling older runs.
+# Keep only the newest queued main-branch pipeline.
 concurrency:
   group: dev-build-pipeline-${{ github.ref }}
-  queue: max
+  cancel-in-progress: true
 
 jobs:
   scope:
@@ -126,6 +126,19 @@ jobs:
 
       - name: Run scope parser unit tests
         run: python3 -m unittest discover -s tool/ci -p 'test_*.py' -v
+
+      - name: Build Gemini context ZIP (no Drive upload)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tool/ci/sync_gemini_drive.py
+
+      - name: Upload Gemini context ZIP
+        uses: actions/upload-artifact@v7
+        with:
+          name: growcrafter-gemini-context-zip
+          path: build/gemini-context/GrowCrafter_Academy_Gemini_Context.zip
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Evaluate changed paths and Commit-Tags
         id: detect
@@ -219,7 +232,7 @@ jobs:
 
   android-build:
     name: Schicht 3 · Build Android APK
-    needs: [scope, qa, asset-tests, world-scene-tests, app-journeys, golden-diff]
+    needs: [scope, qa, asset-tests, world-scene-tests, app-journeys]
     if: >-
       ${{
         !cancelled() &&
@@ -227,8 +240,7 @@ jobs:
         contains(fromJSON('["success","skipped"]'), needs.qa.result) &&
         contains(fromJSON('["success","skipped"]'), needs.asset-tests.result) &&
         contains(fromJSON('["success","skipped"]'), needs.world-scene-tests.result) &&
-        contains(fromJSON('["success","skipped"]'), needs.app-journeys.result) &&
-        contains(fromJSON('["success","skipped"]'), needs.golden-diff.result)
+        contains(fromJSON('["success","skipped"]'), needs.app-journeys.result)
       }}
     uses: ./.github/workflows/dev-build-android-apk.yml
 

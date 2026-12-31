@@ -25,6 +25,47 @@ class ParseScopeTest(unittest.TestCase):
         self.assertFalse(decision.special_screenshots)
         self.assertFalse(decision.special_android)
 
+    def test_android_build_runs_for_app_runtime_paths(self) -> None:
+        for path in (
+            "lib/core/sim/plant_state.dart",
+            "android/app/build.gradle.kts",
+            "assets/fonts/app.ttf",
+            "game_assets/runtime/data/items.json",
+            "pubspec.yaml",
+            "pubspec.lock",
+        ):
+            with self.subTest(path=path):
+                decision = evaluate_scope(
+                    event_name="push",
+                    changed_files=[path],
+                    commit_message="[DEV-13] scope regression",
+                )
+                self.assertTrue(decision.run_android_build)
+
+    def test_android_build_skips_tool_and_test_only_changes(self) -> None:
+        for path in (
+            "tool/ci/parse_scope.py",
+            "test/core/sim/plant_state_test.dart",
+            "test/ui/settings/settings_screen_test.dart",
+            ".github/workflows/dev-quality-checks.yml",
+        ):
+            with self.subTest(path=path):
+                decision = evaluate_scope(
+                    event_name="push",
+                    changed_files=[path],
+                    commit_message="[DEV-13] scope regression",
+                )
+                self.assertFalse(decision.run_android_build)
+
+    def test_manual_dispatch_enables_android_build_when_default_pipeline_enabled(self) -> None:
+        decision = evaluate_scope(
+            event_name="workflow_dispatch",
+            changed_files=[],
+            commit_message="",
+            run_default_pipeline=True,
+        )
+        self.assertTrue(decision.run_android_build)
+
     def test_ui_scene_commit_enables_world_journey_and_golden_diff(self) -> None:
         decision = evaluate_scope(
             event_name="push",

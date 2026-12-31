@@ -249,7 +249,17 @@ def evaluate_scope(
                 ".github/workflows/dev-capture-screenshots.yml",
             ),
         )
-        run_android_build = True
+        run_android_build = _matches_any(
+            changed_files,
+            (
+                "lib/",
+                "android/",
+                "assets/",
+                "game_assets/runtime/",
+                "pubspec.yaml",
+                "pubspec.lock",
+            ),
+        )
 
     # 2. Special-Schiene: Screenshots / Golden-Update
     special_screenshots = False
