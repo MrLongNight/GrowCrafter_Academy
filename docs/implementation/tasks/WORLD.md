@@ -4,6 +4,8 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`) — maßgeblich ist nur `DEV · Build Pipeline`.
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
+- **BLOCKED (CHAR-Lane):** `docs/implementation/tasks/CHAR.md` fehlt auf `main`; deshalb sind CHAR-Tasks einschließlich `CHAR-15F` bis zur Wiederherstellung dieser verbindlichen Task-Referenz nicht sicher ausführbar.
+
 ## `WORLD-12` · `P1` · `IN_PROGRESS` — 360°-Pflanzen-Inspektor (Lupe): Raycast-Key & Einstiegspunkt
 - **Ziel-Dateien:** `lib/game/plant_3d_inspector_modal.dart`, `test/game/plant_3d_inspector_modal_test.dart`
 - Code-SHA: `f63b6c0f3f08c912d7961a4504d87ef1b6131c99` (`_viewerKey` an `SceneView` gebunden; wartet auf Ergebnis von `DEV · Build Pipeline` `52945312782`).
@@ -35,8 +37,9 @@
 - **Ziel-Dateien:** `assets/shaders/plant_comic.fmat`, `tool/assets/*shader*`
 - Optionales Upgrade auf `plant_comic.fmat` mit `plant_symptom_mask.webp` + Vertex-Color `Col` (Blattspitzen-Verbrennung, Mehltau-Rauschen, Herbst-Fade) und `.fsceneb`-Build-Hook.
 
-## `WORLD-16` · `P2` · `OPEN` — Hotspot-A11y-Prüfung auf echten Szenen-Widgets
-- **Ziel-Dateien (neu anlegen):** `test/ui/game/real_scenes_hotspots_test.dart`
+## `WORLD-16` · `P2` · `IN_PROGRESS` — Hotspot-A11y-Prüfung auf echten Szenen-Widgets
+- **Ziel-Dateien:** `test/ui/game/real_scenes_hotspots_test.dart`
+- Code-SHA: `24e196d3043f833120c2801e892bed942e2193d1` — DEV · Build Pipeline #588 / Run-ID `52959603038` (`queued`).
 - Ergänzt `WORLD-10`: prüft reale Hotspots von `CityMapScreen`, `SeedshopScreen` und `TentInteriorStage` auf Mindest-Hitfläche ≥ 48 dp in 16:9 und 20:9 sowie vorhandene Semantics-Labels.
 
 ## `CHAR-15F` · `P0` · `OPEN` — GitHub-Blender-Action: Cleanup + Gesichts-Frontalprojektion (0 s GPU)
