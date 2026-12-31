@@ -1,5 +1,3 @@
-import 'package:growcrafter_academy/game/scene_manager.dart';
-
 /// Gameplay events that may request a sound cue.
 enum SceneAudioAction { plant, water, harvest, purchase, examPass, alert }
 
@@ -8,22 +6,22 @@ enum SceneAudioAction { plant, water, harvest, purchase, examPass, alert }
 /// A null result means that the matrix has no P0 cue for this exact
 /// scene/action pair; callers must not substitute an unrelated sound.
 abstract final class SceneAudioRouter {
-  static const Map<SceneId, Map<SceneAudioAction, String>> _routes = {
-    SceneId.s01Growshop: {
+  static const Map<String, Map<SceneAudioAction, String>> _routes = {
+    'S01_growshop': {
       SceneAudioAction.purchase: 's01.shop.transaction',
       SceneAudioAction.alert: 'global.ui.error',
     },
-    SceneId.s02Seedshop: {SceneAudioAction.purchase: 's02.purchase'},
-    SceneId.s04SchlafzimmerGrowzelt: {
+    'S02_seedshop': {SceneAudioAction.purchase: 's02.purchase'},
+    'S04_schlafzimmer_growzelt': {
       SceneAudioAction.plant: 's04.seed.plant',
       SceneAudioAction.water: 's04.water',
     },
   };
 
   /// Returns the matrix cue for [scene] and [action], or null if unmapped.
-  static String? cueFor(SceneId scene, SceneAudioAction action) =>
-      _routes[scene]?[action];
+  static String? cueFor(String sceneFolderName, SceneAudioAction action) =>
+      _routes[sceneFolderName]?[action];
 
   /// Returns every scene/action route, keyed by its stable scene and action.
-  static Map<SceneId, Map<SceneAudioAction, String>> get routes => _routes;
+  static Map<String, Map<SceneAudioAction, String>> get routes => _routes;
 }
