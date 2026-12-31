@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1540" viewBox="0 0 1200 1540" role="img" aria-labelledby="title desc">
+  <title id="title">T8 – Strukturübersicht Samen und Genetik</title>
+  <desc id="desc">Drei aufeinander aufbauende Stufen des Tracks T8 mit Einheiten-IDs, Voraussetzungen und XP-Prüfungswerten. Klon-Inhalte sind in Version 1.0 nicht Teil des Lernpfads.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f4f7fb}.panel{fill:#fff;stroke:#d7e0eb;stroke-width:2}.ink{fill:#172b4d;font-family:Arial,sans-serif}.muted{fill:#53657d;font-family:Arial,sans-serif}.head{font-size:40px;font-weight:700}.sub{font-size:21px}.stage{font-size:27px;font-weight:700}.id{font-size:19px;font-weight:700;fill:#176b87}.unit{font-size:18px}.meta{font-size:18px;font-weight:700}.line{stroke:#9bb2c7;stroke-width:4;stroke-linecap:round}.note{fill:#fff7e6;stroke:#d6a64b;stroke-width:2}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="1540" rx="28"/>
+  <text class="ink head" x="64" y="82">T8 · Samen &amp; Genetik</text>
+  <text class="muted sub" x="66" y="122">Track T8 · Genetik, Samen und Stecklinge · S02_seedshop</text>
+  <g transform="translate(64 160)">
+    <rect class="panel" width="1072" height="330" rx="20"/>
+    <text class="ink stage" x="28" y="48">T8_S1 · Einsteiger</text>
+    <text class="muted meta" x="28" y="82">Voraussetzung: keine · Prüfung: 10 Fragen · 80 % · +200 XP</text>
+    <text class="id" x="28" y="132">T8_E01</text><text class="ink unit" x="150" y="132">Rechtsstand Saatgut und Stecklinge in Deutschland</text>
+    <text class="id" x="28" y="180">T8_E02</text><text class="ink unit" x="150" y="180">Geschlechtsausprägung: Weiblich, männlich, regulär und feminisiert</text>
+    <text class="id" x="28" y="228">T8_E03</text><text class="ink unit" x="150" y="228">Photoperiodische vs. Autoflowering-Genetik</text>
+    <text class="id" x="28" y="276">T8_E04</text><text class="ink unit" x="150" y="276">Saatgut-Lagerung, Keimphysiologie und frühe Sämlings-Sicherheit</text>
+  </g>
+  <path class="line" d="M600 500 V535 M585 520 L600 538 L615 520"/>
+  <g transform="translate(64 550)">
+    <rect class="panel" width="1072" height="400" rx="20"/>
+    <text class="ink stage" x="28" y="48">T8_S2 · Standard</text>
+    <text class="muted meta" x="28" y="82">Voraussetzung: T8_S1 · Prüfung: 12 Fragen · 80 % · +400 XP</text>
+    <text class="id" x="28" y="132">T8_S01</text><text class="ink unit" x="150" y="132">Chemotypen (I–V) statt Indica/Sativa-Mythen</text>
+    <text class="id" x="28" y="180">T8_S02</text><text class="ink unit" x="150" y="180">Genetik der Blüteinduktion: Kritische Tageslänge und Autoflower1</text>
+    <text class="id" x="28" y="228">T8_S03</text><text class="ink unit" x="150" y="228">Stecklings-Physiologie und vegetative Bewurzelung</text>
+    <text class="id" x="28" y="276">T8_S04</text><text class="ink unit" x="150" y="276">Phänotyp-Streuung, Heterosis (F1) und GxE</text>
+    <text class="id" x="28" y="324">T8_S05</text><text class="ink unit" x="150" y="324">Intersexualität (Zwitter): Genetik, Stress und Ertragsfolgen</text>
+    <text class="id" x="28" y="372">T8_S06</text><text class="ink unit" x="150" y="372">Agronomische Trait-Selektion: Blütezeit, Stretch und Schimmelresistenz</text>
+  </g>
+  <path class="line" d="M600 960 V995 M585 980 L600 998 L615 980"/>
+  <g transform="translate(64 1010)">
+    <rect class="panel" width="1072" height="390" rx="20"/>
+    <text class="ink stage" x="28" y="48">T8_S3 · Experte</text>
+    <text class="muted meta" x="28" y="82">Voraussetzung: T8_S2 · Prüfung: 12 Fragen · 80 % · +650 XP</text>
+    <text class="id" x="28" y="132">T8_X01</text><text class="ink unit" x="150" y="132">Populationsgenetik, Inzuchtlinien (IBL) und Backcross</text>
+    <text class="id" x="28" y="180">T8_X02</text><text class="ink unit" x="150" y="180">Polyploidie: Diploide (2n), Triploide (3n) und Tetraploide (4n)</text>
+    <text class="id" x="28" y="228">T8_X03</text><text class="ink unit" x="150" y="228">Chemische Geschlechtsumkehr (STS) und Feminisierungs-Physiologie</text>
+    <text class="id" x="28" y="276">T8_X04</text><text class="ink unit" x="150" y="276">Somatische Mutationen, Mosaizismus und Clonal Decay</text>
+    <text class="id" x="28" y="324">T8_X05–X07</text><text class="ink unit" x="205" y="324">Marker-Diagnostik · Krankheitsresistenzen · Biochemische Genetik</text>
+  </g>
+  <rect class="note" x="64" y="1420" width="1072" height="76" rx="14"/>
+  <text class="ink unit" x="88" y="1450">Version 1.0: Klon-/Stecklingspfade sind von der Freischaltung ausgenommen.</text>
+  <text class="muted unit" x="88" y="1478">Rechtsrahmen separat anhand KCanG prüfen; keine zusätzlichen Kursinhalte abgeleitet.</text>
+  <text class="muted unit" x="64" y="1525">Quelle: skill_tree.json · Track T8; cang_rules.dart</text>
+</svg>
