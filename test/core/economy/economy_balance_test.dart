@@ -8,8 +8,7 @@ Map<String, Object?> _readCatalog(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, Object?>;
 
 List<Map<String, Object?>> _products(Map<String, Object?> catalog) =>
-    (catalog['products']! as List<Object?>)
-        .cast<Map<String, Object?>>();
+    (catalog['products']! as List<Object?>).cast<Map<String, Object?>>();
 
 void main() {
   final growshop = _readCatalog(
@@ -38,9 +37,7 @@ void main() {
 
     final growProducts = _products(growshop);
     final starterCosts = starterProductIds.map((id) {
-      final product = growProducts.singleWhere(
-        (entry) => entry['id'] == id,
-      );
+      final product = growProducts.singleWhere((entry) => entry['id'] == id);
       expect(product['tier'], 1, reason: '$id must be a tier-1 item');
       expect(
         product['tier_slot'],
@@ -52,14 +49,13 @@ void main() {
 
     final firstSeedCost = _products(seedshop)
         .where(
-          (product) =>
-              product['tier'] == 1 && product['unit_type'] == 'seeds',
+          (product) => product['tier'] == 1 && product['unit_type'] == 'seeds',
         )
         .map((product) => product['price_coins']! as int)
         .reduce((left, right) => left < right ? left : right);
 
-    final total = starterCosts.fold<int>(0, (sum, price) => sum + price) +
-        firstSeedCost;
+    final total =
+        starterCosts.fold<int>(0, (sum, price) => sum + price) + firstSeedCost;
 
     expect(total, lessThanOrEqualTo(500));
   });
@@ -67,8 +63,7 @@ void main() {
   test('a tier-1 seed pack for the second grow costs at most two shifts', () {
     final secondGrowSeedCost = _products(seedshop)
         .where(
-          (product) =>
-              product['tier'] == 1 && product['unit_type'] == 'seeds',
+          (product) => product['tier'] == 1 && product['unit_type'] == 'seeds',
         )
         .map((product) => product['price_coins']! as int)
         .reduce((left, right) => left < right ? left : right);

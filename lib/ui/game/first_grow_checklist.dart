@@ -34,7 +34,10 @@ class FirstGrowChecklist extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(title, style: Theme.of(context).textTheme.titleSmall),
+                child: Text(
+                  title,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
               ),
               IconButton(
                 key: const Key('first-grow-hide'),

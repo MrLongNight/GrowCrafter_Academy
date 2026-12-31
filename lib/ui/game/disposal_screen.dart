@@ -23,26 +23,38 @@ class _DisposalScreenState extends ConsumerState<DisposalScreen> {
     for (final raw in entries) {
       if (raw is! Map ||
           (raw['stage'] != HarvestProcessStage.stored.name &&
-           raw['stage'] != HarvestProcessStage.completed.name)) continue;
+              raw['stage'] != HarvestProcessStage.completed.name))
+        continue;
       final id = raw['id'];
       final strain = raw['strainId'];
       final weight = raw['storedWeightGrams'] ?? raw['dryWeightGrams'];
       if (id is String && strain is String && weight is num && weight > 0) {
-        result.add(StoredHarvest(id: id, strainId: strain, dryWeightGrams: weight.toDouble()));
+        result.add(
+          StoredHarvest(
+            id: id,
+            strainId: strain,
+            dryWeightGrams: weight.toDouble(),
+          ),
+        );
       }
     }
     return result;
   }
 
   Map<String, double> _defaults(List<StoredHarvest> items) {
-    final total = items.fold<double>(0, (sum, item) => sum + item.dryWeightGrams);
+    final total = items.fold<double>(
+      0,
+      (sum, item) => sum + item.dryWeightGrams,
+    );
     var capacity = maximumResidencePossessionGrams;
     final values = <String, double>{};
     for (var i = 0; i < items.length; i++) {
       final item = items[i];
       final keep = i == items.length - 1
           ? capacity.clamp(0, item.dryWeightGrams).toDouble()
-          : (item.dryWeightGrams / total * maximumResidencePossessionGrams).clamp(0, capacity).toDouble();
+          : (item.dryWeightGrams / total * maximumResidencePossessionGrams)
+                .clamp(0, capacity)
+                .toDouble();
       values[item.id] = keep;
       capacity -= keep;
     }
@@ -57,26 +69,46 @@ class _DisposalScreenState extends ConsumerState<DisposalScreen> {
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, update) => AlertDialog(
           title: Text(l10n.harvest_screen_disposal_title),
-          content: SingleChildScrollView(child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.harvest_screen_disposal_body(maximumResidencePossessionGrams.toStringAsFixed(0))),
-              for (var i = 0; i < items.length; i++) ...[
-                const SizedBox(height: 12),
-                Text(l10n.harvest_screen_disposal_harvest_amount((i + 1).toString(), values[items[i].id]!.toStringAsFixed(1))),
-                Slider(
-                  value: values[items[i].id]!, min: 0, max: items[i].dryWeightGrams,
-                  onChanged: (value) => update(() => values[items[i].id] = value),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.harvest_screen_disposal_body(
+                    maximumResidencePossessionGrams.toStringAsFixed(0),
+                  ),
                 ),
+                for (var i = 0; i < items.length; i++) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    l10n.harvest_screen_disposal_harvest_amount(
+                      (i + 1).toString(),
+                      values[items[i].id]!.toStringAsFixed(1),
+                    ),
+                  ),
+                  Slider(
+                    value: values[items[i].id]!,
+                    min: 0,
+                    max: items[i].dryWeightGrams,
+                    onChanged: (value) =>
+                        update(() => values[items[i].id] = value),
+                  ),
+                ],
               ],
-            ],
-          )),
+            ),
+          ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(l10n.menu_cancel)),
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(l10n.menu_cancel),
+            ),
             FilledButton(
               key: const Key('disposal-confirm'),
-              onPressed: () { Navigator.pop(dialogContext); _apply(items, values); },
+              onPressed: () {
+                Navigator.pop(dialogContext);
+                _apply(items, values);
+              },
               child: Text(l10n.harvest_screen_disposal_confirm),
             ),
           ],
@@ -90,21 +122,32 @@ class _DisposalScreenState extends ConsumerState<DisposalScreen> {
     final state = session.currentState;
     if (state == null) return;
     try {
-      final result = disposeSurplus(harvests: items, gramsToKeepByHarvestId: values);
+      final result = disposeSurplus(
+        harvests: items,
+        gramsToKeepByHarvestId: values,
+      );
       final kept = {for (final item in result.remainingHarvests) item.id: item};
       final updated = <Object?>[];
       for (final raw in state.harvests) {
         if (raw is! Map ||
             (raw['stage'] != HarvestProcessStage.stored.name &&
-             raw['stage'] != HarvestProcessStage.completed.name)) {
-          updated.add(raw); continue;
+                raw['stage'] != HarvestProcessStage.completed.name)) {
+          updated.add(raw);
+          continue;
         }
         final entry = Map<String, Object?>.from(raw);
         final id = entry['id'];
-        if (id is! String || !values.containsKey(id)) { updated.add(entry); continue; }
+        if (id is! String || !values.containsKey(id)) {
+          updated.add(entry);
+          continue;
+        }
         final original = items.firstWhere((item) => item.id == id);
         final remaining = kept[id]?.dryWeightGrams ?? 0.0;
-        updated.add({...entry, 'storedWeightGrams': remaining, 'surplusDisposed': remaining < original.dryWeightGrams});
+        updated.add({
+          ...entry,
+          'storedWeightGrams': remaining,
+          'surplusDisposed': remaining < original.dryWeightGrams,
+        });
       }
       session
         ..currentState = state.copyWith(harvests: updated)
@@ -112,14 +155,26 @@ class _DisposalScreenState extends ConsumerState<DisposalScreen> {
         ..scheduleSave();
       widget.onPlayAudio?.call(AudioCue.uiConfirm);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(
-        AppLocalizations.of(context)!.harvest_screen_disposal_result(result.disposedGrams.toStringAsFixed(1), result.remainingGrams.toStringAsFixed(1)),
-      )));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.harvest_screen_disposal_result(
+              result.disposedGrams.toStringAsFixed(1),
+              result.remainingGrams.toStringAsFixed(1),
+            ),
+          ),
+        ),
+      );
     } on Object {
       widget.onPlayAudio?.call(AudioCue.uiError);
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(
-        AppLocalizations.of(context)!.harvest_screen_disposal_invalid,
-      )));
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.harvest_screen_disposal_invalid,
+            ),
+          ),
+        );
     }
   }
 
@@ -128,26 +183,65 @@ class _DisposalScreenState extends ConsumerState<DisposalScreen> {
     final l10n = AppLocalizations.of(context)!;
     final game = ref.watch(gameSessionProvider);
     final items = _stored(game?.harvests ?? const []);
-    final total = items.fold<double>(0, (sum, item) => sum + item.dryWeightGrams);
+    final total = items.fold<double>(
+      0,
+      (sum, item) => sum + item.dryWeightGrams,
+    );
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(key: const Key('disposal-back'), tooltip: MaterialLocalizations.of(context).backButtonTooltip, onPressed: widget.onBack, icon: const Icon(Icons.arrow_back)),
+        leading: IconButton(
+          key: const Key('disposal-back'),
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          onPressed: widget.onBack,
+          icon: const Icon(Icons.arrow_back),
+        ),
         title: Text(l10n.harvest_screen_disposal_title),
       ),
-      body: ComicPanel(child: game == null
-        ? const Center(child: CircularProgressIndicator())
-        : ListView(padding: const EdgeInsets.all(16), children: [
-            Card(key: const Key('disposal-runtime-fallback'), child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(l10n.harvest_screen_disposal_body(maximumResidencePossessionGrams.toStringAsFixed(0))),
-            )),
-            Card(child: ListTile(title: Text(l10n.harvest_screen_storage_total(total.toStringAsFixed(1))), subtitle: Text(items.length.toString()))),
-            if (items.isEmpty) Card(child: Padding(padding: const EdgeInsets.all(16), child: Text(l10n.harvest_screen_empty))),
-            if (total > maximumResidencePossessionGrams) FilledButton(
-              key: const Key('disposal-open'), onPressed: () => _confirm(items), child: Text(l10n.harvest_screen_dispose_surplus),
-            ),
-            if (total <= maximumResidencePossessionGrams && items.isNotEmpty) Text(l10n.harvest_screen_storage_legal),
-          ]),
+      body: ComicPanel(
+        child: game == null
+            ? const Center(child: CircularProgressIndicator())
+            : ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Card(
+                    key: const Key('disposal-runtime-fallback'),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Text(
+                        l10n.harvest_screen_disposal_body(
+                          maximumResidencePossessionGrams.toStringAsFixed(0),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Card(
+                    child: ListTile(
+                      title: Text(
+                        l10n.harvest_screen_storage_total(
+                          total.toStringAsFixed(1),
+                        ),
+                      ),
+                      subtitle: Text(items.length.toString()),
+                    ),
+                  ),
+                  if (items.isEmpty)
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Text(l10n.harvest_screen_empty),
+                      ),
+                    ),
+                  if (total > maximumResidencePossessionGrams)
+                    FilledButton(
+                      key: const Key('disposal-open'),
+                      onPressed: () => _confirm(items),
+                      child: Text(l10n.harvest_screen_dispose_surplus),
+                    ),
+                  if (total <= maximumResidencePossessionGrams &&
+                      items.isNotEmpty)
+                    Text(l10n.harvest_screen_storage_legal),
+                ],
+              ),
       ),
     );
   }

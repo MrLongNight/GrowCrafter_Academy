@@ -11,21 +11,30 @@ void main() {
             'stage_id': 'T1_S1',
             'prerequisite_stage_ids': <String>[],
             'units': [
-              {'unit_id': 'T1_E01', 'unlocks_categories': ['soil', 'pots']},
+              {
+                'unit_id': 'T1_E01',
+                'unlocks_categories': ['soil', 'pots'],
+              },
             ],
           },
           {
             'stage_id': 'T1_S2',
             'prerequisite_stage_ids': ['T1_S1'],
             'units': [
-              {'unit_id': 'T1_E02', 'unlocks_categories': ['lighting']},
+              {
+                'unit_id': 'T1_E02',
+                'unlocks_categories': ['lighting'],
+              },
             ],
           },
           {
             'stage_id': 'T1_S3',
             'prerequisite_stage_ids': ['T1_S2'],
             'units': [
-              {'unit_id': 'T1_E03', 'unlocks_categories': ['meters']},
+              {
+                'unit_id': 'T1_E03',
+                'unlocks_categories': ['meters'],
+              },
             ],
           },
         ],
@@ -37,7 +46,10 @@ void main() {
             'stage_id': 'T2_S1',
             'prerequisite_stage_ids': <String>[],
             'units': [
-              {'unit_id': 'T2_E01', 'unlocks_categories': ['outdoor']},
+              {
+                'unit_id': 'T2_E01',
+                'unlocks_categories': ['outdoor'],
+              },
             ],
           },
         ],

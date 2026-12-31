@@ -72,9 +72,9 @@ abstract final class CurriculumProgressResolver {
           final rawCategories = unit['unlocks_categories'];
           if (rawCategories is List) {
             categories.addAll(
-              rawCategories
-                  .whereType<String>()
-                  .where((value) => value.isNotEmpty),
+              rawCategories.whereType<String>().where(
+                (value) => value.isNotEmpty,
+              ),
             );
           }
         }
