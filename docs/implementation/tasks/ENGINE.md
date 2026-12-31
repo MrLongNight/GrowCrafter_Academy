@@ -10,13 +10,16 @@
 - Fehlendes Ereignis für `FirstGrowStepId.openGrowTent` ergänzen (inkl. l10n-Mapper-Abdeckung, falls neuer Event-Typ) und `applyFirstGrowEvent` in `GameSession` anbinden, sodass abgeschlossene Checklisten-Schritte automatisch persistiert werden.
 - Unit-/Session-Test weist nach, dass Ereignisse alle Schritte idempotent setzen, ohne manuell abgehakte Flags zu löschen.
 
-## `GAME-04` · `P1` · `IN_PROGRESS` — Smart-Grow-Alarme
+## `GAME-04` · `P1` · `READY_FOR_QM` — Smart-Grow-Alarme
 - **Code-SHA:** `880f97dabf9ee0f76e669dfef558c069c56416be`
+- **DEV · Build Pipeline:** SUCCESS · Run-ID `53029447665` (#627)
 - **Ziel-Dateien:** `lib/core/automation/smart_monitor_evaluator.dart`, `test/ui/game/grow_link_alerts_test.dart`
 - Pfad korrigiert (`lib/core/automation/`, nicht `lib/core/sim/`): Remote-Alarme aus `remoteTelemetry`, Zeitschaltuhr-Feedback & `GrowLinkPhoneSheet`-Feed per Unit-/Widget-Test + `[ci:screenshots=s04_grow_room]` absichern.
 
-## `DEV-12` · `P1` · `OPEN` — Compliance- & Store-Metadaten-Check
-- **Ziel-Dateien (neu anlegen):** `tool/ci/check_store_compliance.py`, `tool/ci/test_check_store_compliance.py`
+## `DEV-12` · `P1` · `READY_FOR_QM` — Compliance- & Store-Metadaten-Check
+- **Code-SHA:** `2c04cc1ffd8bd588e2ff5bf71e2a18c3d30b22af`
+- **DEV · Build Pipeline:** SUCCESS · Run-ID `53029447665` (#627)
+- **Ziel-Dateien:** `tool/ci/check_store_compliance.py`, `tool/ci/test_check_store_compliance.py`
 - Read-only Python-Check + Unit-Tests gegen `docs/legal/COMPLIANCE.md`: prüft `AndroidManifest.xml` (keine verbotenen Tracking-/Location-Permissions), zentrale KCanG-Grenzwerte in `lib/core/legal/cang_rules.dart` und verbotene Händler-/Verkaufsbegriffe in `lib/l10n/*.arb`.
 
 ## `DEV-14` · `P1` · `OPEN` — Offline-Catch-Up-Randfälle & Determinismus
