@@ -110,5 +110,4 @@ void main() {
             as Map<String, Object?>;
     expect(checklist['completed'], [false, true, false, false, false]);
   });
-
 }
