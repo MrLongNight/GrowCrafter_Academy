@@ -20,8 +20,9 @@
 - **Ziel-Dateien:** `lib/ui/game/city_map_screen.dart`, `lib/app/my_app.dart`, `test/ui/game/city_map_screen_test.dart`, `test/widget_test.dart`, `test/app/my_app_navigation_test.dart`
 - Entblockt (exakter Patch-Pfad: [`docs/implementation/qm-draft-world13-15.patch`](../qm-draft-world13-15.patch)). `actionPill` (7-Icon-Menü) und gesperrte Szenen-Pins ausblenden; kalibrierte `city_master.webp`-Pins: `S08` `(0.24, 0.25)`, `S10` `(0.55, 0.29)`, `S09` `(0.78, 0.20)`, `S03` `(0.31, 0.67)`, `S01` `(0.57, 0.57)`, `S02` `(0.72, 0.68)`. Offenen `my_app_navigation_test` sauber lösen, nicht abschwächen. `[ci:screenshots=city_map]`
 
-## `WORLD-01` · `P0` · `OPEN` — S02 Seedshop (separates Gebäude, 3 Subszenen)
+## `WORLD-01` · `P0` · `IN_PROGRESS` — S02 Seedshop (separates Gebäude, 3 Subszenen)
 - **Ziel-Dateien:** `lib/ui/shop/seedshop_screen.dart`, `lib/game/seedshop_scene_stage.dart`, `test/ui/shop/seedshop_screen_test.dart`
+- Code-SHA: `0e8db6bdd95eb81088e8bb5bd043171594e454c6` (Airlock-Wechsel Showroom ↔ Mutterpflanzenraum ergänzt; Regressionstest für beide Richtungen; DEV-Lauf ausstehend).
 - Entblockt (Pfad ist `seedshop_screen.dart`, alle 3 Hintergründe liegen unter `game_assets/runtime/scenes/S02_seedshop/`): (1) Tresen = `l0_behind/commercial_counter_closeup_full.webp`, (2) Showroom/Blick Schleuse & Mutterraum außen = `l0_behind/commercial_showroom_airlock_full.webp`, (3) Mutterpflanzenraum innen = `l1_base/cleanplate_full.webp` + `l2_dynamic/mother_plants_giant_woody_wind_*.webp` + `airlock_door_states_*.webp`. Übergänge, Hotspots & Tests verdrahten (`[ci:screenshots=s02_seedshop]`, `[ci:android=03_s02_seedshop]`).
 
 ## `WORLD-03` · `P1` · `OPEN` — `S10` Entsorgung anbinden
