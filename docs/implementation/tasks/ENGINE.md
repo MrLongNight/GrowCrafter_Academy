@@ -15,6 +15,7 @@
 - Fehlende 4 `GameEvent`-Typen (`Kurs-Abschluss`, `Equipment-Kauf`, `Samen-Saat`, `Pflegeaktion`) ergänzen, an den echten Zustands-/Session-Auslösepunkten emittieren und mit den 5 Schritten + Unit-Test verbinden (`[ci:screenshots=city_map,s04_grow_room]`).
 
 ## `GAME-08` · `P1` · `OPEN` — Feature-Flag `kEnableCosmeticIap`
+- **BLOCKED:** In `SettingsScreen` existiert aktuell keine Kosmetik-Sektion oder zugehörige Einstellung; es gibt weder Widget noch State/Callback, das das Flag bedingt rendern könnte. Die Task spezifiziert keinen Inhalt oder Datenvertrag für eine neu anzulegende Sektion.
 - **Ziel-Dateien:** `lib/core/config/feature_flags.dart`, `lib/ui/settings/settings_screen.dart`, `test/ui/settings/settings_screen_test.dart`
 - Konstante `kEnableCosmeticIap = false` anlegen; zugehörige Kosmetik-Sektion in `SettingsScreen` nur rendern wenn Flag `true` (im Release 1.0 unsichtbar); Widget-Test für `false` und `true`.
 
