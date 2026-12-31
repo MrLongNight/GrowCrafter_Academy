@@ -84,10 +84,7 @@ class _Plant3DInspectorModalState extends State<Plant3DInspectorModal> {
         node.raycastable = true;
       }
       final cameraNode = scene3d.Node(name: 'plant-inspector-camera')
-        ..lookAtFrom(
-          vm.Vector3(0, 0.9, 2.45),
-          vm.Vector3(0, 0.55, 0),
-        );
+        ..lookAtFrom(vm.Vector3(0, 0.9, 2.45), vm.Vector3(0, 0.55, 0));
       final camera = scene3d.CameraComponent(activateOnMount: true);
       final orbit = scene3d.OrbitCameraController(
         target: vm.Vector3(0, 0.55, 0),
@@ -134,7 +131,9 @@ class _Plant3DInspectorModalState extends State<Plant3DInspectorModal> {
     if (box is! RenderBox) return;
     final local = box.globalToLocal(details.globalPosition);
     final size = box.size;
-    if (size.isEmpty || !Rect.fromLTWH(0, 0, size.width, size.height).contains(local)) return;
+    if (size.isEmpty ||
+        !Rect.fromLTWH(0, 0, size.width, size.height).contains(local))
+      return;
     final ray = camera.toCamera().screenPointToRay(
       scene3d.Vector2(local.dx, local.dy),
       scene3d.Size2D(size.width, size.height),
