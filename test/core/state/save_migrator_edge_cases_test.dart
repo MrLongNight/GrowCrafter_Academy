@@ -173,6 +173,13 @@ void main() {
       });
     });
 
+    test('migrating the current schema is deterministic and idempotent', () {
+      final first = SaveMigrator.migrate(_validSave());
+      final second = SaveMigrator.migrate(first);
+
+      expect(second, first);
+    });
+
     test('rejects malformed settings keys during v2 migration', () {
       expect(
         () => SaveMigrator.migrate({
