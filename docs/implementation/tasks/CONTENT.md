@@ -93,3 +93,14 @@
 - Regressionstests: identische URLs erfüllen weder die Mindestzahl für Markdown-Units noch für Fragen.
 - Verifikation: Kein lokaler Testlauf verfügbar. Der DEV-CI-Lauf für den nachfolgenden exakten Commit-SHA ist maßgeblich; bis zum vollständig grünen Ergebnis bleibt CONTENT-05 OPEN.
 - Review-Schutz: ausschließlich validiert wird `needsReview`; kein Inhalt und kein Reviewstatus wurde geändert oder freigegeben. `approved` wurde nicht gesetzt.
+
+
+### Laufnotiz 31.12.2026 – CONTENT-05 (CI-Nachprüfung für Quellen-Deduplizierung)
+- Task-Auswahl: kein REWORK und kein IN_PROGRESS ausgewiesen; CONTENT-05 ist der höchste OPEN-P0-Task mit erfüllten Abhängigkeiten.
+- Exakter Code-Commit geprüft: `085029b968f617fb47c8849cf0b3ee1db08e1121`.
+- DEV · Build Pipeline #447, Run-ID `52879868280`, Push-Workflow: FAILURE. Link: https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/52879868280
+- Schicht 0 (Scope & Commit-Tag-Weiche): SUCCESS. Schicht 1 (QA): FAILURE. Flutter-Setup, Dependency-Install, Lockfile-Prüfung, Localization-Generierung und Dart-Formatierung: SUCCESS. `Analyze Flutter project`: FAILURE; Unit-/Widget-Tests, Coverage und Guardrails dadurch SKIPPED. Bedingte App-Journey-, Screenshot-/Golden-, Android-E2E-, World-Scenes-, Asset-Tooling-, Golden-Diff- und APK-Jobs: SKIPPED.
+- Konkrete Analyzer-Fehler in `test/data/audio/ogg_audio_service_test.dart`: Zeilen 3–4 nicht definierte Funktionen `test` und `expect`; Zeile 4 `isTrue`; Zeile 82 `test`, `expect` und `isFalse`. Ursache ist ein fehlender Import der Flutter-Test-Assertions bzw. Test-API. Die Datei gehört zu AUDIO-05A und liegt außerhalb der beiden CONTENT-05-Zieldateien; sie wurde in diesem CONTENT-05-Lauf nicht geändert, damit genau ein Task bearbeitet wird.
+- CONTENT-05-Codeprüfung: `count_distinct_sources` zählt unterschiedliche, nicht-leere URL-Strings; Markdown-Units verlangen mindestens drei und Fragen mindestens zwei unterschiedliche Quellen. Die vorhandenen Regressionstests decken doppelte URLs ab. Keine weitere CONTENT-05-Codeänderung ohne zusätzlichen belegten Fehler.
+- Für den exakten SHA `085029b968f617fb47c8849cf0b3ee1db08e1121` ist CI nicht vollständig grün. CONTENT-05 bleibt `OPEN`; keine QM-Übergabe. Diese Dokumentationsaktualisierung erhält einen eigenen Commit und benötigt einen eigenen DEV-Lauf; dessen Ergebnis wird nicht vorweggenommen.
+- Keine Lerninhalte oder Reviewstatus verändert. KI-Lerninhalte bleiben `needsReview`; `approved` wurde nicht gesetzt.
