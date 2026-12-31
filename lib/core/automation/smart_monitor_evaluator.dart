@@ -59,6 +59,14 @@ final class SmartMonitorEvaluator {
       profile: profile,
       remoteReadings: remoteReadings,
     );
+    if (_hasTimerLightCycleAnomaly(
+      profile: profile,
+      equipment: equipment,
+      remoteReadings: remoteReadings,
+      nowUtc: instant,
+    )) {
+      readings[SmartTelemetryChannel.lightCycleAnomaly] = 1;
+    }
     final leafCondensationRisk = _hasLeafCondensationRisk(
       profile: profile,
       remoteReadings: remoteReadings,
@@ -238,6 +246,50 @@ Map<SmartTelemetryChannel, double> _readings({
     values[SmartTelemetryChannel.powerOutage] = 1;
   }
   return values;
+}
+
+bool _hasTimerLightCycleAnomaly({
+  required SmartMonitorCapabilityProfile profile,
+  required EquipmentSetup equipment,
+  required Map<String, Object?> remoteReadings,
+  required DateTime nowUtc,
+}) {
+  if (!profile.remoteChannels.contains('lightStatus')) return false;
+
+  final actualLightOn = switch (remoteReadings['lightStatus']) {
+    bool value => value,
+    num value when value == 0 => false,
+    num value when value == 1 => true,
+    _ => null,
+  };
+  if (actualLightOn == null) return false;
+
+  EquipmentItemState? timer;
+  for (final item in equipment.items.values) {
+    if (item.type == 'timer' || item.type == 'timer_switch') {
+      timer = item;
+      break;
+    }
+  }
+  if (timer == null) return false;
+
+  final onHour = timer.attributes['onHour'];
+  final offHour = timer.attributes['offHour'];
+  if (onHour is! int ||
+      offHour is! int ||
+      onHour < 0 ||
+      onHour > 23 ||
+      offHour < 0 ||
+      offHour > 23 ||
+      onHour == offHour) {
+    return false;
+  }
+
+  final hour = nowUtc.hour;
+  final expectedLightOn = onHour < offHour
+      ? hour >= onHour && hour < offHour
+      : hour >= onHour || hour < offHour;
+  return actualLightOn != expectedLightOn;
 }
 
 bool _hasLeafCondensationRisk({
