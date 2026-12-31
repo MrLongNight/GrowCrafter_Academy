@@ -21,7 +21,7 @@
 - **Ziel-Dateien:** `tool/content/check_catalog_integrity.py`, `tool/content/test_check_catalog_integrity.py`
 - Cross-checkt eindeutige Produkt-/Brand-/Breeder-/Stage-/Unit-/Seminar-IDs, positive Preise, gültige Prerequisites und Unlock-Referenzen sowie vollständige Growshop-Equipment-Zuordnungen und Slot-Abhängigkeiten.
 - Code-SHA: `cb123b7b973815cebdeae2b9c1bc2759f04885b4` (Validator: `cb123b7b973815cebdeae2b9c1bc2759f04885b4`; Tests: `3a794100d845bcb0302153ce3b3e1ac8a2798093`).
-- DEV · Build Pipeline: Für den finalen Code-SHA wurde unmittelbar nach dem Push noch kein Run angelegt.
+- DEV · Build Pipeline: Run-ID `52936774985` — CANCELLED (Run #538; Schicht 0 erfolgreich, Analyze in Schicht 1 abgebrochen, Tests/Coverage übersprungen). Kein grüner Nachweis für diesen SHA.
 
 ## `CONTENT-15` · `P1` · `IN_PROGRESS` — Curriculum-Fortschritts-Resolver (Runtime-Adapter)
 - **Ziel-Dateien (neu anlegen):** `lib/data/content/curriculum_progress_resolver.dart`, `test/data/content/curriculum_progress_resolver_test.dart`
