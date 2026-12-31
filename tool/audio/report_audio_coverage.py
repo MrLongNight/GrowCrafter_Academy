@@ -8,9 +8,11 @@ import json
 import re
 from pathlib import Path
 
+TICK = chr(96)
 CUE_ROW = re.compile(
-    r"^\| [\\x60](?P<id>[^\\x60]+)[\\x60] \| (?P<type>sfx|loop|ambience|ui|music|voice|media) "
-    r"\|.*?\| (?P<priority>P[0-2]-(?:MVP|Polish|Nice)) \| (?P<inventory>[^|]+) \|",
+    r"^\| " + TICK + r"(?P<id>[^" + TICK + r"]+)" + TICK
+    + r" \| (?P<type>sfx|loop|ambience|ui|music|voice|media) "
+    + r"\|.*?\| (?P<priority>P[0-2]-(?:MVP|Polish|Nice)) \| (?P<inventory>[^|]+) \|",
     re.MULTILINE,
 )
 ROUTE = re.compile(r"['\"](?P<scene>[^'\"]+)['\"]\s*:\s*\{(?P<body>[^{}]*)\}", re.DOTALL)
