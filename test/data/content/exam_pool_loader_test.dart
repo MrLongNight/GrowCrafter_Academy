@@ -197,5 +197,29 @@ void main() {
         expect(invalidTier.error, ExamPoolLoadError.invalidPool);
       },
     );
+
+    test('rejects duplicate question IDs without returning partial results', () async {
+      final duplicateIds = _pool(20);
+      final questions = List<Map<String, Object?>>.from(
+        duplicateIds['questions']! as List,
+      );
+      questions[1] = Map<String, Object?>.from(questions[0]);
+      duplicateIds['questions'] = questions;
+
+      final result = await ExamPoolLoader(
+        bundle: _MapAssetBundle({partPath: jsonEncode(duplicateIds)}),
+      ).loadPartPool(
+        courseId: 'T1_S1',
+        partId: 'T1_E01',
+        language: 'de',
+        tier: 1,
+        seed: 1,
+      );
+
+      expect(result.isSuccess, isFalse);
+      expect(result.error, ExamPoolLoadError.invalidPool);
+      expect(result.pool, isNull);
+      expect(result.questions, isEmpty);
+    });
   });
 }
