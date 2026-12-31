@@ -14,8 +14,8 @@
 - **Ziel-Dateien:** `lib/core/events/game_event.dart`, `lib/app/game_session_notifier.dart`, `lib/app/my_app.dart`, `test/core/events/*`
 - Fehlende 4 `GameEvent`-Typen (`Kurs-Abschluss`, `Equipment-Kauf`, `Samen-Saat`, `Pflegeaktion`) in `game_event.dart` ergänzen, im zuständigen Session-Notifier / Service-Aufruf emittieren und mit den 5 Checklisten-Schritten + Unit-Test verbinden (`[ci:screenshots=city_map,s04_grow_room]`).
 
-## `GAME-08` · `P1` · `IN_PROGRESS` — Feature-Flag `kEnableCosmeticIap`
-- Implementierung auf `main`: Code-SHA `913616e5e862b9e2ad59bf0e038b3204a5b23ac3` (Feature-Flag, Settings-Sektion; Widget-Test prüft den tatsächlichen Default `kEnableCosmeticIap=false` sowie explizites Aktivieren). DEV · Build Pipeline für diesen SHA noch nicht abgeschlossen.
+## `GAME-08` · `P1` · `BLOCKED` — Feature-Flag `kEnableCosmeticIap`
+- BLOCKED: DEV · Build Pipeline #507 / Run-ID `52915512587` für Code-SHA `913616e5e862b9e2ad59bf0e038b3204a5b23ac3` scheitert in „Analyze Flutter project“ an `Vector2` (`undefined_function`) in `lib/game/plant_3d_inspector_modal.dart:138:15`; diese Datei liegt außerhalb des freigegebenen ENGINE-Scope (`lib/core/**`, `test/**` usw.), daher keine Änderung ohne Scope-Freigabe.
 - **Ziel-Dateien:** `lib/core/config/feature_flags.dart`, `lib/ui/settings/settings_screen.dart`, `test/ui/settings/settings_screen_test.dart`
 - `const bool kEnableCosmeticIap = false;` anlegen; in `SettingsScreen` eine optionale Kosmetik-Sektion (`Key('settings-cosmetic-iap-section')`, per Konstruktor-Flag überschreibbar für Tests, Default `kEnableCosmeticIap`) nur rendern wenn `true` (im Release 1.0 unsichtbar); Widget-Test für `false` und `true`.
 
