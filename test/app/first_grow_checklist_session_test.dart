@@ -83,6 +83,7 @@ void main() {
     expect(checklist['dismissed'], true);
     expect(checklist['source'], 'manual');
   });
+
   test('grow-mode unlock also completes the open-tent step', () {
     final container = ProviderContainer(
       overrides: [gameSessionProvider.overrideWith(GameSession.new)],
