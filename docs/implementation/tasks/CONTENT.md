@@ -13,9 +13,10 @@
 - **Ziel-Dateien:** `lib/core/audio/audio_cue_dispatcher.dart`, `test/core/audio/audio_cue_dispatcher_test.dart`
 - Code-SHA: `23a4491643212bc90dc310cabacb325452692c9e` (Dispatcher + Unit-Tests auf `main`; Vorgänger-Run abgebrochen, wartet auf Ergebnis von `DEV · Build Pipeline` `52945312782`).
 
-## `CONTENT-16` · `P2` · `OPEN` — Review-Frontmatter- & `needsReview`-Batch-Report
+## `CONTENT-16` · `P2` · `READY_FOR_QM` — Review-Frontmatter- & `needsReview`-Batch-Report
 - **Ziel-Dateien (neu anlegen):** `tool/content/report_review_status.py`, `tool/content/test_report_review_status.py`
 - Read-only Python-Report + Unit-Tests über `docs/content_review/**`: zählt `reviewStatus`-Werte (`needsReview`, `approved`, fehlend) je Track und meldet fehlende Pflicht-Frontmatter-Felder ohne Dateien zu ändern.
+- Code-SHA: `1a8a8bacda8f5c4ddebfbaf91a3b0a87fd72b8b2`; DEV · Build Pipeline #582 (Run-ID `52955350622`) SUCCESS.
 
 ## `CONTENT-17` · `P1` · `IN_PROGRESS` — SVG-Hygiene & `skill_tree.json`-XP-Abgleich
 - **Ziel-Dateien:** `docs/content_review/svg/t8_seed_track_overview.svg`, `docs/content_review/svg/t9_harvest_curing_overview.svg`, `tool/content/check_svg_xp_parity.py`, `tool/content/test_check_svg_xp_parity.py`
