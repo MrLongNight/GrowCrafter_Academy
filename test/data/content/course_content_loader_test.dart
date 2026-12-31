@@ -144,7 +144,6 @@ void main() {
       );
     });
 
-
     test('rejects fewer than three independent sources', () async {
       final duplicateSources = _approved.replaceAll(
         'https://reference.net/three',
