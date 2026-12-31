@@ -26,8 +26,8 @@
 ## `CONTENT-15` · `P1` · `IN_PROGRESS` — Curriculum-Fortschritts-Resolver (Runtime-Adapter)
 - **Ziel-Dateien (neu anlegen):** `lib/data/content/curriculum_progress_resolver.dart`, `test/data/content/curriculum_progress_resolver_test.dart`
 - Reines Dart-Mapping über die `skill_tree.json`-Struktur (`Track`/`Stage`/`Unit`/`prerequisite_stage_ids`/`unlocks_categories`): berechnet freigeschaltete Kursteile und Shop-Kategorien aus bestandenen IDs; Unit-Tests nutzen `package:flutter_test/flutter_test.dart`.
-- Code-SHA: `d6ac5003351eff6e2e096bfb2c20a1033937a253` (Resolver: `d6ac5003351eff6e2e096bfb2c20a1033937a253`; Tests: `7c4a735146a50b7ceb008e65863bd680c9989248`).
-- DEV · Build Pipeline: neuer SHA unmittelbar nach Push abgefragt; Run-Zuordnung noch nicht verfügbar. Vorheriger Lauf #548 (`52939601991`, SHA `9dda5943fff1d02f1d58884542bdf06875c86d24`) scheiterte im Analyzer an dynamisch inferiertem Negationsoperand in diesem Resolver (`:60:14`); mit expliziter `List<String>`-Typisierung korrigiert.
+- Code-SHA: `08e1908b8e37352a007958b300e829df9337b21c` (Resolver, nach CI-Formatkorrektur; Tests: `7c4a735146a50b7ceb008e65863bd680c9989248`).
+- DEV · Build Pipeline: Run-ID `52941342537` — FAILURE (Run #551); Flutter-Formatierung meldete ausschließlich Formatabweichungen in diesem Resolver, Analyze/Tests wurden übersprungen. Mit Commit `08e1908b8e37352a007958b300e829df9337b21c` korrigiert; DEV-Push-Run für den neuen SHA unmittelbar abgefragt, noch nicht zugeordnet.
 
 ## `AUDIO-08` · `P1` · `IN_PROGRESS` — Audio-Cue-Abdeckungsreport (Matrix vs. Router vs. Runtime)
 - **Ziel-Dateien:** `tool/audio/report_audio_coverage.py`, `tool/audio/test_report_audio_coverage.py`
