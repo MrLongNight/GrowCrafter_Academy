@@ -54,6 +54,7 @@ class _Plant3DInspectorModalState extends State<Plant3DInspectorModal> {
   bool _fallback = false;
   String? _selectedPart;
   bool _disposed = false;
+  final GlobalKey _viewerKey = GlobalKey();
 
   bool get _isTestBinding =>
       WidgetsBinding.instance.runtimeType.toString().contains('Test');
@@ -129,11 +130,11 @@ class _Plant3DInspectorModalState extends State<Plant3DInspectorModal> {
     final camera = _camera;
     final plant = _plant;
     if (scene == null || camera == null || plant == null) return;
-    final box = context.findRenderObject();
+    final box = _viewerKey.currentContext?.findRenderObject();
     if (box is! RenderBox) return;
     final local = box.globalToLocal(details.globalPosition);
     final size = box.size;
-    if (size.isEmpty || !Offset.zero.and(size).contains(local)) return;
+    if (size.isEmpty || !Rect.fromLTWH(0, 0, size.width, size.height).contains(local)) return;
     final ray = camera.toCamera().screenPointToRay(local, size);
     final hit = scene.raycast(
       ray,
