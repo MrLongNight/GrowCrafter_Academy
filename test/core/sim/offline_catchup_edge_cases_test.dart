@@ -7,10 +7,8 @@ import 'package:growcrafter_academy/core/time/catch_up_service.dart';
 OfflineSegmentResult _advanceWithoutChanges(GameState state, Duration _) =>
     OfflineSegmentResult(state: state);
 
-GameState _stateAt(DateTime lastSeenUtc) => GameState.initial(
-  nowUtc: lastSeenUtc,
-  rng: SeededRng(41),
-);
+GameState _stateAt(DateTime lastSeenUtc) =>
+    GameState.initial(nowUtc: lastSeenUtc, rng: SeededRng(41));
 
 void main() {
   final start = DateTime.utc(2026, 12, 31);
