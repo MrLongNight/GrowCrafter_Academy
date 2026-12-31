@@ -30,7 +30,10 @@ void main() {
     expect(find.byKey(const Key('plant-3d-inspector-dialog')), findsOneWidget);
     expect(find.byKey(const Key('plant-3d-inspector-title')), findsOneWidget);
     expect(find.textContaining('plant-01'), findsOneWidget);
-    expect(find.byKey(const Key('plant-3d-inspector-fallback')), findsOneWidget);
+    expect(
+      find.byKey(const Key('plant-3d-inspector-fallback')),
+      findsOneWidget,
+    );
 
     await tester.tap(find.byIcon(Icons.close));
     await tester.pumpAndSettle();
