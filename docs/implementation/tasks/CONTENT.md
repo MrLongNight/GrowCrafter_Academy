@@ -46,7 +46,7 @@
 ## `AUDIO-11` · `P2` · `IN_PROGRESS` — Audio-Manifest-zu-Dispatcher-Bridge
 - **Ziel-Dateien (neu anlegen):** `lib/core/audio/audio_cue_manifest_bridge.dart`, `test/core/audio/audio_cue_manifest_bridge_test.dart`
 - Extrahiert aus dem generierten `audio_manifest.json` ausschließlich Einträge mit exakt `status: approved` als unveränderliche Allowlist; fehlende/fehlerhafte Einträge und `pending_approval` bleiben ausgeschlossen. Unit-Tests ohne Audio-Hardware.
-- Code-SHAs: Bridge `4fc842507503051ab3d77ad2b6ca027604e3b7cf`; Tests `dddbdb99ae88dfe0ea9f1b1ce0603c6bc3efa98e`.
+- Code-SHAs: Bridge `4fc842507503051ab3d77ad2b6ca027604e3b7cf`; Tests `fbd045bc20b432c271b5d8dcafd43974061d9867`.
 
 ## `AUDIO-05B` · `P1` · `BLOCKED` *(wartet auf Nutzer-Hörfreigabe der OGG-Cues)* — Freigegebene OGG-Cues anbinden
 - Sobald Cues vom Nutzer freigegeben sind, über `OggAudioService` (`AUDIO-05A`, erledigt), `audio_manifest.json` (`AUDIO-06`, erledigt) und `AudioCueDispatcher` (`AUDIO-09`) einbinden.
