@@ -36,6 +36,7 @@
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed per Unit-/Widget-Test + `[ci:screenshots=s04_grow_room]` absichern.
 
 ## `DEV-11` · `P1` · `OPEN` — App-Größen- & Runtime-Asset-Budget-Check
+- **BLOCKED:** Beide benannten Ziel-Dateien (`tool/ci/check_bundle_budget.py`, `tool/ci/test_check_bundle_budget.py`) liefern auf dem aktuellen `main` HTTP 404; die vorgesehene read-only Prüfung und Teststruktur können daher nicht anhand bestehender Implementierung erweitert oder verifiziert werden.
 - **Ziel-Dateien:** `tool/ci/check_bundle_budget.py`, `tool/ci/test_check_bundle_budget.py`
 - Read-only Python-Check + Unit-Tests für `game_assets/runtime/`: prüft Gesamtgröße (Budget < 120 MB Runtime-Assets für < 150 MB AAB), Einzeldatei-Limit und verbotene Nicht-Runtime-Formate (`.png`/`.jpg`/`.wav` außerhalb erlaubter Ausnahmen); klare JSON-/CLI-Ausgabe.
 
@@ -109,3 +110,9 @@
 - Nach GAME-09 wurde gemäß Entblockungsregel GAME-04 als nächster OPEN-P1-Task geprüft.
 - Beide benannten Zielpfade wurden direkt auf `main` abgefragt und liefern HTTP 404: `lib/core/sim/smart_monitor_evaluator.dart` sowie `test/ui/game/grow_link_alerts_test.dart`. Die tatsächlichen Remote-Telemetry-, Timer-Feedback- und GrowLink-Feed-APIs lassen sich damit aus den freigegebenen betroffenen Dateien nicht prüfen.
 - GAME-04 wird mit genau einer BLOCKED-Zeile übersprungen; keine Implementierung ohne belegte Integrationsverträge. Kein lokales Flutter.
+
+
+### Laufnotiz 31.12.2026 – DEV-11 (Zieldateien nicht vorhanden)
+- Nach GAME-09 und GAME-04 wurde gemäß Entblockungsregel DEV-11 als nächster OPEN-P1-Task geprüft.
+- Beide benannten Zielpfade wurden direkt auf `main` abgefragt und liefern HTTP 404: `tool/ci/check_bundle_budget.py` sowie `tool/ci/test_check_bundle_budget.py`. Damit fehlen sowohl der bestehende Prüfer als auch die referenzierte Teststruktur; eine neue Implementierung würde außerhalb eines belegten vorhandenen Vertrags erfolgen.
+- DEV-11 wird mit genau einer BLOCKED-Zeile übersprungen. Kein lokales Flutter.
