@@ -55,3 +55,10 @@
 - Beide Ziel-SVGs waren auf main nicht vorhanden (HTTP 404). In diesem Commit werden beide Infografiken neu angelegt. Es werden ausschließlich IDs, Titel, Voraussetzungen und XP-/Prüfungswerte aus dem Skill-Tree verwendet; keine Lerninhalte oder Reviewstatus werden geändert.
 - CI für den neuen Commit-SHA wird nach dem Push exakt über GitHub Actions (event=push) und Combined Status geprüft. Der Lane-Status bleibt bis zum vollständig grünen DEV-Gate `IN_PROGRESS`; `READY_FOR_QM` wird nicht vorweggenommen.
 - KI-Lerninhalte bleiben `needsReview`; kein `approved` gesetzt.
+
+## Laufnotiz 31.12.2026 — CONTENT-06 CI-Nachprüfung
+- Task-Auswahl: CONTENT-06 ist bereits `IN_PROGRESS` und hat Vorrang vor OPEN-Tasks. Die beiden Ziel-SVGs sowie `game_assets/runtime/data/skill_tree.json` wurden auf main geprüft; beide SVGs sind vorhanden. Keine inhaltliche Nachbesserung der SVGs wurde in diesem Lauf vorgenommen.
+- Exakter Implementierungs-Commit: `caea8c0a51d578df2c63585b27c883186d5b623f` (main HEAD zum Prüfzeitpunkt).
+- GitHub Actions Push-Abfrage für diesen SHA am 31.12.2026 ergab `workflow_runs=[]`; es existiert somit kein DEV-Build-Lauf für diesen Commit.
+- Combined Status für denselben SHA enthält ausschließlich `pre-commit.ci - push` mit `error` / Beschreibung `error during ci config` (Status erstellt 2026-12-31T02:34:17Z). Dieser Check ist gemäß Lane-Kopfnotiz ausdrücklich zu ignorieren, da keine `.pre-commit-config.yaml` vorhanden ist. Ein grüner DEV-CI-Nachweis liegt nicht vor.
+- Konsequenz: CONTENT-06 bleibt `IN_PROGRESS`; `READY_FOR_QM` wird nicht gesetzt. Fehlender Nachweis ist ein ausstehender DEV-Workflow-Lauf, nicht ein Fehler der beiden SVG-Dateien. Keine Änderung an Lerninhalten oder Reviewstatus; KI-Lerninhalte bleiben `needsReview`, kein `approved` gesetzt.
