@@ -144,9 +144,9 @@ final class CourseContentLoader {
     if (status.isEmpty) {
       throw FormatException('Unknown reviewStatus: $statusName');
     }
-    if (goals.isEmpty || sources.length < 3 || body.isEmpty) {
+    if (goals.isEmpty || sources.toSet().length < 3 || body.isEmpty) {
       throw const FormatException(
-        'Content requires goals, two sources and a Markdown body.',
+        'Content requires goals, three independent sources and a Markdown body.',
       );
     }
     return CourseContentDocument(
