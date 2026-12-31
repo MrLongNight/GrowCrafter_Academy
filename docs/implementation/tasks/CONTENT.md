@@ -4,10 +4,10 @@
 > KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer. `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`).
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
-## `CONTENT-14` · `P1` · `REWORK` — Katalog- & Skill-Tree-Integritätscheck
+## `CONTENT-14` · `P1` · `IN_PROGRESS` — Katalog- & Skill-Tree-Integritätscheck
 - **Ziel-Dateien:** `tool/content/check_catalog_integrity.py`, `tool/content/test_check_catalog_integrity.py`
-- `validate_catalogs` vergleicht aktuell `unit.unlocks_categories` (feingranulare Tags wie `tents_indoor_t1`, `seedshop_tier1_auto_photo`) 1:1 mit `growshop_catalog.json` `product.category` (`tents_structures`, `lighting`) und meldet deshalb auf den echten Daten ~100 Fehlalarme.
-- Abgleich auf das reale Schema in `game_assets/runtime/data/` umstellen (`unlock_any_of` gegen Stage-/Unit-/Seminar-IDs statt falscher Kategorie-Gleichheit) und Regressionstest ergänzen, sodass `python3 tool/content/check_catalog_integrity.py game_assets/runtime/data` Exit 0 liefert.
+- Entfernt den unzulässigen 1:1-Abgleich zwischen Skill-Tree-Unlock-Tags und Growshop-Produktkategorien. `unlock_any_of` wird weiterhin gegen Stage-/Unit-/Seminar-IDs geprüft.
+- Regressionstest ergänzt; Code-SHA: `9117b254970af3316775678e1fc0920f71a3f2bb`.
 
 ## `AUDIO-09` · `P2` · `IN_PROGRESS` — Szenen-Audio-Cue-Dispatcher (Vorbereitung `AUDIO-05B`)
 - **Ziel-Dateien:** `lib/core/audio/audio_cue_dispatcher.dart`, `test/core/audio/audio_cue_dispatcher_test.dart`
