@@ -8,21 +8,20 @@ import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/phone/growlink_phone_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 
-SmartMonitorCapabilities _capabilities() =>
-    SmartMonitorCapabilities.fromJson({
-      'products': [
-        {
-          'product_id': 'remote_controller',
-          'remote_telemetry': true,
-          'remote_channels': [
-            'lightStatus',
-            'lightCycleAnomaly',
-            'temperatureCelsius',
-          ],
-          'alarm_channels': ['lightCycleAnomaly', 'tempHigh'],
-        },
+SmartMonitorCapabilities _capabilities() => SmartMonitorCapabilities.fromJson({
+  'products': [
+    {
+      'product_id': 'remote_controller',
+      'remote_telemetry': true,
+      'remote_channels': [
+        'lightStatus',
+        'lightCycleAnomaly',
+        'temperatureCelsius',
       ],
-    });
+      'alarm_channels': ['lightCycleAnomaly', 'tempHigh'],
+    },
+  ],
+});
 
 EquipmentSetup _equipment({required int onHour, required int offHour}) =>
     EquipmentSetup(
