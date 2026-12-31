@@ -134,3 +134,9 @@
 - Tests ergänzt: stabile ID-Prüfung, drei unabhängige Quellen, Zurückweisung duplizierter Quellen und klares Fehlerresultat bei fehlendem Asset. Test-Fixtures nutzen weiterhin ausschließlich synthetische Metadaten; keine Kurstexte ergänzt.
 - Code-Commits auf main: aec96b450407680e5213bbeec3ba20ce883ef87f (Loader), ed37ca63fa7cf22959f9cf0807c528aca0325ba8 (Tests). CONTENT-10 bleibt IN_PROGRESS; DEV Push-CI für den letzten Code-SHA wird separat geprüft.
 - KI-Lerninhalte bleiben needsReview; kein approved gesetzt.
+
+
+## Laufnotiz 31.12.2026 06:01 CET — CONTENT-10 CI-Fix
+- DEV · Build Pipeline #491 (Run-ID `52904296341`) für den vorherigen Code-SHA `ed37ca63fa7cf22959f9cf0807c528aca0325ba8` ist fehlgeschlagen ausschließlich bei `dart format --set-exit-if-changed`: `test/data/content/course_content_loader_test.dart` enthielt eine überzählige Leerzeile. Format-Diff wurde aus den GitHub-Job-Logs geprüft.
+- Minimal korrigiert nur die Testdatei; Code-Commit auf main: `bc391efa5709c03c9f264d61012769715f6011ef` (`[CONTENT-10] Format loader regression tests`).
+- Push-Abfrage für den exakten neuen SHA mit event `push` ergab unmittelbar nach Commit noch `workflow_runs=[]`; CONTENT-10 bleibt `IN_PROGRESS`, kein QM-Nachweis. KI-Lerninhalte bleiben `needsReview`; kein `approved` gesetzt.
