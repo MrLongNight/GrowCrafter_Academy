@@ -34,7 +34,7 @@ abstract final class CurriculumProgressResolver {
     final units = <String>{};
     final categories = <String>{};
     final tracks = skillTree['tracks'];
-    if (tracks is! List) {
+    if (tracks is! List<Object?>) {
       return CurriculumProgress(
         unlockedStageIds: Set.unmodifiable(stages),
         unlockedUnitIds: Set.unmodifiable(units),
@@ -42,12 +42,13 @@ abstract final class CurriculumProgressResolver {
       );
     }
 
+    final parsedStages = <_StageEntry>[];
     for (final track in tracks) {
-      if (track is! Map) continue;
+      if (track is! Map<Object?, Object?>) continue;
       final trackStages = track['stages'];
-      if (trackStages is! List) continue;
+      if (trackStages is! List<Object?>) continue;
       for (final stage in trackStages) {
-        if (stage is! Map) continue;
+        if (stage is! Map<Object?, Object?>) continue;
         final stageId = stage['stage_id'];
         if (stageId is! String || stageId.trim().isEmpty) continue;
         final rawPrerequisites = stage['prerequisite_stage_ids'];
@@ -65,26 +66,56 @@ abstract final class CurriculumProgressResolver {
         } else {
           prerequisites = const <String>[];
         }
-        if (!prerequisites.every(passedStageIds.contains)) continue;
 
-        stages.add(stageId);
+        final stageUnits = <String>[];
+        final stageCategories = <String>[];
         final rawUnits = stage['units'];
-        if (rawUnits is! List) continue;
-        for (final unit in rawUnits) {
-          if (unit is! Map) continue;
-          final unitId = unit['unit_id'];
-          if (unitId is! String || unitId.trim().isEmpty) continue;
-          units.add(unitId);
-          final rawCategories = unit['unlocks_categories'];
-          if (rawCategories is List) {
-            categories.addAll(
-              rawCategories.whereType<String>().where(
-                (value) => value.isNotEmpty,
-              ),
-            );
+        if (rawUnits is List<Object?>) {
+          for (final unit in rawUnits) {
+            if (unit is! Map<Object?, Object?>) continue;
+            final unitId = unit['unit_id'];
+            if (unitId is! String || unitId.trim().isEmpty) continue;
+            stageUnits.add(unitId);
+            final rawCategories = unit['unlocks_categories'];
+            if (rawCategories is List<Object?>) {
+              stageCategories.addAll(
+                rawCategories.whereType<String>().where(
+                  (value) => value.isNotEmpty,
+                ),
+              );
+            }
           }
         }
+
+        parsedStages.add(
+          _StageEntry(
+            stageId: stageId,
+            prerequisites: prerequisites,
+            unitIds: stageUnits,
+            categories: stageCategories,
+          ),
+        );
       }
+    }
+
+    var changed = true;
+    while (changed) {
+      changed = false;
+      for (final entry in parsedStages) {
+        if (stages.contains(entry.stageId)) continue;
+        final prerequisitesMet = entry.prerequisites.every(
+          (id) => stages.contains(id) && passedStageIds.contains(id),
+        );
+        if (!prerequisitesMet) continue;
+        stages.add(entry.stageId);
+        changed = true;
+      }
+    }
+
+    for (final entry in parsedStages) {
+      if (!stages.contains(entry.stageId)) continue;
+      units.addAll(entry.unitIds);
+      categories.addAll(entry.categories);
     }
 
     return CurriculumProgress(
@@ -93,4 +124,18 @@ abstract final class CurriculumProgressResolver {
       unlockedCategories: Set.unmodifiable(categories),
     );
   }
+}
+
+final class _StageEntry {
+  const _StageEntry({
+    required this.stageId,
+    required this.prerequisites,
+    required this.unitIds,
+    required this.categories,
+  });
+
+  final String stageId;
+  final List<String> prerequisites;
+  final List<String> unitIds;
+  final List<String> categories;
 }
