@@ -11,7 +11,7 @@
 
 ## `AUDIO-09` · `P2` · `IN_PROGRESS` — Szenen-Audio-Cue-Dispatcher (Vorbereitung `AUDIO-05B`)
 - **Ziel-Dateien:** `lib/core/audio/audio_cue_dispatcher.dart`, `test/core/audio/audio_cue_dispatcher_test.dart`
-- Code-SHA: `8e3a4466b6ac34702bd80256619b469dd0201d2c` (Regressionstest belegt, dass der Dispatcher die Allowlist beim Erzeugen defensiv kopiert; nachgelagerte Änderung auf `main`, DEV-Verifikation ausstehend).
+- Code-SHA: `8922382676697ab366e7f67dbc816e6d7378797c` (Regressionstest zur defensiven Allowlist-Kopie; `dispose()`-Analyzerfehler im Test korrigiert; Task bleibt bis zu einer vollständig grünen DEV-Pipeline `IN_PROGRESS`).
 
 ## `CONTENT-16` · `P2` · `READY_FOR_QM` — Review-Frontmatter- & `needsReview`-Batch-Report
 - **Ziel-Dateien (neu anlegen):** `tool/content/report_review_status.py`, `tool/content/test_report_review_status.py`
