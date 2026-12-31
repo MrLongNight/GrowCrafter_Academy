@@ -36,8 +36,13 @@ def _frontmatter(text: str, path: Path, errors: list[str]) -> tuple[dict[str, st
             errors.append(f"{path}:{number}: duplicate frontmatter field {key}")
         fields[key] = value.strip()
     for key in REQUIRED_FIELDS:
-        if key not in fields or not fields[key]:
+        if key not in fields:
             errors.append(f"{path}: missing frontmatter field {key}")
+    for key in ("learningGoals", "sources"):
+        if key in fields and not re.search(
+            rf"(?m)^{re.escape(key)}:\\s*\\n\\s+-\\s+\\S", text
+        ):
+            errors.append(f"{path}: frontmatter field {key} must contain a non-empty list")
     if fields.get("reviewStatus") == "approved":
         errors.append(f"{path}: reviewStatus approved is forbidden in runtime bundle")
     if fields.get("reviewStatus") not in ("needsReview", "pending_approval"):
