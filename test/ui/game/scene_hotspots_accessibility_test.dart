@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/walker_character.dart';
 
@@ -19,8 +20,8 @@ void main() {
     testWidgets('hotspots meet the 48 dp minimum on ${viewport.name}', (
       tester,
     ) async {
-      await tester.view.setPhysicalSize(viewport.size);
-      await tester.view.setDevicePixelRatio(1);
+      tester.view.physicalSize = viewport.size;
+      tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
@@ -75,8 +76,8 @@ void main() {
       find.byKey(const ValueKey<String>('walker-hotspot-small-target')),
     );
     expect(semantics.label, 'Accessible target');
-    expect(semantics.hasAction(SemanticsAction.tap), isTrue);
-    expect(semantics.hasFlag(SemanticsFlag.isButton), isTrue);
+    expect(semantics.actions.contains(SemanticsAction.tap), isTrue);
+    expect(semantics.flagsCollection.contains(SemanticsFlag.isButton), isTrue);
   });
 }
 
