@@ -13,6 +13,12 @@
 - **Ziel-Dateien (neu anlegen):** `tool/content/validate_svgs.py`, `tool/content/test_validate_svgs.py`
 - Deterministischer Python-Check + Unit-Tests: prüft XML-Wohlgeformtheit, `viewBox`, `<title>`/`<desc>`-Barrierefreiheit, keine `<script>`-Tags oder externen URLs, sowie konsistente UTF-8-Zeilenenden.
 
+## `CONTENT-12` · `P0` · `IN_PROGRESS` — SVG-Validator & A11y-Check für `docs/content_review/svg/`
+- **Ziel-Dateien:** `tool/content/validate_svgs.py`, `tool/content/test_validate_svgs.py`
+- Deterministischer Python-Check + Unit-Tests: XML-Wohlgeformtheit, positives vierteiliges `viewBox`, nichtleere `<title>`/`<desc>`, keine `<script>`-Elemente oder externen URL-Referenzen sowie UTF-8 mit LF-Zeilenenden und finalem LF.
+- Code-SHA: `ff869c5001f5c4b65264401115466e4075522fff` (Validator: `be95f3ff18d80ba9572585bcc10195a9d3a6bcab`; Tests: `ff869c5001f5c4b65264401115466e4075522fff`).
+- DEV · Build Pipeline: Run-ID `52932722662` — `queued`; keine QM-Freigabe bis zum grünen Abschluss.
+
 ## `CONTENT-13` · `P1` · `OPEN` — Export-Schema-Validator (`eBook` / `Weedify` / `WeedTube`)
 - **Ziel-Dateien (neu anlegen):** `tool/content/validate_exported_formats.py`, `tool/content/test_validate_exported_formats.py`
 - Prüft die JSON-Ausgaben von `tool/content/export_course_formats.py` auf Pflichtfelder, deterministische Kapitel-/Szenen-Reihenfolge und stellt sicher, dass `reviewStatus` niemals automatisch auf `approved` gesetzt wird.
