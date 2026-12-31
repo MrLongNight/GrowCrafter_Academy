@@ -84,9 +84,7 @@ final class PlantState {
     _validatePercent(health, 'health');
     _validatePercent(stress, 'stress');
     _validatePercent(rootHealth, 'rootHealth');
-    final phMin = growingMedium == GrowingMedium.soil ? 6.0 : 5.5;
-    final phMax = growingMedium == GrowingMedium.soil ? 7.0 : 6.2;
-    if (!substratePh.isFinite || substratePh < phMin || substratePh > phMax) {
+    if (!substratePh.isFinite || substratePh < 0 || substratePh > 14) {
       throw ArgumentError.value(substratePh, 'substratePh');
     }
     if (slotIndex != null && (slotIndex! < 0 || slotIndex! >= plantSlotCount)) {

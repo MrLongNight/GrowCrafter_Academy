@@ -81,6 +81,7 @@ void main() {
           'rootHealth': 100.0,
           'substratePh': 6.5,
           'substrateType': 'light',
+          'growingMedium': 'soil',
           'slotIndex': 0,
           'careStats': <String, Object?>{},
         },
