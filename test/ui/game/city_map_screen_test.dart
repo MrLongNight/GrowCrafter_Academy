@@ -340,4 +340,49 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('city destination pins use calibrated city master coordinates', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CityMapScreen(
+          sceneLabels: const {
+            SceneId.s01Growshop: 'Growshop',
+            SceneId.s02Seedshop: 'Seedshop',
+            SceneId.s03Wohnzimmer: 'Home',
+            SceneId.s08Stadtpark: 'City park',
+          },
+          currentScene: SceneId.s03Wohnzimmer,
+          title: 'City map',
+          onSelect: (_) {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final mapSize = tester.getSize(find.byKey(const Key('city-map-artwork')));
+    const coordinates = <SceneId, Offset>{
+      SceneId.s08Stadtpark: Offset(0.24, 0.25),
+      SceneId.s10Entsorgung: Offset(0.55, 0.29),
+      SceneId.s09JobLager: Offset(0.78, 0.20),
+      SceneId.s03Wohnzimmer: Offset(0.31, 0.67),
+      SceneId.s01Growshop: Offset(0.57, 0.57),
+      SceneId.s02Seedshop: Offset(0.72, 0.68),
+    };
+
+    for (final entry in coordinates.entries) {
+      final destination = find.byKey(
+        Key('city-map-destination-${entry.key.name}'),
+      );
+      expect(destination, findsOneWidget);
+      final positioned = tester.widget<Positioned>(
+        find.ancestor(of: destination, matching: find.byType(Positioned)).first,
+      );
+      expect(positioned.left, closeTo(mapSize.width * entry.value.dx, 0.1));
+      expect(positioned.top, closeTo(mapSize.height * entry.value.dy, 0.1));
+    }
+    expect(tester.takeException(), isNull);
+  });
+
 }
