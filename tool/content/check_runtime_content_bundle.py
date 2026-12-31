@@ -9,7 +9,7 @@ from pathlib import Path
 
 DEFAULT_ROOT = Path("game_assets/runtime/content")
 REQUIRED_FIELDS = ("id", "title", "updatedAt", "reviewStatus", "learningGoals", "sources")
-SCALAR = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*:\\s*(.*)$")
+SCALAR = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*:\s*(.*)$")
 
 
 def _frontmatter(text: str, path: Path, errors: list[str]) -> tuple[dict[str, str], bool]:
@@ -63,9 +63,9 @@ def validate_bundle(root: Path = DEFAULT_ROOT) -> list[str]:
             except (OSError, UnicodeDecodeError) as error:
                 errors.append(f"{path}: unreadable UTF-8 content: {error}")
                 continue
-            if b"\\r" in raw:
+            if b"\r" in raw:
                 errors.append(f"{path}: line endings must be LF")
-            if raw and not raw.endswith(b"\\n"):
+            if raw and not raw.endswith(b"\n"):
                 errors.append(f"{path}: missing final LF newline")
             fields, valid_frontmatter = _frontmatter(text, path, errors)
             if valid_frontmatter:
@@ -82,7 +82,7 @@ def main() -> int:
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     errors = validate_bundle(parser.parse_args().root)
     if errors:
-        print("\\n".join(errors), file=sys.stderr)
+        print("\n".join(errors), file=sys.stderr)
         return 1
     print("Runtime content bundle validation passed.")
     return 0
