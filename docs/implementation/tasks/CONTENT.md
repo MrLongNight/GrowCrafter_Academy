@@ -40,9 +40,10 @@
 - **Status:** `READY_FOR_QM` — Code-/Inhalts-Commit `874416e2b6c418aa684b3b357fd4477b0a77d15e`; DEV · Build Pipeline Run-ID `53046711986` (Run #642, SUCCESS auf `a9f815b2859fa070697f4a364e3e7616561329c1`, der den Inhalts-Commit enthält).
 - Dossierbasierter Entwurf mit Hygienegrundlagen und studiengebundener Massenbilanz; `reviewStatus: needsReview`; keine Veröffentlichung oder Freigabe.
 
-## `CONTENT-03` · `P1` · `IN_PROGRESS` — T9 Basis-Textdateien (Ernte, Trocknung, Curing — DE + EN + Fragenpools)
+## `CONTENT-03` · `P1` · `READY_FOR_QM` — T9 Basis-Textdateien (Ernte, Trocknung, Curing — DE + EN + Fragenpools)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/09_Recherche_Track9_Ernte_Trocknung_Curing_und_Lagerung.md`, `docs/content_review/part_template.md`
 - **Ziel-Dateien:** `docs/content_review/t9/T9_E01.md`, `docs/content_review/t9/T9_E02.md` (bereits angelegt, `reviewStatus: needsReview`; weitere Einheiten separat als `CONTENT-25`).
+- **Status:** `READY_FOR_QM` — Code-/Inhalts-Commits `45190db40f3a1c90d69bbbf8562fab555a96e090` (T9_E01) und `04fc23a72de9bbaf3986778d19c1e190701d724d` (T9_E02); DEV · Build Pipeline Run-ID `53046711986` (Run #642, SUCCESS auf `a9f815b2859fa070697f4a364e3e7616561329c1`, beide Inhalts-Commits enthalten).
 
 ## `CONTENT-04` · `P1` · `IN_PROGRESS` — T8 Basis-Textdateien (Genetik/Samen ohne Klone in 1.0 — DE + EN + Fragenpools)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/08_Recherche_Track8_Genetiker_Samen_und_Stecklinge.md`, `docs/content_review/part_template.md`
