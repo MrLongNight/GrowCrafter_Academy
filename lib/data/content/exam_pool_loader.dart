@@ -80,7 +80,6 @@ final class ExamPoolLoader {
         'game_assets/runtime/content/$language/$courseId/${partId}_pool.json';
     return _load(
       path: path,
-      expectedId: null,
       expectedPartId: partId,
       tier: tier,
       seed: seed,
@@ -111,7 +110,6 @@ final class ExamPoolLoader {
 
   Future<ExamPoolLoadResult> _load({
     required String path,
-    required String? expectedId,
     required String? expectedPartId,
     required int tier,
     required int seed,
@@ -143,8 +141,7 @@ final class ExamPoolLoader {
         return ExamPoolLoadResult.failure(ExamPoolLoadError.invalidPool);
       }
       final pool = ExamPool.fromJson(json);
-      if ((expectedId != null && pool.id != expectedId) ||
-          pool.questions.length < minimumSize ||
+      if (pool.questions.length < minimumSize ||
           (expectedPartId != null &&
               pool.questions.any(
                 (question) => question.partId != expectedPartId,
