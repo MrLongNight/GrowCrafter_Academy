@@ -7,7 +7,8 @@
 ## `CONTENT-02` · `P0` · `OPEN` — T1_E01 Basis-Textdatei (DE, `needsReview`)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/01_Recherche_Track1_Erde_Indoor.md`, `docs/content_review/part_template.md`
 - **Ziel-Dateien:** `docs/content_review/t1/T1_E01.md`
-- **Entblockt:** Analog zu `T8_E01`/`T9_E01` als dossierbasierter Entwurf (`reviewStatus: needsReview`) anlegen; Rechtsaussagen explizit zur fachjuristischen QM-Prüfung markieren (keine Freigabe als `approved`).
+- **Status:** `IN_PROGRESS` — Code-/Inhalts-Commit `5b3d9b3b5b0b1b7cf37c3baea2e68a4735dd253c` (DEV-Run für diesen SHA noch nicht erfasst).
+- **Entblockt:** Als dossierbasierter Entwurf (`reviewStatus: needsReview`) angelegt; Rechtsaussagen sind ausdrücklich zur fachjuristischen QM-Prüfung markiert.
 
 ## `CONTENT-21` · `P1` · `OPEN` — T1_E02 Basis-Textdatei (DE, `needsReview`)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/01_Recherche_Track1_Erde_Indoor.md`, `docs/content_review/part_template.md`
