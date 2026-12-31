@@ -94,9 +94,9 @@ on:
 permissions:
   contents: read
 
-# Keep only the newest queued main-branch pipeline.
+# Keep only the newest queued main-branch push pipeline; never cancel manual dispatch runs.
 concurrency:
-  group: dev-build-pipeline-${{ github.ref }}
+  group: dev-build-pipeline-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -146,6 +146,8 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
           INPUT_RUN_DEFAULT_PIPELINE: ${{ inputs.run_default_pipeline }}
           INPUT_ENABLE_SCREENSHOTS: ${{ inputs.enable_screenshots }}
           INPUT_SCREENS: ${{ inputs.screens }}
@@ -167,7 +169,10 @@ jobs:
           fi
 
           if [[ "$EVENT_NAME" == "push" ]]; then
-            base="$BASE_SHA"
+            # Compare against the last successful DEV pipeline run so cancelled lib/ runs
+            # never drop Schicht 3 (Android APK) when a tool/ or test/ commit lands next.
+            last_green="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/dev-build-pipeline.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""' 2>/dev/null || true)"
+            base="${last_green:-$BASE_SHA}"
             if [[ -n "$base" && ! "$base" =~ ^0+$ ]] && ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
               git fetch --no-tags origin "$base" || true
             fi
