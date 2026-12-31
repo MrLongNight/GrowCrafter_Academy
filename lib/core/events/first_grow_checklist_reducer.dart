@@ -18,6 +18,14 @@ enum FirstGrowStepId {
   completeCourse,
 }
 
+/// Whether [event] advances one of the guided-first-grow checklist steps.
+bool isFirstGrowChecklistEvent(GameEvent event) =>
+    event is EquipmentPurchased ||
+    event is GrowModeUnlocked ||
+    event is SeedPlanted ||
+    event is PlantCarePerformed ||
+    event is CourseCompleted;
+
 /// Applies a domain [event] to the persisted 5-step checklist flags.
 ///
 /// Existing `true` flags are never cleared so manual toggles stay intact.
@@ -29,6 +37,8 @@ List<bool> applyFirstGrowEvent(List<bool> current, GameEvent event) {
   switch (event) {
     case EquipmentPurchased():
       next[FirstGrowStepId.buyStarterItems.index] = true;
+    case GrowModeUnlocked():
+      next[FirstGrowStepId.openGrowTent.index] = true;
     case SeedPlanted():
       next[FirstGrowStepId.startPlant.index] = true;
     case PlantCarePerformed():
@@ -45,8 +55,7 @@ List<bool> applyFirstGrowEvent(List<bool> current, GameEvent event) {
         BoostExpired() ||
         ClockMovedBackwards() ||
         CatchUpCapped() ||
-        SaveFailed() ||
-        GrowModeUnlocked():
+        SaveFailed():
       break;
   }
   return List<bool>.unmodifiable(next);

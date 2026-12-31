@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:growcrafter_academy/core/events/first_grow_checklist_reducer.dart';
 import 'package:growcrafter_academy/core/events/game_event.dart';
 import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
@@ -52,8 +53,44 @@ final class GameSession extends Notifier<GameState?> {
   List<GameEvent> get pendingEvents =>
       List<GameEvent>.unmodifiable(_pendingEvents);
 
-  /// Queues typed domain events for the UI to consume.
-  set pendingEvents(List<GameEvent> events) => _pendingEvents.addAll(events);
+  /// Queues events and persists any matching guided-first-grow progress.
+  set pendingEvents(List<GameEvent> events) {
+    _pendingEvents.addAll(events);
+    _applyFirstGrowEvents(events);
+  }
+
+  void _applyFirstGrowEvents(List<GameEvent> events) {
+    final current = state;
+    if (current == null) return;
+
+    final checklistEvents = events
+        .where(isFirstGrowChecklistEvent)
+        .toList(growable: false);
+    if (checklistEvents.isEmpty) return;
+
+    final rawChecklist = current.progress['firstGrowChecklist'];
+    final checklist = rawChecklist is Map
+        ? Map<String, Object?>.from(rawChecklist)
+        : <String, Object?>{};
+    final rawCompleted = checklist['completed'];
+    final completed = rawCompleted is List
+        ? rawCompleted
+            .map((value) => value == true)
+            .toList(growable: false)
+        : const <bool>[];
+
+    var next = completed;
+    for (final event in checklistEvents) {
+      next = applyFirstGrowEvent(next, event);
+    }
+    if (_sameChecklistFlags(completed, next)) return;
+
+    checklist['completed'] = next;
+    final progress = Map<String, Object?>.of(current.progress)
+      ..['firstGrowChecklist'] = checklist;
+    state = current.copyWith(progress: progress);
+    scheduleSave();
+  }
 
   /// Returns and clears events accumulated since the previous read.
   List<GameEvent> takeEvents() {
@@ -91,6 +128,14 @@ final class GameSession extends Notifier<GameState?> {
     }
     await _saveTrigger!.saveImmediately(current);
   }
+}
+
+bool _sameChecklistFlags(List<bool> left, List<bool> right) {
+  if (left.length != right.length) return false;
+  for (var index = 0; index < left.length; index++) {
+    if (left[index] != right[index]) return false;
+  }
+  return true;
 }
 
 /// Injectable clock shared by lifecycle and foreground services.
