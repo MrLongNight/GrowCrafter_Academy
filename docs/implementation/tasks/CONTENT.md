@@ -10,9 +10,10 @@
 - **Status:** `IN_PROGRESS` — Code-/Inhalts-Commit `5b3d9b3b5b0b1b7cf37c3baea2e68a4735dd253c` (DEV-Run für diesen SHA noch nicht erfasst).
 - **Entblockt:** Als dossierbasierter Entwurf (`reviewStatus: needsReview`) angelegt; Rechtsaussagen sind ausdrücklich zur fachjuristischen QM-Prüfung markiert.
 
-## `CONTENT-21` · `P1` · `OPEN` — T1_E02 Basis-Textdatei (DE, `needsReview`)
+## `CONTENT-21` · `P1` · `IN_PROGRESS` — T1_E02 Basis-Textdatei (DE, `needsReview`)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/01_Recherche_Track1_Erde_Indoor.md`, `docs/content_review/part_template.md`
 - **Ziel-Dateien:** `docs/content_review/t1/T1_E02.md`
+- **Status:** `IN_PROGRESS` — Code-/Inhalts-Commit `0e7f164507e347383d7e64ccfeb5ddd59dda514f` (DEV-Run für diesen SHA noch nicht erfasst).
 - Dossierbasierter Entwurf nach `part_template.md` (`reviewStatus: needsReview`) inkl. Lernziele & Fragenpool-Entwurf; kein `approved`.
 
 ## `CONTENT-22` · `P1` · `OPEN` — T1_E03 Basis-Textdatei (DE, `needsReview`)
