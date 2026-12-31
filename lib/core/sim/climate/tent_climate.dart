@@ -36,6 +36,29 @@ final class TentClimate {
       ? null
       : dayTempCelsius! - nightTempCelsius!;
 
+  /// Copies this snapshot, optionally clearing either phase sample.
+  TentClimate copyWith({
+    double? temperatureCelsius,
+    double? relativeHumidityPercent,
+    double? airExchangeEffectiveness,
+    double? dayTempCelsius,
+    bool clearDayTempCelsius = false,
+    double? nightTempCelsius,
+    bool clearNightTempCelsius = false,
+  }) => TentClimate(
+    temperatureCelsius: temperatureCelsius ?? this.temperatureCelsius,
+    relativeHumidityPercent:
+        relativeHumidityPercent ?? this.relativeHumidityPercent,
+    airExchangeEffectiveness:
+        airExchangeEffectiveness ?? this.airExchangeEffectiveness,
+    dayTempCelsius: clearDayTempCelsius
+        ? null
+        : dayTempCelsius ?? this.dayTempCelsius,
+    nightTempCelsius: clearNightTempCelsius
+        ? null
+        : nightTempCelsius ?? this.nightTempCelsius,
+  );
+
   /// Serializes the current climate for deterministic minute smoothing.
   Map<String, Object?> toJson() => {
     'temperatureCelsius': temperatureCelsius,
@@ -92,10 +115,11 @@ final class TentClimate {
     required double plantTranspirationLoad,
     TentClimate? previous,
   }) {
+    final lampOn = equipment.timer.isOnAt(simTimeUtc.toUtc().hour);
     final target = TentClimate.calculate(
       room: room,
       equipment: equipment.toClimateProfile(),
-      lampOn: equipment.timer.isOnAt(simTimeUtc.toUtc().hour),
+      lampOn: lampOn,
       plantTranspirationLoad: plantTranspirationLoad,
     );
     final temperature = previous == null ? target.temperatureCelsius : previous.temperatureCelsius + (target.temperatureCelsius - previous.temperatureCelsius) * climateSmoothingFactor;
@@ -104,8 +128,10 @@ final class TentClimate {
       dayTempCelsius: lampOn ? temperature : previous?.dayTempCelsius,
       nightTempCelsius: lampOn ? previous?.nightTempCelsius : temperature,
       relativeHumidityPercent:
-          previous.relativeHumidityPercent +
-          (target.relativeHumidityPercent - previous.relativeHumidityPercent) *
+          (previous?.relativeHumidityPercent ?? target.relativeHumidityPercent) +
+          (target.relativeHumidityPercent -
+                  (previous?.relativeHumidityPercent ??
+                      target.relativeHumidityPercent)) *
               climateSmoothingFactor,
       airExchangeEffectiveness: target.airExchangeEffectiveness,
     );
