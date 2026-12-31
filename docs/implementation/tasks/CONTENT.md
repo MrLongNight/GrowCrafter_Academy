@@ -8,7 +8,7 @@
 - **Ziel-Dateien (neu anlegen, Einzeldatei-Commits erlaubt — 1 Commit je SVG):** `docs/content_review/svg/t1_learning_path.svg`, `docs/content_review/svg/t1_three_tier_unlock.svg`
 - Beide fehlenden Übersichts-Infografiken sauber als **SVG** mit exakten deutschen Labels anlegen: (1) Lernpfad `T1_E01–E06` inkl. `T1_E04` (`seedshop_starter_bridge`), (2) 3-Stufen-/Freischalt-Ablauf mit XP-Werten direkt aus `game_assets/runtime/data/skill_tree.json` (**`+60 XP`** / **`+250 XP`**). Keine eigenen Kurstexte erfinden; wartet **nicht** auf Dossier `01_`.
 
-## `CONTENT-07` · `P0` · `OPEN` — Single-Source-of-Truth Kurs-Exporter (eBook / Weedify / WeedTube)
+## `CONTENT-07` · `P0` · `IN_PROGRESS` — Single-Source-of-Truth Kurs-Exporter (eBook / Weedify / WeedTube)
 - **Ziel-Dateien (neu anlegen):** `tool/content/export_course_formats.py`, `tool/content/test_export_course_formats.py`
 - Deterministischer Python-Konverter + Unit-Tests: liest eine kanonische Kurs-Markdown-Datei nach `docs/content_review/part_template.md` und erzeugt strukturierte JSON-Ableitungen für **eBook** (Abschnitte/Metadaten), **Podcast „Weedify“** (Sprecherskript + Kapitelmarker) und **Video „WeedTube“** (Storyboard-Szenen). Ändert niemals `reviewStatus`.
 
@@ -78,3 +78,12 @@
 - Combined Status für alle drei SHAs enthält ausschließlich `pre-commit.ci - push` mit `error`. Die Ziel-URLs lauten: caea8c0: https://results.pre-commit.ci/run/github/1486432070/1798684439.W-Tsei-UTSOhuwgZMBofOw ; c6a89e3: https://results.pre-commit.ci/run/github/1486432070/1798684839.RS8iPg7TRkiM9o_c03hoHA ; d8dabf6: https://results.pre-commit.ci/run/github/1486432070/1798685414.lNBvfUhdQamHRQ2aeNqB6g . Gemäß Lane-Kopfnotiz ist dieser Check wegen fehlender `.pre-commit-config.yaml` ausdrücklich zu ignorieren.
 - Aktueller main-HEAD zum Prüfzeitpunkt: `95e3c4bd6272c12dded0ffb3fc6bcbaca38f2f9a` (Commit `[GAME-03] Document missing session notifier and event entry points`, 31.12.2026 02:59:02Z). Auch für diesen SHA ergab die Push-Abfrage `workflow_runs=[]`; Combined Status enthält nur den ignorierbaren `pre-commit.ci - push`-Fehler unter https://results.pre-commit.ci/run/github/1486432070/1798685944.1-jKJpEOTfOqCksswuAU5Q . Damit liegt für keinen der geprüften SHAs ein DEV-CI-Erfolg vor.
 - Konsequenz: CONTENT-06 bleibt `IN_PROGRESS`; `READY_FOR_QM` wird nicht gesetzt. Fehlender Nachweis ist ein nicht gestarteter DEV-Push-Workflow, kein belegter SVG-/Skill-Tree-Fehler. KI-Lerninhalte bleiben `needsReview`; kein `approved` gesetzt.
+
+
+## Laufnotiz 31.12.2026 04:16 CET — CONTENT-07 gestartet
+- Task-Auswahl: CONTENT-06 war IN_PROGRESS; DEV · Build Pipeline Run #463 (Run-ID 52892587483, SHA 7f149ad4a7fd6f244bd85384bdf6399257a47e6e) lief bei der Prüfung noch. Daher wurde gemäß Lane-Regel der höchste OPEN-Task mit anderen Ziel-Dateien gewählt: CONTENT-07.
+- Referenz gelesen: docs/content_review/part_template.md. Der Exporter nimmt eine vom Nutzer/Repository bereitgestellte kanonische Markdown-Datei entgegen; es wurden keine Kursinhalte erfunden.
+- Implementierung: tool/content/export_course_formats.py erzeugt deterministische JSON-Ausgaben für eBook, Weedify und WeedTube. reviewStatus wird unverändert durchgereicht und standardmäßig nur bei fehlendem Frontmatter als needsReview abgebildet; es wird niemals approved gesetzt.
+- Tests: tool/content/test_export_course_formats.py deckt deterministische Ausgabe, drei Zielformate, Kapitel/Szenen, Reviewstatus und ungültige Eingaben ab.
+- Code-Commits auf main: eb147d1b85cc13e9937088f551950d64ca46c797 (Exporter), db3babbf69dc0e39a105b00adbf8eb030c843251 (Tests), c6009c140658109da58e9320cf300e96ec594682 (Heading-only Sections-Korrektur). Task CONTENT-07 bleibt IN_PROGRESS; Code-SHA: c6009c140658109da58e9320cf300e96ec594682.
+- Kein lokaler Testlauf ausgeführt; DEV-CI wird für die gepushten SHAs über GitHub Actions geprüft. Keine Freigabe und keine KI-Lerninhalte geändert.
