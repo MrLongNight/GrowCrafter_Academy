@@ -27,14 +27,6 @@ abstract final class SceneAudioRouter {
       SceneAudioAction.plant: 's04.seed.plant',
       SceneAudioAction.water: 's04.water',
     },
-    SceneId.s09JobLager: {
-      SceneAudioAction.purchase: 'global.ui.button',
-      SceneAudioAction.alert: 'global.ui.error',
-    },
-    SceneId.s10Entsorgung: {
-      SceneAudioAction.harvest: 's04.curing.workflow',
-      SceneAudioAction.alert: 'global.ui.error',
-    },
   };
 
   /// Returns the matrix cue for [scene] and [action], or null if unmapped.
