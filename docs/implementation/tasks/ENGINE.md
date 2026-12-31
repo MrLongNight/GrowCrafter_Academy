@@ -20,6 +20,7 @@
 - Konstante `kEnableCosmeticIap = false` anlegen; zugehörige Kosmetik-Sektion in `SettingsScreen` nur rendern wenn Flag `true` (im Release 1.0 unsichtbar); Widget-Test für `false` und `true`.
 
 ## `GAME-02` · `P1` · `OPEN` — Economy-Balance
+- **BLOCKED:** `startingCoins` steht bereits auf 500; der verlangte Nachweis für den zweiten Grow ist mit den Task-Angaben nicht reproduzierbar, weil weder konkrete Samen-/Substrat-Produkt-IDs und Kaufpreise noch die zu zählenden Lager-Schichten/Erntemengen festgelegt sind. Die referenzierte Testdatei `test/core/economy/economy_balance_test.dart` existiert aktuell nicht.
 - **Ziel-Dateien:** `lib/core/config/*`, `test/core/economy/economy_balance_test.dart`
 - Startset + erste Samen mit 500 Coins (getestet: 457 Coins); zusätzlich Unit-Test absichern, dass zweiter Grow (1× Starter-Samen + Substrat-Nachkauf) aus ≤ 2 Lager-Schichten oder 1 Ernte erreichbar ist.
 
