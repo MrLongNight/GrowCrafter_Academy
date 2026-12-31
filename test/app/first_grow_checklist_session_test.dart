@@ -83,4 +83,32 @@ void main() {
     expect(checklist['dismissed'], true);
     expect(checklist['source'], 'manual');
   });
+  test('grow-mode unlock also completes the open-tent step', () {
+    final container = ProviderContainer(
+      overrides: [gameSessionProvider.overrideWith(GameSession.new)],
+    );
+    addTearDown(container.dispose);
+
+    final initial = GameState.initial(
+      nowUtc: DateTime.utc(2026, 1, 1),
+      rng: SeededRng(9),
+    );
+    final session = container.read(gameSessionProvider.notifier)
+      ..currentState = initial.copyWith(
+        progress: {
+          ...initial.progress,
+          'firstGrowChecklist': {
+            'completed': [false, false, false, false, false],
+            'dismissed': false,
+          },
+        },
+      );
+
+    session.pendingEvents = const [GrowModeUnlocked()];
+    final checklist =
+        session.currentState!.progress['firstGrowChecklist']!
+            as Map<String, Object?>;
+    expect(checklist['completed'], [false, true, false, false, false]);
+  });
+
 }
