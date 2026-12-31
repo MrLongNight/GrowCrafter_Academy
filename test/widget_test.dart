@@ -84,7 +84,15 @@ void main() {
     final homeContext = tester.element(find.byType(Scaffold).first);
     expect(Localizations.localeOf(homeContext).languageCode, 'de');
 
-    await tester.tap(find.byKey(const Key('city-map-settings')));
+    await tester.tap(
+      find.byKey(const Key('city-map-destination-s03Wohnzimmer')),
+    );
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 7001));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.byKey(const Key('world-hud-settings')));
     await tester.pumpAndSettle();
 
     expect(find.text('Sprache'), findsOneWidget);
@@ -104,7 +112,7 @@ void main() {
 
     final englishHomeContext = tester.element(find.byType(Scaffold).first);
     expect(Localizations.localeOf(englishHomeContext).languageCode, 'en');
-    expect(find.byKey(const Key('city-map-settings')), findsOneWidget);
+    expect(find.byKey(const Key('world-stage-S03_wohnzimmer')), findsOneWidget);
   });
 
   testWidgets(
@@ -161,7 +169,15 @@ void main() {
       tester.view.physicalSize = const Size(1920, 1080);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byKey(const Key('city-map-settings')));
+      await tester.tap(
+        find.byKey(const Key('city-map-destination-s03Wohnzimmer')),
+      );
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 7001));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.tap(find.byKey(const Key('world-hud-settings')));
       await tester.pumpAndSettle();
 
       final settingsConstraints = tester.widget<ConstrainedBox>(
