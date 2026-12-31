@@ -43,9 +43,10 @@
 - Read-only Python-Validator + Unit-Tests für `docs/assets/AUDIO_NEEDS_MATRIX.md`: prüft eindeutige Cue-IDs, gültige Prioritäten (`P0-MVP`/`P1-Polish`/`P2-Nice`), OGG-Dateinamen ohne Leerzeichen und sechs konsistente Tabellenspalten.
 - Code-SHA (letzter Commit): `20d67b5de031d714d2df2058f1c8d1cd8256c02b` (Validator: `9e0ede11acdda7091804c936e0293bf6f3e2b22a`; Tests: `301a758471553c185033c05921b671b646458864`; abschließende Testdatei-Korrektur: `20d67b5de031d714d2df2058f1c8d1cd8256c02b`).
 
-## `AUDIO-11` · `P2` · `OPEN` — Audio-Manifest-zu-Dispatcher-Bridge
+## `AUDIO-11` · `P2` · `IN_PROGRESS` — Audio-Manifest-zu-Dispatcher-Bridge
 - **Ziel-Dateien (neu anlegen):** `lib/core/audio/audio_cue_manifest_bridge.dart`, `test/core/audio/audio_cue_manifest_bridge_test.dart`
-- Extrahiert aus `audio_manifest.json` ausschließlich explizit als `approved` markierte Cue-IDs als unveränderliche Allowlist für `AudioCueDispatcher` (`pending_approval` bleibt immer ausgeschlossen); mit Unit-Tests ohne Audio-Hardware.
+- Extrahiert aus dem generierten `audio_manifest.json` ausschließlich Einträge mit exakt `status: approved` als unveränderliche Allowlist; fehlende/fehlerhafte Einträge und `pending_approval` bleiben ausgeschlossen. Unit-Tests ohne Audio-Hardware.
+- Code-SHAs: Bridge `4fc842507503051ab3d77ad2b6ca027604e3b7cf`; Tests `dddbdb99ae88dfe0ea9f1b1ce0603c6bc3efa98e`.
 
 ## `AUDIO-05B` · `P1` · `BLOCKED` *(wartet auf Nutzer-Hörfreigabe der OGG-Cues)* — Freigegebene OGG-Cues anbinden
 - Sobald Cues vom Nutzer freigegeben sind, über `OggAudioService` (`AUDIO-05A`, erledigt), `audio_manifest.json` (`AUDIO-06`, erledigt) und `AudioCueDispatcher` (`AUDIO-09`) einbinden.
