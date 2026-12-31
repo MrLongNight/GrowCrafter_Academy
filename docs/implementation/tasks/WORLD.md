@@ -10,6 +10,7 @@
 - S03 braucht sichtbare, funktionierende Tür → S04 (Grow-Raum) und Balkontür → S07; Positionen gegen echtes `S03.../cleanplate_full.webp` prüfen (Badges sichtbar). S04 nur über S03, S07 nur über S03 (kein eigenes Gebäude). `[ci:screenshots=s03_wohnzimmer]`
 
 ## `WORLD-14` · `P0` · `IN_PROGRESS` — Stadtkarte: Pins korrekt, keine gesperrten Szenen, kein 7-Icon-Menü
+- BLOCKED: Die im Task verbindlich referenzierte `docs/qm-draft-world13-15.patch` ist auf `main` nicht vorhanden (GitHub Contents API: 404); der darin dokumentierte Soll-/Test-Fix kann deshalb nicht geprüft werden.
 - Code-SHA: `1658b15721c946e543557d01a873e2efb3621c58`
 - **Ziel-Dateien:** `lib/ui/game/city_map_screen.dart`, `lib/app/my_app.dart`, `test/ui/game/city_map_screen_test.dart`, `test/widget_test.dart`, `test/app/my_app_navigation_test.dart`
 - Pins an `city_master.webp` kalibrieren (Stadtpark oben links im Park), S07-Pin entfernen, gesperrte Szenen ausblenden, Aktions-Toolbar entfernen (Funktionen über Welt-HUD). Referenz-Entwurf: [`qm-draft-world13-15.patch`](../qm-draft-world13-15.patch) (dort nur 1 Test offen: `my_app_navigation_test` „wires default warehouse job…“ — Ursache sauber lösen, Test nicht abschwächen). `[ci:screenshots=city_map]`
