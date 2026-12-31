@@ -15,7 +15,7 @@
 - Pins an `city_master.webp` kalibrieren (Stadtpark oben links im Park), S07-Pin entfernen, gesperrte Szenen ausblenden, Aktions-Toolbar entfernen (Funktionen über Welt-HUD). Referenz-Entwurf: [`qm-draft-world13-15.patch`](../qm-draft-world13-15.patch) (dort nur 1 Test offen: `my_app_navigation_test` „wires default warehouse job…“ — Ursache sauber lösen, Test nicht abschwächen). `[ci:screenshots=city_map]`
 
 ## `WORLD-15` · `P0` · `IN_PROGRESS` — S04 Grow-Raum: echte Szene statt Code-Zelt, Tagebuch-Panel prüfen
-- Code-SHA: `9d3d93908784cd71a6183d417aba2b9ed93415e9`
+- Code-SHA: `b20ae5a59a17628d81d675c0efdff0e5ececc5aa`
 - **Ziel-Dateien:** `lib/game/tent_interior_stage.dart`, `lib/ui/game/grow_room_screen.dart`, `test/ui/game/grow_room_screen_test.dart`
 - `TentInteriorStage` nutzt `S04.../cleanplate_full.webp` / `tent_interior_cleanplate_full.webp` statt `_TentRoomPainter` (nur Fallback). Platzhalter-Panel „Grow-Tagebuch“ im `GrowRoomScreen` entfernen oder mit echten Verlaufsdaten füllen (`WORLD-04`). 3D-Pflanzen sichtbar sobald gepflanzt. `[ci:screenshots=s04_grow_room]`
 
