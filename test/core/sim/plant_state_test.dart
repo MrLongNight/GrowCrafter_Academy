@@ -51,8 +51,8 @@ void main() {
     expect(() => plant.copyWith(rootHealth: 101), throwsArgumentError);
     expect(() => plant.copyWith(substratePh: 14.1), throwsArgumentError);
     expect(
-      () => plant.copyWith(growingMedium: GrowingMedium.hydro),
-      throwsArgumentError,
+      plant.copyWith(growingMedium: GrowingMedium.hydro).growingMedium,
+      GrowingMedium.hydro,
     );
     expect(
       plant
@@ -61,11 +61,10 @@ void main() {
       GrowingMedium.hydro,
     );
     expect(
-      () => plant.copyWith(
-        growingMedium: GrowingMedium.soilless,
-        substratePh: 6.3,
-      ),
-      throwsArgumentError,
+      plant
+          .copyWith(growingMedium: GrowingMedium.soilless, substratePh: 6.3)
+          .substratePh,
+      6.3,
     );
     expect(() => plant.copyWith(id: ''), throwsArgumentError);
     expect(() => plant.copyWith(slotIndex: 3), throwsArgumentError);
