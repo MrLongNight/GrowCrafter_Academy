@@ -60,6 +60,7 @@
 
 ## `CHAR` — Ausgelagert nach [`CHAR.md`](CHAR.md)
 - 3D-Charakter-Pipeline (`CHAR-15F`, `CHAR-15I`, `CHAR-15G`, `CHAR-15H` offen in [`docs/implementation/tasks/CHAR.md`](CHAR.md)).
+- BLOCKED: `CHAR-15F` — die Frontalprojektion muss anhand des echten `apose.png` pixelgenau auf die Gesichtsregion kalibriert werden; der GitHub-Datei-Connector liefert für das binäre PNG hier keinen visuellen Bildinhalt, daher wäre eine unüberprüfte UV-/Crop-Zuordnung spekulativ.
 
 ## `CHAR-11` · `P2` · `BLOCKED` — 2D-C01-Altlasten entfernen
 - Erst nach Referenzsuche + Nutzer-`JA`.
