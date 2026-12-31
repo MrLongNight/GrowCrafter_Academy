@@ -61,6 +61,26 @@ void main() {
     audio.dispose();
   });
 
+  test('copies the approved allowlist at construction time', () async {
+    final backend = _FakeAudioBackend();
+    final audio = AudioService(backend: backend, availableAssets: {plantAsset});
+    final approvedCueIds = <String>{'s04.seed.plant'};
+    final dispatcher = AudioCueDispatcher(
+      onPlayCue: (target) => audio.play(_toAudioCue(target)),
+      approvedCueIds: approvedCueIds,
+    );
+    approvedCueIds.clear();
+
+    final played = await dispatcher.dispatch(
+      sceneFolderName: SceneId.s04SchlafzimmerGrowzelt.folderName,
+      action: SceneAudioAction.plant,
+    );
+
+    expect(played, isTrue);
+    expect(backend.played, [plantAsset]);
+    await audio.dispose();
+  });
+
   test('keeps pending approval cues silent when not allowlisted', () async {
     final backend = _FakeAudioBackend();
     final audio = AudioService(backend: backend, availableAssets: {plantAsset});
