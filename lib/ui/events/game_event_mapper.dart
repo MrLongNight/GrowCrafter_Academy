@@ -20,6 +20,10 @@ String localizeGameEvent(AppLocalizations localizations, GameEvent event) {
     ClockMovedBackwards() => localizations.game_event_clock_moved_backwards,
     CatchUpCapped() => localizations.game_event_catch_up_capped,
     GrowModeUnlocked() => localizations.game_event_grow_mode_unlocked,
+    CourseCompleted() => localizations.game_event_course_completed,
+    EquipmentPurchased() => localizations.game_event_equipment_purchased,
+    SeedPlanted() => localizations.game_event_seed_planted,
+    PlantCarePerformed() => localizations.game_event_plant_care_performed,
     OfflineSummary(
       :final realTime,
       :final simulatedTime,

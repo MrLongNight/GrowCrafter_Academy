@@ -32,6 +32,10 @@ void main() {
       const ClockMovedBackwards(),
       const CatchUpCapped(),
       const GrowModeUnlocked(),
+      const CourseCompleted(),
+      const EquipmentPurchased(),
+      const SeedPlanted(),
+      const PlantCarePerformed(),
     ];
 
     expect(
@@ -50,6 +54,10 @@ void main() {
     expect(events[9].severity, GameEventSeverity.warning);
     expect(events[10].severity, GameEventSeverity.warning);
     expect(events[11].severity, GameEventSeverity.success);
+    expect(events[12].severity, GameEventSeverity.success);
+    expect(events[13].severity, GameEventSeverity.success);
+    expect(events[14].severity, GameEventSeverity.success);
+    expect(events[15].severity, GameEventSeverity.info);
     expect(events[0].learnLinkId, 'plant-stages');
     expect(events[0].parameters['fromStageIndex'], 1);
     expect(events[0].parameters['toStageIndex'], 2);
@@ -80,5 +88,9 @@ void main() {
     expect(events[9].parameters, isEmpty);
     expect(events[10].parameters, isEmpty);
     expect(events[11].parameters, isEmpty);
+    expect(events[12].parameters, isEmpty);
+    expect(events[13].parameters, isEmpty);
+    expect(events[14].parameters, isEmpty);
+    expect(events[15].parameters, isEmpty);
   });
 }

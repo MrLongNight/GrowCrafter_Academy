@@ -35,6 +35,18 @@ enum GameEventMessageKey {
 
   /// The player unlocked the grow simulation mode.
   growModeUnlocked,
+
+  /// The player completed a course part or exam.
+  courseCompleted,
+
+  /// The player purchased equipment or seeds.
+  equipmentPurchased,
+
+  /// The player planted a seed.
+  seedPlanted,
+
+  /// The player performed a care action on a plant.
+  plantCarePerformed,
 }
 
 /// Presentation severity for a game event.
@@ -389,6 +401,66 @@ final class GrowModeUnlocked extends GameEvent {
 
   @override
   GameEventSeverity get severity => GameEventSeverity.success;
+
+  @override
+  Map<String, Object?> get parameters => const {};
+}
+
+/// Emitted when the player completes a course part or exam.
+final class CourseCompleted extends GameEvent {
+  /// Creates a course-completed event.
+  const new({super.learnLinkId});
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.courseCompleted;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.success;
+
+  @override
+  Map<String, Object?> get parameters => const {};
+}
+
+/// Emitted when the player purchases equipment or seeds.
+final class EquipmentPurchased extends GameEvent {
+  /// Creates an equipment-purchased event.
+  const new({super.learnLinkId});
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.equipmentPurchased;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.success;
+
+  @override
+  Map<String, Object?> get parameters => const {};
+}
+
+/// Emitted when the player plants a seed.
+final class SeedPlanted extends GameEvent {
+  /// Creates a seed-planted event.
+  const new({super.learnLinkId});
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.seedPlanted;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.success;
+
+  @override
+  Map<String, Object?> get parameters => const {};
+}
+
+/// Emitted when the player performs a care action on a plant.
+final class PlantCarePerformed extends GameEvent {
+  /// Creates a plant-care-performed event.
+  const new({super.learnLinkId});
+
+  @override
+  GameEventMessageKey get messageKey => GameEventMessageKey.plantCarePerformed;
+
+  @override
+  GameEventSeverity get severity => GameEventSeverity.info;
 
   @override
   Map<String, Object?> get parameters => const {};

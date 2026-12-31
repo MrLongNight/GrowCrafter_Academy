@@ -4,9 +4,9 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml` im Repo) — maßgeblich ist nur `DEV · Build Pipeline`. **Mehrere aufeinanderfolgende Einzeldatei-Commits sind ausdrücklich erlaubt** (kein atomarer Multi-File-Commit nötig).
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
-## `GAME-03` · `P0` · `BLOCKED` — Guided First Grow (automatische Checkliste)
-- **Ziel-Dateien:** `lib/core/events/game_event.dart`, `lib/app/game_session.dart`, `lib/ui/game/first_grow_checklist.dart`, `test/core/events/game_event_checklist_test.dart`
-- BLOCKED: `FirstGrowChecklist` enthält nur caller-gelieferte Texte und Bool-Werte, aber keine stabilen IDs oder fachliche Zuordnung der fünf Schritte zu den vier Events; ein Event→Schritt-Reducer wäre daher spekulativ.
+## `GAME-03` · `P0` · `IN_PROGRESS` — Guided First Grow (automatische Checkliste)
+- **Ziel-Dateien:** `lib/core/events/game_event.dart`, `lib/core/events/first_grow_checklist_reducer.dart`, `lib/ui/events/game_event_mapper.dart`, `lib/l10n/app_de.arb`, `lib/l10n/app_en.arb`, `test/core/events/game_event_test.dart`, `test/core/events/game_event_checklist_test.dart`
+- Entblockt & Kern umgesetzt: 4 `GameEvent`-Typen (`CourseCompleted`, `EquipmentPurchased`, `SeedPlanted`, `PlantCarePerformed`), l10n-Keys (DE/EN), `localizeGameEvent`-Switch und reiner Reducer `FirstGrowStepId` / `applyFirstGrowEvent` (Schritte `0..4`). Wartet auf grüne `DEV · Build Pipeline` für Abnahme.
 
 ## `GAME-02` · `P1` · `IN_PROGRESS` — Economy-Balance
 - **Ziel-Dateien:** `lib/core/config/job_config.dart`, `test/core/economy/economy_balance_test.dart`

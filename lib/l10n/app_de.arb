@@ -244,6 +244,22 @@
   "@game_event_grow_mode_unlocked": {
     "description": "Notice that the player unlocked the grow simulation mode."
   },
+  "game_event_course_completed": "Kursteil abgeschlossen.",
+  "@game_event_course_completed": {
+    "description": "Notice that the player completed a course part or exam."
+  },
+  "game_event_equipment_purchased": "Ausrüstung oder Samen gekauft.",
+  "@game_event_equipment_purchased": {
+    "description": "Notice that the player bought equipment or seeds."
+  },
+  "game_event_seed_planted": "Samen eingepflanzt.",
+  "@game_event_seed_planted": {
+    "description": "Notice that the player planted a seed."
+  },
+  "game_event_plant_care_performed": "Pflegeaktion durchgeführt.",
+  "@game_event_plant_care_performed": {
+    "description": "Notice that the player performed a plant care action."
+  },
   "settings_screen_exams_enabled": "Teilprüfungen aktivieren",
   "@settings_screen_exams_enabled": {
     "description": "Toggle course exams on or off."
