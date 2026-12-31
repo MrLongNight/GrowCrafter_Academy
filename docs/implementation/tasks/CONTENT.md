@@ -26,8 +26,8 @@
 ## `CONTENT-15` · `P1` · `IN_PROGRESS` — Curriculum-Fortschritts-Resolver (Runtime-Adapter)
 - **Ziel-Dateien (neu anlegen):** `lib/data/content/curriculum_progress_resolver.dart`, `test/data/content/curriculum_progress_resolver_test.dart`
 - Reines Dart-Mapping über die `skill_tree.json`-Struktur (`Track`/`Stage`/`Unit`/`prerequisite_stage_ids`/`unlocks_categories`): berechnet freigeschaltete Kursteile und Shop-Kategorien aus bestandenen IDs; Unit-Tests nutzen `package:flutter_test/flutter_test.dart`.
-- Code-SHA: `08e1908b8e37352a007958b300e829df9337b21c` (Resolver, nach CI-Formatkorrektur; Tests: `7c4a735146a50b7ceb008e65863bd680c9989248`).
-- DEV · Build Pipeline: Run-ID `52941342537` — FAILURE (Run #551); Flutter-Formatierung meldete ausschließlich Formatabweichungen in diesem Resolver, Analyze/Tests wurden übersprungen. Mit Commit `08e1908b8e37352a007958b300e829df9337b21c` korrigiert; DEV-Push-Run für den neuen SHA unmittelbar abgefragt, noch nicht zugeordnet.
+- Code-SHA: `f79c367f03a799f88332b872619625592f3efbe6` (Resolver inkl. transitiver Prerequisite-Auflösung; Tests: `7c4a735146a50b7ceb008e65863bd680c9989248`).
+- DEV · Build Pipeline: Run-ID `52944398360` — FAILURE (Run #557); Format, Analyze und Unit/Widget-Tests erfolgreich, zwei unabhängige UI-Tests (`test/ui/game/disposal_screen_test.dart`, `test/ui/shop/seedshop_screen_test.dart`) fehlgeschlagen. Kein grünes Gate für diesen SHA.
 
 ## `AUDIO-08` · `P1` · `IN_PROGRESS` — Audio-Cue-Abdeckungsreport (Matrix vs. Router vs. Runtime)
 - **Ziel-Dateien:** `tool/audio/report_audio_coverage.py`, `tool/audio/test_report_audio_coverage.py`
@@ -35,9 +35,10 @@
 - Code-SHA: `9dda5943fff1d02f1d58884542bdf06875c86d24` (Report); Tests-Commit: `8886caf36c4bb06a0460bb176c1e29b7c3d4971b`.
 - DEV · Build Pipeline: Run-ID `52939601991` — QUEUED für den exakten Code-SHA.
 
-## `AUDIO-09` · `P2` · `OPEN` — Szenen-Audio-Cue-Dispatcher (Vorbereitung `AUDIO-05B`)
-- **Ziel-Dateien (neu anlegen):** `lib/core/audio/audio_cue_dispatcher.dart`, `test/core/audio/audio_cue_dispatcher_test.dart`
-- Koppelt `SceneAudioRouter` an `AudioService`: spielt nur explizit freigegebene Cue-IDs aus einer injizierten Allowlist ab (`pending_approval` bleibt stumm), mit Unit-Tests ohne Audio-Hardware.
+## `AUDIO-09` · `P2` · `IN_PROGRESS` — Szenen-Audio-Cue-Dispatcher (Vorbereitung `AUDIO-05B`)
+- **Ziel-Dateien (neu angelegt):** `lib/core/audio/audio_cue_dispatcher.dart`, `test/core/audio/audio_cue_dispatcher_test.dart`
+- Koppelt `SceneAudioRouter` an `AudioService`: spielt nur explizit freigegebene Cue-IDs aus einer injizierten Allowlist ab; nicht freigegebene bzw. `pending_approval`-Cues bleiben stumm. Vier Unit-Tests ohne Audio-Hardware.
+- Code-SHA: `23a4491643212bc90dc310cabacb325452692c9e` (Tests; Dispatcher: `e362ca3796130698d8a057229b3a77a67ace3ce`).
 
 ## `CONTENT-16` · `P2` · `OPEN` — Review-Frontmatter- & `needsReview`-Batch-Report
 - **Ziel-Dateien (neu anlegen):** `tool/content/report_review_status.py`, `tool/content/test_report_review_status.py`
