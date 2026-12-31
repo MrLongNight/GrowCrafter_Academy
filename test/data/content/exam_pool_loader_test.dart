@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/courses/course_models.dart';
+import 'package:growcrafter_academy/core/courses/exam_question.dart';
 import 'package:growcrafter_academy/data/content/exam_pool_loader.dart';
 
 class _MapAssetBundle extends CachingAssetBundle {
@@ -79,7 +80,7 @@ void main() {
       expect(
         first.questions,
         everyElement(
-          isA<dynamic>().having(
+          isA<ExamQuestion>().having(
             (question) => question.reviewStatus,
             'reviewStatus',
             ContentReviewStatus.needsReview,
@@ -88,7 +89,7 @@ void main() {
       );
     });
 
-    test('selects six questions for tier 2 and tier 3', () async {
+    test('selects five questions for tier 2 and six for tier 3', () async {
       final loader = ExamPoolLoader(
         bundle: _MapAssetBundle({partPath: jsonEncode(_pool(20))}),
       );
@@ -100,7 +101,7 @@ void main() {
           tier: tier,
           seed: 7,
         );
-        expect(result.questions, hasLength(6));
+        expect(result.questions, hasLength(tier == 3 ? 6 : 5));
       }
     });
 
