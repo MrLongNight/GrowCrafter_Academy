@@ -479,8 +479,8 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       alignment: Alignment.bottomCenter,
                       child: SizedBox(
                         key: const Key('grow-room-status-panel'),
-                        height: (MediaQuery.sizeOf(context).height * 0.22)
-                            .clamp(112.0, 200.0),
+                        height: (MediaQuery.sizeOf(context).height * 0.18)
+                            .clamp(88.0, 176.0),
                         child: Container(
                           width: double.infinity,
                           decoration: BoxDecoration(
