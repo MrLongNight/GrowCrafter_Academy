@@ -736,10 +736,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
     _AppRoute.cityMap => Builder(
       builder: (routeContext) {
         final l10n = AppLocalizations.of(routeContext)!;
-        final game = ref.watch(gameSessionProvider);
-        final canDisposeSurplus =
-            storedDryWeightFromSaveRecords(game?.harvests ?? const []) >
-            maximumResidencePossessionGrams;
         final sceneLabels = <SceneId, String>{
           SceneId.s01Growshop: l10n.world_scene_growshop,
           SceneId.s02Seedshop: l10n.world_scene_seedshop,
@@ -750,37 +746,14 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           SceneId.s09JobLager: l10n.world_scene_job_warehouse,
           SceneId.s10Entsorgung: l10n.world_scene_disposal_station,
         };
-        final pendingArtwork = l10n.city_map_scene_assets_pending;
         return CityMapScreen(
           sceneLabels: sceneLabels,
-          disabledReasons: {
-            SceneId.s07Balkon: pendingArtwork,
-            SceneId.s09JobLager: pendingArtwork,
-            SceneId.s10Entsorgung: canDisposeSurplus
-                ? pendingArtwork
-                : l10n.city_map_disposal_locked_reason,
-          },
           currentScene: _activeWorldScene,
           title: l10n.world_hud_navigation_title,
           backLabel: l10n.age_gate_back,
           onBack: _routes.isNotEmpty && _routes.last == _AppRoute.cityMap
               ? () => _navigatorKey.currentState?.pop()
               : null,
-          academyLabel: l10n.academy_ui_academy_mvp_core,
-          onOpenAcademy: () => _pushRoute(_AppRoute.academy),
-          journalLabel: l10n.world_hud_notebook,
-          onOpenJournal: () => _pushRoute(_AppRoute.journal),
-          inventoryLabel: l10n.world_hud_backpack,
-          onOpenInventory: () => _pushRoute(_AppRoute.backpack),
-          growLinkLabel: l10n.world_hud_phone,
-          onOpenGrowLink: () => _pushRoute(_AppRoute.growLink),
-          workLabel: l10n.world_hud_start_shift,
-          onOpenWork: () => unawaited(_openGrowRoom()),
-          settingsLabel: l10n.world_hud_settings,
-          onOpenSettings: _openSettings,
-          characterLabel: l10n.world_hud_character,
-          onOpenCharacterDesigner: () =>
-              _pushRoute(_AppRoute.characterDesigner),
           onSelect: _beginSceneTransition,
         );
       },
