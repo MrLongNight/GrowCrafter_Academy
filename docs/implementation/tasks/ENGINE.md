@@ -5,6 +5,7 @@
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
 ## `GAME-11` · `P0` · `OPEN` — Simulation gegen `SIM_PARAMS_REFERENCE.md` abgleichen
+- **BLOCKED:** Der maßgebliche DEV-Lauf #446 scheitert weiterhin an `Verify Dart formatting`; der Job-Artefaktinhalt mit dem konkreten Format-Diff ist über den verfügbaren GitHub-Connector nicht abrufbar. Ohne den tatsächlichen Diff ist eine gezielte Korrektur nicht sicher bestimmbar; benötigt wird der Step-Output bzw. das Workflow-Log von Run `52877011352`.
 - **Ziel-Dateien:** `lib/core/sim/plant_state.dart`, `lib/core/sim/climate/tent_climate.dart`, `lib/core/sim/simulation_engine.dart`, `test/core/sim/*`
 - **Datenvertrag (verbindlich, rückwärtskompatibel):** `PlantState.growingMedium` (`soil` | `soilless` | `hydro`, Default `soil`; pH `soil` `6.0–7.0`, `soilless`/`hydro` `5.5–6.2`); `TentClimate.dayTempCelsius` / `nightTempCelsius` (nullable, je `lampOn`-Phase aktualisiert, Legacy-Fallback `null`) + `difCelsius` = `dayTempCelsius - nightTempCelsius` (oder `null`).
 - **Umsetzen:** Beide optionalen Felder inkl. `copyWith`/JSON-Save-Fallback + Unit-Tests direkt committen (CI verifiziert).
@@ -69,3 +70,10 @@
 - Nachprüfung des exakten DEV-Laufs #444 (`52875356427`) für `0b6181dc62876724820ccc0dbdebed42c0387256`: Run abgeschlossen mit FAILURE. Schicht 0 SUCCESS; Schicht 1 scheiterte bei `Verify Dart formatting`; Analyze und Unit-/Widget-Tests wurden übersprungen. Combined Status: ausschließlich `pre-commit.ci - push: error` (nicht maßgeblich).
 - Der zuvor dokumentierte Formatfix erfasste nicht die lange Validierungsbedingung in `TentClimate.fromJson`. Diese Bedingung wurde nun ausschließlich entsprechend Dart-Formatierung auf mehrere Zeilen umgebrochen; keine Logikänderung.
 - GAME-11 bleibt OPEN. READY_FOR_QM ist erst nach vollständig erfolgreicher DEV · Build Pipeline zulässig.
+
+### Laufnotiz 31.12.2026 – GAME-11 (Nachprüfung DEV #446)
+- Aktueller main-HEAD bei Laufbeginn: `ad203d6058de830c6a1e48a9e0bb90345cbe7a16`.
+- Exakte Push-Prüfung für `3db5ad92e1de5cb27f99185c18d619c06cdeef02`: DEV · Build Pipeline Run #446 (`52877011352`) abgeschlossen mit FAILURE. Schicht 0 SUCCESS; Schicht 1 scheiterte bei `Verify Dart formatting`; Analyze, Tests und nachgelagerte Jobs wurden übersprungen.
+- Combined Status für denselben SHA: ausschließlich `pre-commit.ci - push: error`, laut Lane-Regel nicht maßgeblich.
+- Workflow-Jobdetails bestätigen den Formatierungsschritt als Fehler; der konkrete Diff-/Step-Output ist über den verfügbaren Connector-Abruf nicht verfügbar. Das Workflow-Log-Endpunkt lieferte keinen lesbaren Inhalt. Keine ungezielte Formatänderung vorgenommen.
+- GAME-11 bleibt OPEN und wird bis zur Verfügbarkeit des konkreten Format-Diffs als blockiert behandelt. Kein READY_FOR_QM.
