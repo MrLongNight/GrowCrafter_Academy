@@ -6,7 +6,7 @@
 
 ## `CONTENT-06` · `P0` · `IN_PROGRESS` — 2 SVG-Infografiken für `T1`-Einsteiger-Übersicht
 - **Ziel-Dateien (neu anlegen, Einzeldatei-Commits erlaubt — 1 Commit je SVG):** `docs/content_review/svg/t1_learning_path.svg`, `docs/content_review/svg/t1_three_tier_unlock.svg`
-- **Aktueller Code-SHA:** `12d346a6b776e53f5d30004b9cbd81bafaa8173a` (letzter SVG-Commit auf `main`; DEV-Nachweis steht aus).
+- **Aktueller Code-SHA:** `8e56e56c09dac49a7e3145158c2b63ca5ccf3691` (letzter SVG-Commit auf `main`; DEV-Nachweis steht aus).
 - Beide fehlenden Übersichts-Infografiken sauber als **SVG** mit exakten deutschen Labels anlegen: (1) Lernpfad `T1_E01–E06` inkl. `T1_E04` (`seedshop_starter_bridge`), (2) 3-Stufen-/Freischalt-Ablauf mit XP-Werten direkt aus `game_assets/runtime/data/skill_tree.json` (**`+60 XP`** / **`+250 XP`**). Keine eigenen Kurstexte erfinden; wartet **nicht** auf Dossier `01_`.
 
 ## `CONTENT-07` · `P0` · `IN_PROGRESS` — Single-Source-of-Truth Kurs-Exporter (eBook / Weedify / WeedTube)
