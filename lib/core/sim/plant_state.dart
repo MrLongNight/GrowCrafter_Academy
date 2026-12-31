@@ -10,6 +10,18 @@ enum SubstrateType {
   preFertilized,
 }
 
+/// Growing medium used by a plant.
+enum GrowingMedium {
+  /// Soil-based medium.
+  soil,
+
+  /// Soilless substrate such as coco or rockwool.
+  soilless,
+
+  /// Hydroponic root zone.
+  hydro,
+}
+
 /// Growth phase persisted for one plant.
 enum PlantStage {
   /// Seed has not germinated.
@@ -53,6 +65,7 @@ final class PlantState {
     this.rootHealth = 100,
     this.substratePh = 6.5,
     this.substrateType = SubstrateType.light,
+    this.growingMedium = GrowingMedium.soil,
     this.slotIndex,
     Map<String, Object?> additionalFields = const {},
   }) : phenotype = freezeJsonObject(phenotype),
@@ -71,7 +84,9 @@ final class PlantState {
     _validatePercent(health, 'health');
     _validatePercent(stress, 'stress');
     _validatePercent(rootHealth, 'rootHealth');
-    if (!substratePh.isFinite || substratePh < 0 || substratePh > 14) {
+    final phMin = growingMedium == GrowingMedium.soil ? 6.0 : 5.5;
+    final phMax = growingMedium == GrowingMedium.soil ? 7.0 : 6.2;
+    if (!substratePh.isFinite || substratePh < phMin || substratePh > phMax) {
       throw ArgumentError.value(substratePh, 'substratePh');
     }
     if (slotIndex != null && (slotIndex! < 0 || slotIndex! >= plantSlotCount)) {
@@ -102,6 +117,7 @@ final class PlantState {
         ? 6.5
         : _readNumber(json['substratePh'], 'plants.substratePh'),
     substrateType: _readSubstrateType(json['substrateType']),
+    growingMedium: _readGrowingMedium(json['growingMedium']),
     slotIndex: json['slotIndex'] == null
         ? null
         : _readInt(json['slotIndex'], 'plants.slotIndex'),
@@ -121,6 +137,7 @@ final class PlantState {
       'rootHealth',
       'substratePh',
       'substrateType',
+      'growingMedium',
       'slotIndex',
       'careStats',
     }),
@@ -168,6 +185,9 @@ final class PlantState {
   /// Substrate nutrient-reserve preset.
   final SubstrateType substrateType;
 
+  /// Root-zone medium; older saves default to soil.
+  final GrowingMedium growingMedium;
+
   /// Occupied room slot, null only for pre-slot legacy saves.
   final int? slotIndex;
 
@@ -193,6 +213,7 @@ final class PlantState {
     double? rootHealth,
     double? substratePh,
     SubstrateType? substrateType,
+    GrowingMedium? growingMedium,
     int? slotIndex,
     bool clearSlotIndex = false,
     Map<String, Object?>? careStats,
@@ -212,6 +233,7 @@ final class PlantState {
     rootHealth: rootHealth ?? this.rootHealth,
     substratePh: substratePh ?? this.substratePh,
     substrateType: substrateType ?? this.substrateType,
+    growingMedium: growingMedium ?? this.growingMedium,
     slotIndex: clearSlotIndex ? null : slotIndex ?? this.slotIndex,
     careStats: careStats ?? this.careStats,
     additionalFields: additionalFields ?? this.additionalFields,
@@ -234,6 +256,7 @@ final class PlantState {
     'rootHealth': rootHealth,
     'substratePh': substratePh,
     'substrateType': substrateType.name,
+    'growingMedium': growingMedium.name,
     'slotIndex': slotIndex,
     'careStats': copyJsonObject(careStats),
   };
@@ -264,6 +287,17 @@ double _readNumber(Object? value, String field) {
     throw FormatException('Invalid $field value.');
   }
   return value.toDouble();
+}
+
+GrowingMedium _readGrowingMedium(Object? value) {
+  if (value == null) return GrowingMedium.soil;
+  if (value is! String) {
+    throw const FormatException('Invalid plants.growingMedium.');
+  }
+  return GrowingMedium.values.firstWhere(
+    (medium) => medium.name == value,
+    orElse: () => throw const FormatException('Unknown plants.growingMedium.'),
+  );
 }
 
 PlantStage _readStage(Object? value) {

@@ -124,6 +124,10 @@ void main() {
     );
 
     expect(TentClimate.fromJson(climate.toJson()).toJson(), climate.toJson());
+    const phased = TentClimate(temperatureCelsius: 25, relativeHumidityPercent: 55, airExchangeEffectiveness: 0.72, dayTempCelsius: 27, nightTempCelsius: 21);
+    expect(phased.difCelsius, 6);
+    expect(TentClimate.fromJson(phased.toJson()).difCelsius, 6);
+    expect(TentClimate.fromJson({'temperatureCelsius': 24, 'relativeHumidityPercent': 58, 'airExchangeEffectiveness': 0.72}).difCelsius, isNull);
     expect(
       () => TentClimate.fromJson({
         'temperatureCelsius': 80,
@@ -172,6 +176,12 @@ void main() {
       smoothed.relativeHumidityPercent,
       inInclusiveRange(50, target.relativeHumidityPercent),
     );
+    expect(smoothed.dayTempCelsius, smoothed.temperatureCelsius);
+    expect(smoothed.nightTempCelsius, isNull);
+    final night = TentClimate.advanceMinute(room: room, equipment: equipment, simTimeUtc: DateTime.utc(2026, 6, 21, 2), plantTranspirationLoad: 0.2, previous: smoothed);
+    expect(night.dayTempCelsius, smoothed.temperatureCelsius);
+    expect(night.nightTempCelsius, night.temperatureCelsius);
+    expect(night.difCelsius, isNotNull);
     final measurement = equipment.measure(
       temperatureCelsius: target.temperatureCelsius,
       relativeHumidityPercent: target.relativeHumidityPercent,

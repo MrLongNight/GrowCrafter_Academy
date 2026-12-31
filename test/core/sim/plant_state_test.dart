@@ -27,6 +27,9 @@ void main() {
     expect(restored.stage, PlantStage.seedling);
     expect(restored.rootHealth, 100);
     expect(restored.substratePh, 6.5);
+    expect(restored.growingMedium, GrowingMedium.soil);
+    final legacy = plant.toJson()..remove('growingMedium');
+    expect(PlantState.fromJson(legacy).growingMedium, GrowingMedium.soil);
     expect(
       () => restored.phenotype['heightFactor'] = 1.2,
       throwsUnsupportedError,
@@ -47,6 +50,9 @@ void main() {
     expect(() => plant.copyWith(potSizeLiters: 0), throwsArgumentError);
     expect(() => plant.copyWith(rootHealth: 101), throwsArgumentError);
     expect(() => plant.copyWith(substratePh: 14.1), throwsArgumentError);
+    expect(() => plant.copyWith(growingMedium: GrowingMedium.hydro), throwsArgumentError);
+    expect(plant.copyWith(growingMedium: GrowingMedium.hydro, substratePh: 5.8).growingMedium, GrowingMedium.hydro);
+    expect(() => plant.copyWith(growingMedium: GrowingMedium.soilless, substratePh: 6.3), throwsArgumentError);
     expect(() => plant.copyWith(id: ''), throwsArgumentError);
     expect(() => plant.copyWith(slotIndex: 3), throwsArgumentError);
   });

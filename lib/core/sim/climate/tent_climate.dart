@@ -15,6 +15,8 @@ final class TentClimate {
     required this.temperatureCelsius,
     required this.relativeHumidityPercent,
     required this.airExchangeEffectiveness,
+    this.dayTempCelsius,
+    this.nightTempCelsius,
   });
 
   /// Tent temperature in degrees Celsius.
@@ -26,11 +28,21 @@ final class TentClimate {
   /// Effective air exchange after filter resistance.
   final double airExchangeEffectiveness;
 
+  final double? dayTempCelsius;
+  final double? nightTempCelsius;
+
+  /// Day minus night temperature, unavailable until both phases are sampled.
+  double? get difCelsius => dayTempCelsius == null || nightTempCelsius == null
+      ? null
+      : dayTempCelsius! - nightTempCelsius!;
+
   /// Serializes the current climate for deterministic minute smoothing.
   Map<String, Object?> toJson() => {
     'temperatureCelsius': temperatureCelsius,
     'relativeHumidityPercent': relativeHumidityPercent,
     'airExchangeEffectiveness': airExchangeEffectiveness,
+    'dayTempCelsius': dayTempCelsius,
+    'nightTempCelsius': nightTempCelsius,
   };
 
   /// Restores a previously persisted climate snapshot.
@@ -46,7 +58,18 @@ final class TentClimate {
       return value.toDouble();
     }
 
+    double? optionalTemperature(String key) {
+      final value = json[key];
+      if (value == null) return null;
+      if (value is! num || !value.toDouble().isFinite || value < minimumClimateTemperatureCelsius || value > maximumClimateTemperatureCelsius) {
+        throw FormatException('Invalid tent climate.$key.');
+      }
+      return value.toDouble();
+    }
+
     return TentClimate(
+      dayTempCelsius: optionalTemperature('dayTempCelsius'),
+      nightTempCelsius: optionalTemperature('nightTempCelsius'),
       temperatureCelsius: read(
         'temperatureCelsius',
         minimumClimateTemperatureCelsius,
@@ -75,12 +98,11 @@ final class TentClimate {
       lampOn: equipment.timer.isOnAt(simTimeUtc.toUtc().hour),
       plantTranspirationLoad: plantTranspirationLoad,
     );
-    if (previous == null) return target;
+    final temperature = previous == null ? target.temperatureCelsius : previous.temperatureCelsius + (target.temperatureCelsius - previous.temperatureCelsius) * climateSmoothingFactor;
     return TentClimate(
-      temperatureCelsius:
-          previous.temperatureCelsius +
-          (target.temperatureCelsius - previous.temperatureCelsius) *
-              climateSmoothingFactor,
+      temperatureCelsius: temperature,
+      dayTempCelsius: lampOn ? temperature : previous?.dayTempCelsius,
+      nightTempCelsius: lampOn ? previous?.nightTempCelsius : temperature,
       relativeHumidityPercent:
           previous.relativeHumidityPercent +
           (target.relativeHumidityPercent - previous.relativeHumidityPercent) *
