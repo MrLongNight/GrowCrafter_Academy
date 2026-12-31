@@ -39,8 +39,9 @@
 - **Ziel-Dateien:** `tool/ci/check_workflows.py`, `tool/ci/test_check_workflows.py`
 - Read-only Python-Check + Unit-Tests über `.github/workflows/*.yml`: prüft gültiges YAML, gesetzte `permissions`, `timeout-minutes` bei Jobs und keine versehentlich hartcodierten Secrets.
 
-## `DEV-17` · `P2` · `IN_PROGRESS` — Save-Migration- & Restore-Randfalltests
+## `DEV-17` · `P2` · `READY_FOR_QM` — Save-Migration- & Restore-Randfalltests
 - **Code-SHA:** `123dd755639cf2f32ce8e0257ccabd30bd35499e`
+- **DEV · Build Pipeline:** SUCCESS · Run-ID `53038043176` (#635)
 - **Ziel-Datei:** `test/core/state/save_migrator_edge_cases_test.dart`
 - Deterministische Regressionstests für `save_migrator.dart` und `save_restore_validator.dart` (unbekannte Schema-Version, korrupte JSON-Struktur, negativer Wallet-Stand, ungültige Besitzmengen).
 
