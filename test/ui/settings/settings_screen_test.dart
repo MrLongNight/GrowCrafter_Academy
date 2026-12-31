@@ -8,6 +8,49 @@ import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets('cosmetic IAP section is hidden by default and can be enabled', (
+    tester,
+  ) async {
+    final locale = ValueNotifier<Locale?>(const Locale('de'));
+    final examsEnabled = ValueNotifier(true);
+    final timeFactor = ValueNotifier(SpeedFactor.x1);
+
+    Widget buildSettings({bool showCosmeticIap = false}) => MaterialApp(
+      locale: const Locale('de'),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: SettingsScreen(
+        selectedLocale: locale,
+        onLocaleChanged: (_) {},
+        examsEnabled: examsEnabled,
+        onExamsEnabledChanged: (_) {},
+        timeFactor: timeFactor,
+        onTimeFactorChanged: (_) {},
+        onDeleteSave: () async {},
+        showCosmeticIap: showCosmeticIap,
+      ),
+    );
+
+    await tester.pumpWidget(buildSettings());
+    expect(
+      find.byKey(const Key('settings-cosmetic-iap-section')),
+      findsNothing,
+    );
+
+    await tester.pumpWidget(buildSettings(showCosmeticIap: true));
+    expect(
+      find.byKey(const Key('settings-cosmetic-iap-section')),
+      findsOneWidget,
+    );
+
+    locale.dispose();
+    examsEnabled.dispose();
+    timeFactor.dispose();
+  });
+
   testWidgets('shows the exam-disabled completion hint and persists changes', (
     tester,
   ) async {
