@@ -33,9 +33,10 @@
 - Read-only Python-Audit + Unit-Tests passend zu `lib/data/content/exam_pool_loader.dart`: prüft Pflichtfelder, eindeutige Fragen-IDs und Antwortoptionen, ≥ 3 unabhängige Quellen-Hosts und Default `needsReview`. Die Runtime-JSON-Struktur enthält keine separaten Antwort-IDs; daher werden Antworttexte auf Eindeutigkeit geprüft.
 - Code-SHA: `df35048b0fa50ae83ae7527dfcd58a10fcc6020f`; DEV · Build Pipeline #580 (Run-ID `52952401779`) SUCCESS.
 
-## `CONTENT-20` · `P2` · `OPEN` — `CourseContentLoader`-Randfall-Tests
-- **Ziel-Dateien (neu anlegen):** `test/data/content/course_content_loader_edge_cases_test.dart`
-- Unit-Tests für fehlendes Frontmatter, ungültige Struktur, fehlende Asset-Pfade und DE/EN-Fallback ohne Änderung an `lib/data/content/course_content_loader.dart`.
+## `CONTENT-20` · `P2` · `IN_PROGRESS` — `CourseContentLoader`-Randfall-Tests
+- **Ziel-Dateien:** `test/data/content/course_content_loader_edge_cases_test.dart`
+- Ergänzt fünf gezielte Tests für fehlendes Frontmatter, ungültige Struktur, fehlende Asset-Pfade, DE/EN-Fallback und Normalisierung nicht unterstützter Sprachen; Runtime-Loader unverändert.
+- Code-SHA: `03d8bd92ca941a9c7dfe90cf998e5c7847a87497`.
 
 ## `AUDIO-10` · `P2` · `OPEN` — Audio-Matrix-Validator
 - **Ziel-Dateien (neu anlegen):** `tool/audio/validate_audio_matrix.py`, `tool/audio/test_validate_audio_matrix.py`
