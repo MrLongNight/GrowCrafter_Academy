@@ -32,7 +32,7 @@
 - Unit-Tests (`package:flutter_test/flutter_test.dart`) für DE/EN-Auflösung, Frontmatter-Parsing (`id`, `title`, `reviewStatus`, ≥ 3 unabhängige `sources`), Ablehnung unvollständiger Units und sauberes Fehler-Result bei fehlender Datei.
 
 ## `AUDIO-07` · `P1` · `IN_PROGRESS` — Szenen-Audio-Cue-Router (Szene/Event → Cue-ID)
-- **Aktueller Code-SHA:** `deed1c595bff531b7082a3ca85b00609e30628cb` (Core-Router nutzt kanonischen Scene-Folder-String statt Game-Abhängigkeit); Router-Commit: `bd86d48fc5b0d9af4d784600a5979301df612fa5`.
+- **Aktueller Code-SHA:** `40f13f3a5526c71573a8f1e1849d172570d12548` (Testdatei korrigiert: alle Router-Aufrufe verwenden `SceneId.folderName`; Formatierung angepasst).
 - **Ziel-Dateien (neu anlegen):** `lib/core/audio/scene_audio_router.dart`, `test/core/audio/scene_audio_router_test.dart`
 - Reines Dart-Mapping von `SceneId` und Spiel-Aktionen (`plant`, `water`, `harvest`, `purchase`, `examPass`, `alert`) auf die P0-Cue-IDs aus `docs/assets/AUDIO_NEEDS_MATRIX.md` + Unit-Test (`package:flutter_test/flutter_test.dart`). Nicht belegte Scene/Action-Kombinationen liefern `null`; keine semantisch unpassenden Ersatz-Cues.
 
@@ -160,3 +160,9 @@
 ## Laufnotiz 31.12.2026 06:30 CET — AUDIO-07 Guardrail-Fix
 - DEV · Build Pipeline #496 (Run-ID `52907772136`) für SHA `86f84a1e2e913e93976830359e70e8b53a19e068` schlug im Guardrail `tool/check.dart` fehl: Core-Datei importierte `game/scene_manager.dart`. Formatierung, Analyse, Tests und Coverage waren erfolgreich.
 - Core-Router entkoppelt: Lookup verwendet nun den kanonischen Scene-Folder-Namen als String; Testadapter übergibt `SceneId.folderName`. Code-Commits auf main: `bd86d48fc5b0d9af4d784600a5979301df612fa5` (Router), `deed1c595bff531b7082a3ca85b00609e30628cb` (Tests). AUDIO-07 bleibt `IN_PROGRESS`, bis DEV-CI für den letzten SHA grün ist.
+
+
+## Laufnotiz 31.12.2026 06:37 CET — AUDIO-07 CI-Fix
+- DEV · Build Pipeline #498 (Run-ID `52909140656`) für SHA `deed1c595bff531b7082a3ca85b00609e30628cb` war `failure`: ausschließlich `Verify Dart formatting` schlug in `test/core/audio/scene_audio_router_test.dart` fehl; der Formatter zeigte zusätzlich die zuvor übersehene Übergabe von `SceneId` statt `scene.folderName` an den String-Parameter. Der Router-Vertrag bleibt unverändert.
+- Testdatei minimal korrigiert und formatiert; neuer Code-SHA `40f13f3a5526c71573a8f1e1849d172570d12548`. AUDIO-07 bleibt `IN_PROGRESS`, bis DEV · Build Pipeline für genau diesen SHA vollständig `success` meldet. `pre-commit.ci` wird ignoriert.
+- `docs/assets/AUDIO_NEEDS_MATRIX.md` und `lib/core/audio/scene_audio_router.dart` geprüft; Cue-Zuordnungen stimmen mit der Matrix überein. KI-Lerninhalte bleiben `needsReview`; kein `approved` gesetzt.
