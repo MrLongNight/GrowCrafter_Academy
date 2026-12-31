@@ -55,7 +55,8 @@
 - Feste Dateinamen (`char15c_apose_raw.glb` / `apose_trellis2_1024.png`) auf `character_id` umstellen + Input-Hash-Cache (Kaggle läuft nur bei neuem Bild oder Parameteränderung; Cleanup/Gesicht/Rig laufen rein auf GitHub-CPU).
 - `trellis2_infer.py` für Multi-Charakter-Batches vorbereiten (1× Setup/Queue für mehrere Bilder, optional 2 parallele ComfyUI-Worker auf `CUDA_VISIBLE_DEVICES=0` und `1`).
 
-## `CHAR-15I` · `P0` · `OPEN` — TRELLIS.2-Parameter optimieren & 2. Testlauf mit nächstem Charakterbild
+## `CHAR-15I` · `P0` · `IN_PROGRESS` — TRELLIS.2-Parameter optimieren & 2. Testlauf mit nächstem Charakterbild
+- Code-SHA: `4b3a261d9a1e505921df2855c31ce27c0bcd9a80`
 - In `tools/character_factory/kaggle/trellis2_infer.py` konkrete Qualitäts-Hebel umsetzen (Peak-VRAM war nur `10,06 / 14,91 GiB`, also ~5 GiB Luft): `remesh_resolution` `512` → `768` (mit OOM-Fallback `512`), `KSampler` Steps `12` → `16–20`, `Trellis2TextureStage` CFG-Tuning (`>1.0` mit `RescaleCFG` prüfen) sowie optionalen Test von nicht-quantisierten Gewichten falls innerhalb T4-VRAM machbar.
 - **2. Pipeline-Testlauf (unblockiert):** Als nächstes Charakterbild **`game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg`** (1500×2000, spielbare A-Pose ohne Brille/Werkzeug) nutzen (`preprocess_and_stage` → `trellis2_infer` → `CHAR-15D`/`CHAR-15F`). Weitere spielbare Vorlagen (`c03`–`c05`, `c08`, `c09`, `c11`–`c16`) liegen unter `game_assets/source/characters/` bereit (`c02_handwerker_flanell` & `c06_frau_weste_gartenschere` nur NPC; `c10_katze_orange` Vierbeiner/separates Rig).
 
