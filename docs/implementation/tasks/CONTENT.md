@@ -5,8 +5,8 @@
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
 ## `AUDIO-07` · `P1` · `IN_PROGRESS` — Szenen-Audio-Cue-Router (Szene/Event → Cue-ID)
-- **Aktueller Code-SHA:** `65c2d7a` (`lib/core/audio/scene_audio_router.dart`), Tests: `c9d96d7` (`test/core/audio/scene_audio_router_test.dart`; DEV-CI läuft noch).
-- Reines Dart-Mapping von `SceneId` und Spiel-Aktionen (`plant`, `water`, `harvest`, `purchase`, `examPass`, `alert`) auf die `P0-MVP`-Cue-IDs aus `docs/assets/AUDIO_NEEDS_MATRIX.md` + Unit-Test (`package:flutter_test/flutter_test.dart`). Nicht belegte Scene/Action-Kombinationen liefern `null`.
+- **CI-Fix in PR #21:** Vorheriger SHA `65c2d7a` war rot (`52906637846`: Dart-Format + verbotener `lib/game/`-Import in `lib/core/audio/`). Im PR #21 auf kanonische `SceneId.folderName`-Strings entkoppelt, Enum-Doku ergänzt & formatiert (`tool/check.dart` & `dart format` lokal PASS).
+- Reines Dart-Mapping von `SceneId.folderName` und Spiel-Aktionen (`plant`, `water`, `harvest`, `purchase`, `examPass`, `alert`) auf die `P0-MVP`-Cue-IDs aus `docs/assets/AUDIO_NEEDS_MATRIX.md` + Unit-Test. Nicht belegte Scene/Action-Kombinationen liefern `null`.
 
 ## `CONTENT-11` · `P1` · `OPEN` — `skill_tree.json` Schema- & Referenz-Validator
 - **Ziel-Dateien (neu anlegen):** `tool/content/validate_skill_tree.py`, `tool/content/test_validate_skill_tree.py`

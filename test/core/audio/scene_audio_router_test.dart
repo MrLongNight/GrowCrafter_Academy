@@ -1,34 +1,27 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:growcrafter_academy/core/audio/scene_audio_router.dart';
 
 void main() {
   group('SceneAudioRouter', () {
     test('routes matrix-backed actions to exact cue IDs', () {
       expect(
-        SceneAudioRouter.cueFor(
-          SceneId.s01Growshop,
-          SceneAudioAction.purchase,
-        ),
+        SceneAudioRouter.cueFor('S01_growshop', SceneAudioAction.purchase),
         's01.shop.transaction',
       );
       expect(
-        SceneAudioRouter.cueFor(
-          SceneId.s02Seedshop,
-          SceneAudioAction.purchase,
-        ),
+        SceneAudioRouter.cueFor('S02_seedshop', SceneAudioAction.purchase),
         's02.purchase',
       );
       expect(
         SceneAudioRouter.cueFor(
-          SceneId.s04SchlafzimmerGrowzelt,
+          'S04_schlafzimmer_growzelt',
           SceneAudioAction.plant,
         ),
         's04.seed.plant',
       );
       expect(
         SceneAudioRouter.cueFor(
-          SceneId.s04SchlafzimmerGrowzelt,
+          'S04_schlafzimmer_growzelt',
           SceneAudioAction.water,
         ),
         's04.water',
@@ -37,24 +30,18 @@ void main() {
 
     test('does not substitute cues for unsupported scene/action pairs', () {
       expect(
-        SceneAudioRouter.cueFor(
-          SceneId.s03Wohnzimmer,
-          SceneAudioAction.plant,
-        ),
+        SceneAudioRouter.cueFor('S03_wohnzimmer', SceneAudioAction.plant),
         isNull,
       );
       expect(
         SceneAudioRouter.cueFor(
-          SceneId.s04SchlafzimmerGrowzelt,
+          'S04_schlafzimmer_growzelt',
           SceneAudioAction.purchase,
         ),
         isNull,
       );
       expect(
-        SceneAudioRouter.cueFor(
-          SceneId.s01Growshop,
-          SceneAudioAction.examPass,
-        ),
+        SceneAudioRouter.cueFor('S01_growshop', SceneAudioAction.examPass),
         isNull,
       );
     });
@@ -77,9 +64,21 @@ void main() {
     });
 
     test('exam pass remains unmapped until a P0 exam cue exists', () {
-      for (final scene in SceneId.values) {
+      const sceneIds = [
+        'S01_growshop',
+        'S02_seedshop',
+        'S03_wohnzimmer',
+        'S04_schlafzimmer_growzelt',
+        'S05_stadtstrasse_01',
+        'S06_stadtstrasse_02',
+        'S07_balkon',
+        'S08_stadtpark',
+        'S09_job_lager',
+        'S10_entsorgung',
+      ];
+      for (final sceneId in sceneIds) {
         expect(
-          SceneAudioRouter.cueFor(scene, SceneAudioAction.examPass),
+          SceneAudioRouter.cueFor(sceneId, SceneAudioAction.examPass),
           isNull,
         );
       }
