@@ -16,7 +16,7 @@
 ## `CONTENT-08` · `P1` · `IN_PROGRESS` — Runtime-Fragenpool-Loader & deterministischer Fragen-Zieher
 - **Ziel-Dateien (neu anlegen):** `lib/data/content/exam_pool_loader.dart`, `test/data/content/exam_pool_loader_test.dart`
 - Lädt `<partId>_pool.json` und `<courseId>_exam_pool.json` über `AssetBundle`, parst via `ExamPool.fromJson`, zieht deterministisch mit `SeededRng` 5 Fragen (Tier 1/2) bzw. 6 Fragen (Tier 3) ohne Duplikate (Test nutzt `package:flutter_test/flutter_test.dart`) und liefert bei fehlendem/unvollständigem Pool ein sauberes Fehler-Ergebnis.
-- **Aktueller Code-SHA:** `6c813b1e097c5b0fd779cb9642cc6595f3b44f58` (Regressionstest: doppelte Fragen-IDs werden als `invalidPool` ohne Teilergebnis zurückgewiesen; DEV-Nachweis ausstehend).
+- **Aktueller Code-SHA:** `0aa8071396f7e64386b1f859bfcfbad820a7291e` (Dart-Formatierungsfehler im Duplikat-Regressionstest korrigiert; DEV-Nachweis ausstehend).
 
 ## `CONTENT-09` · `P1` · `READY_FOR_QM` — ARB- & l10n-Konsistenzprüfer (DE ↔ EN + Compliance)
 - **Ziel-Dateien (neu anlegen):** `tool/content/check_l10n_parity.py`, `tool/content/test_check_l10n_parity.py`
