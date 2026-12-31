@@ -4,10 +4,10 @@
 > KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer. `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`).
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
-## `CONTENT-14` · `P1` · `IN_PROGRESS` — Katalog- & Skill-Tree-Integritätscheck
+## `CONTENT-14` · `P1` · `READY_FOR_QM` — Katalog- & Skill-Tree-Integritätscheck
 - **Ziel-Dateien:** `tool/content/check_catalog_integrity.py`, `tool/content/test_check_catalog_integrity.py`
 - Entfernt den unzulässigen 1:1-Abgleich zwischen Skill-Tree-Unlock-Tags und Growshop-Produktkategorien. `unlock_any_of` wird weiterhin gegen Stage-/Unit-/Seminar-IDs geprüft.
-- Regressionstest ergänzt; Code-SHA: `9117b254970af3316775678e1fc0920f71a3f2bb`.
+- Regressionstest ergänzt; Code-SHA: `9117b254970af3316775678e1fc0920f71a3f2bb`; DEV · Build Pipeline #564 (Run-ID `52947034144`) SUCCESS.
 
 ## `AUDIO-09` · `P2` · `IN_PROGRESS` — Szenen-Audio-Cue-Dispatcher (Vorbereitung `AUDIO-05B`)
 - **Ziel-Dateien:** `lib/core/audio/audio_cue_dispatcher.dart`, `test/core/audio/audio_cue_dispatcher_test.dart`
@@ -17,7 +17,7 @@
 - **Ziel-Dateien (neu anlegen):** `tool/content/report_review_status.py`, `tool/content/test_report_review_status.py`
 - Read-only Python-Report + Unit-Tests über `docs/content_review/**`: zählt `reviewStatus`-Werte (`needsReview`, `approved`, fehlend) je Track und meldet fehlende Pflicht-Frontmatter-Felder ohne Dateien zu ändern.
 
-## `CONTENT-17` · `P1` · `OPEN` — SVG-Hygiene & `skill_tree.json`-XP-Abgleich
+## `CONTENT-17` · `P1` · `IN_PROGRESS` — SVG-Hygiene & `skill_tree.json`-XP-Abgleich
 - **Ziel-Dateien:** `docs/content_review/svg/t8_seed_track_overview.svg`, `docs/content_review/svg/t9_harvest_curing_overview.svg`, `tool/content/check_svg_xp_parity.py`, `tool/content/test_check_svg_xp_parity.py`
 - Fehlenden finalen LF-Zeilenumbruch in beiden SVGs ergänzen (von `validate_svgs.py` gemeldet), damit `python3 tool/content/validate_svgs.py` Exit 0 liefert.
 - Read-only Python-Check + Unit-Tests ergänzen, der XP-Werte in den SVGs gegen `game_assets/runtime/data/skill_tree.json` abgleicht und Abweichungen meldet (keine Kurs-/XP-Werte blind umschreiben).
