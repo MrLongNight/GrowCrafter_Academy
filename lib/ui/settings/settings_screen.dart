@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:growcrafter_academy/core/config/feature_flags.dart';
 import 'package:growcrafter_academy/core/legal/cang_rules.dart';
 import 'package:growcrafter_academy/core/state/game_state_models.dart';
 import 'package:growcrafter_academy/core/time/time_controller.dart';
@@ -22,6 +23,7 @@ class SettingsScreen extends StatelessWidget {
     required this.onTimeFactorChanged,
     required this.onDeleteSave,
     this.appVersion = '1.0.0+1',
+    this.showCosmeticIap = kEnableCosmeticIap,
     this.onExportSave,
     this.onImportSave,
     this.onPickImportJson,
@@ -103,6 +105,9 @@ class SettingsScreen extends StatelessWidget {
 
   /// Displayed application version string (for example `1.0.0+1`).
   final String appVersion;
+
+  /// Whether the cosmetic IAP settings section is visible.
+  final bool showCosmeticIap;
 
   /// Optional callback returning exported save JSON or shareable file path.
   final Future<String> Function()? onExportSave;
@@ -595,6 +600,22 @@ class SettingsScreen extends StatelessWidget {
                           ),
                           trailing: Text(appVersion),
                         ),
+                        if (showCosmeticIap) ...[
+                          const Divider(
+                            color: ComicPalette.ink,
+                            thickness: 1.2,
+                            height: 20,
+                          ),
+                          ListTile(
+                            key: const Key('settings-cosmetic-iap-section'),
+                            leading: const Icon(Icons.palette_outlined),
+                            title: Text(
+                              locale?.languageCode == 'en'
+                                  ? 'Cosmetics'
+                                  : 'Kosmetik',
+                            ),
+                          ),
+                        ],
                         if (debugMenuEnabled && onOpenDebugMenu != null) ...[
                           const Divider(
                             color: ComicPalette.ink,
