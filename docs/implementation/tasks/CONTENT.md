@@ -47,14 +47,17 @@
 ## `AUDIO-05B` · `P1` · `BLOCKED` *(wartet auf Nutzer-Hörfreigabe der OGG-Cues)* — Freigegebene OGG-Cues anbinden
 - Sobald Cues vom Nutzer freigegeben sind, über `OggAudioService` (`AUDIO-05A`, erledigt), `audio_manifest.json` (`AUDIO-06`, erledigt) und `AudioCueDispatcher` (`AUDIO-09`) einbinden.
 
-## `CONTENT-02` · `P0` · `BLOCKED` — T1 komplett (DE + EN + Fragenpools)
-- Wartet auf das **Einzel-Dossier `01_` (T1)** vom Nutzer (`00_Master_Curriculum_SimParams.pdf` und `T2–T5` liegen vor). Keine eigenen Kurstexte/Fragen vorab schreiben!
+## `CONTENT-02` · `P0` · `OPEN` — T1 Basis-Textdateien (Single Source of Truth, DE + EN + Fragenpools)
+- **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/01_Recherche_Track1_Erde_Indoor.md`, `docs/content_review/part_template.md`
+- **Ziel-Dateien:** `docs/content_review/t1/**` (kanonische Markdown-eBook-Basis je Einheit `T1_E01–E06` inkl. DE/EN & Fragenpool, `reviewStatus: needsReview` — dient per Code als eBook und via Drive-Transfer als Vorlage für Gemini Podcast/Video).
 
-## `CONTENT-03` · `P1` · `BLOCKED` — T9 (Ernte, Trocknung, Curing)
-- Wartet auf das **Einzel-Dossier `09_` (T9)** vom Nutzer — keine Fragen vorab erstellen.
+## `CONTENT-03` · `P1` · `OPEN` — T9 Basis-Textdateien (Ernte, Trocknung, Curing — DE + EN + Fragenpools)
+- **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/09_Recherche_Track9_Ernte_Trocknung_Curing_und_Lagerung.md`, `docs/content_review/part_template.md`
+- **Ziel-Dateien:** `docs/content_review/t9/**` (kanonische Markdown-eBook-Basis + Fragenpools, `reviewStatus: needsReview`).
 
-## `CONTENT-04` · `P1` · `BLOCKED` — T8 (Genetik/Samen, ohne Klone in 1.0)
-- Wartet auf das **Einzel-Dossier `08_` (T8)** vom Nutzer (`seeds_genetics.md` bereits vorhanden).
+## `CONTENT-04` · `P1` · `OPEN` — T8 Basis-Textdateien (Genetik/Samen ohne Klone in 1.0 — DE + EN + Fragenpools)
+- **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/08_Recherche_Track8_Genetiker_Samen_und_Stecklinge.md`, `docs/content_review/part_template.md`
+- **Ziel-Dateien:** `docs/content_review/t8/**` (kanonische Markdown-eBook-Basis ohne Klon-Freischaltung in 1.0 + Fragenpools, `reviewStatus: needsReview`).
 
 ## `AUDIO-03` · `P2` · `BLOCKED` — TTS / Voice (`qwen3-tts`)
 - Geparkt für Stufe 3/5 (nicht gestrichen).
