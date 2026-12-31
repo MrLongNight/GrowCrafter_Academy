@@ -34,31 +34,35 @@ void main() {
       final invalidSettings = _validSave()..['settings'] = 'corrupted';
       expect(() => GameState.fromJson(invalidSettings), throwsFormatException);
 
-      final invalidRoom = _validSave()..['room'] = <String, Object?>{
-        'plantSlots': 3,
-        'tent': null,
-        'equipment': <String, Object?>{},
-        'environment': 'not-an-object',
-      };
+      final invalidRoom = _validSave()
+        ..['room'] = <String, Object?>{
+          'plantSlots': 3,
+          'tent': null,
+          'equipment': <String, Object?>{},
+          'environment': 'not-an-object',
+        };
       expect(() => GameState.fromJson(invalidRoom), throwsFormatException);
     });
 
-    test('rejects malformed migration payloads instead of silently repairing them', () {
-      expect(
-        () => SaveMigrator.migrate({
-          'schemaVersion': 9,
-          'smartMonitor': 'not-an-object',
-        }),
-        throwsFormatException,
-      );
-      expect(
-        () => SaveMigrator.migrate({
-          'schemaVersion': 7,
-          'inventory': 'not-an-array',
-        }),
-        throwsFormatException,
-      );
-    });
+    test(
+      'rejects malformed migration payloads instead of silently repairing them',
+      () {
+        expect(
+          () => SaveMigrator.migrate({
+            'schemaVersion': 9,
+            'smartMonitor': 'not-an-object',
+          }),
+          throwsFormatException,
+        );
+        expect(
+          () => SaveMigrator.migrate({
+            'schemaVersion': 7,
+            'inventory': 'not-an-array',
+          }),
+          throwsFormatException,
+        );
+      },
+    );
   });
 
   group('wallet save validation', () {
@@ -83,15 +87,14 @@ void main() {
       expect(
         () => Wallet.fromJson({
           'coins': 10,
-          'ledger': [{...base, 'amount': -10}],
+          'ledger': [
+            {...base, 'amount': -10},
+          ],
         }),
         throwsFormatException,
       );
       expect(
-        () => Wallet.fromJson({
-          'coins': -1,
-          'ledger': <Object?>[],
-        }),
+        () => Wallet.fromJson({'coins': -1, 'ledger': <Object?>[]}),
         throwsFormatException,
       );
     });
