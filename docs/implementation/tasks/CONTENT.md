@@ -25,7 +25,7 @@
 ## `CONTENT-18` · `P1` · `IN_PROGRESS` — Laufzeit-Content-Bundle-Validator
 - **Ziel-Dateien:** `tool/content/check_runtime_content_bundle.py`, `tool/content/test_check_runtime_content_bundle.py`
 - Read-only Validator prüft UTF-8/LF, erforderliche Frontmatter-Felder, eindeutige Feldnamen, Dateiname/ID-Parität, verbietet `reviewStatus: approved` und meldet fehlende EN-Spiegelungen. Vorhandenes DE-Dossier `seeds_genetics.md` bleibt unverändert und `needsReview`.
-- Code-SHA: `68dffc3e5fb17a1c943b24b8401d77732847f622`; DEV · Build Pipeline #574 (Run-ID `52950291485`) queued.
+- Code-SHA: `731f44561af99337048f93db332827b4c0d0d042`; DEV · Build Pipeline #577 (Run-ID `52950399050`) queued.
 
 ## `CONTENT-19` · `P1` · `OPEN` — Exam-Pool-Schema- & Quellen-Audit
 - **Ziel-Dateien (neu anlegen):** `tool/content/audit_exam_pools.py`, `tool/content/test_audit_exam_pools.py`
