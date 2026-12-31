@@ -25,9 +25,10 @@
 - Code-SHA: `0e8db6bdd95eb81088e8bb5bd043171594e454c6` (Airlock-Wechsel Showroom ↔ Mutterpflanzenraum ergänzt; Regressionstest für beide Richtungen; DEV-Lauf ausstehend).
 - Entblockt (Pfad ist `seedshop_screen.dart`, alle 3 Hintergründe liegen unter `game_assets/runtime/scenes/S02_seedshop/`): (1) Tresen = `l0_behind/commercial_counter_closeup_full.webp`, (2) Showroom/Blick Schleuse & Mutterraum außen = `l0_behind/commercial_showroom_airlock_full.webp`, (3) Mutterpflanzenraum innen = `l1_base/cleanplate_full.webp` + `l2_dynamic/mother_plants_giant_woody_wind_*.webp` + `airlock_door_states_*.webp`. Übergänge, Hotspots & Tests verdrahten (`[ci:screenshots=s02_seedshop]`, `[ci:android=03_s02_seedshop]`).
 
-## `WORLD-03` · `P1` · `OPEN` — `S10` Entsorgung anbinden
-- **Ziel-Dateien (neu anlegen):** `lib/ui/game/disposal_screen.dart`, `test/ui/game/disposal_screen_test.dart`
-- Entblockt (`GAME-09`-Vertrag existiert in `lib/core/legal/possession_policy.dart` → `disposeSurplus` / `SurplusDisposalResult` / `SurplusDisposed`, Referenz-UI in `lib/ui/harvest/harvest_screen.dart`). Eigenständigen `DisposalScreen` (mit Fallback solange `S10_entsorgung` 0 Runtime-Manifest-Einträge hat) + Widget-Test bauen (`[ci:screenshots=s10_entsorgung]`).
+## `WORLD-03` · `P1` · `IN_PROGRESS` — `S10` Entsorgung anbinden
+- **Ziel-Dateien:** `lib/ui/game/disposal_screen.dart`, `test/ui/game/disposal_screen_test.dart`
+- Code-SHA: `dd54e29f22364039070cd191408dcb4919c42b18` · DEV #550 / Run-ID `52940387606` (pending).
+- Eigenständiger `DisposalScreen` mit funktionalem UI-Fallback ohne S10-Runtime-Szene; verwendet den bestehenden `disposeSurplus`-Vertrag, bewahrt gespeicherte Harvest-Einträge und persistiert den Restbestand. Widget-Test deckt Fallback, Bestätigung, Persistenz und Zurück-Navigation ab. `[ci:screenshots=s10_entsorgung]`.
 
 ## `CHAR-10` · `P1` · `OPEN` — Touch-Steuerung & persistenter Kleiderschrank
 - **Ziel-Dateien (neu anlegen):** `lib/game/character/wardrobe_persistence.dart`, `test/game/character/wardrobe_persistence_test.dart`
