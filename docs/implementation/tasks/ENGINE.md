@@ -62,3 +62,10 @@
 - Befund: DEV-Lauf #441 (`52871428352`) für `9febfd85075a98b34f1c07fba19a948e0eb258a1` scheiterte in `Verify Dart formatting`; Schicht 0 war erfolgreich, Analyze und Tests wurden übersprungen. Der Diff im ursprünglichen Commit zeigte nicht formatierte neue Ausdrücke für Temperatur-Smoothing und relative Luftfeuchte in `tent_climate.dart`.
 - Korrektur-Commit: `0b6181dc62876724820ccc0dbdebed42c0387256` — ausschließlich Dart-Formatierung der beiden Ausdrücke in `lib/core/sim/climate/tent_climate.dart`; keine Simulationslogik geändert.
 - Exakte CI-Prüfung für `0b6181dc62876724820ccc0dbdebed42c0387256`: DEV · Build Pipeline Run #444 (`52875356427`) wurde als `in_progress` gefunden; zum Prüfzeitpunkt lief Schicht 0 beim Checkout. Combined Status enthält nur `pre-commit.ci - push: error` (gemäß Lane-Regel ignoriert). CI-Ausgang noch offen; kein READY_FOR_QM.
+
+
+### Laufnotiz 31.12.2026 – GAME-11 (zweite Formatkorrektur)
+- Aktueller main-HEAD vor Änderung: `6bc86cbeb227779c80df27616dd2347182e74818`.
+- Nachprüfung des exakten DEV-Laufs #444 (`52875356427`) für `0b6181dc62876724820ccc0dbdebed42c0387256`: Run abgeschlossen mit FAILURE. Schicht 0 SUCCESS; Schicht 1 scheiterte bei `Verify Dart formatting`; Analyze und Unit-/Widget-Tests wurden übersprungen. Combined Status: ausschließlich `pre-commit.ci - push: error` (nicht maßgeblich).
+- Der zuvor dokumentierte Formatfix erfasste nicht die lange Validierungsbedingung in `TentClimate.fromJson`. Diese Bedingung wurde nun ausschließlich entsprechend Dart-Formatierung auf mehrere Zeilen umgebrochen; keine Logikänderung.
+- GAME-11 bleibt OPEN. READY_FOR_QM ist erst nach vollständig erfolgreicher DEV · Build Pipeline zulässig.

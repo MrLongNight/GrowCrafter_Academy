@@ -84,7 +84,10 @@ final class TentClimate {
     double? optionalTemperature(String key) {
       final value = json[key];
       if (value == null) return null;
-      if (value is! num || !value.toDouble().isFinite || value < minimumClimateTemperatureCelsius || value > maximumClimateTemperatureCelsius) {
+      if (value is! num ||
+          !value.toDouble().isFinite ||
+          value < minimumClimateTemperatureCelsius ||
+          value > maximumClimateTemperatureCelsius) {
         throw FormatException('Invalid tent climate.$key.');
       }
       return value.toDouble();
