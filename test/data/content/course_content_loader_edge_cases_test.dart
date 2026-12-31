@@ -42,7 +42,7 @@ void main() {
     });
 
     test('rejects malformed front matter structure', () async {
-      final loader = _loader((_) async => '---\nid: only-one-line\n# body');
+      final loader = _loader((_) async => '---\\nid: only-one-line\\n# body');
       await expectLater(
         loader.loadPart(
           courseId: 'indoor_basics',
@@ -79,27 +79,30 @@ void main() {
       );
     });
 
-    test('falls back from English to German and preserves needsReview', () async {
-      final requestedPaths = <String>[];
-      final loader = _loader((path) async {
-        requestedPaths.add(path);
-        return path.contains('/de/') ? _validNeedsReview : null;
-      });
+    test(
+      'falls back from English to German and preserves needsReview',
+      () async {
+        final requestedPaths = <String>[];
+        final loader = _loader((path) async {
+          requestedPaths.add(path);
+          return path.contains('/de/') ? _validNeedsReview : null;
+        });
 
-      final document = await loader.loadPart(
-        courseId: 'indoor_basics',
-        partId: 'part_1',
-        language: 'en',
-      );
+        final document = await loader.loadPart(
+          courseId: 'indoor_basics',
+          partId: 'part_1',
+          language: 'en',
+        );
 
-      expect(requestedPaths, [
-        'game_assets/runtime/content/en/indoor_basics/part_1.md',
-        'game_assets/runtime/content/de/indoor_basics/part_1.md',
-      ]);
-      expect(document.language, 'de');
-      expect(document.usedFallback, isTrue);
-      expect(document.reviewStatus, ContentReviewStatus.needsReview);
-    });
+        expect(requestedPaths, [
+          'game_assets/runtime/content/en/indoor_basics/part_1.md',
+          'game_assets/runtime/content/de/indoor_basics/part_1.md',
+        ]);
+        expect(document.language, 'de');
+        expect(document.usedFallback, isTrue);
+        expect(document.reviewStatus, ContentReviewStatus.needsReview);
+      },
+    );
 
     test('normalizes unsupported language requests to German', () async {
       String? requestedPath;
