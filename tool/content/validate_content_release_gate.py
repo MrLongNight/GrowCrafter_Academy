@@ -146,8 +146,8 @@ def validate_markdown(path: Path, root: Path, part_id: str,
         not isinstance(goal, str) or not goal.strip() for goal in goals):
         errors.append(f"{name}: learningGoals must be a non-empty list")
     sources = meta.get("sources")
-    if not isinstance(sources, list) or len(sources) < 2:
-        errors.append(f"{name}: at least two sources are required")
+    if not isinstance(sources, list) or len(sources) < 3:
+        errors.append(f"{name}: at least three independent sources are required")
     errors.extend(f"{name}: {error}" for error in validate_urls(sources, check_urls))
     if not re.search(r"^#{1,6}\s+\S", markdown, re.M):
         errors.append(f"{name}: markdown has no headings")

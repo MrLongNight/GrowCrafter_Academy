@@ -68,3 +68,11 @@
 - Prüfung vor Änderung: Die drei AUDIO-05A-Zieldateien waren auf `main` nicht vorhanden (GitHub Contents 404); daher neu angelegt. Keine Audio-Cues eingebunden oder freigegeben.
 - CI-Kontext vor Änderung: HEAD `fc3c9be655a2d6026eddd97e0361461cf03ebaf2`, DEV-Run #439 `pending`; einziger Statuskontext `pre-commit.ci - push: error during ci config` wird gemäß Lane-Regel ignoriert. Für den AUDIO-05A-Commit ist CI anhand des exakten SHA zu prüfen.
 - Review-Schutz: Keine KI-Lerninhalte geändert; kein Status auf `approved` gesetzt. Cue-Freigaben bleiben unberührt.
+
+
+### Laufnotiz 31.12.2026 – CONTENT-05 (Quellen-Mindestzahl)
+- Task-Auswahl: kein REWORK und kein IN_PROGRESS; CONTENT-05 ist der höchste OPEN-P0-Task. AUDIO-05A bleibt OPEN, weil sein exakter DEV-Lauf #440 für SHA `57bde74d8686c8680194e47ff5e5c4c8826a5266` fehlgeschlagen ist: `Verify Dart formatting` in Schicht 1 schlug fehl; Analyze und Tests wurden dadurch übersprungen. Der Fehler ist im AUDIO-Service-Zielbereich und wird nicht in diesem CONTENT-05-Lauf verändert.
+- CONTENT-05-Befund: `docs/content_review/README.md` verlangt mindestens drei voneinander unabhängige Quellen je Kursteil; das Release-Gate prüfte bei Markdown-Units bisher nur mindestens zwei. Fragen bleiben gemäß Review-Vertrag bei mindestens zwei Quellen pro Frage.
+- Korrektur: Markdown-Unit-Frontmatter verlangt nun mindestens drei Quellen. Ein Regressionstest weist zwei Quellen zurück und akzeptiert drei. Fragenpool-Regel unverändert.
+- CI-Nachweis vor Änderung: CONTENT-05-Code-Commit `23f89742fd9b5e5d87df37c907e67c7dcac79d70`, DEV-Lauf #436 (`52866402584`) SUCCESS am 31.12.2026 00:10 UTC. Dieser Lauf belegt nur diesen damaligen SHA, nicht die neue Korrektur. Der aktuelle main-HEAD vor diesem Commit `eae6578bb14cce6678764182c969fb791ef000ca` hat DEV-Lauf #441 (`52871524646`) FAILURE; Head-Commit ist ein ENGINE-Commit, daher kein Beleg eines CONTENT-05-Fehlers. Für den neuen CONTENT-05-Commit ist ein eigener vollständiger DEV-Lauf abzuwarten.
+- Keine Runtime-Lerninhalte geändert; kein Status auf `approved` gesetzt. Bis zur vollständig grünen DEV-CI für den neuen exakten SHA bleibt CONTENT-05 OPEN.
