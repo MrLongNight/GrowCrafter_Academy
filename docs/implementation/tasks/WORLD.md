@@ -36,9 +36,10 @@
 - **Ziel-Dateien:** `lib/ui/game/disposal_screen.dart`, `test/ui/game/disposal_screen_test.dart`
 - Layout, Freigabe-Flag und Entsorgungs-Flow (`GAME-09`) mit Widget-Test + `[ci:screenshots=s10_entsorgung]`.
 
-## `ASSETS-06` · `P1` · `OPEN` — Grafik-Lückenliste
+## `ASSETS-06` · `P1` · `IN_PROGRESS` — Grafik-Lückenliste
+- Code-/Dokumentations-SHA: `868383c2d6680f3e6485e82c50b448a11c3f0ec1`
 - **Ziel-Dateien:** `docs/implementation/assets/ASSET_GAPS.md`
-- Fehlende Grafiken über S01–S10 und Charaktere getrennt nach 1.0 vs. v1.1+ erfassen (`[skip ci]`).
+- Fehlende Grafiken über S01–S10 und Charaktere getrennt nach 1.0 vs. v1.1+ erfasst; offene Detail-QA und Asset-Lieferungen bleiben als solche gekennzeichnet.
 
 ## `CHAR-10` · `P1` · `OPEN` — Touch-Steuerung & persistenter Kleiderschrank
 - **Ziel-Dateien:** `lib/game/character/wardrobe_persistence.dart`, `test/game/character/wardrobe_persistence_test.dart`
