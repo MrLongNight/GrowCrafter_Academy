@@ -55,3 +55,11 @@
 - DEV-Lauf #443 (`52873020966`) für exakten SHA `511baa82dd4e7a84ca6ba70aca133a328810f147`: Schicht 0 SUCCESS; Schicht 1 FAILURE. `Verify Dart formatting` SUCCESS, danach `Analyze Flutter project` FAILURE. Im Analyzer-Log werden zahlreiche `undefined_function`/`undefined_identifier`-Fehler in `test/data/audio/ogg_audio_service_test.dart` gemeldet (u. a. `test`, `expect`, `isTrue`, `isFalse` nicht definiert); Unit-/Widget-Tests und Guardrails wurden übersprungen. Das betrifft AUDIO-05A-Zieldateien und nicht die beiden CONTENT-05-Python-Dateien. Diese AUDIO-Dateien werden in diesem CONTENT-05-Lauf ausdrücklich nicht geändert, damit genau ein Task bearbeitet wird.
 - Aktueller main-HEAD bei Prüfung: `575953f70ea357687fedb43b70359af4ed376b6f` (ENGINE-Dokumentationscommit nach dem CONTENT-05-CI-Lauf). Keine erfolgreiche CI für den aktuellen CONTENT-05-Code-Commit; CONTENT-05 bleibt OPEN.
 - Keine Lerninhalte oder Reviewstatus verändert; KI-Lerninhalte bleiben `needsReview`, `approved` wurde nicht gesetzt.
+
+### Laufnotiz 31.12.2026 – CONTENT-05 (Regressionstest-Fixture)
+- Task-Auswahl: kein REWORK und kein IN_PROGRESS; CONTENT-05 ist der höchste OPEN-P0-Task mit erfüllten Abhängigkeiten.
+- Ausgangs-HEAD auf main: `8035eeb7910a0df8beca17ef8718c40aa746b15d`.
+- Befund in `tool/content/test_validate_content_release_gate.py`: Der Regressionstest für die Mindestzahl von drei Markdown-Quellen verwendete doppelt escapte `\\n`-Sequenzen. Dadurch enthielt das Fixture literale Backslashes statt Zeilenumbrüche; der Test konnte die Quellenregel nicht zuverlässig isoliert prüfen.
+- Korrektur: Fixture auf echte Newline-Zeichen umgestellt. Die zwei-Quellen-Variante muss nun gezielt an der Mindestquellen-Regel scheitern, die Drei-Quellen-Variante diese Regel passieren. Keine Lerninhalte und keine Reviewstatus geändert.
+- Verifikation: Kein lokaler Python-/CI-Lauf in dieser Sitzung ausgeführt. Nach dem Commit muss die DEV · Build Pipeline für den exakten neuen SHA vollständig SUCCESS melden; bis dahin bleibt CONTENT-05 OPEN.
+- Review-Schutz: KI-Lerninhalte bleiben `needsReview`; das Gate setzt niemals `approved`.
