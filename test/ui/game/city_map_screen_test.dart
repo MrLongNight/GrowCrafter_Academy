@@ -364,8 +364,6 @@ void main() {
     final mapSize = tester.getSize(find.byKey(const Key('city-map-artwork')));
     const coordinates = <SceneId, Offset>{
       SceneId.s08Stadtpark: Offset(0.24, 0.25),
-      SceneId.s10Entsorgung: Offset(0.55, 0.29),
-      SceneId.s09JobLager: Offset(0.78, 0.20),
       SceneId.s03Wohnzimmer: Offset(0.31, 0.67),
       SceneId.s01Growshop: Offset(0.57, 0.57),
       SceneId.s02Seedshop: Offset(0.72, 0.68),
@@ -382,6 +380,14 @@ void main() {
       expect(positioned.left, closeTo(mapSize.width * entry.value.dx, 0.1));
       expect(positioned.top, closeTo(mapSize.height * entry.value.dy, 0.1));
     }
+    expect(
+      find.byKey(const Key('city-map-destination-s09JobLager')),
+      findsNothing,
+    );
+    expect(
+      find.byKey(const Key('city-map-destination-s10Entsorgung')),
+      findsNothing,
+    );
     expect(tester.takeException(), isNull);
   });
 
