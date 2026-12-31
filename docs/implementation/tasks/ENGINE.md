@@ -24,7 +24,8 @@
 - **Ziel-Dateien:** `test/core/economy/economy_balance_test.dart`
 - Neue Testdatei anlegen (nutzt `package:flutter_test/flutter_test.dart` und die echten Katalog-JSONs `growshop_catalog.json`/`seedshop_catalog.json` + Lager-Schicht-Lohn aus `lib/core/config/`): verifiziert Startset + erste Samen ≤ 500 Coins sowie zweiter Grow (günstigster Samen + Substrat-Nachkauf) erreichbar aus ≤ 2 Lager-Schichten.
 
-## `GAME-04` · `P1` · `OPEN` — Smart-Grow-Alarme
+## `GAME-04` · `P1` · `BLOCKED` — Smart-Grow-Alarme
+- BLOCKED: Beide festgelegten Ziel-Dateien `lib/core/sim/smart_monitor_evaluator.dart` und `test/ui/game/grow_link_alerts_test.dart` existieren auf dem aktuellen main nicht; ohne bestätigte bestehende Implementierungs-/UI-Einstiegspunkte wäre das Anlegen eines neuen Alarmflusses spekulativ.
 - **Ziel-Dateien:** `lib/core/sim/smart_monitor_evaluator.dart`, `test/ui/game/grow_link_alerts_test.dart`
 - Remote-Alarme aus `remoteTelemetry`; Zeitschaltuhr-Feedback & `GrowLink`-Feed per Unit-/Widget-Test + `[ci:screenshots=s04_grow_room]` absichern.
 
