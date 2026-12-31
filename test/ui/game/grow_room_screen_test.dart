@@ -237,7 +237,10 @@ void main() {
   ) async {
     await pumpGrowRoom(tester);
 
-    expect(find.byKey(const ValueKey<String>('s04-bedroom-bg')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('s04-bedroom-bg')),
+      findsOneWidget,
+    );
     expect(
       find.byKey(const ValueKey<String>('s04-tent-interior-bg')),
       findsNothing,
@@ -445,11 +448,13 @@ void main() {
     final emptyNotice = find.byKey(const Key('plant-seed-empty-notice'));
     // The dialog loads and parses two rootBundle assets before it is shown.
     // Wait for either terminal dialog state instead of assuming 50 ms is enough.
-    for (var attempt = 0;
-        attempt < 80 &&
-            option.evaluate().isEmpty &&
-            emptyNotice.evaluate().isEmpty;
-        attempt++) {
+    for (
+      var attempt = 0;
+      attempt < 80 &&
+          option.evaluate().isEmpty &&
+          emptyNotice.evaluate().isEmpty;
+      attempt++
+    ) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 25)),
       );
