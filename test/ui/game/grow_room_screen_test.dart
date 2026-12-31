@@ -232,6 +232,29 @@ void main() {
     },
   );
 
+  testWidgets('uses the S04 bedroom and tent cleanplate backgrounds', (
+    tester,
+  ) async {
+    await pumpGrowRoom(tester);
+
+    expect(find.byKey(const ValueKey<String>('s04-bedroom-bg')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey<String>('s04-tent-interior-bg')),
+      findsNothing,
+    );
+
+    await tester.tap(find.byKey(const Key('tent-open')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 650));
+
+    expect(
+      find.byKey(const ValueKey<String>('s04-tent-interior-bg')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey<String>('s04-bedroom-bg')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'locks care actions when a selected job has no shift definition',
     (tester) async {
