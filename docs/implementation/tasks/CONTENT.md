@@ -97,4 +97,4 @@
 ## Laufnotiz 31.12.2026 04:50 CET — CONTENT-08 gestartet
 - Implementierung auf `main`: `lib/data/content/exam_pool_loader.dart` lädt Unit- und Kurs-Prüfungspools über `AssetBundle`, validiert mit `ExamPool.fromJson` und zieht reproduzierbar 5 Fragen für Tier 1/2 bzw. 6 für Tier 3 mit `SeededRng`; fehlende, ungültige oder unvollständige Pools liefern typisierte Fehler ohne Teilresultate.
 - Regressionstests in `test/data/content/exam_pool_loader_test.dart` decken deterministische Auswahl, eindeutige Fragen, Tier-Größen, Kursprüfung, fehlende Assets, ungültiges JSON, unvollständige und gemischte Pools ab. Testdaten verwenden ausschließlich synthetische Fragen mit `reviewStatus: needsReview`; keine Kursinhalte wurden erstellt oder freigegeben.
-- Code-SHA (letzter Code-Commit auf main): `862703ed0edd53e62f3dc09d004e0a6ef93b219e`. CONTENT-08 bleibt `IN_PROGRESS`, bis DEV · Build Pipeline für genau diesen SHA vollständig erfolgreich ist.
+- Code-SHA (letzter Code-Commit auf main): `4a80e5e739e8afec194d7ed8cea1dbacc60573a5`. CONTENT-08 bleibt `IN_PROGRESS`, bis DEV · Build Pipeline für genau diesen SHA vollständig erfolgreich ist.
