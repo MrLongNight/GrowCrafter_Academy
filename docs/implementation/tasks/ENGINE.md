@@ -5,7 +5,7 @@
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
 ## `GAME-03B` · `P0` · `IN_PROGRESS` — Guided First Grow Runtime-Verdrahtung
-- **Code-SHA:** `9dc2f144d06a4592cbdf5ca9f7fb596afa62504a`
+- **Code-SHA:** `ab149090a67aac5005bd07ade4c4d3518b215f5b`
 - **Ziel-Dateien:** `lib/core/events/game_event.dart`, `lib/core/events/first_grow_checklist_reducer.dart`, `lib/ui/events/game_event_mapper.dart`, `lib/app/game_session.dart`, `test/app/first_grow_checklist_session_test.dart`
 - Fehlendes Ereignis für `FirstGrowStepId.openGrowTent` ergänzen (inkl. l10n-Mapper-Abdeckung, falls neuer Event-Typ) und `applyFirstGrowEvent` in `GameSession` anbinden, sodass abgeschlossene Checklisten-Schritte automatisch persistiert werden.
 - Unit-/Session-Test weist nach, dass Ereignisse alle Schritte idempotent setzen, ohne manuell abgehakte Flags zu löschen.
