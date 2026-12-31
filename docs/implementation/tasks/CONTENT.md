@@ -113,3 +113,12 @@
 - CONTENT-05-Zielcode bleibt unverändert: `count_distinct_sources` zählt unterschiedliche, nicht-leere URL-Strings; Markdown-Units benötigen mindestens drei unabhängige Quellen, Fragen mindestens zwei. Die Regressionstests decken doppelte URLs ab. In den gelesenen CONTENT-05-Dateien wurde kein weiterer belegter Funktionsfehler festgestellt; daher keine zusätzliche Codeänderung.
 - Umsetzung in diesem Lauf: ausschließlich diese konkrete CI-Nachprüfung dokumentiert. CONTENT-05 bleibt `OPEN`; kein `READY_FOR_QM`, weil weder für den vorherigen SHA ein erfolgreicher DEV-Lauf noch für den aktuellen CONTENT-05-Code ein vollständig grüner exakter SHA-Nachweis vorliegt.
 - Review-Schutz: keine Runtime-Lerninhalte oder Reviewstatus verändert. KI-Lerninhalte bleiben `needsReview`; `approved` wurde nicht gesetzt.
+
+
+### Laufnotiz 31.12.2026 – CONTENT-05 (CI-Nachprüfung für Dokumentations-SHA)
+- Task-Auswahl: kein REWORK und kein IN_PROGRESS; CONTENT-05 ist der höchste OPEN-P0-Task mit erfüllten Abhängigkeiten. Geprüft wurden ausschließlich diese Lane-Datei und die beiden CONTENT-05-Zieldateien.
+- Exakter vorheriger Dokumentations-SHA `96a0a0e6edb7aff7eb2294fb40e568054e0c1e49`: GitHub Actions liefert zwei abgeschlossene Runs #38 (ID `52881771364`) und #39 (ID `52881955586`), beide Workflow `GEMINI · Sync Project Context to Drive`, Event `workflow_run`, Conclusion SUCCESS. Das sind keine DEV-Build-/Test-Gates und erfüllen daher nicht die CONTENT-Abnahme.
+- Aktueller main-HEAD bei Prüfung: `19d34d7e9aa6ba28025e8823d863fe219cea3c94` (`[GAME-09] Record exact DEV formatting failures`, 31.12.2026 02:00:44 UTC). Für diesen SHA liefert die Actions-Abfrage `head_sha` null Workflow-Runs. Er ist zudem ein GAME-09-Commit und kein CONTENT-05-Code-Commit.
+- CONTENT-05-Zielcode wurde in diesem Lauf erneut gelesen; Quellen-Deduplizierung und die zugehörigen Regressionstests sind vorhanden. Kein weiterer belegter CONTENT-05-Funktionsfehler festgestellt. Daher keine Codeänderung in diesem Lauf.
+- Umsetzung dieses Laufs: CI-Befund konkret dokumentiert. CONTENT-05 bleibt `OPEN`; weder für `96a0a0e6edb7aff7eb2294fb40e568054e0c1e49` noch für den aktuellen main-HEAD liegt ein vollständig grüner DEV-CI-Nachweis vor. Die zwei erfolgreichen GEMINI-Sync-Läufe werden ausdrücklich nicht als DEV-CI gewertet.
+- Review-Schutz: keine Runtime-Lerninhalte oder Reviewstatus verändert. KI-Lerninhalte bleiben `needsReview`; `approved` wurde nicht gesetzt.
