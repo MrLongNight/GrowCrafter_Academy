@@ -36,6 +36,7 @@ void main() {
       const EquipmentPurchased(),
       const SeedPlanted(),
       const PlantCarePerformed(),
+      const GrowTentOpened(),
     ];
 
     expect(
@@ -58,6 +59,7 @@ void main() {
     expect(events[13].severity, GameEventSeverity.success);
     expect(events[14].severity, GameEventSeverity.success);
     expect(events[15].severity, GameEventSeverity.info);
+    expect(events[16].severity, GameEventSeverity.success);
     expect(events[0].learnLinkId, 'plant-stages');
     expect(events[0].parameters['fromStageIndex'], 1);
     expect(events[0].parameters['toStageIndex'], 2);
@@ -92,5 +94,6 @@ void main() {
     expect(events[13].parameters, isEmpty);
     expect(events[14].parameters, isEmpty);
     expect(events[15].parameters, isEmpty);
+    expect(events[16].parameters, isEmpty);
   });
 }
