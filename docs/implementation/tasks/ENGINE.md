@@ -22,13 +22,15 @@
 - **Ziel-Dateien:** `tool/ci/check_store_compliance.py`, `tool/ci/test_check_store_compliance.py`
 - Read-only Python-Check + Unit-Tests gegen `docs/legal/COMPLIANCE.md`: prüft `AndroidManifest.xml` (keine verbotenen Tracking-/Location-Permissions), zentrale KCanG-Grenzwerte in `lib/core/legal/cang_rules.dart` und verbotene Händler-/Verkaufsbegriffe in `lib/l10n/*.arb`.
 
-## `DEV-14` · `P1` · `IN_PROGRESS` — Offline-Catch-Up-Randfälle & Determinismus
+## `DEV-14` · `P1` · `READY_FOR_QM` — Offline-Catch-Up-Randfälle & Determinismus
 - **Code-SHA:** `2aa55881d602beba95183fb58cac0b5ad9788acf`
+- **DEV · Build Pipeline:** SUCCESS · Run-ID `53033230988` (#628)
 - **Ziel-Datei:** `test/core/sim/offline_catchup_edge_cases_test.dart`
 - Regressionstests für Rückwärts-Uhr (`ClockMovedBackwards`), Catch-Up-Deckel (`CatchUpCapped`) und wiederholte Catch-Up-Aufrufe ohne Zustandsdrift.
 
-## `DEV-15` · `P2` · `OPEN` — l10n-Referenz-Check (`AppLocalizations` in `lib/`)
-- **Ziel-Dateien (neu anlegen):** `tool/ci/check_arb_keys_in_code.py`, `tool/ci/test_check_arb_keys_in_code.py`
+## `DEV-15` · `P2` · `IN_PROGRESS` — l10n-Referenz-Check (`AppLocalizations` in `lib/`)
+- **Code-SHA:** `71e4ee5d4104f7d22be46b0cb24c16a743564e39`
+- **Ziel-Dateien:** `tool/ci/check_arb_keys_in_code.py`, `tool/ci/test_check_arb_keys_in_code.py`
 - Read-only Python-Check + Unit-Tests: gleicht genutzte `l10n.<key>`-Referenzen in `lib/` gegen `lib/l10n/app_de.arb` ab (meldet fehlende oder ungenutzte Keys als JSON-/CLI-Bericht).
 
 ## `DEV-16` · `P2` · `OPEN` — GitHub-Workflow-Sanity-Check
