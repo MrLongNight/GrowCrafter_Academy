@@ -12,8 +12,10 @@ final class CurriculumProgress {
 
   /// Stage IDs whose prerequisites have been satisfied.
   final Set<String> unlockedStageIds;
+
   /// Unit IDs contained in available stages.
   final Set<String> unlockedUnitIds;
+
   /// Shop categories unlocked by units in available stages.
   final Set<String> unlockedCategories;
 }
@@ -70,7 +72,9 @@ abstract final class CurriculumProgressResolver {
           final rawCategories = unit['unlocks_categories'];
           if (rawCategories is List) {
             categories.addAll(
-              rawCategories.whereType<String>().where((value) => value.isNotEmpty),
+              rawCategories
+                  .whereType<String>()
+                  .where((value) => value.isNotEmpty),
             );
           }
         }
