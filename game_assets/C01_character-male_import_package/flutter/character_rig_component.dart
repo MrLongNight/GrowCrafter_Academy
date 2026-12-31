@@ -45,14 +45,20 @@ class SpriteMeta {
   });
 
   factory SpriteMeta.fromJson(String id, Map<String, dynamic> j) {
-    final sz = (j['target_size_px'] as List).map((e) => (e as num).toDouble()).toList();
+    final sz = (j['target_size_px'] as List)
+        .map((e) => (e as num).toDouble())
+        .toList();
     final wp = j['wrist_pivot'] as List?;
     return SpriteMeta(
       id: id,
       file: j['file'] as String,
       targetSize: Vector2(sz[0], sz[1]),
-      wristPivot: wp != null ? Vector2((wp[0] as num).toDouble(), (wp[1] as num).toDouble()) : null,
-      baseRotationRad: _degToRad(((j['base_rotation_deg'] ?? 0.0) as num).toDouble()),
+      wristPivot: wp != null
+          ? Vector2((wp[0] as num).toDouble(), (wp[1] as num).toDouble())
+          : null,
+      baseRotationRad: _degToRad(
+        ((j['base_rotation_deg'] ?? 0.0) as num).toDouble(),
+      ),
     );
   }
 
@@ -89,13 +95,25 @@ class RigBone {
   });
 
   factory RigBone.fromJson(Map<String, dynamic> j) {
-    final pv = (j['pivot'] as List?)?.map((e) => (e as num).toDouble()).toList() ?? [0.5, 0.5];
-    final at = (j['attach_on_parent'] as List?)?.map((e) => (e as num).toDouble()).toList() ?? [0.0, 0.0];
-    final bo = (j['base_offset_px'] as List?)?.map((e) => (e as num).toDouble()).toList() ?? [0.0, 0.0];
+    final pv =
+        (j['pivot'] as List?)?.map((e) => (e as num).toDouble()).toList() ??
+        [0.5, 0.5];
+    final at =
+        (j['attach_on_parent'] as List?)
+            ?.map((e) => (e as num).toDouble())
+            .toList() ??
+        [0.0, 0.0];
+    final bo =
+        (j['base_offset_px'] as List?)
+            ?.map((e) => (e as num).toDouble())
+            .toList() ??
+        [0.0, 0.0];
     SocketDef? sock;
     if (j['socket'] != null) {
       final sj = j['socket'] as Map<String, dynamic>;
-      final sa = (sj['attach'] as List).map((e) => (e as num).toDouble()).toList();
+      final sa = (sj['attach'] as List)
+          .map((e) => (e as num).toDouble())
+          .toList();
       sock = SocketDef(
         id: sj['id'] as String,
         attach: Vector2(sa[0], sa[1]),
@@ -146,7 +164,8 @@ class CharacterRigComponent extends PositionComponent {
     required this.spriteMeta,
     required this.bones,
   }) : boneById = {for (final b in bones) b.id: b} {
-    _bonesByZ = List<RigBone>.from(bones)..sort((a, b) => a.zIndex.compareTo(b.zIndex));
+    _bonesByZ = List<RigBone>.from(bones)
+      ..sort((a, b) => a.zIndex.compareTo(b.zIndex));
     _applyViewMode('three_quarter');
     _applyMoodSprites();
     _solveForwardKinematics();
@@ -180,7 +199,14 @@ class CharacterRigComponent extends PositionComponent {
   int _handCycleIdx = 0;
 
   final math.Random _rng = math.Random();
-  static const List<String> _talkPhonemes = ['parted', 'open_ao', 'wide_ei', 'neutral_mbp', 'round_uw', 'parted'];
+  static const List<String> _talkPhonemes = [
+    'parted',
+    'open_ao',
+    'wide_ei',
+    'neutral_mbp',
+    'round_uw',
+    'parted',
+  ];
 
   /// Laedt C01_character-male_rig_calibrated.json + alle 81 transparenten PNG-Sprites aus dem Asset-Ordner.
   /// Beispiel:
@@ -200,7 +226,10 @@ class CharacterRigComponent extends PositionComponent {
     final spriteMap = <String, Sprite>{};
 
     for (final entry in spritesJson.entries) {
-      final meta = SpriteMeta.fromJson(entry.key, entry.value as Map<String, dynamic>);
+      final meta = SpriteMeta.fromJson(
+        entry.key,
+        entry.value as Map<String, dynamic>,
+      );
       metaMap[entry.key] = meta;
       final img = await Flame.images.load('$spriteBaseDir/${meta.file}');
       spriteMap[entry.key] = Sprite(img);
@@ -231,7 +260,9 @@ class CharacterRigComponent extends PositionComponent {
     _handCycleTimer = 0.0;
     _handCycleIdx = 0;
 
-    final anim = (config['animations'] as Map<String, dynamic>)[_state] as Map<String, dynamic>?;
+    final anim =
+        (config['animations'] as Map<String, dynamic>)[_state]
+            as Map<String, dynamic>?;
     if (anim != null) {
       if (anim['type'] == 'view_mode_switch') {
         setViewMode(anim['view_mode'] as String);
@@ -285,7 +316,11 @@ class CharacterRigComponent extends PositionComponent {
     s.equippedRotationRad = _degToRad(rotationDeg);
   }
 
-  void equipOffhandItem(Sprite? item, {Vector2? size, double rotationDeg = 0.0}) {
+  void equipOffhandItem(
+    Sprite? item, {
+    Vector2? size,
+    double rotationDeg = 0.0,
+  }) {
     final s = boneById['arm_back_hand']?.socket;
     if (s == null) return;
     s.equippedSprite = item;
@@ -297,12 +332,16 @@ class CharacterRigComponent extends PositionComponent {
 
   void _applyViewMode(String mode) {
     _viewMode = mode;
-    final vm = (config['view_modes'] as Map<String, dynamic>)[mode] as Map<String, dynamic>;
+    final vm =
+        (config['view_modes'] as Map<String, dynamic>)[mode]
+            as Map<String, dynamic>;
     boneById['torso']!.spriteId = vm['torso'] as String;
     boneById['pelvis']!.spriteId = vm['pelvis'] as String;
     final head = boneById['head']!;
     head.spriteId = vm['head'] as String;
-    final hp = (vm['head_pivot'] as List).map((e) => (e as num).toDouble()).toList();
+    final hp = (vm['head_pivot'] as List)
+        .map((e) => (e as num).toDouble())
+        .toList();
     head.pivot.setValues(hp[0], hp[1]);
 
     final showFace = vm['show_face_parts'] as bool;
@@ -311,20 +350,30 @@ class CharacterRigComponent extends PositionComponent {
     eyes.visible = showFace;
     mouth.visible = showFace;
     if (showFace) {
-      final ea = (vm['face_eyes_attach'] as List).map((e) => (e as num).toDouble()).toList();
-      final ma = (vm['face_mouth_attach'] as List).map((e) => (e as num).toDouble()).toList();
+      final ea = (vm['face_eyes_attach'] as List)
+          .map((e) => (e as num).toDouble())
+          .toList();
+      final ma = (vm['face_mouth_attach'] as List)
+          .map((e) => (e as num).toDouble())
+          .toList();
       eyes.attachOnParent.setValues(ea[0], ea[1]);
       mouth.attachOnParent.setValues(ma[0], ma[1]);
     }
   }
 
   void _applyMoodSprites() {
-    final vm = (config['view_modes'] as Map<String, dynamic>)[_viewMode] as Map<String, dynamic>;
+    final vm =
+        (config['view_modes'] as Map<String, dynamic>)[_viewMode]
+            as Map<String, dynamic>;
     if (!(vm['show_face_parts'] as bool)) return;
     final p = vm['face_perspective_key'] as String;
-    final preset = (config['mood_presets'] as Map<String, dynamic>)[_mood] as Map<String, dynamic>;
+    final preset =
+        (config['mood_presets'] as Map<String, dynamic>)[_mood]
+            as Map<String, dynamic>;
 
-    final eyesSuffix = _blinkRemaining > 0 ? 'blink' : (preset['eyes_suffix'] as String);
+    final eyesSuffix = _blinkRemaining > 0
+        ? 'blink'
+        : (preset['eyes_suffix'] as String);
     boneById['face_eyes']!.spriteId = 'eyes_${p}_$eyesSuffix';
 
     if (!_talking) {
@@ -354,7 +403,9 @@ class CharacterRigComponent extends PositionComponent {
   }
 
   void _updateFaceController(double dt) {
-    final vm = (config['view_modes'] as Map<String, dynamic>)[_viewMode] as Map<String, dynamic>;
+    final vm =
+        (config['view_modes'] as Map<String, dynamic>)[_viewMode]
+            as Map<String, dynamic>;
     if (!(vm['show_face_parts'] as bool)) return;
     final p = vm['face_perspective_key'] as String;
 
@@ -377,7 +428,8 @@ class CharacterRigComponent extends PositionComponent {
     // 2) Lip-Sync
     if (_talking) {
       if (_forcedPhoneme != null) {
-        final pmap = config['lip_sync']['phoneme_suffix_map'] as Map<String, dynamic>;
+        final pmap =
+            config['lip_sync']['phoneme_suffix_map'] as Map<String, dynamic>;
         final suf = (pmap[_forcedPhoneme!] ?? 'parted') as String;
         boneById['face_mouth']!.spriteId = 'mouth_${p}_$suf';
       } else {
@@ -385,7 +437,8 @@ class CharacterRigComponent extends PositionComponent {
         if (_lipSyncTimer <= 0) {
           _lipSyncTimer = 0.08 + _rng.nextDouble() * 0.05;
           _lipSyncIdx = (_lipSyncIdx + 1) % _talkPhonemes.length;
-          boneById['face_mouth']!.spriteId = 'mouth_${p}_${_talkPhonemes[_lipSyncIdx]}';
+          boneById['face_mouth']!.spriteId =
+              'mouth_${p}_${_talkPhonemes[_lipSyncIdx]}';
         }
       }
     }
@@ -398,14 +451,18 @@ class CharacterRigComponent extends PositionComponent {
       b.targetScale.setValues(1, 1);
     }
 
-    final anim = (config['animations'] as Map<String, dynamic>)[_state] as Map<String, dynamic>?;
+    final anim =
+        (config['animations'] as Map<String, dynamic>)[_state]
+            as Map<String, dynamic>?;
     if (anim == null) return;
     final type = anim['type'] as String;
 
     // Hand-Zyklus (z. B. Tablet-Wischen/Tippen/Zoomen oder Smartphone-Scrollen)
     final cycleName = anim['hand_front_cycle'] as String?;
     if (cycleName != null) {
-      final cyc = (config['hand_cycles'] as Map<String, dynamic>)[cycleName] as Map<String, dynamic>;
+      final cyc =
+          (config['hand_cycles'] as Map<String, dynamic>)[cycleName]
+              as Map<String, dynamic>;
       final stepSec = (cyc['step_ms'] as num).toDouble() / 1000.0;
       final seq = (cyc['sequence'] as List).cast<String>();
       _handCycleTimer += dt;
@@ -419,11 +476,19 @@ class CharacterRigComponent extends PositionComponent {
     if (_state == 'idle') {
       final amp = (anim['torso_scale_y_amp'] as num).toDouble();
       final omega = (anim['torso_scale_y_omega'] as num).toDouble();
-      boneById['torso']!.targetScale.y = 1.0 + amp * math.sin(omega * _animTime);
-      boneById['head']!.targetAngleRad = _degToRad((anim['head_deg_amp'] as num).toDouble() * math.sin(omega * 0.7 * _animTime));
+      boneById['torso']!.targetScale.y =
+          1.0 + amp * math.sin(omega * _animTime);
+      boneById['head']!.targetAngleRad = _degToRad(
+        (anim['head_deg_amp'] as num).toDouble() *
+            math.sin(omega * 0.7 * _animTime),
+      );
       final armAmp = (anim['arm_upper_deg_amp'] as num).toDouble();
-      boneById['arm_front_upper']!.targetAngleRad = _degToRad(armAmp * math.sin(omega * _animTime));
-      boneById['arm_back_upper']!.targetAngleRad = _degToRad(-armAmp * math.sin(omega * _animTime));
+      boneById['arm_front_upper']!.targetAngleRad = _degToRad(
+        armAmp * math.sin(omega * _animTime),
+      );
+      boneById['arm_back_upper']!.targetAngleRad = _degToRad(
+        -armAmp * math.sin(omega * _animTime),
+      );
       final fDeg = (anim['arm_forearm_deg'] as num).toDouble();
       boneById['arm_front_forearm']!.targetAngleRad = _degToRad(fDeg);
       boneById['arm_back_forearm']!.targetAngleRad = _degToRad(fDeg);
@@ -435,11 +500,14 @@ class CharacterRigComponent extends PositionComponent {
       final phi = omega * _animTime;
       final thighAmp = (anim['thigh_amp_deg'] as num).toDouble();
       final shinMax = (anim['shin_bend_max_deg'] as num).toDouble();
-      final shoeRatio = ((anim['shoe_counter_ratio'] ?? 0.85) as num).toDouble();
+      final shoeRatio = ((anim['shoe_counter_ratio'] ?? 0.85) as num)
+          .toDouble();
 
       void setLeg(String prefix, double p) {
         final thighDeg = -thighAmp * math.sin(p); // negativ = Bein NACH VORN!
-        final shinDeg = shinMax * math.max(0.0, math.cos(p)); // positiv = Knie beugt nach hinten!
+        final shinDeg =
+            shinMax *
+            math.max(0.0, math.cos(p)); // positiv = Knie beugt nach hinten!
         final shoeDeg = -(thighDeg + shinDeg) * shoeRatio;
         boneById['${prefix}_thigh']!.targetAngleRad = _degToRad(thighDeg);
         boneById['${prefix}_shin']!.targetAngleRad = _degToRad(shinDeg);
@@ -451,30 +519,47 @@ class CharacterRigComponent extends PositionComponent {
 
       if (anim['fixed_arms_deg'] != null) {
         final fa = anim['fixed_arms_deg'] as Map<String, dynamic>;
-        fa.forEach((k, v) => boneById[k]?.targetAngleRad = _degToRad((v as num).toDouble()));
+        fa.forEach(
+          (k, v) =>
+              boneById[k]?.targetAngleRad = _degToRad((v as num).toDouble()),
+        );
       } else {
         final armAmp = (anim['arm_upper_amp_deg'] as num).toDouble();
         final fBase = (anim['arm_forearm_base_deg'] as num).toDouble();
-        final fSwing = ((anim['arm_forearm_swing_deg'] ?? -14.0) as num).toDouble();
+        final fSwing = ((anim['arm_forearm_swing_deg'] ?? -14.0) as num)
+            .toDouble();
         void setArm(String prefix, double p) {
-          boneById['${prefix}_upper']!.targetAngleRad = _degToRad(armAmp * math.sin(p));
-          boneById['${prefix}_forearm']!.targetAngleRad = _degToRad(fBase + fSwing * math.max(0.0, -math.sin(p)));
+          boneById['${prefix}_upper']!.targetAngleRad = _degToRad(
+            armAmp * math.sin(p),
+          );
+          boneById['${prefix}_forearm']!.targetAngleRad = _degToRad(
+            fBase + fSwing * math.max(0.0, -math.sin(p)),
+          );
         }
+
         setArm('arm_front', phi);
         setArm('arm_back', phi + math.pi);
       }
 
-      boneById['torso']!.targetAngleRad = _degToRad(((anim['torso_deg'] ?? 0.0) as num).toDouble());
-      boneById['head']!.targetAngleRad = _degToRad(((anim['head_deg'] ?? 0.0) as num).toDouble());
+      boneById['torso']!.targetAngleRad = _degToRad(
+        ((anim['torso_deg'] ?? 0.0) as num).toDouble(),
+      );
+      boneById['head']!.targetAngleRad = _degToRad(
+        ((anim['head_deg'] ?? 0.0) as num).toDouble(),
+      );
       return;
     }
 
     // static_hold / procedural_loop / oneshot
     if (anim['torso_deg'] != null) {
-      boneById['torso']!.targetAngleRad = _degToRad((anim['torso_deg'] as num).toDouble());
+      boneById['torso']!.targetAngleRad = _degToRad(
+        (anim['torso_deg'] as num).toDouble(),
+      );
     }
     if (anim['head_deg'] != null) {
-      boneById['head']!.targetAngleRad = _degToRad((anim['head_deg'] as num).toDouble());
+      boneById['head']!.targetAngleRad = _degToRad(
+        (anim['head_deg'] as num).toDouble(),
+      );
     }
     final bonesDeg = anim['bones_deg'] as Map<String, dynamic>?;
     if (bonesDeg != null) {
@@ -509,7 +594,9 @@ class CharacterRigComponent extends PositionComponent {
 
       final p = boneById[b.parentId!]!;
       final pMeta = spriteMeta[p.spriteId]!;
-      final pPivot = p.useSpriteWristPivot ? (pMeta.wristPivot ?? p.pivot) : p.pivot;
+      final pPivot = p.useSpriteWristPivot
+          ? (pMeta.wristPivot ?? p.pivot)
+          : p.pivot;
       final pSize = pMeta.targetSize;
 
       final dx = (b.attachOnParent.x - pPivot.x) * pSize.x * p.worldScale.x;
@@ -565,7 +652,9 @@ class CharacterRigComponent extends PositionComponent {
 
       // Falls Socket-Item knapp HINTER der Hand liegt (z_index <= bone.zIndex), zuerst zeichnen
       final sock = b.socket;
-      if (sock != null && sock.equippedSprite != null && sock.zIndex <= b.zIndex) {
+      if (sock != null &&
+          sock.equippedSprite != null &&
+          sock.zIndex <= b.zIndex) {
         _renderSocketItem(canvas, b, sock);
       }
 
@@ -573,7 +662,9 @@ class CharacterRigComponent extends PositionComponent {
       final meta = spriteMeta[b.spriteId];
       if (sprite == null || meta == null) continue;
 
-      final pivot = b.useSpriteWristPivot ? (meta.wristPivot ?? b.pivot) : b.pivot;
+      final pivot = b.useSpriteWristPivot
+          ? (meta.wristPivot ?? b.pivot)
+          : b.pivot;
       final sz = meta.targetSize;
 
       canvas.save();
@@ -593,12 +684,18 @@ class CharacterRigComponent extends PositionComponent {
       );
 
       if (debugDrawPivots) {
-        canvas.drawCircle(Offset.zero, 3.5, Paint()..color = const Color(0xFFFF0000));
+        canvas.drawCircle(
+          Offset.zero,
+          3.5,
+          Paint()..color = const Color(0xFFFF0000),
+        );
       }
       canvas.restore();
 
       // Falls Socket-Item VOR der Hand liegt (z_index > bone.zIndex), danach zeichnen
-      if (sock != null && sock.equippedSprite != null && sock.zIndex > b.zIndex) {
+      if (sock != null &&
+          sock.equippedSprite != null &&
+          sock.zIndex > b.zIndex) {
         _renderSocketItem(canvas, b, sock);
       }
     }
@@ -617,12 +714,19 @@ class CharacterRigComponent extends PositionComponent {
     final s = math.sin(handBone.worldAngleRad);
 
     canvas.save();
-    canvas.translate(handBone.worldPos.x + dx * c - dy * s, handBone.worldPos.y + dx * s + dy * c);
+    canvas.translate(
+      handBone.worldPos.x + dx * c - dy * s,
+      handBone.worldPos.y + dx * s + dy * c,
+    );
     canvas.rotate(handBone.worldAngleRad + sock.equippedRotationRad);
     final sz = sock.equippedSize ?? item.srcSize;
     item.render(canvas, position: Vector2(-sz.x * 0.5, -sz.y * 0.5), size: sz);
     if (debugDrawPivots) {
-      canvas.drawCircle(Offset.zero, 4, Paint()..color = const Color(0xFF00CC44));
+      canvas.drawCircle(
+        Offset.zero,
+        4,
+        Paint()..color = const Color(0xFF00CC44),
+      );
     }
     canvas.restore();
   }
