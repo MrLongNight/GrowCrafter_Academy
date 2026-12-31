@@ -2,7 +2,7 @@
 
 > Vereint `CONTENT` + `AUDIO`. **Scope:** `lib/data/content/**`, `game_assets/runtime/content/**`, `docs/content_review/**`, `docs/audio/**`, `docs/assets/AUDIO_NEEDS_MATRIX.md`, `game_assets/audio/**`, `game_assets/runtime/audio/**`, `lib/core/audio/**`.
 > KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer. `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`).
-> **Batch- & Entblockungs-Regel (Ziel: bis zu 6 Tasks/Stundenlauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Stundenlauf **bis zu 6 unabhängige `OPEN`-Tasks** (überschneidungsfreie Ziel-Dateien) direkt als Code/Tests auf `main` committen. Ist ein Task blockiert, max. 1 Bullet notieren und sofort mit dem nächsten `OPEN`-Task fortfahren. **GitHub-Connector:** Kein lokales Git/Flutter/Rebase nötig — direkt per GitHub-API auf `main` committen (CI prüft automatisch; nie wegen Docs/`[skip ci]`-Commits blocken).
+> **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
 ## `CONTENT-05` · `P0` · `OPEN` — Release-Gate Inhalte (Prüfskript + Tests)
 - **Ziel-Dateien:** `tool/content/validate_content_release_gate.py`, `tool/content/test_validate_content_release_gate.py`
