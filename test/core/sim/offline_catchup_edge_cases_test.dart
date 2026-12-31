@@ -92,4 +92,25 @@ void main() {
       expect(repeated.state.toJson(), first.state.toJson());
     },
   );
+
+  test(
+    'an interval exactly at the catch-up cap is not reported as capped',
+    () async {
+      final initial = _stateAt(start);
+      final now = start.add(CatchUpService.maxCatchUp);
+      final events = <GameEvent>[];
+
+      final result = await const CatchUpService().run(
+        state: initial,
+        nowUtc: now,
+        simulateSegment: _advanceWithoutChanges,
+        onEvent: events.add,
+      );
+
+      expect(result.summary.realTime, CatchUpService.maxCatchUp);
+      expect(result.summary.warnings, isEmpty);
+      expect(events.whereType<CatchUpCapped>(), isEmpty);
+      expect(result.state.lastSeenUtc, now);
+    },
+  );
 }
