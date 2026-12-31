@@ -4,15 +4,12 @@
 > KI-Entwürfe sind `needsReview`; `approved` setzt nur der Nutzer. `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`).
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
-## `CONTENT-12` · `P0` · `OPEN` — SVG-Validator & A11y-Check für `docs/content_review/svg/`
-- **Ziel-Dateien (neu anlegen):** `tool/content/validate_svgs.py`, `tool/content/test_validate_svgs.py`
-- Deterministischer Python-Check + Unit-Tests: prüft XML-Wohlgeformtheit, `viewBox`, `<title>`/`<desc>`-Barrierefreiheit, keine `<script>`-Tags oder externen URLs, sowie konsistente UTF-8-Zeilenenden.
-
 ## `CONTENT-12` · `P0` · `IN_PROGRESS` — SVG-Validator & A11y-Check für `docs/content_review/svg/`
 - **Ziel-Dateien:** `tool/content/validate_svgs.py`, `tool/content/test_validate_svgs.py`
 - Deterministischer Python-Check + Unit-Tests: XML-Wohlgeformtheit, positives vierteiliges `viewBox`, nichtleere `<title>`/`<desc>`, keine `<script>`-Elemente oder externen URL-Referenzen sowie UTF-8 mit LF-Zeilenenden und finalem LF.
 - Code-SHA: `ff869c5001f5c4b65264401115466e4075522fff` (Validator: `be95f3ff18d80ba9572585bcc10195a9d3a6bcab`; Tests: `ff869c5001f5c4b65264401115466e4075522fff`).
-- DEV · Build Pipeline: Run-ID `52932722662` — `queued`; keine QM-Freigabe bis zum grünen Abschluss.
+- DEV · Build Pipeline: Run-ID `52932722662` — FAILURE; der Analyzer bricht wegen zahlreicher bereits bestehender Fehler in `test/game/walker_and_world_stage_test.dart` (u. a. mehrdeutige Flutter-/material_ui-Imports) ab; CONTENT-12-Dateien sind nicht betroffen.
+- **BLOCKED:** Grünes DEV-Gate wird durch Flutter-Analysefehler außerhalb der CONTENT-12-Zieldateien verhindert; Behebung gehört in die zuständige Test-/UI-Lane.
 
 ## `CONTENT-13` · `P1` · `OPEN` — Export-Schema-Validator (`eBook` / `Weedify` / `WeedTube`)
 - **Ziel-Dateien (neu anlegen):** `tool/content/validate_exported_formats.py`, `tool/content/test_validate_exported_formats.py`
