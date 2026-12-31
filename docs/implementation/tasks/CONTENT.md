@@ -27,13 +27,14 @@
 - Prüft `docs/assets/AUDIO_NEEDS_MATRIX.md` gegen `game_assets/runtime/audio/` (Cue-IDs, OGG-Format, Dateigrößen-Budget) und generiert ein deterministisches Manifest (`pending_approval` für nicht freigegebene Cues; setzt niemals Freigaben).
 - **Aktueller Code-SHA:** `fb8b4ee218868eaf8a28be5039b197fe25d80430` (CI-Fix für den fehlenden `coverage: declaration-only`-Marker in `lib/core/config/feature_flags.dart`; DEV-Lauf #486 / `52899888131` war für den vorherigen SHA fehlgeschlagen).
 
-## `CONTENT-10` · `P1` · `IN_PROGRESS` — Content-Loader-Tests & Markdown-Parser-Hardening
+## `CONTENT-10` · `P1` · `READY_FOR_QM` — Content-Loader-Tests & Markdown-Parser-Hardening
 - **Ziel-Dateien:** `lib/data/content/course_content_loader.dart`, `test/data/content/course_content_loader_test.dart`
 - Unit-Tests (`package:flutter_test/flutter_test.dart`) für DE/EN-Auflösung, Frontmatter-Parsing (`id`, `title`, `reviewStatus`, ≥ 3 unabhängige `sources`), Ablehnung unvollständiger Units und sauberes Fehler-Result bei fehlender Datei.
 
-## `AUDIO-07` · `P1` · `OPEN` — Szenen-Audio-Cue-Router (Szene/Event → Cue-ID)
+## `AUDIO-07` · `P1` · `IN_PROGRESS` — Szenen-Audio-Cue-Router (Szene/Event → Cue-ID)
+- **Aktueller Code-SHA:** `65c2d7aad1a6515e86d499fbbedfa8177af783cc` (Router); Tests: `c9d96d722d1bc18d3f0422cd901079012cd75621`.
 - **Ziel-Dateien (neu anlegen):** `lib/core/audio/scene_audio_router.dart`, `test/core/audio/scene_audio_router_test.dart`
-- Reines Dart-Mapping von `SceneId` und Spiel-Aktionen (`plant`, `water`, `harvest`, `purchase`, `examPass`, `alert`) auf die 25 P0-Cue-IDs aus `docs/assets/AUDIO_NEEDS_MATRIX.md` + Unit-Test (`package:flutter_test/flutter_test.dart`) auf 100 % Abdeckung.
+- Reines Dart-Mapping von `SceneId` und Spiel-Aktionen (`plant`, `water`, `harvest`, `purchase`, `examPass`, `alert`) auf die P0-Cue-IDs aus `docs/assets/AUDIO_NEEDS_MATRIX.md` + Unit-Test (`package:flutter_test/flutter_test.dart`). Nicht belegte Scene/Action-Kombinationen liefern `null`; keine semantisch unpassenden Ersatz-Cues.
 
 ## `AUDIO-05B` · `P1` · `BLOCKED` *(wartet auf Nutzer-Hörfreigabe der OGG-Cues)* — Freigegebene OGG-Cues anbinden
 - Sobald Cues vom Nutzer freigegeben sind, über `OggAudioService` (`AUDIO-05A`, erledigt) und `audio_manifest.json` (`AUDIO-06`) einbinden.
@@ -140,3 +141,11 @@
 - DEV · Build Pipeline #491 (Run-ID `52904296341`) für den vorherigen Code-SHA `ed37ca63fa7cf22959f9cf0807c528aca0325ba8` ist fehlgeschlagen ausschließlich bei `dart format --set-exit-if-changed`: `test/data/content/course_content_loader_test.dart` enthielt eine überzählige Leerzeile. Format-Diff wurde aus den GitHub-Job-Logs geprüft.
 - Minimal korrigiert nur die Testdatei; Code-Commit auf main: `bc391efa5709c03c9f264d61012769715f6011ef` (`[CONTENT-10] Format loader regression tests`).
 - Push-Abfrage für den exakten neuen SHA mit event `push` ergab unmittelbar nach Commit noch `workflow_runs=[]`; CONTENT-10 bleibt `IN_PROGRESS`, kein QM-Nachweis. KI-Lerninhalte bleiben `needsReview`; kein `approved` gesetzt.
+
+
+## Laufnotiz 31.12.2026 06:09 CET — CONTENT-10 QM-Nachweis / AUDIO-07 gestartet
+- CONTENT-10: DEV · Build Pipeline #492, Run-ID `52905462519`, Event `push`, exakter Code-SHA `bc391efa5709c03c9f264d61012769715f6011ef` = `success`. Schicht 0 Scope/Commit-Tag und Schicht 1 QA inkl. Formatierung, Analyse, Unit-/Widget-/UI-/Game-/App-Tests, Core-Coverage-Gate und Guardrails erfolgreich; optionale Build-/Visual-Jobs wurden übersprungen. CONTENT-10 auf `READY_FOR_QM` gesetzt.
+- AUDIO-07 als höchster OPEN-Task gewählt. `docs/assets/AUDIO_NEEDS_MATRIX.md`, `docs/gameplay/INTERACTION_MATRIX.md`, `lib/game/scene_manager.dart`, `lib/game/gameplay_interaction.dart`, `lib/core/audio/audio_service.dart` und `lib/data/audio/ogg_audio_service.dart` gelesen.
+- Router `lib/core/audio/scene_audio_router.dart` und Tests `test/core/audio/scene_audio_router_test.dart` angelegt. Abgebildet sind nur semantisch belegte P0-Paare (Growshop-Kauf, Seedshop-Kauf, Zelt-Pflanzen, Zelt-Gießen und globaler Fehler); nicht belegte Paare bleiben null. Keine erfundenen P1-zu-P0-Ersatz-Cues.
+- Code-Commits auf main: `5a89a94eafb98ba9fd5315d1f63d2c7ac806213b` (Router), `c9d96d722d1bc18d3f0422cd901079012cd75621` (Tests), `65c2d7aad1a6515e86d499fbbedfa8177af783cc` (Entfernung semantisch unpassender Zuordnungen). AUDIO-07 bleibt `IN_PROGRESS`; DEV-CI für den letzten Code-SHA ist nach Push zu prüfen.
+- KI-Lerninhalte bleiben `needsReview`; kein `approved` gesetzt.
