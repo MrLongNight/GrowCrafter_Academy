@@ -26,8 +26,8 @@
 ## `CONTENT-15` · `P1` · `IN_PROGRESS` — Curriculum-Fortschritts-Resolver (Runtime-Adapter)
 - **Ziel-Dateien (neu anlegen):** `lib/data/content/curriculum_progress_resolver.dart`, `test/data/content/curriculum_progress_resolver_test.dart`
 - Reines Dart-Mapping über die `skill_tree.json`-Struktur (`Track`/`Stage`/`Unit`/`prerequisite_stage_ids`/`unlocks_categories`): berechnet freigeschaltete Kursteile und Shop-Kategorien aus bestandenen IDs; Unit-Tests nutzen `package:flutter_test/flutter_test.dart`.
-- Code-SHA: `7c4a735146a50b7ceb008e65863bd680c9989248` (Resolver initial: `2854b0fc8ae3903f24d76c3a254c9fda08f2900a`; API-Dokumentation: `5eb0a0f86acfec17dae68672587f20b74af7d295`; Tests: `7c4a735146a50b7ceb008e65863bd680c9989248`).
-- DEV · Build Pipeline: Run-ID `52938080025` — CANCELLED (Run #541; Schicht 0 erfolgreich, Analyze in Schicht 1 abgebrochen, Tests/Coverage übersprungen). Kein grüner Nachweis für diesen SHA.
+- Code-SHA: `d6ac5003351eff6e2e096bfb2c20a1033937a253` (Resolver: `d6ac5003351eff6e2e096bfb2c20a1033937a253`; Tests: `7c4a735146a50b7ceb008e65863bd680c9989248`).
+- DEV · Build Pipeline: neuer SHA unmittelbar nach Push abgefragt; Run-Zuordnung noch nicht verfügbar. Vorheriger Lauf #548 (`52939601991`, SHA `9dda5943fff1d02f1d58884542bdf06875c86d24`) scheiterte im Analyzer an dynamisch inferiertem Negationsoperand in diesem Resolver (`:60:14`); mit expliziter `List<String>`-Typisierung korrigiert.
 
 ## `AUDIO-08` · `P1` · `IN_PROGRESS` — Audio-Cue-Abdeckungsreport (Matrix vs. Router vs. Runtime)
 - **Ziel-Dateien:** `tool/audio/report_audio_coverage.py`, `tool/audio/test_report_audio_coverage.py`
