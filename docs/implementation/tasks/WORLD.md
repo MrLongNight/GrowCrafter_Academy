@@ -15,10 +15,11 @@
 - **Ziel-Dateien (neu anlegen):** `lib/game/character/wardrobe_persistence.dart`, `test/game/character/wardrobe_persistence_test.dart`
 - Outfit-Persistenz & Laufweg-Übergabe kapseln und mit Unit-/Widget-Tests absichern (`[ci:screenshots=s03_wohnzimmer]`).
 
-## `WORLD-04` · `P1` · `IN_PROGRESS` — S04 Zelt-HUD/Tagebuch
+## `WORLD-04` · `P1` · `READY_FOR_QM` — S04 Zelt-HUD/Tagebuch
 - **Ziel-Dateien:** `lib/ui/game/grow_room_screen.dart`, `test/ui/game/grow_room_screen_test.dart`
 - Code-SHA: `5d0d4b99ded52faa4d96be3dbc76dcadabc35f87`.
-- HUD-/Tagebuchhöhe auf 16:9 & 20:9 prüfen und sicherstellen, dass nichts die 3D-Pflanzenansicht verdeckt (`[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` `[ci:android=05_s04_grow_room]`).
+- DEV · Build Pipeline #613: `52987873271` — alle 9 Jobs erfolgreich (31.12.2026).
+- HUD-/Tagebuchhöhe auf 16:9 & 20:9 geprüft; keine Überdeckung der 3D-Pflanzenansicht (`[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` `[ci:android=05_s04_grow_room]`).
 
 ## `WORLD-17` · `P2` · `BLOCKED` — `SceneLayoutConfig`-Invarianten-Tests
 - **Ziel-Dateien (neu anlegen):** `test/game/scene_layout_config_test.dart` (nur lesend: `lib/game/scene_layout_config.dart`)
