@@ -3,7 +3,7 @@
   <desc id="desc">Die sechs Lerneinheiten T1_E01 bis T1_E06 in Reihenfolge. T1_E04 schaltet zusätzlich seedshop_starter_bridge frei.</desc>
   <defs>
     <style>
-      .bg{fill:#f4f7fb}.panel{fill:#fff;stroke:#d7e0eb;stroke-width:2}.ink{fill:#172b4d;font-family:Arial,sans-serif}.muted{fill:#53657d;font-family:Arial,sans-serif}.id{fill:#176b87;font-family:Arial,sans-serif;font-weight:700;font-size:23px}.heading{font-size:42px;font-weight:700}.sub{font-size:22px}.unit{font-size:25px;font-weight:700}.small{font-size:18px}.tag{fill:#e5f4f7;stroke:#9bcbd4;stroke-width:1.5}.accent{fill:#176b87}.line{stroke:#9bb2c7;stroke-width:5;stroke-linecap:round}
+      .bg{fill:#f4f7fb}.panel{fill:#fff;stroke:#d7e0eb;stroke-width:2}.ink{fill:#172b4d;font-family:Arial,sans-serif}.muted{fill:#53657d;font-family:Arial,sans-serif}.id{fill:#176b87;font-family:Arial,sans-serif;font-weight:700;font-size:23px}.heading{font-size:42px;font-weight:700}.sub{font-size:22px}.unit{font-size:22px;font-weight:700}.small{font-size:18px}.tag{fill:#e5f4f7;stroke:#9bcbd4;stroke-width:1.5}.accent{fill:#176b87}.line{stroke:#9bb2c7;stroke-width:5;stroke-linecap:round}
     </style>
   </defs>
   <rect class="bg" width="1200" height="1540" rx="28"/>
@@ -19,8 +19,8 @@
   <g transform="translate(640 190)">
     <rect class="panel" width="500" height="330" rx="22"/>
     <text class="id" x="28" y="48">T1_E02</text>
-    <text class="ink unit" x="28" y="104">Basis-Setup: Growzelt, Abluft</text>
-    <text class="ink unit" x="28" y="140">und Geruchsfilterung</text>
+    <text class="ink unit" x="28" y="104">Basis-Setup: Growzelt,</text>
+    <text class="ink unit" x="28" y="140">Abluft und Geruchsfilterung</text>
   </g>
   <g transform="translate(60 570)">
     <rect class="panel" width="500" height="330" rx="22"/>
@@ -40,8 +40,8 @@
   <g transform="translate(60 950)">
     <rect class="panel" width="500" height="330" rx="22"/>
     <text class="id" x="28" y="48">T1_E05</text>
-    <text class="ink unit" x="28" y="104">Richtig Gießen, Klima-Leitplanken</text>
-    <text class="ink unit" x="28" y="140">und Basis-Düngung</text>
+    <text class="ink unit" x="28" y="104">Richtig Gießen, Klima-</text>
+    <text class="ink unit" x="28" y="140">Leitplanken und Basis-Düngung</text>
   </g>
   <g transform="translate(640 950)">
     <rect class="panel" width="500" height="330" rx="22"/>
