@@ -60,6 +60,7 @@
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/09_Recherche_Track9_Ernte_Trocknung_Curing_und_Lagerung.md`, `docs/content_review/part_template.md`
 - **Ziel-Dateien:** `docs/content_review/t9/**` (kanonische Markdown-eBook-Basis + Fragenpools, `reviewStatus: needsReview`).
 - Erster dossierbasierter Review-Entwurf: `docs/content_review/t9/T9_E01.md`; Commit-SHA: `45190db40f3a1c90d69bbbf8562fab555a96e090`. Rechtsaussagen explizit zur fachjuristischen QM-Prüfung markiert.
+- Zweiter dossierbasierter Review-Entwurf: `docs/content_review/t9/T9_E02.md`; Commit-SHA: `04fc23a72de9bbaf3986778d19c1e190701d724d`. Trichom-Reifeindikatoren und Genotyp-/Positionsvariabilität; bleibt `needsReview`.
 
 ## `CONTENT-04` · `P1` · `IN_PROGRESS` — T8 Basis-Textdateien (Genetik/Samen ohne Klone in 1.0 — DE + EN + Fragenpools)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/08_Recherche_Track8_Genetiker_Samen_und_Stecklinge.md`, `docs/content_review/part_template.md`
