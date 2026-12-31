@@ -23,13 +23,11 @@
 - Code-SHA: `cb123b7b973815cebdeae2b9c1bc2759f04885b4` (Validator: `cb123b7b973815cebdeae2b9c1bc2759f04885b4`; Tests: `3a794100d845bcb0302153ce3b3e1ac8a2798093`).
 - DEV · Build Pipeline: Für den finalen Code-SHA wurde unmittelbar nach dem Push noch kein Run angelegt.
 
-## `CONTENT-14` · `P1` · `OPEN` — Katalog- & Skill-Tree-Integritätscheck (historischer Task-Eintrag ersetzt durch IN_PROGRESS oben)
-- **Ziel-Dateien (neu anlegen):** `tool/content/check_catalog_integrity.py`, `tool/content/test_check_catalog_integrity.py`
-- Cross-checkt `game_assets/runtime/data/skill_tree.json`, `growshop_catalog.json`, `seedshop_catalog.json` und `growshop_equipment_mapping.json` auf eindeutige IDs, positive Preise, gültige Prerequisites und konsistente Slot-/Kategorie-Referenzen.
-
-## `CONTENT-15` · `P1` · `OPEN` — Curriculum-Fortschritts-Resolver (Runtime-Adapter)
+## `CONTENT-15` · `P1` · `IN_PROGRESS` — Curriculum-Fortschritts-Resolver (Runtime-Adapter)
 - **Ziel-Dateien (neu anlegen):** `lib/data/content/curriculum_progress_resolver.dart`, `test/data/content/curriculum_progress_resolver_test.dart`
 - Reines Dart-Mapping über die `skill_tree.json`-Struktur (`Track`/`Stage`/`Unit`/`prerequisite_stage_ids`/`unlocks_categories`): berechnet freigeschaltete Kursteile und Shop-Kategorien aus bestandenen IDs; Unit-Tests nutzen `package:flutter_test/flutter_test.dart`.
+- Code-SHA: `7c4a735146a50b7ceb008e65863bd680c9989248` (Resolver initial: `2854b0fc8ae3903f24d76c3a254c9fda08f2900a`; API-Dokumentation: `5eb0a0f86acfec17dae68672587f20b74af7d295`; Tests: `7c4a735146a50b7ceb008e65863bd680c9989248`).
+- DEV · Build Pipeline: Run-ID `52938080025` — pending.
 
 ## `AUDIO-08` · `P1` · `OPEN` — Audio-Cue-Abdeckungsreport (Matrix vs. Router vs. Runtime)
 - **Ziel-Dateien (neu anlegen):** `tool/audio/report_audio_coverage.py`, `tool/audio/test_report_audio_coverage.py`
