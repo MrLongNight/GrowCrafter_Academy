@@ -83,6 +83,7 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
   List<SceneLayoutPlacement>? _cachedLayoutPlacements;
   String? _layoutPlacementsCacheKey;
   bool _counterCloseup = false;
+  bool _airlockOpen = true;
 
   void _onInspectorChanged() {
     if (mounted) setState(() {});
@@ -134,7 +135,9 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
     final inspector = widget.inspector;
     final effectiveSeed = inspector?.seedOverride ?? widget.variationSeed!;
     final effectiveAirlockOpen =
-        widget.airlockOpen || (inspector?.forceDoorOpen ?? false);
+        _airlockOpen ||
+        widget.airlockOpen ||
+        (inspector?.forceDoorOpen ?? false);
     final cacheKey = <Object?>[
       identityHashCode(layout),
       identityHashCode(widget.registry),
@@ -293,6 +296,22 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
       );
     }
 
+    if (!_airlockOpen) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          _fullLayoutLayer(showroom, key: const Key('s02-l0-showroom')),
+          _hotspot(
+            stageRect: stageRect,
+            normalized: const Rect.fromLTWH(0.12, 0.25, 0.17, 0.60),
+            key: const Key('s02-hotspot-airlock'),
+            label: 'Mother plant room airlock',
+            onTap: _toggleAirlock,
+          ),
+        ],
+      );
+    }
+
     final placements = _selectedLayoutPlacements();
     final dynamicLayers = <Widget>[];
     for (final placement in placements) {
@@ -322,6 +341,13 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
         _fullLayoutLayer(showroom, key: const Key('s02-l0-showroom')),
         _fullLayoutLayer(cleanplate, key: const Key('s02-l1-cleanplate')),
         ...dynamicLayers,
+        _hotspot(
+          stageRect: stageRect,
+          normalized: const Rect.fromLTWH(0.12, 0.25, 0.17, 0.60),
+          key: const Key('s02-hotspot-airlock'),
+          label: 'Mother plant room airlock',
+          onTap: _toggleAirlock,
+        ),
         if (counterCloseup != null && widget.enableCounterHotspot)
           _hotspot(
             stageRect: stageRect,
@@ -337,6 +363,10 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
   void _toggleView() {
     setState(() => _counterCloseup = !_counterCloseup);
     widget.onTapCounter?.call();
+  }
+
+  void _toggleAirlock() {
+    setState(() => _airlockOpen = !_airlockOpen);
   }
 
   @override
