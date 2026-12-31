@@ -236,7 +236,7 @@ class _Plant3DInspectorModalState extends State<Plant3DInspectorModal> {
           child: scene3d.SceneView(
             scene,
             camera: camera.toCamera(),
-            key: const Key('plant-3d-inspector-scene'),
+            key: _viewerKey,
           ),
         ),
       ),
