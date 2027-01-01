@@ -1,0 +1,425 @@
+{
+  "id": "T1_E06_pool",
+  "questions": [
+    {
+      "id": "t1_e06_01",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "basiswissen",
+      "text": "Wozu dient die BBCH-Systematik im Dossier?",
+      "answers": [
+        "Zur standardisierten Beschreibung beobachtbarer Entwicklungsstadien.",
+        "Zur Festlegung eines für alle Pflanzen identischen Kalenders.",
+        "Zur direkten Messung des Cannabinoidgehalts.",
+        "Zur rechtlichen Bewertung einer Ernte."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die BBCH-Skala codiert und beschreibt phänologische Entwicklungsstadien anhand charakteristischer Merkmale.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_02",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "basiswissen",
+      "text": "Welches Hauptstadium folgt in der im Dossier dargestellten Abfolge auf die Blütenstandsbildung?",
+      "answers": [
+        "Keimung.",
+        "Blattentwicklung.",
+        "Blüte.",
+        "Seneszenz."
+      ],
+      "correctIndex": 2,
+      "explanation": "In der BBCH-Abfolge folgt auf die Blütenstandsbildung (Hauptstadium 5) die Blüte (Hauptstadium 6).",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_03",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "basiswissen",
+      "text": "Welches Hauptstadium bezeichnet die BBCH-Systematik als Reife der Früchte?",
+      "answers": [
+        "Hauptstadium 3.",
+        "Hauptstadium 6.",
+        "Hauptstadium 8.",
+        "Hauptstadium 9."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier ordnet die Fruchtreife dem Hauptstadium 8 zu.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_04",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "basiswissen",
+      "text": "Was beschreibt Seneszenz?",
+      "answers": [
+        "Den natürlichen Alterungsprozess von Pflanzengewebe.",
+        "Eine gesetzliche Besitzgrenze.",
+        "Eine Laborbestimmung der chemischen Zusammensetzung.",
+        "Eine feste Anzahl von Tagen nach der Blüte."
+      ],
+      "correctIndex": 0,
+      "explanation": "Seneszenz ist der natürliche Alterungsprozess von Pflanzengewebe.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_05",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "zusammenhaenge",
+      "text": "Warum ist die BBCH-Skala kein universeller Kalender?",
+      "answers": [
+        "Weil sie nur rechtliche Tatbestände enthält.",
+        "Weil Genotyp, Umwelt und Versuchsbedingungen den Zeitpunkt eines Stadiums beeinflussen.",
+        "Weil sie ausschließlich das Trockengewicht misst.",
+        "Weil sie keine beobachtbaren Merkmale verwendet."
+      ],
+      "correctIndex": 1,
+      "explanation": "Die Entwicklungszeitpunkte variieren mit Genotyp, Umwelt und Versuchsbedingungen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_06",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "zusammenhaenge",
+      "text": "Welche Schlussfolgerung lässt sich aus einem einzelnen optischen Reifemerkmal nicht zuverlässig ziehen?",
+      "answers": [
+        "Dass ein sichtbares Merkmal beobachtet wurde.",
+        "Dass eine Entwicklungsphase beschrieben werden kann.",
+        "Eine präzise Aussage über chemische Zusammensetzung oder Qualität.",
+        "Dass weitere Analytik für bestimmte Aussagen nötig sein kann."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier warnt davor, aus einzelnen optischen Merkmalen präzise chemische oder qualitative Aussagen abzuleiten.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_07",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "zusammenhaenge",
+      "text": "Wie sollten Zeitangaben aus einer einzelnen Entwicklungsstudie verwendet werden?",
+      "answers": [
+        "Als universelle Regel für jede Genetik.",
+        "Als kontextgebundene Ergebnisse des jeweiligen Versuchsaufbaus.",
+        "Als Ersatz für die Beobachtung der Pflanze.",
+        "Als gesetzlich verbindliche Frist."
+      ],
+      "correctIndex": 1,
+      "explanation": "Studienwerte müssen im Kontext des untersuchten Materials und der Versuchsbedingungen interpretiert werden.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_08",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "zusammenhaenge",
+      "text": "Welche Aussage beschreibt die vereinfachten Spielzustände zutreffend?",
+      "answers": [
+        "Sie bilden sämtliche BBCH-Unterstadien vollständig ab.",
+        "Sie sind eine vollständige botanische Diagnose.",
+        "Sie fassen Entwicklungsphasen didaktisch zusammen und bilden nicht alle Unterstadien ab.",
+        "Sie bestimmen automatisch eine rechtlich zulässige Erntemenge."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier erklärt ausdrücklich, dass das Modell nur wenige verständliche Zustände abbildet und keine vollständige Diagnose ist.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_09",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "vertiefung",
+      "text": "Welche Aussage zur Seneszenz ist im Dossier angemessen?",
+      "answers": [
+        "Sie ist ein biologischer Entwicklungsprozess und für sich allein keine Rechtsbewertung.",
+        "Sie hebt Besitzgrenzen auf.",
+        "Sie beweist eine bestimmte chemische Qualität.",
+        "Sie legt die zulässige Pflanzenzahl fest."
+      ],
+      "correctIndex": 0,
+      "explanation": "Biologische Entwicklungsstadien und gesetzliche Besitzgrenzen sind getrennte Kategorien.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_10",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "vertiefung",
+      "text": "Welche allgemeine Aussage stützt Punjas Übersichtsarbeit?",
+      "answers": [
+        "Nach der Ernte sind Mikroorganismen grundsätzlich ausgeschlossen.",
+        "Mikrobielle Kontamination kann auch in Nachernte-Material auftreten.",
+        "Sichtbare Unauffälligkeit garantiert mikrobiologische Sicherheit.",
+        "Jeder nachgewiesene Mikroorganismus ist automatisch pathogen."
+      ],
+      "correctIndex": 1,
+      "explanation": "Punja beschreibt Kontaminationen während der Produktion und Nachernte sowie resident vorkommende Mikroorganismen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_11",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "vertiefung",
+      "text": "Welche Gruppen nennt die Übersicht als häufige Erregergruppen bei Cannabis und Hanf?",
+      "answers": [
+        "Ausschließlich Insekten.",
+        "Ausschließlich Bakterien.",
+        "Vor allem Pilze und Oomyceten; außerdem Viren oder Viroiden.",
+        "Nur Algen."
+      ],
+      "correctIndex": 2,
+      "explanation": "Punjas Übersicht nennt überwiegend Pilze und Oomyceten, gefolgt von Viren oder Viroiden; Bakterien werden seltener berichtet.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_12",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "vertiefung",
+      "text": "Was beweist eine äußerlich unauffällige Oberfläche nach der Ernte?",
+      "answers": [
+        "Dass das Material frei von Mikroorganismen ist.",
+        "Dass keine Laboranalyse nötig sein kann.",
+        "Dass alle Qualitätsanforderungen erfüllt sind.",
+        "Sie ist allein kein mikrobiologischer Sicherheitsnachweis."
+      ],
+      "correctIndex": 3,
+      "explanation": "Das Dossier hält fest, dass sichtbare Unauffälligkeit keinen mikrobiologischen Sicherheitsnachweis darstellt.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_13",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "rechtlicher-rahmen",
+      "text": "Welche Aussage zu Kontaminationsquellen ist mit Punjas Review vereinbar?",
+      "answers": [
+        "Mikroorganismen können während der Produktion oder Nacherntephase eingebracht werden oder als Endophyten vorkommen.",
+        "Kontamination entsteht ausschließlich durch Verpackungen.",
+        "Nur sichtbare Schimmelstellen sind relevant.",
+        "Kontamination ist ausschließlich auf eine einzelne Erregergruppe zurückzuführen."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Übersicht beschreibt Einträge während Anbau und Nachernte sowie resident vorkommende Endophyten.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_14",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "rechtlicher-rahmen",
+      "text": "Welche Aussage zur Bewertung sichtbarer Krankheitssymptome ist wissenschaftlich vorsichtig?",
+      "answers": [
+        "Ein Symptom identifiziert immer eindeutig eine Art.",
+        "Symptome können eine erste Einschätzung ermöglichen, ersetzen aber keine belastbare Identifikation.",
+        "Jede Verfärbung beweist eine bestimmte Pilzinfektion.",
+        "Symptome sind grundsätzlich ohne Informationswert."
+      ],
+      "correctIndex": 1,
+      "explanation": "Punja beschreibt Symptome als vorläufige Hinweise; für eine sichere Identifikation sind weitere diagnostische Schritte nötig.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_15",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "rechtlicher-rahmen",
+      "text": "Welche Methode nennt die Übersicht häufig für die molekulare Identifikation von Pilzen und Oomyceten?",
+      "answers": [
+        "Eine Schätzung anhand der Pflanzenhöhe.",
+        "Eine reine Geruchsprüfung.",
+        "PCR mit geeigneten DNA-Markern, darunter ITS-Regionen.",
+        "Eine Einordnung allein nach dem Erntegewicht."
+      ],
+      "correctIndex": 2,
+      "explanation": "Die Übersicht beschreibt PCR-basierte molekulare Verfahren, häufig unter Nutzung der ITS-Region.",
+      "difficulty": "hard",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_16",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "rechtlicher-rahmen",
+      "text": "Auf welche Bezugsgröße stellt § 3 KCanG bei der genannten 50-g-Grenze für getrocknetes Cannabis am Wohnsitz ab?",
+      "answers": [
+        "Auf das Gewicht nach dem Trocknen.",
+        "Auf das Frischgewicht direkt nach dem Schnitt.",
+        "Auf das Volumen des Behälters.",
+        "Auf eine Schätzung anhand des Entwicklungsstadiums."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier ordnet die Wohnsitzgrenze dem Trockengewicht zu.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_17",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "pruefhinweis",
+      "text": "Welche Aussage trennt Biologie und Recht korrekt?",
+      "answers": [
+        "Ein biologisches Reifestadium ändert automatisch die Besitzgrenze.",
+        "Ein optischer Befund ersetzt die Prüfung des Gesamtbesitzes.",
+        "Entwicklungsstadien beschreiben Biologie; Besitzgrenzen und Schutzpflichten sind gesetzliche Anforderungen.",
+        "Die BBCH-Skala definiert die zulässige Pflanzenzahl."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier betont die Trennung biologischer Beobachtung und rechtlicher Anforderungen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_18",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "pruefhinweis",
+      "text": "Welche Pflicht ordnet das Dossier § 10 KCanG zu?",
+      "answers": [
+        "Cannabis und Vermehrungsmaterial vor dem Zugriff Dritter schützen.",
+        "Alle Pflanzen öffentlich zugänglich aufbewahren.",
+        "Eine bestimmte BBCH-Stufe erreichen.",
+        "Den Gesamtbesitz ausschließlich optisch bewerten."
+      ],
+      "correctIndex": 0,
+      "explanation": "§ 10 KCanG verlangt geeignete Maßnahmen zum Schutz vor dem Zugriff Dritter, insbesondere Minderjähriger.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_19",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "pruefhinweis",
+      "text": "Wie soll die Simulation eine Besitzgrenze darstellen?",
+      "answers": [
+        "Als verbindliches Urteil über jede individuelle Rechtslage.",
+        "Als Compliance-Prüfung mit Lernindikator, ohne automatische strafrechtliche Bewertung.",
+        "Als Ersatz für die Prüfung des Gesamtbesitzes.",
+        "Als biologisches Entwicklungsstadium."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier empfiehlt eine Compliance-Prüfung und warnt vor pauschalen strafrechtlichen Aussagen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e06_20",
+      "partId": "t1_e06_flowering_to_compliant_basic_harvest",
+      "sectionRef": "pruefhinweis",
+      "text": "Welche Vorsichtsmaßnahme ist angesichts des im Dossier dokumentierten Rechtsstands geboten?",
+      "answers": [
+        "Die Angaben als dauerhaft unveränderlich behandeln.",
+        "Die amtliche Gesetzesfassung und spätere Änderungen vor Veröffentlichung erneut juristisch prüfen.",
+        "Die Studienartikel als Ersatz für das Gesetz verwenden.",
+        "Eine Spielanzeige als individuelle Rechtsberatung ausgeben."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier weist auf die Änderung vom 21.12.2026 und den noch nicht abgeschlossenen dokumentarischen Stand hin; juristische Gegenprüfung ist vorgesehen.",
+      "difficulty": "hard",
+      "sources": [
+        "https://doi.org/10.6001/zemesukiomokslai.v24i2.3496",
+        "https://pubmed.ncbi.nlm.nih.gov/33527549/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
