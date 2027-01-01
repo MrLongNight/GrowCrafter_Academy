@@ -1,22 +1,40 @@
 # Lane `ENGINE` — CI, `flutter_scene`, Simulation & Release
 
-> **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**` (ohne `test/game/**`, `test/ui/game/**`). **Regeln/Kurzprompt:** [`TASKS.md`](../TASKS.md). Ein Task/Lauf; `REWORK` > `IN_PROGRESS`-Check > höchster `OPEN` (P0→P2). `pre-commit.ci` ignorieren; maßgeblich ist nur `DEV · Build Pipeline`.
+> **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**` (ohne `test/game/**`, `test/ui/game/**`).
+> **Regeln:** [`TASKS.md`](../TASKS.md). Ein Task/Lauf (`REWORK` > `IN_PROGRESS`-Check > höchster `OPEN`, P0→P2). `pre-commit.ci` ignorieren; maßgeblich ist `DEV · Build Pipeline`.
 
-## `DEV-22` · `P1` · `READY_FOR_QM` — PyYAML für den Scope-Job reproduzierbar pinnen
-- **Ziel-Dateien (neu angelegt):** `tool/ci/requirements.txt` · **Ziel-Datei:** `.github/workflows/dev-build-pipeline.yml`
-- `PyYAML==6.0.2` in `tool/ci/requirements.txt`; im Scope-Job vor `Run scope parser unit tests` `actions/setup-python@v7` (Python `3.12`) und `python3 -m pip install --disable-pip-version-check -r tool/ci/requirements.txt` ergänzt. Permissions bleiben unverändert.
-- **Code-SHA:** `e9f503243c2b178e8a795a0ad0deda4eac709906` (Dependency-Datei: `079d65450970841aa0f59e1183d9f0780bc28df1`).
-- Nachweis: `python3 -m unittest discover -s tool/ci -p 'test_check_workflows.py' -v` grün; Scope-Job grün.
-- **DEV · Build Pipeline:** SUCCESS, Run `#676` / ID `53191345668` auf `b091e033aace5a5210f6cfb18db4db7c251334e3`; DEV-22-Code-SHA ist nachweislich Vorfahr dieses geprüften Commits.
+## `DEV-23` · `P0` · `OPEN` — `check_workflows.py`, `check_workstock.py` & `check_arb_keys_in_code.py` im Quality-Workflow aktivieren
+- **Ziel-Dateien:** `.github/workflows/dev-quality-checks.yml`, `tool/ci/requirements.txt`
+- PyYAML aus `tool/ci/requirements.txt` im Quality-Job installieren und `check_workflows.py`, `check_workstock.py` sowie `check_arb_keys_in_code.py` (`missingKeys == []`) als blockierende Prüfungen ausführen (`D-078`).
+- Nachweis: `python3 -m unittest discover -s tool/ci -p 'test_*.py' -v` + grüner Quality-Job auf `main`.
 
-## `DEV-21` · `P2` · `READY_FOR_QM` — Eingefrorenes v9-Save-Fixture und Migrationstest
-- **Ziel-Dateien:** `test/fixtures/save/v9.json`, `test/core/state/save_migrator_v9_fixture_test.dart`
-- v9-Fixture und Regressionstest sind committed; der Migrationstest ist im vollständigen QA-Testjob erfolgreich enthalten.
-- **Code-SHA:** `ccc0899f1bea1e250b7213f9b1a883dc5c708dd3`.
-- **DEV · Build Pipeline:** SUCCESS, Run `#676` / ID `53191345668` auf `b091e033aace5a5210f6cfb18db4db7c251334e3`; DEV-21-Code-SHA ist nachweislich Vorfahr dieses geprüften Commits.
+## `DEV-24` · `P1` · `OPEN` — KCanG-Grenzwerte & Besitzregeln Randfalltests
+- **Ziel-Dateien:** `test/core/legal/cang_rules_boundary_test.dart` (neu; lesend `lib/core/legal/cang_rules.dart`, `lib/core/legal/possession_policy.dart`)
+- Deterministische Unit-Tests für 0/3/4 Pflanzen, 49,9/50,0/50,1 g Wohnsitz, 25,0/25,1 g unterwegs und Zugriffsschutz.
+- Nachweis: `flutter test test/core/legal/cang_rules_boundary_test.dart` grün.
 
-## `DEV-05` · `P0` · `REVIEW` *(wartet auf Nutzer-Sichtprüfung am Android-Gerät)* — `flutter_scene`-Android-GPU-Abnahme
-- `EnableFlutterGPU=true`, `flutter_scene: 0.25.1`, `hero_cannabis_v1.glb`, `PlantVisualParams` und `Plant3DTentOverlay` sind grün in `52599987400` & `52851352989`. Kein weiterer Code-Task nötig; sichtbare 3D-Prüfung im APK läuft über `WORLD-20`.
+## `GAME-13` · `P1` · `OPEN` — Zeit-Boost-Neutralität & Balance-Regressionstest (Goldene Regel G8)
+- **Ziel-Dateien:** `test/core/sim/balance/boost_neutrality_test.dart` (neu; lesend `lib/core/sim/simulation_engine.dart`, `lib/core/time/time_controller.dart`)
+- Bei gleichem Seed und gleichen Aktionen liefern 1× vs. 2×/4× Zeit-Boost identisches Trockengewicht und identische Qualität (Boost wirkt nur auf Zeit).
+- Nachweis: `flutter test test/core/sim/balance/boost_neutrality_test.dart` grün.
 
-## `DEV-09` · `P1` · `BLOCKED` *(wartet auf Upload-Keystore-Secrets vom Nutzer)* — Release-Signing & `.aab`-Workflow
-- `android/app/build.gradle.kts` + Release-Workflow (Upload-Key aus CI-Secrets, R8, `versionCode`, 16-KB-Page-Size) — erst umsetzen, sobald Upload-Keystore & Secret-Namen bereitstehen.
+## `DEV-25` · `P1` · `OPEN` — `GameEvent`-Vollständigkeits- & Lokalisierungstests
+- **Ziel-Dateien:** `test/core/events/game_event_exhaustiveness_test.dart` (neu; lesend `lib/core/events/game_event.dart`, `lib/ui/events/game_event_mapper.dart`)
+- Prüft, dass alle Event-Subtypen (inkl. `CourseCompleted`, `EquipmentPurchased`, `SeedPlanted`, `PlantCarePerformed`, `GrowModeUnlocked`, `SaveRecovered`) nicht-leere DE/EN-Texte liefern.
+- Nachweis: `flutter test test/core/events/game_event_exhaustiveness_test.dart` grün.
+
+## `DEV-26` · `P2` · `OPEN` — `AcademyProgressService` & `CurriculumProgressResolver` OR-Unlock-Randfälle
+- **Ziel-Dateien:** `test/core/academy/academy_unlock_edge_cases_test.dart` (neu; lesend `lib/core/academy/academy_progress_service.dart`, `lib/data/content/curriculum_progress_resolver.dart`)
+- Randfälle zu `D-061`/`D-062`: OR-Semantik auf `unlock_any_of`, leere Listen, unbekannte IDs, Tier-1-Abschluss schaltet Grow-Modus frei.
+- Nachweis: `flutter test test/core/academy/academy_unlock_edge_cases_test.dart` grün.
+
+## `DEV-27` · `P2` · `OPEN` — `LogRedactor` & `FileAppLogger` Datenschutz-/PII-Tests
+- **Ziel-Dateien:** `test/data/logging/log_redactor_privacy_test.dart` (neu; lesend `lib/data/logging/log_redactor.dart`, `lib/data/logging/file_app_logger.dart`)
+- Prüft, dass Tokens, Secrets, Dateipfade mit Nutzernamen und E-Mail-Adressen zuverlässig maskiert werden, ohne Fehlerkontext zu zerstören.
+- Nachweis: `flutter test test/data/logging/log_redactor_privacy_test.dart` grün.
+
+## `DEV-05` · `P0` · `REVIEW` — `flutter_scene`-Android-GPU-Abnahme
+- Wartet auf Nutzer-Sichtprüfung am Android-Gerät; `EnableFlutterGPU=true`, `flutter_scene: 0.25.1` und `hero_cannabis_v1.glb` sind grün. Sichtbare 3D-Prüfung im APK läuft über `WORLD-20`.
+
+## `DEV-09` · `P1` · `BLOCKED` — Release-Signing & `.aab`-Workflow
+- Wartet auf Upload-Keystore-Secrets vom Nutzer. Danach `android/app/build.gradle.kts` + Release-Workflow (Upload-Key aus CI-Secrets, R8, `versionCode`, 16-KB-Page-Size).

@@ -1,6 +1,6 @@
 # GrowCrafter Academy — Stufenplan bis Play Store 1.0
 
-**Stand:** 31.12.2026 · **Tasks:** [`TASKS.md`](TASKS.md) → [`tasks/`](tasks/) · **Entscheidungen:** `D-073`–`D-077`
+**Stand:** 01.01.2027 · **Tasks:** [`TASKS.md`](TASKS.md) → [`tasks/`](tasks/) · **Reserve:** [`BACKLOG.md`](BACKLOG.md) · **Playbook:** [`WORKFLOW_PLAYBOOK.md`](WORKFLOW_PLAYBOOK.md) · **Entscheidungen:** `D-073`–`D-079`
 
 > **Ziel:** Spielbares **2D-Adult-Comic-Lernspiel** (16:9, DE/EN, Life-Sim-Gefühl, **0 % Pay-to-Win**) — nichts wird gestrichen, sondern in klaren Stufen umgesetzt.
 
@@ -24,11 +24,11 @@
 | **Stufe 4** | QA, Bundle-Budget, Compliance, Release-Signing | `DEV-18/19/20/21/22`, `GAME-13` (`OPEN`), `DEV-09` (`BLOCKED`) | `GAME-08`, `DEV-12` (`READY_FOR_QM`), `DEV-15/16/17` (`READY_FOR_QM`) |
 | **Stufe 5** | Closed Test, Play Store 1.0 & Ausbau | `WORLD-06B` (`BLOCKED`), `CHAR-11` (`BLOCKED`), `T2–T7`, Klone nach Legal-Review (`D-065`) | — |
 
-## Aktueller Ist-Stand (31.12.2026)
-- **Pipeline:** `DEV · Build Pipeline` #635 auf `123dd755` ist grün, hat aber wie #631 **nur QA/Scope** ausgeführt; `Schicht 3 · Build Android APK` wurde wegen test-only Änderungen übersprungen. Der öffentlich verlinkte `latest-dev-apk` stammt weiterhin von `880f97d` (Release 13:56 UTC, Asset 20:07 UTC). Ein APK-Test prüft daher **nicht** den aktuellen `main`-Stand. UI-/3D-Tasks gelten erst als abnahmefähig, wenn der APK-Job gelaufen ist.
-- **Letzte Nutzer-Sichtprüfung des APK:** 3D-Pflanzen und 3D-Charakter nicht sichtbar (stille Fallbacks in `WORLD-20`), Grow-Tagebuch unerwünscht (`WORLD-04`/`WORLD-18`), Szenenpfade falsch (`WORLD-18`), Szenen-Editor per Touch unbrauchbar und JSON unvollständig (`WORLD-19`).
-- **QM-Stand:** `GAME-04`, `DEV-12`, `DEV-14`, `DEV-15`, `DEV-16`, `DEV-17`, `WORLD-04` (durch Nutzer-Feedback → `REWORK`), `CONTENT-02`, `CONTENT-21`–`25`, `CONTENT-03/04` sind `READY_FOR_QM` (Docs-only-Tasks ohne CI). `DEV-17` ist mit Run #635 belegt, `DEV-15`/`DEV-16` mit Run #631.
-- **Arbeitsvorrat:** `ENGINE` = **6 `OPEN`** (`GAME-13`, `DEV-18`–`DEV-22`), `WORLD` = **9 `OPEN`** (P0: `WORLD-18`, `WORLD-19`, `WORLD-20`, `CHAR-15F`; weiter: `CHAR-10`, `CHAR-15G/H`, `CHAR-16`, `WORLD-17`), `CONTENT` = **6 `OPEN`** (`CONTENT-26`–`CONTENT-31`).
+## Aktueller Ist-Stand (01.01.2027)
+- **Pipeline & APK:** `DEV · Build Pipeline` #676 (`53191345668`) auf `b091e03` ist **100 % grün inkl. E2E & `Schicht 3 · Build Android APK`** (`Latest DEV APK (b091e03)`, 01.01.2027 20:06 UTC). `WORLD-18` (S03→S04, Grow-Tagebuch weg), `DEV-18`, `DEV-19`, `DEV-21` und `DEV-22` sind abgeschlossen.
+- **Offene APK-Restpunkte (`WORLD`):** `WORLD-19` (`REWORK`, `SceneLayoutConfig.toJson()` Rundlauf + kompaktes 2-Spalten-Kopfmenü) und `WORLD-20` (`REWORK`, `kSceneInspectorAvailable`-Diagnose + 3D-Charakter in `S04` + Demo-3D-Pflanze).
+- **Arbeitsvorrat (`D-079`):** Aktiv in den 3 Lanes = **`6/6/6 OPEN`** (18 kollisionsfreie Welle-1-Tasks). Strategische Reserve in [`BACKLOG.md`](BACKLOG.md) = **42 Tasks** (`ENGINE`: 12 · `WORLD`: 12 · `CONTENT`: 18).
+- **Workflow (`D-079`):** Antigravity (Google AI Pro) nur noch on-demand (`/gca`, `/gca plan`); Freebuff Chat 1 (Ops Manager: QM + Häppchen-Release aus `BACKLOG.md`); Freebuff Chat 2 (CI-Fixer: 10-Min.-Loop mit `tool/ci/ci_status.py --idle-stop 40`); `CI-QA.md` archiviert.
 
 ## Nächste Entwicklungsschritte (31.12.2026)
 1. **APK-P0 zuerst:** `WORLD-04` (`REWORK`), `WORLD-18`, `WORLD-19`, `WORLD-20` mit lokaler Flutter-Prüfung (Freebuff) umsetzen, direkt auf `main` committen und einen echten APK-Lauf inkl. `[ci:android=05_s04_grow_room]` auslösen. Erst danach Nutzer-Sichtprüfung.

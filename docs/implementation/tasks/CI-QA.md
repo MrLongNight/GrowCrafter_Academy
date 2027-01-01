@@ -1,5 +1,7 @@
 # CI-QA · Überwachung `main`
 
+> **Archiviert (`D-079`):** Nicht mehr fortschreiben. Live-CI-, APK- und Leerlauf-Status liefert `python3 tool/ci/ci_status.py`.
+
 **Empfänger offener Befunde:** Operations Manager Antigravity / Vertreter Freebuff QM · CI-Fix
 
 ## Offene Befunde

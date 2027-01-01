@@ -1,11 +1,41 @@
-# Lane `CONTENT` — Lerninhalte, Audio & TTS
+# Lane `CONTENT` — Lerninhalte, Fragenpools & Audio
 
-> **Scope:** `lib/data/content/**`, `game_assets/runtime/content/**`, `docs/content_review/**`, `docs/audio/**`, `docs/assets/AUDIO_NEEDS_MATRIX.md`, `game_assets/audio/**`, `game_assets/runtime/audio/**`, `lib/core/audio/**`, `tool/content/**`, `tool/audio/**`. **Regeln/Kurzprompt:** [`TASKS.md`](../TASKS.md). Ein Task/Lauf; `REWORK` > `IN_PROGRESS`-Check > höchster `OPEN` (P0→P2). Docs-only-Tasks brauchen keinen CI-Lauf (D-076). KI-Entwürfe bleiben `needsReview`; `approved` setzt nur der Nutzer.
-> **Quellen:** `docs/content_review/part_template.md` und `docs/content_review/deepsearch/` (`00_Master_Curriculum_SimParams.md`; `01_Recherche_Track1_Erde_Indoor.md`; `08_Recherche_Track8_Genetiker_Samen_und_Stecklinge.md`; `09_Recherche_Track9_Ernte_Trocknung_Curing_und_Lagerung.md`). 
-> **Standard für `CONTENT-26`–`31`:** Entwurf nach `part_template.md` (Frontmatter `id`, `reviewStatus: needsReview`; Lernziele; `# Basiswissen`; `# Vertiefung`; `# Fragenpool-Entwurf` mit genau 5 Fragen, 4 Optionen, eine richtig; `# Quellenhinweise` mit ≥ 3 unabhängigen, geöffneten HTTPS-Quellen). Keine Marken, keine Verbrauchsanleitung, kein `approved`. Nachweis: `python3 tool/content/report_review_status.py --root docs/content_review/<t1|t8|t9>` Exit 0, `needsReview` steigt um 1; docs-only.
+> **Scope:** `lib/data/content/**`, `game_assets/runtime/content/**`, `docs/content_review/**`, `docs/audio/**`, `docs/assets/AUDIO_NEEDS_MATRIX.md`, `game_assets/audio/**`, `game_assets/runtime/audio/**`, `lib/core/audio/**`, `tool/content/**`, `tool/audio/**`.
+> **Regeln:** [`TASKS.md`](../TASKS.md). Docs-only-Tasks brauchen keinen CI-Lauf (`D-076`). KI-Entwürfe bleiben `needsReview`; `approved` setzt nur der Nutzer.
+> **Pool-Schema (`tool/content/audit_exam_pools.py`):** `{"id": "<UNIT_ID>_pool", "questions": [20 Objekte mit id, partId, sectionRef, text, answers(4 eindeutig), correctIndex(0..3), explanation, difficulty(easy|medium|hard), sources(>=3 unabhängige HTTPS-Hosts), reviewStatus:"needsReview"]}`. Nachweis: `python3 tool/content/audit_exam_pools.py --root docs/content_review/pools` Exit 0.
 
-## `AUDIO-05B` · `P1` · `BLOCKED` *(wartet auf Nutzer-Hörfreigabe der OGG-Cues)* — Freigegebene OGG-Cues anbinden
-- Sobald Cues freigegeben sind, über `OggAudioService`, `audio_manifest.json`, `AudioCueDispatcher` und `AudioCueManifestBridge` einbinden.
+## `CONTENT-32` · `P0` · `OPEN` — 20-Fragen-Unit-Pool `T1_E01`
+- **Ziel-Dateien:** `docs/content_review/pools/t1/T1_E01_pool.json` (neu; Basis: `docs/content_review/t1/T1_E01.md`)
+- 20 Fragen gemäß Pool-Schema (`reviewStatus: needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts je Frage).
+- Nachweis: `python3 tool/content/audit_exam_pools.py --root docs/content_review/pools` Exit 0 (docs-only).
+
+## `CONTENT-33` · `P0` · `OPEN` — 20-Fragen-Unit-Pool `T1_E02`
+- **Ziel-Dateien:** `docs/content_review/pools/t1/T1_E02_pool.json` (neu; Basis: `docs/content_review/t1/T1_E02.md`)
+- 20 Fragen gemäß Pool-Schema (`reviewStatus: needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts je Frage).
+- Nachweis: `python3 tool/content/audit_exam_pools.py --root docs/content_review/pools` Exit 0 (docs-only).
+
+## `CONTENT-34` · `P0` · `OPEN` — 20-Fragen-Unit-Pool `T1_E03`
+- **Ziel-Dateien:** `docs/content_review/pools/t1/T1_E03_pool.json` (neu; Basis: `docs/content_review/t1/T1_E03.md`)
+- 20 Fragen gemäß Pool-Schema (`reviewStatus: needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts je Frage).
+- Nachweis: `python3 tool/content/audit_exam_pools.py --root docs/content_review/pools` Exit 0 (docs-only).
+
+## `CONTENT-35` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T1_E04`
+- **Ziel-Dateien:** `docs/content_review/pools/t1/T1_E04_pool.json` (neu; Basis: `docs/content_review/t1/T1_E04.md`)
+- 20 Fragen gemäß Pool-Schema (`reviewStatus: needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts je Frage).
+- Nachweis: `python3 tool/content/audit_exam_pools.py --root docs/content_review/pools` Exit 0 (docs-only).
+
+## `CONTENT-36` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T1_E05`
+- **Ziel-Dateien:** `docs/content_review/pools/t1/T1_E05_pool.json` (neu; Basis: `docs/content_review/t1/T1_E05.md`)
+- 20 Fragen gemäß Pool-Schema (`reviewStatus: needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts je Frage).
+- Nachweis: `python3 tool/content/audit_exam_pools.py --root docs/content_review/pools` Exit 0 (docs-only).
+
+## `CONTENT-37` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T1_E06`
+- **Ziel-Dateien:** `docs/content_review/pools/t1/T1_E06_pool.json` (neu; Basis: `docs/content_review/t1/T1_E06.md`)
+- 20 Fragen gemäß Pool-Schema (`reviewStatus: needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts je Frage).
+- Nachweis: `python3 tool/content/audit_exam_pools.py --root docs/content_review/pools` Exit 0 (docs-only).
+
+## `AUDIO-05B` · `P1` · `BLOCKED` — Freigegebene OGG-Cues anbinden
+- Wartet auf Nutzer-Hörfreigabe der OGG-Cues. Danach über `OggAudioService`, `audio_manifest.json`, `AudioCueDispatcher` und `AudioCueManifestBridge` einbinden.
 
 ## `AUDIO-03` · `P2` · `BLOCKED` — TTS / Voice (`qwen3-tts`)
 - Geparkt für Stufe 3/5 (nicht gestrichen).
