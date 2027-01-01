@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_scene/scene.dart' as scene3d;
 import 'package:growcrafter_academy/core/sim/plant/plant_visual_params.dart';
+import 'package:growcrafter_academy/game/debug/scene_inspector_controller.dart';
 // vector_math is transitively pinned via flutter_scene (lockfile unchanged).
 // ignore: depend_on_referenced_packages
 import 'package:vector_math/vector_math.dart' as vm;
@@ -36,6 +36,30 @@ class Plant3DTentOverlay extends StatefulWidget {
 
   /// Forces the headless-safe fallback renderer (used in widget tests).
   final bool forceFallbackForTest;
+
+  /// Lush flowering preview snapshot so the 3D plant can be inspected in an
+  /// empty tent (`0/3`) inside Dev/Inspector builds.
+  static PlantVisualParams demoPreviewPlantVisuals() => PlantVisualParams(
+    growthProgress: 0.78,
+    budMaturity: 0.65,
+    originMode: PlantOriginMode.seed,
+    heightScale: 1,
+    widthScale: 1,
+    budScale: 1.1,
+    strainTintRgb: const [1, 1, 1],
+    purpleFade: 0.15,
+    autumnFade: 0.05,
+    circadianPhase: 0.5,
+    circadianWeight: 0.45,
+    windSpeed: 0.8,
+    windWeight: 0.35,
+    droopy: 0,
+    yellowLowerLeaves: 0,
+    crispyTips: 0,
+    curledUp: 0,
+    whiteFuzz: 0,
+    potMoistureState: PotMoistureVisualState.normal,
+  );
 
   @override
   State<Plant3DTentOverlay> createState() => _Plant3DTentOverlayState();
@@ -175,7 +199,7 @@ class _Plant3DTentOverlayState extends State<Plant3DTentOverlay> {
               key: const Key('tent-3d-plant-fallback'),
               plants: widget.plants,
             ),
-            if (kDebugMode && _fallbackReason != null)
+            if (kSceneInspectorAvailable && _fallbackReason != null)
               Positioned(
                 left: 4,
                 right: 4,

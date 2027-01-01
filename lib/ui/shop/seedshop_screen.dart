@@ -256,132 +256,155 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
-                            WalkerCharacter(
-                              key: const Key('seedshop-walker'),
-                              walkablePolygon: const [
-                                Offset(0.08, 0.68),
-                                Offset(0.92, 0.68),
-                                Offset(0.98, 0.78),
-                                Offset(0.02, 0.78),
-                              ],
-                              initialPosition: const Offset(0.50, 0.76),
-                              foregroundBuilder: _airlockOpen
-                                  ? (playerY) => SeedshopSceneForeground(
-                                      registry: registry,
-                                      layoutConfig: data.layoutConfig,
-                                      variationSeed: _variationSeed,
-                                      animate: widget.animateScene,
-                                      playerY: playerY,
-                                    )
-                                  : null,
-                              characterLabel: l10n.seedshop_seed_shop_s02,
-                              onInteraction: (interaction) =>
-                                  widget.onGameplayInteraction?.call(
-                                    interaction,
-                                  ) ??
-                                  true,
-                              hotspots: [
-                                WalkerHotspot(
-                                  id: 'seedshop-counter',
-                                  bounds: const Rect.fromLTWH(
-                                    0.34,
-                                    0.22,
-                                    0.32,
-                                    0.42,
+                            AnimatedBuilder(
+                              animation: _inspectorController,
+                              builder: (context, _) => WalkerCharacter(
+                                key: const Key('seedshop-walker'),
+                                editorModeActive: _inspectorController.isOpen,
+                                walkablePolygon: const [
+                                  Offset(0.08, 0.68),
+                                  Offset(0.92, 0.68),
+                                  Offset(0.98, 0.78),
+                                  Offset(0.02, 0.78),
+                                ],
+                                initialPosition: const Offset(0.50, 0.76),
+                                foregroundBuilder: _airlockOpen
+                                    ? (playerY) => SeedshopSceneForeground(
+                                        registry: registry,
+                                        layoutConfig: data.layoutConfig,
+                                        variationSeed: _variationSeed,
+                                        animate: widget.animateScene,
+                                        playerY: playerY,
+                                      )
+                                    : null,
+                                characterLabel: l10n.seedshop_seed_shop_s02,
+                                onInteraction: (interaction) =>
+                                    widget.onGameplayInteraction?.call(
+                                      interaction,
+                                    ) ??
+                                    true,
+                                hotspots: [
+                                  WalkerHotspot(
+                                    id: 'seedshop-exit-map',
+                                    bounds: const Rect.fromLTWH(
+                                      0.02,
+                                      0.22,
+                                      0.14,
+                                      0.56,
+                                    ),
+                                    destination: const Offset(0.12, 0.76),
+                                    label: l10n.world_hud_map,
+                                    onArrive: widget.onBack,
                                   ),
-                                  destination: const Offset(0.50, 0.76),
-                                  label: l10n
+                                  WalkerHotspot(
+                                    id: 'seedshop-counter',
+                                    bounds: const Rect.fromLTWH(
+                                      0.34,
+                                      0.22,
+                                      0.32,
+                                      0.42,
+                                    ),
+                                    destination: const Offset(0.50, 0.76),
+                                    label: l10n
+                                        .seedshop_viewing_window_switch_to_counter,
+                                    interaction: const GameplayInteraction(
+                                      actionId: 'seedshop.open_offers',
+                                      targetId: 'seedshop-counter',
+                                      sceneId: 'S02_seedshop',
+                                      resultId: 'offers.open',
+                                      characterAnimationActionId: 'inspect',
+                                    ),
+                                    onArrive: _expandOffers,
+                                  ),
+                                ],
+                                child: SeedshopSceneStage(
+                                  registry: registry,
+                                  layoutConfig: data.layoutConfig,
+                                  variationSeed: _variationSeed,
+                                  animate: widget.animateScene,
+                                  enableCounterHotspot: false,
+                                  enableAirlockHotspot: false,
+                                  airlockOpenOverride: _airlockOpen,
+                                  inspector: _inspectorController,
+                                  counterViewLabel: l10n
                                       .seedshop_viewing_window_switch_to_counter,
-                                  interaction: const GameplayInteraction(
-                                    actionId: 'seedshop.open_offers',
-                                    targetId: 'seedshop-counter',
-                                    sceneId: 'S02_seedshop',
-                                    resultId: 'offers.open',
-                                    characterAnimationActionId: 'inspect',
-                                  ),
-                                  onArrive: _expandOffers,
+                                  cleanroomViewLabel:
+                                      l10n.seedshop_back_to_cleanroom_view,
                                 ),
-                              ],
-                              child: SeedshopSceneStage(
-                                registry: registry,
-                                layoutConfig: data.layoutConfig,
-                                variationSeed: _variationSeed,
-                                animate: widget.animateScene,
-                                enableCounterHotspot: false,
-                                enableAirlockHotspot: false,
-                                airlockOpenOverride: _airlockOpen,
-                                inspector: _inspectorController,
-                                counterViewLabel: l10n
-                                    .seedshop_viewing_window_switch_to_counter,
-                                cleanroomViewLabel:
-                                    l10n.seedshop_back_to_cleanroom_view,
                               ),
-                            ),
-                            LayoutBuilder(
-                              builder: (context, constraints) {
-                                final stageRect =
-                                    SceneViewport.fitReferenceRect(
-                                      constraints.biggest,
-                                    );
-                                final box = SceneViewport.resolveNormalizedRect(
-                                  stageRect,
-                                  const Rect.fromLTWH(0.12, 0.25, 0.17, 0.60),
-                                );
-                                final width = math.max(box.width, 48.0);
-                                final height = math.max(box.height, 48.0);
-                                var left = box.center.dx - width / 2;
-                                var top = box.center.dy - height / 2;
-                                if (stageRect.width >= width) {
-                                  left = left
-                                      .clamp(
-                                        stageRect.left,
-                                        stageRect.right - width,
-                                      )
-                                      .toDouble();
-                                }
-                                if (stageRect.height >= height) {
-                                  top = top
-                                      .clamp(
-                                        stageRect.top,
-                                        stageRect.bottom - height,
-                                      )
-                                      .toDouble();
-                                }
-                                return Stack(
-                                  fit: StackFit.expand,
-                                  children: [
-                                    Positioned.fromRect(
-                                      rect: Rect.fromLTWH(
-                                        left,
-                                        top,
-                                        width,
-                                        height,
-                                      ),
-                                      child: Semantics(
-                                        container: true,
-                                        button: true,
-                                        label: 'Mother plant room airlock',
-                                        excludeSemantics: true,
-                                        child: Tooltip(
-                                          message: 'Mother plant room airlock',
-                                          child: Material(
-                                            color: Colors.transparent,
-                                            child: InkWell(
-                                              key: const Key(
-                                                's02-hotspot-airlock',
+                              LayoutBuilder(
+                                builder: (context, constraints) {
+                                  final stageRect =
+                                      SceneViewport.fitReferenceRect(
+                                        constraints.biggest,
+                                      );
+                                  final box =
+                                      SceneViewport.resolveNormalizedRect(
+                                        stageRect,
+                                        const Rect.fromLTWH(
+                                          0.12,
+                                          0.25,
+                                          0.17,
+                                          0.60,
+                                        ),
+                                      );
+                                  final width = math.max(box.width, 48.0);
+                                  final height = math.max(box.height, 48.0);
+                                  var left = box.center.dx - width / 2;
+                                  var top = box.center.dy - height / 2;
+                                  if (stageRect.width >= width) {
+                                    left = left
+                                        .clamp(
+                                          stageRect.left,
+                                          stageRect.right - width,
+                                        )
+                                        .toDouble();
+                                  }
+                                  if (stageRect.height >= height) {
+                                    top = top
+                                        .clamp(
+                                          stageRect.top,
+                                          stageRect.bottom - height,
+                                        )
+                                        .toDouble();
+                                  }
+                                  return Stack(
+                                    fit: StackFit.expand,
+                                    children: [
+                                      Positioned.fromRect(
+                                        rect: Rect.fromLTWH(
+                                          left,
+                                          top,
+                                          width,
+                                          height,
+                                        ),
+                                        child: Semantics(
+                                          container: true,
+                                          button: true,
+                                          label: 'Mother plant room airlock',
+                                          excludeSemantics: true,
+                                          child: Tooltip(
+                                            message:
+                                                'Mother plant room airlock',
+                                            child: Material(
+                                              color: Colors.transparent,
+                                              child: InkWell(
+                                                key: const Key(
+                                                  's02-hotspot-airlock',
+                                                ),
+                                                onTap: _toggleAirlock,
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                                splashColor: Colors.white24,
                                               ),
-                                              onTap: _toggleAirlock,
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
-                                              splashColor: Colors.white24,
                                             ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                  ],
-                                );
-                              },
+                                    ],
+                                  );
+                                },
+                              ),
                             ),
                           ],
                         ),

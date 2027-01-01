@@ -1014,30 +1014,34 @@ class _DmiGrowshopScreenState extends ConsumerState<DmiGrowshopScreen>
     return Center(
       child: AspectRatio(
         aspectRatio: 16 / 9,
-        child: WalkerCharacter(
-          key: const Key('dmi-growshop-walker'),
-          characterLabel: l10n.menu_subtitle,
-          initialPosition: const Offset(0.58, 0.89),
-          walkablePolygon: const [
-            Offset(0.03, 0.78),
-            Offset(0.97, 0.78),
-            Offset(1, 0.98),
-            Offset(0, 0.98),
-          ],
-          foregroundBuilder: (playerY) => GrowshopSceneForeground(
-            registry: data.registry,
-            hourOfDay: hourOfDay,
-            animate: widget.animateScene,
-            layoutConfig: data.layoutConfig,
-            variationSeed: _variationSeed,
-            discoMode: widget.discoMode,
-            doorOpen: _doorOpen,
-            playerY: playerY,
+        child: AnimatedBuilder(
+          animation: _inspectorController,
+          builder: (context, _) => WalkerCharacter(
+            key: const Key('dmi-growshop-walker'),
+            characterLabel: l10n.menu_subtitle,
+            editorModeActive: _inspectorController.isOpen,
+            initialPosition: const Offset(0.58, 0.89),
+            walkablePolygon: const [
+              Offset(0.03, 0.78),
+              Offset(0.97, 0.78),
+              Offset(1, 0.98),
+              Offset(0, 0.98),
+            ],
+            foregroundBuilder: (playerY) => GrowshopSceneForeground(
+              registry: data.registry,
+              hourOfDay: hourOfDay,
+              animate: widget.animateScene,
+              layoutConfig: data.layoutConfig,
+              variationSeed: _variationSeed,
+              discoMode: widget.discoMode,
+              doorOpen: _doorOpen,
+              playerY: playerY,
+            ),
+            onInteraction: (interaction) =>
+                widget.onGameplayInteraction?.call(interaction) ?? true,
+            hotspots: hotspots,
+            child: stage,
           ),
-          onInteraction: (interaction) =>
-              widget.onGameplayInteraction?.call(interaction) ?? true,
-          hotspots: hotspots,
-          child: stage,
         ),
       ),
     );

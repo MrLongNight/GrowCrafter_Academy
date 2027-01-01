@@ -91,6 +91,7 @@ class WalkerCharacter extends ConsumerStatefulWidget {
     this.onFootstep,
     this.onInteraction,
     this.onInteractionBlocked,
+    this.editorModeActive = false,
     this.walkDuration = const Duration(milliseconds: 720),
     super.key,
   });
@@ -134,6 +135,10 @@ class WalkerCharacter extends ConsumerStatefulWidget {
 
   /// Reports a hotspot interaction rejected by [onInteraction].
   final ValueChanged<GameplayInteraction>? onInteractionBlocked;
+
+  /// When `true`, suppresses floor walking gestures and game hotspots so the
+  /// Scene Asset Editor can receive direct taps, drags and two-finger pinches.
+  final bool editorModeActive;
 
   /// Duration for a walk over the full normalized stage diagonal.
   final Duration walkDuration;
@@ -466,8 +471,9 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
             fit: StackFit.expand,
             children: [
               Positioned.fill(child: widget.child),
-              Positioned.fill(
-                child: GestureDetector(
+              if (!widget.editorModeActive)
+                Positioned.fill(
+                  child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTapUp: (details) => _onFloorTap(details, width, height),
                   onPanStart: _activeControlMode == PlayerControlMode.floatingJoystick
@@ -546,8 +552,9 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                     ),
                   ),
                 ),
-              for (final hotspot in widget.hotspots)
-                _buildHotspot(hotspot, width, height),
+              if (!widget.editorModeActive)
+                for (final hotspot in widget.hotspots)
+                  _buildHotspot(hotspot, width, height),
               Positioned(
                 key: const Key('walker-character-layer'),
                 left: left,
@@ -698,11 +705,71 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                   hotspot.interaction ??
                   GameplayInteractionCatalog.forHotspotId(hotspot.id),
             ),
-            child: const SizedBox.expand(),
+            child: SizedBox.expand(
+              child: hotspot.label.isEmpty
+                  ? null
+                  : Align(
+                      alignment: Alignment.topCenter,
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: IgnorePointer(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 7,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xCC14201C),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: const Color(0xAAE1B95B),
+                                width: 1.2,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  _hotspotIcon(hotspot.id),
+                                  size: 13,
+                                  color: const Color(0xFFE1B95B),
+                                ),
+                                const SizedBox(width: 4),
+                                Flexible(
+                                  child: Text(
+                                    hotspot.label,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+            ),
           ),
         ),
       ),
     );
+  }
+
+  IconData _hotspotIcon(String id) {
+    if (id.contains('door') || id.contains('exit') || id.contains('back')) {
+      return Icons.door_front_door_outlined;
+    }
+    if (id.contains('tent')) return Icons.eco_outlined;
+    if (id.contains('tablet') || id.contains('academy')) {
+      return Icons.school_outlined;
+    }
+    if (id.contains('balcony')) return Icons.lock_outline;
+    return Icons.touch_app_outlined;
   }
 }
 // dart format on

@@ -402,17 +402,6 @@ class _AcademySideNavigation extends StatelessWidget {
                 onTap: onOpenShop,
                 unavailableLabel: onOpenShop == null ? unavailableLabel : null,
               ),
-              _AcademyNavEntry(
-                entryKey: const Key('academy-nav-diary'),
-                focusLabel: 'academy-nav-diary',
-                label: l10n.academy_nav_diary,
-                icon: Icons.auto_stories_outlined,
-                expanded: expanded,
-                onTap: onOpenJournal,
-                unavailableLabel: onOpenJournal == null
-                    ? unavailableLabel
-                    : null,
-              ),
               const Spacer(),
               _AcademyNavEntry(
                 entryKey: const Key('academy-nav-menu'),

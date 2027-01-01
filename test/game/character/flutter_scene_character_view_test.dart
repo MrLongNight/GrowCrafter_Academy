@@ -11,6 +11,10 @@ void main() {
     expect(resolveTexturedGlbClipName('water_plant'), 'PickUp_Table');
     expect(resolveTexturedGlbClipName('harvest'), 'Fixing_Kneeling');
     expect(resolveTexturedGlbClipName('unknown_action'), 'Idle_Loop');
+    expect(
+      texturedCharacterGlbAssetPath,
+      'game_assets/runtime/characters/C01_textured/c01_trellis2_v1.glb',
+    );
   });
 
   testWidgets('FlutterSceneCharacterView renders fallback in headless tests', (

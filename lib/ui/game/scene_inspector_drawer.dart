@@ -37,6 +37,8 @@ class SceneInspectorDrawer extends StatefulWidget {
 class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
   String? _copiedStatus;
   double _dpadStepPx = 1;
+  bool _dockLeft = false;
+  bool _showSceneControls = false;
 
   Future<void> _copyJson({required bool allModified}) async {
     final payload = widget.controller.exportLayoutJson(
@@ -63,56 +65,55 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
       builder: (context, _) {
         final ctrl = widget.controller;
         final isOpen = ctrl.isOpen;
+        final handle = Material(
+          color: const Color(0xCC14201C),
+          borderRadius: _dockLeft
+              ? const BorderRadius.horizontal(right: Radius.circular(10))
+              : const BorderRadius.horizontal(left: Radius.circular(10)),
+          elevation: 4,
+          child: InkWell(
+            key: const Key('scene-inspector-handle'),
+            borderRadius: _dockLeft
+                ? const BorderRadius.horizontal(right: Radius.circular(10))
+                : const BorderRadius.horizontal(left: Radius.circular(10)),
+            onTap: ctrl.toggleOpen,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 14),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    isOpen
+                        ? (_dockLeft ? Icons.chevron_left : Icons.chevron_right)
+                        : Icons.tune,
+                    color: Colors.lightGreenAccent,
+                    size: 18,
+                  ),
+                  const SizedBox(height: 4),
+                  // l10n-ignore: Dev-only Scene Inspector QA handle label
+                  const Text(
+                    'QA',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
         return Positioned(
-          right: 0,
+          left: _dockLeft ? 0 : null,
+          right: _dockLeft ? null : 0,
           top: 8,
           bottom: 8,
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            children: [
-              // Narrow edge handle tab to expand/collapse without blocking scene.
-              Material(
-                color: const Color(0xDD14201C),
-                borderRadius: const BorderRadius.horizontal(
-                  left: Radius.circular(10),
-                ),
-                elevation: 4,
-                child: InkWell(
-                  key: const Key('scene-inspector-handle'),
-                  borderRadius: const BorderRadius.horizontal(
-                    left: Radius.circular(10),
-                  ),
-                  onTap: ctrl.toggleOpen,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 14,
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          isOpen ? Icons.chevron_right : Icons.tune,
-                          color: Colors.lightGreenAccent,
-                          size: 18,
-                        ),
-                        const SizedBox(height: 4),
-                        // l10n-ignore: Dev-only Scene Inspector QA handle label
-                        const Text(
-                          'QA',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              if (isOpen) _buildPanel(context, ctrl),
-            ],
+            children: _dockLeft
+                ? [if (isOpen) _buildPanel(context, ctrl), handle]
+                : [handle, if (isOpen) _buildPanel(context, ctrl)],
           ),
         );
       },
@@ -135,33 +136,54 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
 
     return Material(
       key: const Key('scene-inspector-panel'),
-      color: const Color(0xEE101815),
+      color: const Color(0xCC0E1613),
       elevation: 8,
       child: SizedBox(
-        width: 268,
+        width: 196,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(10),
+          padding: const EdgeInsets.all(8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 children: [
                   Expanded(
-                    // l10n-ignore: Dev-only Scene Inspector header with scene ID
+                    // l10n-ignore: Dev-only Scene Inspector header with slot/scene ID
                     child: Text(
-                      'Inspector · ${ctrl.sceneId}',
+                      slot?.slotId ?? ctrl.sceneId,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: Colors.lightGreenAccent,
-                        fontSize: 12,
+                        fontSize: 11,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
                   ),
                   IconButton(
+                    key: const Key('scene-inspector-dock-toggle'),
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(
+                      minWidth: 28,
+                      minHeight: 28,
+                    ),
+                    tooltip: _dockLeft ? 'Rechts andocken' : 'Links andocken',
+                    icon: const Icon(
+                      Icons.swap_horiz,
+                      size: 16,
+                      color: Colors.white70,
+                    ),
+                    onPressed: () => setState(() => _dockLeft = !_dockLeft),
+                  ),
+                  IconButton(
                     key: const Key('scene-inspector-reset-all'),
                     visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(
+                      minWidth: 28,
+                      minHeight: 28,
+                    ),
                     tooltip: 'Reset all',
                     icon: const Icon(
                       Icons.restart_alt,
@@ -172,103 +194,121 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
                   ),
                 ],
               ),
-              const Divider(color: Colors.white24, height: 10),
-              // Overlay + Auto-Carousel quick toggles
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
+              const SizedBox(height: 4),
+              Row(
                 children: [
-                  _ToggleChip(
-                    key: const Key('scene-inspector-bounds-toggle'),
-                    label: 'Box/Anker',
-                    active: ctrl.showBoundsOverlay,
-                    onTap: ctrl.toggleBoundsOverlay,
-                  ),
-                  _ToggleChip(
-                    key: const Key('scene-inspector-carousel-toggle'),
-                    label: ctrl.autoCarousel ? 'Karussell ■' : 'Karussell ▶',
-                    active: ctrl.autoCarousel,
-                    onTap: ctrl.toggleCarousel,
-                  ),
-                  if (widget.showDoorControl)
-                    _ToggleChip(
-                      key: const Key('scene-inspector-door-toggle'),
-                      label: ctrl.forceDoorOpen ? 'Tür: AUF' : 'Tür: ZU',
-                      active: ctrl.forceDoorOpen,
-                      onTap: ctrl.toggleDoorOpen,
+                  Expanded(
+                    child: _ToggleChip(
+                      key: const Key('scene-inspector-bounds-toggle'),
+                      label: 'Box/Anker',
+                      active: ctrl.showBoundsOverlay,
+                      onTap: ctrl.toggleBoundsOverlay,
                     ),
-                  if (widget.showNpcControls)
-                    _ToggleChip(
-                      key: const Key('scene-inspector-disco-toggle'),
-                      label: 'Disco',
-                      active: ctrl.discoModeOverride,
-                      onTap: ctrl.toggleDiscoMode,
+                  ),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: _ToggleChip(
+                      key: const Key('scene-inspector-scene-toggle'),
+                      label: _showSceneControls ? 'Szene ▴' : 'Szene ▾',
+                      active: _showSceneControls,
+                      onTap: () => setState(
+                        () => _showSceneControls = !_showSceneControls,
+                      ),
                     ),
+                  ),
                 ],
               ),
-              const SizedBox(height: 8),
-              // Global scene state steppers
-              _StepperRow(
-                label: 'Zeit',
-                value: hourLabel,
-                prevKey: const Key('scene-inspector-hour-prev'),
-                nextKey: const Key('scene-inspector-hour-next'),
-                onPrev: () => ctrl.stepHour(-1),
-                onNext: () => ctrl.stepHour(1),
-              ),
-              _StepperRow(
-                label: 'Wetter',
-                value: weatherLabel,
-                prevKey: const Key('scene-inspector-weather-prev'),
-                nextKey: const Key('scene-inspector-weather-next'),
-                onPrev: () => ctrl.stepWeather(-1),
-                onNext: () => ctrl.stepWeather(1),
-              ),
-              if (ctrl.slots.isNotEmpty)
-                _StepperRow(
-                  label: 'Seed',
-                  value: '${ctrl.seedOverride ?? "Auto"}',
-                  prevKey: const Key('scene-inspector-seed-prev'),
-                  nextKey: const Key('scene-inspector-seed-next'),
-                  onPrev: () => ctrl.stepSeed(-1),
-                  onNext: () => ctrl.stepSeed(1),
+              if (_showSceneControls || ctrl.slots.isEmpty) ...[
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 4,
+                  runSpacing: 4,
+                  children: [
+                    _ToggleChip(
+                      key: const Key('scene-inspector-carousel-toggle'),
+                      label: ctrl.autoCarousel ? 'Karussell ■' : 'Karussell ▶',
+                      active: ctrl.autoCarousel,
+                      onTap: ctrl.toggleCarousel,
+                    ),
+                    if (widget.showDoorControl)
+                      _ToggleChip(
+                        key: const Key('scene-inspector-door-toggle'),
+                        label: ctrl.forceDoorOpen ? 'Tür: AUF' : 'Tür: ZU',
+                        active: ctrl.forceDoorOpen,
+                        onTap: ctrl.toggleDoorOpen,
+                      ),
+                    if (widget.showNpcControls)
+                      _ToggleChip(
+                        key: const Key('scene-inspector-disco-toggle'),
+                        label: 'Disco',
+                        active: ctrl.discoModeOverride,
+                        onTap: ctrl.toggleDiscoMode,
+                      ),
+                  ],
                 ),
-              if (widget.showNpcControls) ...[
+                const SizedBox(height: 4),
                 _StepperRow(
-                  label: 'Verkäufer',
-                  value: ctrl.shopkeeperModeIndex == null
-                      ? 'Auto'
-                      : '#${ctrl.shopkeeperModeIndex}',
-                  prevKey: const Key('scene-inspector-shopkeeper-prev'),
-                  nextKey: const Key('scene-inspector-shopkeeper-next'),
-                  onPrev: () => ctrl.stepShopkeeperMode(-1),
-                  onNext: () => ctrl.stepShopkeeperMode(1),
-                ),
-                _StepperRow(
-                  label: 'Katze',
-                  value: ctrl.catModeIndex == null
-                      ? 'Auto'
-                      : '#${ctrl.catModeIndex}',
-                  prevKey: const Key('scene-inspector-cat-prev'),
-                  nextKey: const Key('scene-inspector-cat-next'),
-                  onPrev: () => ctrl.stepCatMode(-1),
-                  onNext: () => ctrl.stepCatMode(1),
+                  label: 'Zeit',
+                  value: hourLabel,
+                  prevKey: const Key('scene-inspector-hour-prev'),
+                  nextKey: const Key('scene-inspector-hour-next'),
+                  onPrev: () => ctrl.stepHour(-1),
+                  onNext: () => ctrl.stepHour(1),
                 ),
                 _StepperRow(
-                  label: 'Demo-Zelt',
-                  value: switch (ctrl.tentOpenOverride) {
-                    null => 'Auto',
-                    true => 'Offen',
-                    false => 'Zu',
-                  },
-                  prevKey: const Key('scene-inspector-tent-prev'),
-                  nextKey: const Key('scene-inspector-tent-next'),
-                  onPrev: ctrl.stepTentOpen,
-                  onNext: ctrl.stepTentOpen,
+                  label: 'Wetter',
+                  value: weatherLabel,
+                  prevKey: const Key('scene-inspector-weather-prev'),
+                  nextKey: const Key('scene-inspector-weather-next'),
+                  onPrev: () => ctrl.stepWeather(-1),
+                  onNext: () => ctrl.stepWeather(1),
                 ),
+                if (ctrl.slots.isNotEmpty)
+                  _StepperRow(
+                    label: 'Seed',
+                    value: '${ctrl.seedOverride ?? "Auto"}',
+                    prevKey: const Key('scene-inspector-seed-prev'),
+                    nextKey: const Key('scene-inspector-seed-next'),
+                    onPrev: () => ctrl.stepSeed(-1),
+                    onNext: () => ctrl.stepSeed(1),
+                  ),
+                if (widget.showNpcControls) ...[
+                  _StepperRow(
+                    label: 'Verkäufer',
+                    value: ctrl.shopkeeperModeIndex == null
+                        ? 'Auto'
+                        : '#${ctrl.shopkeeperModeIndex}',
+                    prevKey: const Key('scene-inspector-shopkeeper-prev'),
+                    nextKey: const Key('scene-inspector-shopkeeper-next'),
+                    onPrev: () => ctrl.stepShopkeeperMode(-1),
+                    onNext: () => ctrl.stepShopkeeperMode(1),
+                  ),
+                  _StepperRow(
+                    label: 'Katze',
+                    value: ctrl.catModeIndex == null
+                        ? 'Auto'
+                        : '#${ctrl.catModeIndex}',
+                    prevKey: const Key('scene-inspector-cat-prev'),
+                    nextKey: const Key('scene-inspector-cat-next'),
+                    onPrev: () => ctrl.stepCatMode(-1),
+                    onNext: () => ctrl.stepCatMode(1),
+                  ),
+                  _StepperRow(
+                    label: 'Demo-Zelt',
+                    value: switch (ctrl.tentOpenOverride) {
+                      null => 'Auto',
+                      true => 'Offen',
+                      false => 'Zu',
+                    },
+                    prevKey: const Key('scene-inspector-tent-prev'),
+                    nextKey: const Key('scene-inspector-tent-next'),
+                    onPrev: ctrl.stepTentOpen,
+                    onNext: ctrl.stepTentOpen,
+                  ),
+                ],
               ],
               if (slot != null && effective != null && tweak != null) ...[
-                const Divider(color: Colors.white24, height: 14),
+                const Divider(color: Colors.white24, height: 10),
                 _StepperRow(
                   label: 'Slot',
                   value: slot.slotId,
@@ -279,7 +319,7 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
                 ),
                 if (slot.pool.isNotEmpty)
                   _StepperRow(
-                    label: 'Variante',
+                    label: 'Var.',
                     value:
                         '${(tweak.poolIndex ?? 0) + 1}/${slot.pool.length} '
                         '${(activeRef ?? slot.pool.first).split(':').last}',
@@ -288,19 +328,6 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
                     onPrev: () => ctrl.stepSelectedVariant(-1),
                     onNext: () => ctrl.stepSelectedVariant(1),
                   ),
-                const SizedBox(height: 4),
-                // l10n-ignore: Dev-only live coordinates readout
-                Text(
-                  'x=${effective.x.toStringAsFixed(1)}  '
-                  'y=${effective.y.toStringAsFixed(1)}  '
-                  's=${effective.scale.toStringAsFixed(2)}  (${effective.anchor})',
-                  key: const Key('scene-inspector-slot-coords'),
-                  style: const TextStyle(
-                    color: Colors.white70,
-                    fontSize: 10.5,
-                    fontFamily: 'monospace',
-                  ),
-                ),
                 const SizedBox(height: 6),
                 _DpadControls(
                   stepPx: _dpadStepPx,
@@ -309,51 +336,19 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
                 ),
                 const SizedBox(height: 6),
                 _NudgeRow(
-                  label: 'X',
+                  label: 'Größe',
                   keys: const [
-                    Key('scene-inspector-x-m5'),
-                    Key('scene-inspector-x-m1'),
-                    Key('scene-inspector-x-p1'),
-                    Key('scene-inspector-x-p5'),
+                    Key('scene-inspector-size-m5'),
+                    Key('scene-inspector-size-m1'),
+                    Key('scene-inspector-size-p1'),
+                    Key('scene-inspector-size-p5'),
                   ],
-                  labels: const ['-5', '-1', '+1', '+5'],
+                  labels: const ['-5px', '-1px', '+1px', '+5px'],
                   onTap: [
-                    () => ctrl.nudgeSelected(dx: -5),
-                    () => ctrl.nudgeSelected(dx: -1),
-                    () => ctrl.nudgeSelected(dx: 1),
-                    () => ctrl.nudgeSelected(dx: 5),
-                  ],
-                ),
-                _NudgeRow(
-                  label: 'Y',
-                  keys: const [
-                    Key('scene-inspector-y-m5'),
-                    Key('scene-inspector-y-m1'),
-                    Key('scene-inspector-y-p1'),
-                    Key('scene-inspector-y-p5'),
-                  ],
-                  labels: const ['-5', '-1', '+1', '+5'],
-                  onTap: [
-                    () => ctrl.nudgeSelected(dy: -5),
-                    () => ctrl.nudgeSelected(dy: -1),
-                    () => ctrl.nudgeSelected(dy: 1),
-                    () => ctrl.nudgeSelected(dy: 5),
-                  ],
-                ),
-                _NudgeRow(
-                  label: 'Scale',
-                  keys: const [
-                    Key('scene-inspector-s-m05'),
-                    Key('scene-inspector-s-m01'),
-                    Key('scene-inspector-s-p01'),
-                    Key('scene-inspector-s-p05'),
-                  ],
-                  labels: const ['-.05', '-.01', '+.01', '+.05'],
-                  onTap: [
-                    () => ctrl.nudgeSelected(dScale: -0.05),
-                    () => ctrl.nudgeSelected(dScale: -0.01),
-                    () => ctrl.nudgeSelected(dScale: 0.01),
-                    () => ctrl.nudgeSelected(dScale: 0.05),
+                    () => ctrl.nudgeSelectedSizePx(-5),
+                    () => ctrl.nudgeSelectedSizePx(-1),
+                    () => ctrl.nudgeSelectedSizePx(1),
+                    () => ctrl.nudgeSelectedSizePx(5),
                   ],
                 ),
                 const SizedBox(height: 8),
@@ -363,10 +358,10 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
                       child: OutlinedButton(
                         key: const Key('scene-inspector-copy-slot'),
                         style: OutlinedButton.styleFrom(
-                          minimumSize: const Size(0, 44),
+                          minimumSize: const Size(0, 38),
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 8,
+                            horizontal: 4,
+                            vertical: 6,
                           ),
                           foregroundColor: Colors.lightGreenAccent,
                           side: const BorderSide(
@@ -377,19 +372,19 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
                         // l10n-ignore: Dev-only copy slot JSON button
                         child: const Text(
                           'Slot JSON',
-                          style: TextStyle(fontSize: 11),
+                          style: TextStyle(fontSize: 10),
                         ),
                       ),
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: 4),
                     Expanded(
                       child: OutlinedButton(
                         key: const Key('scene-inspector-copy-all'),
                         style: OutlinedButton.styleFrom(
                           minimumSize: const Size(0, 38),
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 8,
+                            horizontal: 4,
+                            vertical: 6,
                           ),
                           foregroundColor: Colors.lightGreenAccent,
                           side: const BorderSide(
@@ -397,21 +392,21 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
                           ),
                         ),
                         onPressed: () => _copyJson(allModified: true),
-                        // l10n-ignore: Dev-only copy all modified JSON button
+                        // l10n-ignore: Dev-only copy complete layout JSON button
                         child: const Text(
                           'Alle JSON',
-                          style: TextStyle(fontSize: 11),
+                          style: TextStyle(fontSize: 10),
                         ),
                       ),
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: 4),
                     OutlinedButton(
                       key: const Key('scene-inspector-reset-slot'),
                       style: OutlinedButton.styleFrom(
                         minimumSize: const Size(0, 38),
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 8,
+                          horizontal: 6,
+                          vertical: 6,
                         ),
                         foregroundColor: Colors.white70,
                         side: const BorderSide(color: Colors.white30),
@@ -420,7 +415,7 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
                       // l10n-ignore: Dev-only slot reset button
                       child: const Text(
                         'Reset',
-                        style: TextStyle(fontSize: 11),
+                        style: TextStyle(fontSize: 10),
                       ),
                     ),
                   ],
@@ -434,7 +429,7 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       color: Colors.lightGreenAccent,
-                      fontSize: 10.5,
+                      fontSize: 10,
                     ),
                   ),
                 ],

@@ -2,17 +2,18 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter_scene/scene.dart' as scene3d;
+import 'package:growcrafter_academy/game/debug/scene_inspector_controller.dart';
 import 'package:material_ui/material_ui.dart';
 // vector_math is transitively pinned via flutter_scene (lockfile unchanged).
 // ignore: depend_on_referenced_packages
 import 'package:vector_math/vector_math.dart' as vm;
 
-/// Canonical asset path for the rigged & textured 3D placeholder character GLB.
+/// Canonical asset path for the rigged & textured 3D character GLB (TRELLIS.2).
 const String texturedCharacterGlbAssetPath =
-    'game_assets/runtime/characters/C01_textured/c01_textured_v1.glb';
+    'game_assets/runtime/characters/C01_textured/c01_trellis2_v1.glb';
 
 /// Maps a gameplay [actionId] to the matching animation name inside
-/// `c01_textured_v1.glb`.
+/// `c01_trellis2_v1.glb`.
 String resolveTexturedGlbClipName(String actionId) => switch (actionId) {
   'walk' => 'Walk_Loop',
   'walk_formal' => 'Walk_Formal_Loop',
@@ -87,6 +88,7 @@ class _FlutterSceneCharacterViewState extends State<FlutterSceneCharacterView> {
   scene3d.Node? _characterNode;
   scene3d.AnimationClip? _activeClip;
   String? _activeClipName;
+  String? _fallbackReason;
   bool _sceneReady = false;
   bool _useFallback = false;
   bool _disposed = false;
@@ -165,9 +167,12 @@ class _FlutterSceneCharacterViewState extends State<FlutterSceneCharacterView> {
       scene.add(instance);
       _sceneReady = true;
       if (mounted) setState(() {});
-    } on Object {
+    } on Object catch (error) {
       if (!_disposed && mounted) {
-        setState(() => _useFallback = true);
+        setState(() {
+          _fallbackReason = error.toString();
+          _useFallback = true;
+        });
       }
     }
   }
@@ -202,8 +207,41 @@ class _FlutterSceneCharacterViewState extends State<FlutterSceneCharacterView> {
   @override
   Widget build(BuildContext context) {
     final scene = _scene;
-    if (_useFallback || !_sceneReady || scene == null) {
+    if (_useFallback) {
+      if (kSceneInspectorAvailable && _fallbackReason != null) {
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            widget.fallback,
+            Positioned(
+              left: 2,
+              right: 2,
+              bottom: 2,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: const Color(0xDD202020),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(3),
+                  child: Text(
+                    _fallbackReason!,
+                    key: const Key('c01-character-fallback-reason'),
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Colors.white, fontSize: 8),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      }
       return widget.fallback;
+    }
+    if (!_sceneReady || scene == null) {
+      // Avoid flashing the legacy placeholder mesh while the TRELLIS.2 GLB loads.
+      return const SizedBox.expand(key: Key('c01-character-loading'));
     }
 
     return IgnorePointer(

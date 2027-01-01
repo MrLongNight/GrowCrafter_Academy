@@ -169,13 +169,10 @@ void main() {
       onOpenSettings: () {},
     );
 
-    for (final key in [
-      'academy-nav-learning',
-      'academy-nav-shop',
-      'academy-nav-diary',
-    ]) {
+    for (final key in ['academy-nav-learning', 'academy-nav-shop']) {
       expect(tester.widget<InkWell>(find.byKey(Key(key))).onTap, isNull);
     }
+    expect(find.byKey(const Key('academy-nav-diary')), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

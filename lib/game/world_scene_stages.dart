@@ -97,9 +97,11 @@ class WorldSceneStages extends StatelessWidget {
       return const SizedBox.shrink(key: Key('world-stage-unavailable'));
     }
     final sceneId = scene.folderName;
-    final base =
-        registry.findSceneFile(sceneId, 'cleanplate_full.webp') ??
-        registry.findSceneFile(sceneId, 'opposite_view_full.webp');
+    final base = scene == SceneId.s03Wohnzimmer
+        ? (registry.findSceneFile(sceneId, 'opposite_view_full.webp') ??
+              registry.findSceneFile(sceneId, 'cleanplate_full.webp'))
+        : (registry.findSceneFile(sceneId, 'cleanplate_full.webp') ??
+              registry.findSceneFile(sceneId, 'opposite_view_full.webp'));
     final isLivingRoom = scene == SceneId.s03Wohnzimmer;
     final isCityScene = switch (scene) {
       SceneId.s05Stadtstrasse01 ||
@@ -314,14 +316,40 @@ List<_SceneSpritePlacement> _sceneStaticSprites(
   SceneId scene,
 ) {
   final placements = switch (scene) {
+    SceneId.s03Wohnzimmer => const [
+      _SceneSpritePlacement(
+        file: 'furniture_main_01_trans.webp',
+        key: 'world-stage-l2-sofa',
+        centerX: 0.57,
+        centerY: 0.72,
+        width: 0.34,
+        height: 0.30,
+      ),
+      _SceneSpritePlacement(
+        file: 'houseplants_set_01_trans.webp',
+        key: 'world-stage-l2-houseplant',
+        centerX: 0.39,
+        centerY: 0.69,
+        width: 0.12,
+        height: 0.24,
+      ),
+      _SceneSpritePlacement(
+        file: 'decor_posters_s_01_trans.webp',
+        key: 'world-stage-l2-poster',
+        centerX: 0.57,
+        centerY: 0.37,
+        width: 0.13,
+        height: 0.22,
+      ),
+    ],
     SceneId.s05Stadtstrasse01 => const [
       _SceneSpritePlacement(
         file: 'parked_cars_01_trans.webp',
         key: 'world-stage-l2-parked-car',
         centerX: 0.30,
-        centerY: 0.68,
-        width: 0.286,
-        height: 0.667,
+        centerY: 0.85,
+        width: 0.26,
+        height: 0.24,
       ),
     ],
     SceneId.s06Stadtstrasse02 => const [
@@ -372,9 +400,9 @@ List<_SceneLoopPlacement> _sceneLoopSprites(
         prefix: 'vehicle_kombi_blue_trans_f',
         key: 'world-stage-l2-vehicle-kombi',
         centerX: 0.5,
-        bottomY: 0.81,
-        width: 0.34,
-        height: 0.30,
+        bottomY: 0.96,
+        width: 0.30,
+        height: 0.24,
         fallbackFps: 8,
         travelDurationSeconds: 18,
       ),
@@ -382,9 +410,9 @@ List<_SceneLoopPlacement> _sceneLoopSprites(
         prefix: 'vehicle_bike_commuter_trans_f',
         key: 'world-stage-l2-vehicle-bike',
         centerX: 0.5,
-        bottomY: 0.88,
-        width: 0.22,
-        height: 0.30,
+        bottomY: 0.94,
+        width: 0.16,
+        height: 0.22,
         fallbackFps: 7,
         travelDurationSeconds: 13,
       ),
@@ -439,9 +467,9 @@ List<_SceneLoopPlacement> _sceneLoopSprites(
         prefix: 'vehicle_citybus_trans_f',
         key: 'world-stage-l2-vehicle-bus',
         centerX: 0.5,
-        bottomY: 0.81,
-        width: 0.40,
-        height: 0.40,
+        bottomY: 0.97,
+        width: 0.38,
+        height: 0.30,
         fallbackFps: 8,
         travelDurationSeconds: 24,
       ),
@@ -449,9 +477,9 @@ List<_SceneLoopPlacement> _sceneLoopSprites(
         prefix: 'vehicle_bikecourier_trans_f',
         key: 'world-stage-l2-vehicle-courier',
         centerX: 0.5,
-        bottomY: 0.89,
-        width: 0.22,
-        height: 0.30,
+        bottomY: 0.95,
+        width: 0.16,
+        height: 0.22,
         fallbackFps: 8,
         travelDurationSeconds: 14,
       ),
@@ -579,14 +607,46 @@ List<_SceneSpritePlacement> _sceneForegroundSprites(
   const positions = [0.14, 0.52, 0.90];
   return [
         for (var index = 0; index < positions.length; index++)
-          _SceneSpritePlacement(
-            file: '$prefix${(index + 1).toString().padLeft(2, '0')}_trans.webp',
-            key: 'world-stage-l3-$keyPrefix-${index + 1}',
-            centerX: positions[index],
-            centerY: scene == SceneId.s08Stadtpark ? 0.74 : 0.66,
-            width: scene == SceneId.s08Stadtpark ? 0.20 : 0.286,
-            height: scene == SceneId.s08Stadtpark ? 0.40 : 0.667,
-          ),
+          if (scene == SceneId.s05Stadtstrasse01 && index == 2)
+            _SceneSpritePlacement(
+              file:
+                  '$prefix${(index + 1).toString().padLeft(2, '0')}_trans.webp',
+              key: 'world-stage-l3-$keyPrefix-${index + 1}',
+              centerX: 0.88,
+              centerY: 0.84,
+              width: 0.22,
+              height: 0.26,
+            )
+          else if (scene == SceneId.s05Stadtstrasse01)
+            _SceneSpritePlacement(
+              file:
+                  '$prefix${(index + 1).toString().padLeft(2, '0')}_trans.webp',
+              key: 'world-stage-l3-$keyPrefix-${index + 1}',
+              centerX: positions[index],
+              centerY: index == 0 ? 0.66 : 0.65,
+              width: index == 0 ? 0.22 : 0.28,
+              height: index == 0 ? 0.66 : 0.68,
+            )
+          else if (scene == SceneId.s06Stadtstrasse02)
+            _SceneSpritePlacement(
+              file:
+                  '$prefix${(index + 1).toString().padLeft(2, '0')}_trans.webp',
+              key: 'world-stage-l3-$keyPrefix-${index + 1}',
+              centerX: positions[index],
+              centerY: 0.72,
+              width: 0.24,
+              height: 0.56,
+            )
+          else
+            _SceneSpritePlacement(
+              file:
+                  '$prefix${(index + 1).toString().padLeft(2, '0')}_trans.webp',
+              key: 'world-stage-l3-$keyPrefix-${index + 1}',
+              centerX: positions[index],
+              centerY: 0.74,
+              width: 0.20,
+              height: 0.40,
+            ),
       ]
       .where(
         (sprite) =>

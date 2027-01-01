@@ -23,6 +23,7 @@ import 'package:growcrafter_academy/core/sim/genetics/strain_def.dart';
 import 'package:growcrafter_academy/core/sim/plant/plant_visual_params.dart';
 import 'package:growcrafter_academy/core/sim/plant_state.dart';
 import 'package:growcrafter_academy/core/state/game_state.dart';
+import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
 import 'package:growcrafter_academy/game/debug/scene_inspector_controller.dart';
 import 'package:growcrafter_academy/game/equipment_frames_catalog.dart';
 import 'package:growcrafter_academy/game/interaction/interaction_controller.dart';
@@ -90,6 +91,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   late final InteractionController _interactionController;
   final SceneInspectorController _inspectorController =
       SceneInspectorController(sceneId: 'S04_schlafzimmer_growzelt');
+  bool _demoPlantPreview = kSceneInspectorAvailable;
 
   @override
   void initState() {
@@ -403,6 +405,10 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                         key: const Key('grow-room-tent-stage'),
                         plantCount: plants.length,
                         plantVisuals: _plantVisualsFor(game, climate),
+                        demoPlantPreview: _demoPlantPreview,
+                        characterAppearance: ref.watch(
+                          characterAppearanceProvider,
+                        ),
                         equipmentProductIds: installed,
                         equipmentMappingsBySlot: mappings,
                         slotDependencies:
@@ -440,20 +446,45 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                         onPressed: () => Navigator.of(context).pop(),
                         icon: const Icon(Icons.arrow_back),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          localizations.grow_room_screen_title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1.6,
+                      const SizedBox(width: 10),
+                      Flexible(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: const Color(0xCC14201C),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 6,
+                            ),
+                            child: Text(
+                              localizations.grow_room_screen_title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 1.4,
+                              ),
+                            ),
                           ),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const Spacer(),
+                      IconButton.filledTonal(
+                        key: const Key('grow-open-plant-3d-preview'),
+                        tooltip: '3D-Pflanze',
+                        visualDensity: VisualDensity.compact,
+                        onPressed: () => setState(
+                          () => _demoPlantPreview = !_demoPlantPreview,
+                        ),
+                        icon: Icon(
+                          _demoPlantPreview
+                              ? Icons.view_in_ar
+                              : Icons.view_in_ar_outlined,
+                        ),
+                      ),
                       IconButton.filledTonal(
                         key: const Key('grow-open-growlink'),
                         tooltip: 'GrowLink',
@@ -472,17 +503,27 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                           icon: const Icon(Icons.inventory_2_outlined),
                         ),
                       const SizedBox(width: 6),
-                      Flexible(
-                        child: Text(
-                          localizations.grow_room_screen_plant_count(
-                            plants.length,
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: const Color(0xCC14201C),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 6,
                           ),
-                          maxLines: 1,
-                          textAlign: TextAlign.end,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w600,
+                          child: Text(
+                            localizations.grow_room_screen_plant_count(
+                              plants.length,
+                            ),
+                            maxLines: 1,
+                            textAlign: TextAlign.end,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ),

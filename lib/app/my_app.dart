@@ -697,13 +697,19 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
             weather: l10n.world_hud_weather,
             tentEntry: l10n.menu_grow_room,
             bedroomBack: l10n.age_gate_back,
-            firstGrowTitle: l10n.academy_nav_learning,
-            firstGrowSteps: [
-              l10n.dmi_growshop_door_go_to_seed_shop,
-              l10n.world_scene_bedroom,
-              l10n.grow_room_plant,
-              l10n.death_report_watering,
-              l10n.academy_nav_learning,
+            // l10n-ignore: First-grow checklist copy pending ARB extraction
+            firstGrowTitle: 'Erster Grow',
+            firstGrowSteps: const [
+              // l10n-ignore: First-grow checklist copy pending ARB extraction
+              'Samen im Seedshop kaufen',
+              // l10n-ignore: First-grow checklist copy pending ARB extraction
+              'Schlafzimmer & Growzelt öffnen',
+              // l10n-ignore: First-grow checklist copy pending ARB extraction
+              'Pflanze im Zelt starten',
+              // l10n-ignore: First-grow checklist copy pending ARB extraction
+              'Erste Pflege (Gießen)',
+              // l10n-ignore: First-grow checklist copy pending ARB extraction
+              'Academy-Kurs starten',
             ],
             firstGrowHide: l10n.age_gate_back,
           ),

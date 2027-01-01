@@ -294,6 +294,19 @@ class SceneInspectorController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Adjusts the currently selected slot's rendered width by exact authored
+  /// pixels (`deltaPx`), e.g. `-1`, `+1`, `-5`, `+5`.
+  void nudgeSelectedSizePx(double deltaPx) {
+    final slot = selectedSlot;
+    if (slot == null || deltaPx == 0) return;
+    final activeRef =
+        overrideReferenceFor(slot) ??
+        (slot.pool.isNotEmpty ? slot.pool.first : '');
+    final baseWidth = slot.maxSpriteWidthFor(activeRef);
+    final safeBaseWidth = baseWidth > 0 ? baseWidth : 200.0;
+    nudgeSelected(dScale: deltaPx / safeBaseWidth);
+  }
+
   /// Resets tweaks for the currently selected slot.
   void resetSelectedSlot() {
     final id = _selectedSlotId;
@@ -414,20 +427,24 @@ class SceneInspectorController extends ChangeNotifier {
     _autoCarousel = false;
   }
 
-  /// Builds a copy-ready JSON snippet for the currently selected slot (or all
-  /// modified slots when [includeAllModified] is `true`).
+  /// Builds a copy-ready JSON snippet for the currently selected slot (or the
+  /// complete re-importable layout JSON when [includeAllModified] is `true`).
   String exportLayoutJson({bool includeAllModified = false}) {
     if (includeAllModified) {
-      final modified = <Map<String, Object?>>[];
-      for (final slot in slots) {
-        final tweak = _slotTweaks[slot.slotId];
-        if (tweak != null && tweak.hasChanges) {
-          modified.add(_slotJsonMap(slot));
-        }
-      }
-      if (modified.isNotEmpty) {
+      final layout = _layoutConfig;
+      if (layout != null) {
+        final exportedSlots = <Map<String, Object?>>[
+          for (final slot in slots) _slotExportMapForLayout(slot),
+        ];
         return const JsonEncoder.withIndent('  ')
-            .convert(<String, Object?>{'scene_id': sceneId, 'slots': modified});
+            .convert(layout.toJson(slotOverrides: exportedSlots));
+      }
+      final allSlots = <Map<String, Object?>>[
+        for (final slot in slots) _slotJsonMap(slot),
+      ];
+      if (allSlots.isNotEmpty) {
+        return const JsonEncoder.withIndent('  ')
+            .convert(<String, Object?>{'scene_id': sceneId, 'slots': allSlots});
       }
     }
     final slot = selectedSlot;
@@ -440,6 +457,27 @@ class SceneInspectorController extends ChangeNotifier {
       });
     }
     return const JsonEncoder.withIndent('  ').convert(_slotJsonMap(slot));
+  }
+
+  Map<String, Object?> _slotExportMapForLayout(SceneLayoutSlot slot) {
+    final eff = effectiveSlot(slot);
+    final activeRef = overrideReferenceFor(slot);
+    final orderedPool = activeRef != null && eff.pool.contains(activeRef)
+        ? <String>[activeRef, ...eff.pool.where((ref) => ref != activeRef)]
+        : eff.pool;
+    return <String, Object?>{
+      'slot_id': eff.slotId,
+      'layer': eff.layer,
+      'x': double.parse(eff.x.toStringAsFixed(1)),
+      'y': double.parse(eff.y.toStringAsFixed(1)),
+      'scale': double.parse(eff.scale.toStringAsFixed(3)),
+      'anchor': eff.anchor,
+      'spawn_chance': eff.spawnChance,
+      'pick_mode': eff.pickMode,
+      'interaction_id': eff.interactionId,
+      if (orderedPool.isNotEmpty) 'pool': orderedPool,
+      if (eff.stateChain.isNotEmpty) 'state_chain': eff.stateChain,
+    };
   }
 
   Map<String, Object?> _slotJsonMap(SceneLayoutSlot slot) {

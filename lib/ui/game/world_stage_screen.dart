@@ -147,7 +147,7 @@ class WorldStageScreen extends StatefulWidget {
     required this.labels,
     required this.onNavigate,
     required this.onOpenAcademy,
-    required this.onOpenJournal,
+    this.onOpenJournal,
     required this.onOpenBackpack,
     required this.onOpenGrowLink,
     required this.onOpenSettings,
@@ -192,8 +192,8 @@ class WorldStageScreen extends StatefulWidget {
   /// Opens the Academy tablet.
   final VoidCallback onOpenAcademy;
 
-  /// Opens the journal.
-  final VoidCallback onOpenJournal;
+  /// Legacy optional callback retained for existing tests; journal UI removed.
+  final VoidCallback? onOpenJournal;
 
   /// Opens the backpack.
   final VoidCallback onOpenBackpack;
@@ -244,6 +244,7 @@ class WorldStageScreen extends StatefulWidget {
 
 class _WorldStageScreenState extends State<WorldStageScreen> {
   late SceneInspectorController _inspectorController;
+  bool _checklistExpanded = false;
 
   void _onInspectorChanged() {
     if (mounted) setState(() {});
@@ -282,18 +283,11 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
     SceneId.s03Wohnzimmer => [
       WalkerHotspot(
         id: 'tablet-academy',
-        bounds: const Rect.fromLTWH(0.31, 0.60, 0.15, 0.20),
-        destination: const Offset(0.39, 0.88),
+        bounds: const Rect.fromLTWH(0.47, 0.58, 0.18, 0.22),
+        destination: const Offset(0.56, 0.88),
         label: widget.labels.tablet,
         onArrive: widget.onOpenAcademy,
         speechBubble: ComicSpeechBubble(child: Text(widget.labels.tablet)),
-      ),
-      WalkerHotspot(
-        id: 'notebook-journal',
-        bounds: const Rect.fromLTWH(0.49, 0.69, 0.14, 0.15),
-        destination: const Offset(0.56, 0.88),
-        label: widget.labels.notebook,
-        onArrive: widget.onOpenJournal,
       ),
       WalkerHotspot(
         id: 'bedroom-door',
@@ -305,8 +299,8 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
       ),
       WalkerHotspot(
         id: 'balcony-door',
-        bounds: s03BalconyDoorBounds,
-        destination: const Offset(0.20, 0.87),
+        bounds: const Rect.fromLTWH(0.16, 0.22, 0.24, 0.56),
+        destination: const Offset(0.28, 0.87),
         label: 'Balkon — noch gesperrt',
         onArrive: () {},
         speechBubble: ComicSpeechBubble(
@@ -316,8 +310,8 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
       ),
       WalkerHotspot(
         id: 'apartment-door',
-        bounds: const Rect.fromLTWH(0.02, 0.28, 0.15, 0.52),
-        destination: const Offset(0.12, 0.87),
+        bounds: const Rect.fromLTWH(0.02, 0.24, 0.14, 0.62),
+        destination: const Offset(0.10, 0.88),
         label: widget.labels.apartmentDoor,
         onArrive: _showMap,
       ),
@@ -448,6 +442,19 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                 child: WalkerCharacter(
                   key: ValueKey<SceneId>(widget.scene),
                   characterLabel: widget.labels.character,
+                  walkablePolygon: widget.scene == SceneId.s03Wohnzimmer
+                      ? const [
+                          Offset(0.06, 0.80),
+                          Offset(0.94, 0.80),
+                          Offset(0.98, 0.96),
+                          Offset(0.02, 0.96),
+                        ]
+                      : const [
+                          Offset(0.03, 0.66),
+                          Offset(0.97, 0.66),
+                          Offset(1, 0.98),
+                          Offset(0, 0.98),
+                        ],
                   onFootstep: widget.onPlayAudio == null
                       ? null
                       : () {
@@ -528,18 +535,39 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
                 widget.onFirstGrowToggle != null &&
                 widget.onFirstGrowHide != null)
               Positioned(
-                left: widget.scene == SceneId.s03Wohnzimmer ? 10 : null,
-                right: widget.scene == SceneId.s03Wohnzimmer ? null : 10,
-                top: 76,
-                width: 280,
-                child: FirstGrowChecklist(
-                  title: widget.labels.firstGrowTitle,
-                  steps: widget.labels.firstGrowSteps,
-                  completed: widget.firstGrowCompleted,
-                  hideLabel: widget.labels.firstGrowHide,
-                  onToggle: widget.onFirstGrowToggle!,
-                  onHide: widget.onFirstGrowHide!,
-                ),
+                right: 10,
+                top: 68,
+                child: _checklistExpanded
+                    ? SizedBox(
+                        width: 260,
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            FirstGrowChecklist(
+                              title: widget.labels.firstGrowTitle,
+                              steps: widget.labels.firstGrowSteps,
+                              completed: widget.firstGrowCompleted,
+                              hideLabel: widget.labels.firstGrowHide,
+                              onToggle: widget.onFirstGrowToggle!,
+                              onHide: () =>
+                                  setState(() => _checklistExpanded = false),
+                            ),
+                          ],
+                        ),
+                      )
+                    : ActionChip(
+                        key: const Key('first-grow-expand-chip'),
+                        avatar: const Icon(Icons.checklist, size: 16),
+                        // l10n-ignore: Compact checklist chip combining title and count
+                        label: Text(
+                          '${widget.labels.firstGrowTitle} '
+                          '(${widget.firstGrowCompleted.where((v) => v).length}/'
+                          '${widget.firstGrowCompleted.length})',
+                        ),
+                        onPressed: () =>
+                            setState(() => _checklistExpanded = true),
+                      ),
               ),
             if (widget.scene == SceneId.s09JobLager &&
                 widget.shiftStatusLabel != null)

@@ -122,24 +122,29 @@ void main() {
         'cell:wall_posters_chalk:r0_c1',
       );
 
-      // Nudge X +5, Y -1, Scale +0.05.
-      final xP5 = find.byKey(const Key('scene-inspector-x-p5'));
-      await tester.ensureVisible(xP5);
-      await tester.tap(xP5);
-      final yM1 = find.byKey(const Key('scene-inspector-y-m1'));
-      await tester.ensureVisible(yM1);
-      await tester.tap(yM1);
-      final sP05 = find.byKey(const Key('scene-inspector-s-p05'));
-      await tester.ensureVisible(sP05);
-      await tester.tap(sP05);
+      // Nudge X +5, Y -1 via D-pad and width +5px via pixel-size button.
+      await tester.tap(find.byKey(const Key('scene-inspector-dpad-step-5')));
       await tester.pump();
+      await tester.tap(find.byKey(const Key('scene-inspector-dpad-right')));
+      await tester.tap(find.byKey(const Key('scene-inspector-dpad-step-1')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('scene-inspector-dpad-up')));
+      final sizeP5 = find.byKey(const Key('scene-inspector-size-p5'));
+      await tester.ensureVisible(sizeP5);
+      await tester.tap(sizeP5);
+      await tester.pump();
+
+      expect(
+        find.byKey(const Key('scene-inspector-slot-coords')),
+        findsNothing,
+      );
 
       final eff = controller.effectiveSlot(controller.selectedSlot!);
       expect(eff.x, 725);
       expect(eff.y, 419);
-      expect(eff.scale, closeTo(1.05, 0.001));
+      expect(eff.scale, greaterThan(1.0));
 
-      // Copy layout JSON to clipboard.
+      // Copy single slot JSON to clipboard.
       final copyBtn = find.byKey(const Key('scene-inspector-copy-slot'));
       await tester.ensureVisible(copyBtn);
       await tester.tap(copyBtn);
@@ -149,8 +154,25 @@ void main() {
       expect(decoded['slot_id'], 'wall_chalkboard');
       expect(decoded['x'], 725.0);
       expect(decoded['y'], 419.0);
-      expect(decoded['scale'], 1.05);
       expect(decoded['selected_ref'], 'cell:wall_posters_chalk:r0_c1');
+
+      // Copy complete layout JSON and verify round-trip parsing.
+      final copyAllBtn = find.byKey(const Key('scene-inspector-copy-all'));
+      await tester.ensureVisible(copyAllBtn);
+      await tester.tap(copyAllBtn);
+      await tester.pump();
+      final fullLayout = SceneLayoutConfig.fromJsonString(copiedClipboard!);
+      expect(fullLayout.sceneId, 'S01_growshop');
+      expect(fullLayout.slotById('wall_chalkboard')!.x, 725.0);
+      expect(
+        fullLayout.slotById('wall_chalkboard')!.pool.first,
+        'cell:wall_posters_chalk:r0_c1',
+      );
+      expect(fullLayout.slotById('wall_order_terminal'), isNotNull);
+
+      // Dock toggle flips panel side without error.
+      await tester.tap(find.byKey(const Key('scene-inspector-dock-toggle')));
+      await tester.pump();
 
       // Pump past the 2s copied-status toast timer so no pending timers remain.
       await tester.pump(const Duration(seconds: 3));

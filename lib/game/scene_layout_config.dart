@@ -245,6 +245,50 @@ final class SceneLayoutConfig {
     );
   }
 
+  /// Serializes this complete layout back into the authored JSON schema.
+  Map<String, Object?> toJson({
+    List<Map<String, Object?>>? slotOverrides,
+  }) => <String, Object?>{
+    'scene_id': sceneId,
+    'canvas': <String, Object?>{'width': canvasWidth, 'height': canvasHeight},
+    'counter_occlusion_crop': counterOcclusionCrop.toJson(),
+    if (foregroundOcclusionCrops.isNotEmpty)
+      'foreground_occlusion_crops': <Map<String, Object?>>[
+        for (final crop in foregroundOcclusionCrops) crop.toJson(),
+      ],
+    'atlas_columns': atlasColumns,
+    if (excludedAtlasIds.isNotEmpty)
+      'excluded_atlas_ids': excludedAtlasIds.toList(growable: false),
+    'clips': <String, Object?>{
+      for (final entry in clips.entries) entry.key: entry.value.toJson(),
+    },
+    'moving_tracks': <Map<String, Object?>>[
+      for (final track in movingTracks) track.toJson(),
+    ],
+    'slots':
+        slotOverrides ??
+        <Map<String, Object?>>[for (final slot in slots) slot.toJson()],
+    'full_layers': <String, Object?>{
+      'base': baseAssetIds,
+      'time_weather_variants': <String, Object?>{
+        'variants': timeWeatherVariants,
+      },
+      'fx_presets': <String, Object?>{
+        'layer': fxLayer,
+        'blend_mode': fxBlendMode,
+        'presets': <String, Object?>{
+          for (final entry in fxPresets.entries)
+            entry.key: entry.value.toJson(),
+        },
+      },
+    },
+  };
+
+  /// Serializes this complete layout to a JSON string.
+  String toJsonString({bool pretty = true}) => pretty
+      ? const JsonEncoder.withIndent('  ').convert(toJson())
+      : jsonEncode(toJson());
+
   /// Returns a slot by its stable identifier.
   SceneLayoutSlot? slotById(String slotId) {
     for (final slot in slots) {
@@ -556,6 +600,14 @@ final class SceneLayoutRect {
 
   /// Rectangle height in reference pixels.
   final double height;
+
+  /// Serializes this rectangle to JSON.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'x': x,
+    'y': y,
+    'width': width,
+    'height': height,
+  };
 }
 
 /// One foreground crop rectangle used for scene occlusion.
@@ -583,6 +635,12 @@ final class SceneLayoutOcclusionCrop {
           height: _asDouble(json['height'], 0),
         ),
       );
+
+  /// Serializes this foreground crop to JSON.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'id': id,
+    ...rect.toJson(),
+  };
 }
 
 /// One animation clip declaration.
@@ -634,6 +692,16 @@ final class SceneLayoutClip {
     fps: _asInt(json['fps'], 0),
     loop: json['loop'] is bool ? json['loop']! as bool : true,
   );
+
+  /// Serializes this clip definition to JSON.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'asset_id': assetId,
+    'row': row,
+    'start_col': startCol,
+    'frame_count': frameCount,
+    'fps': fps,
+    'loop': loop,
+  };
 }
 
 /// One moving track defined in the scene layout.
@@ -724,6 +792,26 @@ final class SceneLayoutMovingTrack {
       pool: _asStringList(json['pool']),
     );
   }
+
+  /// Serializes this moving track to JSON.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'track_id': trackId,
+    'layer': layer,
+    'start_x': startX,
+    'end_x': endX,
+    'y': y,
+    'speed_px_per_sec': speedPixelsPerSecond,
+    'sprite_width_px': spriteWidthPx,
+    'sprite_height_px': spriteHeightPx,
+    'scale': scale,
+    'anchor': anchor,
+    'spawn_interval_sec': <String, Object?>{
+      'min': spawnIntervalMin,
+      'max': spawnIntervalMax,
+    },
+    'max_active': maxActive,
+    'pool': pool,
+  };
 }
 
 /// One authored scene placement slot.
@@ -964,6 +1052,21 @@ final class SceneLayoutSlot {
         pool: _asStringList(json['pool']),
         stateChain: _asStringList(json['state_chain']),
       );
+
+  /// Serializes this slot definition to JSON.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'slot_id': slotId,
+    'layer': layer,
+    'x': x,
+    'y': y,
+    'scale': scale,
+    'anchor': anchor,
+    'spawn_chance': spawnChance,
+    'pick_mode': pickMode,
+    'interaction_id': interactionId,
+    if (pool.isNotEmpty) 'pool': pool,
+    if (stateChain.isNotEmpty) 'state_chain': stateChain,
+  };
 }
 
 /// One lighting or weather preset in the L4 layer.
@@ -1010,6 +1113,15 @@ final class SceneLayoutFxPreset {
         ? json['condition']! as String
         : '',
   );
+
+  /// Serializes this FX preset to JSON.
+  Map<String, Object?> toJson() => <String, Object?>{
+    'frames': frames,
+    'fps': fps,
+    'loop': loop,
+    'opacity': opacity,
+    'condition': condition,
+  };
 }
 
 /// A resolved selection for one authored slot.

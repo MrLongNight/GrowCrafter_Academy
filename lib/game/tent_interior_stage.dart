@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:growcrafter_academy/core/economy/growshop_equipment_mapping.dart';
 import 'package:growcrafter_academy/core/sim/plant/plant_visual_params.dart';
+import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
+import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
 import 'package:growcrafter_academy/game/equipment_frames_catalog.dart';
 import 'package:growcrafter_academy/game/plant_3d_tent_overlay.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,6 +16,8 @@ class TentInteriorStage extends StatefulWidget {
     this.onCloseTent,
     this.plantCount = 0,
     this.plantVisuals = const [],
+    this.demoPlantPreview = false,
+    this.characterAppearance,
     this.equipmentProductIds = const {},
     this.equipmentMappingsBySlot = const {},
     this.slotDependencies = const {},
@@ -30,6 +34,13 @@ class TentInteriorStage extends StatefulWidget {
   /// Continuous visual parameters driving the 3D timelapse plant overlay and
   /// 2D shop-pot moisture frames inside the open tent.
   final List<PlantVisualParams> plantVisuals;
+
+  /// When `true` and [plantVisuals] is empty, shows a demo 3D plant inside the
+  /// open tent so it can be inspected without planting first.
+  final bool demoPlantPreview;
+
+  /// Optional appearance profile for the 3D character in the bedroom view.
+  final CharacterAppearanceProfile? characterAppearance;
 
   /// Product IDs currently installed in each equipment slot.
   final Map<String, String> equipmentProductIds;
@@ -127,7 +138,41 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
                 ),
               ),
             if (!_isOpen) ...[
-              Center(
+              if (_tentShellFrameAsset() == null) ...[
+                Positioned(
+                  left: 18,
+                  bottom: 22,
+                  width: 240,
+                  height: 170,
+                  child: IgnorePointer(
+                    child: Image.asset(
+                      'game_assets/runtime/scenes/S04_schlafzimmer_growzelt/'
+                      'l2_dynamic/bed_variants_01_trans.webp',
+                      key: const Key('s04-bedroom-bed'),
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  right: 54,
+                  bottom: 18,
+                  width: 230,
+                  height: 270,
+                  child: GestureDetector(
+                    onTap: _approaching ? null : _openTent,
+                    child: Image.asset(
+                      'game_assets/runtime/scenes/S04_schlafzimmer_growzelt/'
+                      'l2_dynamic/growtent_outside_seq_trans_f01.webp',
+                      key: const Key('s04-bedroom-tent-outside'),
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                    ),
+                  ),
+                ),
+              ],
+              Align(
+                alignment: const Alignment(0.18, 0.86),
                 child: Semantics(
                   button: true,
                   label: 'Zum Growzelt gehen',
@@ -145,52 +190,65 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
                 child: IgnorePointer(
                   child: AnimatedAlign(
                     alignment: _approaching
-                        ? const Alignment(0, 0.18)
-                        : const Alignment(-0.82, 0.78),
+                        ? const Alignment(0.12, 0.85)
+                        : const Alignment(-0.78, 0.90),
                     duration: const Duration(milliseconds: 550),
                     curve: Curves.easeInOut,
                     onEnd: _finishApproach,
-                    child: const Icon(
-                      Icons.person,
-                      size: 38,
-                      color: Color(0xFF3B2A20),
+                    child: SizedBox(
+                      key: const Key('s04-bedroom-3d-character'),
+                      width: 68,
+                      height: 150,
+                      child: Modular3DCharacterSprite(
+                        appearance:
+                            widget.characterAppearance ??
+                            const CharacterAppearanceProfile(),
+                        animationActionId: _approaching ? 'walk' : 'idle',
+                        yawDegrees: _approaching ? 45 : 15,
+                      ),
                     ),
                   ),
                 ),
               ),
             ] else ...[
-              if (widget.plantVisuals.isNotEmpty)
+              if (widget.plantVisuals.isNotEmpty || widget.demoPlantPreview)
                 Positioned.fill(
-                  child: Plant3DTentOverlay(plants: widget.plantVisuals),
+                  child: Plant3DTentOverlay(
+                    plants: widget.plantVisuals.isNotEmpty
+                        ? widget.plantVisuals
+                        : <PlantVisualParams>[
+                            Plant3DTentOverlay.demoPreviewPlantVisuals(),
+                          ],
+                  ),
                 ),
               _zoneButton(
                 TentZone.ceiling,
                 'Abluft',
-                const Alignment(0, -0.78),
+                const Alignment(-0.72, -0.82),
                 seenProductIds,
               ),
               _zoneButton(
                 TentZone.lamp,
                 'Lampe',
-                const Alignment(0, -0.25),
+                const Alignment(0.72, -0.82),
                 seenProductIds,
               ),
               _zoneButton(
                 TentZone.poleWall,
                 'Sensoren & Lüfter',
-                const Alignment(-0.72, 0.1),
+                const Alignment(-0.84, 0.05),
                 seenProductIds,
               ),
               _zoneButton(
                 TentZone.floorPots,
                 'Pflanzen (${widget.plantCount}/3)',
-                const Alignment(0, 0.32),
+                const Alignment(0, 0.88),
                 seenProductIds,
               ),
               _zoneButton(
                 TentZone.floorUtility,
                 'Werkzeuge',
-                const Alignment(0.72, 0.32),
+                const Alignment(0.84, 0.05),
                 seenProductIds,
               ),
               Positioned(
@@ -387,8 +445,10 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
           },
           style: FilledButton.styleFrom(
             minimumSize: const Size(48, 48),
-            foregroundColor: const Color(0xFF3B2A20),
-            backgroundColor: const Color(0xFFFDF4E5),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            foregroundColor: Colors.white,
+            backgroundColor: const Color(0xDD172520),
+            side: const BorderSide(color: Color(0xAA8BC34A), width: 1.5),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,

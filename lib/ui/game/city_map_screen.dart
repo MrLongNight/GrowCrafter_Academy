@@ -193,12 +193,6 @@ final class CityMapScreen extends StatelessWidget {
                           onOpenAcademy,
                         ),
                         _actionButton(
-                          'journal',
-                          Icons.menu_book_outlined,
-                          journalLabel,
-                          onOpenJournal,
-                        ),
-                        _actionButton(
                           'inventory',
                           Icons.backpack_outlined,
                           inventoryLabel,
@@ -234,7 +228,6 @@ final class CityMapScreen extends StatelessWidget {
                 );
                 final hasActions =
                     (academyLabel != null && onOpenAcademy != null) ||
-                    (journalLabel != null && onOpenJournal != null) ||
                     (inventoryLabel != null && onOpenInventory != null) ||
                     (growLinkLabel != null && onOpenGrowLink != null) ||
                     (workLabel != null && onOpenWork != null) ||

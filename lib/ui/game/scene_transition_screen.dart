@@ -76,69 +76,71 @@ class _SceneTransitionScreenState extends State<SceneTransitionScreen>
         child: Center(
           child: AspectRatio(
             aspectRatio: SceneViewport.aspectRatio,
-            child: AnimatedBuilder(
-              animation: Listenable.merge([
-                _walkerController,
-                _sceneController,
-              ]),
-              builder: (context, _) {
-                final progress = Curves.easeInOutCubic.transform(
-                  _walkerController.value,
-                );
-                return Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    WorldSceneStages(
-                      registry: widget.registry,
-                      scene: widget.scene,
-                      hourOfDay: DateTime.now().hour,
-                      labels: sceneLabels,
-                    ),
-                    Align(
-                      key: const Key('scene-transition-walker-position'),
-                      alignment: Alignment.lerp(
-                        const Alignment(-1.15, 0.62),
-                        const Alignment(1.15, 0.62),
-                        progress,
-                      )!,
-                      child: IgnorePointer(
-                        child: FractionallySizedBox(
-                          heightFactor: 0.48,
-                          widthFactor: 0.164,
-                          child: Consumer(
-                            builder: (context, ref, _) =>
-                                Modular3DCharacterSprite(
-                                  key: const Key('scene-transition-walker'),
-                                  appearance: ref.watch(
-                                    characterAppearanceProvider,
+            child: ClipRect(
+              child: AnimatedBuilder(
+                animation: Listenable.merge([
+                  _walkerController,
+                  _sceneController,
+                ]),
+                builder: (context, _) {
+                  final progress = Curves.easeInOutCubic.transform(
+                    _walkerController.value,
+                  );
+                  return Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      WorldSceneStages(
+                        registry: widget.registry,
+                        scene: widget.scene,
+                        hourOfDay: DateTime.now().hour,
+                        labels: sceneLabels,
+                      ),
+                      Align(
+                        key: const Key('scene-transition-walker-position'),
+                        alignment: Alignment.lerp(
+                          const Alignment(-1.15, 0.78),
+                          const Alignment(1.15, 0.78),
+                          progress,
+                        )!,
+                        child: IgnorePointer(
+                          child: FractionallySizedBox(
+                            heightFactor: 0.34,
+                            widthFactor: 0.116,
+                            child: Consumer(
+                              builder: (context, ref, _) =>
+                                  Modular3DCharacterSprite(
+                                    key: const Key('scene-transition-walker'),
+                                    appearance: ref.watch(
+                                      characterAppearanceProvider,
+                                    ),
+                                    animationActionId: 'walk',
+                                    yawDegrees: 90,
+                                    animationPhase:
+                                        (_walkerController.value * 4) % 1,
                                   ),
-                                  animationActionId: 'walk',
-                                  yawDegrees: 90,
-                                  animationPhase:
-                                      (_walkerController.value * 4) % 1,
-                                ),
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    Positioned.fill(
-                      child: IgnorePointer(
-                        child: WorldSceneForeground(
-                          registry: widget.registry,
-                          scene: widget.scene,
+                      Positioned.fill(
+                        child: IgnorePointer(
+                          child: WorldSceneForeground(
+                            registry: widget.registry,
+                            scene: widget.scene,
+                          ),
                         ),
                       ),
-                    ),
-                    const Positioned(
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      height: 1,
-                      child: ColoredBox(color: Color(0x22000000)),
-                    ),
-                  ],
-                );
-              },
+                      const Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        height: 1,
+                        child: ColoredBox(color: Color(0x22000000)),
+                      ),
+                    ],
+                  );
+                },
+              ),
             ),
           ),
         ),
