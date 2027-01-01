@@ -529,14 +529,14 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       ),
                     ],
                   ),
-                  const Spacer(),
                   if (game != null &&
                       game.player.jobId != null &&
                       !_isAtHome(game))
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
+                      padding: const EdgeInsets.only(top: 8),
                       child: _workScheduleNotice(game),
                     ),
+                  const Spacer(),
                 ],
               ),
             ),

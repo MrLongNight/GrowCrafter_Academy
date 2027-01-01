@@ -66,19 +66,21 @@ class CollapsibleGameHudBar extends ConsumerWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 220),
-                  switchInCurve: Curves.easeOutCubic,
-                  switchOutCurve: Curves.easeOutCubic,
-                  child: collapsed
-                      ? KeyedSubtree(
-                          key: const ValueKey<String>('collapsed'),
-                          child: collapsedChild,
-                        )
-                      : KeyedSubtree(
-                          key: const ValueKey<String>('expanded'),
-                          child: expandedChild,
-                        ),
+                Flexible(
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    switchInCurve: Curves.easeOutCubic,
+                    switchOutCurve: Curves.easeOutCubic,
+                    child: collapsed
+                        ? KeyedSubtree(
+                            key: const ValueKey<String>('collapsed'),
+                            child: collapsedChild,
+                          )
+                        : KeyedSubtree(
+                            key: const ValueKey<String>('expanded'),
+                            child: expandedChild,
+                          ),
+                  ),
                 ),
                 IconButton(
                   key: Key(

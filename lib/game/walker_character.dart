@@ -713,7 +713,8 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                       child: Padding(
                         padding: const EdgeInsets.only(top: 6),
                         child: IgnorePointer(
-                          child: Container(
+                          child: ExcludeSemantics(
+                            child: Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 7,
                               vertical: 3,
@@ -748,6 +749,7 @@ class _WalkerCharacterState extends ConsumerState<WalkerCharacter>
                                   ),
                                 ),
                               ],
+                            ),
                             ),
                           ),
                         ),

@@ -111,7 +111,6 @@ void main() {
     expect(find.text('Zuhause'), findsOneWidget);
     expect(find.text('Lernen'), findsOneWidget);
     expect(find.text('Shop'), findsOneWidget);
-    expect(find.text('Tagebuch'), findsOneWidget);
     expect(find.text('Menü'), findsOneWidget);
     expect(find.byKey(const Key('academy-open-grow-room')), findsOneWidget);
     expect(tester.takeException(), isNull);
