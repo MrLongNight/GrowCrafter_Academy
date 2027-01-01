@@ -136,3 +136,19 @@ jobs:
 
       - name: Run project guardrails
         run: dart run tool/check.dart
+
+      - name: Run tool and root widget tests
+        timeout-minutes: 20
+        run: flutter test --concurrency=2 --reporter expanded test/tool/ test/widget_test.dart
+
+      - name: Run content Python tests
+        run: python3 -m unittest discover -s tool/content -p 'test_*.py'
+
+      - name: Run audio Python tests
+        run: python3 -m unittest discover -s tool/audio -p 'test_*.py'
+
+      - name: Check store compliance
+        run: python3 tool/ci/check_store_compliance.py
+
+      - name: Check bundle budget
+        run: python3 tool/ci/check_bundle_budget.py
