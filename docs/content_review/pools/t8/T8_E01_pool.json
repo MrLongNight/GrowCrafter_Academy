@@ -1,0 +1,425 @@
+{
+  "id": "T8_E01_pool",
+  "questions": [
+    {
+      "id": "t8_e01_q01",
+      "partId": "T8_E01",
+      "sectionRef": "basiswissen-begriffe",
+      "text": "Welche drei Materialzustände unterscheidet das Track-8-Dossier ausdrücklich?",
+      "answers": [
+        "Cannabissamen, unbewurzelte Stecklinge und eingepflanzte Jungpflanzen.",
+        "Samen, getrocknete Blüten und Extrakte.",
+        "Blätter, Wurzeln und Blütenstände.",
+        "Nur Samen und ausgewachsene Pflanzen."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier trennt Samen, unverpflanzte Stecklinge und eingepflanzte Jungpflanzen als unterschiedliche Zustände.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q02",
+      "partId": "T8_E01",
+      "sectionRef": "basiswissen-samen",
+      "text": "Welcher Paragraph wird im Dossier als eigenständige Regelung für Cannabissamen genannt?",
+      "answers": [
+        "§ 1 KCanG.",
+        "§ 4 KCanG.",
+        "§ 9 KCanG.",
+        "§ 10 KCanG."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier verweist für Cannabissamen auf die eigenständige Regelung in § 4 KCanG.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q03",
+      "partId": "T8_E01",
+      "sectionRef": "basiswissen-definitionen",
+      "text": "Wo verortet das Dossier die gesetzliche Definition des Begriffs „Steckling“?",
+      "answers": [
+        "In § 1 KCanG.",
+        "In § 3 KCanG.",
+        "In § 9 KCanG.",
+        "In § 43 KCanG."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier ordnet die genaue gesetzliche Definition des Stecklings § 1 KCanG zu.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q04",
+      "partId": "T8_E01",
+      "sectionRef": "basiswissen-pflanzengrenze",
+      "text": "Welche Höchstzahl lebender Cannabispflanzen nennt das Dossier für den privaten Eigenanbau pro volljähriger Person?",
+      "answers": [
+        "Eine Pflanze.",
+        "Zwei Pflanzen.",
+        "Drei Pflanzen.",
+        "Fünf Pflanzen."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier nennt die Grenze von höchstens drei gleichzeitig lebenden Pflanzen nach § 9 Abs. 1 KCanG.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q05",
+      "partId": "T8_E01",
+      "sectionRef": "basiswissen-pflanzengrenze",
+      "text": "Welche Eigenschaft ist laut Dossier für die Einordnung eines Stecklings als möglicherweise zählende Cannabispflanze besonders relevant?",
+      "answers": [
+        "Die Farbe des Pflanzgefäßes.",
+        "Der Übergang zum eingepflanzten Zustand.",
+        "Die Länge des Transportwegs.",
+        "Die Anzahl sichtbarer Seitentriebe."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier betont das Einpflanzen als entscheidenden Zustandswechsel für die Pflanzenzählung.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q06",
+      "partId": "T8_E01",
+      "sectionRef": "basiswissen-pflanzengrenze",
+      "text": "Welche Aussage zur Blütenbildung entspricht dem Dossier?",
+      "answers": [
+        "Erst sichtbare Blüten machen jeden Steckling zur Pflanze.",
+        "Ohne Blütenstände ist ein eingepflanzter Steckling stets ausgenommen.",
+        "Die Einordnung hängt nicht allein davon ab, ob Blütenstände sichtbar sind.",
+        "Blütenstände ersetzen die gesetzliche Definition."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier stellt klar, dass die Einordnung nicht allein von sichtbaren Blütenständen abhängt.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q07",
+      "partId": "T8_E01",
+      "sectionRef": "basiswissen-pflanzengrenze",
+      "text": "Eine Person betrachtet einen kleinen eingepflanzten Steckling als rechtlich irrelevant, weil er noch keine Blüten trägt. Welche Lernregel greift?",
+      "answers": [
+        "Kleine Pflanzen werden grundsätzlich nicht gezählt.",
+        "Die Blüte ist das alleinige Zählkriterium.",
+        "Der eingepflanzte Zustand muss geprüft werden; fehlende Blüten schließen die Zählung nicht automatisch aus.",
+        "Nur geerntete Pflanzen werden gezählt."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier warnt ausdrücklich davor, kleine oder noch nicht blühende Jungpflanzen automatisch als ausgenommen zu behandeln.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q08",
+      "partId": "T8_E01",
+      "sectionRef": "zusammenhaenge-zustandsmodell",
+      "text": "Wie sollte die Simulation die drei Materialzustände laut Dossier modellieren?",
+      "answers": [
+        "Als einen gemeinsamen Inventartyp.",
+        "Als getrennte Zustände mit explizitem Übergang zum eingepflanzten Zustand.",
+        "Ausschließlich anhand der Pflanzenhöhe.",
+        "Nur anhand des erwarteten Ertrags."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier empfiehlt getrennte Zustände und eine explizite Zustandsänderung beim Einpflanzen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q09",
+      "partId": "T8_E01",
+      "sectionRef": "zusammenhaenge-inventar",
+      "text": "Was sollte beim Übergang eines Stecklings in den Zustand „eingepflanzt“ im Spiel geschehen?",
+      "answers": [
+        "Nur der Lagerort wird geändert.",
+        "Die Pflanzenzählung wird erneut geprüft.",
+        "Der Steckling wird automatisch als Samen gespeichert.",
+        "Die Herkunftsprüfung wird deaktiviert."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier empfiehlt, beim Einpflanzen die Pflanzenzählung neu zu prüfen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q10",
+      "partId": "T8_E01",
+      "sectionRef": "zusammenhaenge-herkunft",
+      "text": "Welche Themen bleiben laut Dossier neben der Pflanzenzählung eigenständige Prüfpunkte?",
+      "answers": [
+        "Herkunft und Zugriffsschutz.",
+        "Pflanzenfarbe und Topfmaterial.",
+        "Ertrag und Spielzeit.",
+        "Raumtemperatur und Beleuchtungsdauer."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier nennt Herkunftsprüfung und Zugriffsschutz als eigenständige Compliance-Prüfungen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q11",
+      "partId": "T8_E01",
+      "sectionRef": "zusammenhaenge-einfuhr",
+      "text": "Welche geografische Einschränkung beschreibt das Dossier für die Einfuhr von Cannabissamen zum Zweck des privaten Eigenanbaus?",
+      "answers": [
+        "Einfuhr ausschließlich aus Deutschland.",
+        "Einfuhr aus beliebigen Staaten weltweit.",
+        "Beschränkung auf Mitgliedstaaten der Europäischen Union.",
+        "Einfuhr ausschließlich aus Nachbarstaaten."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier beschreibt die Einfuhr zum privaten Eigenanbau als auf Mitgliedstaaten der EU beschränkt; Details sind amtlich zu verifizieren.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q12",
+      "partId": "T8_E01",
+      "sectionRef": "zusammenhaenge-einfuhr",
+      "text": "Welche Quelle ist für die verbindliche Prüfung der aktuellen Voraussetzungen zur Sameneinfuhr vorrangig?",
+      "answers": [
+        "Eine Spielanleitung.",
+        "Ein Social-Media-Beitrag.",
+        "Die aktuelle amtliche Fassung des KCanG.",
+        "Eine nicht näher bezeichnete Händlerbeschreibung."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier verlangt, Voraussetzungen und Rechtsfolgen vor Veröffentlichung anhand der aktuellen amtlichen Gesetzesfassung zu prüfen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q13",
+      "partId": "T8_E01",
+      "sectionRef": "zusammenhaenge-weitergabe",
+      "text": "Welche Aussage zur Abgabe durch Anbauvereinigungen ist im Dossier angelegt?",
+      "answers": [
+        "Sie ist mit jeder privaten Handelsform gleichzusetzen.",
+        "Sie ist ein gesonderter Regelungsbereich und darf nicht als allgemeine Handelserlaubnis missverstanden werden.",
+        "Sie hebt die private Pflanzenhöchstzahl auf.",
+        "Sie macht jede Stecklingssendung zulässig."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier trennt die Abgabe durch Anbauvereinigungen von einer allgemeinen Erlaubnis zum Handel.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q14",
+      "partId": "T8_E01",
+      "sectionRef": "zusammenhaenge-versand",
+      "text": "Welche Schlussfolgerung zur Stecklingsversendung warnt das Dossier ausdrücklich ab?",
+      "answers": [
+        "Eine Regelung für Samen bedeutet automatisch, dass Stecklinge allgemein versendet werden dürfen.",
+        "Samen und Stecklinge sind in jedem Gesetz identisch definiert.",
+        "Jede Versendung ist unabhängig vom Sachverhalt gleich geregelt.",
+        "Stecklinge können nicht als Vermehrungsmaterial gelten."
+      ],
+      "correctIndex": 0,
+      "explanation": "Aus einer zulässigen Regelung für Samen darf nicht auf eine allgemeine Versand- oder Handelserlaubnis für Stecklinge geschlossen werden.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q15",
+      "partId": "T8_E01",
+      "sectionRef": "zusammenhaenge-zugriffsschutz",
+      "text": "Auf welche Materialgruppen bezieht das Dossier den Hinweis zum Zugriffsschutz im privaten Raum?",
+      "answers": [
+        "Nur auf blühende Pflanzen.",
+        "Nur auf geerntetes Pflanzenmaterial.",
+        "Auch auf unverpflanzte Samen und unbewurzelte Sprossteile.",
+        "Ausschließlich auf leere Pflanzgefäße."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier betont, dass auch unverpflanzte Samen und unbewurzelte Sprossteile vor Zugriff Dritter, insbesondere Minderjähriger, zu schützen sind.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q16",
+      "partId": "T8_E01",
+      "sectionRef": "spielbezug-compliance",
+      "text": "Warum sollte die Simulation Herkunft und Zugriffsschutz nicht mit dem Pflanzenzähler zusammenfassen?",
+      "answers": [
+        "Weil sie laut Dossier eigenständige Prüfpunkte sind.",
+        "Weil sie nur grafische Eigenschaften darstellen.",
+        "Weil sie ausschließlich für den Mehrspielermodus gelten.",
+        "Weil sie durch die Pflanzenzahl automatisch erfüllt sind."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier behandelt Pflanzenzählung, Herkunft und Zugriffsschutz als getrennte Prüfungen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q17",
+      "partId": "T8_E01",
+      "sectionRef": "spielbezug-rechtsmodell",
+      "text": "Welche Spielregel vermeidet eine unzulässige Vereinfachung der rechtlichen Einordnung?",
+      "answers": [
+        "Eine frei gewählte Größen- oder Blühschwelle als Ersatz für die gesetzliche Einordnung verwenden.",
+        "Unverpflanzte und eingepflanzte Zustände getrennt führen und die Zählung beim Einpflanzen prüfen.",
+        "Alle Stecklinge unabhängig vom Zustand gleich behandeln.",
+        "Die Herkunft nur nach dem Aussehen beurteilen."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier rät davon ab, die rechtliche Regel durch frei gewählte Größen- oder Blühschwellen zu ersetzen.",
+      "difficulty": "hard",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q18",
+      "partId": "T8_E01",
+      "sectionRef": "fehler-vermeiden",
+      "text": "Welche Aussage ist eine unzulässige Verallgemeinerung?",
+      "answers": [
+        "Samen und Stecklinge haben eigene gesetzliche Regelungsfragen.",
+        "Die Pflanzenzählung ist von Herkunft und Zugriffsschutz zu unterscheiden.",
+        "Weil Samen unter bestimmten Voraussetzungen geregelt sind, ist der Versand von Stecklingen allgemein erlaubt.",
+        "Der eingepflanzte Zustand ist für die Zählung bedeutsam."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier warnt ausdrücklich vor dem Schluss von einer Samenregelung auf eine allgemeine Versand- oder Handelserlaubnis für Stecklinge.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q19",
+      "partId": "T8_E01",
+      "sectionRef": "quellenkompetenz",
+      "text": "Welche Rolle haben die im Dossier genannten Gesetzesmaterialien und der EKOCAN-Bericht?",
+      "answers": [
+        "Beide ersetzen den geltenden Gesetzestext.",
+        "Sie liefern Kontext; der EKOCAN-Bericht ist keine Rechtsquelle und begründet keine eigenständige Erlaubnis.",
+        "Sie erteilen individuelle Genehmigungen.",
+        "Sie machen eine Prüfung der aktuellen Gesetzesfassung entbehrlich."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier weist darauf hin, dass EKOCAN wissenschaftlicher Evaluationskontext und keine Rechtsquelle ist.",
+      "difficulty": "hard",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e01_q20",
+      "partId": "T8_E01",
+      "sectionRef": "qm-rechtsstand",
+      "text": "Welcher Vorbehalt gilt für die im Dossier referenzierten Gerichtsentscheidungen und Rechtsfolgen?",
+      "answers": [
+        "Sie sind ohne Originalprüfung als abschließend verbindlich für jeden Fall zu übernehmen.",
+        "Sie sind vor Veröffentlichung fachjuristisch anhand der Originalentscheidungen und der aktuellen amtlichen Gesetzesfassung zu prüfen.",
+        "Sie können durch eine Spielregel ersetzt werden.",
+        "Sie gelten nur, wenn im Spiel eine bestimmte Pflanzenhöhe erreicht ist."
+      ],
+      "correctIndex": 1,
+      "explanation": "Der redaktionelle Prüfhinweis verlangt eine fachjuristische Prüfung der Rechtsprechung, des Rechtsstands und der Rechtsfolgen anhand der Originalquellen.",
+      "difficulty": "hard",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
