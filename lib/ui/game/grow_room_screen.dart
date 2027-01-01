@@ -1339,19 +1339,6 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     ],
   );
 
-  Widget _legend(Color color, String label) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Container(
-        width: 10,
-        height: 10,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-      ),
-      const SizedBox(width: 6),
-      Text(label, style: const TextStyle(color: Colors.white70)),
-    ],
-  );
-
   Widget _emptyState(String message) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 12),
     child: Text(message, style: const TextStyle(color: Colors.white70)),
@@ -1525,18 +1512,5 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     PlantSymptom.whiteFuzz => AppLocalizations.of(
       context,
     )!.grow_room_white_fuzzy_growth,
-  };
-
-  String _actionTypeLabel(String type) => switch (type) {
-    'water' => AppLocalizations.of(context)!.grow_room_watering,
-    'feed' => AppLocalizations.of(context)!.grow_room_feeding,
-    'setLightSchedule' => AppLocalizations.of(
-      context,
-    )!.grow_room_light_schedule_changed,
-    'setLampHeight' => AppLocalizations.of(
-      context,
-    )!.grow_room_lamp_distance_changed,
-    'setFan' => AppLocalizations.of(context)!.grow_room_fan_adjusted,
-    _ => type,
   };
 }
