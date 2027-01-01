@@ -46,8 +46,7 @@ Map<String, Object?> _pool(int count) => {
 };
 
 void main() {
-  const path =
-      'game_assets/runtime/content/de/T1_S1/T1_E01_pool.json';
+  const path = 'game_assets/runtime/content/de/T1_S1/T1_E01_pool.json';
 
   Future<ExamPoolLoadResult> load(Map<String, String> assets, {int seed = 7}) =>
       ExamPoolLoader(bundle: _MemoryAssetBundle(assets)).loadPartPool(
@@ -69,7 +68,9 @@ void main() {
 
     test('distinguishes malformed JSON from an invalid pool', () async {
       final malformed = await load({path: '{"questions":'});
-      final invalid = await load({path: jsonEncode({'id': 'broken'})});
+      final invalid = await load({
+        path: jsonEncode({'id': 'broken'}),
+      });
 
       expect(malformed.error, ExamPoolLoadError.invalidJson);
       expect(invalid.error, ExamPoolLoadError.invalidPool);
@@ -99,26 +100,29 @@ void main() {
       expect(result.questions, isEmpty);
     });
 
-    test('selects the same unique questions for the same SeededRng seed', () async {
-      final source = {path: jsonEncode(_pool(20))};
-      final first = await load(source, seed: 912);
-      final repeated = await load(source, seed: 912);
-      final otherSeed = await load(source, seed: 913);
+    test(
+      'selects the same unique questions for the same SeededRng seed',
+      () async {
+        final source = {path: jsonEncode(_pool(20))};
+        final first = await load(source, seed: 912);
+        final repeated = await load(source, seed: 912);
+        final otherSeed = await load(source, seed: 913);
 
-      expect(first.isSuccess, isTrue);
-      expect(first.questions, hasLength(5));
-      expect(
-        first.questions.map((question) => question.id).toSet(),
-        hasLength(5),
-      );
-      expect(
-        first.questions.map((question) => question.id),
-        repeated.questions.map((question) => question.id),
-      );
-      expect(
-        first.questions.map((question) => question.id),
-        isNot(otherSeed.questions.map((question) => question.id)),
-      );
-    });
+        expect(first.isSuccess, isTrue);
+        expect(first.questions, hasLength(5));
+        expect(
+          first.questions.map((question) => question.id).toSet(),
+          hasLength(5),
+        );
+        expect(
+          first.questions.map((question) => question.id),
+          repeated.questions.map((question) => question.id),
+        );
+        expect(
+          first.questions.map((question) => question.id),
+          isNot(otherSeed.questions.map((question) => question.id)),
+        );
+      },
+    );
   });
 }
