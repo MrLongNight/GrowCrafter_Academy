@@ -13,7 +13,6 @@ import 'package:growcrafter_academy/core/economy/inventory.dart';
 import 'package:growcrafter_academy/core/economy/product_catalog.dart';
 import 'package:growcrafter_academy/core/economy/seedshop_strain_mapping.dart';
 import 'package:growcrafter_academy/core/jobs/job_def.dart';
-import 'package:growcrafter_academy/core/journal/grow_journal.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_context.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_result.dart';
 import 'package:growcrafter_academy/core/sim/actions/action_support.dart';
@@ -502,7 +501,6 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                                     if (game.player.jobId != null &&
                                         !_isAtHome(game))
                                       _workScheduleNotice(game),
-                                    _buildJournalSection(game),
                                   ],
                                 ),
                         ),
@@ -1341,103 +1339,6 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     ],
   );
 
-  Widget _buildJournalSection(GameState game) {
-    final growJournal = _readGrowJournal(game);
-    final samples = growJournal?.samples ?? const <JournalSample>[];
-    final actions =
-        game.journal
-            .where(
-              (entry) =>
-                  entry is Map<String, Object?> &&
-                  entry['actionType'] is String,
-            )
-            .cast<Map<String, Object?>>()
-            .toList()
-          ..sort((left, right) {
-            final leftTime = DateTime.tryParse(left['atUtc'] as String? ?? '');
-            final rightTime = DateTime.tryParse(
-              right['atUtc'] as String? ?? '',
-            );
-            return (rightTime ?? DateTime.fromMillisecondsSinceEpoch(0))
-                .compareTo(leftTime ?? DateTime.fromMillisecondsSinceEpoch(0));
-          });
-
-    return Card(
-      color: const Color(0xFF1D302A),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              AppLocalizations.of(context)!.journal_grow_journal,
-              style: Theme.of(context).textTheme.titleMedium
-                  ?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 8),
-            if (samples.length >= 2)
-              SizedBox(
-                height: 150,
-                width: double.infinity,
-                child: CustomPaint(painter: _JournalChartPainter(samples)),
-              )
-            else
-              _emptyState(
-                AppLocalizations.of(context)!
-                    .grow_room_history_appears_as_the_simulation,
-              ),
-            if (samples.length >= 2)
-              Wrap(
-                spacing: 14,
-                runSpacing: 6,
-                children: [
-                  _legend(
-                    const Color(0xFF8DC9A0),
-                    AppLocalizations.of(context)!.grow_room_moisture_2,
-                  ),
-                  _legend(
-                    const Color(0xFFFFD98A),
-                    AppLocalizations.of(context)!.grow_room_temperature,
-                  ),
-                  _legend(
-                    const Color(0xFF86B7E8),
-                    AppLocalizations.of(context)!.grow_room_humidity_2,
-                  ),
-                  _legend(
-                    const Color(0xFFE7A16B),
-                    AppLocalizations.of(context)!.grow_room_stress,
-                  ),
-                ],
-              ),
-            if (actions.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Text(
-                AppLocalizations.of(context)!.grow_room_recent_actions,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              for (final action in actions.take(5))
-                ListTile(
-                  dense: true,
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.history, color: Color(0xFFB5D9C2)),
-                  title: Text(
-                    _actionTypeLabel(action['actionType']! as String),
-                    style: const TextStyle(color: Colors.white),
-                  ),
-                  subtitle: Text(
-                    action['atUtc'] as String? ?? '',
-                    style: const TextStyle(color: Colors.white60),
-                  ),
-                ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
 
   Widget _legend(Color color, String label) => Row(
     mainAxisSize: MainAxisSize.min,
@@ -1452,19 +1353,6 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     ],
   );
 
-  GrowJournal? _readGrowJournal(GameState game) {
-    for (final entry in game.journal) {
-      if (entry is Map<String, Object?> &&
-          entry['recordType'] == 'growJournal') {
-        try {
-          return GrowJournal.fromJson(entry);
-        } on Object {
-          return null;
-        }
-      }
-    }
-    return null;
-  }
 
   Widget _emptyState(String message) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 12),
@@ -1655,87 +1543,3 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
   };
 }
 
-class _JournalChartPainter extends CustomPainter {
-  _JournalChartPainter(this.samples);
-
-  final List<JournalSample> samples;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const inset = 8.0;
-    final chart = Rect.fromLTWH(
-      inset,
-      inset,
-      size.width - inset * 2,
-      size.height - inset * 2,
-    );
-    final gridPaint = Paint()
-      ..color = const Color(0x334F6B60)
-      ..strokeWidth = 1;
-    for (var line = 0; line <= 4; line++) {
-      final y = chart.top + chart.height * line / 4;
-      canvas.drawLine(Offset(chart.left, y), Offset(chart.right, y), gridPaint);
-    }
-    _drawSeries(
-      canvas,
-      chart,
-      samples.map((sample) => sample.moisturePercent).toList(),
-      const Color(0xFF8DC9A0),
-    );
-    _drawSeries(
-      canvas,
-      chart,
-      samples
-          .map(
-            (sample) => ((sample.temperatureCelsius + 10) / 70 * 100)
-                .clamp(0, 100)
-                .toDouble(),
-          )
-          .toList(),
-      const Color(0xFFFFD98A),
-    );
-    _drawSeries(
-      canvas,
-      chart,
-      samples.map((sample) => sample.humidityPercent).toList(),
-      const Color(0xFF86B7E8),
-    );
-    _drawSeries(
-      canvas,
-      chart,
-      samples.map((sample) => sample.stressPercent).toList(),
-      const Color(0xFFE7A16B),
-    );
-  }
-
-  void _drawSeries(
-    Canvas canvas,
-    Rect chart,
-    List<double> values,
-    Color color,
-  ) {
-    if (values.length < 2) return;
-    final path = Path();
-    for (var index = 0; index < values.length; index++) {
-      final x = chart.left + chart.width * index / (values.length - 1);
-      final y = chart.bottom - chart.height * values[index].clamp(0, 100) / 100;
-      if (index == 0) {
-        path.moveTo(x, y);
-      } else {
-        path.lineTo(x, y);
-      }
-    }
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.5
-        ..strokeCap = StrokeCap.round,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _JournalChartPainter oldDelegate) =>
-      oldDelegate.samples != samples;
-}
