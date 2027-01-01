@@ -57,7 +57,8 @@
 - **Ziel-Dateien:** `test/core/jobs/job_shift_edge_cases_test.dart` (neu; lesend `lib/core/jobs/job_change_policy.dart`, `lib/core/jobs/job_schedule.dart`)
 - Testet Schichtwechsel während/außerhalb der Arbeitszeit, Mitternachtsschichten, Wochenenden und 48h-Sperrlogik.
 
-## `GAME-14` · `P1` · `OPEN` — `SmartMonitorEvaluator` Hysterese & Schwellwert-Tests
+## `GAME-14` · `P1` · `IN_PROGRESS` — `SmartMonitorEvaluator` Hysterese & Schwellwert-Tests
+- **Code-SHA:** `324cf9f7beb388aa33f0e4615674f23824b88c6c`
 - **Ziel-Dateien:** `test/core/automation/smart_monitor_evaluator_edge_cases_test.dart` (neu; lesend `lib/core/automation/smart_monitor_evaluator.dart`)
 - Prüft Alarmauslösung an exakten Temperatur-/Luftfeuchte-Grenzen, Deaktivierung bei `isEnabled=false` und fehlender Telemetrie.
 
