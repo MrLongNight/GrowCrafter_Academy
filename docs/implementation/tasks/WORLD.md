@@ -45,7 +45,7 @@
 - Testet Kategorie-Umschaltung, gesperrte Kategorien und overflow-freies Layout auf 16:9 & 20:9.
 
 ## `WORLD-22` · `P2` · `IN_PROGRESS` — `WorldStageScreen` & `CollapsibleGameHudBar` Viewport- & TextScale-Tests
-- **Code-SHA:** `63dd3ed27ee04f0530ba6ea7ae6fcccb539673ae`
+- **Code-SHA:** `0c585948ede9ad074b64a55030171b0fa36990f3`
 - **Ziel-Dateien:** `test/ui/game/world_hud_responsive_test.dart` (neu; lesend `lib/game/collapsible_game_hud_bar.dart`, `lib/ui/game/world_stage_screen.dart`)
 - Prüft overflow-freies Layout auf 16:9 (`960×540`), 20:9 (`1000×450`) und TextScale `1.3×`.
 
