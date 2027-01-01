@@ -192,7 +192,7 @@ void main() {
   });
 
   testWidgets(
-    'D-pad nudges by selected pixel step and selected overlay shows white outline and drags',
+    'D-pad nudges by pixel step and selected overlay shows outline and drags',
     (tester) async {
       final controller = SceneInspectorController(
         sceneId: 'S01_growshop',
