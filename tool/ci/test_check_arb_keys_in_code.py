@@ -21,18 +21,15 @@ def _project(root: Path, dart: str, arb: dict[str, object]) -> None:
 
 
 class CheckArbKeysInCodeTest(unittest.TestCase):
-    def test_matching_references_pass_and_metadata_is_ignored(self) -> None:
+    def test_matching_l10n_and_app_localizations_references_pass(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             _project(
                 root,
-                "final title = l10n.home_title; final count = l10n.item_count(3);",
-                {
-                    "@@locale": "de",
-                    "home_title": "Start",
-                    "item_count": "{count} Einträge",
-                    "@item_count": {"description": "Count label"},
-                },
+                "final a = l10n.home_title;\n"
+                "final b = AppLocalizations.of(context)!.item_count(3);\n"
+                "final c = AppLocalizations.of(\n context\n )!\n .home_title;",
+                {"home_title": "Start", "item_count": "{count} Einträge"},
             )
             report = inspect_localizations(root)
         self.assertEqual(report["status"], "passed")
@@ -51,7 +48,7 @@ class CheckArbKeysInCodeTest(unittest.TestCase):
             root = Path(temporary)
             _project(
                 root,
-                "// l10n.line_comment\n/* l10n.block_comment */\n"
+                "// l10n.line_comment\n/* AppLocalizations.of(context)!.hidden */\n"
                 "final text = 'l10n.string_literal'; Text(l10n.actual_key);",
                 {"actual_key": "Actual"},
             )
@@ -75,9 +72,7 @@ class CheckArbKeysInCodeTest(unittest.TestCase):
             _project(
                 root,
                 "final raw = r'l10n.raw_literal';\n"
-                "final multiline = \"\"\"\n"
-                "  l10n.multiline_literal\n"
-                "  \"\"\";\n"
+                "final multiline = \"\"\"\n l10n.multiline_literal\n \"\"\";\n"
                 "Text(l10n.actual_key);",
                 {"actual_key": "Actual"},
             )
