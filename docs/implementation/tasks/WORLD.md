@@ -7,7 +7,7 @@
 ## `WORLD-04` · `P0` · `IN_PROGRESS` — Grow-Tagebuch aus dem Growzelt-HUD entfernen
 - **Ursache (Nutzer, 31.12.2026):** Das Grow-Tagebuch im Growzelt stört; kein Tagebuch-Link im Growzelt.
 - **Ziel-Dateien:** `lib/ui/game/grow_room_screen.dart`, `test/ui/game/grow_room_screen_test.dart`
-- **Code-SHA:** `54694e5af4553eb2bb0f90547d97f02cc3e4758c`.
+- **Code-SHA:** `54694e5af4553eb2bb0f90547d97f02cc3e4758c` · **DEV · Build Pipeline Run-ID:** `53085755025` (#667, SUCCESS; geprüfter Nachfolge-Commit `6cddae0e22ba27c617092a4e14030b33a259868e`).
 - `_buildJournalSection`, `_JournalChartPainter`, `_readGrowJournal` und zugehörige Imports aus `grow_room_screen.dart` entfernen; das Statuspanel zeigt nur noch Arbeitsschicht-Hinweis bzw. bleibt kompakt. Kern-Simulation (`lib/core/journal/grow_journal.dart`, Save, `SimulationEngine`) nicht ändern.
 - Tests: kein „Grow-Tagebuch“/Journal-Chart mehr; `grow-room-tent-stage` und `grow-room-status-panel` bleiben auf 960×540 und 1000×450 sichtbar.
 - Nachweis: `flutter test test/ui/game/grow_room_screen_test.dart`; `DEV · Build Pipeline` inkl. `Schicht 3 · Build Android APK` grün.
