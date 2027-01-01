@@ -8,11 +8,11 @@ LocalTimeView local(int year, int month, int day, int hour, [int minute = 0]) =>
     LocalTimeView(DateTime.utc(year, month, day, hour, minute), Duration.zero);
 
 JobDef job({required int start, required int end}) => JobDef(
-      id: 'test',
-      shiftStart: Duration(hours: start),
-      shiftEnd: Duration(hours: end),
-      payPerShift: 100,
-    );
+  id: 'test',
+  shiftStart: Duration(hours: start),
+  shiftEnd: Duration(hours: end),
+  payPerShift: 100,
+);
 
 void main() {
   group('JobSchedule shift boundaries', () {
@@ -121,7 +121,10 @@ void main() {
       );
 
       expect(blocked.allowed, isFalse);
-      expect(blocked.cooldownUntilUtc, changedAt.add(const Duration(hours: 48)));
+      expect(
+        blocked.cooldownUntilUtc,
+        changedAt.add(const Duration(hours: 48)),
+      );
       expect(allowed.allowed, isTrue);
       expect(allowed.blockReason, isNull);
     });
