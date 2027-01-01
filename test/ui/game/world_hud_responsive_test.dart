@@ -74,10 +74,14 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
-      MediaQuery(
-        data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
-        child: MaterialApp(
-          home: WorldStageScreen(
+      MaterialApp(
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: const TextScaler.linear(1.3),
+          ),
+          child: child!,
+        ),
+        home: WorldStageScreen(
             registry: AssetRegistry.empty,
             scene: SceneId.s03Wohnzimmer,
             coins: 125,
@@ -112,7 +116,6 @@ void main() {
             onOpenSettings: () {},
             showFirstGrowChecklist: false,
           ),
-        ),
       ),
     );
     await tester.pumpAndSettle();
