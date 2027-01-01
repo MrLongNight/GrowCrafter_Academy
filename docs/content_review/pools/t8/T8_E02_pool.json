@@ -1,0 +1,445 @@
+{
+  "id": "T8_E02_pool",
+  "questions": [
+    {
+      "id": "t8_e02_q01",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Was bedeutet „diözisch“ im Grundmodell des Dossiers?",
+      "text": "Weibliche und männliche Blüten entstehen normalerweise auf getrennten Pflanzen.",
+      "answers": [
+        "Jede Pflanze bildet immer beide Blütentypen.",
+        "Das Geschlecht wechselt täglich.",
+        "Alle Individuen sind genetisch identisch.",
+        0
+      ],
+      "correctIndex": "Diözisch bezeichnet die überwiegend getrennte Ausbildung weiblicher und männlicher Blüten auf unterschiedlichen Individuen.",
+      "explanation": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q02",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Welche Zuordnung beschreibt das im Dossier verwendete XX/XY-Modell?",
+      "text": "XX wird dem weiblichen, XY dem männlichen genetischen Geschlecht zugeordnet.",
+      "answers": [
+        "XX wird männlich, XY weiblich zugeordnet.",
+        "Beide Kombinationen bezeichnen dasselbe Geschlecht.",
+        "Das Modell enthält keine Geschlechtschromosomen.",
+        0
+      ],
+      "correctIndex": "Das Dossier fasst das untersuchte XX/XY-Grundmodell so zusammen; es ist ein Modell und keine individuelle Sichtdiagnose.",
+      "explanation": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q03",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Wie viele Chromosomen umfasst der im Dossier beschriebene diploide Satz?",
+      "text": "10",
+      "answers": [
+        "20",
+        "40",
+        "46",
+        1
+      ],
+      "correctIndex": "Das Dossier nennt für Cannabis sativa einen diploiden Chromosomensatz von 2n = 20.",
+      "explanation": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q04",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Welche Elternkombination steht im vereinfachten Modell für reguläres Saatgut?",
+      "text": "XX × XX",
+      "answers": [
+        "XX × XY",
+        "XY × XY ausschließlich",
+        "Eine Kombination ohne Geschlechtschromosomen",
+        1
+      ],
+      "correctIndex": "Das Dossier beschreibt reguläres Saatgut im Grundmodell als Kreuzung XX × XY.",
+      "explanation": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q05",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Welche Elternkombination beschreibt das Dossier für feminisiertes Saatgut?",
+      "text": "XX × XY",
+      "answers": [
+        "XY × XY",
+        "XX × XX",
+        "YY × YY",
+        2
+      ],
+      "correctIndex": "Das vereinfachte Modell für feminisiertes Saatgut beruht auf einer XX × XX-Elternkombination.",
+      "explanation": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q06",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Welche statistische Erwartung nennt das Dossier für reguläres Saatgut im vereinfachten Modell?",
+      "text": "Etwa 1:1 XX zu XY über eine ausreichend große Nachkommenschaft.",
+      "answers": [
+        "Immer genau drei XX auf drei XY.",
+        "Ausschließlich XX.",
+        "Ausschließlich XY.",
+        0
+      ],
+      "correctIndex": "Die 1:1-Aufteilung ist eine populationsbezogene Erwartung unter den Modellannahmen, keine feste Quote jeder kleinen Aussaat.",
+      "explanation": "medium",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q07",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Wie groß ist die Wahrscheinlichkeit für drei XX-Nachkommen bei drei unabhängigen Nachkommen mit p = 0,5?",
+      "text": "12,5 %",
+      "answers": [
+        "25 %",
+        "37,5 %",
+        "50 %",
+        0
+      ],
+      "correctIndex": "Die Wahrscheinlichkeit beträgt 0,5 hoch 3, also 12,5 Prozent.",
+      "explanation": "medium",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q08",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Wie groß ist im selben Modell die Wahrscheinlichkeit für genau zwei XX unter drei Nachkommen?",
+      "text": "12,5 %",
+      "answers": [
+        "25 %",
+        "37,5 %",
+        "50 %",
+        2
+      ],
+      "correctIndex": "Die Binomialwahrscheinlichkeit für genau zwei Erfolge beträgt 3 × 0,5³ = 37,5 Prozent.",
+      "explanation": "medium",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q09",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Was ist ein Stipel laut Dossier?",
+      "text": "Ein männlicher Pollensack.",
+      "answers": [
+        "Ein schmaler, spitzer Blattanhang an der Nodie.",
+        "Ein weiblicher Narbenfaden.",
+        "Ein Geschlechtschromosom.",
+        1
+      ],
+      "correctIndex": "Stipeln sind Nebenblätter an den Nodien und kommen unabhängig vom Geschlecht vor.",
+      "explanation": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q10",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Warum dürfen Stipeln nicht zur sicheren Geschlechtsklassifikation verwendet werden?",
+      "text": "Sie kommen an Pflanzen beider Geschlechter vor.",
+      "answers": [
+        "Sie erscheinen ausschließlich an männlichen Pflanzen.",
+        "Sie sind identisch mit Pollensäcken.",
+        "Sie entstehen nur nach der Bestäubung.",
+        0
+      ],
+      "correctIndex": "Das Dossier grenzt Stipeln ausdrücklich von geschlechtsspezifischen Blütenstrukturen ab.",
+      "explanation": "medium",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q11",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Welche Struktur beschreibt das Dossier als mögliches weibliches Vorblütenmerkmal?",
+      "text": "Eine rundliche Pollensack-Struktur ohne Stigmen.",
+      "answers": [
+        "Zwei feine Narbenfäden an einer Blütenstruktur.",
+        "Ein Stipel an der Nodie.",
+        "Eine Samenschale.",
+        1
+      ],
+      "correctIndex": "Weibliche Vorblüten können laut Dossier zwei feine Stigmen zeigen.",
+      "explanation": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q12",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Welche Struktur beschreibt das Dossier als mögliches männliches Vorblütenmerkmal?",
+      "text": "Eine rundliche Pollensack-Struktur.",
+      "answers": [
+        "Zwei deutlich hervortretende Stigmen.",
+        "Ein gewöhnliches Nebenblatt.",
+        "Eine Wurzelspitze.",
+        0
+      ],
+      "correctIndex": "Männliche Vorblüten werden als kleine rundliche Pollensack-Strukturen beschrieben.",
+      "explanation": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q13",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Wann ist eine sichere optische Zuordnung laut Dossier nicht möglich?",
+      "text": "Vor dem Auftreten erkennbarer Vorblütenmerkmale.",
+      "answers": [
+        "Nach jeder genetischen Untersuchung.",
+        "Bei jeder ausgewachsenen Pflanze unabhängig von Merkmalen.",
+        "Ausschließlich nach der Ernte.",
+        0
+      ],
+      "correctIndex": "Die Sichtbarkeit ist entwicklungsabhängig; vor der Vorblüte ist eine sichere optische Zuordnung nicht möglich.",
+      "explanation": "medium",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q14",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Welche Aussage zur Samenschalenfarbe ist fachlich korrekt eingeordnet?",
+      "text": "Sie erlaubt eine sichere Bestimmung des genetischen Geschlechts.",
+      "answers": [
+        "Sie ist kein zuverlässiger Beleg für das genetische Geschlecht.",
+        "Sie beweist eine XX × XX-Elternkombination.",
+        "Sie ersetzt eine genetische Analyse.",
+        1
+      ],
+      "correctIndex": "Das Dossier warnt ausdrücklich davor, aus dem äußeren Aussehen einer Samenschale das genetische Geschlecht abzuleiten.",
+      "explanation": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q15",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Was bedeutet die 1:1-Erwartung bei regulärem Saatgut für eine sehr kleine Stichprobe?",
+      "text": "Jede kleine Aussaat muss exakt halbiert sein.",
+      "answers": [
+        "Abweichungen von 1:1 sind bei kleinen Stichproben normal.",
+        "Alle Nachkommen haben denselben Chromosomensatz.",
+        "Die Erwartung ist eine Garantie für jedes Einzelergebnis.",
+        1
+      ],
+      "correctIndex": "Die 1:1-Aussage ist statistisch; bei kleinen Stichproben sind deutliche Abweichungen normal.",
+      "explanation": "medium",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q16",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Welche Aussage zur genetischen Einordnung feminisierten Saatguts ist angemessen?",
+      "text": "Das XX × XX-Modell ordnet die Nachkommen genetisch dem XX-Typ zu, ist aber keine Garantie gegen jede abweichende Ausprägung.",
+      "answers": [
+        "Es garantiert unter allen Bedingungen identische sichtbare Merkmale.",
+        "Es schließt jede biologische Variation aus.",
+        "Es bedeutet, dass keine Geschlechtschromosomen vorhanden sind.",
+        0
+      ],
+      "correctIndex": "Das Dossier beschreibt das XX × XX-Modell und grenzt es ausdrücklich von einer pauschalen Garantie gegen jede abweichende Geschlechtsausprägung ab.",
+      "explanation": "hard",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q17",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Was untersuchten Divashuk et al. (2014) laut Dossier insbesondere?",
+      "text": "Die cytogenetische Organisation und das XX/XY-System.",
+      "answers": [
+        "Die Wirkung verschiedener Topfgrößen.",
+        "Die Marktpreise von Saatgut.",
+        "Die rechtlichen Besitzgrenzen.",
+        0
+      ],
+      "correctIndex": "Die Arbeit wird als cytogenetische Grundlage für die Beschreibung des Geschlechtschromosomensystems angeführt.",
+      "explanation": "medium",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q18",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Welche ergänzende Perspektive nennt das Dossier bei Prentout et al. (2020)?",
+      "text": "Eine RNA-seq-basierte Analyse geschlechtsgekoppelter Gene.",
+      "answers": [
+        "Eine Umfrage zu Konsumgewohnheiten.",
+        "Eine Messung von Raumtemperaturen.",
+        "Eine juristische Auslegung des KCanG.",
+        0
+      ],
+      "correctIndex": "Prentout et al. werden mit einer RNA-seq-basierten Segregationsanalyse geschlechtsgekoppelter Gene eingeordnet.",
+      "explanation": "medium",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q19",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Welche Einschränkung gilt für berichtete Veränderungen von Inhaltsstoffprofilen nach Bestäubung?",
+      "text": "Einzelne Studienwerte lassen sich nicht ohne Versuchsbedingungen auf alle Genotypen übertragen.",
+      "answers": [
+        "Sie gelten ausnahmslos für jede Pflanze.",
+        "Sie beweisen eine identische Reaktion aller Sorten.",
+        "Sie sind unabhängig vom Studiendesign universelle Grenzwerte.",
+        0
+      ],
+      "correctIndex": "Das Dossier warnt vor der Übertragung einzelner Prozentwerte ohne Berücksichtigung der konkreten Versuchsbedingungen.",
+      "explanation": "hard",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e02_q20",
+      "partId": "t8_e02_sex_expression_regular_feminized",
+      "sectionRef": "Welche Rolle haben die beschriebenen Kreuzungsmodelle im Lernmaterial?",
+      "text": "Sie sind vereinfachte Erklärungsmodelle und keine Garantie für jedes einzelne Individuum.",
+      "answers": [
+        "Sie ersetzen jede genetische Untersuchung.",
+        "Sie erlauben eine sichere optische Bestimmung unmittelbar nach Keimung.",
+        "Sie beschreiben ausnahmslos jede mögliche Geschlechtsausprägung.",
+        0
+      ],
+      "correctIndex": "Das Dossier kennzeichnet die Modelle als Vereinfachung und weist auf biologische Variation und Grenzen optischer Diagnostik hin.",
+      "explanation": "hard",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full",
+        "https://journals.ashs.org/hortsci/view/journals/hortsci/53/6/article-p802.xml",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2019.00350/full"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
