@@ -18,7 +18,8 @@
 - Deterministische Unit-Tests für 0/3/4 Pflanzen, 49,9/50,0/50,1 g Wohnsitz, 25,0/25,1 g unterwegs und Zugriffsschutz.
 - Nachweis: `flutter test test/core/legal/cang_rules_boundary_test.dart` grün.
 
-## `GAME-13` · `P1` · `OPEN` — Zeit-Boost-Neutralität & Balance-Regressionstest (Goldene Regel G8)
+## `GAME-13` · `P1` · `IN_PROGRESS` — Zeit-Boost-Neutralität & Balance-Regressionstest (Goldene Regel G8)
+- **Code-SHA:** `41b807e0d022c42b1f8fa38e047266f5d1fbd6dc`
 - **Ziel-Dateien:** `test/core/sim/balance/boost_neutrality_test.dart` (neu; lesend `lib/core/sim/simulation_engine.dart`, `lib/core/time/time_controller.dart`)
 - Bei gleichem Seed und gleichen Aktionen liefern 1× vs. 2×/4× Zeit-Boost identisches Trockengewicht und identische Qualität (Boost wirkt nur auf Zeit).
 - Nachweis: `flutter test test/core/sim/balance/boost_neutrality_test.dart` grün.
