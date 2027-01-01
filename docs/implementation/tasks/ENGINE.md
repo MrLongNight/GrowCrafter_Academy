@@ -3,7 +3,7 @@
 > **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**` (ohne `test/game/**`, `test/ui/game/**`). **Regeln/Kurzprompt:** [`TASKS.md`](../TASKS.md). Ein Task/Lauf; `REWORK` > `IN_PROGRESS`-Check > höchster `OPEN` (P0→P2). `pre-commit.ci` ignorieren; maßgeblich ist nur `DEV · Build Pipeline`.
 
 ## `GAME-13` · `P1` · `IN_PROGRESS` — Trocknungs- und Curing-Grenzfälle absichern
-- **Code-SHA:** `9eac9961817778d0c67cc0005475affb54d2c1e9`
+- **Code-SHA:** `9da34322c4312d8551feb29f18c4afbdfea1ca96`
 - **Ziel-Datei (neu angelegt):** `test/core/sim/harvest/drying_cure_boundary_test.dart`
 - **Nur lesend:** `lib/core/sim/harvest/drying_cure.dart`, `lib/core/config/harvest_config.dart`, `test/core/sim/harvest/drying_cure_test.dart`
 - Regressionstests für `DryingBatch.advance`: 24-h-Schritt ≙ 1.440 Minuten-Schritte bei 60 % und 75 % RH (`elapsedSeconds`, `effectiveSeconds`, `moldExposureSeconds`, `qualityFactor` mit Toleranz, `currentWeightGrams`); `moldRisk` ist einen Schritt unter `harvestDryingMoldDelaySeconds` falsch und bei Erreichen wahr; `advance` nach Abschluss ist idempotent.
