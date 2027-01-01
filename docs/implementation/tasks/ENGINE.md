@@ -10,10 +10,10 @@
 - Nachweis: `python3 -m unittest discover -s tool/ci -p 'test_*.py' -v` + grüner Quality-Job auf `main`.
 - **BLOCKED:** Quality-Job #678 scheitert an `timeout_missing` in 13 weiteren Workflow-Dateien außerhalb des DEV-23-Ziel-Scope; deren globale Timeout-Policy muss als eigener, abgestimmter Scope behoben werden.
 
-## `DEV-24` · `P1` · `IN_PROGRESS` — KCanG-Grenzwerte & Besitzregeln Randfalltests
-- **Status:** `IN_PROGRESS`
+## `DEV-24` · `P1` · `BLOCKED` — KCanG-Grenzwerte & Besitzregeln Randfalltests
+- **Status:** `BLOCKED`
 - **Code-SHA:** `9df749139dee860efc192df40c4425442636c4d3`
-- **BLOCKED:** Zugriffsschutz-Randfall ist derzeit nicht testbar: Im legalen Core existiert kein Modell/API für abschließbare Aufbewahrung oder Zugriff durch Dritte; dafür ist ein separater fachlicher Implementierungsscope erforderlich.
+- **BLOCKED:** Zugriffsschutz-Randfall ist derzeit nicht testbar: Im legalen Core existiert kein Modell/API für abschließbare Aufbewahrung oder Zugriff durch Dritte; zusätzlich blockiert die DEV-Pipeline den grünen Nachweis durch fehlende `timeout-minutes` in 13 bestehenden Workflow-Jobs außerhalb dieses Test-Tasks.
 - **Ziel-Dateien:** `test/core/legal/cang_rules_boundary_test.dart` (neu; lesend `lib/core/legal/cang_rules.dart`, `lib/core/legal/possession_policy.dart`)
 - Deterministische Unit-Tests für 0/3/4 Pflanzen, 49,9/50,0/50,1 g Wohnsitz, 25,0/25,1 g unterwegs und Zugriffsschutz.
 - Nachweis: `flutter test test/core/legal/cang_rules_boundary_test.dart` grün.
