@@ -34,6 +34,66 @@
 - **Ziel-Dateien:** `test/core/time/local_time_dst_test.dart` (neu; lesend `lib/core/time/local_time_view.dart`, `lib/core/time/sim_clock.dart`)
 - Testet Sommer-/Winterzeit-Übergänge (Europe/Berlin) ohne negative Dauern oder verschobene Tagesgrenzen.
 
+## `DEV-33` · `P1` · `OPEN` — `SaveMigration` Versions-Sprung- & Fallback-Tests
+- **Ziel-Dateien:** `test/data/save/save_migration_edge_cases_test.dart` (neu; lesend `lib/data/save/`)
+- Prüft Migration älterer Save-Schemata, unbekannte Felder und sichere Wiederherstellung ohne Datenverlust.
+
+## `DEV-34` · `P1` · `OPEN` — `BackupService` Export/Import Roundtrip- & Korruptions-Tests
+- **Ziel-Dateien:** `test/data/save/backup_roundtrip_edge_cases_test.dart` (neu; lesend `lib/data/save/`)
+- Testet vollständigen JSON-Export/Import, abgeschnittene Dateien, falsche Checksummen und leere Backups.
+
+## `DEV-35` · `P1` · `OPEN` — `TimeAcceleration` & `TimeBoost` Grenzfall-Tests
+- **Ziel-Dateien:** `test/core/time/time_boost_edge_cases_test.dart` (neu; lesend `lib/core/time/`)
+- Prüft Ablaufzeitpunkt, doppelte Aktivierung, Persistenz über Reload und Neutralität für Wachstum/Ertrag.
+
+## `DEV-36` · `P2` · `OPEN` — `Wallet` & `Ledger` Überlauf-/Negativwert-Tests
+- **Ziel-Dateien:** `test/core/economy/wallet_invariants_test.dart` (neu; lesend `lib/core/economy/`)
+- Verifiziert, dass Coins nie negativ werden, atomare Buchungen sauber fehlschlagen und Rundungsfehler ausbleiben.
+
+## `DEV-37` · `P2` · `OPEN` — `Inventory` Stapel-, Limit- & Lösch-Invarianten-Tests
+- **Ziel-Dateien:** `test/core/economy/inventory_invariants_test.dart` (neu; lesend `lib/core/economy/inventory.dart`)
+- Prüft Hinzufügen/Entfernen von Mengen `0`/negativ, unbekannte Item-IDs und deterministische Sortierung.
+
+## `DEV-38` · `P2` · `OPEN` — `EquipmentSetup` Abhängigkeits- & Slot-Konflikt-Tests
+- **Ziel-Dateien:** `test/core/sim/equipment_setup_edge_cases_test.dart` (neu; lesend `lib/core/sim/equipment_setup.dart`)
+- Testet abhängige Slots (z. B. Abluft + AKF), Mehrfach-Bundles und Deinstallation ohne verwaiste Zustände.
+
+## `DEV-39` · `P2` · `OPEN` — `AudioCueDispatcher` Rate-Limit- & Mute-Tests
+- **Ziel-Dateien:** `test/core/audio/audio_cue_dispatcher_edge_cases_test.dart` (neu; lesend `lib/core/audio/`)
+- Prüft Stummschaltung, Spam-Schutz bei schnellen Fußschritt-Events und sichere Behandlung fehlender Cues.
+
+## `DEV-40` · `P2` · `OPEN` — `SeededRng` Determinismus- & Verteilungstests
+- **Ziel-Dateien:** `test/core/random/seeded_rng_determinism_test.dart` (neu; lesend `lib/core/random/seeded_rng.dart`)
+- Bestätigt identische Sequenzen bei gleichem Seed, Bounds-Einhaltung und saubere Serialize/Restore-Fortsetzung.
+
+## `GAME-21` · `P1` · `OPEN` — `WateringAction` Über-/Untergieß-Grenzfall-Tests
+- **Ziel-Dateien:** `test/core/sim/actions/watering_edge_cases_test.dart` (neu; lesend `lib/core/sim/actions/player_actions.dart`)
+- Testet Gießen bei `0 %`, `50 %`, `100 %` Feuchte, fehlende Gießkanne und deterministische Stress-Auswirkung.
+
+## `GAME-22` · `P1` · `OPEN` — `NutrientAction` Dosierungs- & Lockout-Tests
+- **Ziel-Dateien:** `test/core/sim/actions/nutrient_edge_cases_test.dart` (neu; lesend `lib/core/sim/actions/player_actions.dart`)
+- Prüft Überdüngung, pH-Lockout, fehlendes Dünger-Item im Inventar und Abbau über Zeitschritte.
+
+## `GAME-23` · `P1` · `OPEN` — `LightingSchedule` Photoperiode & Blüte-Trigger-Tests
+- **Ziel-Dateien:** `test/core/sim/climate/lighting_schedule_edge_cases_test.dart` (neu; lesend `lib/core/sim/climate/`)
+- Testet 18/6 → 12/12 Umschaltung, Mitternachts-Überlauf und Wirkung auf Auto- vs. Photo-Strains.
+
+## `GAME-24` · `P1` · `OPEN` — `TentClimate` Temperatur-/LF-/VPD-Rechner-Tests
+- **Ziel-Dateien:** `test/core/sim/climate/tent_climate_vpd_test.dart` (neu; lesend `lib/core/sim/climate/tent_climate.dart`)
+- Verifiziert VPD-/Luftaustausch-Berechnung an Extremwerten (`10 °C`–`40 °C`, `20 %`–`95 %` LF) ohne `NaN`.
+
+## `GAME-25` · `P2` · `OPEN` — `PlantDeathReport` Ursachen-Klassifikations-Tests
+- **Ziel-Dateien:** `test/core/sim/plant/death_report_edge_cases_test.dart` (neu; lesend `lib/core/sim/plant/`)
+- Prüft eindeutige Primärursache bei Mehrfach-Stress (Trockenheit, Wurzelfäule, Hitze, Schimmel).
+
+## `GAME-26` · `P2` · `OPEN` — `FirstGrowChecklistReducer` Idempotenz- & Reihenfolge-Tests
+- **Ziel-Dateien:** `test/core/events/first_grow_checklist_edge_cases_test.dart` (neu; lesend `lib/core/events/first_grow_checklist_reducer.dart`)
+- Testet übersprungene Schritte, doppelte Events und Reset-Verhalten beim Neustart.
+
+## `GAME-27` · `P2` · `OPEN` — `HarvestYield` Qualitäts- & KCanG-50g-Split-Tests
+- **Ziel-Dateien:** `test/core/sim/harvest/harvest_yield_kcang_test.dart` (neu; lesend `lib/core/sim/harvest/`, `lib/core/legal/cang_rules.dart`)
+- Prüft exakte Ertragsberechnung und automatische Überschuss-Markierung ab `> 50 g` Trockengewicht.
+
 ## Reserve `WORLD`
 
 ## `WORLD-25` · `P1` · `OPEN` — `DisposalScreen` Legal-Flow & Abbruch-Tests
@@ -75,6 +135,54 @@
 ## `CHAR-18` · `P2` · `OPEN` — `CharacterWardrobeModels` Serialisierung & Default-Profil-Tests
 - **Ziel-Dateien:** `test/game/character/wardrobe_models_test.dart` (neu; lesend `lib/game/character/character_wardrobe_models.dart`)
 - Prüft JSON-Rundlauf, unbekannte Outfit-IDs und unveränderte Standardwerte bei korrupten Eingaben.
+
+## `WORLD-33` · `P0` · `OPEN` — `S03_wohnzimmer_layout.json` datengetriebenes Layout-Schema (`M2`)
+- **Ziel-Dateien:** `game_assets/scenes/S03_wohnzimmer/S03_wohnzimmer_layout.json` (neu), `test/game/s03_layout_config_test.dart` (neu)
+- Überführt Sofa, Pflanze, Poster und Türen aus `world_scene_stages.dart` in ein valides `SceneLayoutConfig`-JSON.
+
+## `WORLD-34` · `P0` · `OPEN` — `S04_schlafzimmer_layout.json` datengetriebenes Layout-Schema (`M2`)
+- **Ziel-Dateien:** `game_assets/scenes/S04_schlafzimmer_growzelt/S04_schlafzimmer_layout.json` (neu), `test/game/s04_layout_config_test.dart` (neu)
+- Überführt Bett, Growzelt-Außenansicht und Innen-Slots in ein valides `SceneLayoutConfig`-JSON.
+
+## `WORLD-35` · `P1` · `OPEN` — `S05` & `S06` Straßen-Assets Feinschliff & Bodenerdung-Tests (`M2`)
+- **Ziel-Dateien:** `test/game/street_scenes_grounding_test.dart` (neu; lesend `lib/game/world_scene_stages.dart`)
+- Verifiziert, dass Fahrzeuge, Fußgänger und Vordergrund-Props in `S05`/`S06` innerhalb des sichtbaren 16:9-Bodens liegen.
+
+## `WORLD-36` · `P1` · `OPEN` — `SceneInspectorDrawer` Links/Rechts-Docking & Touch-Ziel-Tests
+- **Ziel-Dateien:** `test/ui/game/scene_inspector_docking_test.dart` (neu; lesend `lib/ui/game/scene_inspector_drawer.dart`)
+- Prüft Docking-Wechsel, einklappbares `Szene ▾`-Menü und Mindest-Touchgröße der D-Pad-/Größen-Buttons.
+
+## `WORLD-37` · `P1` · `OPEN` — `WalkerCharacter` `editorModeActive`-Isolation & CTA-Pill-Tests
+- **Ziel-Dateien:** `test/game/walker_editor_mode_test.dart` (neu; lesend `lib/game/walker_character.dart`)
+- Bestätigt, dass im Editor-Modus Floor-Taps/Hotspots aus sind und im Spielmodus sichtbare CTA-Pills rendern.
+
+## `WORLD-38` · `P1` · `OPEN` — `LegalNoticeScreen` Landscape-Fit-Tests (`640×360` & `800×360`)
+- **Ziel-Dateien:** `test/ui/onboarding/legal_notice_landscape_test.dart` (neu; lesend `lib/ui/onboarding/legal_notice_screen.dart`)
+- Prüft, dass der Weiter-Button und die Checkbox auf Querformat-Handys ohne Scrollen vollständig sichtbar sind.
+
+## `WORLD-39` · `P1` · `OPEN` — `TentInteriorStage` Demo-3D-Pflanze & Rand-Zonen-Layout-Tests
+- **Ziel-Dateien:** `test/game/tent_interior_demo_plant_test.dart` (neu; lesend `lib/game/tent_interior_stage.dart`)
+- Prüft `demoPlantPreview: true` bei `0/3` Pflanzen, 3D-Charakter im Schlafzimmer und freie Bildmitte im offenen Zelt.
+
+## `WORLD-40` · `P2` · `OPEN` — `SceneTransitionScreen` Clipping- & Bounds-Tests
+- **Ziel-Dateien:** `test/ui/game/scene_transition_clip_test.dart` (neu; lesend `lib/ui/game/scene_transition_screen.dart`)
+- Verifiziert, dass `ClipRect` aktiv ist und der Walker auf allen Viewports bodennah bleibt.
+
+## `CHAR-19` · `P1` · `OPEN` — `CharacterSelectionScreen` 3D-Preview & Landscape-No-Scroll-Tests (`M3`)
+- **Ziel-Dateien:** `test/ui/onboarding/character_selection_landscape_test.dart` (neu; lesend `lib/ui/onboarding/character_selection_screen.dart`)
+- Prüft sichtbaren `WEITER`-Button und unbeschnittene Charakter-Ansicht auf `800×360` und `960×540`.
+
+## `CHAR-20` · `P2` · `OPEN` — `FlutterSceneCharacterView` Fehler-Fallback- & Loading-Tests (`M3`)
+- **Ziel-Dateien:** `test/game/character/flutter_scene_character_loading_test.dart` (neu; lesend `lib/game/character/flutter_scene_character_view.dart`)
+- Verifiziert, dass `c01_trellis2_v1.glb` referenziert wird und während des Ladens kein alter Platzhalter blitzt.
+
+## `CHAR-21` · `P2` · `OPEN` — Rig-Pipeline-Doku & Qualitäts-Checkliste für weitere NPCs (`M3`)
+- **Ziel-Dateien:** `docs/assets/CHARACTER_PIPELINE_CHECKLIST.md` (neu)
+- Kompakte 1-Seiten-Abnahmeliste für A-Pose-Input, Polygon-Budget (`14–16k` Tris), Texturgröße, Lizenz & Animations-Clips.
+
+## `CHAR-22` · `P2` · `OPEN` — Batch-Report-Formatter für `character_factory` (`M3`)
+- **Ziel-Dateien:** `tools/character_factory/format_batch_report.py`, `tools/character_factory/test_format_batch_report.py` (neu)
+- Formatiert Multi-Charakter-Pipeline-Läufe als kompakte Markdown-Tabelle inkl. Unit-Tests (ohne GPU).
 
 ## Reserve `CONTENT`
 
@@ -137,6 +245,46 @@
 ## `CONTENT-55` · `P2` · `OPEN` — EN-Spiegel `T1_E06` (`needsReview`)
 - **Ziel-Dateien:** `docs/content_review/en/t1/T1_E06.md` (neu; Basis: `docs/content_review/t1/T1_E06.md`)
 - Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
+
+## `CONTENT-56` · `P1` · `OPEN` — EN-Spiegel `T8_E01` (`needsReview`)
+- **Ziel-Dateien:** `docs/content_review/en/t8/T8_E01.md` (neu; Basis: `docs/content_review/t8/T8_E01.md`)
+- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
+
+## `CONTENT-57` · `P1` · `OPEN` — EN-Spiegel `T8_E02` (`needsReview`)
+- **Ziel-Dateien:** `docs/content_review/en/t8/T8_E02.md` (neu; Basis: `docs/content_review/t8/T8_E02.md`)
+- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
+
+## `CONTENT-58` · `P1` · `OPEN` — EN-Spiegel `T8_E03` (`needsReview`)
+- **Ziel-Dateien:** `docs/content_review/en/t8/T8_E03.md` (neu; Basis: `docs/content_review/t8/T8_E03.md`)
+- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
+
+## `CONTENT-59` · `P2` · `OPEN` — EN-Spiegel `T8_E04` (`needsReview`)
+- **Ziel-Dateien:** `docs/content_review/en/t8/T8_E04.md` (neu; Basis: `docs/content_review/t8/T8_E04.md`)
+- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
+
+## `CONTENT-60` · `P1` · `OPEN` — EN-Spiegel `T9_E01` (`needsReview`)
+- **Ziel-Dateien:** `docs/content_review/en/t9/T9_E01.md` (neu; Basis: `docs/content_review/t9/T9_E01.md`)
+- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
+
+## `CONTENT-61` · `P1` · `OPEN` — EN-Spiegel `T9_E02` (`needsReview`)
+- **Ziel-Dateien:** `docs/content_review/en/t9/T9_E02.md` (neu; Basis: `docs/content_review/t9/T9_E02.md`)
+- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
+
+## `CONTENT-62` · `P2` · `OPEN` — EN-Spiegel `T9_E03` (`needsReview`)
+- **Ziel-Dateien:** `docs/content_review/en/t9/T9_E03.md` (neu; Basis: `docs/content_review/t9/T9_E03.md`)
+- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
+
+## `CONTENT-63` · `P2` · `OPEN` — EN-Spiegel `T9_E04` (`needsReview`)
+- **Ziel-Dateien:** `docs/content_review/en/t9/T9_E04.md` (neu; Basis: `docs/content_review/t9/T9_E04.md`)
+- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
+
+## `CONTENT-64` · `P2` · `OPEN` — EN-Spiegel `T9_E05` (`needsReview`)
+- **Ziel-Dateien:** `docs/content_review/en/t9/T9_E05.md` (neu; Basis: `docs/content_review/t9/T9_E05.md`)
+- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
+
+## `CONTENT-65` · `P2` · `OPEN` — Glossar- & Quellen-Host-Konsistenzprüfung (`T1/T8/T9`)
+- **Ziel-Dateien:** `docs/content_review/QUALITY_AUDIT_T1_T8_T9.md` (neu)
+- Kompakter Bericht über doppelte Begriffe, fehlende EN-Spiegel und Quellen-Abdeckung (`needsReview`).
 
 ## Welle 5+ Ausblick (noch nicht als Tasks aufgeschlüsselt)
 - EN-Spiegel für `T8_E01..04` und `T9_E01..05` (`docs/content_review/en/t8|t9/`).
