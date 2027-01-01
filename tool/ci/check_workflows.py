@@ -150,6 +150,8 @@ def inspect_workflows(root: Path) -> dict[str, Any]:
                         "detail": f"job {job_name!r} must be a mapping",
                     })
                     continue
+                if "uses" in job:
+                    continue
                 timeout = job.get("timeout-minutes")
                 if not isinstance(timeout, int) or isinstance(timeout, bool) or timeout <= 0:
                     violations.append({

@@ -23,6 +23,7 @@ concurrency:
 jobs:
   build-original-candidates:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout main
         uses: actions/checkout@v4

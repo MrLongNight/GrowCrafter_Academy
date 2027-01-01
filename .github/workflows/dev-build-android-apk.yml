@@ -11,6 +11,7 @@ jobs:
   build-apk:
     name: Build Android APK
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout the pipeline commit
         uses: actions/checkout@v7

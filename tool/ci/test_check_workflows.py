@@ -78,6 +78,18 @@ class CheckWorkflowsTest(unittest.TestCase):
         self.assertIn("permissions_missing", rules)
         self.assertIn("timeout_missing", rules)
 
+    def test_reusable_workflow_call_job_does_not_need_timeout(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            _workflow(
+                root,
+                "caller.yml",
+                "name: CI\npermissions:\n  contents: read\njobs:\n  call:\n"
+                "    uses: ./.github/workflows/called.yml\n",
+            )
+            report = inspect_workflows(root)
+        self.assertEqual(report["status"], "passed")
+
     def test_literal_secret_is_rejected_but_github_secret_expression_is_allowed(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

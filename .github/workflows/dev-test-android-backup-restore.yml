@@ -14,6 +14,7 @@ jobs:
   backup-restore:
     name: Auto Backup / Restore (API ${{ matrix.api-level }})
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
