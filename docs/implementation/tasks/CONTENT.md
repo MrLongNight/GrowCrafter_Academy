@@ -22,7 +22,7 @@
 - **Ziel-Dateien:** `docs/content_review/t1/T1_E03.md`
 - Dossierbasierter Entwurf nach `part_template.md` (`reviewStatus: needsReview`) inkl. Lernziele & Fragenpool-Entwurf; kein `approved`.
 
-## `CONTENT-23` · `P1` · `IN_PROGRESS` — T8_E02 Basis-Textdatei (DE, `needsReview`)
+## `CONTENT-23` · `P1` · `READY_FOR_QM` — T8_E02 Basis-Textdatei (DE, `needsReview`)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/08_Recherche_Track8_Genetiker_Samen_und_Stecklinge.md`, `docs/content_review/part_template.md`
 - **Ziel-Dateien:** `docs/content_review/t8/T8_E02.md`
 - **Status:** `READY_FOR_QM` — Code-/Inhalts-Commit `a3b5106892957b804699a402ee224925efb68c5a`; DEV · Build Pipeline Run-ID `53046711986` (Run #642, SUCCESS auf nachfolgendem main-Stand `a9f815b2859fa070697f4a364e3e7616561329c1`, der den Inhalts-Commit enthält).
