@@ -11,7 +11,8 @@
 - **BLOCKED:** Quality-Job #678 scheitert an `timeout_missing` in 13 weiteren Workflow-Dateien außerhalb des DEV-23-Ziel-Scope; deren globale Timeout-Policy muss als eigener, abgestimmter Scope behoben werden.
 
 ## `DEV-24` · `P1` · `IN_PROGRESS` — KCanG-Grenzwerte & Besitzregeln Randfalltests
-- **Code-SHA:** `e9e7edb6be10f78307f10869e2cb5452e4709006`
+- **Status:** `IN_PROGRESS`
+- **Code-SHA:** `9df749139dee860efc192df40c4425442636c4d3`
 - **BLOCKED:** Zugriffsschutz-Randfall ist derzeit nicht testbar: Im legalen Core existiert kein Modell/API für abschließbare Aufbewahrung oder Zugriff durch Dritte; dafür ist ein separater fachlicher Implementierungsscope erforderlich.
 - **Ziel-Dateien:** `test/core/legal/cang_rules_boundary_test.dart` (neu; lesend `lib/core/legal/cang_rules.dart`, `lib/core/legal/possession_policy.dart`)
 - Deterministische Unit-Tests für 0/3/4 Pflanzen, 49,9/50,0/50,1 g Wohnsitz, 25,0/25,1 g unterwegs und Zugriffsschutz.
