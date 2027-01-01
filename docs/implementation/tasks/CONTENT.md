@@ -4,7 +4,10 @@
 > **Regeln:** [`TASKS.md`](../TASKS.md). Docs-only-Tasks brauchen keinen CI-Lauf (`D-076`). KI-Entwürfe bleiben `needsReview`; `approved` setzt nur der Nutzer.
 > **Pool-Schema (`tool/content/audit_exam_pools.py`):** `{"id": "<UNIT_ID>_pool", "questions": [20 Objekte mit id, partId, sectionRef, text, answers(4 eindeutig), correctIndex(0..3), explanation, difficulty(easy|medium|hard), sources(>=3 unabhängige HTTPS-Hosts), reviewStatus:"needsReview"]}`. Nachweis: `python3 tool/content/audit_exam_pools.py --root docs/content_review/pools` Exit 0.
 
-## `CONTENT-36` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T1_E05`
+## `CONTENT-36` · `P1` · `READY_FOR_QM` — 20-Fragen-Unit-Pool `T1_E05`
+- **Ziel-Datei:** `docs/content_review/pools/t1/T1_E05_pool.json` (neu; Basis: `docs/content_review/t1/T1_E05.md`).
+- 20 Fragen gemäß Pool-Schema; alle `reviewStatus: needsReview`, je Frage drei unabhängige HTTPS-Quellenhosts.
+- **Commit-SHA:** `91e77b92659956f27fdc46fb6deafd49ce90b6e5` · **CI:** entfällt (`D-076`, docs-only).
 - **Ziel-Dateien:** `docs/content_review/pools/t1/T1_E05_pool.json` (neu; Basis: `docs/content_review/t1/T1_E05.md`)
 - 20 Fragen gemäß Pool-Schema (`reviewStatus: needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts je Frage).
 - Nachweis: `python3 tool/content/audit_exam_pools.py --root docs/content_review/pools` Exit 0 (docs-only).
