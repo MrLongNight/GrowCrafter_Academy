@@ -1,0 +1,445 @@
+{
+  "id": "T9_E01_pool",
+  "questions": [
+    {
+      "id": "t9_e01_q01",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "basiswissen-trockengewicht",
+      "text": "Welche Bezugsgröße hebt das Dossier für die Besitzgrenze nach der Ernte hervor?",
+      "answers": [
+        "Das Gewicht des getrockneten Materials.",
+        "Das nasse Frischgewicht am Erntetag.",
+        "Das Gewicht einschließlich Verpackung.",
+        "Das geschätzte Gewicht der lebenden Pflanze."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier stellt klar, dass die Besitzgrenze auf das Gewicht nach dem Trocknen bezogen wird.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q02",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "basiswissen-gesamtbestand",
+      "text": "Welche Mengen müssen laut Dossier in der Bestandsübersicht zusammen betrachtet werden?",
+      "answers": [
+        "Nur die zuletzt geerntete Charge.",
+        "Getrocknete Ernte und bereits vorhandene Vorräte.",
+        "Nur Vorräte, die älter als eine Woche sind.",
+        "Frischgewicht und Topfgewicht."
+      ],
+      "correctIndex": 1,
+      "explanation": "Die Bestandsübersicht darf die neue Ernte nicht isoliert betrachten; vorhandene Vorräte gehören dazu.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q03",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "basiswissen-wohnort",
+      "text": "Welche Grenze nennt das Dossier für den Besitz am Wohnsitz beziehungsweise gewöhnlichen Aufenthalt?",
+      "answers": [
+        "25 g.",
+        "30 g.",
+        "50 g.",
+        "75 g."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier nennt höchstens 50 g am Wohnsitz beziehungsweise gewöhnlichen Aufenthalt.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q04",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "basiswissen-oeffentlichkeit",
+      "text": "Welche Grenze nennt das Dossier für den Besitz außerhalb des Wohnsitzes?",
+      "answers": [
+        "10 g.",
+        "25 g.",
+        "50 g.",
+        "100 g."
+      ],
+      "correctIndex": 1,
+      "explanation": "Für den Besitz außerhalb des Wohnsitzes nennt das Dossier höchstens 25 g.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q05",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "zusammenhang-anrechnung",
+      "text": "Wie ordnet das Dossier die außerhalb des Wohnsitzes mitgeführte Menge zur Gesamtgrenze ein?",
+      "answers": [
+        "Sie wird auf die Gesamtgrenze angerechnet.",
+        "Sie zählt grundsätzlich zusätzlich zu 50 g.",
+        "Sie wird nur bei frischem Material angerechnet.",
+        "Sie ersetzt die Wohnsitzgrenze."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt die außerhalb des Wohnsitzes besessene Menge als auf die Gesamtgrenze angerechnet.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q06",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "fehler-frischgewicht",
+      "text": "Eine Person bewertet ausschließlich das feuchte Erntegewicht. Welcher Fehler liegt nach dem Dossier vor?",
+      "answers": [
+        "Die vorhandenen Vorräte wurden doppelt gezählt.",
+        "Die Besitzgrenze wurde auf die falsche Gewichtsbezugsgröße angewandt.",
+        "Die Pflanzenzahl wurde mit dem Trockengewicht verrechnet.",
+        "Es wurde die Raumtemperatur nicht berücksichtigt."
+      ],
+      "correctIndex": 1,
+      "explanation": "Maßgeblich für die beschriebene Besitzgrenze ist das Trockengewicht, nicht das nasse Frischgewicht.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q07",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "spielbezug-bestandskonto",
+      "text": "Wie sollte die Simulation den Bestand nach der Ernte berechnen?",
+      "answers": [
+        "Nur die neue Charge anzeigen.",
+        "Die getrocknete neue Ernte zum bereits vorhandenen Bestand addieren.",
+        "Frischgewicht und Trockengewicht addieren.",
+        "Vorräte nach jedem Erntetag zurücksetzen."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier empfiehlt eine gemeinsame Bestandsübersicht aus getrockneter Ernte und vorhandenen Vorräten.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q08",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "zugriffsschutz-pflicht",
+      "text": "Welche Pflicht bleibt laut Dossier unabhängig von der eingehaltenen Besitzmenge bestehen?",
+      "answers": [
+        "Zugriffsschutz für Ernte und Vorräte.",
+        "Eine öffentliche Kennzeichnung des Lagerorts.",
+        "Eine tägliche Veröffentlichung des Bestands.",
+        "Eine automatische Abgabe an Dritte."
+      ],
+      "correctIndex": 0,
+      "explanation": "Auch unterhalb der Besitzgrenze bleibt der Schutz vor dem Zugriff Dritter eine eigenständige Pflicht.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q09",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "zugriffsschutz-ziel",
+      "text": "Vor welchem Zugriff sollen Ernte und Vorräte nach dem Dossier geschützt werden?",
+      "answers": [
+        "Nur vor zufälligem Regen.",
+        "Vor dem Zugriff Dritter, insbesondere Minderjähriger.",
+        "Ausschließlich vor Zugriff durch Behörden.",
+        "Nur vor Zugriff während der Trocknung."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier beschreibt geeignete Vorkehrungen gegen den Zugriff Dritter, besonders Minderjähriger.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q10",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "weitergabe-verbot",
+      "text": "Welche Rolle hat die Weitergabe an andere Personen beim Umgang mit Überschüssen?",
+      "answers": [
+        "Sie ist eine reguläre Entsorgungsoption.",
+        "Sie ist bei getrocknetem Material immer erlaubt.",
+        "Sie ist keine zulässige Lösung für einen Überschuss.",
+        "Sie ist nur bei vorhandenen Vorräten erforderlich."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier beschreibt ein striktes Weitergabeverbot; Überschüsse dürfen nicht durch Weitergabe gelöst werden.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q11",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "ueberschuss-behandlung",
+      "text": "Wie sollen Überschüsse laut Dossier behandelt werden?",
+      "answers": [
+        "Bis zur nächsten Ernte aufbewahren.",
+        "Unverzüglich unbrauchbar machen und zugriffssicher vernichten.",
+        "An andere Personen verteilen.",
+        "Mit Frischgewicht neu berechnen und ignorieren."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier beschreibt das unverzügliche Unbrauchbarmachen und die zugriffssichere Vernichtung von Überschüssen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q12",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "getrennte-prueffelder",
+      "text": "Welche Prüffelder sollen laut Vertiefung getrennt bleiben?",
+      "answers": [
+        "Nur Gewicht und Raumtemperatur.",
+        "Besitzmenge, Zugriffsschutz, Weitergabeverbot und Extraktionsverbot.",
+        "Nur Erntezeitpunkt und Pflanzenhöhe.",
+        "Lagerort und Beleuchtungsdauer."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier ordnet mehrere eigenständige Prüffelder und warnt davor, sie zu einer einzigen Mengenprüfung zusammenzuziehen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q13",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "mengenlimit-rechtsfolge",
+      "text": "Welche Aussage zu Rechtsfolgen bei Überschreitungen ist durch das Dossier gedeckt?",
+      "answers": [
+        "Alle Überschreitungen haben stets dieselbe Rechtsfolge.",
+        "Das Dossier erwähnt abgestufte Rechtsfolgen, deren konkrete Schwellen juristisch zu prüfen sind.",
+        "Es gibt keine rechtlichen Folgen.",
+        "Die Simulation darf Schwellenwerte frei festlegen."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier verweist auf abgestufte Rechtsfolgen und fordert die Prüfung konkreter Tatbestände und Schwellenwerte anhand der geltenden amtlichen Fassung.",
+      "difficulty": "hard",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q14",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "lebende-pflanzen",
+      "text": "Wie ordnet das Dossier lebende Pflanzen zur 50-g-Besitzmenge ein?",
+      "answers": [
+        "Sie werden laut zitierter Ausschussbegründung nicht auf diese 50-g-Menge angerechnet.",
+        "Sie zählen pauschal jeweils als 50 g.",
+        "Sie werden als Frischgewicht addiert.",
+        "Sie ersetzen vorhandene Vorräte."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier gibt die Ausschussbegründung wieder, wonach lebende Pflanzen nicht auf die 50-g-Besitzmenge angerechnet werden.",
+      "difficulty": "hard",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q15",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "extraktion",
+      "text": "Welche Modellentscheidung empfiehlt das Dossier für Aktionen zur Cannabinoid-Extraktion?",
+      "answers": [
+        "Als reguläre Spieloption anbieten.",
+        "Als alternative Überschussentsorgung anbieten.",
+        "Nicht als reguläre Entsorgungsoption modellieren.",
+        "Mit dem Zugriffsschutz gleichsetzen."
+      ],
+      "correctIndex": 2,
+      "explanation": "Die Vertiefung nennt das Extraktionsverbot als separates Prüffeld und empfiehlt, Extraktionsaktionen nicht als reguläre Option abzubilden.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q16",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "simulationsgrenze",
+      "text": "Wie muss die Simulation ihre rechtliche Darstellung einordnen?",
+      "answers": [
+        "Als verbindliche Rechtsauskunft.",
+        "Als vereinfachte Abbildung der Dossierregeln, nicht als verbindliche Rechtsauskunft.",
+        "Als Ersatz für die amtliche Gesetzesfassung.",
+        "Als individuelle Rechtsberatung."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier betont ausdrücklich, dass die Simulation keine verbindliche Rechtsauskunft ist.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q17",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "qm-vorbehalt",
+      "text": "Was muss vor Veröffentlichung laut redaktionellem Prüfhinweis fachjuristisch geprüft werden?",
+      "answers": [
+        "Nur Rechtschreibung und Layout.",
+        "Sämtliche Rechtsaussagen, Grenzwerte, Rechtsfolgen und Datumsangaben.",
+        "Nur die Reihenfolge der Fragen.",
+        "Ausschließlich die Spielgrafik."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier hält sämtliche Rechtsaussagen und Grenzwerte bis zur fachjuristischen QM-Prüfung vorläufig.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q18",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "evaluationskontext",
+      "text": "Welche Funktion haben die im Dossier genannten EKOCAN-Berichte?",
+      "answers": [
+        "Sie ersetzen den Gesetzestext.",
+        "Sie liefern Forschungskontext zur praktischen Passung von Besitzgrenze und Erntemengen.",
+        "Sie setzen neue Besitzgrenzen fest.",
+        "Sie erlauben eine individuelle Mengenprognose."
+      ],
+      "correctIndex": 1,
+      "explanation": "Die Berichte werden als Forschungskontext angeführt und ersetzen weder Gesetzesrecht noch individuelle Prognosen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q19",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "bestandsfehler",
+      "text": "Warum greift es laut Dossier zu kurz, nur die neu geerntete Charge zu betrachten?",
+      "answers": [
+        "Weil nur die ältere Charge rechtlich zählt.",
+        "Weil vorhandene Vorräte Teil des Gesamtbestands sind.",
+        "Weil Frischgewicht stets doppelt zählt.",
+        "Weil Pflanzenzahl und Lagergewicht identisch sind."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier definiert den Gesamtbestand einschließlich bereits vorhandener Vorräte.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e01_q20",
+      "partId": "t9_e01_harvest_dry_weight_surplus",
+      "sectionRef": "rechtsstand-vorbehalt",
+      "text": "Wie sind konkrete Schwellenwerte und Rechtsfolgen bis zur QM-Prüfung zu behandeln?",
+      "answers": [
+        "Als endgültig bestätigt.",
+        "Als vorläufig und anhand der jeweils geltenden amtlichen Gesetzesfassung zu verifizieren.",
+        "Als frei anpassbare Spielparameter ohne Rechtsbezug.",
+        "Als durch Forschungsberichte abschließend festgelegt."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier fordert ausdrücklich die juristische Verifikation konkreter Tatbestände und Schwellenwerte vor Veröffentlichung.",
+      "difficulty": "hard",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993",
+        "https://doi.org/10.25592/uhhfdm.18530"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
