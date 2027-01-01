@@ -367,7 +367,7 @@ void main() {
     expect(find.byKey(const Key('grow-save-light-schedule')), findsOneWidget);
     expect(find.byKey(const Key('grow-save-lamp-height')), findsOneWidget);
     expect(find.byKey(const Key('grow-save-fan-exhaust_fan')), findsOneWidget);
-    expect(find.text('Grow-Tagebuch'), findsOneWidget);
+    expect(find.text('Grow-Tagebuch'), findsNothing);
     expect(tester.takeException(), isNull);
   });
   testWidgets('health and stress use accessible labels at 1.3x scale', (
