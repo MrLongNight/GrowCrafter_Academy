@@ -46,11 +46,12 @@
 - **Code-SHA:** `9d7530b3f85ee7fc28b848ce3954f3b1d001e2bd` (Validator: `fb60c2dacfbda796456b5e630d1b9a923a76b891`).
 - Nachweis ausstehend: `python3 -m unittest discover -s tool/ci -p 'test_check_workstock.py' -v`; `python3 tool/ci/check_workstock.py` endet auf dem Repo mit Exit 0.
 
-## `DEV-21` · `P2` · `OPEN` — Eingefrorenes v9-Save-Fixture und Migrationstest
-- **Ziel-Dateien (neu anlegen):** `test/fixtures/save/v9.json`, `test/core/state/save_migrator_v9_fixture_test.dart`
-- **Nur lesend:** `lib/core/state/save_migrator.dart`, `docs/architecture/save_schema.md`, vorhandene Fixtures unter `test/fixtures/save/`
-- Minimales gültiges v9-Save mit `academy`-Namespace und ohne `smartMonitor` als unveränderliches Fixture. Test: `SaveMigrator.migrate` ergibt `schemaVersion: 10`, `smartMonitor` mit leeren Regeln, Quiet Hours `22`–`7`, keinem manuellen Reminder; `academy` und übrige Bereiche bleiben erhalten; Fixture selbst bleibt `schemaVersion: 9`.
-- Nachweis: `flutter test test/core/state/save_migrator_v9_fixture_test.dart` grün.
+## `DEV-21` · `P2` · `IN_PROGRESS` — Eingefrorenes v9-Save-Fixture und Migrationstest
+- **Ziel-Dateien:** `test/fixtures/save/v9.json`, `test/core/state/save_migrator_v9_fixture_test.dart`
+- **Nur lesend geprüft:** `lib/core/state/save_migrator.dart`, `docs/architecture/save_schema.md`, `test/fixtures/save/v8.json`, `test/core/state/save_migrator_v10_test.dart`.
+- v9-Fixture aus dem gültigen v8-Bestand abgeleitet, mit eigenständigem `academy`-Namespace und ohne `smartMonitor`; Migrationstest prüft Schema v10, Smart-Monitor-Defaults, Erhalt von `academy`, `unlocks`, `inventory` und `player`, unverändertes Quell-Fixture sowie `GameState.fromJson`.
+- **Code-SHA:** `ccc0899f1bea1e250b7213f9b1a883dc5c708dd3` (Fixture: `2d5dd49781815c0bf7815268093493bb49b64949`).
+- Nachweis ausstehend: `flutter test test/core/state/save_migrator_v9_fixture_test.dart` grün.
 
 ## `DEV-05` · `P0` · `REVIEW` *(wartet auf Nutzer-Sichtprüfung am Android-Gerät)* — `flutter_scene`-Android-GPU-Abnahme
 - `EnableFlutterGPU=true`, `flutter_scene: 0.25.1`, `hero_cannabis_v1.glb`, `PlantVisualParams` und `Plant3DTentOverlay` sind grün in `52599987400` & `52851352989`. Kein weiterer Code-Task nötig; sichtbare 3D-Prüfung im APK läuft über `WORLD-20`.
