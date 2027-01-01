@@ -22,12 +22,11 @@
 - **Code-SHA:** `e9f503243c2b178e8a795a0ad0deda4eac709906` (Dependency-Datei: `079d65450970841aa0f59e1183d9f0780bc28df1`).
 - Nachweis: `python3 -m unittest discover -s tool/ci -p 'test_check_workflows.py' -v` grün; Scope-Job grün.
 
-## `DEV-21` · `P2` · `IN_PROGRESS` — Eingefrorenes v9-Save-Fixture und Migrationstest
+## `DEV-21` · `P2` · `BLOCKED` — Eingefrorenes v9-Save-Fixture und Migrationstest
 - **Ziel-Dateien:** `test/fixtures/save/v9.json`, `test/core/state/save_migrator_v9_fixture_test.dart`
-- **Nur lesend geprüft:** `lib/core/state/save_migrator.dart`, `docs/architecture/save_schema.md`, `test/fixtures/save/v8.json`, `test/core/state/save_migrator_v10_test.dart`.
-- v9-Fixture aus dem gültigen v8-Bestand abgeleitet, mit eigenständigem `academy`-Namespace und ohne `smartMonitor`; Migrationstest prüft Schema v10, Smart-Monitor-Defaults, Erhalt von `academy`, `unlocks`, `inventory` und `player`, unverändertes Quell-Fixture sowie `GameState.fromJson`.
-- **Code-SHA:** `ccc0899f1bea1e250b7213f9b1a883dc5c708dd3` (Fixture: `2d5dd49781815c0bf7815268093493bb49b64949`).
-- Nachweis ausstehend: `flutter test test/core/state/save_migrator_v9_fixture_test.dart` grün.
+- v9-Fixture und Regressionstest sind committed; der CI-Nachweis bleibt offen.
+- **Code-SHA:** `ccc0899f1bea1e250b7213f9b1a883dc5c708dd3`.
+- **BLOCKED:** DEV · Build Pipeline #664 bricht vor dem Testschritt im globalen Analyzer an `unused_element`-Warnungen in `lib/ui/game/grow_room_screen.dart` ab; diese Datei liegt außerhalb der ENGINE-Zielpfade und wird nicht ohne eigenen Task verändert.
 
 ## `DEV-05` · `P0` · `REVIEW` *(wartet auf Nutzer-Sichtprüfung am Android-Gerät)* — `flutter_scene`-Android-GPU-Abnahme
 - `EnableFlutterGPU=true`, `flutter_scene: 0.25.1`, `hero_cannabis_v1.glb`, `PlantVisualParams` und `Plant3DTentOverlay` sind grün in `52599987400` & `52851352989`. Kein weiterer Code-Task nötig; sichtbare 3D-Prüfung im APK läuft über `WORLD-20`.
