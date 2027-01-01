@@ -1,0 +1,445 @@
+{
+  "id": "T9_E03_pool",
+  "questions": [
+    {
+      "id": "t9_e03_q01",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "frischmasse",
+      "text": "Was bezeichnet Frischmasse im Dossier?",
+      "answers": [
+        "Die Masse des Materials vor dem Trocknen einschließlich seines Wasseranteils.",
+        "Die Masse ausschließlich der trockenen Feststoffe.",
+        "Die Masse nach vollständiger Wasserentfernung.",
+        "Eine rechnerische Schätzung des späteren Gewichts."
+      ],
+      "correctIndex": 0,
+      "explanation": "Frischmasse umfasst das geerntete Material vor dem Trocknen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q02",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "trockenmasse",
+      "text": "Wodurch unterscheidet sich Trockenmasse von Frischmasse?",
+      "answers": [
+        "Sie enthält stets mehr Wasser.",
+        "Sie bezeichnet die Masse nach dem Trocknen und ist daher geringer, wenn Wasser verloren ging.",
+        "Sie ist unabhängig vom Probenmaterial immer exakt ein Viertel der Frischmasse.",
+        "Sie ist ein rechtlicher Grenzwert."
+      ],
+      "correctIndex": 1,
+      "explanation": "Trockenmasse ist eine andere Messgröße als die wasserreiche Frischmasse.",
+      "difficulty": "easy",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q03",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "wasseranteil",
+      "text": "Welche Aussage zur im Dossier genannten Ausgangsfeuchte von 76,20 ± 2,63 Prozent ist korrekt?",
+      "answers": [
+        "Sie ist ein gesetzlicher Grenzwert.",
+        "Sie gilt garantiert für jede Sorte und jede Ernte.",
+        "Sie ist ein studienbezogener Mittelwert unter bestimmten Versuchsbedingungen.",
+        "Sie beschreibt den Anteil der Trichome."
+      ],
+      "correctIndex": 2,
+      "explanation": "Der Wert von Das et al. beschreibt untersuchtes Material und ist nicht universell.",
+      "difficulty": "easy",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q04",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "masseverlust",
+      "text": "Was bedeutet Masseverlust beim Trocknen in diesem Zusammenhang?",
+      "answers": [
+        "Die Differenz zwischen anfänglicher Frischmasse und späterer Masse, zu großen Teilen durch Wasserverlust.",
+        "Ausschließlich den Verlust genetischer Information.",
+        "Die Zunahme der Trockenmasse durch Wasseraufnahme.",
+        "Eine direkte Messung des Cannabinoidgehalts."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Massenabnahme wird wesentlich durch das entweichende Wasser erklärt.",
+      "difficulty": "easy",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q05",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "studienwert",
+      "text": "Wie ist der berichtete mittlere Masseverlust von 75 ± 2,6 Prozent einzuordnen?",
+      "answers": [
+        "Als garantierte Quote jeder Charge.",
+        "Als universelle gesetzliche Umrechnung.",
+        "Als Beleg, dass jede Probe exakt 25 Prozent Restmasse besitzt.",
+        "Als Ergebnis für das untersuchte Material und die dort definierte Endfeuchte."
+      ],
+      "correctIndex": 3,
+      "explanation": "Probenmaterial, Aufbereitung und Endpunkt beeinflussen den Studienwert.",
+      "difficulty": "easy",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q06",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "rechnung",
+      "text": "Welche rechnerische Beziehung beschreibt die im Dossier angegebene Schätzung?",
+      "answers": [
+        "Trockenmasse = Frischmasse × angenommener Masseverlustanteil.",
+        "Trockenmasse-Schätzung = Frischmasse × (1 − angenommener Masseverlustanteil).",
+        "Trockenmasse = Frischmasse + Wasseranteil.",
+        "Trockenmasse = Frischmasse ÷ Temperatur."
+      ],
+      "correctIndex": 1,
+      "explanation": "Die Formel zieht den angenommenen Verlustanteil rechnerisch von der Frischmasse ab.",
+      "difficulty": "easy",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q07",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "beispiel",
+      "text": "Was ergibt die Modellrechnung bei einem angenommenen Masseverlust von 75 Prozent?",
+      "answers": [
+        "Die doppelte Frischmasse.",
+        "Null Masse in jedem Fall.",
+        "Rechnerisch ein Viertel der anfänglichen Masse.",
+        "Eine exakte Vorhersage für jede Charge."
+      ],
+      "correctIndex": 2,
+      "explanation": "Ein Verlustanteil von 75 Prozent lässt rechnerisch 25 Prozent übrig; es bleibt eine Schätzung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q08",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "streuung",
+      "text": "Warum ist eine aus Frischmasse berechnete Trockenmasse unsicher?",
+      "answers": [
+        "Weil die Frischmasse nicht messbar ist.",
+        "Weil nur die Farbe den Wasseranteil bestimmt.",
+        "Weil alle Chargen identisch zusammengesetzt sind.",
+        "Weil Pflanzenmaterial, Probenaufbereitung und definierter Trocknungsendpunkt variieren."
+      ],
+      "correctIndex": 3,
+      "explanation": "Die Einflussgrößen verhindern eine universelle Umrechnungsquote.",
+      "difficulty": "medium",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q09",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "hygiene",
+      "text": "Welche zwei Bereiche sollte das Spiel bei der Nachernte getrennt darstellen?",
+      "answers": [
+        "Hygienestatus und Massenbilanz.",
+        "Genotyp und Marktpreis.",
+        "Lichtzyklus und Topfvolumen.",
+        "Farbe und Spielpunktzahl."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier trennt hygienische Dokumentation von der Schätzung der Masseveränderung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q10",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "sichtpruefung",
+      "text": "Was kann eine Sichtkontrolle leisten?",
+      "answers": [
+        "Sie beweist die vollständige Abwesenheit von Mikroorganismen.",
+        "Sie kann auffällige Bereiche erkennen helfen, schließt mikrobielle Belastung aber nicht sicher aus.",
+        "Sie ersetzt jede Laboruntersuchung.",
+        "Sie bestimmt zuverlässig die chemische Zusammensetzung."
+      ],
+      "correctIndex": 1,
+      "explanation": "Optische Prüfung ist begrenzt und kein mikrobiologischer Sicherheitsnachweis.",
+      "difficulty": "medium",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q11",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "botrytis",
+      "text": "Welche Beobachtung kann laut Dossier einen Botrytis-Verdacht begründen?",
+      "answers": [
+        "Ein exakt bestimmter Cannabinoidwert.",
+        "Eine unveränderte Oberfläche ohne weitere Prüfung.",
+        "Weiche, graubraune oder muffig riechende Gewebebereiche.",
+        "Eine bestimmte Frischmasse."
+      ],
+      "correctIndex": 2,
+      "explanation": "Solche Merkmale können einen Verdacht auslösen, sind aber keine bestätigte Diagnose.",
+      "difficulty": "medium",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q12",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "diagnose",
+      "text": "Warum ersetzt eine Sichtprüfung keine mikrobiologische Untersuchung?",
+      "answers": [
+        "Weil jede sichtbare Veränderung harmlos ist.",
+        "Weil mikrobielle Belastung immer riechlos ist.",
+        "Weil das Gewicht den Erreger eindeutig bestimmt.",
+        "Weil äußerlich unauffälliges Material dennoch mikrobiell belastet sein kann."
+      ],
+      "correctIndex": 3,
+      "explanation": "Äußere Merkmale können Belastungen nicht zuverlässig ausschließen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q13",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "trichome",
+      "text": "Welche Pflanzenstrukturen beschreibt das Dossier als empfindlich gegenüber mechanischem Kontakt?",
+      "answers": [
+        "Drüsentrichome.",
+        "Wurzelhaare ausschließlich.",
+        "Leitgefäße im Stängel.",
+        "Samenflügel."
+      ],
+      "correctIndex": 0,
+      "explanation": "Drüsentrichome können durch Druck und Reibung beeinträchtigt werden.",
+      "difficulty": "medium",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q14",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "mechanik",
+      "text": "Welche Wirkung kann Druck oder Reibung auf Drüsentrichome haben?",
+      "answers": [
+        "Sie erzeugt garantiert zusätzliche Trichomköpfe.",
+        "Sie kann Köpfe verformen oder ablösen.",
+        "Sie verändert ausschließlich die Wurzellänge.",
+        "Sie erhöht stets die mikrobiologische Sicherheit."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier beschreibt mechanische Beeinträchtigung empfindlicher Trichomstrukturen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q15",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "grobtrimmen",
+      "text": "Wie wird Grob-Trimmen im Dossier begrifflich eingeordnet?",
+      "answers": [
+        "Als mikrobiologischer Sterilitätstest.",
+        "Als Messung des Wassergehalts.",
+        "Als frühes Entfernen großer, kaum harzbesetzter Fächerblätter.",
+        "Als rechtliche Bestimmung des Trockengewichts."
+      ],
+      "correctIndex": 2,
+      "explanation": "Der Begriff bezeichnet im Dossier einen frühen Aufbereitungsschritt.",
+      "difficulty": "medium",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q16",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "quellenuebertrag",
+      "text": "Welche Schlussfolgerung ist aus einer einzelnen Nachernte-Studie zulässig?",
+      "answers": [
+        "Ihr Ergebnis gilt automatisch für alle Genotypen.",
+        "Sie beweist, dass sichtbare Qualität die chemische Zusammensetzung festlegt.",
+        "Sie liefert eine sichere Prognose für jede Charge.",
+        "Ihre Befunde müssen im Kontext von Material, Methode und Versuchsbedingungen interpretiert werden."
+      ],
+      "correctIndex": 3,
+      "explanation": "Studienwerte haben einen begrenzten Geltungsbereich.",
+      "difficulty": "medium",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q17",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "hygienefaktoren",
+      "text": "Welche Angaben gehören laut Spielbezug zum Hygienestatus?",
+      "answers": [
+        "Sauberkeit der Arbeitsumgebung, Werkzeugzustand und Ergebnis einer Sichtkontrolle.",
+        "Ausschließlich das geschätzte Trockengewicht.",
+        "Nur die Farbe der Blütenstände.",
+        "Der angenommene Masseverlust in Prozent."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier nennt diese drei Dokumentationsaspekte für den Hygienestatus.",
+      "difficulty": "hard",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q18",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "messannahme",
+      "text": "Wie sollte das Spiel eine geschätzte Trockenmasse kennzeichnen?",
+      "answers": [
+        "Als garantiertes Messergebnis.",
+        "Als Schätzung und getrennt von tatsächlich gemessenen Werten.",
+        "Als rechtlich verbindlichen Bestand.",
+        "Als mikrobiologischen Prüfbericht."
+      ],
+      "correctIndex": 1,
+      "explanation": "Messwerte und Annahmen sollen sichtbar auseinandergehalten werden.",
+      "difficulty": "hard",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q19",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "qualitaet",
+      "text": "Was lässt sich aus einem beobachteten Masseverlust allein ableiten?",
+      "answers": [
+        "Die exakte chemische Zusammensetzung.",
+        "Die vollständige mikrobiologische Unbedenklichkeit.",
+        "Keine sichere Aussage über chemische Zusammensetzung oder Produktqualität.",
+        "Die genetische Identität der Pflanze."
+      ],
+      "correctIndex": 2,
+      "explanation": "Masseveränderung ist kein alleiniger Indikator für chemische oder mikrobiologische Qualität.",
+      "difficulty": "hard",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e03_q20",
+      "partId": "t9_e03_harvest_hygiene_mass_loss",
+      "sectionRef": "modellgrenze",
+      "text": "Welche Aussage beschreibt die Grenzen des Lernmodells zutreffend?",
+      "answers": [
+        "Es sagt das spätere Gewicht jeder konkreten Charge exakt voraus.",
+        "Es bestätigt durch Sichtprüfung mikrobiologische Sicherheit.",
+        "Es macht rechtliche Bestandsregeln aus der biologischen Massenbilanz ableitbar.",
+        "Es veranschaulicht Zusammenhänge, ersetzt aber weder Messungen noch mikrobiologische oder rechtliche Prüfung."
+      ],
+      "correctIndex": 3,
+      "explanation": "Das Dossier trennt biologische Massenbilanz, Hygieneprüfung und rechtliche Einordnung.",
+      "difficulty": "hard",
+      "sources": [
+        "https://karger.com/mca/article/7/2/75/906123",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://jcannabisresearch.biomedcentral.com/articles/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
