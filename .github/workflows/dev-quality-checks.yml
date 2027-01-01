@@ -128,6 +128,22 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install CI guard dependencies
+        run: python3 -m pip install -r tool/ci/requirements.txt
+
+      - name: Test CI guard tooling
+        run: python3 -m unittest discover -s tool/ci -p 'test_*.py' -v
+
+      - name: Check GitHub workflow structure and permissions
+        run: python3 tool/ci/check_workflows.py
+
+      - name: Check implementation lane workstock
+        run: python3 tool/ci/check_workstock.py
+
+      - name: Check referenced localization keys
+        run: |
+          python3 tool/ci/check_arb_keys_in_code.py --json | python3 -c 'import json, sys; report = json.load(sys.stdin); errors = report["errors"]; missing = report["missingKeys"]; print(json.dumps({"errors": errors, "missingKeys": missing}, ensure_ascii=False)); sys.exit(1 if errors or missing else 0)'
+
       - name: Test Core coverage gate
         run: python -m unittest discover -s tool -p 'test_coverage_gate.py' -v
 
