@@ -4,11 +4,6 @@
 > **Regeln:** [`TASKS.md`](../TASKS.md). Docs-only-Tasks brauchen keinen CI-Lauf (`D-076`). KI-Entwürfe bleiben `needsReview`; `approved` setzt nur der Nutzer.
 > **Pool-Schema (`tool/content/audit_exam_pools.py`):** `{"id": "<UNIT_ID>_pool", "questions": [20 Objekte mit id, partId, sectionRef, text, answers(4 eindeutig), correctIndex(0..3), explanation, difficulty(easy|medium|hard), sources(>=3 unabhängige HTTPS-Hosts), reviewStatus:"needsReview"]}`. Nachweis: `python3 tool/content/audit_exam_pools.py --root docs/content_review/pools` Exit 0.
 
-## `CONTENT-37` · `P1` · `READY_FOR_QM` — 20-Fragen-Unit-Pool `T1_E06`
-- **Ziel-Dateien:** `docs/content_review/pools/t1/T1_E06_pool.json` (neu; Basis: `docs/content_review/t1/T1_E06.md`)
-- 20 Fragen gemäß Pool-Schema; drei unabhängige HTTPS-Quellenhosts je Frage; alle `needsReview`.
-- **Commit-SHA:** `2ffd340669c41953ebf3f91aa8042f8338bf5c5e` · **CI:** entfällt (`D-076`, docs-only).
-- QM-Hinweis: Rechtsabschnitt §§ 3/9/10/34/36 gegen amtliche Fassung vom 01.01.2027 prüfen; Änderung BGBl. 2026 I Nr. 433 ist dort textlich nachgewiesen, dokumentarisch noch nicht abschließend bearbeitet.
 ## `CONTENT-40` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T8_E03`
 - **Ziel-Dateien:** `docs/content_review/pools/t8/T8_E03_pool.json` (neu; Basis: `docs/content_review/t8/T8_E03.md`)
 - 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
