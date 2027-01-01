@@ -52,7 +52,7 @@
 - Deterministische Tests für fehlendes Asset, ungültiges JSON, zu wenig Fragen, doppelte IDs und reproduzierbare Ziehung per `SeededRng`.
 
 ## `DEV-29` · `P1` · `IN_PROGRESS` — `JobChangePolicy` & `JobSchedule` Schicht-/Mitternacht-Tests
-- **Code-SHA:** `91b89ffc01018da38c1a555dac61f3954d9eb193`
+- **Code-SHA:** `d5f1a9b48c1cabed99f2266056814616e16bc08c`
 - **Ziel-Dateien:** `test/core/jobs/job_shift_edge_cases_test.dart` (neu; lesend `lib/core/jobs/job_change_policy.dart`, `lib/core/jobs/job_schedule.dart`)
 - Testet Schichtwechsel während/außerhalb der Arbeitszeit, Mitternachtsschichten, Wochenenden und 48h-Sperrlogik.
 
