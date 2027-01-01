@@ -30,8 +30,9 @@
 - **Code-SHA:** `123dd755639cf2f32ce8e0257ccabd30bd35499e` · **CI:** SUCCESS #635 (`53038043176`)
 - `test/core/state/save_migrator_edge_cases_test.dart`: unbekannte Schema-Version, korruptes JSON, negativer Wallet-Stand, ungültige Besitzmengen.
 
-## `GAME-13` · `P1` · `OPEN` — Trocknungs- und Curing-Grenzfälle absichern
-- **Ziel-Datei (neu anlegen):** `test/core/sim/harvest/drying_cure_boundary_test.dart`
+## `GAME-13` · `P1` · `IN_PROGRESS` — Trocknungs- und Curing-Grenzfälle absichern
+- **Code-SHA:** `c9e05f9b03254f4666df87e08aad8a58fceacd4a`
+- **Ziel-Datei (neu angelegt):** `test/core/sim/harvest/drying_cure_boundary_test.dart`
 - **Nur lesend:** `lib/core/sim/harvest/drying_cure.dart`, `lib/core/config/harvest_config.dart`, `test/core/sim/harvest/drying_cure_test.dart`
 - Regressionstests für `DryingBatch.advance`: 24-h-Schritt ≙ 1.440 Minuten-Schritte bei 60 % und 75 % RH (`elapsedSeconds`, `effectiveSeconds`, `moldExposureSeconds`, `qualityFactor` mit Toleranz, `currentWeightGrams`); `moldRisk` ist einen Schritt unter `harvestDryingMoldDelaySeconds` falsch und bei Erreichen wahr; `advance` nach Abschluss ist idempotent.
 - Nachweis: `flutter test test/core/sim/harvest/drying_cure_boundary_test.dart`; Änderungen an `drying_cure.dart` nur bei echtem Fehlschlag.
