@@ -12,7 +12,10 @@ void main() {
     test('residence possession boundary is inclusive at 50 grams', () {
       expect(assessPossession(49.9).status, PossessionStatus.legal);
       expect(assessPossession(50.0).status, PossessionStatus.legal);
-      expect(assessPossession(50.1).status, PossessionStatus.administrativeOffense);
+      expect(
+        assessPossession(50.1).status,
+        PossessionStatus.administrativeOffense,
+      );
     });
 
     test('plant limit is three living plants', () {
