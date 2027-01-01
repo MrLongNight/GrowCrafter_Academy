@@ -192,10 +192,7 @@ class _Plant3DTentOverlayState extends State<Plant3DTentOverlay> {
                       key: const Key('plant-3d-fallback-reason'),
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 9,
-                      ),
+                      style: const TextStyle(color: Colors.white, fontSize: 9),
                     ),
                   ),
                 ),
