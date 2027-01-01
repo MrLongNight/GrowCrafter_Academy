@@ -2,14 +2,6 @@
 
 > **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**` (ohne `test/game/**`, `test/ui/game/**`). **Regeln/Kurzprompt:** [`TASKS.md`](../TASKS.md). Ein Task/Lauf; `REWORK` > `IN_PROGRESS`-Check > höchster `OPEN` (P0→P2). `pre-commit.ci` ignorieren; maßgeblich ist nur `DEV · Build Pipeline`.
 
-## `GAME-13` · `P1` · `READY_FOR_QM` — Trocknungs- und Curing-Grenzfälle absichern
-- **Code-SHA:** `6cddae0e22ba27c617092a4e14030b33a259868e` · **DEV · Build Pipeline Run-ID:** `53085755025` (#667, SUCCESS).
-- **Ziel-Datei (neu angelegt):** `test/core/sim/harvest/drying_cure_boundary_test.dart`
-- **Nur lesend:** `lib/core/sim/harvest/drying_cure.dart`, `lib/core/config/harvest_config.dart`, `test/core/sim/harvest/drying_cure_test.dart`
-- Regressionstests für `DryingBatch.advance`: 24-h-Schritt ≙ 1.440 Minuten-Schritte bei 60 % und 75 % RH (`elapsedSeconds`, `effectiveSeconds`, `moldExposureSeconds`, `qualityFactor` mit Toleranz, `currentWeightGrams`); `moldRisk` ist einen Schritt unter `harvestDryingMoldDelaySeconds` falsch und bei Erreichen wahr; `advance` nach Abschluss ist idempotent.
-- **CI-Nachweis:** Run #667 vollständig SUCCESS; QA, App-Journey, World Scenes, Visual Golden-Diff und Android APK SUCCESS. Asset Tooling, Screenshots und Android UI-E2E waren taskgemäß SKIPPED.
-- Regressionstest-Datei am geprüften SHA: `test/core/sim/harvest/drying_cure_boundary_test.dart`.
-
 ## `DEV-18` · `P1` · `IN_PROGRESS` — QA-Workflow: fehlende Testpfade und Python-Guards ausführen
 - **Ziel-Dateien:** `.github/workflows/dev-quality-checks.yml`, `docs/architecture/DECISIONS.md`
 - QA-Job ergänzt `flutter test --concurrency=2 --reporter expanded test/tool/ test/widget_test.dart`, `python3 -m unittest discover -s tool/content -p 'test_*.py'`, `python3 -m unittest discover -s tool/audio -p 'test_*.py'`, `python3 tool/ci/check_store_compliance.py`, `python3 tool/ci/check_bundle_budget.py`.
@@ -29,13 +21,6 @@
 - `PyYAML==6.0.2` in `tool/ci/requirements.txt`; im Scope-Job vor `Run scope parser unit tests` `actions/setup-python@v7` (Python `3.12`) und `python3 -m pip install --disable-pip-version-check -r tool/ci/requirements.txt` ergänzt. Permissions bleiben unverändert.
 - **Code-SHA:** `e9f503243c2b178e8a795a0ad0deda4eac709906` (Dependency-Datei: `079d65450970841aa0f59e1183d9f0780bc28df1`).
 - Nachweis: `python3 -m unittest discover -s tool/ci -p 'test_check_workflows.py' -v` grün; Scope-Job grün.
-
-## `DEV-20` · `P2` · `READY_FOR_QM` — Read-only Workstock-Validator für die drei Lane-Dateien
-- **Code-SHA:** `9d7530b3f85ee7fc28b848ce3954f3b1d001e2bd` · **DEV · Build Pipeline Run-ID:** `53082853530` (#659, SUCCESS).
-- **Ziel-Dateien:** `tool/ci/check_workstock.py`, `tool/ci/test_check_workstock.py`.
-- Validator liest ausschließlich `ENGINE.md`, `WORLD.md` und `CONTENT.md`; prüft strukturierte Task-Kopfzeilen, erlaubte Statuswerte, laneübergreifend eindeutige IDs und fehlende Lane-Dateien. Ohne Option ist `<6 OPEN` zulässig; `--min-open 6` erzwingt den Mindestbestand.
-- Unit-Tests mit temporären Lane-Dateien: gültige Zählung, doppelte ID über Lanes, unbekannter Status, kaputte Kopfzeile, `--min-open` und fehlende Lane-Datei.
-- **CI-Nachweis:** Run #659 vollständig SUCCESS; QA, Asset Tooling, App-Journey, World Scenes, Visual Golden-Diff und Android APK SUCCESS. Screenshots und Android UI-E2E waren taskgemäß SKIPPED.
 
 ## `DEV-21` · `P2` · `IN_PROGRESS` — Eingefrorenes v9-Save-Fixture und Migrationstest
 - **Ziel-Dateien:** `test/fixtures/save/v9.json`, `test/core/state/save_migrator_v9_fixture_test.dart`
