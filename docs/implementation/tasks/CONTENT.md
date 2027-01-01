@@ -22,7 +22,10 @@
 - **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E01_pool.json` (neu; Basis: `docs/content_review/t9/T9_E01.md`)
 - 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
 
-## `CONTENT-43` · `P0` · `OPEN` — 20-Fragen-Unit-Pool `T9_E02`
+## `CONTENT-43` · `P0` · `IN_PROGRESS` — 20-Fragen-Unit-Pool `T9_E02`
+- **Ziel-Datei:** `docs/content_review/pools/t9/T9_E02_pool.json` (Basis: `docs/content_review/t9/T9_E02.md`)
+- 20 Fragen gemäß Pool-Schema; alle `needsReview`, je vier eindeutige Antworten und fünf unabhängige HTTPS-Quellenhosts.
+- **Code-SHA:** `50064cd39f590f1313c8ceb39aff29ad6036e58c` · Docs-only (`D-076`), kein CI-Run erforderlich.
 - **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E02_pool.json` (neu; Basis: `docs/content_review/t9/T9_E02.md`)
 - 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
 
