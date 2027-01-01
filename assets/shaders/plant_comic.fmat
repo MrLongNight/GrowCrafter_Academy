@@ -50,7 +50,7 @@ fragment {
     vec3 mask = texture(symptom_mask_texture, uv).rgb;
     vec3 vertex_color = GetVertexColor().rgb;
 
-    vec3 color = SRGBToLinear(texel.rgb) * material_params.base_tint.rgb;
+    vec3 color = SRGBToLinear(texel.rgb);
     float leaf_zone = smoothstep(0.15, 0.45, vertex_color.b)
         * (1.0 - smoothstep(0.55, 0.85, vertex_color.b));
     float lower_leaf = 1.0 - smoothstep(0.12, 0.68, vertex_color.r);
