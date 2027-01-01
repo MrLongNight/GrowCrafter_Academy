@@ -19,7 +19,10 @@
 - 20 Fragen gemäß Pool-Schema (`reviewStatus: needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts je Frage).
 - Nachweis: `python3 tool/content/audit_exam_pools.py --root docs/content_review/pools` Exit 0 (docs-only).
 
-## `CONTENT-39` · `P0` · `OPEN` — 20-Fragen-Unit-Pool `T8_E02`
+## `CONTENT-39` · `P0` · `READY_FOR_QM` — 20-Fragen-Unit-Pool `T8_E02`
+- **Ziel-Datei:** `docs/content_review/pools/t8/T8_E02_pool.json` (neu; Basis: `docs/content_review/t8/T8_E02.md`)
+- 20 Fragen gemäß Pool-Schema; vier eindeutige Antworten, gültige Indizes, fünf unabhängige HTTPS-Quellenhosts je Frage; alle `needsReview`.
+- **Commit-SHA:** `11fd0fd3438ede77fff0048f848bffc4160e6266` · **CI:** entfällt (`D-076`, docs-only).
 - **Ziel-Dateien:** `docs/content_review/pools/t8/T8_E02_pool.json` (neu; Basis: `docs/content_review/t8/T8_E02.md`)
 - 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
 
