@@ -94,10 +94,12 @@ on:
 permissions:
   contents: read
 
-# Keep only the newest queued main-branch push pipeline; never cancel manual dispatch runs.
+# Never cancel a running pipeline: lane pushes arrive every few minutes and would
+# otherwise cancel every run before Schicht 3 (APK) can finish. GitHub keeps only
+# the newest queued run; manual dispatch runs use their own unique group.
 concurrency:
   group: dev-build-pipeline-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   scope:
