@@ -19,10 +19,7 @@ void main() {
     final product = catalog.products.firstWhere(
       (entry) => entry.unlockAnyOf.length > 1,
     );
-    expect(
-      product.isUnlockedBy({product.unlockAnyOf.first}),
-      isTrue,
-    );
+    expect(product.isUnlockedBy({product.unlockAnyOf.first}), isTrue);
     expect(product.isUnlockedBy({}), isFalse);
   });
 
@@ -49,29 +46,31 @@ void main() {
     expect(result.unlockedUnitIds, {'UNIT'});
   });
 
-  test('unknown passed IDs do not unlock stages with unknown prerequisites',
-      () {
-    final result = CurriculumProgressResolver.resolve(
-      skillTree: {
-        'tracks': [
-          {
-            'stages': [
-              {
-                'stage_id': 'LOCKED',
-                'prerequisite_stage_ids': ['MISSING'],
-                'units': [
-                  {'unit_id': 'UNIT'},
-                ],
-              },
-            ],
-          },
-        ],
-      },
-      passedStageIds: {'MISSING', 'UNRELATED'},
-    );
-    expect(result.unlockedStageIds, isEmpty);
-    expect(result.unlockedUnitIds, isEmpty);
-  });
+  test(
+    'unknown passed IDs do not unlock stages with unknown prerequisites',
+    () {
+      final result = CurriculumProgressResolver.resolve(
+        skillTree: {
+          'tracks': [
+            {
+              'stages': [
+                {
+                  'stage_id': 'LOCKED',
+                  'prerequisite_stage_ids': ['MISSING'],
+                  'units': [
+                    {'unit_id': 'UNIT'},
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        passedStageIds: {'MISSING', 'UNRELATED'},
+      );
+      expect(result.unlockedStageIds, isEmpty);
+      expect(result.unlockedUnitIds, isEmpty);
+    },
+  );
 
   test('Grow Mode unlocks only after all MVP Tier-1 stages complete', () {
     final tree = AcademySkillTree.fromJson(
