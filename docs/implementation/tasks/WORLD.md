@@ -1,6 +1,6 @@
 # Lane `WORLD` — Szenen, Assets, 3D-Pflanzen & Charakter
 
-> **Eine von genau drei Spezialisten-Lanes:** `ENGINE`, `WORLD`, `CONTENT`. Diese Lane bündelt bewusst `WORLD` + `ASSETS` + `CHAR`; daraus werden keine zusätzlichen parallelen Lanes gebildet. Die globale Parallelgrenze bleibt **maximal 3 aktive Tasks insgesamt**.
+> **Eine von genau drei Spezialisten-Lanes:** `ENGINE`, `WORLD`, `CONTENT`. Diese Lane bündelt bewusst `WORLD` + `ASSETS` + `CHAR`; daraus werden keine zusätzlichen parallelen Lanes gebildet. Es gilt **maximal 1 aktiver Task je Lane und maximal 3 aktive Tasks insgesamt**.
 > **Scope:** `lib/game/**`, `lib/ui/game/**`, `tool/assets/**`, `tools/**`, `assets/shaders/**`, `game_assets/scenes/**`, `game_assets/runtime/scenes/**`, `game_assets/runtime/characters/**`, `game_assets/runtime/plants/**`, `.github/workflows/assets-build-hero-plant.yml`, `pubspec.yaml`, `test_screenshots/**`.
 > **Lese-Quellen:** `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md`, `docs/implementation/char/CHAR-15-bestand.md`, `docs/implementation/char/CHAR-08-model-evaluation.md` (jeweils nur lesend).
 > **CI:** `pre-commit.ci - push: error during ci config` ignorieren; maßgeblich ist `DEV · Build Pipeline`. Kaggle-Aufgaben verwenden zusätzlich `CHAR · Kaggle GPU Pipeline`.
