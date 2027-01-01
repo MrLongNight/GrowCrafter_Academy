@@ -20,7 +20,7 @@
 
 ## `WORLD-19` · `P0` · `IN_PROGRESS` — Szenen-Editor: Touch-Auswahl, Zwei-Finger-Skalierung & valides JSON
 - **Code-SHA:** `5311840c5ed49d57b880158e89c7ae85dc933d55`
-- **Blocker (DEV #673):** projektweites `--fatal-infos`-Analyze und Merge-Konfliktmarker in `lib/ui/game/grow_room_screen.dart` außerhalb der WORLD-19-Zieldateien verhindern den vollständigen CI-/APK-Nachweis.
+- **Blocker (DEV #674, Run `53177759054`):** `--fatal-infos`-Analyze scheitert an projektweiten Infos; Android-Instrumentation-APK und App-Journey scheitern zusätzlich an ungelösten Merge-Konfliktmarkern in `lib/ui/game/grow_room_screen.dart:475–519` außerhalb der WORLD-19-Zieldateien.
 - **Ziel-Dateien:** `lib/game/debug/scene_inspector_controller.dart`, `lib/game/scene_layout_config.dart`, `lib/game/growshop_scene_stage.dart`, `lib/game/seedshop_scene_stage.dart`, `lib/ui/game/scene_inspector_drawer.dart`, `test/ui/game/scene_inspector_drawer_test.dart`, `test/game/scene_and_registry_test.dart`
 - **Touch:** Im Editor-Modus (`inspector.isOpen`) liegen klickbare Slot-Overlays über der Szene; Tippen auf ein sichtbares Asset selektiert es (auch wenn es unter einer anderen Ebene liegt). Ausgewähltes Asset: Ein-Finger-Drag verschiebt, Zwei-Finger-Pinch skaliert grob (`scale` geklemmt auf `0.05..5.0`), Live-Anzeige aktualisiert sich.
 - **Bedienung:** Obere Auswahlmenüs (Zeit, Wetter, Seed, NPC, Variante/Animation) als kompakte, platzsparende Dropdown-/Chip-Leiste; Schaltflächen mindestens 44×44 logische Pixel. Große D-Pad- und Nudge-/Größen-Buttons: Position `X/Y` in 1-px- und 5-px-Schritten, Größe `−5 %`, `−1 %`, `+1 %`, `+5 %`. Anzeige deutlich: `X … px · Y … px · Größe … (Scale …)`. Panel bei 960×540 und 1000×450 ohne Overflow.
