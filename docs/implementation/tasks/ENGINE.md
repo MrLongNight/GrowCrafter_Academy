@@ -24,9 +24,10 @@
 - Bei gleichem Seed und gleichen Aktionen liefern 1× vs. 2×/4× Zeit-Boost identisches Trockengewicht und identische Qualität (Boost wirkt nur auf Zeit).
 - Nachweis: `flutter test test/core/sim/balance/boost_neutrality_test.dart` grün.
 
-## `DEV-25` · `P1` · `IN_PROGRESS` — `GameEvent`-Vollständigkeits- & Lokalisierungstests
-- **Status:** `IN_PROGRESS`
+## `DEV-25` · `P1` · `BLOCKED` — `GameEvent`-Vollständigkeits- & Lokalisierungstests
+- **Status:** `BLOCKED`
 - **Code-SHA:** `4ea2338359588b5c2b4b33958dd9232170d4f7de`
+- **BLOCKED:** DEV Pipeline #690 scheitert an einem Analyzer-Fehler in `lib/ui/shop/seedshop_screen.dart`, außerhalb des ENGINE-Lane-Scope; UI-Datei darf in dieser Lane nicht geändert werden.
 - **Ziel-Dateien:** `test/core/events/game_event_exhaustiveness_test.dart` (neu; lesend `lib/core/events/game_event.dart`, `lib/ui/events/game_event_mapper.dart`)
 - Prüft, dass alle Event-Subtypen (inkl. `CourseCompleted`, `EquipmentPurchased`, `SeedPlanted`, `PlantCarePerformed`, `GrowModeUnlocked`, `SaveRecovered`) nicht-leere DE/EN-Texte liefern.
 - Nachweis: `flutter test test/core/events/game_event_exhaustiveness_test.dart` grün.
@@ -37,7 +38,9 @@
 - Randfälle zu `D-061`/`D-062`: OR-Semantik auf `unlock_any_of`, leere Listen, unbekannte IDs, Tier-1-Abschluss schaltet Grow-Modus frei.
 - Nachweis: `flutter test test/core/academy/academy_unlock_edge_cases_test.dart` grün.
 
-## `DEV-27` · `P2` · `OPEN` — `LogRedactor` & `FileAppLogger` Datenschutz-/PII-Tests
+## `DEV-27` · `P2` · `IN_PROGRESS` — `LogRedactor` & `FileAppLogger` Datenschutz-/PII-Tests
+- **Status:** `IN_PROGRESS`
+- **Code-SHA:** `e9b45205ec0fb8ea0c2256d9831ea044d3a7661d`
 - **Ziel-Dateien:** `test/data/logging/log_redactor_privacy_test.dart` (neu; lesend `lib/data/logging/log_redactor.dart`, `lib/data/logging/file_app_logger.dart`)
 - Prüft, dass Tokens, Secrets, Dateipfade mit Nutzernamen und E-Mail-Adressen zuverlässig maskiert werden, ohne Fehlerkontext zu zerstören.
 - Nachweis: `flutter test test/data/logging/log_redactor_privacy_test.dart` grün.
