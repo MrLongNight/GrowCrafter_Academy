@@ -28,8 +28,8 @@
 ## `CONTENT-04` · `P1` · `READY_FOR_QM` — T8_E01 Basis-Textdatei (DE, `needsReview`)
 - **Code-SHA:** `17d7e46bf8af3dbdbcd24f5e6ea80a3a23bb68fd` · `docs/content_review/t8/T8_E01.md` · docs-only
 
-## `CONTENT-26` · `P1` · `OPEN` — T1_E04 Pflanzsubstrat, Topfwahl und Keimung auf Erde (DE, `needsReview`)
-- **Ziel-Datei:** `docs/content_review/t1/T1_E04.md` · **Quelle:** `01_Recherche_Track1_Erde_Indoor.md`
+## `CONTENT-26` · `P1` · `READY_FOR_QM` — T1_E04 Pflanzsubstrat, Topfwahl und Keimung auf Erde (DE, `needsReview`)
+- **Code-SHA:** `d2bdde3d7f54151dad4db150dcc6e571b8154ae5` · `docs/content_review/t1/T1_E04.md` · docs-only · Quellen und Fragenpool im Entwurf; Review ausstehend.
 
 ## `CONTENT-27` · `P1` · `OPEN` — T1_E05 Richtig Gießen, Klima-Leitplanken und Basis-Düngung (DE, `needsReview`)
 - **Ziel-Datei:** `docs/content_review/t1/T1_E05.md` · **Quelle:** `01_Recherche_Track1_Erde_Indoor.md`
