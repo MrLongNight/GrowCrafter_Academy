@@ -19,33 +19,69 @@ void main() {
     test('regular shift is start-inclusive and end-exclusive', () {
       final schedule = JobSchedule(currentJob: job(start: 9, end: 17));
 
-      expect(schedule.availability(local(2027, 1, 4, 8, 59)), PlayerAvailability.atHome);
-      expect(schedule.availability(local(2027, 1, 4, 9)), PlayerAvailability.atWork);
-      expect(schedule.availability(local(2027, 1, 4, 16, 59)), PlayerAvailability.atWork);
-      expect(schedule.availability(local(2027, 1, 4, 17)), PlayerAvailability.atHome);
+      expect(
+        schedule.availability(local(2027, 1, 4, 8, 59)),
+        PlayerAvailability.atHome,
+      );
+      expect(
+        schedule.availability(local(2027, 1, 4, 9)),
+        PlayerAvailability.atWork,
+      );
+      expect(
+        schedule.availability(local(2027, 1, 4, 16, 59)),
+        PlayerAvailability.atWork,
+      );
+      expect(
+        schedule.availability(local(2027, 1, 4, 17)),
+        PlayerAvailability.atHome,
+      );
     });
 
     test('regular shifts do not run on weekends', () {
       final schedule = JobSchedule(currentJob: job(start: 9, end: 17));
 
-      expect(schedule.availability(local(2027, 1, 2, 10)), PlayerAvailability.atHome);
-      expect(schedule.availability(local(2027, 1, 3, 10)), PlayerAvailability.atHome);
+      expect(
+        schedule.availability(local(2027, 1, 2, 10)),
+        PlayerAvailability.atHome,
+      );
+      expect(
+        schedule.availability(local(2027, 1, 3, 10)),
+        PlayerAvailability.atHome,
+      );
     });
 
     test('overnight shift continues after midnight and ends exclusively', () {
       final schedule = JobSchedule(currentJob: job(start: 22, end: 6));
 
-      expect(schedule.availability(local(2027, 1, 4, 23)), PlayerAvailability.atWork);
-      expect(schedule.availability(local(2027, 1, 5, 5, 59)), PlayerAvailability.atWork);
-      expect(schedule.availability(local(2027, 1, 5, 6)), PlayerAvailability.atHome);
+      expect(
+        schedule.availability(local(2027, 1, 4, 23)),
+        PlayerAvailability.atWork,
+      );
+      expect(
+        schedule.availability(local(2027, 1, 5, 5, 59)),
+        PlayerAvailability.atWork,
+      );
+      expect(
+        schedule.availability(local(2027, 1, 5, 6)),
+        PlayerAvailability.atHome,
+      );
     });
 
     test('Friday overnight shift continues into Saturday but not Sunday', () {
       final schedule = JobSchedule(currentJob: job(start: 22, end: 6));
 
-      expect(schedule.availability(local(2027, 1, 8, 23)), PlayerAvailability.atWork);
-      expect(schedule.availability(local(2027, 1, 9, 2)), PlayerAvailability.atWork);
-      expect(schedule.availability(local(2027, 1, 10, 2)), PlayerAvailability.atHome);
+      expect(
+        schedule.availability(local(2027, 1, 8, 23)),
+        PlayerAvailability.atWork,
+      );
+      expect(
+        schedule.availability(local(2027, 1, 9, 2)),
+        PlayerAvailability.atWork,
+      );
+      expect(
+        schedule.availability(local(2027, 1, 10, 2)),
+        PlayerAvailability.atHome,
+      );
     });
 
     test('completed overnight shift is paid at its next-day end only once', () {
