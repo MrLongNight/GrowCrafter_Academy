@@ -11,10 +11,10 @@
 - **Ziel-Dateien:** `docs/content_review/pools/t8/T8_E03_pool.json` (neu; Basis: `docs/content_review/t8/T8_E03.md`)
 - 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
 
-## `CONTENT-41` · `P1` · `IN_PROGRESS` — 20-Fragen-Unit-Pool `T8_E04`
+## `CONTENT-41` · `P1` · `READY_FOR_QM` — 20-Fragen-Unit-Pool `T8_E04`
 - **Ziel-Dateien:** `docs/content_review/pools/t8/T8_E04_pool.json` (neu; Basis: `docs/content_review/t8/T8_E04.md`)
 - 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Struktur geprüft: 20 Fragen, je vier eindeutige Antworten, gültige Indizes, drei HTTPS-Hosts; KI-Status bleibt `needsReview`.
-- **Code-SHA:** `376c93eb895e9961668badcf2f9349ebf8a4a127` · Docs-only (`D-076`), CI entfällt.
+- **Commit-SHA:** `376c93eb895e9961668badcf2f9349ebf8a4a127` · Docs-only (`D-076`), CI entfällt; kein Push-Run erforderlich.
 
 ## `CONTENT-42` · `P0` · `READY_FOR_QM` — 20-Fragen-Unit-Pool `T9_E01`
 - **Ziel-Datei:** `docs/content_review/pools/t9/T9_E01_pool.json` (Basis: `docs/content_review/t9/T9_E01.md`)
