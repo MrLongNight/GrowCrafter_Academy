@@ -472,6 +472,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       ),
                     ],
                   ),
+<<<<<<< Updated upstream
                   const SizedBox(height: 12),
                   Expanded(
                     child: Align(
@@ -505,8 +506,16 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                                 ),
                         ),
                       ),
+=======
+                  const Spacer(),
+                  if (game != null &&
+                      game.player.jobId != null &&
+                      !_isAtHome(game))
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: _workScheduleNotice(game),
+>>>>>>> Stashed changes
                     ),
-                  ),
                 ],
               ),
             ),

@@ -161,7 +161,7 @@ void main() {
   });
 
   testWidgets(
-    'keeps the tent stage and status panel visible on both viewports',
+    'keeps the tent stage visible without the empty Grow-Tagebuch overlay',
     (tester) async {
       for (final size in [const Size(960, 540), const Size(1000, 450)]) {
         tester.view.physicalSize = size;
@@ -181,18 +181,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('grow-room-tent-stage')), findsOneWidget);
-        expect(find.byKey(const Key('grow-room-status-panel')), findsOneWidget);
-        expect(
-          tester
-              .getSize(find.byKey(const Key('grow-room-status-panel')))
-              .height,
-          closeTo((size.height * 0.18).clamp(88.0, 176.0), 0.1),
-        );
-        final panelRect = tester.getRect(
-          find.byKey(const Key('grow-room-status-panel')),
-        );
-        expect(panelRect.bottom, lessThanOrEqualTo(size.height));
-        expect(panelRect.top, greaterThanOrEqualTo(size.height * 0.55));
+        expect(find.byKey(const Key('grow-room-status-panel')), findsNothing);
         expect(tester.takeException(), isNull);
       }
       tester.view.resetPhysicalSize();

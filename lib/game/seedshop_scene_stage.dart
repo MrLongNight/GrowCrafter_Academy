@@ -249,22 +249,21 @@ class _SeedshopSceneStageState extends State<SeedshopSceneStage> {
     if (inspector != null &&
         (inspector.isOpen || inspector.showBoundsOverlay)) {
       final isSelected = inspector.selectedSlotId == slot.slotId;
-      if (isSelected || inspector.showBoundsOverlay) {
-        sprite = SceneSlotBoundsOverlay(
-          slot: slot,
-          isSelected: isSelected,
-          showDetails: inspector.showBoundsOverlay,
-          anchorAlignment: assetAlignment,
-          onTapSelect: () => inspector.selectSlot(slot.slotId),
-          onDragDelta: stageRect.width > 0 && stageRect.height > 0
-              ? (delta) => inspector.nudgeSelected(
-                  dx: delta.dx * layout.canvasWidth / stageRect.width,
-                  dy: delta.dy * layout.canvasHeight / stageRect.height,
-                )
-              : null,
-          child: sprite,
-        );
-      }
+      sprite = SceneSlotBoundsOverlay(
+        slot: slot,
+        isSelected: isSelected,
+        showDetails: inspector.showBoundsOverlay,
+        anchorAlignment: assetAlignment,
+        onTapSelect: () => inspector.selectSlot(slot.slotId),
+        onDragDelta: stageRect.width > 0 && stageRect.height > 0
+            ? (delta) => inspector.nudgeSelected(
+                dx: delta.dx * layout.canvasWidth / stageRect.width,
+                dy: delta.dy * layout.canvasHeight / stageRect.height,
+              )
+            : null,
+        onScaleFactor: inspector.scaleSelectedByFactor,
+        child: sprite,
+      );
     }
     return Positioned(
       left: left,

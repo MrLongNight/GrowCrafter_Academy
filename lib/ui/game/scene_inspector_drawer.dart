@@ -363,16 +363,43 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
                       child: OutlinedButton(
                         key: const Key('scene-inspector-copy-slot'),
                         style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          minimumSize: const Size(0, 38),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 8,
+                          ),
                           foregroundColor: Colors.lightGreenAccent,
                           side: const BorderSide(
                             color: Colors.lightGreenAccent,
                           ),
                         ),
                         onPressed: () => _copyJson(allModified: false),
-                        // l10n-ignore: Dev-only copy JSON button
+                        // l10n-ignore: Dev-only copy slot JSON button
                         child: const Text(
-                          'JSON kopieren',
+                          'Slot JSON',
+                          style: TextStyle(fontSize: 11),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: OutlinedButton(
+                        key: const Key('scene-inspector-copy-all'),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(0, 38),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 8,
+                          ),
+                          foregroundColor: Colors.lightGreenAccent,
+                          side: const BorderSide(
+                            color: Colors.lightGreenAccent,
+                          ),
+                        ),
+                        onPressed: () => _copyJson(allModified: true),
+                        // l10n-ignore: Dev-only copy all modified JSON button
+                        child: const Text(
+                          'Alle JSON',
                           style: TextStyle(fontSize: 11),
                         ),
                       ),
@@ -381,9 +408,10 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
                     OutlinedButton(
                       key: const Key('scene-inspector-reset-slot'),
                       style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 38),
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 6,
+                          horizontal: 10,
+                          vertical: 8,
                         ),
                         foregroundColor: Colors.white70,
                         side: const BorderSide(color: Colors.white30),
@@ -420,9 +448,11 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
 }
 
 /// Visual selection outline (white for the active asset), optional green bounds
-/// box, red anchor dot, coordinate badge, and touch-drag handle for a slot.
-class SceneSlotBoundsOverlay extends StatelessWidget {
-  /// Wraps [child] with selection outline, optional debug box, and drag handle.
+/// box, red anchor dot, coordinate badge, one-finger drag, and two-finger
+/// pinch-scale gestures for a slot.
+class SceneSlotBoundsOverlay extends StatefulWidget {
+  /// Wraps [child] with selection outline, optional debug box, and touch
+  /// gestures.
   const SceneSlotBoundsOverlay({
     required this.slot,
     required this.isSelected,
@@ -431,6 +461,7 @@ class SceneSlotBoundsOverlay extends StatelessWidget {
     this.showDetails = true,
     this.onTapSelect,
     this.onDragDelta,
+    this.onScaleFactor,
     super.key,
   });
 
@@ -449,26 +480,66 @@ class SceneSlotBoundsOverlay extends StatelessWidget {
   /// Optional tap handler to select this slot in the drawer.
   final VoidCallback? onTapSelect;
 
-  /// Optional pan-update handler receiving screen-space drag deltas.
+  /// Optional single-finger drag handler receiving screen-space deltas.
   final ValueChanged<Offset>? onDragDelta;
+
+  /// Optional two-finger pinch handler receiving incremental scale factors.
+  final ValueChanged<double>? onScaleFactor;
 
   /// Underlying sprite widget.
   final Widget child;
 
   @override
+  State<SceneSlotBoundsOverlay> createState() => _SceneSlotBoundsOverlayState();
+}
+
+class _SceneSlotBoundsOverlayState extends State<SceneSlotBoundsOverlay> {
+  double _lastScale = 1;
+
+  void _handleScaleStart(ScaleStartDetails details) {
+    _lastScale = 1;
+    if (!widget.isSelected) {
+      widget.onTapSelect?.call();
+    }
+  }
+
+  void _handleScaleUpdate(ScaleUpdateDetails details) {
+    if (!widget.isSelected) return;
+    if (details.pointerCount >= 2 && widget.onScaleFactor != null) {
+      final deltaFactor = details.scale / _lastScale;
+      _lastScale = details.scale;
+      if (deltaFactor.isFinite &&
+          deltaFactor > 0 &&
+          (deltaFactor - 1).abs() > 0.002) {
+        widget.onScaleFactor!(deltaFactor);
+      }
+      return;
+    }
+    if (widget.onDragDelta != null && details.focalPointDelta != Offset.zero) {
+      widget.onDragDelta!(details.focalPointDelta);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final slot = widget.slot;
+    final isSelected = widget.isSelected;
+    final showDetails = widget.showDetails;
     final borderColor = isSelected ? Colors.white : Colors.lightGreenAccent;
     final showBorder = isSelected || showDetails;
     return GestureDetector(
-      behavior: HitTestBehavior.translucent,
-      onTap: onTapSelect,
-      onPanUpdate: isSelected && onDragDelta != null
-          ? (details) => onDragDelta!(details.delta)
+      behavior: HitTestBehavior.opaque,
+      onTap: widget.onTapSelect,
+      onScaleStart: widget.onDragDelta != null || widget.onScaleFactor != null
+          ? _handleScaleStart
+          : null,
+      onScaleUpdate: widget.onDragDelta != null || widget.onScaleFactor != null
+          ? _handleScaleUpdate
           : null,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          child,
+          widget.child,
           if (showBorder)
             Positioned.fill(
               child: IgnorePointer(
@@ -499,7 +570,7 @@ class SceneSlotBoundsOverlay extends StatelessWidget {
             Positioned.fill(
               child: IgnorePointer(
                 child: Align(
-                  alignment: anchorAlignment,
+                  alignment: widget.anchorAlignment,
                   child: Container(
                     width: 7,
                     height: 7,
@@ -558,17 +629,17 @@ class _DpadControls extends StatelessWidget {
     Widget dirButton(Key key, IconData icon, double dx, double dy) => InkWell(
       key: key,
       onTap: () => onNudge(dx, dy),
-      borderRadius: BorderRadius.circular(6),
+      borderRadius: BorderRadius.circular(8),
       child: Container(
-        width: 30,
-        height: 28,
+        width: 44,
+        height: 44,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: Colors.white12,
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(8),
           border: Border.all(color: Colors.white30),
         ),
-        child: Icon(icon, size: 18, color: Colors.white),
+        child: Icon(icon, size: 24, color: Colors.white),
       ),
     );
 
@@ -799,19 +870,21 @@ class _SmallBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) => InkWell(
     onTap: onTap,
-    borderRadius: BorderRadius.circular(4),
+    borderRadius: BorderRadius.circular(6),
     child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+      constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       decoration: BoxDecoration(
         color: Colors.white12,
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: Colors.white24),
       ),
       alignment: Alignment.center,
       child: Text(
         label,
         style: const TextStyle(
           color: Colors.white,
-          fontSize: 10.5,
+          fontSize: 12,
           fontWeight: FontWeight.w700,
         ),
       ),

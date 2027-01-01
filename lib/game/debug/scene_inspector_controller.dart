@@ -278,6 +278,22 @@ class SceneInspectorController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Scales the currently selected slot multiplicatively by [factor]
+  /// (used for two-finger pinch scaling in the scene asset editor).
+  void scaleSelectedByFactor(double factor) {
+    final slot = selectedSlot;
+    if (slot == null || !factor.isFinite || factor <= 0) return;
+    final current = tweakFor(slot.slotId);
+    final currentScale = (slot.scale + current.dScale).clamp(0.05, 5.0);
+    final targetScale = (currentScale * factor).clamp(0.05, 5.0);
+    final nextDScale = double.parse(
+      (targetScale - slot.scale).toStringAsFixed(3),
+    );
+    if (nextDScale == current.dScale) return;
+    _slotTweaks[slot.slotId] = current.copyWith(dScale: nextDScale);
+    notifyListeners();
+  }
+
   /// Resets tweaks for the currently selected slot.
   void resetSelectedSlot() {
     final id = _selectedSlotId;
@@ -436,6 +452,11 @@ class SceneInspectorController extends ChangeNotifier {
       'y': double.parse(eff.y.toStringAsFixed(1)),
       'scale': double.parse(eff.scale.toStringAsFixed(3)),
       'anchor': eff.anchor,
+      'spawn_chance': eff.spawnChance,
+      'pick_mode': eff.pickMode,
+      if (eff.interactionId != null) 'interaction_id': eff.interactionId,
+      if (eff.pool.isNotEmpty) 'pool': eff.pool,
+      if (eff.stateChain.isNotEmpty) 'state_chain': eff.stateChain,
       'selected_ref': ?activeRef,
     };
   }

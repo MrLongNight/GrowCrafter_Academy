@@ -194,8 +194,8 @@ class _TentInteriorStageState extends State<TentInteriorStage> {
                 seenProductIds,
               ),
               Positioned(
-                left: 8,
-                top: 8,
+                left: 12,
+                bottom: 12,
                 child: IconButton.filledTonal(
                   key: const Key('tent-close'),
                   tooltip: 'Zelt schließen',
