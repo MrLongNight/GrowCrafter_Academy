@@ -1,0 +1,445 @@
+{
+  "id": "T1_E04_pool",
+  "questions": [
+    {
+      "id": "t1_e04_q01",
+      "partId": "T1_E04",
+      "sectionRef": "basiswissen-substrat",
+      "text": "Welche zwei Eigenschaften muss ein geeignetes Kultursubstrat gleichzeitig unterstützen?",
+      "answers": [
+        "Wasserverfügbarkeit und ausreichende Luftporen.",
+        "Maximale Verdichtung und dauerhafte Sättigung.",
+        "Ausschließlich Nährstoffspeicherung ohne Luftaustausch.",
+        "Vollständige Wasserabweisung."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt Wasser- und Lufthaushalt als gemeinsam notwendige Eigenschaften eines Wurzelraums.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q02",
+      "partId": "T1_E04",
+      "sectionRef": "basiswissen-luftporositaet",
+      "text": "Was bezeichnet Luftporosität im Dossier?",
+      "answers": [
+        "Den Anteil des Substratvolumens, der nach dem Abtropfen mit Luft gefüllt ist.",
+        "Den Anteil gelöster Nährstoffe im Gießwasser.",
+        "Das gesamte Volumen des Pflanzgefäßes.",
+        "Die Geschwindigkeit des Wasserabflusses."
+      ],
+      "correctIndex": 0,
+      "explanation": "Luftporosität ist im Dossier als luftgefüllter Porenanteil nach dem Abtropfen definiert.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q03",
+      "partId": "T1_E04",
+      "sectionRef": "basiswissen-wasserhaltevermoegen",
+      "text": "Was beschreibt das Wasserhaltevermögen eines Substrats?",
+      "answers": [
+        "Seine Fähigkeit, Wasser gegen die Schwerkraft zurückzuhalten.",
+        "Die Menge an Luft, die ein Ventilator bewegt.",
+        "Die elektrische Leitfähigkeit eines Gefäßes.",
+        "Die Größe der Drainageöffnung."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier definiert Wasserhaltevermögen als Zurückhalten von Wasser gegen die Schwerkraft.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q04",
+      "partId": "T1_E04",
+      "sectionRef": "basiswissen-naehrstoffpufferung",
+      "text": "Was bedeutet Nährstoffpufferung?",
+      "answers": [
+        "Nährstoffe zeitweise speichern und wieder an die Bodenlösung abgeben zu können.",
+        "Jede Nährstoffaufnahme dauerhaft verhindern.",
+        "Nur den pH-Wert des Gießwassers messen.",
+        "Eine Drainageöffnung ersetzen."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Definition im Dossier beschreibt zeitweilige Speicherung und spätere Abgabe von Nährstoffen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q05",
+      "partId": "T1_E04",
+      "sectionRef": "zusammenhaenge-poren",
+      "text": "Welche Aussage zu größeren und kleineren Poren entspricht der Dossier-Erklärung?",
+      "answers": [
+        "Größere Poren entwässern tendenziell leichter; kleinere Poren halten Wasser stärker zurück.",
+        "Alle Poren verhalten sich unabhängig von ihrer Größe gleich.",
+        "Kleinere Poren sind grundsätzlich vollständig luftgefüllt.",
+        "Größere Poren speichern stets mehr Wasser gegen die Schwerkraft."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier unterscheidet den Wasser- und Lufthaushalt nach Porengröße.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q06",
+      "partId": "T1_E04",
+      "sectionRef": "zusammenhaenge-verdichtung",
+      "text": "Welche Folge kann eine dauerhaft wassergesättigte, verdichtete Substratstruktur haben?",
+      "answers": [
+        "Der Anteil luftgefüllter Poren kann abnehmen.",
+        "Die Luftporosität steigt zwangsläufig unbegrenzt.",
+        "Die Drainageöffnungen werden größer.",
+        "Die Nährstoffpufferung wird automatisch vollständig."
+      ],
+      "correctIndex": 0,
+      "explanation": "Feine oder verdichtete Strukturen können bei dauerhafter Sättigung luftgefüllte Poren verlieren.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q07",
+      "partId": "T1_E04",
+      "sectionRef": "basiswissen-drainage",
+      "text": "Welche Funktion haben freie Öffnungen im Gefäßboden?",
+      "answers": [
+        "Sie ermöglichen den Abfluss überschüssigen Wassers.",
+        "Sie erhöhen automatisch die Nährstoffkonzentration.",
+        "Sie ersetzen die Struktur des Substrats.",
+        "Sie verhindern jeden Wasserverlust durch Verdunstung."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt Drainageöffnungen als Weg für überschüssiges Wasser.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q08",
+      "partId": "T1_E04",
+      "sectionRef": "fehler-vermeiden-kies",
+      "text": "Welche Aussage über eine Kiesschicht am Gefäßboden ist laut Dossier zutreffend?",
+      "answers": [
+        "Sie ersetzt keine fehlenden Abflussöffnungen.",
+        "Sie macht jedes Gefäß unabhängig von seiner Konstruktion drainiert.",
+        "Sie garantiert mehr nutzbaren Wurzelraum.",
+        "Sie beseitigt die Bedeutung der Substratstruktur."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier warnt ausdrücklich davor, eine Kiesschicht als Ersatz für Drainageöffnungen zu behandeln.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q09",
+      "partId": "T1_E04",
+      "sectionRef": "fehler-vermeiden-untersetzer",
+      "text": "Wie sollte ein Untersetzer im beschriebenen Grundmodell eingeordnet werden?",
+      "answers": [
+        "Er fängt ablaufendes Wasser auf, sollte aber nicht dauerhaft ein stehendes Wasserreservoir bilden.",
+        "Er muss dauerhaft bis zum Rand mit Wasser gefüllt sein.",
+        "Er ersetzt die Abflussöffnungen im Gefäßboden.",
+        "Er verändert die Porengrößen des Substrats."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier nennt den Untersetzer als Auffangmöglichkeit und warnt vor dauerhaft stehendem Wasser.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q10",
+      "partId": "T1_E04",
+      "sectionRef": "zusammenhaenge-gefaess",
+      "text": "Warum beeinflussen Gefäßhöhe und -geometrie den Wasserhaushalt?",
+      "answers": [
+        "Sie beeinflussen, wie Wasser nach der Bewässerung im Substratprofil verteilt bleibt.",
+        "Sie bestimmen allein die chemische Zusammensetzung des Substrats.",
+        "Sie machen die Partikelgrößen bedeutungslos.",
+        "Sie ersetzen die Drainage."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier erläutert, dass Geometrie und Höhe die Wasserverteilung im Gefäß beeinflussen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q11",
+      "partId": "T1_E04",
+      "sectionRef": "zusammenhaenge-zuschlagstoffe",
+      "text": "Warum beschreibt ein einzelner Zuschlagstoff wie Perlit die Substrateignung nicht vollständig?",
+      "answers": [
+        "Weil Ausgangsmaterial, Partikelgrößen, Gesamtporenverteilung und Strukturstabilität ebenfalls relevant sind.",
+        "Weil Zuschlagstoffe grundsätzlich keine physikalischen Eigenschaften besitzen.",
+        "Weil nur die Farbe eines Substrats entscheidend ist.",
+        "Weil die Gefäßform alle Substrateigenschaften aufhebt."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier betont, dass ein einzelner Bestandteil nicht die Eigenschaften des gesamten Gemischs repräsentiert.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q12",
+      "partId": "T1_E04",
+      "sectionRef": "spielbezug-kategorien",
+      "text": "Welche Eigenschaften werden im Spielmodell zur qualitativen Substratklassifikation verwendet?",
+      "answers": [
+        "Strukturstabilität, Wasserhaltevermögen und Nährstoffpufferung.",
+        "Nur Farbe, Preis und Verpackungsgröße.",
+        "Ausschließlich pH-Wert und Gefäßgewicht.",
+        "Nur die Höhe des Pflanzgefäßes."
+      ],
+      "correctIndex": 0,
+      "explanation": "Diese drei qualitativen Kategorien nennt das Dossier ausdrücklich für das Spielmodell.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q13",
+      "partId": "T1_E04",
+      "sectionRef": "spielbezug-gefaesse",
+      "text": "Welche Merkmale besitzt ein Gefäß im beschriebenen Spielmodell?",
+      "answers": [
+        "Ein Volumen und ein Drainage-Merkmal.",
+        "Nur eine Farbe und eine Marke.",
+        "Eine gesetzliche Zulassungsnummer für Substrate.",
+        "Einen festen Nährstoffgehalt unabhängig vom Inhalt."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier nennt Volumen und Drainage als abstrahierte Gefäßmerkmale.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q14",
+      "partId": "T1_E04",
+      "sectionRef": "zusammenhaenge-anzucht",
+      "text": "Wie unterscheidet das Dossier die qualitative Anzuchtmischung von allgemeiner Pflanzerde?",
+      "answers": [
+        "Die Anzuchtmischung wird als schwach vorgedüngt, die allgemeine Pflanzerde als stärker gepuffert beschrieben.",
+        "Die Anzuchtmischung enthält grundsätzlich keine Poren.",
+        "Allgemeine Pflanzerde besitzt keine Wasserhaltefähigkeit.",
+        "Beide werden mit universellen Salzgehalten festgelegt."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Unterscheidung ist im Dossier qualitativ beschrieben; konkrete Salzgehalte werden nicht abgeleitet.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q15",
+      "partId": "T1_E04",
+      "sectionRef": "keimungsforschung-evidenz",
+      "text": "Welche Aussage zu den Keimungsergebnissen von Geneve et al. (2022) ist fachlich angemessen?",
+      "answers": [
+        "Die Ergebnisse beziehen sich auf zwei untersuchte Industriehanf-Kultivare und deren Versuchsbedingungen.",
+        "Sie legen ein identisches Temperaturoptimum für jede Genetik fest.",
+        "Sie beweisen, dass Umgebungsbedingungen keine Rolle spielen.",
+        "Sie sind eine gesetzliche Temperaturvorgabe."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier begrenzt die Übertragbarkeit ausdrücklich auf das untersuchte Versuchsmaterial und den Versuchsaufbau.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q16",
+      "partId": "T1_E04",
+      "sectionRef": "keimungsforschung-vergleich",
+      "text": "Warum dürfen die Ergebnisse von Dumani et al. (2024) nicht pauschal als universelles Temperaturoptimum gelten?",
+      "answers": [
+        "Die Studie untersuchte lokale Ecotypen unter spezifischen Versuchsbedingungen.",
+        "Die Studie maß ausschließlich die Farbe von Gefäßen.",
+        "Die Studie untersuchte keine Samen.",
+        "Alle Ecotypen sind definitionsgemäß genetisch identisch."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier weist auf lokale Ecotypen und die begrenzte Übertragbarkeit der Ergebnisse hin.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q17",
+      "partId": "T1_E04",
+      "sectionRef": "keimungsforschung-modell",
+      "text": "Wie sind Temperatur- und Zeitangaben im vereinfachten Spielmodell zu verstehen?",
+      "answers": [
+        "Als gekennzeichnete Modellannahmen beziehungsweise Beobachtungswerte, nicht als universelle biologische Grenzwerte oder feste Fristen.",
+        "Als garantierte Werte für jedes Saatgut.",
+        "Als gesetzliche Mindest- und Höchstwerte.",
+        "Als Messwerte, die unabhängig vom Versuchsaufbau gelten."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier kennzeichnet Korridore und Zeitspannen ausdrücklich als kontextabhängige Modellannahmen beziehungsweise Beobachtungswerte.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q18",
+      "partId": "T1_E04",
+      "sectionRef": "rechtlicher-rahmen",
+      "text": "Welche Grenze nennt § 9 Abs. 1 KCanG laut dem Dossier für den gleichzeitigen privaten Eigenanbau volljähriger Personen?",
+      "answers": [
+        "Höchstens drei Cannabispflanzen am Wohnsitz oder gewöhnlichen Aufenthalt.",
+        "Höchstens fünf Pflanzen an jedem beliebigen Ort.",
+        "Eine unbegrenzte Zahl, sofern Substrat verwendet wird.",
+        "Höchstens eine Pflanze pro Gefäß unabhängig von der Personenzahl."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier ordnet die Saatgut-Simulation in die Grenze von höchstens drei gleichzeitig angebauten Pflanzen pro volljähriger Person ein.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q19",
+      "partId": "T1_E04",
+      "sectionRef": "fehler-vermeiden-nass",
+      "text": "Welche Schlussfolgerung ist im Dossier als Fehler markiert?",
+      "answers": [
+        "Dauerhaft nasses Substrat sei automatisch besser mit Wasser versorgt.",
+        "Wurzeln benötigen Wasser und Sauerstoff.",
+        "Drainageöffnungen ermöglichen den Abfluss überschüssigen Wassers.",
+        "Forschungsergebnisse hängen von den Versuchsbedingungen ab."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier warnt vor der Gleichsetzung von dauerhaft nassem Substrat mit besserer Versorgung.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e04_q20",
+      "partId": "T1_E04",
+      "sectionRef": "qm-evidenzgrenzen",
+      "text": "Welche Aussage sollte ein Lerntext zu Substrat- und Keimungsforschung vermeiden?",
+      "answers": [
+        "Ein einzelner Studienwert gelte unabhängig von Genotyp, Material und Versuchsaufbau universell.",
+        "Forschungsergebnisse müssen im Kontext ihrer Versuchsbedingungen gelesen werden.",
+        "Das Spielmodell ist eine qualitative Vereinfachung.",
+        "Die Eignung eines Substrats hängt von mehreren Eigenschaften ab."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier hebt die Abhängigkeit der Ergebnisse von Substrat, Sorte und Versuchsbedingungen hervor.",
+      "difficulty": "hard",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://www.gesetze-im-internet.de/kcang/__9.html"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
