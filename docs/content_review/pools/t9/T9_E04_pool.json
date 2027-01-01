@@ -1,0 +1,445 @@
+{
+  "id": "T9_E04_pool",
+  "questions": [
+    {
+      "id": "t9_e04_q01",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "wasseraktivitaet",
+      "text": "Was beschreibt die Wasseraktivität (aw)?",
+      "answers": [
+        "Den gesamten Wassergehalt eines Materials",
+        "Die Verfügbarkeit von Wasser für biologische und chemische Prozesse",
+        "Die relative Lichtintensität",
+        "Die Anzahl sichtbarer Pilzkolonien"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wasseraktivität beschreibt verfügbares Wasser und ist nicht mit dem Gesamtwassergehalt gleichzusetzen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q02",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "messgroessen",
+      "text": "Warum sind relative Luftfeuchtigkeit und Wasseraktivität nicht gleichbedeutend?",
+      "answers": [
+        "Sie beziehen sich auf unterschiedliche Größen: Umgebungsluft beziehungsweise Wasserverfügbarkeit im Material",
+        "Beide messen ausschließlich die Temperatur",
+        "Wasseraktivität ist immer exakt doppelt so hoch",
+        "Relative Luftfeuchtigkeit misst direkt Mykotoxine"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ein Raumluftwert beschreibt nicht unmittelbar die Wasserverfügbarkeit in einer Materialprobe.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q03",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "raumwerte",
+      "text": "Welche Aussage zu einem einzelnen Raum-Feuchtemesswert ist fachlich korrekt?",
+      "answers": [
+        "Er beweist die Sicherheit jeder Probe",
+        "Er ersetzt mikrobiologische Analytik",
+        "Er liefert Kontext, aber keine Sicherheitsfreigabe des Materials",
+        "Er bestimmt den Mykotoxingehalt"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lokale Mikroklimata und Probenunterschiede begrenzen die Aussagekraft eines einzelnen Raumwerts.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q04",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "mikroklima",
+      "text": "Was bezeichnet ein Mikroklima in diesem Dossier?",
+      "answers": [
+        "Das Klima einer ganzen Region",
+        "Lokale Bedingungen innerhalb oder unmittelbar an Pflanzenmaterial",
+        "Die mittlere Jahrestemperatur",
+        "Eine standardisierte Laboratmosphäre"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lokale Bedingungen können von den Messwerten im übrigen Raum abweichen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q05",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "sichtkontrolle",
+      "text": "Welche Aussage über sichtbaren Schimmel ist angemessen?",
+      "answers": [
+        "Nur sichtbarer Bewuchs kann gesundheitlich relevant sein",
+        "Sichtbar unauffälliges Material ist automatisch unbelastet",
+        "Eine Sichtkontrolle kann Auffälligkeiten erkennen, schließt Belastung aber nicht aus",
+        "Geruch ist ein vollständiger Labortest"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mikrobielle Belastung kann auch ohne sichtbare Auffälligkeiten vorliegen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q06",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "mykotoxine",
+      "text": "Was sind Mykotoxine?",
+      "answers": [
+        "Pflanzliche Farbstoffe",
+        "Von bestimmten Pilzen gebildete Stoffwechselprodukte, die gesundheitsschädlich sein können",
+        "Messwerte für Raumtemperatur",
+        "Bestandteile der Zellwand aller Pflanzen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mykotoxine sind pilzliche Stoffwechselprodukte mit möglicher gesundheitlicher Relevanz.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q07",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "fehlervermeidung",
+      "text": "Warum ist das Entfernen eines sichtbaren auffälligen Bereichs kein Sicherheitsnachweis?",
+      "answers": [
+        "Weil dadurch jede Probe schwerer wird",
+        "Weil es weder verborgene Kontamination noch bereits gebildete Toxine ausschließt",
+        "Weil sichtbare Veränderungen immer harmlos sind",
+        "Weil Farbe den Erreger eindeutig bestimmt"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier warnt davor, Verdacht durch bloßes Entfernen sichtbarer Stellen als erledigt zu betrachten.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q08",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "pilzgattungen",
+      "text": "Welche Aussage zu Aspergillus und Penicillium passt zum Dossier?",
+      "answers": [
+        "Es handelt sich um Pilzgattungen, von denen bestimmte Vertreter Toxine bilden können",
+        "Es sind ausschließlich Pflanzenviren",
+        "Sie sind Messgeräte für Wasseraktivität",
+        "Sie kommen nur auf unbelebten Metallen vor"
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier nennt beide Gattungen im Zusammenhang mit toxinbildenden Pilzen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q09",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "laborpruefung",
+      "text": "Was kann eine mikrobiologische Laboruntersuchung gegenüber einer Sichtkontrolle leisten?",
+      "answers": [
+        "Sie liefert geeignete analytische Evidenz zur mikrobiellen Belastung",
+        "Sie garantiert ohne Probenahme absolute Sicherheit",
+        "Sie bestimmt automatisch den Genotyp",
+        "Sie ersetzt die Dokumentation der Probe"
+      ],
+      "correctIndex": 0,
+      "explanation": "Eine belastbare mikrobiologische Aussage benötigt geeignete Probenahme und analytische Verfahren.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q10",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "probenahme",
+      "text": "Warum ist die Probenahme für eine mikrobiologische Bewertung wichtig?",
+      "answers": [
+        "Weil alle Stellen eines Materials immer identisch sind",
+        "Weil Belastungen zwischen Proben und Bereichen variieren können",
+        "Weil sie die Raumtemperatur verändert",
+        "Weil sie Mykotoxine neutralisiert"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unterschiede zwischen Proben begrenzen die Übertragbarkeit eines Einzelbefunds.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q11",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "evidenzgrenzen",
+      "text": "Welche Schlussfolgerung ist aus einer Studie zu Industriehanf zulässig?",
+      "answers": [
+        "Ihre Ergebnisse gelten unverändert für alle Genotypen",
+        "Sie beweist eine universelle sichere Prozessvorschrift",
+        "Befunde gelten zunächst für die untersuchten Sorten und Versuchsbedingungen",
+        "Sie macht weitere Untersuchungen überflüssig"
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier betont die begrenzte Übertragbarkeit experimenteller Ergebnisse.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q12",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "studienkontext",
+      "text": "Welche Faktoren können die Übertragbarkeit eines Versuchsergebnisses begrenzen?",
+      "answers": [
+        "Nur der Name der Zeitschrift",
+        "Sorte, Ausgangsbelastung, Probenahme und Messmethodik",
+        "Ausschließlich die Schriftgröße der Publikation",
+        "Nur das Veröffentlichungsjahr"
+      ],
+      "correctIndex": 1,
+      "explanation": "Diese Faktoren werden im Dossier ausdrücklich als Kontextgrenzen genannt.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q13",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "chemie_mikrobiologie",
+      "text": "Welche Aussage trennt chemische Stabilität und mikrobiologische Sicherheit korrekt?",
+      "answers": [
+        "Eine Farbänderung beweist mikrobiologische Unbedenklichkeit",
+        "Beide Begriffe sind identisch",
+        "Chemische Veränderungen und mikrobielle Sicherheit sind getrennte Bewertungsdimensionen",
+        "Geruch misst beide Dimensionen exakt"
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier warnt davor, Farb- oder Geruchsänderungen als Ersatz für mikrobiologische Prüfung zu verwenden.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q14",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "geruchsgrenze",
+      "text": "Was sagt ein unauffälliger Geruch über mögliche Mykotoxine aus?",
+      "answers": [
+        "Er schließt sie sicher aus",
+        "Er quantifiziert sie zuverlässig",
+        "Er ersetzt die Laboranalytik",
+        "Er erlaubt keinen verlässlichen Ausschluss möglicher Mykotoxine"
+      ],
+      "correctIndex": 3,
+      "explanation": "Geruch ist kein analytischer Nachweis für die Abwesenheit von Toxinen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q15",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "spielmodell_licht",
+      "text": "Welche Rolle hat der Lichtstatus im beschriebenen Spielmodell?",
+      "answers": [
+        "Er dokumentiert eine Umgebungsvariable, ist aber keine mikrobiologische Freigabe",
+        "Er beweist die Abwesenheit von Pilzen",
+        "Er misst direkt die Wasseraktivität im Material",
+        "Er ersetzt den Prüfstatus"
+      ],
+      "correctIndex": 0,
+      "explanation": "Der Lichtstatus ist getrennt von mikrobiologischer Sicherheit zu führen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q16",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "spielmodell_warnung",
+      "text": "Wie sollte das Spiel einen sichtbaren Warnbefund behandeln?",
+      "answers": [
+        "Automatisch als laborgeprüft markieren",
+        "Ignorieren, wenn Raumwerte unauffällig sind",
+        "Als Warnsignal erfassen und vom Laborprüfstatus unterscheiden",
+        "Einen exakten Toxingehalt berechnen"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ein Sichtbefund ist ein Warnsignal, aber kein Laborbefund.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q17",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "pruefstatus",
+      "text": "Welche drei Zustände unterscheidet der Prüfstatus im Dossier?",
+      "answers": [
+        "Neu, alt und archiviert",
+        "Nicht untersucht, auffällig und laborgeprüft",
+        "Hell, mittel und dunkel",
+        "Trocken, feucht und nass"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Spielmodell führt diese drei getrennten Prüfzustände.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q18",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "chargenbewertung",
+      "text": "Warum darf ein Raumwert nicht als Freigabe für eine ganze Charge gelten?",
+      "answers": [
+        "Weil Sensoren grundsätzlich keine Werte liefern",
+        "Weil die Luftfeuchtigkeit gesetzlich immer konstant ist",
+        "Weil lokale Bedingungen und Probenbelastungen variieren können",
+        "Weil Temperatur keinen Einfluss auf Mikroorganismen hat"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ein einzelner Umgebungswert bildet Unterschiede innerhalb des Materials nicht zuverlässig ab.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q19",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "feuchtigkeit",
+      "text": "Welche Aussage beschreibt den Zusammenhang von Feuchtigkeit und mikrobiellem Wachstum angemessen?",
+      "answers": [
+        "Feuchtigkeit ist ein wesentlicher Einflussfaktor, aber kein alleiniger Sicherheitsindikator",
+        "Feuchtigkeit verhindert grundsätzlich jedes Pilzwachstum",
+        "Nur Licht entscheidet über mikrobielles Wachstum",
+        "Raumfeuchte bestimmt exakt die Keimzahl jeder Probe"
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt Feuchtigkeit als wichtigen Einflussfaktor, nicht als vollständige Risikobewertung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e04_q20",
+      "partId": "t9_e04_drying_microbial_risk",
+      "sectionRef": "modellgrenze",
+      "text": "Was ist die zentrale Grenze des Lernmodells?",
+      "answers": [
+        "Es erstellt eine verbindliche mikrobiologische Zertifizierung",
+        "Es liefert universelle Klimaparameter",
+        "Es ersetzt Laboranalysen durch Sichtkontrolle",
+        "Es vermittelt Risikozusammenhänge, gibt aber keine Prozessparameter oder Sicherheitsfreigabe vor"
+      ],
+      "correctIndex": 3,
+      "explanation": "Das Dossier ist auf Risikowissen und Evidenzgrenzen beschränkt und enthält keine operativen Prozessvorgaben.",
+      "difficulty": "hard",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://doi.org/10.3390/plants14030414",
+        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
