@@ -472,41 +472,6 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                       ),
                     ],
                   ),
-<<<<<<< Updated upstream
-                  const SizedBox(height: 12),
-                  Expanded(
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
-                      child: SizedBox(
-                        key: const Key('grow-room-status-panel'),
-                        height: (MediaQuery.sizeOf(context).height * 0.18)
-                            .clamp(88.0, 176.0),
-                        child: Container(
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            color: const Color(0xE612211D),
-                            borderRadius: BorderRadius.circular(18),
-                            border: Border.all(color: const Color(0x557FA58F)),
-                          ),
-                          child: game == null
-                              ? Center(
-                                  child: Text(
-                                    AppLocalizations.of(context)!
-                                        .legacy_shop_loading_game_state,
-                                    style: const TextStyle(color: Colors.white),
-                                  ),
-                                )
-                              : ListView(
-                                  padding: const EdgeInsets.all(16),
-                                  children: [
-                                    if (game.player.jobId != null &&
-                                        !_isAtHome(game))
-                                      _workScheduleNotice(game),
-                                  ],
-                                ),
-                        ),
-                      ),
-=======
                   const Spacer(),
                   if (game != null &&
                       game.player.jobId != null &&
@@ -514,7 +479,6 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 4),
                       child: _workScheduleNotice(game),
->>>>>>> Stashed changes
                     ),
                 ],
               ),
