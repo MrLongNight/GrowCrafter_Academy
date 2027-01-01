@@ -47,7 +47,7 @@
 
 ## `CONTENT-04` · `P1` · `READY_FOR_QM` — T8 Basis-Textdateien (Genetik/Samen ohne Klone in 1.0 — DE + EN + Fragenpools)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/08_Recherche_Track8_Genetiker_Samen_und_Stecklinge.md`, `docs/content_review/part_template.md`
-- **Ziel-Dateien:** `docs/content_review/t8/T8_E01.md` (`reviewStatus: needsReview`; weitere Einheiten separat als `CONTENT-23`/`CONTENT-24`).
+- **Ziel-Dateien:** `docs/content_review/t8/T8_E02.md` (`reviewStatus: needsReview`). Weitere Einheiten separat als `CONTENT-24`.
 - **Status:** `READY_FOR_QM` — Code-/Inhalts-Commit `17d7e46bf8af3dbdbcd24f5e6ea80a3a23bb68fd`; DEV · Build Pipeline Run-ID `53046711986` (Run #642, SUCCESS auf nachfolgendem main-Stand `a9f815b2859fa070697f4a364e3e7616561329c1`, der den Inhalts-Commit enthält).
 
 ## `AUDIO-05B` · `P1` · `BLOCKED` *(wartet auf Nutzer-Hörfreigabe der OGG-Cues)* — Freigegebene OGG-Cues anbinden
