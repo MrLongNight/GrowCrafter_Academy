@@ -29,7 +29,7 @@ String redactSensitiveData(String value) {
       .replaceAll(_bearerPattern, 'Bearer [REDACTED_TOKEN]')
       .replaceAllMapped(
         _secretAssignmentPattern,
-        (match) => '\${match.group(1)}\${match.group(2)}[REDACTED_SECRET]',
+        (match) => '$match.group(1)}$match.group(2)}[REDACTED_SECRET]',
       )
       .replaceAll(_userPathPattern, '[REDACTED_USER_PATH]');
 }
