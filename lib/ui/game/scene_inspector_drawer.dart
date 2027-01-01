@@ -363,7 +363,7 @@ class _SceneInspectorDrawerState extends State<SceneInspectorDrawer> {
                       child: OutlinedButton(
                         key: const Key('scene-inspector-copy-slot'),
                         style: OutlinedButton.styleFrom(
-                          minimumSize: const Size(0, 38),
+                          minimumSize: const Size(0, 44),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 6,
                             vertical: 8,
@@ -757,7 +757,8 @@ class _ToggleChip extends StatelessWidget {
     onTap: onTap,
     borderRadius: BorderRadius.circular(6),
     child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+      constraints: const BoxConstraints(minHeight: 44),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 8),
       decoration: BoxDecoration(
         color: active ? Colors.lightGreenAccent : Colors.white10,
         borderRadius: BorderRadius.circular(6),
@@ -872,7 +873,7 @@ class _SmallBtn extends StatelessWidget {
     onTap: onTap,
     borderRadius: BorderRadius.circular(6),
     child: Container(
-      constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
+      constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       decoration: BoxDecoration(
         color: Colors.white12,
