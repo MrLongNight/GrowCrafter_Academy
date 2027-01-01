@@ -1,6 +1,6 @@
 # agents.md – Arbeitsanweisungen für KI-Coding-Agents
 
-Version 2.3 · Stand 14.12.2026 · App-Name: „GrowCrafter Academy“
+Version 2.4 · Stand 31.12.2026 · App-Name: „GrowCrafter Academy“
 
 ## 1. Projekt in Kürze
 
@@ -9,13 +9,16 @@ Realistischer Cannabis-Grow-Simulator als **Lernspiel**: Wer im Spiel gut ernten
 Zielgruppe 18+. Der Spieler lebt virtuell in Deutschland, es gilt das KCanG („CanG“) unabhängig vom echten Standort.
 Sprachen: DE + EN. Offline-fähig, lokale Speicherung, kein Server, kein Account im MVP.
 
-## 2. Pflichtlektüre vor JEDEM Task (in dieser Reihenfolge)
+## 2. Pflichtlektüre vor jedem Task
 
+**Für die 3 Spezialisten-Lanes (`ENGINE`, `WORLD`, `CONTENT`, D-075/D-076) gilt die Kurzregel:** Lies nur `docs/implementation/TASKS.md`, deine Lane-Datei und die im gewählten Task genannten Dateien/Referenzen. `agents.md`, `ANFORDERUNGEN.md`, `COMPLIANCE.md`, `DECISIONS.md` und `Features-Implementierungsplan.md` nur bei übergreifenden, rechtlichen, Architektur- oder Feature-Fragen lesen; keine Volltexte pro 10-Minuten-Lauf.
+
+**Außerhalb der Lanes (klassische Phasen M0–M11/F1–F16):**
 1. `agents.md` (diese Datei)
-2. `docs/product/ANFORDERUNGEN.md` (Was soll das Spiel sein?)
-3. `docs/legal/COMPLIANCE.md` (Recht, Store-Regeln, Wortwahl, Marken)
-4. `docs/architecture/DECISIONS.md` (bisherige Entscheidungen, TBD-Werte)
-5. Der Task-Prompt aus `docs/implementation/MVP-Implementierungsplan.md` oder `docs/implementation/Features-Implementierungsplan.md`
+2. `docs/product/ANFORDERUNGEN.md`
+3. `docs/legal/COMPLIANCE.md`
+4. `docs/architecture/DECISIONS.md`
+5. Task-Prompt aus `docs/implementation/MVP-Implementierungsplan.md` oder `docs/implementation/Features-Implementierungsplan.md`
 6. Bei Asset-Themen: `docs/assets/ASSETS.md`
 
 **Vorrang bei Widerspruch:** docs/legal/COMPLIANCE.md > agents.md > docs/product/ANFORDERUNGEN.md > Task-Prompt.
@@ -25,7 +28,7 @@ Bei Widerspruch zwischen Task und diesen Dokumenten: **STOPP und konkrete Frage 
 
 - `main` ist der **einzige** Arbeits- und Integrationsbranch. Jeder Task wird direkt auf `main` umgesetzt.
 - Keine Task-, Feature- oder Release-Branches anlegen. Keine Pull Requests erstellen oder verwenden.
-- Änderungen in kleinen, nachvollziehbaren Commits direkt auf `main` speichern und pushen. Commit-Message: `[<Phase>] <TaskID>: <kurz was>` (z. B. `[M3] M3.2: Klimamodell Zelt`).
+- Änderungen in kleinen, nachvollziehbaren Commits direkt auf `main` speichern und pushen. Commit-Message in den Lanes: `[<TASK-ID>] <kurz was>` (z. B. `[DEV-19] l10n Getter erkennen`); klassische Phasen: `[<Phase>] <TaskID>: <kurz was>`.
 - Vor Änderungen den aktuellen `main`-Stand synchronisieren und den Arbeitsbaum prüfen. Keine fremden oder nicht zugehörigen Änderungen überschreiben.
 - **Lokale VM vs. GitHub-Connector (ChatGPT-Lanes):** Agenten **mit** lokaler VM führen vor dem Push eine Vorabprüfung aus (`dart format`, `flutter analyze --fatal-infos`, `flutter test`, `tool/check_coverage.py`, `tool/check.dart`). Spezialisten-Lanes über den **GitHub-Connector ohne lokale Shell/Flutter** committen Code und Tests **direkt per GitHub-API auf `main`** (kein lokales `git pull --rebase` und keine lokale Flutter-Ausführung erforderlich). Verbindlicher End-Nachweis und offizielles Build-Gate bleiben ausschließlich die **GitHub Actions (`DEV · Build Pipeline`)** auf `main`; ein Android-SDK wird lokal nicht vorausgesetzt.
 - Nach jedem Task direkt auf `main` committen und pushen (bei Batch-Läufen mehrere unabhängige Tasks hintereinander); anschließend GitHub Actions kontrollieren bzw. von QM/Manager prüfen lassen. Bei Fehlern Ursache in den Run-Logs ermitteln und direkt auf `main` korrigieren.
