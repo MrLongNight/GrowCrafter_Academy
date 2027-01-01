@@ -26,6 +26,7 @@ import 'package:growcrafter_academy/core/state/game_state.dart';
 import 'package:growcrafter_academy/game/debug/scene_inspector_controller.dart';
 import 'package:growcrafter_academy/game/equipment_frames_catalog.dart';
 import 'package:growcrafter_academy/game/interaction/interaction_controller.dart';
+import 'package:growcrafter_academy/game/plant_3d_inspector_modal.dart';
 import 'package:growcrafter_academy/game/tent_interior_stage.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/comic/comic_speech_bubble.dart';
@@ -322,6 +323,21 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
           ComicSpeechBubble(child: Text(l10n.tent_finger_check)),
           const SizedBox(height: 12),
           _buildPlantsSection(game, climate),
+          if (game.plants.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Align(
+              alignment: Alignment.centerRight,
+              child: FilledButton.icon(
+                key: const Key('grow-open-plant-3d-inspector'),
+                onPressed: () => showPlant3DInspectorModal(
+                  context,
+                  plantId: game.plants.first.id,
+                ),
+                icon: const Icon(Icons.search),
+                label: const Text('3D-Pflanze untersuchen'),
+              ),
+            ),
+          ],
         ],
       ),
     };
