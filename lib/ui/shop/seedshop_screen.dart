@@ -332,79 +332,72 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                                       l10n.seedshop_back_to_cleanroom_view,
                                 ),
                               ),
-                              LayoutBuilder(
-                                builder: (context, constraints) {
-                                  final stageRect =
-                                      SceneViewport.fitReferenceRect(
-                                        constraints.biggest,
-                                      );
-                                  final box =
-                                      SceneViewport.resolveNormalizedRect(
-                                        stageRect,
-                                        const Rect.fromLTWH(
-                                          0.12,
-                                          0.25,
-                                          0.17,
-                                          0.60,
-                                        ),
-                                      );
-                                  final width = math.max(box.width, 48.0);
-                                  final height = math.max(box.height, 48.0);
-                                  var left = box.center.dx - width / 2;
-                                  var top = box.center.dy - height / 2;
-                                  if (stageRect.width >= width) {
-                                    left = left
-                                        .clamp(
-                                          stageRect.left,
-                                          stageRect.right - width,
-                                        )
-                                        .toDouble();
-                                  }
-                                  if (stageRect.height >= height) {
-                                    top = top
-                                        .clamp(
-                                          stageRect.top,
-                                          stageRect.bottom - height,
-                                        )
-                                        .toDouble();
-                                  }
-                                  return Stack(
-                                    fit: StackFit.expand,
-                                    children: [
-                                      Positioned.fromRect(
-                                        rect: Rect.fromLTWH(
-                                          left,
-                                          top,
-                                          width,
-                                          height,
-                                        ),
-                                        child: Semantics(
-                                          container: true,
-                                          button: true,
-                                          label: 'Mother plant room airlock',
-                                          excludeSemantics: true,
-                                          child: Tooltip(
-                                            message:
-                                                'Mother plant room airlock',
-                                            child: Material(
-                                              color: Colors.transparent,
-                                              child: InkWell(
-                                                key: const Key(
-                                                  's02-hotspot-airlock',
-                                                ),
-                                                onTap: _toggleAirlock,
-                                                borderRadius:
-                                                    BorderRadius.circular(8),
-                                                splashColor: Colors.white24,
+                            ),
+                            LayoutBuilder(
+                              builder: (context, constraints) {
+                                final stageRect =
+                                    SceneViewport.fitReferenceRect(
+                                      constraints.biggest,
+                                    );
+                                final box = SceneViewport.resolveNormalizedRect(
+                                  stageRect,
+                                  const Rect.fromLTWH(0.12, 0.25, 0.17, 0.60),
+                                );
+                                final width = math.max(box.width, 48.0);
+                                final height = math.max(box.height, 48.0);
+                                var left = box.center.dx - width / 2;
+                                var top = box.center.dy - height / 2;
+                                if (stageRect.width >= width) {
+                                  left = left
+                                      .clamp(
+                                        stageRect.left,
+                                        stageRect.right - width,
+                                      )
+                                      .toDouble();
+                                }
+                                if (stageRect.height >= height) {
+                                  top = top
+                                      .clamp(
+                                        stageRect.top,
+                                        stageRect.bottom - height,
+                                      )
+                                      .toDouble();
+                                }
+                                return Stack(
+                                  fit: StackFit.expand,
+                                  children: [
+                                    Positioned.fromRect(
+                                      rect: Rect.fromLTWH(
+                                        left,
+                                        top,
+                                        width,
+                                        height,
+                                      ),
+                                      child: Semantics(
+                                        container: true,
+                                        button: true,
+                                        label: 'Mother plant room airlock',
+                                        excludeSemantics: true,
+                                        child: Tooltip(
+                                          message: 'Mother plant room airlock',
+                                          child: Material(
+                                            color: Colors.transparent,
+                                            child: InkWell(
+                                              key: const Key(
+                                                's02-hotspot-airlock',
                                               ),
+                                              onTap: _toggleAirlock,
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                              splashColor: Colors.white24,
                                             ),
                                           ),
                                         ),
                                       ),
-                                    ],
-                                  );
-                                },
-                              ),
+                                    ),
+                                  ],
+                                );
+                              },
                             ),
                           ],
                         ),

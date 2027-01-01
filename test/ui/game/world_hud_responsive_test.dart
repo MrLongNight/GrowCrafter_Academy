@@ -7,10 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  const viewports = <Size>[
-    Size(960, 540),
-    Size(1000, 450),
-  ];
+  const viewports = <Size>[Size(960, 540), Size(1000, 450)];
 
   for (final viewport in viewports) {
     testWidgets('world stage fits ${viewport.width}x${viewport.height}', (
@@ -76,46 +73,45 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            textScaler: const TextScaler.linear(1.3),
-          ),
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: const TextScaler.linear(1.3)),
           child: child!,
         ),
         home: WorldStageScreen(
-            registry: AssetRegistry.empty,
-            scene: SceneId.s03Wohnzimmer,
-            coins: 125,
-            nowUtc: DateTime.utc(2027, 1, 1, 12),
-            speedLabel: '1x',
-            labels: const WorldStageLabels(
-              scenes: {SceneId.s03Wohnzimmer: 'Wohnzimmer'},
-              mapShortcut: 'Karte',
-              coins: 'Münzen',
-              time: 'Zeit',
-              backpack: 'Rucksack',
-              phone: 'Telefon',
-              settings: 'Einstellungen',
-              tablet: 'Akademie',
-              notebook: 'Notizbuch',
-              bedroomDoor: 'Schlafzimmer',
-              apartmentDoor: 'Ausgang',
-              startShift: 'Schicht starten',
-              disposeSurplus: 'Entsorgen',
-              navigationTitle: 'Navigation',
-              back: 'Zurück',
-              character: 'Spieler',
-              livingRoom: 'Wohnzimmer',
-              jobWarehouse: 'Lager',
-              disposalStation: 'Entsorgung',
-              assetFallback: 'Szene nicht verfügbar',
-            ),
-            onNavigate: (_) {},
-            onOpenAcademy: () {},
-            onOpenBackpack: () {},
-            onOpenGrowLink: () {},
-            onOpenSettings: () {},
-            showFirstGrowChecklist: false,
+          registry: AssetRegistry.empty,
+          scene: SceneId.s03Wohnzimmer,
+          coins: 125,
+          nowUtc: DateTime.utc(2027, 1, 1, 12),
+          speedLabel: '1x',
+          labels: const WorldStageLabels(
+            scenes: {SceneId.s03Wohnzimmer: 'Wohnzimmer'},
+            mapShortcut: 'Karte',
+            coins: 'Münzen',
+            time: 'Zeit',
+            backpack: 'Rucksack',
+            phone: 'Telefon',
+            settings: 'Einstellungen',
+            tablet: 'Akademie',
+            notebook: 'Notizbuch',
+            bedroomDoor: 'Schlafzimmer',
+            apartmentDoor: 'Ausgang',
+            startShift: 'Schicht starten',
+            disposeSurplus: 'Entsorgen',
+            navigationTitle: 'Navigation',
+            back: 'Zurück',
+            character: 'Spieler',
+            livingRoom: 'Wohnzimmer',
+            jobWarehouse: 'Lager',
+            disposalStation: 'Entsorgung',
+            assetFallback: 'Szene nicht verfügbar',
           ),
+          onNavigate: (_) {},
+          onOpenAcademy: () {},
+          onOpenBackpack: () {},
+          onOpenGrowLink: () {},
+          onOpenSettings: () {},
+          showFirstGrowChecklist: false,
+        ),
       ),
     );
     await tester.pumpAndSettle();

@@ -19,28 +19,26 @@ void main() {
         for (final strain in catalog.availableForMvp) strain.id: strain,
       },
     );
-    final initial = GameState.initial(
-      nowUtc: start,
-      rng: SeededRng(8128),
-    ).copyWith(
-      plants: [
-        PlantState(
-          id: 'boost-neutrality-plant',
-          strainId: catalog.availableForMvp.first.id,
-          phenotype: const {},
-          stage: PlantStage.vegetative,
-          ageSimSeconds: 86400,
-          size: 0.5,
-          moisture: 60,
-          nutrients: 60,
-          health: 100,
-          stress: 0,
-          potSizeLiters: 10,
-          slotIndex: 0,
-          careStats: const {},
-        ),
-      ],
-    );
+    final initial = GameState.initial(nowUtc: start, rng: SeededRng(8128))
+        .copyWith(
+          plants: [
+            PlantState(
+              id: 'boost-neutrality-plant',
+              strainId: catalog.availableForMvp.first.id,
+              phenotype: const {},
+              stage: PlantStage.vegetative,
+              ageSimSeconds: 86400,
+              size: 0.5,
+              moisture: 60,
+              nutrients: 60,
+              health: 100,
+              stress: 0,
+              potSizeLiters: 10,
+              slotIndex: 0,
+              careStats: const {},
+            ),
+          ],
+        );
 
     GameState advanceAt(SpeedFactor factor, Duration realElapsed) {
       final end = start.add(realElapsed);
@@ -48,20 +46,13 @@ void main() {
         permanentFactor: SpeedFactor.x1,
         activeBoost: factor == SpeedFactor.x1
             ? null
-            : BoostState(
-                factor: factor,
-                startsAtUtc: start,
-                endsAtUtc: end,
-              ),
+            : BoostState(factor: factor, startsAtUtc: start, endsAtUtc: end),
       );
-      final simulatedElapsed = TimeController.segments(
-        start,
-        end,
-        settings,
-      ).fold<Duration>(
-        Duration.zero,
-        (total, segment) => total + segment.simDelta,
-      );
+      final simulatedElapsed = TimeController.segments(start, end, settings)
+          .fold<Duration>(
+            Duration.zero,
+            (total, segment) => total + segment.simDelta,
+          );
       return engine.advance(initial, simulatedElapsed).state;
     }
 
