@@ -27,9 +27,10 @@
 - **Code-SHA:** `9686dd71899949d0afb223cb410b5625e54df1ee` (Parser: `2fd2b1edaf14afb80fab199a7c1a2369524dd8db`).
 - Nachweis: `python3 -m unittest discover -s tool/ci -p 'test_check_arb_keys_in_code.py' -v` grün; `python3 tool/ci/check_arb_keys_in_code.py --json` liefert `missingKeys: []` und keine der 20 bisher falsch gemeldeten Schlüssel unter `unusedKeys`.
 
-## `DEV-22` · `P1` · `OPEN` — PyYAML für den Scope-Job reproduzierbar pinnen
-- **Ziel-Dateien (neu anlegen):** `tool/ci/requirements.txt` · **Ziel-Datei:** `.github/workflows/dev-build-pipeline.yml`
-- `PyYAML==6.0.2` in `tool/ci/requirements.txt`; im Scope-Job vor `Run scope parser unit tests` `actions/setup-python@v7` (Python `3.12`) und `python3 -m pip install --disable-pip-version-check -r tool/ci/requirements.txt` ergänzen. Permissions bleiben unverändert.
+## `DEV-22` · `P1` · `IN_PROGRESS` — PyYAML für den Scope-Job reproduzierbar pinnen
+- **Ziel-Dateien (neu angelegt):** `tool/ci/requirements.txt` · **Ziel-Datei:** `.github/workflows/dev-build-pipeline.yml`
+- `PyYAML==6.0.2` in `tool/ci/requirements.txt`; im Scope-Job vor `Run scope parser unit tests` `actions/setup-python@v7` (Python `3.12`) und `python3 -m pip install --disable-pip-version-check -r tool/ci/requirements.txt` ergänzt. Permissions bleiben unverändert.
+- **Code-SHA:** `e9f503243c2b178e8a795a0ad0deda4eac709906` (Dependency-Datei: `079d65450970841aa0f59e1183d9f0780bc28df1`).
 - Nachweis: `python3 -m unittest discover -s tool/ci -p 'test_check_workflows.py' -v` grün; Scope-Job grün.
 
 ## `DEV-20` · `P2` · `OPEN` — Read-only Workstock-Validator für die drei Lane-Dateien
