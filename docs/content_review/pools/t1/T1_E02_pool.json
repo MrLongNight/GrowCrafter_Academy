@@ -1,0 +1,445 @@
+{
+  "id": "T1_E02_pool",
+  "questions": [
+    {
+      "id": "t1_e02_q01",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "einstieg",
+      "text": "Welche drei Funktionen unterscheidet das Dossier bei der Luftführung im Zelt?",
+      "answers": [
+        "Abluft, Aktivkohlefilterung und Umluft.",
+        "Beleuchtung, Bewässerung und Heizung.",
+        "Zuluft, Düngung und Entfeuchtung.",
+        "Unterdruck, Beleuchtung und Bewässerung."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier trennt Wärme- und Feuchteabfuhr, Adsorption geeigneter gasförmiger Stoffe und interne Luftbewegung.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q02",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "kernbegriffe-abl luft",
+      "text": "Was ist im Dossier mit Abluft gemeint?",
+      "answers": [
+        "Luft, die innerhalb des Zelts im Kreis bewegt wird.",
+        "Luft, die aus dem Zelt abgeführt wird und Wärme sowie Wasserdampf transportiert.",
+        "Luft, die ausschließlich durch passive Öffnungen eintritt.",
+        "Luft, die im Filter gespeichert wird."
+      ],
+      "correctIndex": 1,
+      "explanation": "Abluft wird aus dem Zelt abgeführt und transportiert dabei Wärme und Wasserdampf.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q03",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "kernbegriffe-zuluft",
+      "text": "Welche Aufgabe hat die Zuluft im beschriebenen Grundaufbau?",
+      "answers": [
+        "Sie führt ausschließlich Geruchsstoffe ab.",
+        "Sie misst den Unterdruck.",
+        "Sie ermöglicht das Nachströmen von Raumluft, beispielsweise über lichtgeschützte Öffnungen.",
+        "Sie ersetzt den Abluftventilator."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier beschreibt nachströmende Raumluft über geeignete, lichtgeschützte Öffnungen im unteren Bereich.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q04",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "kernbegriffe-filter",
+      "text": "Was beschreibt die Adsorption am Aktivkohlefilter?",
+      "answers": [
+        "Geeignete gasförmige Moleküle lagern sich an der inneren Oberfläche der porösen Aktivkohle an.",
+        "Der Filter wandelt Wasserdampf vollständig in Sauerstoff um.",
+        "Der Filter erzeugt mechanisch den gesamten Luftstrom.",
+        "Der Filter misst die Temperatur im Zelt."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt die Bindung geeigneter VOC-Moleküle durch Adsorption an der porösen Aktivkohleoberfläche.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q05",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "kernbegriffe-umluft",
+      "text": "Was bedeutet Umluft in der Begriffssystematik des Dossiers?",
+      "answers": [
+        "Luftaustausch zwischen Gebäude und Außenluft.",
+        "Ausschließlich das Absaugen durch den Aktivkohlefilter.",
+        "Die Bewegung der Luft innerhalb des Zelts.",
+        "Der Druckausgleich zwischen zwei Gebäuden."
+      ],
+      "correctIndex": 2,
+      "explanation": "Umluft bezeichnet interne Luftbewegung und ist nicht mit dem Luftaustausch mit der Raumluft gleichzusetzen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q06",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "luftweg",
+      "text": "Wo wird die Abluft im beschriebenen einfachen Grundaufbau typischerweise abgesaugt?",
+      "answers": [
+        "Im oberen Zeltbereich.",
+        "Ausschließlich direkt am Boden.",
+        "Außerhalb des Gebäudes ohne Verbindung zum Zelt.",
+        "Nur durch eine offene Zelttür."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt die Absaugung im oberen Bereich, wo sich häufig wärmere und feuchtere Luft sammelt.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q07",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "luftweg",
+      "text": "Welche Reihenfolge beschreibt den üblichen Saugbetrieb des Filtersystems am besten?",
+      "answers": [
+        "Raumluft wird zuerst im Zelt gespeichert und dann vom Filter erzeugt.",
+        "Der Ventilator zieht Luft durch das Filtermedium und anschließend aus dem Zelt.",
+        "Die Umluft wird vollständig durch die Zuluftöffnung nach außen gedrückt.",
+        "Der Filter saugt ohne Ventilator die gesamte Raumluft an."
+      ],
+      "correctIndex": 1,
+      "explanation": "Im beschriebenen Saugbetrieb zieht der Ventilator die Luft durch das Filtermedium und danach aus dem Zelt.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q08",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "luftweg",
+      "text": "Welche Funktion hat das Vorfiltermaterial laut Dossier?",
+      "answers": [
+        "Es hält Staub und Pflanzenfasern zurück.",
+        "Es misst die VOC-Konzentration.",
+        "Es erzeugt den Unterdruck unabhängig vom Ventilator.",
+        "Es ersetzt das Aktivkohlemedium."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier nennt das Zurückhalten von Staub und Pflanzenfasern als Aufgabe des Vorfilters.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q09",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "unterdruck",
+      "text": "Was bedeutet leichter Unterdruck im beschriebenen System?",
+      "answers": [
+        "Der Druck im Zelt ist geringfügig höher als im umgebenden Raum.",
+        "Der Druck im Zelt ist geringfügig niedriger als im umgebenden Raum.",
+        "Im Zelt herrscht Vakuum.",
+        "Der Luftdruck ist überall exakt gleich und unabhängig vom Luftstrom."
+      ],
+      "correctIndex": 1,
+      "explanation": "Unterdruck wird als geringfügig niedrigerer Druck im Zelt gegenüber dem umgebenden Raum definiert.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q10",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "unterdruck",
+      "text": "Was kann eine leicht nach innen gewölbte Zeltwand anzeigen?",
+      "answers": [
+        "Eine exakt gemessene Filtereffizienz.",
+        "Eine garantierte vollständige Geruchskontrolle.",
+        "Einen qualitativen Hinweis auf einen leichten Druckunterschied.",
+        "Dass keine Zuluft nachströmt."
+      ],
+      "correctIndex": 2,
+      "explanation": "Die Einwärtswölbung ist laut Dossier ein sichtbarer qualitativer Hinweis, aber keine Messung der Filterleistung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q11",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "unterdruck",
+      "text": "Welche Aussage folgt aus einer sichtbar nach innen gewölbten Zeltwand ausdrücklich nicht?",
+      "answers": [
+        "Dass ein leichter Unterdruck plausibel sein kann.",
+        "Dass Luft bevorzugt durch den vorgesehenen Filterweg austreten soll.",
+        "Dass die Filterleistung exakt gemessen wurde oder Geruch vollständig beseitigt wird.",
+        "Dass das Gesamtsystem von mehreren Komponenten abhängt."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier warnt, die sichtbare Wölbung weder als Messung noch als Beweis vollständiger Geruchskontrolle zu interpretieren.",
+      "difficulty": "hard",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q12",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "aktivkohle-feuchte",
+      "text": "Wie kann Wasserdampf die Adsorption bestimmter VOCs an Aktivkohle beeinflussen?",
+      "answers": [
+        "Er kann mit VOC-Molekülen um Adsorptionsplätze konkurrieren.",
+        "Er entfernt grundsätzlich sämtliche Poren aus der Aktivkohle.",
+        "Er erhöht in jedem Fall die Adsorptionskapazität.",
+        "Er verändert nur die Farbe des Filtergehäuses."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt eine mögliche Konkurrenz von Wasserdampf und VOCs um Adsorptionsplätze.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q13",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "aktivkohle-feuchte",
+      "text": "Wie ist die im Dossier erwähnte Größenordnung von etwa 65 % relativer Feuchte einzuordnen?",
+      "answers": [
+        "Als universeller Abschaltwert für jedes Aktivkohleprodukt.",
+        "Als Orientierung aus einer konkreten Untersuchung, nicht als universeller Produktschaltpunkt.",
+        "Als gesetzlich festgelegte Feuchtegrenze.",
+        "Als garantierte Mindestfeuchte für jede Filteranlage."
+      ],
+      "correctIndex": 1,
+      "explanation": "Der Wert stammt aus einer konkreten Versuchsanordnung und darf laut Dossier nicht auf jedes Filterprodukt verallgemeinert werden.",
+      "difficulty": "hard",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q14",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "aktivkohle-feuchte",
+      "text": "Welche Faktoren können die Leistung eines Aktivkohlefilters laut Dossier mit beeinflussen?",
+      "answers": [
+        "Nur die Farbe des Zeltstoffs.",
+        "Ausschließlich die Pflanzenhöhe.",
+        "Medium, Temperatur, Luftstrom, Vorbeladung und konkrete Betriebsbedingungen.",
+        "Nur die Anzahl der Umluftventilatoren."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier nennt mehrere Betriebs- und Materialparameter; ein einzelner Feuchtewert reicht nicht zur Leistungsprognose.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q15",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "uml luft",
+      "text": "Was ist ein möglicher Zweck moderater, gleichmäßiger Umluft?",
+      "answers": [
+        "Sie reduziert ruhende Luftschichten an Blattoberflächen.",
+        "Sie ersetzt vollständig die Abluft nach außen.",
+        "Sie garantiert unabhängig von den Bedingungen die Vermeidung von Pflanzenkrankheiten.",
+        "Sie erhöht automatisch die Filterkapazität."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die im Dossier beschriebene Luftbewegung kann stagnierende Grenzschichten reduzieren.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q16",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "uml luft",
+      "text": "Welche Einschränkung nennt das Dossier für den Orientierungsbereich von ungefähr 0,1 bis 0,5 m/s?",
+      "answers": [
+        "Er ist eine verbindliche gesetzliche Vorgabe.",
+        "Er ist ein übertragener gartenbaulicher Richtwert und keine artspezifische Garantie.",
+        "Er gilt für jeden Ventilator unabhängig von Messposition und Betriebszustand.",
+        "Er beschreibt die Geschwindigkeit der Abluft im Gebäude."
+      ],
+      "correctIndex": 1,
+      "explanation": "Der Bereich wird ausdrücklich als übertragener Orientierungswert und nicht als universelle biologische Schwelle eingeordnet.",
+      "difficulty": "hard",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q17",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "uml luft",
+      "text": "Welche mögliche Folge nennt das Dossier für zu starke oder punktuelle Luftströmung?",
+      "answers": [
+        "Sie garantiert eine gleichmäßige Feuchte in allen Bereichen.",
+        "Sie ersetzt die Notwendigkeit einer passenden Lüftung des Raums.",
+        "Sie kann Pflanzen mechanisch belasten und lokal austrocknen.",
+        "Sie senkt stets die Temperatur des gesamten Gebäudes."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier unterscheidet moderate gleichmäßige Bewegung von einem starken, punktuellen Dauerstrahl.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q18",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "spielbezug",
+      "text": "Wie soll die Simulation einen sichtbaren Unterdruck-Indikator behandeln?",
+      "answers": [
+        "Als qualitativen Hinweis, nicht als Labor- oder Leckagetest.",
+        "Als exakte Messung der VOC-Filterleistung.",
+        "Als Beweis vollständiger Geruchsfreiheit.",
+        "Als Ersatz für Herstellerdaten und Messungen."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier ordnet die Einwärtswölbung als qualitativen Indikator ein und grenzt sie von belastbaren Messungen ab.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q19",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "spielbezug",
+      "text": "Warum sollte die Simulation die Abluft nicht ohne Weiteres in denselben kleinen, ungelüfteten Raum zurückführen?",
+      "answers": [
+        "Weil Umluft sonst nicht mehr möglich ist.",
+        "Weil sich dort Wärme und Feuchte aufbauen können.",
+        "Weil Aktivkohle bei jeder Raumtemperatur sofort unwirksam wird.",
+        "Weil die Zuluftöffnung dann automatisch geschlossen bleibt."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier weist auf mögliche Wärme- und Feuchteansammlung bei dauerhafter Rückführung in einen kleinen ungelüfteten Raum hin.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e02_q20",
+      "partId": "t1_e02_indoor_tent_ventilation_filtration",
+      "sectionRef": "sicherheit",
+      "text": "Welche Aussage zur Sicherung eines Indoor-Bereichs und § 10 KCanG ist im Dossier angemessen vorsichtig?",
+      "answers": [
+        "Ein abschließbares Zelt erfüllt automatisch in jedem Fall sämtliche gesetzlichen Anforderungen.",
+        "Technische Ausstattung ersetzt jede Einzelfallprüfung.",
+        "Ein abschließbares Zelt oder ein gesicherter Raum kann Teil eines Zugriffsschutzkonzepts sein; die rechtliche Eignung hängt von den Umständen ab.",
+        "§ 10 KCanG betrifft ausschließlich die Luftfilterleistung."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier stellt klar, dass technische Sicherungsmaßnahmen nicht automatisch rechtlich freigegeben sind und die Umstände zählen.",
+      "difficulty": "hard",
+      "sources": [
+        "https://www.mpcengr.com/cal_gas_sep_1996.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://ucanr.edu/blogs/NurseryFlower/blogfiles/55913.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
