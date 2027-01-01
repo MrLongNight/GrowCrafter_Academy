@@ -292,7 +292,7 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
         bounds: s03BedroomDoorBounds,
         destination: const Offset(0.83, 0.87),
         label: widget.labels.bedroomDoor,
-        onArrive: () => widget.onOpenGrowRoom?.call(),
+        onArrive: () => widget.onNavigate(SceneId.s04SchlafzimmerGrowzelt),
         speechBubble: ComicSpeechBubble(child: Text(widget.labels.bedroomDoor)),
       ),
       WalkerHotspot(
