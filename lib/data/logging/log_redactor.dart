@@ -2,22 +2,22 @@
 typedef LogRedactor = String Function(String value);
 
 final RegExp _emailPattern = RegExp(
-  r'\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b',
+  r'\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b',
   caseSensitive: false,
 );
 final RegExp _phonePattern = RegExp(
-  r'(?<!\\w)(?:\\+?\\d[\\d\\s()./-]{6,}\\d)(?!\\w)',
+  r'(?<!\w)(?:\+?\d[\d\s()./-]{6,}\d)(?!\w)',
 );
 final RegExp _secretAssignmentPattern = RegExp(
-  r'''\\b(api[_-]?key|access[_-]?token|refresh[_-]?token|token|secret|password)\\b(\\s*[:=]\\s*)(["']?)[^\\s,"']+''',
+  r'''\b(api[_-]?key|access[_-]?token|refresh[_-]?token|token|secret|password)\b(\s*[:=]\s*)(["']?)[^\s,"']+''',
   caseSensitive: false,
 );
 final RegExp _bearerPattern = RegExp(
-  r'\\bBearer\\s+[A-Za-z0-9._~+/-]+=*',
+  r'\bBearer\s+[A-Za-z0-9._~+/-]+=*',
   caseSensitive: false,
 );
 final RegExp _userPathPattern = RegExp(
-  r'(?:(?:/Users/|/home/)[^/\\s]+|[A-Za-z]:\\\\Users\\\\[^\\\\/\\s]+)',
+  r'(?:(?:/Users/|/home/)[^/\s]+|[A-Za-z]:\\Users\\[^\\/\\s]+)',
   caseSensitive: false,
 );
 
@@ -29,7 +29,7 @@ String redactSensitiveData(String value) {
       .replaceAll(_bearerPattern, 'Bearer [REDACTED_TOKEN]')
       .replaceAllMapped(
         _secretAssignmentPattern,
-        (match) => '${match.group(1)}${match.group(2)}[REDACTED_SECRET]',
+        (match) => '\${match.group(1)}\${match.group(2)}[REDACTED_SECRET]',
       )
       .replaceAll(_userPathPattern, '[REDACTED_USER_PATH]');
 }
