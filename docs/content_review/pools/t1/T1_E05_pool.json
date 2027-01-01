@@ -1,0 +1,425 @@
+{
+  "id": "T1_E05_pool",
+  "questions": [
+    {
+      "id": "t1_e05_q01",
+      "partId": "T1_E05",
+      "sectionRef": "wasser",
+      "text": "Warum kann dauerhaft wassergesättigtes Substrat problematisch sein?",
+      "answers": [
+        "Es kann luftgefüllte Poren verdrängen und den Gasaustausch im Wurzelraum einschränken.",
+        "Es erhöht immer den Sauerstoffgehalt.",
+        "Es macht die Gefäßgröße bedeutungslos.",
+        "Es verhindert unter allen Bedingungen jede Nährstoffaufnahme."
+      ],
+      "correctIndex": 0,
+      "explanation": "Bei längerer Sättigung können luftgefüllte Poren verdrängt werden; dadurch wird der Gasaustausch eingeschränkt.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q02",
+      "partId": "T1_E05",
+      "sectionRef": "wasser",
+      "text": "Welche Beobachtungen kombiniert die im Dossier beschriebene Topfgewicht-Methode?",
+      "answers": [
+        "Das Gefäßgewicht im Vergleich zum frisch gegossenen Zustand und den Zustand der oberen Substratschicht.",
+        "Nur die Blattfarbe und die Topfhöhe.",
+        "Ausschließlich die Ablaufwassermenge.",
+        "Nur einen festen Wochentag."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier kombiniert einen Gewichtsvergleich mit der Prüfung der oberen Substratschicht.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q03",
+      "partId": "T1_E05",
+      "sectionRef": "wasser",
+      "text": "Warum ist ein starrer Gießkalender laut Dossier wenig aussagekräftig?",
+      "answers": [
+        "Weil Gefäß, Substrat, Temperatur, Entwicklung und Umgebung die Trocknung beeinflussen.",
+        "Weil Wasserbedarf ausschließlich von der Uhrzeit abhängt.",
+        "Weil jedes Substrat immer gleich schnell trocknet.",
+        "Weil das Gefäßgewicht grundsätzlich konstant bleibt."
+      ],
+      "correctIndex": 0,
+      "explanation": "Mehrere Gefäß- und Umweltfaktoren verändern die Trocknung; deshalb bildet ein fixer Kalender den Zustand nicht zuverlässig ab.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q04",
+      "partId": "T1_E05",
+      "sectionRef": "wasser",
+      "text": "Was ist eine wichtige Einschränkung der Topfgewicht-Methode?",
+      "answers": [
+        "Sie ist ein indirekter Hinweis und misst nicht den gesamten Wurzelraum direkt.",
+        "Sie liefert eine vollständige Laboranalyse.",
+        "Sie bestimmt automatisch den Nährstoffgehalt.",
+        "Sie misst direkt den Sauerstoffgehalt jeder Pore."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt Gewicht und Oberfläche als Orientierungshilfen, nicht als direkte vollständige Messung des Wurzelraums.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q05",
+      "partId": "T1_E05",
+      "sectionRef": "wasser",
+      "text": "Warum sollte überschüssiges Ablaufwasser nicht dauerhaft im Untersetzer stehen?",
+      "answers": [
+        "Weil anhaltender Wasserüberschuss zu länger anhaltender Sättigung beitragen kann.",
+        "Weil Ablaufwasser die Temperatur stets senkt.",
+        "Weil dadurch die Gefäßmasse messbar verschwindet.",
+        "Weil es die relative Luftfeuchtigkeit auf null setzt."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier warnt vor dauerhaftem Wasserüberschuss und eingeschränktem Gasaustausch im Wurzelraum.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q06",
+      "partId": "T1_E05",
+      "sectionRef": "raumklima",
+      "text": "Was bedeutet relative Luftfeuchtigkeit (rH)?",
+      "answers": [
+        "Das Verhältnis des aktuellen Wasserdampfgehalts zur maximal möglichen Menge bei derselben Temperatur.",
+        "Die absolute Wassermenge im gesamten Raum unabhängig von der Temperatur.",
+        "Die Temperaturdifferenz zwischen Boden und Decke.",
+        "Der Anteil von Sauerstoff in der Raumluft."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die relative Luftfeuchtigkeit setzt den aktuellen Wasserdampfgehalt zur temperaturabhängigen maximal möglichen Menge ins Verhältnis.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q07",
+      "partId": "T1_E05",
+      "sectionRef": "raumklima",
+      "text": "Wie sind die Temperaturergebnisse von Chandra et al. (2008) einzuordnen?",
+      "answers": [
+        "Als Messbefunde aus einem bestimmten Versuchsaufbau mit kontrollierten Bedingungen.",
+        "Als unveränderliche Sollwerte für jede Pflanze.",
+        "Als gesetzliche Grenzwerte für Innenräume.",
+        "Als Beleg, dass Licht und CO₂ keinen Einfluss haben."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Studie untersuchte definierte Licht-, Temperatur- und CO₂-Bedingungen; die Übertragung bleibt begrenzt.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q08",
+      "partId": "T1_E05",
+      "sectionRef": "raumklima",
+      "text": "Welche Aussage zur Sensorposition ist im Dossier begründet?",
+      "answers": [
+        "Direkte Bestrahlung oder eine Position unmittelbar am Boden können Messwerte verzerren.",
+        "Die Position eines Sensors beeinflusst Messwerte niemals.",
+        "Ein Sensor muss stets direkt auf einer Wärmequelle liegen.",
+        "Ein einzelner Messpunkt beschreibt immer den gesamten Raum exakt."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier weist darauf hin, dass direkte Bestrahlung und bodennahe Positionen Messwerte verzerren können.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q09",
+      "partId": "T1_E05",
+      "sectionRef": "raumklima",
+      "text": "Was folgt aus einem Messwert aus einer kontrollierten Pflanzenstudie?",
+      "answers": [
+        "Er muss im Kontext der untersuchten Bedingungen interpretiert werden.",
+        "Er gilt automatisch für jede Genetik und Entwicklungsphase.",
+        "Er ersetzt die Messung der eigenen Umgebung vollständig.",
+        "Er ist ohne weitere Einordnung ein allgemeiner Grenzwert."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier begrenzt die Übertragbarkeit der Chandra-Studie ausdrücklich auf ihren Versuchsaufbau.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q10",
+      "partId": "T1_E05",
+      "sectionRef": "naehrstoffe",
+      "text": "Was kennzeichnet ein vorgedüngtes Substrat?",
+      "answers": [
+        "Dem Pflanzmedium wurden bereits Nährstoffe zugesetzt.",
+        "Es enthält grundsätzlich keinerlei Nährstoffe.",
+        "Es gibt unabhängig von Zusammensetzung unbegrenzt Nährstoffe ab.",
+        "Es macht Bewässerung und Pflanzenaufnahme bedeutungslos."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier definiert vorgedüngtes Substrat als Medium, dem bereits Nährstoffe zugesetzt wurden.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q11",
+      "partId": "T1_E05",
+      "sectionRef": "naehrstoffe",
+      "text": "Warum ist zusätzliche Düngung allein nach Kalender problematisch?",
+      "answers": [
+        "Weil das Substrat bereits Nährstoffe enthalten kann und die Versorgung von mehreren Bedingungen abhängt.",
+        "Weil Nährstoffe grundsätzlich nie aufgenommen werden.",
+        "Weil jede zusätzliche Gabe den pH-Wert exakt neutralisiert.",
+        "Weil Kalenderdaten die Substratzusammensetzung messen."
+      ],
+      "correctIndex": 0,
+      "explanation": "Vorgedüngte Medien können bereits Versorgung bereitstellen; eine zusätzliche Gabe ist deshalb nicht automatisch sinnvoll.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q12",
+      "partId": "T1_E05",
+      "sectionRef": "naehrstoffe",
+      "text": "Welche Faktoren beeinflussen laut Dossier die Dauer der Nährstoffversorgung aus einem vorgedüngten Medium?",
+      "answers": [
+        "Substratzusammensetzung, Bewässerung, Pflanzenbedarf und Nährstoffverluste.",
+        "Nur die Farbe des Pflanzgefäßes.",
+        "Ausschließlich der Wochentag des Einpflanzens.",
+        "Nur die Höhe des Raums."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier nennt Zusammensetzung, Aufnahme, Bewässerung und Verluste als Einflussfaktoren.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q13",
+      "partId": "T1_E05",
+      "sectionRef": "naehrstoffe",
+      "text": "Warum ist ein sichtbares Blatt-Symptom allein keine sichere Nährstoffdiagnose?",
+      "answers": [
+        "Ähnliche Symptome können unterschiedliche Ursachen haben.",
+        "Jede Verfärbung weist eindeutig auf dasselbe Element hin.",
+        "Pflanzen zeigen grundsätzlich keine sichtbaren Reaktionen.",
+        "Blattgewebe kann prinzipiell nicht untersucht werden."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier betont, dass Symptome nicht eindeutig sind und mehrere Ursachen haben können.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q14",
+      "partId": "T1_E05",
+      "sectionRef": "naehrstoffe",
+      "text": "Was untersuchte Cockson et al. (2019) laut Dossier?",
+      "answers": [
+        "Nährstoffstörungen und charakteristische Symptome bei Cannabis sativa unter kontrollierten Bedingungen.",
+        "Die rechtliche Zulässigkeit von Düngemitteln.",
+        "Die Genauigkeit von Raumthermometern.",
+        "Die Wasseraufnahme aller Containerpflanzen weltweit."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Arbeit wird als experimentelle Untersuchung von Nährstoffstörungen und Blatt-Symptomen eingeordnet.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q15",
+      "partId": "T1_E05",
+      "sectionRef": "zusammenhaenge",
+      "text": "Welche Aussage beschreibt das Verhältnis von Wasser und Sauerstoff im Wurzelraum korrekt?",
+      "answers": [
+        "Wurzeln benötigen beides; länger anhaltende Sättigung kann den Gasaustausch einschränken.",
+        "Wurzeln benötigen ausschließlich Wasser.",
+        "Sauerstoff ist nur außerhalb des Gefäßes relevant.",
+        "Mehr Wasser bedeutet immer mehr luftgefüllte Poren."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier stellt die gleichzeitige Bedeutung von Wasser und Sauerstoff heraus.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q16",
+      "partId": "T1_E05",
+      "sectionRef": "zusammenhaenge",
+      "text": "Warum ist Ablaufwasser allein kein vollständiges Maß für die Wasserverteilung?",
+      "answers": [
+        "Wasser kann bevorzugte Fließwege nehmen, während andere Bereiche weniger gleichmäßig benetzt werden.",
+        "Ablaufwasser misst unmittelbar den Wassergehalt jeder Wurzel.",
+        "Jeder Topf verteilt Wasser stets vollständig homogen.",
+        "Ablaufwasser zeigt ausschließlich den Nährstoffgehalt."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier erläutert, dass bevorzugte Fließwege eine ungleichmäßige Benetzung ermöglichen.",
+      "difficulty": "hard",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q17",
+      "partId": "T1_E05",
+      "sectionRef": "spielbezug",
+      "text": "Wie sollte das Spielmodell den Wasserzustand laut Dossier behandeln?",
+      "answers": [
+        "Als vereinfachte Kategorien und ausdrücklich nicht als vollständige Wurzelzonen-Messung.",
+        "Als exakte Laboranalyse mit universellen Schwellen.",
+        "Ausschließlich anhand eines starren Kalenders.",
+        "Als identisch mit der Nährstoffversorgung."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Spielmodell verwendet Kategorien wie ausreichend, zu nass und zu trocken und bildet keine vollständige Messung ab.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q18",
+      "partId": "T1_E05",
+      "sectionRef": "spielbezug",
+      "text": "Welche Aussage zu Temperatur- und Feuchtewerten im Spiel ist angemessen?",
+      "answers": [
+        "Sie sind didaktische Modellannahmen und keine allgemeingültigen biologischen Grenzwerte.",
+        "Sie gelten als verbindliche Grenzwerte für alle Umgebungen.",
+        "Sie ersetzen die Sensorik in realen Räumen.",
+        "Sie sind unabhängig von Messposition und Kontext."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier kennzeichnet Schwellen und Effekte als didaktische Vereinfachung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q19",
+      "partId": "T1_E05",
+      "sectionRef": "fehler",
+      "text": "Eine Blattfläche hängt sichtbar. Welche Schlussfolgerung ist nach dem Dossier gerechtfertigt?",
+      "answers": [
+        "Das Symptom allein beweist weder Trockenheit noch einen bestimmten Nährstoffmangel.",
+        "Es beweist immer Wassermangel.",
+        "Es beweist immer einen Stickstoffmangel.",
+        "Es erlaubt ohne Kontext eine eindeutige Diagnose."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier empfiehlt, Wasserzustand und Kontext zu prüfen, da Symptome mehrere Ursachen haben können.",
+      "difficulty": "hard",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e05_q20",
+      "partId": "T1_E05",
+      "sectionRef": "quellenkritik",
+      "text": "Welche Quelle stützt im Dossier die allgemeine Einordnung von Wasser und vorgedüngten Container-Medien?",
+      "answers": [
+        "University of Minnesota Extension: Fertilizing and watering container plants.",
+        "Eine einzelne Temperaturmessung ohne Methodik.",
+        "Eine Produktwerbung ohne Quellenangaben.",
+        "Ein nicht dokumentierter Erfahrungsbericht."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Extension-Publikation behandelt Containerpflanzen, Bewässerung und variable Nährstoffversorgung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1007/s12298-008-0027-x",
+        "https://doi.org/10.3390/app9204432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
