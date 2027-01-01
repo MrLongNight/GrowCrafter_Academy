@@ -52,3 +52,9 @@
 
 ## `CHAR-11` · `P2` · `BLOCKED` — 2D-C01-Altlasten entfernen
 - Erst nach Referenzsuche + Nutzer-`JA`.
+
+## Laufprotokoll WORLD
+
+- **2027-01-01, 02:10 Europe/Berlin:** Direkte Prüfung von `main`. WORLD-04 bleibt `READY_FOR_QM` (Code-SHA `5d0d4b99ded52faa4d96be3dbc76dcadabc35f87`; `DEV · Build Pipeline` Run-ID `52987873271`, Run #613, `completed/success`). Es gibt keinen WORLD-Task in `IN_PROGRESS` oder `REWORK`.
+- WORLD-17 und WORLD-06B bleiben `BLOCKED`; die bestehende einzelne `BLOCKED`-Notiz oben beschreibt die geprüften Hindernisse. Referenz `PLANT_3D_TIMELAPSE_SPEC.md` sowie `scene_layout_config.dart`, `grow_room_screen.dart` und `grow_room_screen_test.dart` wurden gegengeprüft.
+- **Nächster WORLD-Schritt:** In dieser Taskdatei existiert derzeit kein weiterer `OPEN`-WORLD-Task. Die vorhandenen `OPEN`-Einträge gehören zu CHAR und wurden bewusst nicht ausgewählt. Keine Code-/Asset-Änderung oder Löschung vorgenommen; es wird kein WORLD-Task fälschlich als erledigt markiert.
