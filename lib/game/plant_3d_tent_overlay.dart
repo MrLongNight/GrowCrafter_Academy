@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_scene/scene.dart' as scene3d;
 import 'package:growcrafter_academy/core/sim/plant/plant_visual_params.dart';
@@ -47,6 +48,7 @@ class _Plant3DTentOverlayState extends State<Plant3DTentOverlay> {
   scene3d.Node? _templateRoot;
   bool _sceneReady = false;
   bool _useFallback = false;
+  String? _fallbackReason;
   bool _disposed = false;
 
   bool get _isTestBinding {
@@ -108,9 +110,12 @@ class _Plant3DTentOverlayState extends State<Plant3DTentOverlay> {
       _sceneReady = true;
       _syncPlantSlots();
       if (mounted) setState(() {});
-    } on Object {
+    } on Object catch (error) {
       if (!_disposed && mounted) {
-        setState(() => _useFallback = true);
+        setState(() {
+          _fallbackReason = error.toString();
+          _useFallback = true;
+        });
       }
     }
   }
@@ -162,9 +167,40 @@ class _Plant3DTentOverlayState extends State<Plant3DTentOverlay> {
     final scene = _scene;
     if (_useFallback || !_sceneReady || scene == null) {
       return IgnorePointer(
-        child: _HeadlessPlantFallback(
-          key: const Key('tent-3d-plant-fallback'),
-          plants: widget.plants,
+        child: Stack(
+          key: const Key('plant-3d-fallback'),
+          fit: StackFit.expand,
+          children: [
+            _HeadlessPlantFallback(
+              key: const Key('tent-3d-plant-fallback'),
+              plants: widget.plants,
+            ),
+            if (kDebugMode && _fallbackReason != null)
+              Positioned(
+                left: 4,
+                right: 4,
+                bottom: 4,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: const Color(0xDD202020),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: Text(
+                      _fallbackReason!,
+                      key: const Key('plant-3d-fallback-reason'),
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 9,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
       );
     }
