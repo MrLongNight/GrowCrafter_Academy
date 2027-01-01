@@ -54,7 +54,7 @@
 - Lupen-Button im offenen Growzelt / Pflanzen-Panel öffnet `showPlant3DInspectorModal`; Widget-Test prüft Öffnen & Schließen. `[ci:screenshots=s04_grow_room]`
 
 ## `WORLD-22` · `P2` · `IN_PROGRESS` — `WorldStageScreen` & `CollapsibleGameHudBar` Viewport- & TextScale-Tests
-- **Code-SHA:** `623ae729ddeb4a7d754d879669d6d1a138bf91c8`
+- **Code-SHA:** `5f767845f9ba40eef0de3ddc32f440f37c7cfc74`
 - **Ziel-Dateien:** `test/ui/game/world_hud_responsive_test.dart` (neu; lesend `lib/game/collapsible_game_hud_bar.dart`, `lib/ui/game/world_stage_screen.dart`)
 - Prüft overflow-freies Layout auf 16:9 (`960×540`), 20:9 (`1000×450`) und TextScale `1.3×`.
 
