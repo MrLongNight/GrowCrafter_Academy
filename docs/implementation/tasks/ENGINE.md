@@ -29,18 +29,12 @@
 - **Code-SHA:** `e9f503243c2b178e8a795a0ad0deda4eac709906` (Dependency-Datei: `079d65450970841aa0f59e1183d9f0780bc28df1`).
 - Nachweis: `python3 -m unittest discover -s tool/ci -p 'test_check_workflows.py' -v` grün; Scope-Job grün.
 
-## `DEV-20` · `P2` · `OPEN` — Read-only Workstock-Validator für die drei Lane-Dateien
-- **Ziel-Dateien (neu anlegen):** `tool/ci/check_workstock.py`, `tool/ci/test_check_workstock.py`
-- Liest nur die drei Lane-Dateien, parst Kopfzeilen, zählt Tasks je Status/Lane und meldet mit Exit 1: kaputte Kopfzeile, unbekannter Status, doppelte Task-ID (auch laneübergreifend), fehlende Lane-Datei. Ohne Option ist `<6 OPEN` kein Fehler; `--min-open 6` macht es zum Fehler. Ausgabe je Lane: `ENGINE: OPEN=… IN_PROGRESS=… …`.
-- Unit-Tests mit temporären Lane-Dateien: gültige Zählung, doppelte ID über Lanes, unbekannter Status, kaputte Kopfzeile, `--min-open`. Keine CI-Verdrahtung in diesem Task.
-- Nachweis: `python3 -m unittest discover -s tool/ci -p 'test_check_workstock.py' -v` grün; `python3 tool/ci/check_workstock.py` endet auf dem Repo mit Exit 0.
-
-## `DEV-20` · `P2` · `IN_PROGRESS` — Read-only Workstock-Validator für die drei Lane-Dateien
-- **Ziel-Dateien:** `tool/ci/check_workstock.py`, `tool/ci/test_check_workstock.py`
+## `DEV-20` · `P2` · `READY_FOR_QM` — Read-only Workstock-Validator für die drei Lane-Dateien
+- **Code-SHA:** `9d7530b3f85ee7fc28b848ce3954f3b1d001e2bd` · **DEV · Build Pipeline Run-ID:** `53082853530` (#659, SUCCESS).
+- **Ziel-Dateien:** `tool/ci/check_workstock.py`, `tool/ci/test_check_workstock.py`.
 - Validator liest ausschließlich `ENGINE.md`, `WORLD.md` und `CONTENT.md`; prüft strukturierte Task-Kopfzeilen, erlaubte Statuswerte, laneübergreifend eindeutige IDs und fehlende Lane-Dateien. Ohne Option ist `<6 OPEN` zulässig; `--min-open 6` erzwingt den Mindestbestand.
 - Unit-Tests mit temporären Lane-Dateien: gültige Zählung, doppelte ID über Lanes, unbekannter Status, kaputte Kopfzeile, `--min-open` und fehlende Lane-Datei.
-- **Code-SHA:** `9d7530b3f85ee7fc28b848ce3954f3b1d001e2bd` (Validator: `fb60c2dacfbda796456b5e630d1b9a923a76b891`).
-- Nachweis ausstehend: `python3 -m unittest discover -s tool/ci -p 'test_check_workstock.py' -v`; `python3 tool/ci/check_workstock.py` endet auf dem Repo mit Exit 0.
+- **CI-Nachweis:** Run #659 vollständig SUCCESS; QA, Asset Tooling, App-Journey, World Scenes, Visual Golden-Diff und Android APK SUCCESS. Screenshots und Android UI-E2E waren taskgemäß SKIPPED.
 
 ## `DEV-21` · `P2` · `IN_PROGRESS` — Eingefrorenes v9-Save-Fixture und Migrationstest
 - **Ziel-Dateien:** `test/fixtures/save/v9.json`, `test/core/state/save_migrator_v9_fixture_test.dart`
