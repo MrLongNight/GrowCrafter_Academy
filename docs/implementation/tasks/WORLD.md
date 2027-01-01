@@ -1,8 +1,8 @@
 # Lane `WORLD` — Szenen, Editor, 3D & Charakter
 
-> **Scope:** `lib/game/**`, `lib/ui/game/**`, `lib/ui/character/**`, `lib/ui/shell/**`, `lib/ui/journal/**`, `lib/app/my_app.dart`, `tool/assets/**`, `tools/**`, `assets/shaders/**`, `game_assets/scenes/**`, `game_assets/runtime/scenes/**`, `game_assets/runtime/characters/**`, `game_assets/runtime/plants/**`, `.github/workflows/char-kaggle.yml`, `test/game/**`, `test/ui/game/**`, `test/ui/shell/**`, `test/ui/journal/**`, `test/app/my_app_navigation_test.dart`, `test_screenshots/**`, `test_journeys/**`, `integration_test/**`. **Regeln/Kurzprompt:** [`TASKS.md`](../TASKS.md). Ein Task/Lauf; `REWORK` > `IN_PROGRESS`-Check > höchster `OPEN` (P0→P2). `pre-commit.ci` ignorieren.
+> **Scope:** `lib/game/**`, `lib/ui/game/**`, `lib/ui/character/**`, `lib/ui/shell/**`, `lib/ui/journal/**`, `lib/app/my_app.dart`, `tool/assets/**`, `tools/**`, `assets/shaders/**`, `game_assets/scenes/**`, `game_assets/runtime/scenes/**`, `game_assets/runtime/characters/**`, `game_assets/runtime/plants/**`, `.github/workflows/char-kaggle.yml`, `test/game/**`, `test/ui/game/**`, `test/ui/shell/**`, `test/ui/journal/**`, `test/app/my_app_navigation_test.dart`, `test_screenshots/**`, `test_journeys/**`, `integration_test/**`. **Regeln/Kurzprompt:** [`TASKS.md`](../TASKS.md). Ein Task/Lauf; max. 1 aktiver Task je Lane und 3 aktive Tasks insgesamt; `REWORK` > `IN_PROGRESS`-Check > höchster `OPEN` (P0→P2). `pre-commit.ci` ignorieren.
 > **Nutzer-Freigaben 31.12.2026:** Grow-Tagebuch-UI samt Links entfernen (Kern-Daten `GrowJournal` bleiben); 3D-Pflanzen und 3D-Charakter müssen im APK sichtbar sein; Szenen-Editor bedienbar machen.
-> **BLOCKED-Hinweis:** `WORLD-06B` braucht die fehlende Shader-Toolchain (`assets/shaders/plant_comic.fmat` + Validator). `WORLD-17` ist entblockt und prüft nur vorhandene Modellfelder.
+> **REWORK:** `WORLD-04`, `CHAR-10`, `WORLD-17` und `WORLD-06B` sind fachlich neu abgegrenzt (siehe Einträge).
 
 ## `WORLD-04` · `P0` · `REWORK` — Grow-Tagebuch aus dem Growzelt-HUD entfernen
 - **Ursache (Nutzer, 31.12.2026):** Das Grow-Tagebuch im Growzelt stört; kein Tagebuch-Link im Growzelt.
@@ -14,7 +14,7 @@
 ## `CHAR-15I` · `P0` · `IN_PROGRESS` — TRELLIS.2-Parameter optimieren & 2. Testlauf mit nächstem Charakterbild
 - **Code-SHA:** `4b3a261d9a1e505921df2855c31ce27c0bcd9a80`
 - **Ziel-Datei:** `tools/character_factory/kaggle/trellis2_infer.py`
-- Qualitäts-Parameter erhöht; 2. Testlauf mit `game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg` steht aus (kein Run seit `52791613073`).
+- Qualitäts-Parameter erhöht; 2. Testlauf mit `game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg` steht aus (kein Run seit `52791613073`). Parameter-Commit allein ist kein Abschluss.
 
 ## `WORLD-18` · `P0` · `OPEN` — Szenenpfade korrigieren & Grow-Tagebuch-Links entfernen
 - **Ziel-Dateien:** `lib/app/my_app.dart`, `lib/game/world_scene_stages.dart`, `lib/ui/game/world_stage_screen.dart`, `lib/ui/game/city_map_screen.dart`, `lib/ui/shell/academy_shell_screen.dart`, `lib/ui/journal/journal_screen.dart` (löschen), `test/app/my_app_navigation_test.dart`, `test/game/walker_and_world_stage_test.dart`, `test/game/world_scene_stages_test.dart`, `test/ui/game/city_map_screen_test.dart`, `test/ui/game/real_scenes_hotspots_test.dart`, `test/ui/shell/academy_shell_screen_test.dart`, `test/ui/journal/journal_screen_test.dart` (löschen), `test/ui/a11y_audit_test.dart`, `test_journeys/app_journey_smoke_test.dart`, `test_screenshots/capture_screens_test.dart`, `integration_test/app_e2e_test.dart`
@@ -43,9 +43,11 @@
 - Vermessener Frontal-Crop (`apose.png`): `x=[660,840]`, `y=[240,410]` (Brauen `y≈272`, Augen `y≈292`, Nase `y≈345`, Mund `y≈375`, Kinn `y≈395`).
 - Nachweis: Workflow-Lauf grün, Artifact-Vergleichsblatt vorhanden.
 
-## `CHAR-10` · `P1` · `OPEN` — Touch-Steuerung & persistenter Kleiderschrank
-- **Ziel-Dateien (neu anlegen):** `lib/game/character/wardrobe_persistence.dart`, `test/game/character/wardrobe_persistence_test.dart`
-- Outfit-Persistenz & Laufweg-Übergabe kapseln und mit Unit-/Widget-Tests absichern (`[ci:screenshots=s03_wohnzimmer]`).
+## `CHAR-10` · `P1` · `REWORK` — Persistenzprüfung statt doppelter Kleiderschrank-Implementierung
+- **Bisheriger Auftrag:** neue `wardrobe_persistence.dart` samt Test anlegen und Touch-Steuerung/Persistenz kapseln.
+- **Codeprüfung:** Vorhanden sind `CharacterAppearanceProfile.toJson/fromJson`, `characterAppearanceProvider`, das Schreiben unter `player.appearance['modular']` und `session.scheduleSave()` in `lib/game/character/character_wardrobe_models.dart`; Touch-to-Walk ist in `lib/game/walker_character.dart` implementiert.
+- **Korrektur:** Keine zweite Persistenz-Abstraktion bauen. Fehlenden End-to-End-Nachweis ergänzen: Outfit speichern, Spielstand sichern/laden und Auswahl nach Wiederherstellung verifizieren.
+- **Ziel-Dateien:** `test/game/character_appearance_persistence_test.dart` und nur falls nötig vorhandener Save-/Provider-Testpfad; Produktionsprovider bleibt zunächst unverändert.
 
 ## `CHAR-15G` · `P1` · `OPEN` — Gesichts-Rig: Visemes/Ausdrücke als Blendshapes
 - **Ziel-Dateien (neu anlegen):** `tools/character_factory/face_blendshapes.py`, `tools/character_factory/test_face_blendshapes.py`
@@ -61,12 +63,19 @@
 - Tests mit minimalen GLB-Fixtures: gültiger `image3d`-Build, fehlende Clips/Bones, mehr als vier Einflüsse; kein Kaggle-/GPU-Lauf.
 - Nachweis: `python3 tools/character_factory/test_validate_character_build.py -v` grün; Default-Validator bleibt grün.
 
-## `WORLD-17` · `P2` · `OPEN` — `SceneLayoutConfig`-Invarianten-Tests
-- **Ziel-Datei (neu anlegen):** `test/game/scene_layout_config_test.dart`
-- **Nur lesend:** `lib/game/scene_layout_config.dart`, `game_assets/scenes/S01_growshop/S01_growshop_layout.json`, `game_assets/scenes/S02_seedshop/S02_seedshop_layout.json`
-- Deterministische Tests nur für vorhandene Felder: positive Canvas-Maße (S01/S02: 1920×1080), positive Rechteckmaße und innerhalb der Canvas liegende `counterOcclusionCrop`-/`foregroundOcclusionCrops`-Rechtecke, nicht-leere/eindeutige Slot-, Clip-, Track- und Crop-IDs, Slot-Koordinaten innerhalb der Canvas, `spawnChance` in `[0,1]`; `SceneLayoutConfig.fallback` bleibt mit leerer Slot-/Track-Liste gültig.
-- **Nicht Teil:** Hotspots, Hitboxen, Walklines oder normierte Koordinaten; diese Felder existieren im Modell nicht.
-- Nachweis: `flutter test test/game/scene_layout_config_test.dart`.
+## `WORLD-17` · `P2` · `REWORK` — Tests für tatsächliche `SceneLayoutConfig`-Invarianten
+- **Bisheriger Auftrag ist falsch:** Er fordert normierte Koordinaten, Hitbox-Größen, Hotspot-IDs und Walkline-Grenzen. Diese Felder existieren nicht im Modell.
+- **Codeprüfung:** `SceneLayoutSlot.x/y` und `SceneLayoutMovingTrack.startX/endX/y` sind Referenz-Pixelwerte; Slots besitzen `slotId`, `scale`, `spawnChance`, `pickMode`, `pool`, `stateChain`; Tracks besitzen Pixelgeschwindigkeit, Sprite-Abmessungen, Spawn-Intervalle und `maxActive`; Occlusion-Crops und `SceneLayoutRect` nutzen Pixelmaße.
+- **Korrektur:** Tests und Parser-Validierung auf reale Felder begrenzen: positive Canvas-/Crop-Abmessungen, eindeutige Slot-/Crop-IDs, positive finite Skalierung, `spawnChance` in `[0,1]`, konsistente Track-Intervalle/Größen/Geschwindigkeiten, gültige Pixel-Referenzen; `SceneLayoutConfig.fallback` bleibt gültig. Keine erfundenen Hotspot-/Walkline-Tests.
+- **Ziel-Dateien:** `lib/game/scene_layout_config.dart`, `test/game/scene_layout_config_test.dart`; bestehende Pixel-Koordinaten-Konvention bleibt erhalten.
+
+## `WORLD-06B` · `P2` · `REWORK` — Custom-Shader tatsächlich in der 3D-Pflanze verwenden
+- **Bisheriger Auftrag:** `.fmat`-Datei, statischer Validator und Build-Hook für das optionale Shader-Upgrade.
+- **Bereits umgesetzt:** `assets/shaders/plant_comic.fmat`, Validator/Regressionstests unter `tool/assets/`, `hook/build.dart`, `hooks`-Dependency, Registrierung von `flutter_scene_generated/`.
+- **CI-Blocker (01.01.2027):** DEV-Run #650 (`53068114883`, SHA `22138c45814d012c7de7db14900b720fb637ccef`) scheitert nach grünen Format-/Analyze-/Test-/Asset-Schritten an `tool/check.dart`: Das Root-Verzeichnis `assets/` verletzt die Guardrail „all asset content under game_assets/ only“ (`assets/shaders/plant_comic.fmat`). Verlagerung erfordert abgestimmte Pfad-/Build-Hook-Änderungen.
+- **Offene fachliche Lücke:** `lib/game/plant_3d_tent_overlay.dart` lädt/zuweist `PlantComic` nicht; der Renderer nutzt weiterhin `PhysicallyBasedMaterial` mit `baseColorFactor`.
+- **Korrektur / Abnahmekriterium:** Root-Asset-Guardrail regelkonform auflösen, Laufzeitmaterial im Pflanzenrenderer laden und zuweisen, PBR-Fallback erhalten, Test/Validator für die Materialbindung; erst nach Laufzeitintegration plus grünem DEV-Run `READY_FOR_QM`.
+- **Ziel-Dateien:** `assets/shaders/plant_comic.fmat`, `lib/game/plant_3d_tent_overlay.dart`, passende Tests sowie `hook/build.dart`, `pubspec.yaml`, `tool/assets/*shader*`.
 
 ## `CHAR-15D` · `P0` · `REVIEW` *(wartet auf Nutzer-Ja/-Nein)* — Bereinigen und prüfen
 - `cleanup_and_compare.py` (`20,58 s` CPU, `14.999` Tris, `1,29 MB`) und 6-Panel-Vergleichsblatt liegen vor; Gesichts-Nahaufnahme zeigt noch dunkle Brauen/Augenhöhlen aus der Einzelansicht.
@@ -76,10 +85,6 @@
 
 ## `CHAR-15J` · `P2` · `BLOCKED` *(wartet auf Gemini-API-Guthaben)* — Optionale A-Pose-Generierung via Nano Banana 3
 - Geparkt bis Guthaben auf `GITHUB2GEMINI_API_KEY` verfügbar (`HTTP 402` am 30.12.2026 bestätigt).
-
-## `WORLD-06B` · `P2` · `BLOCKED` — Optionales Custom-`.fmat`-Shader-Upgrade für 3D-Pflanzen
-- **Ziel-Dateien:** `assets/shaders/plant_comic.fmat`, `tool/assets/*shader*`
-- Benötigt fehlende Shader-Toolchain: `plant_comic.fmat` mit `plant_symptom_mask.webp` + Vertex-Color `Col` und `.fsceneb`-Build-Hook.
 
 ## `CHAR-11` · `P2` · `BLOCKED` — 2D-C01-Altlasten entfernen
 - Erst nach Referenzsuche + Nutzer-`JA`.
