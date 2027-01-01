@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only check of l10n.<key> references against lib/l10n/app_de.arb."""
+"""Read-only check of Dart localization references against lib/l10n/app_de.arb."""
 
 from __future__ import annotations
 
@@ -10,7 +10,12 @@ import sys
 from pathlib import Path
 from typing import Any
 
-_REFERENCE = re.compile(r"\bl10n\s*\.\s*([A-Za-z_]\w*)")
+_REFERENCE = re.compile(
+    r"\bl10n\s*\.\s*([A-Za-z_]\w*)"
+    r"|\bAppLocalizations\s*\.\s*of\s*\(\s*context\s*\)"
+    r"\s*!\s*\.\s*([A-Za-z_]\w*)",
+    re.MULTILINE,
+)
 
 
 def _mask_comments_and_strings(source: str) -> str:
@@ -86,7 +91,8 @@ def inspect_localizations(root: Path) -> dict[str, Any]:
         except (OSError, UnicodeError) as error:
             errors.append(f"{path.relative_to(root).as_posix()}: cannot read Dart file ({error})")
             continue
-        references.update(m.group(1) for m in _REFERENCE.finditer(code))
+        for match in _REFERENCE.finditer(code):
+            references.add(match.group(1) or match.group(2))
 
     missing = sorted(references - keys)
     unused = sorted(keys - references)
