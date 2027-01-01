@@ -1,0 +1,425 @@
+{
+  "id": "T8_E04_pool",
+  "questions": [
+    {
+      "id": "t8_e04_q01",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "orthodox",
+      "text": "Was kennzeichnet orthodoxes Saatgut?",
+      "answers": [
+        "Es verträgt deutliche Austrocknung und kann bei geeigneter kühler Lagerung länger lebensfähig bleiben.",
+        "Es muss stets feucht und warm gelagert werden.",
+        "Es verliert unter 10 °C sofort seine Lebensfähigkeit.",
+        "Es benötigt während der Lagerung dauerhaft Licht."
+      ],
+      "correctIndex": 0,
+      "explanation": "Orthodoxe Samen tolerieren Austrocknung; geringe Feuchte und geeignete Temperatur können die Alterung verlangsamen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q02",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "feuchte-temperatur",
+      "text": "Warum ist hohe Samenfeuchte bei warmer Lagerung problematisch?",
+      "answers": [
+        "Sie stoppt alle Alterungsprozesse.",
+        "Sie kann Schädigungsprozesse beschleunigen und die Lebensfähigkeit schneller vermindern.",
+        "Sie macht jeden Samen automatisch keimfähig.",
+        "Sie ersetzt die genetische Reife des Embryos."
+      ],
+      "correctIndex": 1,
+      "explanation": "Feuchte und Temperatur wirken gemeinsam; die konkrete Reaktion hängt von Art und Charge ab.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q03",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "imbibition",
+      "text": "Was beschreibt Imbibition?",
+      "answers": [
+        "Den Austritt des ersten Laubblatts.",
+        "Die Bildung der Samenschale.",
+        "Die anfängliche Wasseraufnahme des Samens.",
+        "Den Abbau des Embryos."
+      ],
+      "correctIndex": 2,
+      "explanation": "Imbibition ist die anfängliche Wasseraufnahme, die frühe Keimprozesse aktiviert.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q04",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "staunaesse",
+      "text": "Warum kann dauerhaft wassergesättigtes Substrat für junge Keimlinge riskant sein?",
+      "answers": [
+        "Es erhöht immer die Sauerstoffversorgung.",
+        "Es verhindert jede mikrobielle Aktivität.",
+        "Es macht die Temperatur bedeutungslos.",
+        "Es kann den Luftaustausch im Wurzelraum einschränken und Krankheitsrisiken begünstigen."
+      ],
+      "correctIndex": 3,
+      "explanation": "Staunässe kann Sauerstoffmangel und ungünstige Bedingungen für Krankheitserreger fördern.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q05",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "studienuebertrag",
+      "text": "Welche Schlussfolgerung ist aus einer Keimstudie mit zwei Kultivaren zulässig?",
+      "answers": [
+        "Die gemessenen Temperaturwerte gelten garantiert für alle Genotypen.",
+        "Die Ergebnisse gelten zunächst für die untersuchten Kultivare und Bedingungen.",
+        "Umweltbedingungen haben keinen Einfluss auf Keimung.",
+        "Ein Laborwert sagt jede einzelne Aussaat exakt voraus."
+      ],
+      "correctIndex": 1,
+      "explanation": "Studienbefunde haben einen definierten Geltungsbereich und dürfen nicht ungeprüft verallgemeinert werden.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q06",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "rekalzitrant",
+      "text": "Welche Eigenschaft kennzeichnet rekalzitrantes Saatgut?",
+      "answers": [
+        "Es verträgt starke Austrocknung grundsätzlich besser als orthodoxes Saatgut.",
+        "Es benötigt während der Lagerung zwingend Licht.",
+        "Es kann durch starke Austrocknung geschädigt werden.",
+        "Es besitzt keine lebenden Zellen."
+      ],
+      "correctIndex": 2,
+      "explanation": "Rekalzitrante Samen tolerieren starke Austrocknung nicht; orthodoxe Lagerregeln sind nicht übertragbar.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q07",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "lebensfaehigkeit",
+      "text": "Was bedeutet Lebensfähigkeit eines Samens?",
+      "answers": [
+        "Die Fähigkeit, unter geeigneten Bedingungen einen normalen Keimling hervorzubringen.",
+        "Die garantierte Entwicklung unabhängig von Umweltbedingungen.",
+        "Die Geschwindigkeit des ersten Blattwachstums allein.",
+        "Der Wassergehalt der Samenschale."
+      ],
+      "correctIndex": 0,
+      "explanation": "Lebensfähigkeit bezieht sich auf das Hervorbringen eines normalen Keimlings unter geeigneten Bedingungen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q08",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "vigor",
+      "text": "Worin unterscheidet sich Keimkraft (Vigor) von bloßer Lebensfähigkeit?",
+      "answers": [
+        "Sie bezeichnet ausschließlich die Größe der Samenschale.",
+        "Sie beschreibt zusätzlich Schnelligkeit, Gleichmäßigkeit und Robustheit der Keimung.",
+        "Sie ist identisch mit dem Alter in Tagen.",
+        "Sie misst nur die Farbe des Samens."
+      ],
+      "correctIndex": 1,
+      "explanation": "Vigor umfasst Eigenschaften der Keimung und frühen Entwicklung über die reine Lebensfähigkeit hinaus.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q09",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "radikula",
+      "text": "Was ist die Radikula?",
+      "answers": [
+        "Der erste Blütenstand.",
+        "Ein Speichergewebe im Samen.",
+        "Die Samenschale nach der Quellung.",
+        "Die zuerst austretende Keimwurzel."
+      ],
+      "correctIndex": 3,
+      "explanation": "Die Radikula ist die Keimwurzel, die bei der frühen Entwicklung zuerst austritt.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q10",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "sauerstoff",
+      "text": "Warum benötigt ein keimender Embryo Sauerstoff?",
+      "answers": [
+        "Für die Zellatmung und die damit verbundene Energieversorgung.",
+        "Damit Wasseraufnahme vollständig unterbleibt.",
+        "Um die Temperatur des Substrats konstant zu halten.",
+        "Als Ersatz für gespeicherte Reservestoffe."
+      ],
+      "correctIndex": 0,
+      "explanation": "Sauerstoff wird für die Zellatmung benötigt; wassergesättigtes Substrat kann den Gasaustausch einschränken.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q11",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "temperaturstudie",
+      "text": "Welche Aussage zu den im Dossier genannten 19–30 °C ist korrekt?",
+      "answers": [
+        "Das ist ein gesetzlich festgelegter Temperaturbereich.",
+        "Der Bereich gilt unverändert für alle Pflanzenarten.",
+        "Er beschreibt hohe Keimraten in einer Studie mit zwei Industriehanf-Kultivaren.",
+        "Außerhalb des Bereichs ist Keimung biologisch unmöglich."
+      ],
+      "correctIndex": 2,
+      "explanation": "Der Befund stammt aus einer Studie mit zwei Kultivaren und ist kein universeller Sollwert.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q12",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "kardinaltemperatur",
+      "text": "Was bezeichnet eine thermische Optimaltemperatur bei der Keimung?",
+      "answers": [
+        "Die Temperatur, bei der Samen unabhängig von Wasser keimen.",
+        "Einen Bereich, in dem Keimrate und Keimgeschwindigkeit unter den untersuchten Bedingungen hoch sind.",
+        "Die niedrigste Temperatur, bei der Zellatmung möglich ist.",
+        "Eine für alle Genotypen identische Naturkonstante."
+      ],
+      "correctIndex": 1,
+      "explanation": "Basis-, Optimal- und Maximaltemperaturen beschreiben die Temperaturantwort; ihre Werte sind genetisch und methodisch abhängig.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q13",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "samenalterung",
+      "text": "Welche Aussage zur Samenalterung ist durch das Dossier gedeckt?",
+      "answers": [
+        "Nur das Kalenderalter bestimmt die Lebensfähigkeit.",
+        "Kühlung korrigiert jede Vorschädigung vor der Einlagerung.",
+        "Alterung betrifft ausschließlich die Samenschale.",
+        "Oxidative und weitere zelluläre Prozesse können Membranen, Proteine und Erbinformation beeinträchtigen."
+      ],
+      "correctIndex": 3,
+      "explanation": "Das Dossier beschreibt mehrere zelluläre Schädigungsprozesse während der Lagerung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q14",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "keimkraftverlust",
+      "text": "Wie kann nachlassende Keimkraft sichtbar werden, bevor die Lebensfähigkeit stark sinkt?",
+      "answers": [
+        "Durch langsamere oder ungleichmäßigere Keimung und geringere Robustheit.",
+        "Ausschließlich durch eine Änderung der Samenschalenfarbe.",
+        "Durch sofortiges Absterben aller Samen.",
+        "Durch eine garantierte höhere Keimrate."
+      ],
+      "correctIndex": 0,
+      "explanation": "Vigor kann bereits nachlassen, obwohl ein standardisierter Test noch normale Keimlinge hervorbringt.",
+      "difficulty": "hard",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q15",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "dampingoff",
+      "text": "Was beschreibt der Begriff Damping-off?",
+      "answers": [
+        "Eine normale Phase der Blattalterung.",
+        "Einen einzelnen eindeutig erkennbaren Krankheitserreger.",
+        "Einen Krankheitskomplex, bei dem Keimlinge vor oder nach dem Auflaufen am Wurzelhals geschädigt werden können.",
+        "Eine Form der Samenruhe."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Symptom kann verschiedene Organismen und Umweltbedingungen umfassen; es ist keine Erregerdiagnose.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q16",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "symptomdiagnose",
+      "text": "Warum lässt sich aus einem umgefallenen Keimling nicht sicher auf einen bestimmten Erreger schließen?",
+      "answers": [
+        "Weil Keimlinge grundsätzlich keine Krankheiten bekommen.",
+        "Weil unterschiedliche Organismen und Umweltbedingungen ähnliche Symptome begünstigen können.",
+        "Weil sichtbare Symptome immer genetisch festgelegt sind.",
+        "Weil Sauerstoff für Keimlinge keine Rolle spielt."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier trennt Risikofaktoren, beobachtete Symptome und bestätigte Ursache.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q17",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "abdeckung",
+      "text": "Welche Einschränkung gilt für eine geschlossene Abdeckung nach dem Auflaufen?",
+      "answers": [
+        "Sie muss unabhängig von Kondensation dauerhaft geschlossen bleiben.",
+        "Sie beseitigt jedes Krankheitsrisiko.",
+        "Sie macht den Luftaustausch überflüssig.",
+        "Dauerhaftes Schließen und Kondenswasser können das Krankheitsrisiko erhöhen."
+      ],
+      "correctIndex": 3,
+      "explanation": "Eine Abdeckung kann kurzfristig Luftfeuchte erhöhen; nach dem Auflaufen sind Phase und Luftaustausch zu berücksichtigen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q18",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "lagerkategorie",
+      "text": "Warum dürfen Lagerungsdaten nicht pauschal auf jede Saatgutart übertragen werden?",
+      "answers": [
+        "Arten und Saatgutgruppen unterscheiden sich in ihrer Toleranz gegenüber Austrocknung und Temperatur.",
+        "Alle Samen besitzen identische Lageransprüche.",
+        "Die Herkunft einer Charge ist grundsätzlich bedeutungslos.",
+        "Die Lagerfähigkeit hängt ausschließlich von Licht ab."
+      ],
+      "correctIndex": 0,
+      "explanation": "Orthodoxes, intermediäres und rekalzitrantes Verhalten unterscheiden sich; auch Herkunft und Ausgangsqualität zählen.",
+      "difficulty": "hard",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q19",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "schutzpflicht",
+      "text": "Was verlangt § 10 KCanG nach der im Dossier beschriebenen Einordnung?",
+      "answers": [
+        "Ein bestimmtes, gesetzlich vorgeschriebenes Behältnis für jeden Haushalt.",
+        "Eine identische technische Sicherung unabhängig vom Umfeld.",
+        "Geeignete Maßnahmen, um Cannabis und Vermehrungsmaterial vor dem Zugriff Dritter, insbesondere Minderjähriger, zu schützen.",
+        "Die Lagerung ausschließlich bei einer Behörde."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier beschreibt eine Pflicht zu geeigneten Schutzmaßnahmen, nicht eine pauschale technische Behältervorgabe.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e04_q20",
+      "partId": "t8_e04_seed_storage_germination_seedling_safety",
+      "sectionRef": "modellgrenze",
+      "text": "Welche Aussage beschreibt die Grenzen des Spielmodells zutreffend?",
+      "answers": [
+        "Es liefert eine exakte biologische Prognose für jede Saatgutpartie.",
+        "Es fasst komplexe Wechselwirkungen zu verständlichen Parametern zusammen und ersetzt keine artspezifische Fachinformation.",
+        "Es diagnostiziert Krankheitserreger allein anhand eines Symptoms.",
+        "Es garantiert Keimerfolg bei einer bestimmten Temperatur."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier kennzeichnet Lagerung, Keimung und Sämlingsrisiken als vereinfachte Simulation.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/agg2.70129",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
