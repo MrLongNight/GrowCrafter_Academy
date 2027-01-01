@@ -1,0 +1,465 @@
+{
+  "id": "T9_E02_pool",
+  "questions": [
+    {
+      "id": "t9_e02_q01",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "basiswissen-bbch",
+      "text": "Welche Funktion hat die BBCH-Skala im Dossier?",
+      "answers": [
+        "Sie ordnet beobachtete Entwicklungsstadien der Pflanze ein.",
+        "Sie liefert für jeden Genotyp einen festen Erntetag.",
+        "Sie misst direkt die chemische Zusammensetzung.",
+        "Sie ersetzt die Untersuchung von Pflanzenmerkmalen."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die BBCH-Skala beschreibt Entwicklungsstadien; sie legt keinen universellen Kalendertermin fest.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q02",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "basiswissen-bbch",
+      "text": "Welche Abfolge beschreibt das Dossier für die späten Entwicklungsphasen?",
+      "answers": [
+        "Seneszenz, Vollblüte, Reifephase.",
+        "Vollblüte, Reifephase, Seneszenz.",
+        "Reifephase, Keimung, Vollblüte.",
+        "Keimung, Seneszenz, Reifephase."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier ordnet auf die Vollblüte (Hauptstadium 6) die Reifephase (8) und danach Seneszenz (9).",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q03",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "kernbegriffe-trichome",
+      "text": "Welche drei Formen glandulärer Trichome unterscheidet das Dossier?",
+      "answers": [
+        "Bulböse, sessile und gestielt-kapitate Formen.",
+        "Faserige, holzige und schwammige Formen.",
+        "Primäre, sekundäre und tertiäre Wurzeln.",
+        "Offene, geschlossene und verwachsene Stomata."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier nennt bulböse, sessile und gestielt-kapitate Drüsentrichome.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q04",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "kernbegriffe-brakteen",
+      "text": "Was bezeichnet der Begriff Brakteen im Dossier?",
+      "answers": [
+        "Äußere Blattspitzen ohne Blütenbezug.",
+        "Blütennahe Strukturen, auf deren Oberfläche Drüsentrichome betrachtet werden.",
+        "Die fadenförmigen Blütennarben.",
+        "Die Wurzelhaare der Pflanze."
+      ],
+      "correctIndex": 1,
+      "explanation": "Brakteen werden als blütennahe Strukturen beschrieben, die relevante Drüsentrichome tragen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q05",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "kernbegriffe-stigmen",
+      "text": "Welche Beschreibung trifft auf Stigmen zu?",
+      "answers": [
+        "Fadenförmige Blütenstrukturen, deren Verfärbung ein Hinweis, aber kein alleiniger Reifebeleg ist.",
+        "Drüsentrichome an äußeren Blattspitzen.",
+        "Ein Abschnitt der BBCH-Skala.",
+        "Ein chemischer Messwert für Inhaltsstoffe."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier ordnet Stigmenfarbe als sichtbaren, aber nicht ausreichenden Hinweis ein.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q06",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "trichom-entwicklung",
+      "text": "Welche Entwicklung gestielt-kapiter Trichome beschreibt das Dossier?",
+      "answers": [
+        "Sie entstehen ausschließlich nach der Seneszenz.",
+        "Sie entwickeln sich im Reifeverlauf aus sessilen Vorläufern.",
+        "Sie sind mit Wurzelhaaren identisch.",
+        "Sie treten nur an äußeren Blattspitzen auf."
+      ],
+      "correctIndex": 1,
+      "explanation": "Livingston et al. werden im Dossier für die Entwicklung gestielt-kapitater Trichome aus sessilen Vorläufern angeführt.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q07",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "trichom-funktion",
+      "text": "Welche Rolle haben gestielt-kapitate Trichome laut Dossier auf Blütenständen?",
+      "answers": [
+        "Sie sind ein wichtiger Synthese- und Speicherort.",
+        "Sie dienen ausschließlich dem Wassertransport.",
+        "Sie bilden die Blütennarben.",
+        "Sie zeigen unmittelbar einen Laborwert an."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt sie als wichtigen Synthese- und Speicherort auf Blütenständen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q08",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "beobachtungsort",
+      "text": "Warum ist der Beobachtungsort für die Einordnung relevant?",
+      "answers": [
+        "Alle Pflanzenoberflächen besitzen dieselbe Trichom-Verteilung.",
+        "Blütennahe Brakteen und äußere Blattflächen können unterschiedliche Trichom-Anteile und Entwicklungsprofile zeigen.",
+        "Nur Wurzeln bilden Drüsentrichome.",
+        "Der Beobachtungsort verändert den Genotyp."
+      ],
+      "correctIndex": 1,
+      "explanation": "Die im Dossier beschriebene Verteilung ist nicht gleichmäßig; die untersuchte Pflanzenstruktur beeinflusst die Beobachtung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q09",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "erscheinungsbilder",
+      "text": "Welche drei groben Erscheinungsbilder der Drüsenköpfe nennt das Dossier?",
+      "answers": [
+        "Grün, rot und violett.",
+        "Glasklar, milchig-trüb und bernsteinfarben bis braun.",
+        "Trocken, feucht und gefroren.",
+        "Rund, eckig und länglich."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier verwendet diese drei visuellen Kategorien als Beobachtungshilfe.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q10",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "erscheinungsbilder",
+      "text": "Wie ordnet das Dossier überwiegend klare Drüsenköpfe ein?",
+      "answers": [
+        "Als Hinweis auf einen früheren Entwicklungszustand.",
+        "Als exakten Nachweis eines bestimmten Inhaltsstoffgehalts.",
+        "Als eindeutiges Zeichen abgeschlossener Seneszenz.",
+        "Als Beleg für einen bestimmten Genotyp."
+      ],
+      "correctIndex": 0,
+      "explanation": "Überwiegend klare Köpfe werden im Dossier als Hinweis auf einen früheren Entwicklungszustand beschrieben.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q11",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "erscheinungsbilder",
+      "text": "Welche Einschränkung gilt für die Kategorie milchig-trüb?",
+      "answers": [
+        "Sie ist eine Beobachtungskategorie und keine exakte chemische Messung.",
+        "Sie entspricht einem standardisierten Laborwert.",
+        "Sie beweist unabhängig vom Genotyp einen festen Termin.",
+        "Sie macht weitere Kontextinformationen überflüssig."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Kategorien sind laut Dossier Beobachtungshilfen und keine chemische Analyse.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q12",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "seneszenz",
+      "text": "Welche Beobachtung kann laut Dossier auf fortgeschrittene Seneszenz hindeuten?",
+      "answers": [
+        "Ausschließlich eine Änderung der Topffarbe.",
+        "Großflächige Braunfärbung oder Kollaps der Drüsenköpfe.",
+        "Eine einzelne unveränderte Stigma-Faser.",
+        "Eine bestimmte Kalenderwoche."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier beschreibt Braunfärbung beziehungsweise Kollaps der Köpfe als mögliche Hinweise auf fortgeschrittene Seneszenz.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q13",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "genotyp-variation",
+      "text": "Welche Faktoren beeinflussen laut Punja et al. die Entwicklung und Verteilung der Drüsentrichome?",
+      "answers": [
+        "Pflanzenalter und Genotyp.",
+        "Nur die Topfgröße.",
+        "Ausschließlich die Tageszeit der Beobachtung.",
+        "Nur die Farbe der Beleuchtung."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier führt Unterschiede nach Pflanzenalter und Genotyp an.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q14",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "asynchrone-reifung",
+      "text": "Was bedeutet asynchrone Reifung im Dossier?",
+      "answers": [
+        "Alle Bereiche einer Pflanze erreichen gleichzeitig denselben Zustand.",
+        "Unterschiedliche Reifestadien können gleichzeitig an verschiedenen Stellen vorkommen.",
+        "Die BBCH-Skala wird rückwärts gelesen.",
+        "Trichome wechseln unabhängig von der Pflanze ihre Art."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier beschreibt räumlich und zeitlich unterschiedliche Reifestadien innerhalb derselben Pflanze.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q15",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "stigmen-einordnung",
+      "text": "Warum reicht die Stigmen-Verfärbung allein nicht als universeller Reifeschlüssel?",
+      "answers": [
+        "Weil sie bei allen Genotypen identisch verläuft.",
+        "Weil Studien genotypabhängige Unterschiede im zeitlichen Zusammenhang dokumentieren.",
+        "Weil Stigmen keine Pflanzenstrukturen sind.",
+        "Weil die BBCH-Skala Stigmen vollständig ausschließt."
+      ],
+      "correctIndex": 1,
+      "explanation": "Naim-Feil und Rochfort werden für Unterschiede zwischen Genotypen und den Zeitpunkt maximaler Cannabinoid-Konzentrationen angeführt.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q16",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "messgrenzen",
+      "text": "Was kann eine Lupe nach der Einordnung des Dossiers unmittelbar zeigen?",
+      "answers": [
+        "Die Morphologie sichtbarer Strukturen, nicht deren chemische Konzentrationswerte.",
+        "Eine vollständige Laboranalyse der Inhaltsstoffe.",
+        "Den exakten Genotyp ohne weitere Untersuchung.",
+        "Einen verbindlichen rechtlichen Status."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier betont, dass eine Lupe Morphologie zeigt, aber keine Konzentrationswerte misst.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q17",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "probenrepräsentation",
+      "text": "Warum kann ein einzelner Bildausschnitt den Gesamtzustand nur eingeschränkt repräsentieren?",
+      "answers": [
+        "Weil Pflanzenposition und Reifung räumlich variieren können.",
+        "Weil Bilder grundsätzlich keine Pflanzenstrukturen zeigen.",
+        "Weil jeder Bildausschnitt automatisch den Genotyp verändert.",
+        "Weil die BBCH-Skala nur für Wurzeln gilt."
+      ],
+      "correctIndex": 0,
+      "explanation": "Asynchrone Entwicklung und unterschiedliche Pflanzenpositionen begrenzen die Aussagekraft einer einzelnen Beobachtung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q18",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "bildanalyse",
+      "text": "Welche Aussage zur automatisierten Bildanalyse ist durch das Dossier gedeckt?",
+      "answers": [
+        "Sie kann Trichom-Phänotypen als messbare, aber kontextabhängige Merkmale charakterisieren.",
+        "Sie ersetzt grundsätzlich jede fachliche Interpretation.",
+        "Sie liefert ohne Kalibrierung exakte chemische Konzentrationen.",
+        "Sie beseitigt genotypische Unterschiede."
+      ],
+      "correctIndex": 0,
+      "explanation": "Sutton et al. werden als Arbeit zur bildanalytischen Charakterisierung von Trichom-Phänotypen genannt; die Aussage bleibt kontextabhängig.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q19",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "fehler-vermeiden",
+      "text": "Welche Schlussfolgerung soll laut Dossier vermieden werden?",
+      "answers": [
+        "Mehrere Merkmale und Unsicherheiten gemeinsam zu betrachten.",
+        "Aus Kalenderwoche oder Stigmenfarbe allein einen universellen Reifeschlüssel abzuleiten.",
+        "Genotyp und Pflanzenposition als Einflussfaktoren zu benennen.",
+        "Morphologische Beobachtung von chemischer Messung zu unterscheiden."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier warnt ausdrücklich vor alleinigen Kalender- oder Stigmenkriterien.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e02_q20",
+      "partId": "t9_e02_flower_maturity_trichome_observation",
+      "sectionRef": "qm-vorbehalt",
+      "text": "Welche Aussage muss laut redaktionellem Prüfhinweis bis zur fachlichen QM-Prüfung vorläufig bleiben?",
+      "answers": [
+        "Die Übertragbarkeit visueller Trichom-Erscheinungsbilder auf chemische Reifeparameter und genotypübergreifende Schwellen.",
+        "Die Definition des Begriffs Braktee.",
+        "Die Existenz unterschiedlicher Trichomformen.",
+        "Die Tatsache, dass das Dossier Quellenhinweise enthält."
+      ],
+      "correctIndex": 0,
+      "explanation": "Der redaktionelle Prüfhinweis markiert die Übertragbarkeit visueller Kategorien auf chemische Parameter und allgemeine Schwellen ausdrücklich als vorläufig.",
+      "difficulty": "hard",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.sciencedirect.com/science/article/pii/S2772375522000111",
+        "https://www.mdpi.com/2223-7747/14/10/1532",
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
