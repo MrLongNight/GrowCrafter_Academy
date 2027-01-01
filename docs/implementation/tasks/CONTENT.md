@@ -10,7 +10,7 @@
 - **Status:** `READY_FOR_QM` — Code-/Inhalts-Commit `5b3d9b3b5b0b1b7cf37c3baea2e68a4735dd253c`; DEV · Build Pipeline Run-ID `52979856804` (Run #607, SUCCESS auf nachfolgendem main-Stand `be3eb0db4c8ae9dea6947bd4c379557bd70d20af`, der den Inhalts-Commit enthält).
 - **Entblockt:** Als dossierbasierter Entwurf (`reviewStatus: needsReview`) angelegt; Rechtsaussagen sind ausdrücklich zur fachjuristischen QM-Prüfung markiert.
 
-## `CONTENT-21` · `P1` · `IN_PROGRESS` — T1_E02 Basis-Textdatei (DE, `needsReview`)
+## `CONTENT-21` · `P1` · `READY_FOR_QM` — T1_E02 Basis-Textdatei (DE, `needsReview`)
 - **Quellen (im Repo):** `docs/content_review/deepsearch/00_Master_Curriculum_SimParams.md`, `docs/content_review/deepsearch/01_Recherche_Track1_Erde_Indoor.md`, `docs/content_review/part_template.md`
 - **Ziel-Dateien:** `docs/content_review/t1/T1_E02.md`
 - **Status:** `READY_FOR_QM` — Code-/Inhalts-Commit `0e7f164507e347383d7e64ccfeb5ddd59dda514f`; DEV · Build Pipeline Run-ID `53046711986` (Run #642, SUCCESS auf nachfolgendem main-Stand `a9f815b2859fa070697f4a364e3e7616561329c1`, der den Inhalts-Commit enthält).
