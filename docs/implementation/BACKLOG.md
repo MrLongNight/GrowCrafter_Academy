@@ -88,10 +88,6 @@
 
 ## Reserve `WORLD`
 
-## `CHAR-23` · `P0` · `OPEN` — Multi-GLB-Registry & `characterId`-Auflösung in `FlutterSceneCharacterView` (`C2`)
-- **Ziel-Dateien:** `lib/game/character/flutter_scene_character_view.dart`, `lib/game/character/glb_character_model.dart`, `test/game/character/multi_glb_registry_test.dart` (neu)
-- Lädt Charaktere/NPCs generisch per `characterId` aus einem Manifest statt hardcoded `c01_trellis2_v1.glb`, ohne Platzhalter-Flash.
-
 ## `CHAR-24` · `P0` · `OPEN` — NPC-LOD-Manager & Frame-Cache (`max. 3` gleichzeitige 3D-Figuren/Szene) (`C2`)
 - **Ziel-Dateien:** `lib/game/character/npc_lod_manager.dart` (neu), `test/game/character/npc_lod_manager_test.dart` (neu)
 - Begrenzt aktive 3D-Figuren pro Szene auf max. `3`, recycelt geladene Modelle sauber und hält Textur-/RAM-Verbrauch stabil.

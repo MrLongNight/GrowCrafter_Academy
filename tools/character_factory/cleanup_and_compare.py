@@ -45,6 +45,33 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--tex-size", type=int, default=2048, help="Rebaked Base Color texture resolution (default: 2048).")
     p.add_argument("--panel-size", type=int, default=512, help="Square panel render resolution in px.")
     p.add_argument("--samples", type=int, default=16, help="Cycles CPU render samples per panel.")
+    p.add_argument(
+        "--face-projection",
+        action="store_true",
+        default=False,
+        help="Enable 2D frontal face projection onto the baked Base Color texture (CHAR-15F).",
+    )
+    p.add_argument(
+        "--face-crop",
+        default="auto",
+        help="Face crop box 'x0,y0,x1,y1' in pixels on --ref, or 'auto' to detect from foreground bbox.",
+    )
+    p.add_argument(
+        "--face-ref",
+        default="",
+        help="Optional RGBA cutout PNG (e.g. apose_cutout_rgba.png) used for auto face-crop bbox detection.",
+    )
+    p.add_argument(
+        "--face-blend-strength",
+        type=float,
+        default=0.92,
+        help="Opacity of frontal face projection in [0.0, 1.0] (default: 0.92).",
+    )
+    p.add_argument(
+        "--character-id",
+        default="c01",
+        help="Character identifier for sheet header and JSON report (default: c01).",
+    )
     return p.parse_args(argv)
 
 
@@ -275,6 +302,322 @@ def weld_decimate_and_rebake(
     return low_obj, parts_total, parts_dropped
 
 
+def prepare_face_crop_via_python(
+    ref_path: str,
+    face_ref_path: str,
+    crop_spec: str,
+    out_crop_png: Path,
+) -> list[int]:
+    """Crop the frontal face from --ref (explicit x0,y0,x1,y1 or auto-detected bbox) and apply a feathered ellipse mask."""
+    payload = {
+        "ref": ref_path,
+        "face_ref": face_ref_path,
+        "crop_spec": crop_spec,
+        "out": str(out_crop_png),
+    }
+    code = r"""
+import json, math, sys
+from pathlib import Path
+from PIL import Image
+
+cfg = json.loads(sys.argv[1])
+ref_path = Path(cfg["ref"])
+face_ref_path = Path(cfg["face_ref"]) if cfg.get("face_ref") else None
+crop_spec = (cfg.get("crop_spec") or "auto").strip().lower()
+out_path = Path(cfg["out"])
+
+img = Image.open(ref_path).convert("RGB")
+w, h = img.size
+
+def detect_fg_bbox(path):
+    im = Image.open(path)
+    if im.mode in ("RGBA", "LA") or ("transparency" in im.info):
+        rgba = im.convert("RGBA")
+        alpha = rgba.split()[-1]
+        bw, bh = rgba.size
+        px = alpha.load()
+        xs, ys = [], []
+        for y in range(bh):
+            for x in range(bw):
+                if px[x, y] > 16:
+                    xs.append(x)
+                    ys.append(y)
+        if xs and ys:
+            return (min(xs), min(ys), max(xs) + 1, max(ys) + 1), (bw, bh)
+    rgb = im.convert("RGB")
+    bw, bh = rgb.size
+    px = rgb.load()
+    corners = [px[0, 0], px[bw - 1, 0], px[0, bh - 1], px[bw - 1, bh - 1]]
+    bg_r = sum(c[0] for c in corners) / 4.0
+    bg_g = sum(c[1] for c in corners) / 4.0
+    bg_b = sum(c[2] for c in corners) / 4.0
+    xs, ys = [], []
+    step = max(1, min(bw, bh) // 256)
+    for y in range(0, bh, step):
+        for x in range(0, bw, step):
+            r, g, b = px[x, y]
+            dist = math.sqrt((r - bg_r) ** 2 + (g - bg_g) ** 2 + (b - bg_b) ** 2)
+            if dist > 24.0:
+                xs.append(x)
+                ys.append(y)
+    if xs and ys:
+        return (min(xs), min(ys), max(xs) + 1, max(ys) + 1), (bw, bh)
+    return (0, 0, bw, bh), (bw, bh)
+
+if crop_spec != "auto":
+    parts = [int(round(float(p.strip()))) for p in crop_spec.split(",")]
+    if len(parts) != 4:
+        raise ValueError(f"Invalid --face-crop '{crop_spec}'; expected 'auto' or 'x0,y0,x1,y1'.")
+    x0, y0, x1, y1 = parts
+else:
+    bbox_src = face_ref_path if (face_ref_path is not None and face_ref_path.is_file()) else ref_path
+    (bx0, by0, bx1, by1), (sw, sh) = detect_fg_bbox(bbox_src)
+    # Normalize bbox onto ref_path dimensions if face_ref had different size.
+    sx = w / float(max(1, sw))
+    sy = h / float(max(1, sh))
+    rbx0, rby0 = bx0 * sx, by0 * sy
+    rbw, rbh = (bx1 - bx0) * sx, (by1 - by0) * sy
+    x0 = int(round(rbx0 + 0.38 * rbw))
+    x1 = int(round(rbx0 + 0.62 * rbw))
+    y0 = int(round(rby0 + 0.05 * rbh))
+    y1 = int(round(rby0 + 0.21 * rbh))
+
+x0 = max(0, min(w - 2, x0))
+y0 = max(0, min(h - 2, y0))
+x1 = max(x0 + 2, min(w, x1))
+y1 = max(y0 + 2, min(h, y1))
+
+crop = img.crop((x0, y0, x1, y1)).resize((512, 512), Image.Resampling.LANCZOS).convert("RGBA")
+cw, ch = crop.size
+cx, cy = (cw - 1) * 0.5, (ch - 1) * 0.5
+rx, ry = 0.48 * cw, 0.48 * ch
+px = crop.load()
+for y in range(ch):
+    dy = (y - cy) / ry
+    for x in range(cw):
+        dx = (x - cx) / rx
+        r = math.sqrt(dx * dx + dy * dy)
+        if r <= 0.68:
+            a = 255
+        elif r >= 1.0:
+            a = 0
+        else:
+            t = (r - 0.68) / 0.32
+            a = int(round(255.0 * 0.5 * (1.0 + math.cos(math.pi * t))))
+        cr, cg, cb, _ = px[x, y]
+        px[x, y] = (cr, cg, cb, a)
+
+out_path.parent.mkdir(parents=True, exist_ok=True)
+crop.save(out_path, format="PNG")
+print(json.dumps([x0, y0, x1, y1]))
+"""
+    try:
+        import PIL  # noqa: F401
+        import io
+        from contextlib import redirect_stdout
+
+        buf = io.StringIO()
+        ns = {"__name__": "__main__"}
+        old_argv = sys.argv
+        sys.argv = ["prepare_face_crop", json.dumps(payload)]
+        try:
+            with redirect_stdout(buf):
+                exec(compile(code, "prepare_face_crop", "exec"), ns)
+        finally:
+            sys.argv = old_argv
+        return json.loads(buf.getvalue().strip().splitlines()[-1])
+    except ImportError:
+        proc = subprocess.run(["python3", "-c", code, json.dumps(payload)], capture_output=True, text=True, check=True)
+        return json.loads(proc.stdout.strip().splitlines()[-1])
+
+
+def apply_frontal_face_projection(
+    low_obj: bpy.types.Object,
+    face_crop_png: Path,
+    tex_size: int,
+    blend_strength: float,
+    work_dir: Path,
+) -> dict:
+    """Project the feathered 2D frontal face crop onto the baked Base Color texture via Cycles EMIT."""
+    mn, mx = world_bbox(low_obj)
+    h = max(1e-5, mx.z - mn.z)
+    mat3 = low_obj.matrix_world.to_3x3()
+
+    front_xs: list[float] = []
+    front_zs: list[float] = []
+    for v in low_obj.data.vertices:
+        vw = low_obj.matrix_world @ v.co
+        nw = (mat3 @ v.normal).normalized()
+        if mn.z + 0.835 * h <= vw.z <= mn.z + 0.945 * h and nw.y < -0.45 and abs(vw.x) <= 0.14:
+            front_xs.append(vw.x)
+            front_zs.append(vw.z)
+
+    if len(front_xs) < 20:
+        face_x_min, face_x_max = -0.095, 0.095
+        face_z_min, face_z_max = mn.z + 0.84 * h, mn.z + 0.94 * h
+    else:
+        raw_x_min, raw_x_max = min(front_xs), max(front_xs)
+        raw_z_min, raw_z_max = min(front_zs), max(front_zs)
+        px = max(0.004, 0.04 * (raw_x_max - raw_x_min))
+        pz = max(0.004, 0.04 * (raw_z_max - raw_z_min))
+        face_x_min, face_x_max = raw_x_min - px, raw_x_max + px
+        face_z_min, face_z_max = raw_z_min - pz, raw_z_max + pz
+
+    span_x = max(1e-4, face_x_max - face_x_min)
+    span_z = max(1e-4, face_z_max - face_z_min)
+
+    orig_mat = low_obj.data.materials[0] if len(low_obj.data.materials) > 0 else None
+    base_img = None
+    if orig_mat and orig_mat.use_nodes and orig_mat.node_tree:
+        for n in orig_mat.node_tree.nodes:
+            if n.type == "TEX_IMAGE" and n.image:
+                base_img = n.image
+                break
+    if base_img is None:
+        raise RuntimeError("Base Color image missing on low_obj for face projection.")
+
+    face_img = bpy.data.images.load(str(face_crop_png), check_existing=False)
+    face_img.colorspace_settings.name = "sRGB"
+
+    proj_img = bpy.data.images.new(name="Char15F_BaseColor", width=tex_size, height=tex_size, alpha=False)
+    proj_img.colorspace_settings.name = "sRGB"
+
+    tmp_mat = bpy.data.materials.new("TempFaceProjMat")
+    tmp_mat.use_nodes = True
+    nt = tmp_mat.node_tree
+    nt.nodes.clear()
+
+    out_node = nt.nodes.new("ShaderNodeOutputMaterial")
+    emit_node = nt.nodes.new("ShaderNodeEmission")
+
+    base_tex = nt.nodes.new("ShaderNodeTexImage")
+    base_tex.image = base_img
+
+    geom = nt.nodes.new("ShaderNodeNewGeometry")
+    sep_pos = nt.nodes.new("ShaderNodeSeparateXYZ")
+    sep_nrm = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(geom.outputs["Position"], sep_pos.inputs["Vector"])
+    nt.links.new(geom.outputs["Normal"], sep_nrm.inputs["Vector"])
+
+    # u = (X - face_x_min) / span_x
+    u_sub = nt.nodes.new("ShaderNodeMath")
+    u_sub.operation = "SUBTRACT"
+    u_sub.inputs[1].default_value = face_x_min
+    u_div = nt.nodes.new("ShaderNodeMath")
+    u_div.operation = "DIVIDE"
+    u_div.inputs[1].default_value = span_x
+    nt.links.new(sep_pos.outputs["X"], u_sub.inputs[0])
+    nt.links.new(u_sub.outputs["Value"], u_div.inputs[0])
+
+    # v = (Z - face_z_min) / span_z
+    v_sub = nt.nodes.new("ShaderNodeMath")
+    v_sub.operation = "SUBTRACT"
+    v_sub.inputs[1].default_value = face_z_min
+    v_div = nt.nodes.new("ShaderNodeMath")
+    v_div.operation = "DIVIDE"
+    v_div.inputs[1].default_value = span_z
+    nt.links.new(sep_pos.outputs["Z"], v_sub.inputs[0])
+    nt.links.new(v_sub.outputs["Value"], v_div.inputs[0])
+
+    comb_uv = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(u_div.outputs["Value"], comb_uv.inputs["X"])
+    nt.links.new(v_div.outputs["Value"], comb_uv.inputs["Y"])
+    comb_uv.inputs["Z"].default_value = 0.0
+
+    face_tex = nt.nodes.new("ShaderNodeTexImage")
+    face_tex.image = face_img
+    face_tex.extension = "CLIP"
+    nt.links.new(comb_uv.outputs["Vector"], face_tex.inputs["Vector"])
+
+    # front_mask = clamp((-Normal.Y - 0.35) / 0.35, 0.0, 1.0)
+    ny_neg = nt.nodes.new("ShaderNodeMath")
+    ny_neg.operation = "MULTIPLY"
+    ny_neg.inputs[1].default_value = -1.0
+    ny_sub = nt.nodes.new("ShaderNodeMath")
+    ny_sub.operation = "SUBTRACT"
+    ny_sub.inputs[1].default_value = 0.35
+    ny_div = nt.nodes.new("ShaderNodeMath")
+    ny_div.operation = "DIVIDE"
+    ny_div.inputs[1].default_value = 0.35
+    ny_div.use_clamp = True
+    nt.links.new(sep_nrm.outputs["Y"], ny_neg.inputs[0])
+    nt.links.new(ny_neg.outputs["Value"], ny_sub.inputs[0])
+    nt.links.new(ny_sub.outputs["Value"], ny_div.inputs[0])
+
+    fac_mul1 = nt.nodes.new("ShaderNodeMath")
+    fac_mul1.operation = "MULTIPLY"
+    nt.links.new(face_tex.outputs["Alpha"], fac_mul1.inputs[0])
+    nt.links.new(ny_div.outputs["Value"], fac_mul1.inputs[1])
+
+    clamped_strength = max(0.0, min(1.0, float(blend_strength)))
+    fac_mul2 = nt.nodes.new("ShaderNodeMath")
+    fac_mul2.operation = "MULTIPLY"
+    fac_mul2.inputs[1].default_value = clamped_strength
+    nt.links.new(fac_mul1.outputs["Value"], fac_mul2.inputs[0])
+
+    mix_node = nt.nodes.new("ShaderNodeMix")
+    mix_node.data_type = "RGBA"
+    mix_node.blend_type = "MIX"
+    mix_fac = mix_node.inputs.get("Factor", mix_node.inputs[0])
+    mix_a = mix_node.inputs.get("A", mix_node.inputs[6])
+    mix_b = mix_node.inputs.get("B", mix_node.inputs[7])
+    mix_res = mix_node.outputs.get("Result", mix_node.outputs[2])
+    nt.links.new(fac_mul2.outputs["Value"], mix_fac)
+    nt.links.new(base_tex.outputs["Color"], mix_a)
+    nt.links.new(face_tex.outputs["Color"], mix_b)
+    nt.links.new(mix_res, emit_node.inputs["Color"])
+    nt.links.new(emit_node.outputs["Emission"], out_node.inputs["Surface"])
+
+    # Unlinked target image node for baking
+    target_tex = nt.nodes.new("ShaderNodeTexImage")
+    target_tex.image = proj_img
+    for n in nt.nodes:
+        n.select = False
+    target_tex.select = True
+    nt.nodes.active = target_tex
+
+    low_obj.data.materials.clear()
+    low_obj.data.materials.append(tmp_mat)
+
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 1
+    scene.cycles.use_denoising = False
+    scene.render.bake.use_selected_to_active = False
+    scene.render.bake.margin = 16
+    scene.render.bake.margin_type = "EXTEND"
+
+    bpy.ops.object.select_all(action="DESELECT")
+    low_obj.select_set(True)
+    bpy.context.view_layer.objects.active = low_obj
+    bpy.ops.object.bake(type="EMIT")
+
+    out_png = work_dir / "char15f_basecolor.png"
+    proj_img.filepath_raw = str(out_png)
+    proj_img.file_format = "PNG"
+    proj_img.save()
+    proj_img.pack()
+
+    # Restore original material with projected texture
+    if orig_mat is not None:
+        for n in orig_mat.node_tree.nodes:
+            if n.type == "TEX_IMAGE":
+                n.image = proj_img
+                break
+        low_obj.data.materials.clear()
+        low_obj.data.materials.append(orig_mat)
+    bpy.data.materials.remove(tmp_mat, do_unlink=True)
+
+    return {
+        "enabled": True,
+        "face_vertices_matched": len(front_xs),
+        "face_bounds_x": [round(face_x_min, 4), round(face_x_max, 4)],
+        "face_bounds_z": [round(face_z_min, 4), round(face_z_max, 4)],
+        "blend_strength": round(clamped_strength, 3),
+    }
+
+
 def collect_material_info(obj: bpy.types.Object) -> list[dict]:
     info = []
     for mat in obj.data.materials:
@@ -413,6 +756,7 @@ def compose_sheet_via_python(
     out_sheet: Path,
     panel_size: int,
     stats_line: str,
+    header_title: str = "CHAR-15D Comparison Sheet",
 ) -> None:
     """Compose the 3x2 sheet using PIL in-process or via system python3 if Blender lacks PIL."""
     payload = {
@@ -421,6 +765,7 @@ def compose_sheet_via_python(
         "out": str(out_sheet),
         "panel_size": panel_size,
         "stats_line": stats_line,
+        "header_title": header_title,
     }
     code = r"""
 import json, sys
@@ -445,7 +790,7 @@ except Exception:
     font = ImageFont.load_default()
     font_sm = font
 
-draw.text((margin, 12), f"CHAR-15D Comparison Sheet  |  {cfg['stats_line']}", fill=(240, 244, 248), font=font)
+draw.text((margin, 12), f"{cfg['header_title']}  |  {cfg['stats_line']}", fill=(240, 244, 248), font=font)
 
 def fit_image(path: Path, bg=(232, 236, 240)):
     img = Image.open(path).convert("RGB")
@@ -532,6 +877,24 @@ def main() -> int:
         work_dir=work_dir,
     )
 
+    face_proj_report: dict = {"enabled": False}
+    if args.face_projection and args.ref and Path(args.ref).is_file():
+        face_crop_png = work_dir / "face_crop_feathered.png"
+        crop_px = prepare_face_crop_via_python(
+            ref_path=args.ref,
+            face_ref_path=args.face_ref,
+            crop_spec=args.face_crop,
+            out_crop_png=face_crop_png,
+        )
+        face_proj_report = apply_frontal_face_projection(
+            low_obj=obj,
+            face_crop_png=face_crop_png,
+            tex_size=args.tex_size,
+            blend_strength=args.face_blend_strength,
+            work_dir=work_dir,
+        )
+        face_proj_report["crop_px"] = crop_px
+
     clean_tris = tri_count(obj)
     clean_verts = len(obj.data.vertices)
     mn, mx = world_bbox(obj)
@@ -558,22 +921,30 @@ def main() -> int:
         f"{mx.z - mn.z:.2f}m | Z_min={mn.z:.4f}m | "
         f"{out_glb.stat().st_size / (1024 * 1024):.2f} MB"
     )
+    sheet_title = (
+        f"CHAR-15F ({args.character_id}) Face Projection"
+        if face_proj_report.get("enabled")
+        else f"CHAR-15D ({args.character_id}) Comparison Sheet"
+    )
     compose_sheet_via_python(
         ref_path=args.ref,
         panel_paths=panel_paths,
         out_sheet=out_sheet,
         panel_size=args.panel_size,
         stats_line=stats_line,
+        header_title=sheet_title,
     )
 
     report = {
-        "task": "CHAR-15D",
+        "task": "CHAR-15F" if face_proj_report.get("enabled") else "CHAR-15D",
+        "character_id": args.character_id,
         "source_glb": str(src_path),
         "source_bytes": src_path.stat().st_size,
         "output_glb": str(out_glb),
         "output_bytes": out_glb.stat().st_size,
         "output_mb": round(out_glb.stat().st_size / (1024 * 1024), 2),
         "comparison_sheet": str(out_sheet),
+        "face_projection": face_proj_report,
         "raw": {
             "triangles": raw_tris,
             "vertices": raw_verts,

@@ -1,36 +1,58 @@
 name: "CHAR · Kaggle GPU Pipeline"
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "tools/character_factory/kaggle/dispatch_queue.json"
   workflow_dispatch:
     inputs:
       mode:
         description: "Pipeline step to run"
         required: true
         type: choice
-        default: "preprocess_and_stage"
+        default: "full_character"
         options:
+          - "full_character"
+          - "cleanup_and_face"
           - "preprocess_and_stage"
           - "trellis2_infer"
           - "trellis2_collect"
           - "smoke_test"
           - "collect_only"
+      character_id:
+        description: "Character identifier (e.g. c07_frau_dutt_bomberjacke)"
+        required: false
+        type: string
+        default: ""
       input_image:
-        description: "Repo path to source A-pose PNG (for preprocess_and_stage)"
+        description: "Repo path to source A-pose PNG/JPG"
         required: false
         type: string
         default: "game_assets/source/characters/test/apose.png"
-      dataset_slug:
-        description: "Private Kaggle dataset slug for staged cutout input"
+      source_run_id:
+        description: "GitHub Actions run ID with raw GLB artifact (for cleanup_and_face)"
         required: false
         type: string
-        default: "gca-char-15c-input"
+        default: ""
+      face_crop:
+        description: "Face crop 'x0,y0,x1,y1' in px on input_image, or 'auto'"
+        required: false
+        type: string
+        default: "auto"
+      dataset_slug:
+        description: "Private Kaggle dataset slug (auto per character if empty)"
+        required: false
+        type: string
+        default: ""
       kaggle_username:
         description: "Optional Kaggle username override (auto-detected if empty)"
         required: false
         type: string
         default: ""
       kernel_slug:
-        description: "Private Kaggle kernel slug override (auto per mode if empty)"
+        description: "Private Kaggle kernel slug override (auto per character if empty)"
         required: false
         type: string
         default: ""
@@ -42,22 +64,72 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: char-kaggle-gpu
   cancel-in-progress: false
 
 jobs:
+  resolve-params:
+    name: Resolve dispatch parameters
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      should_run: ${{ steps.resolve.outputs.should_run }}
+      request_id: ${{ steps.resolve.outputs.request_id }}
+      task_id: ${{ steps.resolve.outputs.task_id }}
+      mode: ${{ steps.resolve.outputs.mode }}
+      character_id: ${{ steps.resolve.outputs.character_id }}
+      input_image: ${{ steps.resolve.outputs.input_image }}
+      source_run_id: ${{ steps.resolve.outputs.source_run_id }}
+      face_crop: ${{ steps.resolve.outputs.face_crop }}
+      dataset_slug: ${{ steps.resolve.outputs.dataset_slug }}
+      kernel_slug: ${{ steps.resolve.outputs.kernel_slug }}
+      kaggle_username: ${{ steps.resolve.outputs.kaggle_username }}
+      timeout_seconds: ${{ steps.resolve.outputs.timeout_seconds }}
+      tex_size: ${{ steps.resolve.outputs.tex_size }}
+      target_tris: ${{ steps.resolve.outputs.target_tris }}
+      raw_artifact_name: ${{ steps.resolve.outputs.raw_artifact_name }}
+      clean_artifact_name: ${{ steps.resolve.outputs.clean_artifact_name }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Resolve workflow inputs or dispatch_queue.json
+        id: resolve
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_CHARACTER_ID: ${{ inputs.character_id }}
+          INPUT_INPUT_IMAGE: ${{ inputs.input_image }}
+          INPUT_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+          INPUT_FACE_CROP: ${{ inputs.face_crop }}
+          INPUT_DATASET_SLUG: ${{ inputs.dataset_slug }}
+          INPUT_KERNEL_SLUG: ${{ inputs.kernel_slug }}
+          INPUT_KAGGLE_USERNAME: ${{ inputs.kaggle_username }}
+          INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+        run: python3 tools/character_factory/kaggle/resolve_dispatch.py --repo-root .
+
   preprocess-and-stage:
-    name: CHAR-15C · CPU BiRefNet cutout & Kaggle dataset stage
-    if: ${{ inputs.mode == 'preprocess_and_stage' }}
+    name: CHAR · CPU BiRefNet cutout & Kaggle dataset stage
+    needs: [resolve-params]
+    if: ${{ needs.resolve-params.outputs.should_run == 'true' && (needs.resolve-params.outputs.mode == 'preprocess_and_stage' || needs.resolve-params.outputs.mode == 'full_character') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-      INPUT_IMAGE: ${{ inputs.input_image }}
-      INPUT_DATASET_SLUG: ${{ inputs.dataset_slug }}
-      INPUT_KAGGLE_USERNAME: ${{ inputs.kaggle_username }}
+      INPUT_IMAGE: ${{ needs.resolve-params.outputs.input_image }}
+      INPUT_DATASET_SLUG: ${{ needs.resolve-params.outputs.dataset_slug }}
+      INPUT_KAGGLE_USERNAME: ${{ needs.resolve-params.outputs.kaggle_username }}
+      CHARACTER_ID: ${{ needs.resolve-params.outputs.character_id }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -171,7 +243,6 @@ jobs:
           }
           (stage_dir / "dataset-metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
 
-          # Check if private dataset already exists.
           chk = subprocess.run(
               ["kaggle", "datasets", "status", dataset_id],
               capture_output=True,
@@ -182,7 +253,7 @@ jobs:
           if chk.returncode == 0 and "error" not in (chk.stdout + chk.stderr).lower():
               print(f"Updating existing private Kaggle dataset: {dataset_id}")
               res = subprocess.run(
-                  ["kaggle", "datasets", "version", "-p", str(stage_dir), "-m", "Update CHAR-15C BiRefNet cutout"],
+                  ["kaggle", "datasets", "version", "-p", str(stage_dir), "-m", f"Update BiRefNet cutout ({os.environ.get('CHARACTER_ID', 'c01')})"],
                   capture_output=True,
                   text=True,
                   timeout=120,
@@ -207,7 +278,8 @@ jobs:
           if gh_summary:
               rep = json.loads(Path("preprocess-out/preprocess_report.json").read_text(encoding="utf-8"))
               with Path(gh_summary).open("a", encoding="utf-8") as f:
-                  f.write("## CHAR-15C · CPU BiRefNet Cutout & Staging\n\n")
+                  f.write("## CHAR · CPU BiRefNet Cutout & Staging\n\n")
+                  f.write(f"- **Character:** `{os.environ.get('CHARACTER_ID', 'c01')}`\n")
                   f.write(f"- **Private Kaggle Dataset:** `{dataset_id}`\n")
                   f.write(f"- **Model:** `{rep.get('model')}`\n")
                   f.write(f"- **Source Size:** `{rep.get('source_size')}` -> Output `{rep.get('output_size')}`\n")
@@ -219,22 +291,25 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: char-15c-preprocess
+          name: char-preprocess-${{ needs.resolve-params.outputs.character_id }}
           path: preprocess-out/
           retention-days: 14
 
   kaggle-gpu-run:
-    name: CHAR-15B/C · Kaggle GPU T4x2 (${{ inputs.mode }})
-    if: ${{ inputs.mode != 'preprocess_and_stage' }}
+    name: CHAR · Kaggle GPU T4x2 (${{ needs.resolve-params.outputs.mode }})
+    needs: [resolve-params, preprocess-and-stage]
+    if: ${{ always() && needs.resolve-params.outputs.should_run == 'true' && (needs.resolve-params.outputs.mode == 'full_character' || needs.resolve-params.outputs.mode == 'trellis2_infer' || needs.resolve-params.outputs.mode == 'trellis2_collect' || needs.resolve-params.outputs.mode == 'smoke_test' || needs.resolve-params.outputs.mode == 'collect_only') && (needs.resolve-params.outputs.mode != 'full_character' || needs.preprocess-and-stage.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-      INPUT_MODE: ${{ inputs.mode }}
-      INPUT_KAGGLE_USERNAME: ${{ inputs.kaggle_username }}
-      INPUT_KERNEL_SLUG: ${{ inputs.kernel_slug }}
-      INPUT_DATASET_SLUG: ${{ inputs.dataset_slug }}
-      INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+      INPUT_MODE: ${{ needs.resolve-params.outputs.mode == 'full_character' && 'trellis2_infer' || needs.resolve-params.outputs.mode }}
+      INPUT_KAGGLE_USERNAME: ${{ needs.resolve-params.outputs.kaggle_username }}
+      INPUT_KERNEL_SLUG: ${{ needs.resolve-params.outputs.kernel_slug }}
+      INPUT_DATASET_SLUG: ${{ needs.resolve-params.outputs.dataset_slug }}
+      INPUT_TIMEOUT_SECONDS: ${{ needs.resolve-params.outputs.timeout_seconds }}
+      RAW_ARTIFACT_NAME: ${{ needs.resolve-params.outputs.raw_artifact_name }}
+      CHARACTER_ID: ${{ needs.resolve-params.outputs.character_id }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -348,10 +423,9 @@ jobs:
 
           ds_slug = clean_slug(os.environ.get("INPUT_DATASET_SLUG", "gca-char-15c-input"))
           dataset_id = f"{username}/{ds_slug}"
+          artifact_name = os.environ.get("RAW_ARTIFACT_NAME", "").strip() or "char-15c-trellis2-output"
 
-          artifact_name = "char-15c-trellis2-output" if mode in ("trellis2_infer", "trellis2_collect") else "char-15b-kaggle-gpu-check"
-
-          print(f"Mode={mode} | Kernel={kernel_id} | Dataset={dataset_id}")
+          print(f"Mode={mode} | Character={os.environ.get('CHARACTER_ID', '')} | Kernel={kernel_id} | Dataset={dataset_id}")
           with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as f:
               f.write(f"username={username}\n")
               f.write(f"slug={slug}\n")
@@ -361,7 +435,7 @@ jobs:
           PY
 
       - name: Push private GPU T4x2 kernel (skipped in collect modes)
-        if: ${{ inputs.mode == 'smoke_test' || inputs.mode == 'trellis2_infer' }}
+        if: ${{ env.INPUT_MODE == 'smoke_test' || env.INPUT_MODE == 'trellis2_infer' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -481,7 +555,7 @@ jobs:
               metrics = report.get("glb_metrics", {})
               summary = "\n".join(
                   [
-                      "## CHAR-15C · TRELLIS.2 Image-to-3D Result",
+                      f"## CHAR · TRELLIS.2 Image-to-3D Result ({os.environ.get('CHARACTER_ID', 'c01')})",
                       "",
                       f"- **Status:** `{report.get('status')}`",
                       f"- **Tier:** `{report.get('selected_tier')}`",
@@ -532,4 +606,137 @@ jobs:
         with:
           name: ${{ steps.kaggle_meta.outputs.artifact_name || 'char-kaggle-output' }}
           path: kaggle-out/
+          retention-days: 14
+
+  cleanup-and-face:
+    name: CHAR · Blender cleanup & frontal face projection (CPU)
+    needs: [resolve-params, kaggle-gpu-run]
+    if: ${{ always() && needs.resolve-params.outputs.should_run == 'true' && (needs.resolve-params.outputs.mode == 'cleanup_and_face' || (needs.resolve-params.outputs.mode == 'full_character' && needs.kaggle-gpu-run.result == 'success')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MODE: ${{ needs.resolve-params.outputs.mode }}
+      CHAR_ID: ${{ needs.resolve-params.outputs.character_id }}
+      INPUT_IMAGE: ${{ needs.resolve-params.outputs.input_image }}
+      SOURCE_RUN_ID: ${{ needs.resolve-params.outputs.source_run_id }}
+      FACE_CROP: ${{ needs.resolve-params.outputs.face_crop }}
+      TEX_SIZE: ${{ needs.resolve-params.outputs.tex_size }}
+      TARGET_TRIS: ${{ needs.resolve-params.outputs.target_tris }}
+      RAW_ARTIFACT_NAME: ${{ needs.resolve-params.outputs.raw_artifact_name }}
+      CLEAN_ARTIFACT_NAME: ${{ needs.resolve-params.outputs.clean_artifact_name }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow for sheet composition & face crop
+        run: python -m pip install --disable-pip-version-check "pillow>=10.1.0"
+
+      - name: Download raw GLB artifact (from current full_character run)
+        if: ${{ needs.resolve-params.outputs.mode == 'full_character' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.resolve-params.outputs.raw_artifact_name }}
+          path: raw-in
+
+      - name: Download preprocess cutout artifact (optional, for auto face crop)
+        if: ${{ needs.resolve-params.outputs.mode == 'full_character' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: char-preprocess-${{ needs.resolve-params.outputs.character_id }}
+          path: preprocess-in
+
+      - name: Download raw GLB artifact (from source_run_id)
+        if: ${{ needs.resolve-params.outputs.mode == 'cleanup_and_face' }}
+        run: |
+          set -euo pipefail
+          mkdir -p raw-in
+          gh run download "${SOURCE_RUN_ID}" -n "${RAW_ARTIFACT_NAME}" -D raw-in
+
+      - name: Cache Blender 4.2.21
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/blender-4.2.21
+          key: blender-4.2.21-linux-x64
+
+      - name: Install Blender 4.2.21 when cache is empty
+        shell: bash
+        run: |
+          set -euo pipefail
+          BLENDER="$HOME/.cache/blender-4.2.21/blender"
+          if [ ! -x "$BLENDER" ]; then
+            mkdir -p "$HOME/.cache/blender-4.2.21"
+            curl -fL --retry 3 https://mirror.blender.org/release/Blender4.2/blender-4.2.21-linux-x64.tar.xz -o /tmp/blender.tar.xz
+            tar -xJf /tmp/blender.tar.xz --strip-components=1 -C "$HOME/.cache/blender-4.2.21"
+            rm /tmp/blender.tar.xz
+          fi
+          "$BLENDER" --background --version
+
+      - name: Run Blender cleanup + frontal face projection + 3x2 comparison sheet
+        shell: bash
+        run: |
+          set -euo pipefail
+          RAW_GLB="$(find raw-in -name '*.glb' | head -n 1 || true)"
+          if [ -z "${RAW_GLB}" ] || [ ! -f "${RAW_GLB}" ]; then
+            echo "::error::No raw .glb found in raw-in/."
+            exit 1
+          fi
+          echo "Using raw GLB: ${RAW_GLB}"
+          mkdir -p clean-out
+          FACE_REF_ARGS=()
+          if [ -f "preprocess-in/apose_cutout_rgba.png" ]; then
+            FACE_REF_ARGS=(--face-ref "preprocess-in/apose_cutout_rgba.png")
+          fi
+          "$HOME/.cache/blender-4.2.21/blender" --background --python-exit-code 1 \
+            --python tools/character_factory/cleanup_and_compare.py -- \
+            --src "${RAW_GLB}" \
+            --ref "${INPUT_IMAGE}" \
+            "${FACE_REF_ARGS[@]}" \
+            --out "clean-out/${CHAR_ID}_clean.glb" \
+            --sheet "clean-out/${CHAR_ID}_comparison_sheet.png" \
+            --report "clean-out/cleanup_report.json" \
+            --target-tris "${TARGET_TRIS}" \
+            --tex-size "${TEX_SIZE}" \
+            --character-id "${CHAR_ID}" \
+            --face-projection \
+            --face-crop "${FACE_CROP}"
+
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          rep = json.loads(Path("clean-out/cleanup_report.json").read_text(encoding="utf-8"))
+          fp = rep.get("face_projection", {})
+          summary = "\n".join(
+              [
+                  f"## {rep.get('task')} · Cleanup & Face Projection ({rep.get('character_id')})",
+                  "",
+                  f"- **Clean GLB:** `{rep.get('output_mb')} MB` (`{rep.get('clean', {}).get('triangles')}` tris, `{rep.get('clean', {}).get('vertices')}` verts)",
+                  f"- **Texture Size:** `{rep.get('clean', {}).get('tex_size')} px`",
+                  f"- **Face Projection:** `enabled={fp.get('enabled')}`, `crop_px={fp.get('crop_px')}`, `matched_verts={fp.get('face_vertices_matched')}`, `blend={fp.get('blend_strength')}`",
+                  f"- **Elapsed (CPU):** `{rep.get('elapsed_seconds')}s`",
+              ]
+          ) + "\n"
+          print(summary)
+          gh_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if gh_summary:
+              with Path(gh_summary).open("a", encoding="utf-8") as f:
+                  f.write(summary)
+          PY
+
+      - name: Upload cleaned GLB & comparison sheet artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.resolve-params.outputs.clean_artifact_name }}
+          path: clean-out/
           retention-days: 14

@@ -43,11 +43,13 @@ Warten NUR mit: python3 tool/ci/ci_wait.py --max-seconds 600 --poll 30 --idle-st
 Bei Exit 20 (Idle-Stop) sofort 3 Zeilen Status ausgeben und STOP.
 ```
 
-### 3. ChatGPT Custom GPTs (`ENGINE`, `WORLD`, `CONTENT`)
-Einmalig aus [`gpts/GCA-Engine.md`](gpts/GCA-Engine.md), [`gpts/GCA-World.md`](gpts/GCA-World.md) und [`gpts/GCA-Content.md`](gpts/GCA-Content.md) anlegen — danach in den 9-Min.-Aufgaben nur noch:
-- `@GCA-Engine Führe genau einen ENGINE-Lauf auf main aus und plane die Aufgabe +9 Min. neu.`
-- `@GCA-World Führe genau einen WORLD-Lauf auf main aus und plane die Aufgabe +9 Min. neu.`
-- `@GCA-Content Führe genau einen CONTENT-Lauf auf main aus und plane die Aufgabe +9 Min. neu.`
+### 3. ChatGPT-Spezialisten (`ENGINE`, `WORLD`, `CONTENT`) via `.agents/skills/`
+Skill-Dateien liegen direkt im Repo unter `.agents/skills/gca-engine|gca-world|gca-content/SKILL.md`. Einmalig den **Skill-Router** aus [`LANE_PROMPT.md`](LANE_PROMPT.md) in den ChatGPT Custom Instructions hinterlegen — danach in den 9-Min.-Aufgaben nur noch:
+- `/gca-engine Führe genau einen ENGINE-Lauf auf main aus und plane die Aufgabe +9 Min. neu.`
+- `/gca-world Führe genau einen WORLD-Lauf auf main aus und plane die Aufgabe +9 Min. neu.`
+- `/gca-content Führe genau einen CONTENT-Lauf auf main aus und plane die Aufgabe +9 Min. neu.`
+
+*(Optional für ChatGPT Plus: Custom GPTs aus [`gpts/GCA-Engine.md`](gpts/GCA-Engine.md), [`gpts/GCA-World.md`](gpts/GCA-World.md), [`gpts/GCA-Content.md`](gpts/GCA-Content.md) mit `@GCA-*`. 3D-Charakter-Builds triggert `WORLD` vollautomatisch über `tools/character_factory/kaggle/dispatch_queue.json` → `char-kaggle.yml`.)*
 
 ### 4. Antigravity Steuerbefehle (nur bei Bedarf)
 - `/gca` — Kompakter Live-Status (`ci_status.py` + `pending_user_decisions.md`, max. 10 Zeilen).

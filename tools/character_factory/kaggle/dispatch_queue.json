@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "activeRequest": {
+    "requestId": "char-15f-c01-face-v1",
+    "taskId": "CHAR-15F",
+    "characterId": "c01_spieler_hoodie",
+    "mode": "cleanup_and_face",
+    "inputImage": "game_assets/source/characters/test/apose.png",
+    "sourceRunId": "52791613073",
+    "faceCrop": "660,240,840,410",
+    "datasetSlug": "gca-char-15c-input",
+    "kernelSlug": "gca-char-15c-trellis2",
+    "texSize": 2048,
+    "targetTris": 15000,
+    "enabled": true
+  },
+  "history": []
+}

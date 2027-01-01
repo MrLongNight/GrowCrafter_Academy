@@ -16,6 +16,10 @@ Rolle: **Freebuff Chat 1** (Aufgaben prüfen, abnehmen, `REWORK` setzen & häppc
    - **(b) CI grün:** `DEV · Build Pipeline` muss auf dem Code-SHA 100 % `success` sein (nicht `cancelled`/`skipped`/`failure`; `pre-commit.ci` ignorieren).
    - **(c) Screenshot-/APK-Beweis:** Bei UI-/Szenen-/3D-Tasks muss ein echter Render-/Screenshot-Nachweis (`[ci:screenshots=...]`) zeigen, dass das Feature sichtbar ist (nicht hinter `kDebugMode` oder leeren Listen versteckt).
    Bestandene Tasks aus der Lane-Datei entfernen; nicht bestandene auf `REWORK` setzen (Code-SHA + fehlende Punkte).
+2b. **3D-Kaggle-Überwachung (`char-kaggle.yml`):**
+   - Prüfe `gh run list --workflow=char-kaggle.yml --limit 3 --json databaseId,status,conclusion,displayTitle,createdAt`.
+   - Wenn ein neuer `CHAR-*`-Task einen Lauf benötigt und kein passender Run läuft, starte ihn direkt via `gh workflow run char-kaggle.yml ...` (oder über `tools/character_factory/kaggle/dispatch_queue.json`, niemals `c10_katze_orange`).
+   - Ist ein `char-kaggle.yml`-Run erfolgreich (`success`) beendet und liegt ein `char-clean-*`-Vergleichsblatt vor, setze den zugehörigen Task auf `REVIEW` (Run-ID + Artifact-Link) und melde ihn in der CEO-Aktion-Zeile zur schnellen Ja/Nein-Abnahme (niemals selbst optisch freigeben!).
 3. **Blocker & Leerlauf prüfen:**
    Aus `ci_status.py` die Zeile `STALLED:` sowie `REVIEW`/`BLOCKED`-Tasks kurz erfassen. Keine Nutzer-Freigaben (`approved`, Lösch-/Optik-/Release-`JA`) selbst erteilen — nur im Output melden.
 4. **Aufgaben häppchenweise freigeben (`BACKLOG.md` → `tasks/<LANE>.md`):**

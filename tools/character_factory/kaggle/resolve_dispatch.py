@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Resolve parameters for CHAR · Kaggle GPU Pipeline from either workflow_dispatch or dispatch_queue.json."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+VALID_MODES = (
+    "full_character",
+    "cleanup_and_face",
+    "preprocess_and_stage",
+    "trellis2_infer",
+    "trellis2_collect",
+    "smoke_test",
+    "collect_only",
+)
+
+
+def clean_slug(val: str, fallback: str = "") -> str:
+    slug = re.sub(r"[^a-z0-9-]+", "-", (val or "").strip().lower()).strip("-")
+    slug = re.sub(r"-{2,}", "-", slug)
+    return slug or fallback
+
+
+def _short_char_slug(char_id: str) -> str:
+    slug = clean_slug(char_id, "c01")
+    m = re.match(r"^(c\d+)", slug)
+    return m.group(1) if m else slug[:24].strip("-") or "c01"
+
+
+def resolve_dispatch(
+    *,
+    event_name: str,
+    env: dict[str, str],
+    queue_path: Path,
+    repo_root: Path,
+) -> dict[str, str]:
+    ev = (event_name or "workflow_dispatch").strip().lower()
+    if ev == "push":
+        if not queue_path.is_file():
+            return {"should_run": "false", "reason": "queue_missing"}
+        data: dict[str, Any] = json.loads(queue_path.read_text(encoding="utf-8"))
+        req = data.get("activeRequest")
+        if not isinstance(req, dict) or req.get("enabled") is not True:
+            return {"should_run": "false", "reason": "disabled"}
+
+        request_id = str(req.get("requestId") or "").strip()
+        task_id = str(req.get("taskId") or "").strip()
+        char_id_raw = str(req.get("characterId") or "").strip()
+        mode = str(req.get("mode") or "").strip()
+        input_image = str(req.get("inputImage") or "game_assets/source/characters/test/apose.png").strip()
+        source_run_id = str(req.get("sourceRunId") or "").strip()
+        face_crop = str(req.get("faceCrop") or "auto").strip()
+        dataset_slug_raw = str(req.get("datasetSlug") or "").strip()
+        kernel_slug_raw = str(req.get("kernelSlug") or "").strip()
+        kaggle_username = str(req.get("kaggleUsername") or "").strip()
+        timeout_seconds = str(req.get("timeoutSeconds") or "1800").strip()
+        tex_size = str(req.get("texSize") or "2048").strip()
+        target_tris = str(req.get("targetTris") or "15000").strip()
+    else:
+        request_id = "manual-dispatch"
+        task_id = env.get("INPUT_TASK_ID", "").strip()
+        char_id_raw = env.get("INPUT_CHARACTER_ID", "").strip()
+        mode = env.get("INPUT_MODE", "full_character").strip()
+        input_image = env.get("INPUT_INPUT_IMAGE", "game_assets/source/characters/test/apose.png").strip()
+        source_run_id = env.get("INPUT_SOURCE_RUN_ID", "").strip()
+        face_crop = env.get("INPUT_FACE_CROP", "auto").strip() or "auto"
+        dataset_slug_raw = env.get("INPUT_DATASET_SLUG", "").strip()
+        kernel_slug_raw = env.get("INPUT_KERNEL_SLUG", "").strip()
+        kaggle_username = env.get("INPUT_KAGGLE_USERNAME", "").strip()
+        timeout_seconds = env.get("INPUT_TIMEOUT_SECONDS", "1800").strip() or "1800"
+        tex_size = env.get("INPUT_TEX_SIZE", "2048").strip() or "2048"
+        target_tris = env.get("INPUT_TARGET_TRIS", "15000").strip() or "15000"
+
+    if mode not in VALID_MODES:
+        raise ValueError(f"::error::Invalid mode '{mode}'. Valid: {', '.join(VALID_MODES)}")
+
+    # Quadruped safety guard: never send the orange cat through the 22-bone humanoid pipeline.
+    guard_haystack = f"{char_id_raw} {input_image}".lower()
+    if "c10_katze" in guard_haystack:
+        raise ValueError(
+            "::error::Refusing to run humanoid 3D pipeline on quadruped asset 'c10_katze_orange'. "
+            "A dedicated quadruped rig is required."
+        )
+
+    if mode == "cleanup_and_face":
+        if not source_run_id or not source_run_id.isdigit():
+            raise ValueError(
+                f"::error::mode=cleanup_and_face requires a numeric source_run_id (got '{source_run_id}')."
+            )
+
+    if mode in ("preprocess_and_stage", "full_character"):
+        img_path = repo_root / input_image
+        if not input_image or not img_path.is_file():
+            raise ValueError(
+                f"::error::Input image '{input_image}' not found under repository root '{repo_root}'."
+            )
+
+    char_id = clean_slug(char_id_raw, "c01_spieler_hoodie").replace("-", "_")
+    short_slug = _short_char_slug(char_id)
+    is_legacy_c01 = not char_id_raw or short_slug == "c01"
+
+    default_ds = "gca-char-15c-input" if is_legacy_c01 else f"gca-char-{short_slug}-input"
+    default_ks = (
+        "gca-char-15c-trellis2"
+        if mode in ("full_character", "trellis2_infer", "trellis2_collect", "cleanup_and_face") and is_legacy_c01
+        else ("gca-char-15b-gpu-check" if mode in ("smoke_test", "collect_only") else f"gca-char-{short_slug}-trellis2")
+    )
+
+    dataset_slug = clean_slug(dataset_slug_raw, default_ds)
+    kernel_slug = clean_slug(kernel_slug_raw, default_ks)
+
+    if mode in ("smoke_test", "collect_only"):
+        raw_artifact_name = "char-15b-kaggle-gpu-check"
+    elif is_legacy_c01:
+        raw_artifact_name = "char-15c-trellis2-output"
+    else:
+        raw_artifact_name = f"char-{short_slug}-trellis2-output"
+
+    clean_artifact_name = f"char-clean-{char_id}"
+
+    return {
+        "should_run": "true",
+        "request_id": request_id,
+        "task_id": task_id,
+        "mode": mode,
+        "character_id": char_id,
+        "input_image": input_image,
+        "source_run_id": source_run_id,
+        "face_crop": face_crop,
+        "dataset_slug": dataset_slug,
+        "kernel_slug": kernel_slug,
+        "kaggle_username": kaggle_username,
+        "timeout_seconds": timeout_seconds,
+        "tex_size": tex_size,
+        "target_tris": target_tris,
+        "raw_artifact_name": raw_artifact_name,
+        "clean_artifact_name": clean_artifact_name,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Resolve char-kaggle.yml dispatch parameters.")
+    parser.add_argument("--repo-root", default=".", help="Path to repository root.")
+    parser.add_argument(
+        "--queue",
+        default="tools/character_factory/kaggle/dispatch_queue.json",
+        help="Path to dispatch_queue.json relative to repo-root.",
+    )
+    parser.add_argument("--event", default=os.environ.get("EVENT_NAME", "workflow_dispatch"))
+    parser.add_argument("--print-json", action="store_true", help="Print resolved JSON to stdout.")
+    args = parser.parse_args()
+
+    repo_root = Path(args.repo_root).resolve()
+    queue_path = Path(args.queue)
+    if not queue_path.is_absolute():
+        queue_path = repo_root / queue_path
+
+    try:
+        out = resolve_dispatch(
+            event_name=args.event,
+            env=dict(os.environ),
+            queue_path=queue_path,
+            repo_root=repo_root,
+        )
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+
+    gh_output = os.environ.get("GITHUB_OUTPUT")
+    if gh_output:
+        with Path(gh_output).open("a", encoding="utf-8") as f:
+            for k, v in out.items():
+                f.write(f"{k}={v}\n")
+
+    if args.print_json or not gh_output:
+        print(json.dumps(out, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

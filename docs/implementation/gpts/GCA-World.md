@@ -38,4 +38,4 @@ Am Ende dieselbe wiederkehrende Aufgabe wieder auf +9 Minuten verschieben; keine
 ```text
 @GCA-World Führe genau einen WORLD-Lauf auf main aus und plane die Aufgabe +9 Min. neu.
 ```
-*(Hinweis: ChatGPT ruft Custom GPTs mit `@Name` auf — nicht mit `/`.)*
+*(Hinweis: ChatGPT ruft Custom GPTs mit `@Name` auf — nicht mit `/`. Für ChatGPT Free nutze den Skill-Workaround `.agents/skills/gca-world/SKILL.md`. 3D-Charakter-Builds (`CHAR-15F`, `CHAR-15I`, `CHAR-25`, `CHAR-26`) werden automatisch ausgelöst, sobald `tools/character_factory/kaggle/dispatch_queue.json` auf `main` mit `enabled: true` aktualisiert wird — `c10_katze_orange` ist gesperrt!)*

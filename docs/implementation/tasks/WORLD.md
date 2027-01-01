@@ -18,11 +18,11 @@
 ## `CHAR-15I` · `P0` · `IN_PROGRESS` — TRELLIS.2-Parameter optimieren & 2. Testlauf mit nächstem Charakterbild
 - **Code-SHA:** `4b3a261d9a1e505921df2855c31ce27c0bcd9a80`
 - **Ziel-Datei:** `tools/character_factory/kaggle/trellis2_infer.py`
-- 2. Testlauf mit `game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg` steht aus (kein Run seit `52791613073`).
+- 2. Testlauf (`full_character`, `c07_frau_dutt_bomberjacke/apose.jpg`, `face_crop=auto`) über `char-kaggle.yml` angestoßen.
 
-## `CHAR-15F` · `P0` · `OPEN` — GitHub-Blender-Action: Cleanup + Gesichts-Frontalprojektion (0 s GPU)
-- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/cleanup_and_compare.py`
-- CPU-Mode `cleanup_and_face` (`source_run_id` aus `char-15c-trellis2-output`) an Run `52791613073` + `game_assets/source/characters/test/apose.png`, Frontal-Crop `x=[660,840]`, `y=[240,410]` (`tex_size=2048`), Vergleichsblatt als Artifact.
+## `CHAR-15F` · `P0` · `IN_PROGRESS` — GitHub-Blender-Action: Cleanup + Gesichts-Frontalprojektion (0 s GPU)
+- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/cleanup_and_compare.py`, `tools/character_factory/kaggle/dispatch_queue.json`
+- CPU-Mode `cleanup_and_face` (`source_run_id=52791613073`, `face_crop=660,240,840,410`, `tex_size=2048`) per `dispatch_queue.json` automatisch ausgelöst.
 
 ## `CHAR-15G` · `P1` · `OPEN` — Gesichts-Rig: Visemes/Ausdrücke als Blendshapes
 - **Ziel-Dateien:** `tools/character_factory/face_blendshapes.py`, `tools/character_factory/test_face_blendshapes.py` (neu)
@@ -43,6 +43,10 @@
 ## `WORLD-24` · `P1` · `OPEN` — `DmiGrowshopScreen` Kategorien-Filter & Scroll-Tests
 - **Ziel-Dateien:** `test/ui/shop/dmi_growshop_filter_test.dart` (neu; lesend `lib/ui/shop/dmi_growshop_screen.dart`)
 - Testet Kategorie-Umschaltung, gesperrte Kategorien und overflow-freies Layout auf 16:9 & 20:9.
+
+## `CHAR-23` · `P0` · `OPEN` — Multi-GLB-Registry & `characterId`-Auflösung in `FlutterSceneCharacterView` (`C2`)
+- **Ziel-Dateien:** `lib/game/character/flutter_scene_character_view.dart`, `lib/game/character/glb_character_model.dart`, `test/game/character/multi_glb_registry_test.dart` (neu)
+- Lädt Charaktere/NPCs generisch per `characterId` aus einem Manifest statt hardcoded `c01_trellis2_v1.glb`, ohne Platzhalter-Flash.
 
 ## `CHAR-15D` · `P0` · `REVIEW` — Bereinigen und prüfen
 - Wartet auf Nutzer-Ja/-Nein zum Gesicht. `cleanup_and_compare.py` (`20,58 s` CPU, `14.999` Tris, `1,29 MB`) und Vergleichsblatt liegen vor.
