@@ -124,6 +124,14 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Set up Python for scope validation
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install pinned scope dependencies
+        run: python3 -m pip install --disable-pip-version-check -r tool/ci/requirements.txt
+
       - name: Run scope parser unit tests
         run: python3 -m unittest discover -s tool/ci -p 'test_*.py' -v
 
