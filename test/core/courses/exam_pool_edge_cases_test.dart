@@ -4,7 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/core/courses/course_models.dart';
-import 'package:growcrafter_academy/core/random/seeded_rng.dart';
 import 'package:growcrafter_academy/data/content/exam_pool_loader.dart';
 
 class _MemoryAssetBundle extends CachingAssetBundle {
