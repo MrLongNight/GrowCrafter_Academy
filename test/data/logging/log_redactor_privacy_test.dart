@@ -21,7 +21,7 @@ void main() {
 
     test('masks user names in Unix and Windows home paths', () {
       final result = redactSensitiveData(
-        'read failed at /home/alice/private/config.json and '
+        'read failed at /home/alice/private/config.json'
         r'C:\Users\Bob\AppData\secret.json',
       );
 
