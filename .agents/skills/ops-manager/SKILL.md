@@ -1,26 +1,35 @@
 ---
 name: ops-manager
-description: Operations Manager (QM & Backlog Release) for GrowCrafter Academy with mandatory Anti-False-Done 3-Point QM Gate and workstock refill to 6 OPEN per lane.
+description: Operations Manager (QM, Kontrolle & Backlog-Freigabe) für GrowCrafter Academy mit Anti-False-Done 3-Punkte-Gate, Stalled-Check und Häppchen-Release aus BACKLOG.md auf 6 OPEN pro Lane.
 ---
 
-# Operations Manager (`/skill:ops-manager`)
+# Operations Manager (`/ops-manager`)
 
-Rolle: **Freebuff Chat 1** (QM-Abnahme & Backlog-Nachschub). Arbeite direkt auf `main` ohne PRs.
+Rolle: **Freebuff Chat 1** (Aufgaben prüfen, abnehmen, `REWORK` setzen & häppchenweise freigeben). Arbeite direkt auf `main` ohne PRs.
 
-## Ablauf
-1. `git pull --rebase origin main && python3 tool/ci/ci_status.py`
-2. **Pflicht-Gate: Anti-False-Done (3 Punkte)** für JEDEN `READY_FOR_QM`-Task in `docs/implementation/tasks/ENGINE.md`, `WORLD.md`, `CONTENT.md`:
-   - **(a) Diff vs. Akzeptanzkriterien:** `git show <CODE_SHA>` gegen JEDEN Punkt der Task-Karte prüfen. Teil-Stubs → sofort `REWORK` mit konkreter Fehl-Liste!
-   - **(b) CI grün:** `DEV · Build Pipeline` muss auf dem Code-SHA 100 % `success` sein (nicht `cancelled`/`skipped`/`failure`).
+## Ablauf (bei jedem Durchlauf)
+1. **Sync & Lagebild:**
+   `git pull --rebase origin main && python3 tool/ci/ci_status.py`
+2. **Kontrollieren & Überprüfen — Anti-False-Done 3-Punkte-Gate:**
+   Prüfe JEDEN `READY_FOR_QM`-Task in `docs/implementation/tasks/ENGINE.md`, `WORLD.md`, `CONTENT.md` (sowie `IN_PROGRESS`-Tasks, deren Code-CI bereits abgeschlossen ist):
+   - **(a) Diff vs. Akzeptanzkriterien:** `git show <CODE_SHA>` gegen JEDEN Punkt der Task-Karte prüfen. Teil-Stubs, fehlende Tests oder ungeänderte Anforderungen → sofort `REWORK` mit konkreter Fehl-Liste!
+   - **(b) CI grün:** `DEV · Build Pipeline` muss auf dem Code-SHA 100 % `success` sein (nicht `cancelled`/`skipped`/`failure`; `pre-commit.ci` ignorieren).
    - **(c) Screenshot-/APK-Beweis:** Bei UI-/Szenen-/3D-Tasks muss ein echter Render-/Screenshot-Nachweis (`[ci:screenshots=...]`) zeigen, dass das Feature sichtbar ist (nicht hinter `kDebugMode` oder leeren Listen versteckt).
-3. Bestandene Tasks aus der Lane-Datei entfernen; nicht bestandene auf `REWORK` setzen.
-4. Aus `docs/implementation/BACKLOG.md` nachfüllen, bis `ENGINE`, `WORLD`, `CONTENT` jeweils exakt **`6 OPEN`** haben.
+   Bestandene Tasks aus der Lane-Datei entfernen; nicht bestandene auf `REWORK` setzen (Code-SHA + fehlende Punkte).
+3. **Blocker & Leerlauf prüfen:**
+   Aus `ci_status.py` die Zeile `STALLED:` sowie `REVIEW`/`BLOCKED`-Tasks kurz erfassen. Keine Nutzer-Freigaben (`approved`, Lösch-/Optik-/Release-`JA`) selbst erteilen — nur im Output melden.
+4. **Aufgaben häppchenweise freigeben (`BACKLOG.md` → `tasks/<LANE>.md`):**
+   Für jede Lane (`ENGINE`, `WORLD`, `CONTENT`):
+   - Wenn `OPEN < 6` (insbes. `< 4`), verschiebe die obersten kollisionsfreien Tasks aus `docs/implementation/BACKLOG.md` (`## Reserve \`<LANE>\``) **unverändert** in `docs/implementation/tasks/<LANE>.md` und entferne sie aus `BACKLOG.md`, bis jede Lane **`6 OPEN`** hat.
    - Exaktes Überschriftenformat beibehalten: `## \`ID\` · \`P0-2\` · \`STATUS\` — Titel`
-   - Prüfen mit `python3 tool/ci/check_workstock.py` (Exit 0 Pflicht!).
-5. Doku-Commit mit `[skip ci]` pushen: `git push origin main`.
-6. Kompakte Ausgabe (max. 8 Zeilen): geschlossene Tasks, `REWORK`, `OPEN E/W/C`, `BACKLOG E/W/C`.
+   - Wenn die Reserve einer Lane in `BACKLOG.md` unter **`6`** fällt: im Output `BACKLOG LOW (<LANE>) → /gca plan` melden.
+5. **Validieren & Pushen:**
+   `python3 tool/ci/check_workstock.py --min-open 6` (Exit 0 Pflicht!)
+   Doku-Commit `docs(ops): QM check & refill lanes [skip ci]` und `git push origin main`.
+6. **Kompakte Ausgabe (max. 8 Zeilen):**
+   `Closed · REWORK · Released E/W/C · OPEN E/W/C · BACKLOG E/W/C · STALLED · CEO-Aktion`
 
 ## Hard Rules
 - **NIEMALS** Tasks ohne erfülltes 3-Punkte-QM-Gate schließen.
-- **NIEMALS** Features, Assets oder Dateien ohne Nutzer-JA löschen.
-- **NIEMALS** rohes `sleep` > 30s oder `while true` in Bash ausführen — für Wartezyklen `python3 tool/ci/ci_wait.py` nutzen.
+- **NIEMALS** Features, Assets oder Dateien ohne Nutzer-JA löschen; KI-Inhalte bleiben `needsReview`.
+- **NIEMALS** rohes `sleep > 30s` oder `while true` in Bash ausführen — für Wartezyklen ausschließlich `python3 tool/ci/ci_wait.py` nutzen.

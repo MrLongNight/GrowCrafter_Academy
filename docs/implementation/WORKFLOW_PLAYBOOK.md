@@ -1,57 +1,58 @@
-# Workflow-Playbook (`D-079` — 4-Stufen-Modell)
+# Workflow-Playbook (`D-080` — 4-Stufen-Modell mit Skills & Custom GPTs)
 
-> **Ziel:** Google AI Pro (Antigravity) nur noch für strategische Planung & komplexe Aufgaben on-demand nutzen; Freebuff übernimmt den lokalen Ops-/QM- und CI-Fix-Takt; die 3 ChatGPT-Lanes arbeiten token-minimal auf `main`.
+> **Ziel:** Google AI Pro (Antigravity) nur noch für strategische Planung & komplexe Aufgaben on-demand nutzen; Freebuff übernimmt den lokalen Ops-/QM- und CI-Fix-Takt per `/ops-manager` & `/ci-fix` (+ `tool/ci/ci_wait.py`); die 3 ChatGPT-Lanes laufen token-minimal als Custom GPTs (`@GCA-Engine`, `@GCA-World`, `@GCA-Content`).
 
 ## Rollen
-| Stufe | Tool / Chat | Aufgabe | Takt |
+| Stufe | Tool / Agent | Aufgabe | Aufruf / Takt |
 | --- | --- | --- | --- |
 | 0 | **CEO (Nutzer)** | Produktentscheidungen, `approved`, Lösch-/Optik-/Release-`JA` | bei Bedarf |
-| 1 | **Antigravity (Google AI Pro)** | Strategischer Architekt: `BACKLOG.md` planen/nachfüllen, komplexe Features/Bugfixes (`/gca`, `/gca plan`, `/gca fix`, `/gca apk`) | **nur auf Abruf** (stündliche Wecker deaktivieren!) |
-| 2 | **Freebuff Chat 1 (Operations Manager)** | `READY_FOR_QM` lokal prüfen/schließen, `REWORK` setzen, **Häppchen (3–5 Tasks)** aus `BACKLOG.md` in `tasks/<LANE>.md` freigeben | on-demand / periodisch |
-| 3 | **Freebuff Chat 2 (CI & QA Fixer)** | Reiner 10-Min.-Delay-Loop mit `tool/ci/ci_status.py --idle-stop 40`: rote `DEV · Build Pipeline` direkt fixen, sonst warten oder bei Leerlauf stoppen | 10-Min.-Loop mit Auto-Stopp |
-| 4 | **3 ChatGPT-Lanes (`ENGINE`, `WORLD`, `CONTENT`)** | Je Lauf 1 Task direkt auf `main`, Antwort max. 1 Zeile | 9-Min.-Selbst-Wecker |
+| 1 | **Antigravity (Google AI Pro)** | Strategischer Architekt: `BACKLOG.md` & `MILESTONES.md` planen, komplexe Bugfixes | **nur auf Abruf** (`/gca`, `/gca plan`, `/gca fix`, `/gca apk`) |
+| 2 | **Freebuff Chat 1 (`/ops-manager`)** | `READY_FOR_QM` per **Anti-False-Done 3-Punkte-Gate** prüfen, `REWORK` setzen, `STALLED` melden, **Häppchen aus `BACKLOG.md`** auf **`6 OPEN`** pro Lane freigeben | on-demand / periodisch |
+| 3 | **Freebuff Chat 2 (`/ci-fix`)** | **Check-First**-Loop mit Heartbeat-Script `tool/ci/ci_wait.py`: rote `DEV · Build Pipeline` lokal fixen, bei Leerlauf sauber stoppen (`Exit 20`) | endliche Runden, Auto-Stopp |
+| 4 | **3 ChatGPT Custom GPTs** | Je Lauf exakt 1 Task direkt auf `main`, Antwort max. 1 Zeile | 9-Min.-Trigger mit `@GCA-*` |
 
-## Warum der schlanke CI-Fix-Loop stabil läuft (und `CI-QA.md` nicht)
-- **Keine wachsende Protokolldatei:** Das alte `CI-QA.md` zwang das LLM zu langen Tabellen-Updates und Kontext-Ballast — deshalb brachen Delay-Loops ab.
-- **Deterministisches Tool statt Bauchgefühl:** `python3 tool/ci/ci_status.py --idle-stop 40` liefert exakt **6 Zeilen** Status inkl. `ACTION: FIX_CI | WAIT_CI | STOP_IDLE | WAIT_NEXT`.
-- **Eingebauter Auto-Stopp:** Kommen bei grüner CI seit ≥ 40 Min. keine Spezialisten-Commits mehr, meldet das Skript `STOP_IDLE` und der Freebuff-Chat beendet sich sauber von selbst.
+## Warum `ci_wait.py` statt `sleep 600` (Freebuff)
+- Freebuff führt `run_terminal_command` **synchron/blockierend** aus — rohes `sleep 600` oder `while true` friert den Chat stumm ein.
+- `python3 tool/ci/ci_wait.py --max-seconds <S> --poll 30 --idle-stop <M>` prüft **zuerst**, sendet alle 30 s einen **flushed Heartbeat**, wacht bei CI-Fehler/neuem Commit/`READY_FOR_QM` sofort auf (`Exit 0`) und beendet sich bei Timeout (`Exit 10`) oder Leerlauf (`Exit 20`) sauber.
 
----
+## Start-Prompts
 
-## Fertige Copy-Paste-Start-Prompts
-
-### 1. Freebuff Chat 1 — Operations Manager
+### 1. Freebuff Chat 1 — Operations Manager (`/ops-manager`)
+Skill-Datei: [`.agents/skills/ops-manager/SKILL.md`](../../.agents/skills/ops-manager/SKILL.md) (in Freebuff Web einmalig als `ops-manager` speichern).
 ```text
-Du bist Operations Manager für MrLongNight/GrowCrafter_Academy (Branch main, lokales Flutter SDK).
-Lies docs/implementation/BACKLOG.md und führe python3 tool/ci/ci_status.py aus.
-1. Prüfe alle READY_FOR_QM-Tasks in docs/implementation/tasks/{ENGINE,WORLD,CONTENT}.md (Diff, Tests, grüne CI; bei UI/3D inkl. APK): bestanden → Task löschen, sonst 1 Bullet REWORK.
-2. Sinkt OPEN einer Lane unter 4, verschiebe die obersten 3–5 kollisionsfreien Tasks aus BACKLOG.md unverändert in tasks/<LANE>.md und entferne sie aus BACKLOG.md.
-3. Prüfe python3 tool/ci/check_workstock.py (Exit 0), committe `docs(ops): ... [skip ci]` und pushe direkt auf main. Keine PRs, keine Löschungen ohne Nutzer-JA.
-Antwort max. 5 Zeilen: Geschlossen · REWORK · Freigegeben E/W/C · BACKLOG E/W/C · Hinweis (falls Reserve < 6 → /gca plan).
+/ops-manager
+Führe einen Durchlauf aus: READY_FOR_QM mit dem 3-Punkte-QM-Gate prüfen, STALLED melden,
+Lanes aus BACKLOG.md auf je 6 OPEN auffüllen und check_workstock.py --min-open 6 prüfen.
+Kein Warten, keine PRs, max. 8 Zeilen Zusammenfassung.
 ```
 
-### 2. Freebuff Chat 2 — CI & QA Fixer (minimaler 5-Zeilen-Prompt!)
+### 2. Freebuff Chat 2 — CI & QA Fixer (`/ci-fix`)
+Skill-Datei: [`.agents/skills/ci-fix/SKILL.md`](../../.agents/skills/ci-fix/SKILL.md) (in Freebuff Web einmalig als `ci-fix` speichern).
+- **Test (ca. 2 Min.):**
 ```text
-Wiederhole diese Schleife:
-1. Führe aus: `sleep 600 && git pull --ff-only origin main && python3 tool/ci/ci_status.py --idle-stop 40`.
-2. Bei `ACTION: STOP_IDLE`: antworte `IDLE-STOP` und beende die Schleife.
-3. Bei `ACTION: FIX_CI`: behebe die gemeldeten Fehler minimal (dart format, flutter analyze --no-fatal-infos, betroffene Tests), committe `[CI-FIX] ...`, pushe direkt auf main (keine PRs, keine Features löschen).
-4. Bei `WAIT_CI` oder `WAIT_NEXT`: nichts ändern, direkt zu Schritt 1.
-Antwort pro Runde max. 2 Zeilen: CI · ACTION · SHA.
+/ci-fix
+Starte einen PRODUKTIVTEST mit max. 2 Runden.
+Warten NUR mit: python3 tool/ci/ci_wait.py --max-seconds 60 --poll 30 --idle-stop 40
+Kein rohes sleep, kein while true. Am Ende 3 Zeilen Status und STOP.
+```
+- **Produktiv (nach bestandenem Test):**
+```text
+/ci-fix
+Starte bis zu 18 Runden direkt auf main.
+Warten NUR mit: python3 tool/ci/ci_wait.py --max-seconds 600 --poll 30 --idle-stop 40
+Bei Exit 20 (Idle-Stop) sofort 3 Zeilen Status ausgeben und STOP.
 ```
 
-### 3. ChatGPT Spezialisten-Lane (`<LANE>` = `ENGINE`, `WORLD` oder `CONTENT`)
-```text
-Repo MrLongNight/GrowCrafter_Academy, nur Lane <LANE>. Lies NUR docs/implementation/TASKS.md und docs/implementation/tasks/<LANE>.md (+ im Task genannte Dateien). Andere Lanes, BACKLOG.md, WORKFLOW_PLAYBOOK.md und CI-QA.md ignorieren.
-1. REWORK/IN_PROGRESS prüfen (DEV · Build Pipeline; pre-commit.ci ignorieren). Grün (UI/3D inkl. APK) → READY_FOR_QM (SHA + Run-ID), weiter zu 2. Rot → direkt fixen.
-2. Höchsten OPEN-Task mit anderen Ziel-Dateien umsetzen: direkt auf main (GitHub-Connector, keine PRs), 1–2 Commits `[<ID>] ...` inkl. [ci:...]-Tags, kein [skip ci] bei Code. Docs-only nach Tool-Check direkt READY_FOR_QM.
-3. Echter Blocker: max. 1 Bullet BLOCKED, sofort nächsten OPEN-Task. Keine Löschungen ohne JA; KI-Inhalte bleiben needsReview.
-Antwort exakt 1 Zeile: LANE · ID · STATUS · SHA · CI-RUN. Am Ende dieselbe Aufgabe +9 Min. verschieben.
-```
+### 3. ChatGPT Custom GPTs (`ENGINE`, `WORLD`, `CONTENT`)
+Einmalig aus [`gpts/GCA-Engine.md`](gpts/GCA-Engine.md), [`gpts/GCA-World.md`](gpts/GCA-World.md) und [`gpts/GCA-Content.md`](gpts/GCA-Content.md) anlegen — danach in den 9-Min.-Aufgaben nur noch:
+- `@GCA-Engine Führe genau einen ENGINE-Lauf auf main aus und plane die Aufgabe +9 Min. neu.`
+- `@GCA-World Führe genau einen WORLD-Lauf auf main aus und plane die Aufgabe +9 Min. neu.`
+- `@GCA-Content Führe genau einen CONTENT-Lauf auf main aus und plane die Aufgabe +9 Min. neu.`
 
-### 4. Antigravity Steuerbefehle (nur bei Bedarf in einem Chat)
+### 4. Antigravity Steuerbefehle (nur bei Bedarf)
 - `/gca` — Kompakter Live-Status (`ci_status.py` + `pending_user_decisions.md`, max. 10 Zeilen).
-- `/gca plan` — Strategische Prüfung + `BACKLOG.md` & `MVP-Implementierungsplan.md` nachfüllen.
-- `/gca fix` — Direkter CI-Fix auf `main` (Notfall-Fallback für Freebuff Chat 2).
+- `/gca fill` — Lanes sofort aus `BACKLOG.md` auf `6/6/6` auffüllen.
+- `/gca plan` — Strategische Prüfung + `BACKLOG.md` & `MILESTONES.md` nachfüllen.
+- `/gca fix` — Direkter CI-Fix auf `main` (Fallback für Freebuff Chat 2).
 - `/gca apk` — Manueller `DEV · Build Pipeline`-Lauf auf `main`.
-- `/gca ja <ID>` / `/gca nein <ID>` — Offene Nutzer-Entscheidung in `pending_user_decisions.md` schließen und in der Lane umsetzen.
+- `/gca ja <ID>` / `/gca nein <ID>` — Offene Nutzer-Entscheidung schließen und in der Lane umsetzen.

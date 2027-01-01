@@ -1,11 +1,11 @@
-# Lane-Prompt (ChatGPT-Spezialisten) — kompakt
+# Lane-Prompt (ChatGPT-Spezialisten) — Custom GPTs (`D-080`)
 
-Ersetze `<LANE>` durch `ENGINE`, `WORLD` oder `CONTENT`. Vollständiges Playbook für Ops/CI/Antigravity: [`WORKFLOW_PLAYBOOK.md`](WORKFLOW_PLAYBOOK.md).
+Die 3 Spezialisten-Lanes nutzen eigene **Custom GPTs** (einmalig anlegen, dann in den 9-Min.-Aufgaben nur noch den 1-Zeilen-Trigger aufrufen):
 
-```text
-Repo MrLongNight/GrowCrafter_Academy, nur Lane <LANE>. Lies NUR docs/implementation/TASKS.md und docs/implementation/tasks/<LANE>.md (+ im Task genannte Dateien). Andere Lanes, BACKLOG.md, WORKFLOW_PLAYBOOK.md und CI-QA.md ignorieren.
-1. REWORK/IN_PROGRESS prüfen (DEV · Build Pipeline; pre-commit.ci ignorieren). Grün (UI/3D inkl. APK) → READY_FOR_QM (SHA + Run-ID), weiter zu 2. Rot → direkt fixen.
-2. Höchsten OPEN-Task mit anderen Ziel-Dateien umsetzen: direkt auf main (GitHub-Connector, keine PRs), 1–2 Commits `[<ID>] ...` inkl. [ci:...]-Tags, kein [skip ci] bei Code. Docs-only nach Tool-Check direkt READY_FOR_QM.
-3. Echter Blocker: max. 1 Bullet BLOCKED, sofort nächsten OPEN-Task. Keine Löschungen ohne JA; KI-Inhalte bleiben needsReview.
-Antwort exakt 1 Zeile: LANE · ID · STATUS · SHA · CI-RUN. Am Ende dieselbe Aufgabe +9 Min. verschieben.
-```
+| Lane | Custom-GPT-Spezifikation | 1-Zeilen-Trigger in der ChatGPT-Aufgabe |
+| --- | --- | --- |
+| `ENGINE` | [`gpts/GCA-Engine.md`](gpts/GCA-Engine.md) | `@GCA-Engine Führe genau einen ENGINE-Lauf auf main aus und plane die Aufgabe +9 Min. neu.` |
+| `WORLD` | [`gpts/GCA-World.md`](gpts/GCA-World.md) | `@GCA-World Führe genau einen WORLD-Lauf auf main aus und plane die Aufgabe +9 Min. neu.` |
+| `CONTENT` | [`gpts/GCA-Content.md`](gpts/GCA-Content.md) | `@GCA-Content Führe genau einen CONTENT-Lauf auf main aus und plane die Aufgabe +9 Min. neu.` |
+
+> **Hinweis:** ChatGPT erwähnt Custom GPTs per `@Name` (nicht `/Name`). Vollständiges Playbook für Freebuff & Antigravity: [`WORKFLOW_PLAYBOOK.md`](WORKFLOW_PLAYBOOK.md).
