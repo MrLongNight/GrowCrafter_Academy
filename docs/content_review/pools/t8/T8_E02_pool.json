@@ -4,16 +4,17 @@
     {
       "id": "t8_e02_q01",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Was bedeutet „diözisch“ im Grundmodell des Dossiers?",
-      "text": "Weibliche und männliche Blüten entstehen normalerweise auf getrennten Pflanzen.",
+      "sectionRef": "genetics-basics",
+      "text": "Was bedeutet „diözisch“ im Grundmodell des Dossiers?",
       "answers": [
+        "Weibliche und männliche Blüten entstehen normalerweise auf getrennten Pflanzen.",
         "Jede Pflanze bildet immer beide Blütentypen.",
         "Das Geschlecht wechselt täglich.",
-        "Alle Individuen sind genetisch identisch.",
-        0
+        "Alle Individuen sind genetisch identisch"
       ],
-      "correctIndex": "Diözisch bezeichnet die überwiegend getrennte Ausbildung weiblicher und männlicher Blüten auf unterschiedlichen Individuen.",
-      "explanation": "easy",
+      "correctIndex": 0,
+      "explanation": "Diözisch bezeichnet die überwiegend getrennte Ausbildung weiblicher und männlicher Blüten auf unterschiedlichen Individuen.",
+      "difficulty": "easy",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -26,16 +27,17 @@
     {
       "id": "t8_e02_q02",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Welche Zuordnung beschreibt das im Dossier verwendete XX/XY-Modell?",
-      "text": "XX wird dem weiblichen, XY dem männlichen genetischen Geschlecht zugeordnet.",
+      "sectionRef": "genetics-basics",
+      "text": "Welche Zuordnung beschreibt das im Dossier verwendete XX/XY-Modell?",
       "answers": [
+        "XX wird dem weiblichen, XY dem männlichen genetischen Geschlecht zugeordnet.",
         "XX wird männlich, XY weiblich zugeordnet.",
         "Beide Kombinationen bezeichnen dasselbe Geschlecht.",
-        "Das Modell enthält keine Geschlechtschromosomen.",
-        0
+        "Das Modell enthält keine Geschlechtschromosomen"
       ],
-      "correctIndex": "Das Dossier fasst das untersuchte XX/XY-Grundmodell so zusammen; es ist ein Modell und keine individuelle Sichtdiagnose.",
-      "explanation": "easy",
+      "correctIndex": 0,
+      "explanation": "Das Dossier fasst das untersuchte XX/XY-Grundmodell so zusammen; es ist ein Modell und keine individuelle Sichtdiagnose.",
+      "difficulty": "easy",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -48,16 +50,17 @@
     {
       "id": "t8_e02_q03",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Wie viele Chromosomen umfasst der im Dossier beschriebene diploide Satz?",
-      "text": "10",
+      "sectionRef": "genetics-basics",
+      "text": "Wie viele Chromosomen umfasst der im Dossier beschriebene diploide Satz?",
       "answers": [
+        "10",
         "20",
         "40",
-        "46",
-        1
+        "46"
       ],
-      "correctIndex": "Das Dossier nennt für Cannabis sativa einen diploiden Chromosomensatz von 2n = 20.",
-      "explanation": "easy",
+      "correctIndex": 1,
+      "explanation": "Das Dossier nennt für Cannabis sativa einen diploiden Chromosomensatz von 2n = 20.",
+      "difficulty": "easy",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -70,16 +73,17 @@
     {
       "id": "t8_e02_q04",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Welche Elternkombination steht im vereinfachten Modell für reguläres Saatgut?",
-      "text": "XX × XX",
+      "sectionRef": "seed-models",
+      "text": "Welche Elternkombination steht im vereinfachten Modell für reguläres Saatgut?",
       "answers": [
+        "XX × XX",
         "XX × XY",
         "XY × XY ausschließlich",
-        "Eine Kombination ohne Geschlechtschromosomen",
-        1
+        "Eine Kombination ohne Geschlechtschromosomen"
       ],
-      "correctIndex": "Das Dossier beschreibt reguläres Saatgut im Grundmodell als Kreuzung XX × XY.",
-      "explanation": "easy",
+      "correctIndex": 1,
+      "explanation": "Das Dossier beschreibt reguläres Saatgut im Grundmodell als Kreuzung XX × XY.",
+      "difficulty": "easy",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -92,16 +96,17 @@
     {
       "id": "t8_e02_q05",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Welche Elternkombination beschreibt das Dossier für feminisiertes Saatgut?",
-      "text": "XX × XY",
+      "sectionRef": "seed-models",
+      "text": "Welche Elternkombination beschreibt das Dossier für feminisiertes Saatgut?",
       "answers": [
+        "XX × XY",
         "XY × XY",
         "XX × XX",
-        "YY × YY",
-        2
+        "YY × YY"
       ],
-      "correctIndex": "Das vereinfachte Modell für feminisiertes Saatgut beruht auf einer XX × XX-Elternkombination.",
-      "explanation": "easy",
+      "correctIndex": 2,
+      "explanation": "Das vereinfachte Modell für feminisiertes Saatgut beruht auf einer XX × XX-Elternkombination.",
+      "difficulty": "easy",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -114,16 +119,17 @@
     {
       "id": "t8_e02_q06",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Welche statistische Erwartung nennt das Dossier für reguläres Saatgut im vereinfachten Modell?",
-      "text": "Etwa 1:1 XX zu XY über eine ausreichend große Nachkommenschaft.",
+      "sectionRef": "seed-models",
+      "text": "Welche statistische Erwartung nennt das Dossier für reguläres Saatgut im vereinfachten Modell?",
       "answers": [
+        "Etwa 1:1 XX zu XY über eine ausreichend große Nachkommenschaft.",
         "Immer genau drei XX auf drei XY.",
         "Ausschließlich XX.",
-        "Ausschließlich XY.",
-        0
+        "Ausschließlich XY"
       ],
-      "correctIndex": "Die 1:1-Aufteilung ist eine populationsbezogene Erwartung unter den Modellannahmen, keine feste Quote jeder kleinen Aussaat.",
-      "explanation": "medium",
+      "correctIndex": 0,
+      "explanation": "Die 1:1-Aufteilung ist eine populationsbezogene Erwartung unter den Modellannahmen, keine feste Quote jeder kleinen Aussaat.",
+      "difficulty": "medium",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -136,16 +142,17 @@
     {
       "id": "t8_e02_q07",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Wie groß ist die Wahrscheinlichkeit für drei XX-Nachkommen bei drei unabhängigen Nachkommen mit p = 0,5?",
-      "text": "12,5 %",
+      "sectionRef": "probability",
+      "text": "Wie groß ist die Wahrscheinlichkeit für drei XX-Nachkommen bei drei unabhängigen Nachkommen mit p = 0,5?",
       "answers": [
+        "12,5 %",
         "25 %",
         "37,5 %",
-        "50 %",
-        0
+        "50 %"
       ],
-      "correctIndex": "Die Wahrscheinlichkeit beträgt 0,5 hoch 3, also 12,5 Prozent.",
-      "explanation": "medium",
+      "correctIndex": 0,
+      "explanation": "Die Wahrscheinlichkeit beträgt 0,5 hoch 3, also 12,5 Prozent.",
+      "difficulty": "medium",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -158,16 +165,17 @@
     {
       "id": "t8_e02_q08",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Wie groß ist im selben Modell die Wahrscheinlichkeit für genau zwei XX unter drei Nachkommen?",
-      "text": "12,5 %",
+      "sectionRef": "probability",
+      "text": "Wie groß ist im selben Modell die Wahrscheinlichkeit für genau zwei XX unter drei Nachkommen?",
       "answers": [
+        "12,5 %",
         "25 %",
         "37,5 %",
-        "50 %",
-        2
+        "50 %"
       ],
-      "correctIndex": "Die Binomialwahrscheinlichkeit für genau zwei Erfolge beträgt 3 × 0,5³ = 37,5 Prozent.",
-      "explanation": "medium",
+      "correctIndex": 2,
+      "explanation": "Die Binomialwahrscheinlichkeit für genau zwei Erfolge beträgt 3 × 0,5³ = 37,5 Prozent.",
+      "difficulty": "medium",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -180,16 +188,17 @@
     {
       "id": "t8_e02_q09",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Was ist ein Stipel laut Dossier?",
-      "text": "Ein männlicher Pollensack.",
+      "sectionRef": "morphology",
+      "text": "Was ist ein Stipel laut Dossier?",
       "answers": [
+        "Ein männlicher Pollensack.",
         "Ein schmaler, spitzer Blattanhang an der Nodie.",
         "Ein weiblicher Narbenfaden.",
-        "Ein Geschlechtschromosom.",
-        1
+        "Ein Geschlechtschromosom"
       ],
-      "correctIndex": "Stipeln sind Nebenblätter an den Nodien und kommen unabhängig vom Geschlecht vor.",
-      "explanation": "easy",
+      "correctIndex": 1,
+      "explanation": "Stipeln sind Nebenblätter an den Nodien und kommen unabhängig vom Geschlecht vor.",
+      "difficulty": "easy",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -202,16 +211,17 @@
     {
       "id": "t8_e02_q10",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Warum dürfen Stipeln nicht zur sicheren Geschlechtsklassifikation verwendet werden?",
-      "text": "Sie kommen an Pflanzen beider Geschlechter vor.",
+      "sectionRef": "morphology",
+      "text": "Warum dürfen Stipeln nicht zur sicheren Geschlechtsklassifikation verwendet werden?",
       "answers": [
+        "Sie kommen an Pflanzen beider Geschlechter vor.",
         "Sie erscheinen ausschließlich an männlichen Pflanzen.",
         "Sie sind identisch mit Pollensäcken.",
-        "Sie entstehen nur nach der Bestäubung.",
-        0
+        "Sie entstehen nur nach der Bestäubung"
       ],
-      "correctIndex": "Das Dossier grenzt Stipeln ausdrücklich von geschlechtsspezifischen Blütenstrukturen ab.",
-      "explanation": "medium",
+      "correctIndex": 0,
+      "explanation": "Das Dossier grenzt Stipeln ausdrücklich von geschlechtsspezifischen Blütenstrukturen ab.",
+      "difficulty": "medium",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -224,16 +234,17 @@
     {
       "id": "t8_e02_q11",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Welche Struktur beschreibt das Dossier als mögliches weibliches Vorblütenmerkmal?",
-      "text": "Eine rundliche Pollensack-Struktur ohne Stigmen.",
+      "sectionRef": "morphology",
+      "text": "Welche Struktur beschreibt das Dossier als mögliches weibliches Vorblütenmerkmal?",
       "answers": [
+        "Eine rundliche Pollensack-Struktur ohne Stigmen.",
         "Zwei feine Narbenfäden an einer Blütenstruktur.",
         "Ein Stipel an der Nodie.",
-        "Eine Samenschale.",
-        1
+        "Eine Samenschale"
       ],
-      "correctIndex": "Weibliche Vorblüten können laut Dossier zwei feine Stigmen zeigen.",
-      "explanation": "easy",
+      "correctIndex": 1,
+      "explanation": "Weibliche Vorblüten können laut Dossier zwei feine Stigmen zeigen.",
+      "difficulty": "easy",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -246,16 +257,17 @@
     {
       "id": "t8_e02_q12",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Welche Struktur beschreibt das Dossier als mögliches männliches Vorblütenmerkmal?",
-      "text": "Eine rundliche Pollensack-Struktur.",
+      "sectionRef": "morphology",
+      "text": "Welche Struktur beschreibt das Dossier als mögliches männliches Vorblütenmerkmal?",
       "answers": [
+        "Eine rundliche Pollensack-Struktur.",
         "Zwei deutlich hervortretende Stigmen.",
         "Ein gewöhnliches Nebenblatt.",
-        "Eine Wurzelspitze.",
-        0
+        "Eine Wurzelspitze"
       ],
-      "correctIndex": "Männliche Vorblüten werden als kleine rundliche Pollensack-Strukturen beschrieben.",
-      "explanation": "easy",
+      "correctIndex": 0,
+      "explanation": "Männliche Vorblüten werden als kleine rundliche Pollensack-Strukturen beschrieben.",
+      "difficulty": "easy",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -268,16 +280,17 @@
     {
       "id": "t8_e02_q13",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Wann ist eine sichere optische Zuordnung laut Dossier nicht möglich?",
-      "text": "Vor dem Auftreten erkennbarer Vorblütenmerkmale.",
+      "sectionRef": "morphology",
+      "text": "Wann ist eine sichere optische Zuordnung laut Dossier nicht möglich?",
       "answers": [
+        "Vor dem Auftreten erkennbarer Vorblütenmerkmale.",
         "Nach jeder genetischen Untersuchung.",
         "Bei jeder ausgewachsenen Pflanze unabhängig von Merkmalen.",
-        "Ausschließlich nach der Ernte.",
-        0
+        "Ausschließlich nach der Ernte"
       ],
-      "correctIndex": "Die Sichtbarkeit ist entwicklungsabhängig; vor der Vorblüte ist eine sichere optische Zuordnung nicht möglich.",
-      "explanation": "medium",
+      "correctIndex": 0,
+      "explanation": "Die Sichtbarkeit ist entwicklungsabhängig; vor der Vorblüte ist eine sichere optische Zuordnung nicht möglich.",
+      "difficulty": "medium",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -290,16 +303,17 @@
     {
       "id": "t8_e02_q14",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Welche Aussage zur Samenschalenfarbe ist fachlich korrekt eingeordnet?",
-      "text": "Sie erlaubt eine sichere Bestimmung des genetischen Geschlechts.",
+      "sectionRef": "morphology",
+      "text": "Welche Aussage zur Samenschalenfarbe ist fachlich korrekt eingeordnet?",
       "answers": [
+        "Sie erlaubt eine sichere Bestimmung des genetischen Geschlechts.",
         "Sie ist kein zuverlässiger Beleg für das genetische Geschlecht.",
         "Sie beweist eine XX × XX-Elternkombination.",
-        "Sie ersetzt eine genetische Analyse.",
-        1
+        "Sie ersetzt eine genetische Analyse"
       ],
-      "correctIndex": "Das Dossier warnt ausdrücklich davor, aus dem äußeren Aussehen einer Samenschale das genetische Geschlecht abzuleiten.",
-      "explanation": "easy",
+      "correctIndex": 1,
+      "explanation": "Das Dossier warnt ausdrücklich davor, aus dem äußeren Aussehen einer Samenschale das genetische Geschlecht abzuleiten.",
+      "difficulty": "easy",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -312,16 +326,17 @@
     {
       "id": "t8_e02_q15",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Was bedeutet die 1:1-Erwartung bei regulärem Saatgut für eine sehr kleine Stichprobe?",
-      "text": "Jede kleine Aussaat muss exakt halbiert sein.",
+      "sectionRef": "probability",
+      "text": "Was bedeutet die 1:1-Erwartung bei regulärem Saatgut für eine sehr kleine Stichprobe?",
       "answers": [
+        "Jede kleine Aussaat muss exakt halbiert sein.",
         "Abweichungen von 1:1 sind bei kleinen Stichproben normal.",
         "Alle Nachkommen haben denselben Chromosomensatz.",
-        "Die Erwartung ist eine Garantie für jedes Einzelergebnis.",
-        1
+        "Die Erwartung ist eine Garantie für jedes Einzelergebnis"
       ],
-      "correctIndex": "Die 1:1-Aussage ist statistisch; bei kleinen Stichproben sind deutliche Abweichungen normal.",
-      "explanation": "medium",
+      "correctIndex": 1,
+      "explanation": "Die 1:1-Aussage ist statistisch; bei kleinen Stichproben sind deutliche Abweichungen normal.",
+      "difficulty": "medium",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -334,16 +349,17 @@
     {
       "id": "t8_e02_q16",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Welche Aussage zur genetischen Einordnung feminisierten Saatguts ist angemessen?",
-      "text": "Das XX × XX-Modell ordnet die Nachkommen genetisch dem XX-Typ zu, ist aber keine Garantie gegen jede abweichende Ausprägung.",
+      "sectionRef": "seed-models",
+      "text": "Welche Aussage zur genetischen Einordnung feminisierten Saatguts ist angemessen?",
       "answers": [
+        "Das XX × XX-Modell ordnet die Nachkommen genetisch dem XX-Typ zu, ist aber keine Garantie gegen jede abweichende Ausprägung.",
         "Es garantiert unter allen Bedingungen identische sichtbare Merkmale.",
         "Es schließt jede biologische Variation aus.",
-        "Es bedeutet, dass keine Geschlechtschromosomen vorhanden sind.",
-        0
+        "Es bedeutet, dass keine Geschlechtschromosomen vorhanden sind"
       ],
-      "correctIndex": "Das Dossier beschreibt das XX × XX-Modell und grenzt es ausdrücklich von einer pauschalen Garantie gegen jede abweichende Geschlechtsausprägung ab.",
-      "explanation": "hard",
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt das XX × XX-Modell und grenzt es ausdrücklich von einer pauschalen Garantie gegen jede abweichende Geschlechtsausprägung ab.",
+      "difficulty": "hard",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -356,16 +372,17 @@
     {
       "id": "t8_e02_q17",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Was untersuchten Divashuk et al. (2014) laut Dossier insbesondere?",
-      "text": "Die cytogenetische Organisation und das XX/XY-System.",
+      "sectionRef": "research-context",
+      "text": "Was untersuchten Divashuk et al. (2014) laut Dossier insbesondere?",
       "answers": [
+        "Die cytogenetische Organisation und das XX/XY-System.",
         "Die Wirkung verschiedener Topfgrößen.",
         "Die Marktpreise von Saatgut.",
-        "Die rechtlichen Besitzgrenzen.",
-        0
+        "Die rechtlichen Besitzgrenzen"
       ],
-      "correctIndex": "Die Arbeit wird als cytogenetische Grundlage für die Beschreibung des Geschlechtschromosomensystems angeführt.",
-      "explanation": "medium",
+      "correctIndex": 0,
+      "explanation": "Die Arbeit wird als cytogenetische Grundlage für die Beschreibung des Geschlechtschromosomensystems angeführt.",
+      "difficulty": "medium",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -378,16 +395,17 @@
     {
       "id": "t8_e02_q18",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Welche ergänzende Perspektive nennt das Dossier bei Prentout et al. (2020)?",
-      "text": "Eine RNA-seq-basierte Analyse geschlechtsgekoppelter Gene.",
+      "sectionRef": "research-context",
+      "text": "Welche ergänzende Perspektive nennt das Dossier bei Prentout et al. (2020)?",
       "answers": [
+        "Eine RNA-seq-basierte Analyse geschlechtsgekoppelter Gene.",
         "Eine Umfrage zu Konsumgewohnheiten.",
         "Eine Messung von Raumtemperaturen.",
-        "Eine juristische Auslegung des KCanG.",
-        0
+        "Eine juristische Auslegung des KCanG"
       ],
-      "correctIndex": "Prentout et al. werden mit einer RNA-seq-basierten Segregationsanalyse geschlechtsgekoppelter Gene eingeordnet.",
-      "explanation": "medium",
+      "correctIndex": 0,
+      "explanation": "Prentout et al. werden mit einer RNA-seq-basierten Segregationsanalyse geschlechtsgekoppelter Gene eingeordnet.",
+      "difficulty": "medium",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -400,16 +418,17 @@
     {
       "id": "t8_e02_q19",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Welche Einschränkung gilt für berichtete Veränderungen von Inhaltsstoffprofilen nach Bestäubung?",
-      "text": "Einzelne Studienwerte lassen sich nicht ohne Versuchsbedingungen auf alle Genotypen übertragen.",
+      "sectionRef": "research-context",
+      "text": "Welche Einschränkung gilt für berichtete Veränderungen von Inhaltsstoffprofilen nach Bestäubung?",
       "answers": [
+        "Einzelne Studienwerte lassen sich nicht ohne Versuchsbedingungen auf alle Genotypen übertragen.",
         "Sie gelten ausnahmslos für jede Pflanze.",
         "Sie beweisen eine identische Reaktion aller Sorten.",
-        "Sie sind unabhängig vom Studiendesign universelle Grenzwerte.",
-        0
+        "Sie sind unabhängig vom Studiendesign universelle Grenzwerte"
       ],
-      "correctIndex": "Das Dossier warnt vor der Übertragung einzelner Prozentwerte ohne Berücksichtigung der konkreten Versuchsbedingungen.",
-      "explanation": "hard",
+      "correctIndex": 0,
+      "explanation": "Das Dossier warnt vor der Übertragung einzelner Prozentwerte ohne Berücksichtigung der konkreten Versuchsbedingungen.",
+      "difficulty": "hard",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
@@ -422,16 +441,17 @@
     {
       "id": "t8_e02_q20",
       "partId": "t8_e02_sex_expression_regular_feminized",
-      "sectionRef": "Welche Rolle haben die beschriebenen Kreuzungsmodelle im Lernmaterial?",
-      "text": "Sie sind vereinfachte Erklärungsmodelle und keine Garantie für jedes einzelne Individuum.",
+      "sectionRef": "simulation",
+      "text": "Welche Rolle haben die beschriebenen Kreuzungsmodelle im Lernmaterial?",
       "answers": [
+        "Sie sind vereinfachte Erklärungsmodelle und keine Garantie für jedes einzelne Individuum.",
         "Sie ersetzen jede genetische Untersuchung.",
         "Sie erlauben eine sichere optische Bestimmung unmittelbar nach Keimung.",
-        "Sie beschreiben ausnahmslos jede mögliche Geschlechtsausprägung.",
-        0
+        "Sie beschreiben ausnahmslos jede mögliche Geschlechtsausprägung"
       ],
-      "correctIndex": "Das Dossier kennzeichnet die Modelle als Vereinfachung und weist auf biologische Variation und Grenzen optischer Diagnostik hin.",
-      "explanation": "hard",
+      "correctIndex": 0,
+      "explanation": "Das Dossier kennzeichnet die Modelle als Vereinfachung und weist auf biologische Variation und Grenzen optischer Diagnostik hin.",
+      "difficulty": "hard",
       "sources": [
         "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
         "https://genome.cshlp.org/content/30/2/164",
