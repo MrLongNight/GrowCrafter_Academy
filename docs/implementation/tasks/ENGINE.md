@@ -3,6 +3,7 @@
 > **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**` (ohne `test/game/**`, `test/ui/game/**`). **Regeln/Kurzprompt:** [`TASKS.md`](../TASKS.md). Ein Task/Lauf; `REWORK` > `IN_PROGRESS`-Check > höchster `OPEN` (P0→P2). `pre-commit.ci` ignorieren; maßgeblich ist nur `DEV · Build Pipeline`.
 
 ## `DEV-18` · `P1` · `IN_PROGRESS` — QA-Workflow: fehlende Testpfade und Python-Guards ausführen
+- **BLOCKED:** DEV · Build Pipeline #672 (`3049dc608094cece1432c8b064094f17b74c4212`) scheitert an nicht aufgelösten Merge-Konfliktmarkern in `lib/ui/game/grow_room_screen.dart` (WORLD-Scope); ENGINE ändert diese Datei nicht.
 - **Ziel-Dateien:** `.github/workflows/dev-quality-checks.yml`, `docs/architecture/DECISIONS.md`
 - QA-Job ergänzt `flutter test --concurrency=2 --reporter expanded test/tool/ test/widget_test.dart`, `python3 -m unittest discover -s tool/content -p 'test_*.py'`, `python3 -m unittest discover -s tool/audio -p 'test_*.py'`, `python3 tool/ci/check_store_compliance.py`, `python3 tool/ci/check_bundle_budget.py`.
 - Nächste freie Decision (`D-078`) dokumentiert: diese fünf Schritte sind blockierend; `check_arb_keys_in_code.py` und `check_workflows.py` folgen erst nach `DEV-19`/`DEV-22`. `permissions: contents: read` bleibt.
