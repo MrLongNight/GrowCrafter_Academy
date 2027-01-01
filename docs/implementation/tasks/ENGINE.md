@@ -2,22 +2,6 @@
 
 > **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**` (ohne `test/game/**`, `test/ui/game/**`). **Regeln/Kurzprompt:** [`TASKS.md`](../TASKS.md). Ein Task/Lauf; `REWORK` > `IN_PROGRESS`-Check > höchster `OPEN` (P0→P2). `pre-commit.ci` ignorieren; maßgeblich ist nur `DEV · Build Pipeline`.
 
-## `DEV-18` · `P1` · `READY_FOR_QM` — QA-Workflow: fehlende Testpfade und Python-Guards ausführen
-- **CI-Nachweis:** DEV · Build Pipeline #667 (`53085755025`) SUCCESS auf Commit `6cddae0e22ba27c617092a4e14030b33a259868e`; DEV-18-Code-SHA `f8fdba6926513bb732934d22eccabfdcace24ffb` ist dessen Vorfahr. QA, App-Journey, World Scenes, Golden-Diff und Schicht 3 · Android APK SUCCESS.
-- **Ziel-Dateien:** `.github/workflows/dev-quality-checks.yml`, `docs/architecture/DECISIONS.md`
-- QA-Job ergänzt `flutter test --concurrency=2 --reporter expanded test/tool/ test/widget_test.dart`, `python3 -m unittest discover -s tool/content -p 'test_*.py'`, `python3 -m unittest discover -s tool/audio -p 'test_*.py'`, `python3 tool/ci/check_store_compliance.py`, `python3 tool/ci/check_bundle_budget.py`.
-- Nächste freie Decision (`D-078`) dokumentiert: diese fünf Schritte sind blockierend; `check_arb_keys_in_code.py` und `check_workflows.py` folgen erst nach `DEV-19`/`DEV-22`. `permissions: contents: read` bleibt.
-- **Code-SHA:** `f8fdba6926513bb732934d22eccabfdcace24ffb`
-- Nachweis: QA-Job auf `main` grün und alle fünf Schritte ausgeführt.
-
-## `DEV-19` · `P1` · `READY_FOR_QM` — l10n-Referenz-Check erkennt `AppLocalizations`-Zugriffe
-- **Ziel-Dateien:** `tool/ci/check_arb_keys_in_code.py`, `tool/ci/test_check_arb_keys_in_code.py`
-- Referenzerkennung für `AppLocalizations.of(context)!.key` und mehrzeilige Ketten (`!.`/`.` am Zeilenende) sowie Methodenaufrufe erweitern; Kommentare und String-Literale bleiben maskiert, `l10n.key` bleibt gültig.
-- Regressionstests: Getter, parametrisierte Methode, mehrzeilige Kette, `l10n.key`, Kommentar, String-Literal. Keine ARB-Keys löschen; echte unbenutzte Keys dürfen gemeldet bleiben.
-- **Code-SHA:** `9686dd71899949d0afb223cb410b5625e54df1ee` (Parser: `2fd2b1edaf14afb80fab199a7c1a2369524dd8db`).
-- **CI-Nachweis:** DEV · Build Pipeline #676 (`53191345668`) SUCCESS auf Commit `b091e033aace5a5210f6cfb18db4db7c251334e3`; DEV-19-Code-SHA `9686dd71899949d0afb223cb410b5625e54df1ee` ist dessen Vorfahr.
-- Nachweis: `python3 -m unittest discover -s tool/ci -p 'test_check_arb_keys_in_code.py' -v` grün; `python3 tool/ci/check_arb_keys_in_code.py --json` liefert `missingKeys: []` und keine der 20 bisher falsch gemeldeten Schlüssel unter `unusedKeys`.
-
 ## `DEV-22` · `P1` · `IN_PROGRESS` — PyYAML für den Scope-Job reproduzierbar pinnen
 - **Ziel-Dateien (neu angelegt):** `tool/ci/requirements.txt` · **Ziel-Datei:** `.github/workflows/dev-build-pipeline.yml`
 - `PyYAML==6.0.2` in `tool/ci/requirements.txt`; im Scope-Job vor `Run scope parser unit tests` `actions/setup-python@v7` (Python `3.12`) und `python3 -m pip install --disable-pip-version-check -r tool/ci/requirements.txt` ergänzt. Permissions bleiben unverändert.
