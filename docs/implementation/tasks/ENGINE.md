@@ -45,7 +45,9 @@
 - Prüft, dass Tokens, Secrets, Dateipfade mit Nutzernamen und E-Mail-Adressen zuverlässig maskiert werden, ohne Fehlerkontext zu zerstören.
 - Nachweis: `flutter test test/data/logging/log_redactor_privacy_test.dart` grün.
 
-## `DEV-28` · `P1` · `OPEN` — `ExamPoolLoader` & `ExamEngine` Randfall-Tests
+## `DEV-28` · `P1` · `IN_PROGRESS` — `ExamPoolLoader` & `ExamEngine` Randfall-Tests
+- **Status:** `IN_PROGRESS`
+- **Code-SHA:** `f86685153354cb62488ce959eb0a4342b037ce13`
 - **Ziel-Dateien:** `test/core/courses/exam_pool_edge_cases_test.dart` (neu; lesend `lib/data/content/exam_pool_loader.dart`, `lib/core/courses/exam_engine.dart`)
 - Deterministische Tests für fehlendes Asset, ungültiges JSON, zu wenig Fragen, doppelte IDs und reproduzierbare Ziehung per `SeededRng`.
 
