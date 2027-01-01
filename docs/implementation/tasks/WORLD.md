@@ -44,8 +44,9 @@
 - **Ziel-Dateien:** `test/ui/shop/dmi_growshop_filter_test.dart` (neu; lesend `lib/ui/shop/dmi_growshop_screen.dart`)
 - Testet Kategorie-Umschaltung, gesperrte Kategorien und overflow-freies Layout auf 16:9 & 20:9.
 
-## `WORLD-22` · `P2` · `IN_PROGRESS` — `WorldStageScreen` & `CollapsibleGameHudBar` Viewport- & TextScale-Tests
-- **Code-SHA:** `0c585948ede9ad074b64a55030171b0fa36990f3`
+## `WORLD-22` · `P2` · `READY_FOR_QM` — `WorldStageScreen` & `CollapsibleGameHudBar` Viewport- & TextScale-Tests
+- **Code-SHA:** `e0c4a0413280a1c52f0fad833f13b4762417143d`
+- **DEV · Build Pipeline:** Run `53210693355` (#703) SUCCESS
 - **Ziel-Dateien:** `test/ui/game/world_hud_responsive_test.dart` (neu; lesend `lib/game/collapsible_game_hud_bar.dart`, `lib/ui/game/world_stage_screen.dart`)
 - Prüft overflow-freies Layout auf 16:9 (`960×540`), 20:9 (`1000×450`) und TextScale `1.3×`.
 
