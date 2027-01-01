@@ -9,7 +9,8 @@
 - **Ziel-Datei:** `tools/character_factory/kaggle/trellis2_infer.py`
 - Qualitäts-Parameter erhöht; 2. Testlauf mit `game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg` steht aus (kein Run seit `52791613073`). Parameter-Commit allein ist kein Abschluss.
 
-## `WORLD-18` · `P0` · `OPEN` — Szenenpfade korrigieren & Grow-Tagebuch-Links entfernen
+## `WORLD-18` · `P0` · `IN_PROGRESS` — Szenenpfade korrigieren & Grow-Tagebuch-Links entfernen
+- **Code-SHA:** `10345b79eb609e4358e051c2e3526364954672a6`
 - **Ziel-Dateien:** `lib/app/my_app.dart`, `lib/game/world_scene_stages.dart`, `lib/ui/game/world_stage_screen.dart`, `lib/ui/game/city_map_screen.dart`, `lib/ui/shell/academy_shell_screen.dart`, `lib/ui/journal/journal_screen.dart` (löschen), `test/app/my_app_navigation_test.dart`, `test/game/walker_and_world_stage_test.dart`, `test/game/world_scene_stages_test.dart`, `test/ui/game/city_map_screen_test.dart`, `test/ui/game/real_scenes_hotspots_test.dart`, `test/ui/shell/academy_shell_screen_test.dart`, `test/ui/journal/journal_screen_test.dart` (löschen), `test/ui/a11y_audit_test.dart`, `test_journeys/app_journey_smoke_test.dart`, `test_screenshots/capture_screens_test.dart`, `integration_test/app_e2e_test.dart`
 - **Grow-Tagebuch weg:** `_AppRoute.journal`, `JournalScreen`, `onOpenJournal`-Props, `notebook-journal`-Hotspot, Tagebuch-Aktion auf der Stadtkarte und Tagebuch-Eintrag in der Academy-Shell entfernen. Kein Link von einer Szene oder Growzelt-Ansicht zum Tagebuch.
 - **Szenen verdrahten:** `S03_wohnzimmer` Schlafzimmertür führt in die Szene `S04_schlafzimmer_growzelt` (nicht direkt in den GrowRoom). S04 rendert die vorhandene Runtime-Szene (Cleanplate/Fenster) und hat Hotspots `tent-entry` → `onOpenGrowRoom` sowie `bedroom-back` → `S03`. S03↔S04 ohne Straßen-Übergangsschnitt. Stadtkarte zeigt weiterhin nur erlaubte Ziele (S03, S01, S02, S08; gesperrte Ziele bleiben gesperrt).
