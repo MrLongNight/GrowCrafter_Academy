@@ -4,14 +4,6 @@
 > **Nutzer-Freigaben 31.12.2026:** Grow-Tagebuch-UI samt Links entfernen (Kern-Daten `GrowJournal` bleiben); 3D-Pflanzen und 3D-Charakter müssen im APK sichtbar sein; Szenen-Editor bedienbar machen.
 > **REWORK:** `WORLD-04`, `CHAR-10`, `WORLD-17` und `WORLD-06B` sind fachlich neu abgegrenzt (siehe Einträge).
 
-## `WORLD-04` · `P0` · `READY_FOR_QM` — Grow-Tagebuch aus dem Growzelt-HUD entfernen
-- **Ursache (Nutzer, 31.12.2026):** Das Grow-Tagebuch im Growzelt stört; kein Tagebuch-Link im Growzelt.
-- **Ziel-Dateien:** `lib/ui/game/grow_room_screen.dart`, `test/ui/game/grow_room_screen_test.dart`
-- **Code-SHA:** `54694e5af4553eb2bb0f90547d97f02cc3e4758c` · **DEV · Build Pipeline Run-ID:** `53085755025` (#667, SUCCESS; geprüfter Nachfolge-Commit `6cddae0e22ba27c617092a4e14030b33a259868e`).
-- `_buildJournalSection`, `_JournalChartPainter`, `_readGrowJournal` und zugehörige Imports aus `grow_room_screen.dart` entfernen; das Statuspanel zeigt nur noch Arbeitsschicht-Hinweis bzw. bleibt kompakt. Kern-Simulation (`lib/core/journal/grow_journal.dart`, Save, `SimulationEngine`) nicht ändern.
-- Tests: kein „Grow-Tagebuch“/Journal-Chart mehr; `grow-room-tent-stage` und `grow-room-status-panel` bleiben auf 960×540 und 1000×450 sichtbar.
-- Nachweis: `flutter test test/ui/game/grow_room_screen_test.dart`; `DEV · Build Pipeline` inkl. `Schicht 3 · Build Android APK` grün.
-
 ## `CHAR-15I` · `P0` · `IN_PROGRESS` — TRELLIS.2-Parameter optimieren & 2. Testlauf mit nächstem Charakterbild
 - **Code-SHA:** `4b3a261d9a1e505921df2855c31ce27c0bcd9a80`
 - **Ziel-Datei:** `tools/character_factory/kaggle/trellis2_infer.py`
