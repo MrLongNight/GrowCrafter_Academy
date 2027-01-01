@@ -44,12 +44,6 @@
 - **Ziel-Dateien:** `test/ui/shop/dmi_growshop_filter_test.dart` (neu; lesend `lib/ui/shop/dmi_growshop_screen.dart`)
 - Testet Kategorie-Umschaltung, gesperrte Kategorien und overflow-freies Layout auf 16:9 & 20:9.
 
-## `WORLD-22` · `P2` · `READY_FOR_QM` — `WorldStageScreen` & `CollapsibleGameHudBar` Viewport- & TextScale-Tests
-- **Code-SHA:** `e0c4a0413280a1c52f0fad833f13b4762417143d`
-- **DEV · Build Pipeline:** Run `53210693355` (#703) SUCCESS
-- **Ziel-Dateien:** `test/ui/game/world_hud_responsive_test.dart` (neu; lesend `lib/game/collapsible_game_hud_bar.dart`, `lib/ui/game/world_stage_screen.dart`)
-- Prüft overflow-freies Layout auf 16:9 (`960×540`), 20:9 (`1000×450`) und TextScale `1.3×`.
-
 ## `CHAR-15D` · `P0` · `REVIEW` — Bereinigen und prüfen
 - Wartet auf Nutzer-Ja/-Nein zum Gesicht. `cleanup_and_compare.py` (`20,58 s` CPU, `14.999` Tris, `1,29 MB`) und Vergleichsblatt liegen vor.
 
