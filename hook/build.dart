@@ -6,7 +6,7 @@ void main(List<String> args) async {
     await buildMaterials(
       buildInput: input,
       buildOutput: output,
-      materials: const <String>['assets/shaders/plant_comic.fmat'],
+      materials: const <String>['game_assets/shaders/plant_comic.fmat'],
     );
   });
 }

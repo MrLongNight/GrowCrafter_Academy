@@ -82,7 +82,7 @@ Deterministische, reine Dart-Schicht ohne Flutter-UI-Abhängigkeit, die `(PlantS
 ## 4. `flutter_scene` 0.25.1 Integration (`WORLD-06` & `DEV-05`)
 
 - **Paketversion:** `flutter_scene: ^0.25.1` (Mindestversion Flutter `3.47.6`, kompatibel mit Android Impeller + Flutter GPU + WebGL2). Optional/empfohlen: Build-Hook (`hook/build.dart`) für vorkompilierte `.fsceneb` & ETC1S/KTX2-Texturen sowie `dart run flutter_scene:skills` als Referenz.
-- **Custom-Material (`assets/shaders/plant_comic.fmat`):**
+- **Custom-Material (`game_assets/shaders/plant_comic.fmat`):**
   - Nutzt `loadFmatMaterial` + typisierte `parameters.setFloat(...)` für Comic-Farbstufen, Kantenkontrast, Sorten-Tint, Reife-/Herbst-Fade, `yellow_lower` (via Vertex-Color `R`), `crispy_tips` (via Maske `R`), `white_fuzz` (prozedurales Rauschen + Maske `B`) und optionales `Vertex()`-Blattspitzen-Flattern.
 - **Growzelt-Compositing (`lib/game/tent_interior_stage.dart`):**
   - `SceneView` ist kein `PlatformView`, sondern rendert direkt in den Flutter-Canvas: `2D-Zelt` → `2D-Shop-Töpfe (dry/normal/wet)` + Kontakt-Schatten → `3D-Pflanzen (1–3 Slots)` → `HUD / Zelt-Tür-Overlay`.

@@ -6,7 +6,7 @@ import unittest
 from validate_plant_shader import validate_material
 
 ROOT = Path(__file__).resolve().parents[2]
-MATERIAL = ROOT / "assets/shaders/plant_comic.fmat"
+MATERIAL = ROOT / "game_assets/shaders/plant_comic.fmat"
 MASK = ROOT / "game_assets/runtime/plants/plant_symptom_mask.webp"
 
 

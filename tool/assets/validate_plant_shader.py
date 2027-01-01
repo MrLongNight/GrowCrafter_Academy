@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_MATERIAL = ROOT / "assets/shaders/plant_comic.fmat"
+DEFAULT_MATERIAL = ROOT / "game_assets/shaders/plant_comic.fmat"
 DEFAULT_MASK = ROOT / "game_assets/runtime/plants/plant_symptom_mask.webp"
 
 
