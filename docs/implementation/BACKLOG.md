@@ -6,26 +6,6 @@
 
 ## Reserve `ENGINE`
 
-## `DEV-28` · `P1` · `OPEN` — `ExamPoolLoader` & `ExamEngine` Randfall-Tests
-- **Ziel-Dateien:** `test/core/courses/exam_pool_edge_cases_test.dart` (neu; lesend `lib/data/content/exam_pool_loader.dart`, `lib/core/courses/exam_engine.dart`)
-- Deterministische Tests für fehlendes Asset, ungültiges JSON, zu wenig Fragen, doppelte IDs und reproduzierbare Ziehung per `SeededRng`.
-
-## `DEV-29` · `P1` · `OPEN` — `JobChangePolicy` & `JobSchedule` Schicht-/Mitternacht-Tests
-- **Ziel-Dateien:** `test/core/jobs/job_shift_edge_cases_test.dart` (neu; lesend `lib/core/jobs/job_change_policy.dart`, `lib/core/jobs/job_schedule.dart`)
-- Testet Schichtwechsel während/außerhalb der Arbeitszeit, Mitternachtsschichten, Wochenenden und 48h-Sperrlogik.
-
-## `GAME-14` · `P1` · `OPEN` — `SmartMonitorEvaluator` Hysterese & Schwellwert-Tests
-- **Ziel-Dateien:** `test/core/automation/smart_monitor_evaluator_edge_cases_test.dart` (neu; lesend `lib/core/automation/smart_monitor_evaluator.dart`)
-- Prüft Alarmauslösung an exakten Temperatur-/Luftfeuchte-Grenzen, Deaktivierung bei `isEnabled=false` und fehlender Telemetrie.
-
-## `GAME-15` · `P1` · `OPEN` — `DryingCure` Langzeit- & Über-/Untertrocknungs-Tests
-- **Ziel-Dateien:** `test/core/sim/harvest/drying_cure_edge_cases_test.dart` (neu; lesend `lib/core/sim/harvest/harvest_process.dart`, `lib/core/config/harvest_config.dart`)
-- Verifiziert Schimmelrisiko bei hoher Feuchte, Qualitätsverlust bei Übertrocknung und deterministisches Curing-Ende.
-
-## `GAME-16` · `P1` · `OPEN` — `Diagnosis` Symptom-Priorisierung & Konflikt-Tests
-- **Ziel-Dateien:** `test/core/sim/diagnosis/diagnosis_priority_test.dart` (neu; lesend `lib/core/sim/diagnosis/diagnosis.dart`)
-- Prüft kombinierte Stresszustände (Hitze + Trockenheit + Nährstoffmangel) auf stabile, reproduzierbare Befundreihenfolge.
-
 ## `DEV-30` · `P2` · `OPEN` — `CourseUnlockService` Mehrstufen- & Seminar-Tests
 - **Ziel-Dateien:** `test/core/courses/course_unlock_edge_cases_test.dart` (neu; lesend `lib/core/courses/course_unlock_service.dart`)
 - Prüft Vorbedingungen über mehrere Stufen, parallele Freischaltpfade und Ablehnung bei nicht bestandener Prüfung.
@@ -55,14 +35,6 @@
 - Testet Sommer-/Winterzeit-Übergänge (Europe/Berlin) ohne negative Dauern oder verschobene Tagesgrenzen.
 
 ## Reserve `WORLD`
-
-## `WORLD-23` · `P1` · `OPEN` — `SeedshopScreen` Subscene-Übergänge & A11y-Tests
-- **Ziel-Dateien:** `test/ui/shop/seedshop_navigation_test.dart` (neu; lesend `lib/ui/shop/seedshop_screen.dart`, `lib/game/seedshop_scene_stage.dart`)
-- Prüft Wechsel zwischen Tresen, Showroom/Schleuse und Mutterpflanzenraum sowie Semantics-Labels ≥ 48 dp.
-
-## `WORLD-24` · `P1` · `OPEN` — `DmiGrowshopScreen` Kategorien-Filter & Scroll-Tests
-- **Ziel-Dateien:** `test/ui/shop/dmi_growshop_filter_test.dart` (neu; lesend `lib/ui/shop/dmi_growshop_screen.dart`)
-- Testet Kategorie-Umschaltung, gesperrte Kategorien und overflow-freies Layout auf 16:9 & 20:9.
 
 ## `WORLD-25` · `P1` · `OPEN` — `DisposalScreen` Legal-Flow & Abbruch-Tests
 - **Ziel-Dateien:** `test/ui/game/disposal_flow_test.dart` (neu; lesend `lib/ui/game/disposal_screen.dart`)
@@ -105,18 +77,6 @@
 - Prüft JSON-Rundlauf, unbekannte Outfit-IDs und unveränderte Standardwerte bei korrupten Eingaben.
 
 ## Reserve `CONTENT`
-
-## `CONTENT-38` · `P0` · `OPEN` — 20-Fragen-Unit-Pool `T8_E01`
-- **Ziel-Dateien:** `docs/content_review/pools/t8/T8_E01_pool.json` (neu; Basis: `docs/content_review/t8/T8_E01.md`)
-- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
-
-## `CONTENT-39` · `P0` · `OPEN` — 20-Fragen-Unit-Pool `T8_E02`
-- **Ziel-Dateien:** `docs/content_review/pools/t8/T8_E02_pool.json` (neu; Basis: `docs/content_review/t8/T8_E02.md`)
-- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
-
-## `CONTENT-40` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T8_E03`
-- **Ziel-Dateien:** `docs/content_review/pools/t8/T8_E03_pool.json` (neu; Basis: `docs/content_review/t8/T8_E03.md`)
-- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
 
 ## `CONTENT-41` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T8_E04`
 - **Ziel-Dateien:** `docs/content_review/pools/t8/T8_E04_pool.json` (neu; Basis: `docs/content_review/t8/T8_E04.md`)

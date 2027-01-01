@@ -19,6 +19,18 @@
 - 20 Fragen gemäß Pool-Schema (`reviewStatus: needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts je Frage).
 - Nachweis: `python3 tool/content/audit_exam_pools.py --root docs/content_review/pools` Exit 0 (docs-only).
 
+## `CONTENT-38` · `P0` · `OPEN` — 20-Fragen-Unit-Pool `T8_E01`
+- **Ziel-Dateien:** `docs/content_review/pools/t8/T8_E01_pool.json` (neu; Basis: `docs/content_review/t8/T8_E01.md`)
+- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
+
+## `CONTENT-39` · `P0` · `OPEN` — 20-Fragen-Unit-Pool `T8_E02`
+- **Ziel-Dateien:** `docs/content_review/pools/t8/T8_E02_pool.json` (neu; Basis: `docs/content_review/t8/T8_E02.md`)
+- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
+
+## `CONTENT-40` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T8_E03`
+- **Ziel-Dateien:** `docs/content_review/pools/t8/T8_E03_pool.json` (neu; Basis: `docs/content_review/t8/T8_E03.md`)
+- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
+
 ## `AUDIO-05B` · `P1` · `BLOCKED` — Freigegebene OGG-Cues anbinden
 - Wartet auf Nutzer-Hörfreigabe der OGG-Cues. Danach über `OggAudioService`, `audio_manifest.json`, `AudioCueDispatcher` und `AudioCueManifestBridge` einbinden.
 

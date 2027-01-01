@@ -42,6 +42,26 @@
 - Prüft, dass Tokens, Secrets, Dateipfade mit Nutzernamen und E-Mail-Adressen zuverlässig maskiert werden, ohne Fehlerkontext zu zerstören.
 - Nachweis: `flutter test test/data/logging/log_redactor_privacy_test.dart` grün.
 
+## `DEV-28` · `P1` · `OPEN` — `ExamPoolLoader` & `ExamEngine` Randfall-Tests
+- **Ziel-Dateien:** `test/core/courses/exam_pool_edge_cases_test.dart` (neu; lesend `lib/data/content/exam_pool_loader.dart`, `lib/core/courses/exam_engine.dart`)
+- Deterministische Tests für fehlendes Asset, ungültiges JSON, zu wenig Fragen, doppelte IDs und reproduzierbare Ziehung per `SeededRng`.
+
+## `DEV-29` · `P1` · `OPEN` — `JobChangePolicy` & `JobSchedule` Schicht-/Mitternacht-Tests
+- **Ziel-Dateien:** `test/core/jobs/job_shift_edge_cases_test.dart` (neu; lesend `lib/core/jobs/job_change_policy.dart`, `lib/core/jobs/job_schedule.dart`)
+- Testet Schichtwechsel während/außerhalb der Arbeitszeit, Mitternachtsschichten, Wochenenden und 48h-Sperrlogik.
+
+## `GAME-14` · `P1` · `OPEN` — `SmartMonitorEvaluator` Hysterese & Schwellwert-Tests
+- **Ziel-Dateien:** `test/core/automation/smart_monitor_evaluator_edge_cases_test.dart` (neu; lesend `lib/core/automation/smart_monitor_evaluator.dart`)
+- Prüft Alarmauslösung an exakten Temperatur-/Luftfeuchte-Grenzen, Deaktivierung bei `isEnabled=false` und fehlender Telemetrie.
+
+## `GAME-15` · `P1` · `OPEN` — `DryingCure` Langzeit- & Über-/Untertrocknungs-Tests
+- **Ziel-Dateien:** `test/core/sim/harvest/drying_cure_edge_cases_test.dart` (neu; lesend `lib/core/sim/harvest/harvest_process.dart`, `lib/core/config/harvest_config.dart`)
+- Verifiziert Schimmelrisiko bei hoher Feuchte, Qualitätsverlust bei Übertrocknung und deterministisches Curing-Ende.
+
+## `GAME-16` · `P1` · `OPEN` — `Diagnosis` Symptom-Priorisierung & Konflikt-Tests
+- **Ziel-Dateien:** `test/core/sim/diagnosis/diagnosis_priority_test.dart` (neu; lesend `lib/core/sim/diagnosis/diagnosis.dart`)
+- Prüft kombinierte Stresszustände (Hitze + Trockenheit + Nährstoffmangel) auf stabile, reproduzierbare Befundreihenfolge.
+
 ## `DEV-05` · `P0` · `REVIEW` — `flutter_scene`-Android-GPU-Abnahme
 - Wartet auf Nutzer-Sichtprüfung am Android-Gerät; `EnableFlutterGPU=true`, `flutter_scene: 0.25.1` und `hero_cannabis_v1.glb` sind grün. Sichtbare 3D-Prüfung im APK läuft über `WORLD-20`.
 
