@@ -3,7 +3,8 @@
 > **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**` (ohne `test/game/**`, `test/ui/game/**`).
 > **Regeln:** [`TASKS.md`](../TASKS.md). Ein Task/Lauf (`REWORK` > `IN_PROGRESS`-Check > höchster `OPEN`, P0→P2). `pre-commit.ci` ignorieren; maßgeblich ist `DEV · Build Pipeline`.
 
-## `DEV-23` · `P0` · `OPEN` — `check_workflows.py`, `check_workstock.py` & `check_arb_keys_in_code.py` im Quality-Workflow aktivieren
+## `DEV-23` · `P0` · `IN_PROGRESS` — `check_workflows.py`, `check_workstock.py` & `check_arb_keys_in_code.py` im Quality-Workflow aktivieren
+- **Code-SHA:** `678e8f5799319e526a22b14da37df260cbb1fb9a`
 - **Ziel-Dateien:** `.github/workflows/dev-quality-checks.yml`, `tool/ci/requirements.txt`
 - PyYAML aus `tool/ci/requirements.txt` im Quality-Job installieren und `check_workflows.py`, `check_workstock.py` sowie `check_arb_keys_in_code.py` (`missingKeys == []`) als blockierende Prüfungen ausführen (`D-078`).
 - Nachweis: `python3 -m unittest discover -s tool/ci -p 'test_*.py' -v` + grüner Quality-Job auf `main`.
