@@ -76,7 +76,7 @@ def validate_material(source: str, *, mask_exists: bool = True) -> list[str]:
         if not re.search(rf"texture\s*\(\s*{sampler}\s*,", fragment):
             errors.append(f"Sampler {sampler!r} is not sampled in Surface().")
 
-    for name, _ in declarations:
+    for _, name in declarations:
         if name not in ("base_color_texture", "symptom_mask_texture") and (
             f"material_params.{name}" not in vertex
             and f"material_params.{name}" not in fragment
