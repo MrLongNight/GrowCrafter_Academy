@@ -1,0 +1,425 @@
+{
+  "id": "T1_E03_pool",
+  "questions": [
+    {
+      "id": "t1_e03_q01",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "kernbegriffe-photoperiode",
+      "text": "Was bezeichnet der Begriff Photoperiode?",
+      "answers": [
+        "Die tägliche Länge der Licht- und Dunkelphase.",
+        "Die elektrische Leistungsaufnahme einer Leuchte.",
+        "Die Temperatur der Blattoberfläche.",
+        "Die spektrale Zusammensetzung des Bodens."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier definiert Photoperiode als Länge der täglichen Licht- und Dunkelphase.",
+      "difficulty": "easy",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q02",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "kernbegriffe-ppfd",
+      "text": "Wofür steht PPFD?",
+      "answers": [
+        "Für die elektrische Leistung pro Quadratmeter.",
+        "Für die photosynthetische Photonenflussdichte auf einer Fläche.",
+        "Für die tägliche Dunkelzeit.",
+        "Für die Wärmeabgabe eines LED-Netzteils."
+      ],
+      "correctIndex": 1,
+      "explanation": "PPFD beschreibt die Zahl photosynthetisch relevanter Photonen, die pro Fläche und Sekunde eintreffen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q03",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "kernbegriffe-led",
+      "text": "Welche Aussage beschreibt eine Pflanzen-LED laut Dossier am treffendsten?",
+      "answers": [
+        "Sie liefert ausschließlich Wärmeenergie.",
+        "Sie kombiniert je nach Leuchtendesign mehrere Spektralbereiche.",
+        "Ihre Wattzahl entspricht unmittelbar der PPFD am Bestand.",
+        "Ihr Spektrum ist bei allen Modellen identisch."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier beschreibt Pflanzenleuchten als Kombination verschiedener Spektralbereiche; die konkrete Verteilung hängt vom Leuchtendesign ab.",
+      "difficulty": "easy",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q04",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "zusammenhaenge-lichtsignal",
+      "text": "Welche zwei unterschiedlichen Funktionen von Licht unterscheidet das Dossier?",
+      "answers": [
+        "Licht liefert Energie für die Photosynthese und kann als Zeitgeber die Entwicklung beeinflussen.",
+        "Licht steuert ausschließlich die Raumtemperatur und die Bewässerung.",
+        "Licht dient nur der optischen Sichtbarkeit im Raum.",
+        "Licht ersetzt sowohl Nährstoffe als auch Wasser."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier trennt die Energieversorgung für Photosynthese vom Einfluss des Lichtplans auf die Entwicklung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q05",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "zusammenhaenge-photoperiode",
+      "text": "Welche Aussage zu den im Dossier erwähnten Modellzyklen 18/6 und 12/12 ist korrekt?",
+      "answers": [
+        "Sie sind für jede Genetik eine garantierte biologische Vorgabe.",
+        "Sie sind etablierte Modellzyklen, aber keine universelle Garantie für jede Genetik.",
+        "Sie beschreiben jeweils die PPFD und nicht die Zeit.",
+        "Sie sind identisch, weil beide 24 Stunden umfassen."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier nennt 18/6 und 12/12 als verbreitete Modellzyklen und warnt vor einer Verallgemeinerung auf jede Genetik.",
+      "difficulty": "medium",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q06",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "zusammenhaenge-dunkelphase",
+      "text": "Was ist bei photoperiodischen Kurztagpflanzen für das Entwicklungssignal besonders relevant?",
+      "answers": [
+        "Eine ausreichend lange, zusammenhängende Nacht.",
+        "Die Summe beliebig verteilter Dunkelstunden.",
+        "Ausschließlich die elektrische Wattzahl.",
+        "Die Farbe der Außenwand des Anbauraums."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier hebt die ununterbrochene Dunkelphase als wichtiges Entwicklungssignal hervor.",
+      "difficulty": "easy",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q07",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "zusammenhaenge-dunkelphase",
+      "text": "Warum sind die gesamten Dunkelstunden eines Tages nicht immer mit einer zusammenhängenden Nacht gleichzusetzen?",
+      "answers": [
+        "Weil nur die Temperatur zählt.",
+        "Weil eine Unterbrechung der Nacht das photoperiodische Signal verändern kann.",
+        "Weil PPFD nachts grundsätzlich nicht messbar ist.",
+        "Weil jede Dunkelphase unabhängig von ihrer Länge gleich wirkt."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier unterscheidet die Summe verteilter Dunkelstunden von einer ununterbrochenen Nacht und beschreibt mögliche Effekte einer Lichtunterbrechung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q08",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "forschung-whipker",
+      "text": "Welche Einschränkung nennt das Dossier zur Studie von Whipker, Cockson und Smith (2020)?",
+      "answers": [
+        "Sie untersuchte sämtliche bekannten Genotypen unter allen Umgebungsbedingungen.",
+        "Sie untersuchte fünf Sorten unter konkreten Versuchsbedingungen; die Ergebnisse sind nicht automatisch auf jede Sorte übertragbar.",
+        "Sie untersuchte ausschließlich die elektrische Effizienz von LEDs.",
+        "Sie liefert eine universelle kritische Nachtlänge für alle Pflanzen."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier beschreibt die Untersuchung von fünf Sorten und betont, dass die Ergebnisse versuchs- und sortenabhängig sind.",
+      "difficulty": "medium",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q09",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "forschung-whipker",
+      "text": "Welche Bedeutung kann eine Lichtunterbrechung während der Nacht laut dem im Dossier zusammengefassten Versuch haben?",
+      "answers": [
+        "Sie kann die Blüteninduktion beeinflussen beziehungsweise verhindern.",
+        "Sie verändert ausschließlich die Farbe des Lampengehäuses.",
+        "Sie hat unabhängig von Art und Sorte immer denselben Effekt.",
+        "Sie verändert direkt die elektrische Leistungsaufnahme."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier berichtet, dass eine Lichtunterbrechung während der Nacht in der untersuchten Versuchsanordnung die Blüteninduktion verhindern konnte.",
+      "difficulty": "medium",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q10",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "zusammenhaenge-ppfd",
+      "text": "Welche Faktoren können laut Dossier einen gemessenen PPFD-Wert beeinflussen?",
+      "answers": [
+        "Nur die Wattzahl auf dem Typenschild.",
+        "Abstand, Abstrahlwinkel, Dimmung, Reflexion und Messposition.",
+        "Ausschließlich die Farbe des Bodens.",
+        "Nur die tägliche Dunkelphase."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier nennt mehrere optische und geometrische Einflussgrößen sowie die Messposition.",
+      "difficulty": "medium",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q11",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "zusammenhaenge-ppfd",
+      "text": "Warum beschreibt ein einzelner PPFD-Messpunkt nicht automatisch die Beleuchtung einer gesamten Fläche?",
+      "answers": [
+        "Weil ein Einzelwert lokale Spitzen und schwach beleuchtete Randbereiche nicht abbildet.",
+        "Weil PPFD nur im Freien gemessen werden kann.",
+        "Weil alle Punkte einer Fläche grundsätzlich denselben Wert haben.",
+        "Weil PPFD die elektrische Netzspannung misst."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier weist darauf hin, dass ein einzelner Messpunkt die Gleichmäßigkeit über eine Fläche nicht beschreibt.",
+      "difficulty": "medium",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q12",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "forschung-rodriguez-morrison",
+      "text": "Welche Schlussfolgerung passt zur im Dossier beschriebenen Studie von Rodriguez-Morrison, Llewellyn und Zheng (2021)?",
+      "answers": [
+        "Ertragsmerkmale und Konzentrationswerte müssen getrennt betrachtet werden.",
+        "Eine höhere Lichtintensität steigert unter allen Bedingungen jede Stoffkonzentration proportional.",
+        "Die Wattzahl ersetzt jede Messung der Photonenflussdichte.",
+        "Das Lichtspektrum hat grundsätzlich keinen Einfluss auf Pflanzenreaktionen."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt unterschiedliche Reaktionen von Photosynthese, Ertragsmerkmalen und Cannabinoid-Konzentration und warnt vor einer Gleichsetzung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q13",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "forschung-rodriguez-morrison",
+      "text": "Welche Messgröße beschreibt PPFD im Unterschied zur elektrischen Leistungsaufnahme?",
+      "answers": [
+        "Die Zahl photosynthetisch relevanter Photonen pro Fläche und Zeit.",
+        "Die Stromaufnahme des Netzteils in Watt.",
+        "Die Temperatur der LED-Platine.",
+        "Die Dauer des täglichen Lichtfensters."
+      ],
+      "correctIndex": 0,
+      "explanation": "PPFD ist eine photometrisch beziehungsweise photonisch definierte Messgröße und nicht die elektrische Leistungsaufnahme.",
+      "difficulty": "easy",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q14",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "forschung-rodriguez-morrison",
+      "text": "Welche Aussage zur Übertragbarkeit der Studie von Rodriguez-Morrison et al. (2021) ist angemessen?",
+      "answers": [
+        "Die Studie ist eine universelle Produktprüfung für jede LED-Leuchte.",
+        "Die Ergebnisse sind im Kontext der kontrollierten Versuchsbedingungen, des Genotyps und der Messmethode zu lesen.",
+        "Die Ergebnisse gelten unabhängig von Messposition und Umgebungsbedingungen.",
+        "Die Studie beweist, dass jede Erhöhung der Lichtintensität stets vorteilhaft ist."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier kennzeichnet die Studie als kontrollierte Untersuchung und begrenzt ihre Verallgemeinerbarkeit.",
+      "difficulty": "hard",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q15",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "fehler-vermeiden",
+      "text": "Warum ist die Wattzahl einer Leuchte kein direkter Ersatz für eine PPFD-Messung?",
+      "answers": [
+        "Weil Watt die elektrische Leistungsaufnahme beschreibt, während PPFD die am Messort eintreffende Photonenflussdichte beschreibt.",
+        "Weil Watt ausschließlich die Dunkelphase misst.",
+        "Weil PPFD die Masse der Leuchte beschreibt.",
+        "Weil beide Größen immer denselben Zahlenwert haben."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier unterscheidet elektrische Leistungsaufnahme und die am Bestand ankommende PPFD.",
+      "difficulty": "easy",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q16",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "spielbezug-zeitplan",
+      "text": "Wie sollte das Spielmodell eine Unterbrechung der Dunkelphase behandeln?",
+      "answers": [
+        "Als separates Ereignis im Zeitplan.",
+        "Als Änderung der Topfgröße.",
+        "Als Ersatz für die PPFD-Messung.",
+        "Als automatisch folgenlose Dekoration."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier empfiehlt, die Unterbrechung der Dunkelphase als eigenes Ereignis abzubilden.",
+      "difficulty": "medium",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q17",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "spielbezug-lichtangebot",
+      "text": "Welche Größe kann im Spielmodell das am virtuellen Bestand ankommende Lichtangebot vereinfachend repräsentieren?",
+      "answers": [
+        "Ein modellierter PPFD-Wert.",
+        "Die elektrische Sicherungsstärke des Raums.",
+        "Die Masse des Lampengehäuses.",
+        "Die Anzahl der Zeitschaltuhr-Tasten."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier schlägt einen vereinfachten PPFD-Wert als Repräsentation des Lichtangebots am virtuellen Bestand vor.",
+      "difficulty": "easy",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q18",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "spielbezug-verteilung",
+      "text": "Welche Aussage zur Verteilung des Lichts ist mit dem Dossier vereinbar?",
+      "answers": [
+        "Ein Mittelwert kann lokale Spitzen und schwach beleuchtete Randbereiche verdecken.",
+        "Ein Mittelwert beweist immer eine vollkommen gleichmäßige Ausleuchtung.",
+        "Die räumliche Verteilung ist unabhängig von Abstand und Abstrahlwinkel.",
+        "Die Verteilung lässt sich aus der Wattzahl allein vollständig ableiten."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier betont, dass Mittelwerte lokale Unterschiede verdecken können und die räumliche Verteilung relevant bleibt.",
+      "difficulty": "medium",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q19",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "fehler-vermeiden-messung",
+      "text": "Welche Angabe macht einen PPFD-Messwert besser vergleichbar?",
+      "answers": [
+        "Messposition und Gerätekontext.",
+        "Nur die Farbe der Leuchte.",
+        "Ausschließlich das Herstellungsjahr des Gebäudes.",
+        "Die Anzahl der vorhandenen Steckdosen."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier erklärt, dass Messwerte nur zusammen mit Messposition und Gerätekontext sinnvoll vergleichbar sind.",
+      "difficulty": "easy",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e03_q20",
+      "partId": "t1_e03_led_lighting_photoperiod",
+      "sectionRef": "qm-einordnung",
+      "text": "Welche Formulierung ist für die im Dossier genannten Orientierungsbereiche fachlich angemessen?",
+      "answers": [
+        "Sie sind verbindliche Sollwerte für jede Leuchte und jede Entwicklungsphase.",
+        "Sie sind kontextabhängige Orientierungen; Genetik, Messposition, Optik und Umgebungsbedingungen begrenzen pauschale Aussagen.",
+        "Sie gelten unabhängig von Dimmung und Abstand.",
+        "Sie erlauben allein eine sichere Aussage über Qualität und Stoffkonzentration."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier kennzeichnet die genannten Bereiche ausdrücklich als Orientierungen und nicht als universelle Vorgaben.",
+      "difficulty": "hard",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/24115748/",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://acsess.onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
