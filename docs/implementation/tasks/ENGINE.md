@@ -44,10 +44,11 @@
 - **Code-SHA:** `f8fdba6926513bb732934d22eccabfdcace24ffb`
 - Nachweis: QA-Job auf `main` grün und alle fünf Schritte ausgeführt.
 
-## `DEV-19` · `P1` · `OPEN` — l10n-Referenz-Check erkennt `AppLocalizations`-Zugriffe
+## `DEV-19` · `P1` · `IN_PROGRESS` — l10n-Referenz-Check erkennt `AppLocalizations`-Zugriffe
 - **Ziel-Dateien:** `tool/ci/check_arb_keys_in_code.py`, `tool/ci/test_check_arb_keys_in_code.py`
 - Referenzerkennung für `AppLocalizations.of(context)!.key` und mehrzeilige Ketten (`!.`/`.` am Zeilenende) sowie Methodenaufrufe erweitern; Kommentare und String-Literale bleiben maskiert, `l10n.key` bleibt gültig.
 - Regressionstests: Getter, parametrisierte Methode, mehrzeilige Kette, `l10n.key`, Kommentar, String-Literal. Keine ARB-Keys löschen; echte unbenutzte Keys dürfen gemeldet bleiben.
+- **Code-SHA:** `9686dd71899949d0afb223cb410b5625e54df1ee` (Parser: `2fd2b1edaf14afb80fab199a7c1a2369524dd8db`).
 - Nachweis: `python3 -m unittest discover -s tool/ci -p 'test_check_arb_keys_in_code.py' -v` grün; `python3 tool/ci/check_arb_keys_in_code.py --json` liefert `missingKeys: []` und keine der 20 bisher falsch gemeldeten Schlüssel unter `unusedKeys`.
 
 ## `DEV-22` · `P1` · `OPEN` — PyYAML für den Scope-Job reproduzierbar pinnen
