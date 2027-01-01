@@ -16,9 +16,9 @@
       "explanation": "Wasseraktivität beschreibt verfügbares Wasser und ist nicht mit dem Gesamtwassergehalt gleichzusetzen.",
       "difficulty": "easy",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -38,9 +38,9 @@
       "explanation": "Ein Raumluftwert beschreibt nicht unmittelbar die Wasserverfügbarkeit in einer Materialprobe.",
       "difficulty": "medium",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -60,9 +60,9 @@
       "explanation": "Lokale Mikroklimata und Probenunterschiede begrenzen die Aussagekraft eines einzelnen Raumwerts.",
       "difficulty": "easy",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -82,9 +82,9 @@
       "explanation": "Lokale Bedingungen können von den Messwerten im übrigen Raum abweichen.",
       "difficulty": "easy",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -104,9 +104,9 @@
       "explanation": "Mikrobielle Belastung kann auch ohne sichtbare Auffälligkeiten vorliegen.",
       "difficulty": "easy",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -126,9 +126,9 @@
       "explanation": "Mykotoxine sind pilzliche Stoffwechselprodukte mit möglicher gesundheitlicher Relevanz.",
       "difficulty": "easy",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -148,9 +148,9 @@
       "explanation": "Das Dossier warnt davor, Verdacht durch bloßes Entfernen sichtbarer Stellen als erledigt zu betrachten.",
       "difficulty": "medium",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -170,9 +170,9 @@
       "explanation": "Das Dossier nennt beide Gattungen im Zusammenhang mit toxinbildenden Pilzen.",
       "difficulty": "medium",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -192,9 +192,9 @@
       "explanation": "Eine belastbare mikrobiologische Aussage benötigt geeignete Probenahme und analytische Verfahren.",
       "difficulty": "medium",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -214,9 +214,9 @@
       "explanation": "Unterschiede zwischen Proben begrenzen die Übertragbarkeit eines Einzelbefunds.",
       "difficulty": "medium",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -236,9 +236,9 @@
       "explanation": "Das Dossier betont die begrenzte Übertragbarkeit experimenteller Ergebnisse.",
       "difficulty": "medium",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -258,9 +258,9 @@
       "explanation": "Diese Faktoren werden im Dossier ausdrücklich als Kontextgrenzen genannt.",
       "difficulty": "medium",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -280,9 +280,9 @@
       "explanation": "Das Dossier warnt davor, Farb- oder Geruchsänderungen als Ersatz für mikrobiologische Prüfung zu verwenden.",
       "difficulty": "medium",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -302,9 +302,9 @@
       "explanation": "Geruch ist kein analytischer Nachweis für die Abwesenheit von Toxinen.",
       "difficulty": "medium",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -324,9 +324,9 @@
       "explanation": "Der Lichtstatus ist getrennt von mikrobiologischer Sicherheit zu führen.",
       "difficulty": "easy",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -346,9 +346,9 @@
       "explanation": "Ein Sichtbefund ist ein Warnsignal, aber kein Laborbefund.",
       "difficulty": "easy",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -368,9 +368,9 @@
       "explanation": "Das Spielmodell führt diese drei getrennten Prüfzustände.",
       "difficulty": "easy",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -390,9 +390,9 @@
       "explanation": "Ein einzelner Umgebungswert bildet Unterschiede innerhalb des Materials nicht zuverlässig ab.",
       "difficulty": "medium",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -412,9 +412,9 @@
       "explanation": "Das Dossier beschreibt Feuchtigkeit als wichtigen Einflussfaktor, nicht als vollständige Risikobewertung.",
       "difficulty": "medium",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
@@ -434,9 +434,9 @@
       "explanation": "Das Dossier ist auf Risikowissen und Evidenzgrenzen beschränkt und enthält keine operativen Prozessvorgaben.",
       "difficulty": "hard",
       "sources": [
-        "https://doi.org/10.1002/ps.6307",
-        "https://doi.org/10.3390/plants14030414",
-        "https://doi.org/10.1186/s42238-023-00178-9",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/"
       ],
       "reviewStatus": "needsReview"
