@@ -388,6 +388,30 @@ abstract class AppLocalizations {
   /// **'Grow-Modus freigeschaltet.'**
   String get game_event_grow_mode_unlocked;
 
+  /// Notice that the player completed a course part or exam.
+  ///
+  /// In de, this message translates to:
+  /// **'Kursteil abgeschlossen.'**
+  String get game_event_course_completed;
+
+  /// Notice that the player bought equipment or seeds.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausrüstung oder Samen gekauft.'**
+  String get game_event_equipment_purchased;
+
+  /// Notice that the player planted a seed.
+  ///
+  /// In de, this message translates to:
+  /// **'Samen eingepflanzt.'**
+  String get game_event_seed_planted;
+
+  /// Notice that the player performed a plant care action.
+  ///
+  /// In de, this message translates to:
+  /// **'Pflegeaktion durchgeführt.'**
+  String get game_event_plant_care_performed;
+
   /// Toggle course exams on or off.
   ///
   /// In de, this message translates to:
@@ -3189,6 +3213,12 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Ausrüstung wurde aus dem Growzelt entfernt.'**
   String get dmi_growshop_equipment_removed;
+
+  /// Button in the grow room that opens the 3D plant inspector.
+  ///
+  /// In de, this message translates to:
+  /// **'3D-Pflanze untersuchen'**
+  String get grow_inspector_open;
 }
 
 class _AppLocalizationsDelegate

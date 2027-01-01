@@ -194,6 +194,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get game_event_grow_mode_unlocked => 'Grow-Modus freigeschaltet.';
 
   @override
+  String get game_event_course_completed => 'Kursteil abgeschlossen.';
+
+  @override
+  String get game_event_equipment_purchased => 'Ausrüstung oder Samen gekauft.';
+
+  @override
+  String get game_event_seed_planted => 'Samen eingepflanzt.';
+
+  @override
+  String get game_event_plant_care_performed => 'Pflegeaktion durchgeführt.';
+
+  @override
   String get settings_screen_exams_enabled => 'Teilprüfungen aktivieren';
 
   @override
@@ -1814,4 +1826,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get dmi_growshop_equipment_removed =>
       'Ausrüstung wurde aus dem Growzelt entfernt.';
+
+  @override
+  String get grow_inspector_open => '3D-Pflanze untersuchen';
 }

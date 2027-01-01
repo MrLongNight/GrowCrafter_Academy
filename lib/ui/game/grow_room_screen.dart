@@ -334,7 +334,7 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
                   plantId: game.plants.first.id,
                 ),
                 icon: const Icon(Icons.search),
-                label: const Text('3D-Pflanze untersuchen'),
+                label: Text(l10n.grow_inspector_open),
               ),
             ),
           ],

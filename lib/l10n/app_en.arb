@@ -1369,6 +1369,8 @@
   "dmi_growshop_remove_equipment": "Remove",
   "@dmi_growshop_remove_equipment": { "description": "Removes the selected installed Growshop equipment from the grow room." },
   "dmi_growshop_equipment_removed": "Equipment removed from the grow tent.",
-  "@dmi_growshop_equipment_removed": { "description": "Confirmation shown after installed equipment was removed." }
+  "@dmi_growshop_equipment_removed": { "description": "Confirmation shown after installed equipment was removed." },
+  "grow_inspector_open": "Inspect 3D plant",
+  "@grow_inspector_open": { "description": "Button in the grow room that opens the 3D plant inspector." }
 
 }
