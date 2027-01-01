@@ -9,11 +9,11 @@
 - Nachweis: `python3 -m unittest discover -s tool/ci -p 'test_check_workflows.py' -v` grün; Scope-Job grün.
 - **DEV · Build Pipeline:** SUCCESS, Run `#676` / ID `53191345668` auf `b091e033aace5a5210f6cfb18db4db7c251334e3`; DEV-22-Code-SHA ist nachweislich Vorfahr dieses geprüften Commits.
 
-## `DEV-21` · `P2` · `BLOCKED` — Eingefrorenes v9-Save-Fixture und Migrationstest
+## `DEV-21` · `P2` · `READY_FOR_QM` — Eingefrorenes v9-Save-Fixture und Migrationstest
 - **Ziel-Dateien:** `test/fixtures/save/v9.json`, `test/core/state/save_migrator_v9_fixture_test.dart`
-- v9-Fixture und Regressionstest sind committed; der CI-Nachweis bleibt offen.
+- v9-Fixture und Regressionstest sind committed; der Migrationstest ist im vollständigen QA-Testjob erfolgreich enthalten.
 - **Code-SHA:** `ccc0899f1bea1e250b7213f9b1a883dc5c708dd3`.
-- **BLOCKED:** DEV · Build Pipeline #664 bricht vor dem Testschritt im globalen Analyzer an `unused_element`-Warnungen in `lib/ui/game/grow_room_screen.dart` ab; diese Datei liegt außerhalb der ENGINE-Zielpfade und wird nicht ohne eigenen Task verändert.
+- **DEV · Build Pipeline:** SUCCESS, Run `#676` / ID `53191345668` auf `b091e033aace5a5210f6cfb18db4db7c251334e3`; DEV-21-Code-SHA ist nachweislich Vorfahr dieses geprüften Commits.
 
 ## `DEV-05` · `P0` · `REVIEW` *(wartet auf Nutzer-Sichtprüfung am Android-Gerät)* — `flutter_scene`-Android-GPU-Abnahme
 - `EnableFlutterGPU=true`, `flutter_scene: 0.25.1`, `hero_cannabis_v1.glb`, `PlantVisualParams` und `Plant3DTentOverlay` sind grün in `52599987400` & `52851352989`. Kein weiterer Code-Task nötig; sichtbare 3D-Prüfung im APK läuft über `WORLD-20`.
