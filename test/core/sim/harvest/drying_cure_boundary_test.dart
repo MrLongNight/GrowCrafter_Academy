@@ -5,20 +5,22 @@ import 'package:growcrafter_academy/core/sim/harvest/drying_cure.dart';
 void main() {
   group('DryingBatch boundary regressions', () {
     for (final humidity in <double>[60, 75]) {
-      test('one 24-hour step matches 1,440 one-minute steps at ${humidity.toInt()}% RH', () {
+      test(
+        'one 24-hour step matches 1,440 one-minute steps at ${humidity.toInt()}% RH',
+        () {
         final initial = DryingBatch.start(
           wetWeightGrams: 200,
           initialQuality: 0.8,
         );
         final whole = initial.advance(
-          elapsed: const Duration(hours: 24),
+          elapsed: Duration(hours: 24),
           temperatureCelsius: 20,
           relativeHumidityPercent: humidity,
         );
         var chunked = initial;
         for (var minute = 0; minute < 1440; minute++) {
           chunked = chunked.advance(
-            elapsed: const Duration(minutes: 1),
+            elapsed: Duration(minutes: 1),
             temperatureCelsius: 20,
             relativeHumidityPercent: humidity,
           );
@@ -49,8 +51,10 @@ void main() {
         relativeHumidityPercent: 75,
       );
 
-      expect(oneSecondBelow.moldExposureSeconds,
-          harvestDryingMoldDelaySeconds - 1);
+      expect(
+        oneSecondBelow.moldExposureSeconds,
+        harvestDryingMoldDelaySeconds - 1,
+      );
       expect(oneSecondBelow.moldRisk, isFalse);
 
       final atThreshold = oneSecondBelow.advance(
@@ -59,7 +63,10 @@ void main() {
         relativeHumidityPercent: 75,
       );
 
-      expect(atThreshold.moldExposureSeconds, harvestDryingMoldDelaySeconds);
+      expect(
+        atThreshold.moldExposureSeconds,
+        harvestDryingMoldDelaySeconds,
+      );
       expect(atThreshold.moldRisk, isTrue);
     });
 
