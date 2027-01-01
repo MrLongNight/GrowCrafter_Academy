@@ -49,7 +49,7 @@
 - CLI `--profile modular|image3d` (Default `modular`): prüft Skin, `JOINTS_0`/`WEIGHTS_0`, max. 4 Bone-Einflüsse/Vertex, `DEF-*`-Bones, Clips `Idle_Loop`/`Walk_Loop` inkl. Unit-Tests.
 
 ## `WORLD-21` · `P1` · `IN_PROGRESS` — 360°-Pflanzen-Inspektor (Lupe) aus dem Growzelt erreichbar machen
-- **Code-SHA:** `5f3a06b1ff7517c155df00b721a7e13082ded026`
+- **Code-SHA:** `b7850eb6712ead24f54c77cea551f6d64881b253`
 - **Ziel-Dateien:** `lib/ui/game/grow_room_screen.dart`, `test/ui/game/grow_room_inspector_entry_test.dart` (neu; lesend `lib/game/plant_3d_inspector_modal.dart`)
 - Lupen-Button im offenen Growzelt / Pflanzen-Panel öffnet `showPlant3DInspectorModal`; Widget-Test prüft Öffnen & Schließen. `[ci:screenshots=s04_grow_room]`
 
