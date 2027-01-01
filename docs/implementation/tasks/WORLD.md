@@ -26,7 +26,7 @@
 - Nachweis: `flutter test test/ui/game/scene_inspector_drawer_test.dart test/game/scene_and_registry_test.dart`; Widget-Tests für Tap-Auswahl, Pinch, Buttons, Panel-Overflow und JSON-Rundlauf; APK-Job grün + manuelle Touch-Prüfung im Dev-APK (`[ci:android=02_s01_growshop,03_s02_seedshop]`).
 
 ## `WORLD-20` · `P0` · `IN_PROGRESS` — 3D-Pflanzen & 3D-Charakter im Dev-APK sichtbar machen
-- **Code-SHA:** `3ea474a652e1ee89024a2052dae740508cbb5edf`
+- **Code-SHA:** `3049dc608094cece1432c8b064094f17b74c4212`
 - **Ursache:** `Plant3DTentOverlay` und `FlutterSceneCharacterView` fangen jeden Fehler still ab und zeigen die 2D-Fallback-Ansicht. Im getesteten APK waren weder 3D-Pflanzen noch 3D-Charakter sichtbar.
 - **Ziel-Dateien:** `lib/game/plant_3d_tent_overlay.dart`, `lib/game/tent_interior_stage.dart`, `lib/game/character/flutter_scene_character_view.dart`, `lib/game/character/modular_3d_character_sprite.dart`, `lib/game/walker_character.dart`, `lib/ui/character/character_designer_screen.dart`, `test/game/plant_3d_tent_overlay_test.dart`, `test/game/character/flutter_scene_character_view_test.dart`
 - Fehlerursache auf Android ermitteln und beheben, sodass `SceneView` mit `tent-3d-plant-scene` (Pflanzen) und `c01-textured-3d-scene` (Charakter in Welt + Designer) tatsächlich rendert; Headless-Test-Fallback bleibt. Fallback-Ansicht mit eigenen Keys (`plant-3d-fallback`, `c01-textured-3d-fallback`) und nur im Dev-/Inspector-Modus sichtbarer Fehlerursache (`Key('plant-3d-fallback-reason')`, `Key('c01-3d-fallback-reason')`) ergänzen, damit ein Gerätetest die Ursache zeigt. Assets in `pubspec.yaml` bleiben eingebunden.
