@@ -67,6 +67,14 @@
 - **Ziel-Dateien:** `test/core/sim/diagnosis/diagnosis_priority_test.dart` (neu; lesend `lib/core/sim/diagnosis/diagnosis.dart`)
 - Prüft kombinierte Stresszustände (Hitze + Trockenheit + Nährstoffmangel) auf stabile, reproduzierbare Befundreihenfolge.
 
+## `DEV-30` · `P2` · `OPEN` — `CourseUnlockService` Mehrstufen- & Seminar-Tests
+- **Ziel-Dateien:** `test/core/courses/course_unlock_edge_cases_test.dart` (neu; lesend `lib/core/courses/course_unlock_service.dart`)
+- Prüft Vorbedingungen über mehrere Stufen, parallele Freischaltpfade und Ablehnung bei nicht bestandener Prüfung.
+
+## `GAME-17` · `P2` · `OPEN` — `SeedGermination` Grenztemperatur- & Fehlerfall-Tests
+- **Ziel-Dateien:** `test/core/sim/genetics/seed_germination_edge_cases_test.dart` (neu; lesend `lib/core/sim/genetics/strain_def.dart`)
+- Deterministische Keimtests für Extremtemperaturen, alte Samen/geringe Vitalität und Reproduzierbarkeit über Seed.
+
 ## `DEV-05` · `P0` · `REVIEW` — `flutter_scene`-Android-GPU-Abnahme
 - Wartet auf Nutzer-Sichtprüfung am Android-Gerät; `EnableFlutterGPU=true`, `flutter_scene: 0.25.1` und `hero_cannabis_v1.glb` sind grün. Sichtbare 3D-Prüfung im APK läuft über `WORLD-20`.
 

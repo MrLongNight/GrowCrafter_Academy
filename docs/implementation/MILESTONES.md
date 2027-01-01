@@ -19,11 +19,11 @@ Verbindliche, visuell überprüfbare Meilensteine. Jeder Meilenstein gilt erst a
 - **Pflicht-Gate:** Screenshot-Nachweis City-Map + betroffene Szenen + grüne Dev-APK.
 
 ## `M3` — 3D-Charakter-Pipeline (`P1 · OPEN`)
-- **Ziel:** Saubere, EU-lizenzsichere 3D-Charaktere mit gutem Gesicht und funktionierenden Animationen im Spiel.
-- **Umfang:** `CHAR-15F` (Frontalprojektion Gesicht), `CHAR-15I` (weitere Charaktere aus Kaggle-Pipeline), Kleiderschrank/Animationen ohne Platzhalter.
+- **Ziel:** Saubere, EU-lizenzsichere 3D-Charaktere mit gutem Gesicht und funktionierenden Animationen im Spiel (`C1–C4`, [`3D_MODELS_MASTER_PLAN.md`](../architecture/3D_MODELS_MASTER_PLAN.md)).
+- **Umfang:** `C1` Face Quality Gate (`CHAR-15F` → `CHAR-15D`), `C2` Multi-GLB-Runtime & NPC-LOD (`CHAR-23`, `CHAR-24`, `CHAR-16`, max. 3 Figuren/Szene), `C3` Batch-Produktion (`CHAR-15I`, `CHAR-15H`, `CHAR-25`, `CHAR-26`), `C4` Blendshapes & EU-Lizenzhygiene (`CHAR-15G`, `CHAR-27`, `CHAR-11`).
 - **Pflicht-Gate:** 360°-Vergleichsbild + In-App-Screenshot + Nutzer-JA.
 
-## `M4` — Voller First-Grow-Loop, Kurse & Audio-Abnahme (`P2 · OPEN`)
-- **Ziel:** Komplett spielbarer MVP-Loop von Growshop → Seedshop → Zelt → Pflege → Ernte → Entsorgung inkl. Kurse & Audio.
-- **Umfang:** `CONTENT` Kurseinheiten (`T1/T8/T9`), `AUDIO-05B` Hörfreigabe & Integration, E2E-Smoke-Test.
-- **Pflicht-Gate:** Grüne E2E-CI + Audio-Hörfreigabe + finale APK-Abnahme.
+## `M4` — Voller First-Grow-Loop, 3D-Pflanzen, Kurse & Audio-Abnahme (`P2 · OPEN`)
+- **Ziel:** Komplett spielbarer MVP-Loop von Growshop → Seedshop → Zelt → Pflege → Ernte → Entsorgung inkl. 3D-Pflanzen (`P1–P4`), Kurse & Audio.
+- **Umfang:** `P1–P4` 3D-Pflanzen (`DEV-05`, `PLANT-01..05`, `WORLD-06B` gemäß [`3D_MODELS_MASTER_PLAN.md`](../architecture/3D_MODELS_MASTER_PLAN.md)), `CONTENT` Kurseinheiten (`T1/T8/T9`), `AUDIO-05B` Hörfreigabe & Integration, E2E-Smoke-Test.
+- **Pflicht-Gate:** Grüne E2E-CI + Audio-Hörfreigabe + CC0-/Lizenz-Nachweis + finale APK-Abnahme.

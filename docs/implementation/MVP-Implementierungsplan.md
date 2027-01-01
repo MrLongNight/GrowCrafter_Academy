@@ -24,16 +24,13 @@
 | **Stufe 4** | QA, Bundle-Budget, Compliance, Release-Signing | `DEV-18/19/20/21/22`, `GAME-13` (`OPEN`), `DEV-09` (`BLOCKED`) | `GAME-08`, `DEV-12` (`READY_FOR_QM`), `DEV-15/16/17` (`READY_FOR_QM`) |
 | **Stufe 5** | Closed Test, Play Store 1.0 & Ausbau | `WORLD-06B` (`BLOCKED`), `CHAR-11` (`BLOCKED`), `T2–T7`, Klone nach Legal-Review (`D-065`) | — |
 
-## Aktueller Ist-Stand (01.01.2027)
-- **Pipeline & APK:** `DEV · Build Pipeline` #676 (`53191345668`) auf `b091e03` ist **100 % grün inkl. E2E & `Schicht 3 · Build Android APK`** (`Latest DEV APK (b091e03)`, 01.01.2027 20:06 UTC). `WORLD-18` (S03→S04, Grow-Tagebuch weg), `DEV-18`, `DEV-19`, `DEV-21` und `DEV-22` sind abgeschlossen.
-- **Offene APK-Restpunkte (`WORLD`):** `WORLD-19` (`REWORK`, `SceneLayoutConfig.toJson()` Rundlauf + kompaktes 2-Spalten-Kopfmenü) und `WORLD-20` (`REWORK`, `kSceneInspectorAvailable`-Diagnose + 3D-Charakter in `S04` + Demo-3D-Pflanze).
-- **Arbeitsvorrat (`D-079`):** Aktiv in den 3 Lanes = **`6/6/6 OPEN`** (18 kollisionsfreie Welle-1-Tasks). Strategische Reserve in [`BACKLOG.md`](BACKLOG.md) = **42 Tasks** (`ENGINE`: 12 · `WORLD`: 12 · `CONTENT`: 18).
-- **Workflow (`D-079`):** Antigravity (Google AI Pro) nur noch on-demand (`/gca`, `/gca plan`); Freebuff Chat 1 (Ops Manager: QM + Häppchen-Release aus `BACKLOG.md`); Freebuff Chat 2 (CI-Fixer: 10-Min.-Loop mit `tool/ci/ci_status.py --idle-stop 40`); `CI-QA.md` archiviert.
+## Aktueller Ist-Stand (01.01.2027 · `D-080`)
+- **Pipeline & Workstock:** `DEV · Build Pipeline` (`#53212684705 @ 4fb13e8`) grün; Lanes per `/gca fill` auf **`6/6/6 OPEN`** (18 aktive Tasks) aufgefüllt.
+- **3D-Masterplan:** [`3D_MODELS_MASTER_PLAN.md`](../architecture/3D_MODELS_MASTER_PLAN.md) bündelt `C1–C4` (Charaktere & NPCs) und `P1–P4` (3D-Pflanzen) inkl. 10 neuen Reserve-Tasks (`CHAR-23..27`, `PLANT-01..05`) in [`BACKLOG.md`](BACKLOG.md).
+- **Workflow (`D-080`):** Antigravity (Google AI Pro) nur noch on-demand (`/gca`, `/gca plan`, `/gca fill`); Freebuff Chat 1 (`/skill:ops-manager`, QM + Häppchen-Release aus `BACKLOG.md`); Freebuff Chat 2 (`/skill:ci-fix`, Heartbeat via `tool/ci/ci_wait.py`). `CI-QA.md` bleibt archiviert.
 
-## Nächste Entwicklungsschritte (31.12.2026)
-1. **APK-P0 zuerst:** `WORLD-04` (`REWORK`), `WORLD-18`, `WORLD-19`, `WORLD-20` mit lokaler Flutter-Prüfung (Freebuff) umsetzen, direkt auf `main` committen und einen echten APK-Lauf inkl. `[ci:android=05_s04_grow_room]` auslösen. Erst danach Nutzer-Sichtprüfung.
-2. **Pipeline manuell steuern:** Bei roter CI `/gca_pipeline` im Freebuff-Chat `QM · CI-Fix` einmal starten (oder über Antigravity anfordern); keine zusätzlichen Lane-Chats. `QM · CI-Fix` schließt `READY_FOR_QM` und setzt `REWORK`; Refill auf ≥ 6 `OPEN` schlägt der Planungs-Chat vor; den 10-Minuten-Takt (Lane-Läufe, QM, CI-Fix, einmalige Aufgabe erneut auf 10 Minuten stellen) fährt Freebuff `QM · CI-Fix`, `/gca_manager` meldet bei Antigravity nur stündlich den Status.
-3. **ENGINE:** `GAME-03B` abschließen; danach `DEV-19` (l10n-Check), `DEV-18` (QA-Pfade/Guards), `DEV-22` (PyYAML-Pin), `GAME-13`, `DEV-20`, `DEV-21`.
-4. **CONTENT:** `CONTENT-26`–`31` (`T1_E04`–`E06`, `T8_E04`, `T9_E04/E05`) als `needsReview` anlegen; danach EN-Spiegel und 20-Fragen-Pools laut `CONTENT_MATRIX.md`.
-5. **WORLD/Charakter:** `CHAR-15F/G/H/16` und `CHAR-15I` abschließen; `CHAR-15D`/`CHAR-15E` erst nach Nutzer-`JA`.
-6. **Wartet auf Nutzer:** `DEV-05` (GPU-Sichtprüfung), `DEV-09` (Keystore), `CHAR-15D/E` (Gesichts-/Rig-Freigabe), `CHAR-15J` (Guthaben), `AUDIO-05B` (Hörfreigabe), `WORLD-06B` (Shader-Toolchain), `CHAR-11` (Löschfreigabe).
+## Nächste Entwicklungsschritte (01.01.2027)
+1. **3D-Qualität (`M3`/`M4`):** `C1` Face Quality Gate (`CHAR-15F` → `CHAR-15D`), `C2` Multi-GLB-Runtime (`CHAR-23`, `CHAR-24`) und `P1` Android-GPU-Abnahme (`DEV-05`, `PLANT-01`) priorisieren.
+2. **Pipeline:** `/skill:ops-manager` schließt `READY_FOR_QM`, setzt `REWORK` und hält `OPEN ≥ 6` per Häppchen-Release aus [`BACKLOG.md`](BACKLOG.md).
+3. **CONTENT:** Pools `CONTENT-40..45` (`T8_E03/E04`, `T9_E01..E04`) als `needsReview` erstellen.
+4. **Wartet auf Nutzer:** `DEV-05` (GPU-Sichtprüfung), `DEV-09` (Keystore), `CHAR-15D/E` (Gesichts-/Rig-Freigabe), `CHAR-15J` (Guthaben), `AUDIO-05B` (Hörfreigabe), `WORLD-06B` (Shader-Toolchain), `CHAR-11` (Löschfreigabe).

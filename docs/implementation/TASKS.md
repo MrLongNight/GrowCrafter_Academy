@@ -18,4 +18,5 @@
 
 ## Ergänzung D-080 (2027-01-01)
 - **Meilensteine (`M1–M4`):** [`docs/implementation/MILESTONES.md`](MILESTONES.md)
+- **3D-Masterplan (`C1–C4`, `P1–P4`):** [`docs/architecture/3D_MODELS_MASTER_PLAN.md`](../architecture/3D_MODELS_MASTER_PLAN.md)
 - **Freebuff Skills:** [`.agents/skills/ops-manager/SKILL.md`](../../.agents/skills/ops-manager/SKILL.md) (`/skill:ops-manager`), [`.agents/skills/ci-fix/SKILL.md`](../../.agents/skills/ci-fix/SKILL.md) (`/skill:ci-fix`), Heartbeat: `tool/ci/ci_wait.py`.

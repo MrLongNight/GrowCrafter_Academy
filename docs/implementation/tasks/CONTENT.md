@@ -8,6 +8,26 @@
 - **Ziel-Dateien:** `docs/content_review/pools/t8/T8_E03_pool.json` (neu; Basis: `docs/content_review/t8/T8_E03.md`)
 - 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
 
+## `CONTENT-41` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T8_E04`
+- **Ziel-Dateien:** `docs/content_review/pools/t8/T8_E04_pool.json` (neu; Basis: `docs/content_review/t8/T8_E04.md`)
+- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
+
+## `CONTENT-42` · `P0` · `OPEN` — 20-Fragen-Unit-Pool `T9_E01`
+- **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E01_pool.json` (neu; Basis: `docs/content_review/t9/T9_E01.md`)
+- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
+
+## `CONTENT-43` · `P0` · `OPEN` — 20-Fragen-Unit-Pool `T9_E02`
+- **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E02_pool.json` (neu; Basis: `docs/content_review/t9/T9_E02.md`)
+- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
+
+## `CONTENT-44` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T9_E03`
+- **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E03_pool.json` (neu; Basis: `docs/content_review/t9/T9_E03.md`)
+- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
+
+## `CONTENT-45` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T9_E04`
+- **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E04_pool.json` (neu; Basis: `docs/content_review/t9/T9_E04.md`)
+- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
+
 ## `AUDIO-05B` · `P1` · `BLOCKED` — Freigegebene OGG-Cues anbinden
 - Wartet auf Nutzer-Hörfreigabe der OGG-Cues. Danach über `OggAudioService`, `audio_manifest.json`, `AudioCueDispatcher` und `AudioCueManifestBridge` einbinden.
 

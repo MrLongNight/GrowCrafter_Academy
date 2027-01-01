@@ -6,14 +6,6 @@
 
 ## Reserve `ENGINE`
 
-## `DEV-30` · `P2` · `OPEN` — `CourseUnlockService` Mehrstufen- & Seminar-Tests
-- **Ziel-Dateien:** `test/core/courses/course_unlock_edge_cases_test.dart` (neu; lesend `lib/core/courses/course_unlock_service.dart`)
-- Prüft Vorbedingungen über mehrere Stufen, parallele Freischaltpfade und Ablehnung bei nicht bestandener Prüfung.
-
-## `GAME-17` · `P2` · `OPEN` — `SeedGermination` Grenztemperatur- & Fehlerfall-Tests
-- **Ziel-Dateien:** `test/core/sim/genetics/seed_germination_edge_cases_test.dart` (neu; lesend `lib/core/sim/genetics/strain_def.dart`)
-- Deterministische Keimtests für Extremtemperaturen, alte Samen/geringe Vitalität und Reproduzierbarkeit über Seed.
-
 ## `GAME-18` · `P2` · `OPEN` — `GrowshopService` & `SeedshopService` Atomaritäts-Tests
 - **Ziel-Dateien:** `test/core/economy/shop_atomicity_edge_cases_test.dart` (neu; lesend `lib/core/economy/growshop_service.dart`, `lib/core/economy/seedshop_service.dart`)
 - Prüft, dass fehlende Coins, gesperrte Kategorie oder volles 3-Topf-Limit keinen Teilzustand verändern.
@@ -95,6 +87,46 @@
 - Prüft exakte Ertragsberechnung und automatische Überschuss-Markierung ab `> 50 g` Trockengewicht.
 
 ## Reserve `WORLD`
+
+## `CHAR-23` · `P0` · `OPEN` — Multi-GLB-Registry & `characterId`-Auflösung in `FlutterSceneCharacterView` (`C2`)
+- **Ziel-Dateien:** `lib/game/character/flutter_scene_character_view.dart`, `lib/game/character/glb_character_model.dart`, `test/game/character/multi_glb_registry_test.dart` (neu)
+- Lädt Charaktere/NPCs generisch per `characterId` aus einem Manifest statt hardcoded `c01_trellis2_v1.glb`, ohne Platzhalter-Flash.
+
+## `CHAR-24` · `P0` · `OPEN` — NPC-LOD-Manager & Frame-Cache (`max. 3` gleichzeitige 3D-Figuren/Szene) (`C2`)
+- **Ziel-Dateien:** `lib/game/character/npc_lod_manager.dart` (neu), `test/game/character/npc_lod_manager_test.dart` (neu)
+- Begrenzt aktive 3D-Figuren pro Szene auf max. `3`, recycelt geladene Modelle sauber und hält Textur-/RAM-Verbrauch stabil.
+
+## `PLANT-01` · `P0` · `OPEN` — Demo- & Diagnose-Sichtprüfung `hero_cannabis_v1.glb` im echten Android-APK (`P1`)
+- **Ziel-Dateien:** `test/game/plant_3d_tent_overlay_visibility_test.dart` (neu; lesend `lib/game/plant_3d_tent_overlay.dart`, `lib/game/tent_interior_stage.dart`)
+- Verifiziert `demoPlantPreview: true` bei `0/3` Pflanzen sowie echte Render-Pfade für `[ci:android=05_s04_grow_room]`.
+
+## `CHAR-25` · `P1` · `OPEN` — Welle-1-NPC-Batch (`c02` S01, `c06` S02, `c03` S08) (`C3`)
+- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `game_assets/runtime/characters/manifest.json` (neu/erweitert)
+- Startet nach erfolgreichem `CHAR-15I`-Testrun die Batch-Konvertierung für `c02_handwerker_flanell`, `c06_frau_weste_gartenschere` und `c03_mann_beanie_jeansjacke` (`14–16k` Tris).
+
+## `CHAR-26` · `P1` · `OPEN` — Welle-2-Avatare & Stadt-NPCs (`c04`, `c05`, `c08`, `c09`, `c11`–`c16`; ohne `c10` Katze) (`C3`)
+- **Ziel-Dateien:** `docs/implementation/char/CHAR-wave2-batch.md` (neu), `game_assets/runtime/characters/manifest.json`
+- Batch-Verarbeitung der restlichen A-Pose-Quellen inkl. Polygon-/Lizenzreport. `c10_katze_orange` bleibt strikt ausgeschlossen vom 22-Bone-Humanoid-Rig.
+
+## `PLANT-02` · `P1` · `OPEN` — 2D-Topf-Anker & Boden-Einbettung für 3 Töpfe im Growzelt (`P3`)
+- **Ziel-Dateien:** `lib/game/plant_3d_tent_overlay.dart`, `test/game/plant_pot_anchor_test.dart` (neu)
+- Verankert alle 3 Pflanzen-Slots exakt auf den 2D-Töpfen ohne Schweben oder Clipping auf `16:9`-Viewports.
+
+## `PLANT-03` · `P1` · `OPEN` — Stecklings- & Sorten-Morphologie (`Auto` vs. `Photo`, Morph-Targets) (`P3`)
+- **Ziel-Dateien:** `lib/game/plant_3d_tent_overlay.dart`, `test/game/plant_morphology_mapping_test.dart` (neu)
+- Mappt Wachstumsstadien, `droop`, `taco_curl` und `bud_swell` deterministisch auf `hero_cannabis_v1.glb`-Morph-Targets und Clips.
+
+## `PLANT-04` · `P1` · `OPEN` — 360°-Diagnose-Ansicht & Trichom-Erntecheck im offenen Zelt (`P4`)
+- **Ziel-Dateien:** `lib/game/tent_interior_stage.dart`, `test/game/plant_trichome_inspection_test.dart` (neu)
+- Ermöglicht Lupen-/360°-Fokus auf die 3D-Pflanze inkl. klarem Reife-Hinweis vor der Ernte.
+
+## `PLANT-05` · `P1` · `OPEN` — Lizenz-Abschluss `game_assets/runtime/plants/LICENSE.txt` (CC0-Prüfung/Ersatz) (`P4`)
+- **Ziel-Dateien:** `game_assets/runtime/plants/LICENSE.txt`, `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md`
+- Prüft die Lizenz von `sativa_plant_mods.blend` für den Play-Store-Release und dokumentiert CC0-Nachweis bzw. Ersatzbedarf.
+
+## `CHAR-27` · `P2` · `OPEN` — Gesichts-Blendshapes & Mimik-Trigger für Dialoge (`C4`)
+- **Ziel-Dateien:** `lib/game/character/character_expression_controller.dart` (neu), `test/game/character/character_expression_test.dart` (neu)
+- Bindet einfache Expressions (`neutral`, `happy`, `thinking`, `warning`) für Shop- & Mentor-Dialoge an das Rig an.
 
 ## `WORLD-25` · `P1` · `OPEN` — `DisposalScreen` Legal-Flow & Abbruch-Tests
 - **Ziel-Dateien:** `test/ui/game/disposal_flow_test.dart` (neu; lesend `lib/ui/game/disposal_screen.dart`)
@@ -185,26 +217,6 @@
 - Formatiert Multi-Charakter-Pipeline-Läufe als kompakte Markdown-Tabelle inkl. Unit-Tests (ohne GPU).
 
 ## Reserve `CONTENT`
-
-## `CONTENT-41` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T8_E04`
-- **Ziel-Dateien:** `docs/content_review/pools/t8/T8_E04_pool.json` (neu; Basis: `docs/content_review/t8/T8_E04.md`)
-- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
-
-## `CONTENT-42` · `P0` · `OPEN` — 20-Fragen-Unit-Pool `T9_E01`
-- **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E01_pool.json` (neu; Basis: `docs/content_review/t9/T9_E01.md`)
-- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
-
-## `CONTENT-43` · `P0` · `OPEN` — 20-Fragen-Unit-Pool `T9_E02`
-- **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E02_pool.json` (neu; Basis: `docs/content_review/t9/T9_E02.md`)
-- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
-
-## `CONTENT-44` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T9_E03`
-- **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E03_pool.json` (neu; Basis: `docs/content_review/t9/T9_E03.md`)
-- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
-
-## `CONTENT-45` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T9_E04`
-- **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E04_pool.json` (neu; Basis: `docs/content_review/t9/T9_E04.md`)
-- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
 
 ## `CONTENT-46` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T9_E05`
 - **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E05_pool.json` (neu; Basis: `docs/content_review/t9/T9_E05.md`)
