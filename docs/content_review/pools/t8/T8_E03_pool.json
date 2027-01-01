@@ -1,0 +1,445 @@
+{
+  "id": "T8_E03_pool",
+  "questions": [
+    {
+      "id": "t8_e03_q01",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "core-triggers",
+      "text": "Wodurch wird die Blütenbildung klassischer photoperiodischer Kurztagpflanzen im Dossier eingeordnet?",
+      "answers": [
+        "Durch eine ausreichend lange, ununterbrochene Dunkelphase.",
+        "Ausschließlich durch das chronologische Alter.",
+        "Durch die Farbe der Blätter.",
+        "Durch eine beliebige Temperaturänderung."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt die photoperiodische Blühreaktion als abhängig vom Licht-Dunkel-Signal und insbesondere von einer kontinuierlichen Nacht.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q02",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "core-triggers",
+      "text": "Was kennzeichnet tagneutrale beziehungsweise Autoflowering-Linien im Grundmodell?",
+      "answers": [
+        "Sie benötigen zwingend eine bestimmte kurze Tageslänge.",
+        "Der Blühbeginn ist stärker an die Entwicklung beziehungsweise das physiologische Alter gekoppelt.",
+        "Sie blühen unmittelbar nach der Aussaat.",
+        "Sie besitzen keine genetische Variation."
+      ],
+      "correctIndex": 1,
+      "explanation": "Laut Dossier ist der Blühbeginn tagneutraler Linien im Grundmodell altersabhängig und nicht an eine bestimmte Tageslänge gebunden.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q03",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "core-triggers",
+      "text": "Welche Aussage zur kritischen Tageslänge ist mit dem Dossier vereinbar?",
+      "answers": [
+        "Für alle Genotypen gilt exakt derselbe universelle Grenzwert.",
+        "Sie bezeichnet ausschließlich die Temperatur während der Nacht.",
+        "Das Dossier nennt einen Schwellenbereich, aber keinen universellen Grenzwert für alle Genotypen.",
+        "Sie ist für photoperiodische Reaktionen bedeutungslos."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier betont ausdrücklich, dass kein universeller kritischer Tageslängenwert für sämtliche Genotypen angegeben werden kann.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q04",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "core-triggers",
+      "text": "Warum ist die Kontinuität der Dunkelphase für photoperiodische Kurztagpflanzen relevant?",
+      "answers": [
+        "Weil eine Lichtunterbrechung das Signal einer langen Nacht beeinflussen kann.",
+        "Weil jede Lichtunterbrechung automatisch Tagneutralität erzeugt.",
+        "Weil die aufsummierten Lichtstunden immer allein entscheidend sind.",
+        "Weil Dunkelphasen keine physiologische Bedeutung haben."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die im Dossier zusammengefasste Literatur zur Nachtunterbrechung zeigt, dass Licht während der Nacht das photoperiodische Signal beeinflussen kann.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q05",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "core-triggers",
+      "text": "Welche Einordnung des im Dossier genannten 18/6-Zyklus ist korrekt?",
+      "answers": [
+        "Ein universelles Gesetz für jede Genetik.",
+        "Ein verbreiteter Indoor-Referenzzyklus für die vegetative Phase, nicht die Definition aller Entwicklungsverläufe.",
+        "Der genetische Auslöser von Autoflower1.",
+        "Ein Beleg für identische Entwicklungszeiten aller Kultivare."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier bezeichnet 18/6 als verbreiteten Referenzzyklus für die vegetative Phase und nicht als universelle biologische Regel.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q06",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "core-triggers",
+      "text": "Wie wird der im Dossier genannte 12/12-Zyklus eingeordnet?",
+      "answers": [
+        "Als typischer photoperiodischer Blühreiz im beschriebenen Grundmodell.",
+        "Als zwingender Zyklus für tagneutrale Linien.",
+        "Als Nachweis einer bestimmten Ertragsmenge.",
+        "Als genetische Definition von Autoflower1."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt 12/12 als typischen Blühreiz für klassische photoperiodische Kurztagpflanzen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q07",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "genetics",
+      "text": "Wie ordnet das Dossier Autoflower1 ein?",
+      "answers": [
+        "Als Umweltfaktor ohne genetischen Bezug.",
+        "Als rezessiven Gen-Locus mit wesentlichem Beitrag zur Tageslängen-Unabhängigkeit.",
+        "Als universellen Ertragsmarker.",
+        "Als Bezeichnung für eine bestimmte Dunkelphase."
+      ],
+      "correctIndex": 1,
+      "explanation": "Toth et al. (2022) werden im Dossier für die Kartierung von Autoflower1 und dessen Einfluss auf die Tagneutralität angeführt.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q08",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "genetics",
+      "text": "Welche Aussage zur Vererbung der Tagneutralität wird im Dossier für das vereinfachte Modell genannt?",
+      "answers": [
+        "Eine entsprechende Erbanlage von beiden Elternteilen ist erforderlich.",
+        "Ein Elternteil genügt immer unabhängig vom Genotyp.",
+        "Das Merkmal ist ausschließlich umweltbedingt.",
+        "Es gibt laut Dossier keine genetische Komponente."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt Autoflower1 als rezessiv; im vereinfachten Modell ist die entsprechende Erbanlage von beiden Elternteilen erforderlich.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q09",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "genetics",
+      "text": "Welche zusätzliche Einordnung zu Blühzeit-Loci nennt die Vertiefung?",
+      "answers": [
+        "Autoflower1 erklärt nachweislich sämtliche Blühreaktionen allein.",
+        "Toth et al. kartierten Autoflower1 und Early1; weitere Loci dürfen nicht zu einer monogenen Gesamterklärung verkürzt werden.",
+        "Blühzeit-Loci haben keinen genetischen Bezug.",
+        "Early1 bezeichnet die Dunkelphase."
+      ],
+      "correctIndex": 1,
+      "explanation": "Die Vertiefung nennt die Kartierung von Autoflower1 und Early1 und warnt vor einer monogenen Gesamterklärung der Blühentwicklung.",
+      "difficulty": "hard",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q10",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "development",
+      "text": "Wie beschreibt das Dossier die vegetative Phase photoperiodischer Linien im vereinfachten Vergleich?",
+      "answers": [
+        "Sie ist grundsätzlich zeitlich verlängerbar und kann als Puffer modelliert werden.",
+        "Sie endet bei allen Genotypen am selben festen Tag.",
+        "Sie wird ausschließlich durch das Topfalter bestimmt.",
+        "Sie ist grundsätzlich kürzer als jede Jugendphase tagneutraler Linien."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt die vegetative Phase photoperiodischer Linien als grundsätzlich verlängerbar.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q11",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "development",
+      "text": "Welche Einschränkung hebt das Dossier für tagneutrale Linien hervor?",
+      "answers": [
+        "Ihre Jugendphase ist unbegrenzt verlängerbar.",
+        "Die Jugendphase ist begrenzt; frühe Belastungen können die spätere Entwicklung beeinflussen.",
+        "Frühe Belastungen haben grundsätzlich keine Bedeutung.",
+        "Der Blühbeginn hängt zwingend von einem Wechsel auf Kurztag ab."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier stellt die begrenzte Jugendphase tagneutraler Linien der flexibler verlängerbaren vegetativen Phase photoperiodischer Linien gegenüber.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q12",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "development",
+      "text": "Wie ist die im Dossier genannte Zeitspanne von etwa drei bis vier Wochen nach Keimung zu verstehen?",
+      "answers": [
+        "Als garantierte Frist für jedes Individuum.",
+        "Als Orientierungswert aus dem beschriebenen Grundmodell, nicht als feste Frist für jeden Genotyp.",
+        "Als gesetzlich festgelegte Entwicklungsdauer.",
+        "Als Zeitraum, der für photoperiodische und tagneutrale Linien identisch gilt."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier kennzeichnet diese Zeitspanne ausdrücklich als Orientierungswert und nicht als universelle Frist.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q13",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "research-context",
+      "text": "Welche Aussage fasst den Feldversuch von Coolong, Cassity-Duffey und Joy (2023) angemessen zusammen?",
+      "answers": [
+        "Die Ergebnisse gelten unverändert für alle Genotypen und Regionen.",
+        "Die untersuchten photoperiodischen Kultivare erzielten im Mittel höhere Blütenerträge, während tagneutrale Vergleichslinien früher erntereif wurden.",
+        "Tagneutrale Linien waren in jedem Versuch ertragreicher.",
+        "Die Studie belegt, dass Umweltbedingungen keinen Einfluss haben."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier berichtet diese mittleren Ergebnisse für die untersuchten Kultivare und Versuchsjahre und betont ihre Kontextgebundenheit.",
+      "difficulty": "hard",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q14",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "research-context",
+      "text": "Warum darf der Ertragsvergleich aus Coolong et al. (2023) nicht als allgemeine Rangliste aller Genetiken gelesen werden?",
+      "answers": [
+        "Weil die Ergebnisse von Kultivaren, Versuchsaufbau und Umweltbedingungen abhingen.",
+        "Weil die Studie keine Pflanzen untersuchte.",
+        "Weil Ertrag grundsätzlich nicht messbar ist.",
+        "Weil alle Genotypen identische Eigenschaften besitzen."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier weist darauf hin, dass die Ergebnisse nicht ohne Weiteres auf andere Regionen, Systeme oder sämtliche Genotypen übertragbar sind.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q15",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "research-context",
+      "text": "Welche Rolle spielt Potter (2014) im Quellenapparat des Dossiers?",
+      "answers": [
+        "Genetische Kartierung von Autoflower1 und Early1.",
+        "Gartenbaulicher Überblick zur photoperiodischen Einordnung und zu Lichtzyklen.",
+        "Feldvergleich der Erntezeit in Georgia.",
+        "Untersuchung ausschließlich molekularer Marker."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier führt Potter (2014) als Überblicksquelle für die photoperiodische Einordnung und die genannten Lichtzyklen an.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q16",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "research-context",
+      "text": "Welche Aussage wird durch Whipker, Cockson und Smith (2020) im Dossier gestützt?",
+      "answers": [
+        "Nachtunterbrechungslicht kann den vegetativen Zustand photoperiodischer Pflanzen beeinflussen.",
+        "Alle Pflanzen reagieren unabhängig von ihrer Genetik identisch auf Licht.",
+        "Die Studie beweist einen universellen kritischen Tageslängenwert.",
+        "Die Studie kartiert den Autoflower1-Locus."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Arbeit wird als Beleg dafür angeführt, dass Nachtunterbrechungsbeleuchtung für die photoperiodische Reaktion relevant sein kann.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q17",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "simulation",
+      "text": "Wie sollte das vereinfachte photoperiodische Modell im Spiel beschrieben werden?",
+      "answers": [
+        "Der Übergang zur Blüte wird durch ein geeignetes Licht-Dunkel-Signal beeinflusst.",
+        "Der Übergang erfolgt ausschließlich nach einem festen Alter.",
+        "Die Genetik bestimmt eine garantierte Ertragsmenge.",
+        "Die Dunkelphase wird im Modell vollständig ignoriert."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier empfiehlt ein photoperiodisches Modell, in dem das Langtag-/Kurztag-Signal den Übergang beeinflusst.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q18",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "simulation",
+      "text": "Wie sollte das tagneutrale Modell im Spiel den Blühbeginn abbilden?",
+      "answers": [
+        "Als zwingende Folge eines Wechsels auf 12/12.",
+        "Als altersabhängigen Entwicklungszustand, nicht als Reaktion auf einen bestimmten Tageslängenwechsel.",
+        "Als zufälliges Ereignis ohne Bezug zur Entwicklung.",
+        "Als identischen Zeitplan für jeden Genotyp."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier beschreibt tagneutrale Linien im vereinfachten Spielmodell als altersabhängig blühend.",
+      "difficulty": "easy",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q19",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "simulation",
+      "text": "Welche Modellgrenze gilt für die Darstellung eines Störlicht-Ereignisses?",
+      "answers": [
+        "Es macht jede photoperiodische Pflanze automatisch tagneutral.",
+        "Es kann als Risikofaktor für das photoperiodische Dunkelphasensignal dargestellt werden, bildet aber nicht alle Reaktionen ab.",
+        "Es beweist einen bestimmten Ertrag.",
+        "Es ist für die Nachtphase grundsätzlich irrelevant."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier empfiehlt, Störlicht als Risikofaktor zu modellieren und die Vereinfachung ausdrücklich kenntlich zu machen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t8_e03_q20",
+      "partId": "t8_e03_photoperiodic_day_neutral_genetics",
+      "sectionRef": "error-avoidance",
+      "text": "Welche Schlussfolgerung soll das Lernmaterial ausdrücklich vermeiden?",
+      "answers": [
+        "Zeit- und Ertragswerte als kontextgebundene Studienergebnisse zu kennzeichnen.",
+        "Aus dem Etikett photoperiodisch oder tagneutral eine feste Ertragsprognose für jeden Genotyp abzuleiten.",
+        "Genotyp und Umwelt als Einflussgrößen zu nennen.",
+        "Die Grenzen vereinfachter Modelle zu erklären."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier warnt davor, aus dem Genetiketikett eine feste Ertragsprognose abzuleiten.",
+      "difficulty": "hard",
+      "sources": [
+        "https://doi.org/10.3389/fpls.2022.991680",
+        "https://doi.org/10.21273/HORTTECH05151-22",
+        "https://doi.org/10.1002/dta.1531",
+        "https://doi.org/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
