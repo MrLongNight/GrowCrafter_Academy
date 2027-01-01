@@ -37,10 +37,11 @@
 - Regressionstests für `DryingBatch.advance`: 24-h-Schritt ≙ 1.440 Minuten-Schritte bei 60 % und 75 % RH (`elapsedSeconds`, `effectiveSeconds`, `moldExposureSeconds`, `qualityFactor` mit Toleranz, `currentWeightGrams`); `moldRisk` ist einen Schritt unter `harvestDryingMoldDelaySeconds` falsch und bei Erreichen wahr; `advance` nach Abschluss ist idempotent.
 - Nachweis: `flutter test test/core/sim/harvest/drying_cure_boundary_test.dart`; Änderungen an `drying_cure.dart` nur bei echtem Fehlschlag.
 
-## `DEV-18` · `P1` · `OPEN` — QA-Workflow: fehlende Testpfade und Python-Guards ausführen
+## `DEV-18` · `P1` · `IN_PROGRESS` — QA-Workflow: fehlende Testpfade und Python-Guards ausführen
 - **Ziel-Dateien:** `.github/workflows/dev-quality-checks.yml`, `docs/architecture/DECISIONS.md`
 - QA-Job ergänzt `flutter test --concurrency=2 --reporter expanded test/tool/ test/widget_test.dart`, `python3 -m unittest discover -s tool/content -p 'test_*.py'`, `python3 -m unittest discover -s tool/audio -p 'test_*.py'`, `python3 tool/ci/check_store_compliance.py`, `python3 tool/ci/check_bundle_budget.py`.
 - Nächste freie Decision (`D-078`) dokumentiert: diese fünf Schritte sind blockierend; `check_arb_keys_in_code.py` und `check_workflows.py` folgen erst nach `DEV-19`/`DEV-22`. `permissions: contents: read` bleibt.
+- **Code-SHA:** `f8fdba6926513bb732934d22eccabfdcace24ffb`
 - Nachweis: QA-Job auf `main` grün und alle fünf Schritte ausgeführt.
 
 ## `DEV-19` · `P1` · `OPEN` — l10n-Referenz-Check erkennt `AppLocalizations`-Zugriffe
