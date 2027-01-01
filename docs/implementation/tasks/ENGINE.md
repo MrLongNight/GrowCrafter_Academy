@@ -25,6 +25,7 @@
 - Nachweis: `flutter test test/core/sim/balance/boost_neutrality_test.dart` grün.
 
 ## `DEV-25` · `P1` · `OPEN` — `GameEvent`-Vollständigkeits- & Lokalisierungstests
+- **Code-SHA:** `4ea2338359588b5c2b4b33958dd9232170d4f7de`
 - **Ziel-Dateien:** `test/core/events/game_event_exhaustiveness_test.dart` (neu; lesend `lib/core/events/game_event.dart`, `lib/ui/events/game_event_mapper.dart`)
 - Prüft, dass alle Event-Subtypen (inkl. `CourseCompleted`, `EquipmentPurchased`, `SeedPlanted`, `PlantCarePerformed`, `GrowModeUnlocked`, `SaveRecovered`) nicht-leere DE/EN-Texte liefern.
 - Nachweis: `flutter test test/core/events/game_event_exhaustiveness_test.dart` grün.
