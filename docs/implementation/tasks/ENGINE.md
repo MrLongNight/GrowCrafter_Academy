@@ -2,10 +2,6 @@
 
 > **Scope:** `.github/workflows/**`, `tool/ci/**`, `android/**`, `pubspec.yaml`, `lib/core/**`, `test/**` (ohne `test/game/**`, `test/ui/game/**`). **Regeln/Kurzprompt:** [`TASKS.md`](../TASKS.md). Ein Task/Lauf; `REWORK` > `IN_PROGRESS`-Check > höchster `OPEN` (P0→P2). `pre-commit.ci` ignorieren; maßgeblich ist nur `DEV · Build Pipeline`.
 
-## `GAME-03B` · `P0` · `READY_FOR_QM` — Guided First Grow Runtime-Verdrahtung
-- **Code-SHA:** `a9f815b2859fa070697f4a364e3e7616561329c1` · **CI:** SUCCESS #642 (`53046711986`)
-- `openGrowTent`-Ereignis ergänzt, `applyFirstGrowEvent` in `GameSession` angebunden; Session-Test prüft idempotente Schritte.
-
 ## `GAME-13` · `P1` · `IN_PROGRESS` — Trocknungs- und Curing-Grenzfälle absichern
 - **Code-SHA:** `c9e05f9b03254f4666df87e08aad8a58fceacd4a`
 - **Ziel-Datei (neu angelegt):** `test/core/sim/harvest/drying_cure_boundary_test.dart`
