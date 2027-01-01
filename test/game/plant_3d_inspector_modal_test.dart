@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/game/plant_3d_inspector_modal.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets('plant inspector exposes a headless-safe fallback and closes', (

@@ -60,10 +60,10 @@ void main() {
     await tester.tap(find.byKey(const Key('tent-zone-floorPots')));
     await tester.pumpAndSettle();
 
-    final openInspector = find.byKey(
-      const Key('grow-open-plant-3d-inspector'),
-    );
+    final openInspector = find.byKey(const Key('grow-open-plant-3d-inspector'));
     expect(openInspector, findsOneWidget);
+    await tester.ensureVisible(openInspector);
+    await tester.pumpAndSettle();
     await tester.tap(openInspector);
     await tester.pumpAndSettle();
 
