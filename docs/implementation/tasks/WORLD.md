@@ -19,7 +19,8 @@
 - Nachweis: `flutter test test/app/my_app_navigation_test.dart test/game/world_scene_stages_test.dart test/ui/game/city_map_screen_test.dart test/ui/game/real_scenes_hotspots_test.dart test/ui/shell/academy_shell_screen_test.dart`; `DEV · Build Pipeline` inkl. APK-Job und `[ci:android=04_s03_wohnzimmer,05_s04_grow_room]`.
 
 ## `WORLD-19` · `P0` · `IN_PROGRESS` — Szenen-Editor: Touch-Auswahl, Zwei-Finger-Skalierung & valides JSON
-- **Code-SHA:** `671344f4d2fa3aebdaa61bd74e5db9a5f94fd3c9`
+- **Code-SHA:** `5311840c5ed49d57b880158e89c7ae85dc933d55`
+- **Blocker (DEV #673):** projektweites `--fatal-infos`-Analyze und Merge-Konfliktmarker in `lib/ui/game/grow_room_screen.dart` außerhalb der WORLD-19-Zieldateien verhindern den vollständigen CI-/APK-Nachweis.
 - **Ziel-Dateien:** `lib/game/debug/scene_inspector_controller.dart`, `lib/game/scene_layout_config.dart`, `lib/game/growshop_scene_stage.dart`, `lib/game/seedshop_scene_stage.dart`, `lib/ui/game/scene_inspector_drawer.dart`, `test/ui/game/scene_inspector_drawer_test.dart`, `test/game/scene_and_registry_test.dart`
 - **Touch:** Im Editor-Modus (`inspector.isOpen`) liegen klickbare Slot-Overlays über der Szene; Tippen auf ein sichtbares Asset selektiert es (auch wenn es unter einer anderen Ebene liegt). Ausgewähltes Asset: Ein-Finger-Drag verschiebt, Zwei-Finger-Pinch skaliert grob (`scale` geklemmt auf `0.05..5.0`), Live-Anzeige aktualisiert sich.
 - **Bedienung:** Obere Auswahlmenüs (Zeit, Wetter, Seed, NPC, Variante/Animation) als kompakte, platzsparende Dropdown-/Chip-Leiste; Schaltflächen mindestens 44×44 logische Pixel. Große D-Pad- und Nudge-/Größen-Buttons: Position `X/Y` in 1-px- und 5-px-Schritten, Größe `−5 %`, `−1 %`, `+1 %`, `+5 %`. Anzeige deutlich: `X … px · Y … px · Größe … (Scale …)`. Panel bei 960×540 und 1000×450 ohne Overflow.
