@@ -4,7 +4,7 @@
 > **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`) — maßgeblich ist nur `DEV · Build Pipeline`.
 > **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
 
-- **BLOCKED-Hinweis:** `WORLD-06B` benötigt die fehlende `assets/shaders/plant_comic.fmat`-Datei und einen Shader-Validator/Build-Hook; `WORLD-17` beschreibt Hotspot-/Hitbox-/Walkline-Invarianten, die das aktuelle `SceneLayoutConfig`-Datenmodell nicht enthält (keine Hotspots, Hitboxes oder Boden-/Walkline-Grenzen; Slot-Koordinaten sind Pixelwerte statt normierter Werte).
+- **BLOCKED-Hinweis:** `WORLD-17` beschreibt Hotspot-/Hitbox-/Walkline-Invarianten, die das aktuelle `SceneLayoutConfig`-Datenmodell nicht enthält (keine Hotspots, Hitboxes oder Boden-/Walkline-Grenzen; Slot-Koordinaten sind Pixelwerte statt normierter Werte).
 
 ## `CHAR-15I` · `P0` · `IN_PROGRESS` — TRELLIS.2-Parameter optimieren & 2. Testlauf mit nächstem Charakterbild
 - **Ziel-Dateien:** `tools/character_factory/kaggle/trellis2_infer.py`
@@ -25,9 +25,10 @@
 - **Ziel-Dateien (neu anlegen):** `test/game/scene_layout_config_test.dart` (nur lesend: `lib/game/scene_layout_config.dart`)
 - Deterministische Unit-Tests für `SceneLayoutConfig`: normierte Koordinaten `[0, 1]`, positive Hitbox-Größen, keine doppelten Hotspot-IDs je Szene und gültige Boden-/Walkline-Grenzen.
 
-## `WORLD-06B` · `P2` · `BLOCKED` — Optionales Custom-`.fmat`-Shader-Upgrade für 3D-Pflanzen
+## `WORLD-06B` · `P2` · `IN_PROGRESS` — Optionales Custom-`.fmat`-Shader-Upgrade für 3D-Pflanzen
 - **Ziel-Dateien:** `assets/shaders/plant_comic.fmat`, `tool/assets/*shader*`
-- Optionales Upgrade auf `plant_comic.fmat` mit `plant_symptom_mask.webp` + Vertex-Color `Col` (Blattspitzen-Verbrennung, Mehltau-Rauschen, Herbst-Fade) und `.fsceneb`-Build-Hook.
+- Implementiert: `assets/shaders/plant_comic.fmat`, statischer Validator + Regressionstests unter `tool/assets/`, `hook/build.dart` mit `buildMaterials` und Registrierung von `flutter_scene_generated/`.
+- Code-SHA: `86eb03883d92ff6d0e087ca309c46f141a1c1709`; `DEV · Build Pipeline` #649 / Run-ID `53067621036` läuft. Erst nach terminalem Erfolg `READY_FOR_QM` setzen.
 
 ## `CHAR-15F` · `P0` · `OPEN` — GitHub-Blender-Action: Cleanup + Gesichts-Frontalprojektion (0 s GPU)
 - **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/cleanup_and_compare.py`
@@ -53,8 +54,6 @@
 ## `CHAR-11` · `P2` · `BLOCKED` — 2D-C01-Altlasten entfernen
 - Erst nach Referenzsuche + Nutzer-`JA`.
 
-## Laufprotokoll WORLD
+## Aktueller WORLD-Arbeitsstand
 
-- **2027-01-01, 02:10 Europe/Berlin:** Direkte Prüfung von `main`. WORLD-04 bleibt `READY_FOR_QM` (Code-SHA `5d0d4b99ded52faa4d96be3dbc76dcadabc35f87`; `DEV · Build Pipeline` Run-ID `52987873271`, Run #613, `completed/success`). Es gibt keinen WORLD-Task in `IN_PROGRESS` oder `REWORK`.
-- WORLD-17 und WORLD-06B bleiben `BLOCKED`; die bestehende einzelne `BLOCKED`-Notiz oben beschreibt die geprüften Hindernisse. Referenz `PLANT_3D_TIMELAPSE_SPEC.md` sowie `scene_layout_config.dart`, `grow_room_screen.dart` und `grow_room_screen_test.dart` wurden gegengeprüft.
-- **Nächster WORLD-Schritt:** In dieser Taskdatei existiert derzeit kein weiterer `OPEN`-WORLD-Task. Die vorhandenen `OPEN`-Einträge gehören zu CHAR und wurden bewusst nicht ausgewählt. Keine Code-/Asset-Änderung oder Löschung vorgenommen; es wird kein WORLD-Task fälschlich als erledigt markiert.
+- WORLD-06B ist nach dem Code-Push `IN_PROGRESS`; DEV-Run #649 (`53067621036`) für Code-SHA `86eb03883d92ff6d0e087ca309c46f141a1c1709` läuft. Keine QM-Freigabe vor terminalem Erfolg.
