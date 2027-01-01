@@ -646,27 +646,28 @@ class _DpadControls extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // l10n-ignore: Dev-only D-pad step size label
-            const Text(
-              'Schritt',
-              style: TextStyle(color: Colors.white70, fontSize: 10.5),
-            ),
-            const SizedBox(height: 4),
-            Row(
-              children: [
-                for (final s in const [1.0, 5.0, 20.0])
-                  Padding(
-                    padding: const EdgeInsets.only(right: 4),
-                    child: InkWell(
+        Flexible(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // l10n-ignore: Dev-only D-pad step size label
+              const Text(
+                'Schritt',
+                style: TextStyle(color: Colors.white70, fontSize: 10.5),
+              ),
+              const SizedBox(height: 4),
+              Wrap(
+                spacing: 4,
+                runSpacing: 4,
+                children: [
+                  for (final s in const [1.0, 5.0, 20.0])
+                    InkWell(
                       key: Key('scene-inspector-dpad-step-${s.toInt()}'),
                       onTap: () => onStepChanged(s),
                       borderRadius: BorderRadius.circular(4),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 5,
+                          horizontal: 4,
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
@@ -693,11 +694,12 @@ class _DpadControls extends StatelessWidget {
                         ),
                       ),
                     ),
-                  ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
+        const SizedBox(width: 6),
         Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -717,7 +719,7 @@ class _DpadControls extends StatelessWidget {
                   -stepPx,
                   0,
                 ),
-                const SizedBox(width: 18),
+                const SizedBox(width: 10),
                 dirButton(
                   const Key('scene-inspector-dpad-right'),
                   Icons.keyboard_arrow_right,

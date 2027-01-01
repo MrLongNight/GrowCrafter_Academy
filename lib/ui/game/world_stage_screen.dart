@@ -49,6 +49,8 @@ final class WorldStageLabels {
     required this.disposalStation,
     required this.assetFallback,
     this.weather = 'Weather',
+    this.tentEntry = 'Open grow room',
+    this.bedroomBack = 'Back',
     this.firstGrowTitle = 'Guided first grow',
     this.firstGrowSteps = const [
       'Buy seeds',
@@ -122,6 +124,12 @@ final class WorldStageLabels {
 
   /// Weather control label.
   final String weather;
+
+  /// Label for entering the grow tent from the bedroom scene.
+  final String tentEntry;
+
+  /// Label for returning from the bedroom scene to the living room.
+  final String bedroomBack;
   final String firstGrowTitle;
   final List<String> firstGrowSteps;
   final String firstGrowHide;
@@ -312,6 +320,23 @@ class _WorldStageScreenState extends State<WorldStageScreen> {
         destination: const Offset(0.12, 0.87),
         label: widget.labels.apartmentDoor,
         onArrive: _showMap,
+      ),
+    ],
+    SceneId.s04SchlafzimmerGrowzelt => [
+      WalkerHotspot(
+        id: 'tent-entry',
+        bounds: const Rect.fromLTWH(0.32, 0.18, 0.36, 0.52),
+        destination: const Offset(0.45, 0.88),
+        label: widget.labels.tentEntry,
+        onArrive: () => widget.onOpenGrowRoom?.call(),
+        speechBubble: ComicSpeechBubble(child: Text(widget.labels.tentEntry)),
+      ),
+      WalkerHotspot(
+        id: 'bedroom-back',
+        bounds: const Rect.fromLTWH(0.02, 0.22, 0.16, 0.60),
+        destination: const Offset(0.10, 0.88),
+        label: widget.labels.bedroomBack,
+        onArrive: () => widget.onNavigate(SceneId.s03Wohnzimmer),
       ),
     ],
     SceneId.s09JobLager => [

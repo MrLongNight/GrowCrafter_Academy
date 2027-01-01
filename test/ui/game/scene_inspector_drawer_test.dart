@@ -113,7 +113,9 @@ void main() {
       expect(controller.showBoundsOverlay, isTrue);
 
       // Step variant on selected slot (wall_chalkboard).
-      await tester.tap(find.byKey(const Key('scene-inspector-variant-next')));
+      final variantNext = find.byKey(const Key('scene-inspector-variant-next'));
+      await tester.ensureVisible(variantNext);
+      await tester.tap(variantNext);
       await tester.pump();
       expect(
         controller.overrideReferenceFor(controller.selectedSlot!),

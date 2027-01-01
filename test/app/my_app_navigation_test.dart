@@ -358,6 +358,29 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       await tester.tap(find.byKey(const Key('walker-hotspot-bedroom-door')));
+      // The bedroom door leads to S04 first; S04 offers the tent entry.
+      for (var attempt = 0; attempt < 120; attempt++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+        if (find
+            .byKey(const Key('walker-hotspot-tent-entry'))
+            .evaluate()
+            .isNotEmpty) {
+          break;
+        }
+      }
+      expect(
+        find.byKey(const Key('walker-hotspot-tent-entry')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const Key('walker-hotspot-bedroom-back')),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.byKey(const Key('walker-hotspot-tent-entry')));
       for (var attempt = 0; attempt < 40; attempt++) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 20)),

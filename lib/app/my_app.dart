@@ -695,6 +695,8 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
             disposalStation: l10n.world_scene_disposal_station,
             assetFallback: l10n.world_hud_asset_fallback,
             weather: l10n.world_hud_weather,
+            tentEntry: l10n.menu_grow_room,
+            bedroomBack: l10n.age_gate_back,
             firstGrowTitle: l10n.academy_nav_learning,
             firstGrowSteps: [
               l10n.dmi_growshop_door_go_to_seed_shop,

@@ -454,7 +454,7 @@ class SceneInspectorController extends ChangeNotifier {
       'anchor': eff.anchor,
       'spawn_chance': eff.spawnChance,
       'pick_mode': eff.pickMode,
-      if (eff.interactionId != null) 'interaction_id': eff.interactionId,
+      'interaction_id': eff.interactionId,
       if (eff.pool.isNotEmpty) 'pool': eff.pool,
       if (eff.stateChain.isNotEmpty) 'state_chain': eff.stateChain,
       'selected_ref': ?activeRef,
