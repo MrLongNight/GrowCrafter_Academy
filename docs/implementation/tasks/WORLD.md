@@ -4,7 +4,7 @@
 > **Nutzer-Freigaben 31.12.2026:** Grow-Tagebuch-UI samt Links entfernen (Kern-Daten `GrowJournal` bleiben); 3D-Pflanzen und 3D-Charakter müssen im APK sichtbar sein; Szenen-Editor bedienbar machen.
 > **REWORK:** `WORLD-04`, `CHAR-10`, `WORLD-17` und `WORLD-06B` sind fachlich neu abgegrenzt (siehe Einträge).
 
-## `WORLD-04` · `P0` · `IN_PROGRESS` — Grow-Tagebuch aus dem Growzelt-HUD entfernen
+## `WORLD-04` · `P0` · `READY_FOR_QM` — Grow-Tagebuch aus dem Growzelt-HUD entfernen
 - **Ursache (Nutzer, 31.12.2026):** Das Grow-Tagebuch im Growzelt stört; kein Tagebuch-Link im Growzelt.
 - **Ziel-Dateien:** `lib/ui/game/grow_room_screen.dart`, `test/ui/game/grow_room_screen_test.dart`
 - **Code-SHA:** `54694e5af4553eb2bb0f90547d97f02cc3e4758c` · **DEV · Build Pipeline Run-ID:** `53085755025` (#667, SUCCESS; geprüfter Nachfolge-Commit `6cddae0e22ba27c617092a4e14030b33a259868e`).
