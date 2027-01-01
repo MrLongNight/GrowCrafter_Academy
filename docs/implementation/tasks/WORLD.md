@@ -1,59 +1,93 @@
 # Lane `WORLD` — Szenen, Assets, 3D-Pflanzen & Charakter
 
-> Vereint `WORLD` + `ASSETS` + `CHAR`. **Scope:** `lib/game/**`, `lib/ui/game/**`, `tool/assets/**`, `tools/**`, `assets/shaders/**`, `game_assets/scenes/**`, `game_assets/runtime/scenes/**`, `game_assets/runtime/characters/**`, `game_assets/runtime/plants/**`, `.github/workflows/assets-build-hero-plant.yml`, `pubspec.yaml`, `test_screenshots/**`. **Lese-Quelle:** `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md` (explizit freigegeben).
-> **Hinweis:** `pre-commit.ci - push: error during ci config` ignorieren (keine `.pre-commit-config.yaml`) — maßgeblich ist nur `DEV · Build Pipeline`.
-> **10-Min.-Takt & Entblockungs-Regel (1 Task/Lauf):** Alle referenzierten `docs/**` sind zum **Lesen** freigegeben. Pro Lauf **genau einen** Task direkt per GitHub-Connector auf `main` umsetzen (1 bis wenige Einzeldatei-Commits `[<TASK-ID>]`, kein lokales Git/Flutter/Rebase nötig; `pre-commit.ci` ignorieren). Läuft `DEV · Build Pipeline` für einen vorigen Task noch, direkt nächsten `OPEN`-Task mit anderen Ziel-Dateien starten; bei echtem Blocker max. 1 Bullet (`BLOCKED`) und sofort nächsten `OPEN`-Task wählen.
+> **Eine von genau drei Spezialisten-Lanes:** `ENGINE`, `WORLD`, `CONTENT`. Diese Lane bündelt bewusst `WORLD` + `ASSETS` + `CHAR`; daraus werden keine zusätzlichen parallelen Lanes gebildet. Die globale Parallelgrenze bleibt **maximal 3 aktive Tasks insgesamt**.
+> **Scope:** `lib/game/**`, `lib/ui/game/**`, `tool/assets/**`, `tools/**`, `assets/shaders/**`, `game_assets/scenes/**`, `game_assets/runtime/scenes/**`, `game_assets/runtime/characters/**`, `game_assets/runtime/plants/**`, `.github/workflows/assets-build-hero-plant.yml`, `pubspec.yaml`, `test_screenshots/**`.
+> **Lese-Quellen:** `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md`, `docs/implementation/char/CHAR-15-bestand.md`, `docs/implementation/char/CHAR-08-model-evaluation.md` (jeweils nur lesend).
+> **CI:** `pre-commit.ci - push: error during ci config` ignorieren; maßgeblich ist `DEV · Build Pipeline`. Kaggle-Aufgaben verwenden zusätzlich `CHAR · Kaggle GPU Pipeline`.
+> **Reihenfolge:** zuerst `REWORK`, dann laufende CI-Prüfungen zu `IN_PROGRESS`, danach höchster `OPEN`-Task mit kollisionsfreien Ziel-Dateien. `OPEN` ist Backlog, nicht automatisch ein gestarteter Parallel-Task. Die globale Grenze von 3 aktiven Tasks darf nicht überschritten werden.
+> **Arbeitsregeln:** Direkt auf `main` per GitHub-Connector committen; keine PRs, kein lokales Git/Flutter/Rebase, keine Feature-/Asset-Löschungen ohne ausdrückliches Nutzer-`JA`. Bei UI-/Szenenänderungen passende CI-Tags setzen.
 
-- **BLOCKED-Hinweis:** `WORLD-17` beschreibt Hotspot-/Hitbox-/Walkline-Invarianten, die das aktuelle `SceneLayoutConfig`-Datenmodell nicht enthält (keine Hotspots, Hitboxes oder Boden-/Walkline-Grenzen; Slot-Koordinaten sind Pixelwerte statt normierter Werte).
+## 1. REWORK — Aufgaben fachlich neu abgrenzen
 
-## `CHAR-15I` · `P0` · `IN_PROGRESS` — TRELLIS.2-Parameter optimieren & 2. Testlauf mit nächstem Charakterbild
-- **Ziel-Dateien:** `tools/character_factory/kaggle/trellis2_infer.py`
-- Code-SHA: `4b3a261d9a1e505921df2855c31ce27c0bcd9a80` (Qualitäts-Parameter erhöht; noch kein `CHAR · Kaggle GPU Pipeline`-Run seit `52791613073` ausgelöst).
-- 2. Testlauf mit `game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg` steht aus.
+### `CHAR-10` · `P1` · `REWORK` — Persistenzprüfung statt doppelter Kleiderschrank-Implementierung
+- **Bisheriger Auftrag:** neue `wardrobe_persistence.dart` samt Test anlegen und Touch-Steuerung/Persistenz kapseln.
+- **Codeprüfung:** Bereits vorhanden sind `CharacterAppearanceProfile.toJson/fromJson`, `characterAppearanceProvider`, das Schreiben unter `player.appearance['modular']` und `session.scheduleSave()` in `lib/game/character/character_wardrobe_models.dart`. Touch-to-Walk ist in `lib/game/walker_character.dart` implementiert. Bewegungs-/Hotspottests liegen in `test/game/walker_and_world_stage_test.dart`; Designer-Tests in `test/ui/character_designer_screen_test.dart`.
+- **Korrektur:** Keine zweite Persistenz-Abstraktion bauen. Den fehlenden End-to-End-Nachweis ergänzen: Outfit speichern, Spielstand sichern/laden und Auswahl nach Wiederherstellung verifizieren. Bereits vorhandene Touch-Steuerung nicht erneut implementieren.
+- **Ziel-Dateien (neu/gezielt):** `test/game/character_appearance_persistence_test.dart` und nur falls nötig der vorhandene Save-/Provider-Testpfad; Produktionsprovider bleibt zunächst unverändert.
 
-## `CHAR-10` · `P1` · `OPEN` — Touch-Steuerung & persistenter Kleiderschrank
-- **Ziel-Dateien (neu anlegen):** `lib/game/character/wardrobe_persistence.dart`, `test/game/character/wardrobe_persistence_test.dart`
-- Outfit-Persistenz & Laufweg-Übergabe kapseln und mit Unit-/Widget-Tests absichern (`[ci:screenshots=s03_wohnzimmer]`).
+### `WORLD-17` · `P2` · `REWORK` — Tests für tatsächliche `SceneLayoutConfig`-Invarianten
+- **Bisheriger Auftrag ist falsch:** Er fordert normierte Koordinaten, Hitbox-Größen, Hotspot-IDs und Walkline-Grenzen. Diese Felder existieren nicht im genannten Modell.
+- **Codeprüfung:** `SceneLayoutSlot.x/y` und `SceneLayoutMovingTrack.startX/endX/y` sind Referenz-Pixelwerte. Slots besitzen `slotId`, `scale`, `spawnChance`, `pickMode`, `pool` und `stateChain`; Moving-Tracks besitzen Pixelgeschwindigkeit, Sprite-Abmessungen, Spawn-Intervalle und `maxActive`. Occlusion-Crops und `SceneLayoutRect` verwenden ebenfalls Pixelmaße.
+- **Korrektur:** Tests und Parser-Validierung auf diese realen Felder begrenzen: positive Canvas-/Crop-Abmessungen, eindeutige Slot-/Crop-IDs, positive finite Skalierung, Spawn-Chance im zulässigen Bereich, konsistente Track-Intervalle/Größen/Geschwindigkeiten und gültige Pixel-Referenzen. Keine erfundenen Hotspot-/Walkline-Tests.
+- **Ziel-Dateien:** `lib/game/scene_layout_config.dart`, `test/game/scene_layout_config_test.dart`; die bestehende Pixel-Koordinaten-Konvention bleibt erhalten.
 
-## `WORLD-04` · `P1` · `READY_FOR_QM` — S04 Zelt-HUD/Tagebuch
-- **Ziel-Dateien:** `lib/ui/game/grow_room_screen.dart`, `test/ui/game/grow_room_screen_test.dart`
-- Code-SHA: `5d0d4b99ded52faa4d96be3dbc76dcadabc35f87`.
-- DEV · Build Pipeline #613: `52987873271` — alle 9 Jobs erfolgreich (31.12.2026).
-- HUD-/Tagebuchhöhe auf 16:9 & 20:9 geprüft; keine Überdeckung der 3D-Pflanzenansicht (`[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` `[ci:android=05_s04_grow_room]`).
+### `WORLD-06B` · `P2` · `REWORK` — Custom-Shader tatsächlich in der 3D-Pflanze verwenden
+- **Bisheriger Auftrag:** `.fmat`-Datei, statischer Validator und Build-Hook für das optionale Shader-Upgrade.
+- **Bereits umgesetzt:** `assets/shaders/plant_comic.fmat`, Validator/Regressionstests unter `tool/assets/`, `hook/build.dart`, `hooks`-Dependency und Registrierung von `flutter_scene_generated/`.
+- **Fehler-/CI-Verlauf:** DEV-Run #649 (`53067621036`) schlug fehl. Der Shader-Validator hatte einen fehlerhaften Variablen-Unpack; korrigiert in Commit `22138c45814d012c7de7db14900b720fb637ccef`. Run #650 (`53068114883`): Analyze und Asset-Tooling einschließlich Shader-Validator sind erfolgreich; Flutter-Tests und App-Journey waren bei letzter Prüfung noch aktiv.
+- **Offene fachliche Lücke:** `lib/game/plant_3d_tent_overlay.dart` lädt/zuweist `PlantComic` derzeit nicht. Der Renderer sammelt weiterhin `PhysicallyBasedMaterial` und setzt `baseColorFactor`; der neue Shader ist daher noch kein nachgewiesenes Laufzeit-Upgrade.
+- **Korrektur / Abnahmekriterium:** Laufzeitmaterial im tatsächlichen Pflanzenrenderer laden und zuweisen, bestehende PBR-Fallbacks erhalten und einen Test/Validator ergänzen, der die Materialbindung nachweist. Erst nach Laufzeitintegration plus grünem DEV-Run `READY_FOR_QM`.
+- **Ziel-Dateien:** `assets/shaders/plant_comic.fmat`, `lib/game/plant_3d_tent_overlay.dart`, passende Tests sowie `hook/build.dart`, `pubspec.yaml`, `tool/assets/*shader*`.
 
-## `WORLD-17` · `P2` · `BLOCKED` — `SceneLayoutConfig`-Invarianten-Tests
-- **Ziel-Dateien (neu anlegen):** `test/game/scene_layout_config_test.dart` (nur lesend: `lib/game/scene_layout_config.dart`)
-- Deterministische Unit-Tests für `SceneLayoutConfig`: normierte Koordinaten `[0, 1]`, positive Hitbox-Größen, keine doppelten Hotspot-IDs je Szene und gültige Boden-/Walkline-Grenzen.
+## 2. IN_PROGRESS — laufende Implementierung / externe Prüfung
 
-## `WORLD-06B` · `P2` · `IN_PROGRESS` — Optionales Custom-`.fmat`-Shader-Upgrade für 3D-Pflanzen
-- **Ziel-Dateien:** `assets/shaders/plant_comic.fmat`, `tool/assets/*shader*`
-- Implementiert: `assets/shaders/plant_comic.fmat`, statischer Validator + Regressionstests unter `tool/assets/`, `hook/build.dart` mit `buildMaterials` und Registrierung von `flutter_scene_generated/`.
-- Code-SHA: `86eb03883d92ff6d0e087ca309c46f141a1c1709`; `DEV · Build Pipeline` #649 / Run-ID `53067621036` läuft. Erst nach terminalem Erfolg `READY_FOR_QM` setzen.
+### `CHAR-15I` · `P0` · `IN_PROGRESS` — TRELLIS.2-Parameter optimieren & zweiter Testlauf
+- **Ziel-Datei:** `tools/character_factory/kaggle/trellis2_infer.py`.
+- **Code-SHA:** `4b3a261d9a1e505921df2855c31ce27c0bcd9a80`.
+- **Stand:** Qualitätsparameter wurden erhöht. Ein zweiter `CHAR · Kaggle GPU Pipeline`-Run für `game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg` ist noch nicht nachgewiesen; letzter dokumentierter Lauf ist `52791613073`.
+- **Abnahme:** Zweiten Lauf ausführen, Artefakte/Report prüfen und Ergebnis gegen die vereinbarten Qualitätsmetriken bewerten. Parameter-Commit allein ist kein Abschluss.
 
-## `CHAR-15F` · `P0` · `OPEN` — GitHub-Blender-Action: Cleanup + Gesichts-Frontalprojektion (0 s GPU)
-- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/cleanup_and_compare.py`
-- CPU-Mode `cleanup_and_face` integrieren (`source_run_id` aus `char-15c-trellis2-output`, 0 s Kaggle-GPU) und am Test-Modell (`char15c_apose_raw.glb`, Run `52791613073` + `game_assets/source/characters/test/apose.png`, `1500×2000` RGB) ausführen: Kopf-/Gesichtsregion isolieren, leichtes Laplace-Glätten, Frontal-Projektion (`tex_size=2048`), Vorher/Nachher-Vergleichsblatt als Artifact. **Entblockt — vermessener Frontal-Crop (`apose.png`):** `x=[660, 840]` (`0.440–0.560`), `y=[240, 410]` (`0.120–0.205`: Brauen `y≈272`, Augen `y≈292`, Nase `y≈345`, Mund `y≈375`, Kinn `y≈395`).
+## 3. OPEN — geordneter Backlog, noch nicht gestartet
 
-## `CHAR-15G` · `P1` · `OPEN` — Gesichts-Rig: Visemes/Ausdrücke als Blendshapes
-- **Ziel-Dateien (neu anlegen):** `tools/character_factory/face_blendshapes.py`, `tools/character_factory/test_face_blendshapes.py`
-- Isoliertes Blender-/Python-Modul + Unit-Tests für Shape-Key-Definitionen (Viseme A/E/I/O/U/M, Blinzeln, Lächeln, Brauen) und GLB-Morph-Target-Export (kollisionsfrei zu `CHAR-15F`/`CHAR-15H`; Workflow-Einbindung nach `CHAR-15F`).
+### `CHAR-15F` · `P0` · `OPEN` — CPU-Gesichts-Cleanup und Frontalprojektion
+- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/cleanup_and_compare.py` (additiver Modus), gezielte Tests.
+- **Vorhandene Basis:** `cleanup_and_compare.py` implementiert bereits GLB-Cleanup, Decimation, UV-Rebake und ein 6-Panel-Vergleichsblatt für CHAR-15D. Der neue Modus `cleanup_and_face` ist darin noch nicht vorhanden.
+- **Eingaben geprüft:** `game_assets/source/characters/test/apose.png` existiert (1500×2000 RGB laut Aufgabenstand); die Crop-Messung liegt bei x=660–840 und y=240–410. Das GLB stammt aus dem Artifact `char-15c-trellis2-output` (Run `52791613073`).
+- **Umfang:** CPU-only, 0 s Kaggle-GPU; Gesichtsregion isolieren, kontrolliert glätten, frontal projizieren (`tex_size=2048`) und Vorher/Nachher-Artifact erzeugen. Bestehenden CHAR-15D-Standardlauf unverändert lassen.
 
-## `CHAR-15H` · `P1` · `OPEN` — Pipeline-Skalierung: `character_id`, Hash-Cache & Batch-Manifest
-- **Ziel-Dateien (neu anlegen):** `tools/character_factory/kaggle/batch_manifest.py`, `tools/character_factory/kaggle/test_batch_manifest.py`
-- Isoliertes Python-Modul + Unit-Tests für `character_id`, Input-Hash-Cache-Key und Multi-Charakter-Batch-Partitionierung (optional Dual-T4 Worker-Slots `0/1`); Anbindung an `trellis2_infer.py` / `char-kaggle.yml` folgt kollisionsfrei nach `CHAR-15I`/`CHAR-15F`.
+### `CHAR-15H` · `P1` · `OPEN` — Batch-Manifest und Hash-Cache
+- **Ziel-Dateien (neu):** `tools/character_factory/kaggle/batch_manifest.py`, `tools/character_factory/kaggle/test_batch_manifest.py`.
+- **Umfang:** stabile `character_id`, reproduzierbarer Input-Hash-Cache-Key und deterministische Batch-Partitionierung; optionale T4-Slots 0/1 nur als Datenmodell vorbereiten.
+- **Abhängigkeit:** isoliertes Modul kollisionsfrei entwickeln; Workflow-/Inference-Anbindung erst nach CHAR-15I und CHAR-15F.
 
-## `CHAR-15D` · `P0` · `REVIEW` *(wartet auf Nutzer-Ja/-Nein)* — Bereinigen und prüfen
-- `cleanup_and_compare.py` (`20,58 s` CPU, `14.999` Tris, `1,29 MB`) und 6-Panel-Vergleichsblatt liegen vor; Gesichts-Nahaufnahme zeigt noch dunkle Brauen/Augenhöhlen aus der Einzelansicht.
+### `CHAR-15G` · `P1` · `OPEN` — Gesichts-Blendshapes
+- **Ziel-Dateien (neu):** `tools/character_factory/face_blendshapes.py`, `tools/character_factory/test_face_blendshapes.py`.
+- **Umfang:** reproduzierbare Definitionen für Viseme A/E/I/O/U/M, Blinzeln, Lächeln und Brauen sowie GLB-Morph-Target-Export. Keine Änderung am produktiven Rig ohne separaten Integrationsnachweis.
+- **Abhängigkeit:** Geometrie-/Exportvertrag mit CHAR-15F und CHAR-15H abstimmen; Workflow-Integration nach CHAR-15F.
 
-## `CHAR-15E` · `P1` · `BLOCKED` *(bis zum Nutzer-Ja aus `CHAR-15D`)* — Rig und Animation
-- `tools/character_factory/rig_image_to_3d_glb.py` + `lib/game/character/glb_character_model.dart`: `idle`/`walk`, Toon-Shader mit Outline, Lauf-GIF & Bild in `S01`.
+## 4. BLOCKED — externe Freigabe oder Voraussetzung fehlt
 
-## `CHAR-15J` · `P2` · `BLOCKED` *(wartet auf Gemini-API-Guthaben)* — Optionale A-Pose-Generierung via Nano Banana 3
-- Geparkt bis Guthaben auf `GITHUB2GEMINI_API_KEY` verfügbar (`HTTP 402` am 30.12.2026 bestätigt).
+### `CHAR-15E` · `P1` · `BLOCKED` — Rig und Animation
+- **Voraussetzung:** ausdrückliches Nutzer-`JA` zu CHAR-15D. Bis dahin keine Umstellung des produktiven Charaktermodells.
+- **Geplanter Umfang nach Freigabe:** `tools/character_factory/rig_image_to_3d_glb.py` und `lib/game/character/glb_character_model.dart`; Rig-/Clip-Vertrag, Textur-/Materialdarstellung und Lauf-/Interaktionsanimation nachweisen.
 
-## `CHAR-11` · `P2` · `BLOCKED` — 2D-C01-Altlasten entfernen
-- Erst nach Referenzsuche + Nutzer-`JA`.
+### `CHAR-15J` · `P2` · `BLOCKED` — Optionale A-Pose-Generierung via Nano Banana 3
+- **Voraussetzung:** Gemini-API-Guthaben; letzter dokumentierter API-Fehler war HTTP 402 am 30.12.2026. Bis dahin geparkt, keine wiederholten kostenpflichtigen Versuche.
 
-## Aktueller WORLD-Arbeitsstand
+### `CHAR-11` · `P2` · `BLOCKED` — 2D-C01-Altlasten
+- **Voraussetzung:** vollständige Referenzsuche und ausdrückliches Nutzer-`JA`. Keine Assets oder Features ohne Freigabe löschen.
 
-- WORLD-06B ist nach dem Code-Push `IN_PROGRESS`; DEV-Run #649 (`53067621036`) für Code-SHA `86eb03883d92ff6d0e087ca309c46f141a1c1709` läuft. Keine QM-Freigabe vor terminalem Erfolg.
+## 5. READY_FOR_QM — Implementierung und CI-Nachweis vorhanden
+
+### `WORLD-04` · `P1` · `READY_FOR_QM` — S04 Zelt-HUD/Tagebuch
+- **Ziel-Dateien:** `lib/ui/game/grow_room_screen.dart`, `test/ui/game/grow_room_screen_test.dart`.
+- **Code-SHA:** `5d0d4b99ded52faa4d96be3dbc76dcadabc35f87`.
+- **DEV · Build Pipeline:** Run #613, ID `52987873271`, SUCCESS (31.12.2026).
+- **Nachweis:** HUD-/Tagebuchhöhe auf 16:9 und 20:9 geprüft; Statuspanel bleibt im Viewport und die Zelt-/Pflanzenansicht wird nicht überdeckt. CI-Tags: `[ci:screenshots=s04_grow_room]` `[ci:viewport=phone_20_9]` `[ci:android=05_s04_grow_room]`.
+
+## 6. REVIEW — Nutzerentscheidung erforderlich
+
+### `CHAR-15D` · `P0` · `REVIEW` — Bereinigen und prüfen
+- **Vorhanden:** `cleanup_and_compare.py`-Ergebnis (20,58 s CPU, 14.999 Tris, 1,29 MB) und 6-Panel-Vergleichsblatt.
+- **Offener Befund:** Gesichts-Nahaufnahme zeigt dunkle Brauen/Augenhöhlen aus der Einzelansicht.
+- **Nächster Schritt:** Nutzer-Ja/Nein zur vorliegenden visuellen Qualität abwarten. CHAR-15E bleibt davon abhängig.
+
+## Backlog-Status und Konsistenz
+
+- **OPEN:** 3 Tasks (`CHAR-15F`, `CHAR-15H`, `CHAR-15G`). Das frühere Ziel von mindestens 6 offenen Backlog-Tasks ist derzeit **nicht erfüllt**. Keine künstlichen Platzhalteraufgaben hinzufügen; erst nach fachlich bestätigter Ableitung aus dem MVP-Plan ergänzen.
+- **REWORK:** 3 Tasks (`CHAR-10`, `WORLD-17`, `WORLD-06B`); ihre alten Anforderungen waren redundant, modellfremd bzw. ohne Laufzeitintegration.
+- **IN_PROGRESS:** 1 Task (`CHAR-15I`).
+- **BLOCKED:** 3 Tasks (`CHAR-15E`, `CHAR-15J`, `CHAR-11`).
+- **READY_FOR_QM:** 1 Task (`WORLD-04`).
+- **REVIEW:** 1 Task (`CHAR-15D`).
+- Die drei globalen Lanes bleiben unverändert `ENGINE` / `WORLD` / `CONTENT`; diese Datei ist nur die zusammengeführte WORLD-/ASSETS-/CHAR-Lane.
