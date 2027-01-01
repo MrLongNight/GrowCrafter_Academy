@@ -1339,7 +1339,6 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     ],
   );
 
-
   Widget _legend(Color color, String label) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
@@ -1352,7 +1351,6 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
       Text(label, style: const TextStyle(color: Colors.white70)),
     ],
   );
-
 
   Widget _emptyState(String message) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 12),
@@ -1542,4 +1540,3 @@ class _GrowRoomScreenState extends ConsumerState<GrowRoomScreen> {
     _ => type,
   };
 }
-
