@@ -31,7 +31,8 @@
 - Prüft, dass alle Event-Subtypen (inkl. `CourseCompleted`, `EquipmentPurchased`, `SeedPlanted`, `PlantCarePerformed`, `GrowModeUnlocked`, `SaveRecovered`) nicht-leere DE/EN-Texte liefern.
 - Nachweis: `flutter test test/core/events/game_event_exhaustiveness_test.dart` grün.
 
-## `DEV-26` · `P2` · `OPEN` — `AcademyProgressService` & `CurriculumProgressResolver` OR-Unlock-Randfälle
+## `DEV-26` · `P2` · `IN_PROGRESS` — `AcademyProgressService` & `CurriculumProgressResolver` OR-Unlock-Randfälle
+- **Code-SHA:** `97d01d19649c23eb16a3aeaba927d4323620fd99`
 - **Ziel-Dateien:** `test/core/academy/academy_unlock_edge_cases_test.dart` (neu; lesend `lib/core/academy/academy_progress_service.dart`, `lib/data/content/curriculum_progress_resolver.dart`)
 - Randfälle zu `D-061`/`D-062`: OR-Semantik auf `unlock_any_of`, leere Listen, unbekannte IDs, Tier-1-Abschluss schaltet Grow-Modus frei.
 - Nachweis: `flutter test test/core/academy/academy_unlock_edge_cases_test.dart` grün.
