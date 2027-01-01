@@ -1,0 +1,445 @@
+{
+  "id": "T1_E01_pool",
+  "questions": [
+    {
+      "id": "t1_e01_q01",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "basiswissen-einstieg",
+      "text": "Welche Grundvoraussetzung nennt das Dossier für den privaten Eigenanbau nach dem KCanG?",
+      "answers": [
+        "Volljährigkeit und die gesetzlichen Voraussetzungen am Wohnsitz oder gewöhnlichen Aufenthalt in Deutschland.",
+        "Eine gültige Gewerbeanmeldung.",
+        "Eine behördliche Erlaubnis für jede einzelne Pflanze.",
+        "Ein Anbau ausschließlich in einem Vereinsgebäude."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt den privaten Eigenanbau als an Volljährigkeit und die gesetzlichen Voraussetzungen am Wohnsitz oder gewöhnlichen Aufenthalt in Deutschland gebunden.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q02",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "basiswissen-pflanzenzahl",
+      "text": "Wie viele lebende Cannabispflanzen dürfen nach dem im Dossier beschriebenen § 9 Abs. 1 KCanG gleichzeitig pro volljähriger Person angebaut werden?",
+      "answers": [
+        "Höchstens drei.",
+        "Höchstens zwei.",
+        "Höchstens fünf.",
+        "Es gibt keine zahlenmäßige Grenze."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier nennt höchstens drei lebende Pflanzen gleichzeitig pro volljähriger Person am eigenen Wohnsitz oder gewöhnlichen Aufenthalt in Deutschland.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q03",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "basiswissen-pflanzenzahl",
+      "text": "Ab welchem Zeitpunkt zählt ein fest verwurzelter Steckling nach der im Dossier ausgewerteten Rechtsprechung als Cannabispflanze?",
+      "answers": [
+        "Erst wenn die erste Blüte sichtbar ist.",
+        "Ab dem Einpflanzen in ein Pflanzgefäß.",
+        "Erst nach der ersten Ernte.",
+        "Erst wenn er eine festgelegte Höhe erreicht."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier führt die Einordnung des BayObLG an: Ein fest verwurzelter und eingepflanzter Steckling ist ab dem Einpflanzen mitzuzählen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q04",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "basiswissen-pflanzenzahl",
+      "text": "Welche Aussage zur Blütenbildung ist mit dem Dossier vereinbar?",
+      "answers": [
+        "Ohne Blütenstände zählt eine Pflanze grundsätzlich nicht.",
+        "Die Blütenbildung ist das alleinige Kriterium für die Pflanzenzählung.",
+        "Das Fehlen von Blütenständen ändert nicht automatisch, dass eine eingepflanzte Pflanze mitzuzählen ist.",
+        "Nur blühende Pflanzen zählen auf die Besitzgrenze an."
+      ],
+      "correctIndex": 2,
+      "explanation": "Nach der im Dossier beschriebenen Rechtsprechung ist das Einpflanzen maßgeblich; fehlende Blütenstände schließen die Zählung nicht automatisch aus.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q05",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "basiswissen-pflanzenzahl",
+      "text": "Eine volljährige Person hat bereits drei lebende Pflanzen. Sie setzt einen fest verwurzelten Steckling in ein Pflanzgefäß. Welche Einordnung folgt aus dem Dossier?",
+      "answers": [
+        "Der Steckling ist erst nach der Blüte relevant.",
+        "Der Steckling ist ab dem Einpflanzen mitzuzählen; die zulässige Zahl kann damit überschritten werden.",
+        "Der Steckling zählt nur bei einer späteren Ernte.",
+        "Der Steckling wird nur bei der Besitzmenge berücksichtigt."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier stellt klar, dass ein fest verwurzelter, eingepflanzter Steckling ab dem Einpflanzen als Pflanze zählt.",
+      "difficulty": "hard",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q06",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "basiswissen-besitzgrenzen",
+      "text": "Welche Besitzgrenze nennt das Dossier für Cannabis am Wohnsitz?",
+      "answers": [
+        "25 Gramm Frischgewicht.",
+        "50 Gramm Trockengewicht.",
+        "75 Gramm Trockengewicht.",
+        "100 Gramm unabhängig vom Gewichtszustand."
+      ],
+      "correctIndex": 1,
+      "explanation": "Für den Wohnsitz nennt das Dossier höchstens 50 Gramm Cannabis bezogen auf das Trockengewicht.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q07",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "basiswissen-besitzgrenzen",
+      "text": "Welche Besitzgrenze nennt das Dossier für den Besitz in der Öffentlichkeit außerhalb des Wohnsitzes?",
+      "answers": [
+        "10 Gramm.",
+        "15 Gramm.",
+        "25 Gramm.",
+        "50 Gramm."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier nennt außerhalb des Wohnsitzes für den Besitz in der Öffentlichkeit eine Grenze von 25 Gramm.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q08",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "basiswissen-besitzgrenzen",
+      "text": "Auf welchen Gewichtszustand bezieht sich die im Dossier genannte Grenze von 50 Gramm am Wohnsitz?",
+      "answers": [
+        "Auf das Frischgewicht unmittelbar nach der Ernte.",
+        "Auf das Trockengewicht.",
+        "Auf das Gewicht einschließlich Pflanzgefäß.",
+        "Auf das geschätzte Gewicht der lebenden Pflanze."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier hebt ausdrücklich hervor, dass die Wohnsitzgrenze auf das Gewicht nach dem Trocknen bezogen ist.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q09",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "basiswissen-besitzgrenzen",
+      "text": "Welche Aussage beschreibt das Verhältnis von Pflanzenzahl und Besitzmenge korrekt?",
+      "answers": [
+        "Die Einhaltung der Pflanzenzahl hebt die Besitzgrenzen auf.",
+        "Die Besitzgrenze ersetzt die Grenze für lebende Pflanzen.",
+        "Pflanzenzahl und Besitzmenge sind eigenständige Anforderungen; keine ersetzt die andere.",
+        "Nur die Erntemenge ist rechtlich relevant."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier trennt Pflanzenzahl und Besitzgrenzen als eigenständige Pflichten.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q10",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "basiswissen-zugriffsschutz",
+      "text": "Welche Pflicht ordnet das Dossier § 10 KCanG zu?",
+      "answers": [
+        "Cannabis und Vermehrungsmaterial vor dem Zugriff Dritter schützen.",
+        "Alle Pflanzen jederzeit öffentlich sichtbar aufstellen.",
+        "Den Anbau ausschließlich durch technische Sensoren überwachen.",
+        "Jede Aufbewahrung in einem verschlossenen Behälter ist automatisch rechtlich ausreichend."
+      ],
+      "correctIndex": 0,
+      "explanation": "§ 10 KCanG verlangt nach dem Dossier geeignete Sicherungsmaßnahmen gegen den Zugriff Dritter, insbesondere Minderjähriger.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q11",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "basiswissen-zugriffsschutz",
+      "text": "Welche Formulierung zum Zugriffsschutz ist im Dossier bewusst vorsichtig gehalten?",
+      "answers": [
+        "Ein abschließbarer Behälter erfüllt in jedem Fall sämtliche gesetzlichen Anforderungen.",
+        "Ein einzelnes Ausstattungsmerkmal beweist stets die rechtliche Eignung.",
+        "Die konkrete Eignung einer Sicherungsmaßnahme hängt von den Umständen ab.",
+        "Zugriffsschutz ist nur bei mehr als drei Pflanzen erforderlich."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier warnt davor, die konkrete rechtliche Eignung allein aus einem einzelnen Ausstattungsmerkmal abzuleiten.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q12",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "basiswissen-weitergabe",
+      "text": "Was sagt das Dossier zur Weitergabe von Cannabis aus dem privaten Eigenanbau an andere Personen?",
+      "answers": [
+        "Sie ist bei kleinen Mengen stets erlaubt.",
+        "Sie ist nur an volljährige Freunde erlaubt.",
+        "Sie ist nicht vom privaten Eigenanbau umfasst und nach § 9 Abs. 2 KCanG untersagt.",
+        "Sie ist erlaubt, wenn die Pflanzenzahl eingehalten wurde."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier beschreibt § 9 Abs. 2 KCanG als Verbot der Weitergabe von Cannabis aus dem privaten Eigenanbau an andere Personen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q13",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "basiswissen-ueberschuesse",
+      "text": "Wie sollen Mengen oberhalb der zulässigen Besitzgrenze nach der im Dossier dargestellten Zusammenfassung behandelt werden?",
+      "answers": [
+        "Bis zur nächsten Ernte aufbewahren.",
+        "Unverzüglich unbrauchbar machen und so behandeln, dass Dritte keinen Zugriff erhalten.",
+        "An andere Personen weitergeben.",
+        "Mit Frischgewicht neu berechnen und ignorieren."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier nennt das unverzügliche Unbrauchbarmachen und den Schutz vor Zugriff Dritter; die konkrete Umsetzung ist ausdrücklich juristisch zu prüfen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q14",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "zusammenhaenge-pflanzenzahl",
+      "text": "Welche Vorschrift ordnet das Dossier dem privaten Eigenanbau und der Weitergabe zu?",
+      "answers": [
+        "§ 3 KCanG.",
+        "§ 9 KCanG.",
+        "§ 10 KCanG.",
+        "Ausschließlich § 1 KCanG."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier ordnet privaten Eigenanbau und Weitergabeverbot § 9 KCanG zu.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q15",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "zusammenhaenge-besitzgrenzen",
+      "text": "Welche Vorschrift nennt das Dossier für die Besitzgrenzen?",
+      "answers": [
+        "§ 3 KCanG.",
+        "§ 9 KCanG.",
+        "§ 10 KCanG.",
+        "§ 15 KCanG."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Besitzgrenzen werden im Dossier § 3 KCanG zugeordnet.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q16",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "zusammenhaenge-zugriffsschutz",
+      "text": "Welche Vorschrift nennt das Dossier für den Schutz vor Zugriff Dritter?",
+      "answers": [
+        "§ 3 KCanG.",
+        "§ 7 KCanG.",
+        "§ 9 KCanG.",
+        "§ 10 KCanG."
+      ],
+      "correctIndex": 3,
+      "explanation": "Das Dossier ordnet die Sicherungspflichten gegen den Zugriff Dritter § 10 KCanG zu.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q17",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "spielbezug",
+      "text": "Wie sollte die Simulation die rechtlichen Leitplanken laut Dossier am sinnvollsten abbilden?",
+      "answers": [
+        "Als eine einzige pauschale Legalitätskennzahl.",
+        "Als getrennte Prüfungen für Pflanzenzahl, Besitzmenge, Zugriffsschutz und Weitergabe.",
+        "Nur über die Anzahl geernteter Pflanzen.",
+        "Ausschließlich über einen Warnhinweis beim Spielstart."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier empfiehlt getrennte Prüfungen, weil Pflanzenzahl, Besitzmenge, Zugriffsschutz und Weitergabe unterschiedliche Anforderungen betreffen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q18",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "spielbezug",
+      "text": "Was soll die Sicherheitsanzeige laut Dossier tun, wenn der Zugriffsschutz möglicherweise unzureichend ist?",
+      "answers": [
+        "Eine verbindliche rechtliche Bewertung für jede Wohnsituation ausgeben.",
+        "Den Spielstand automatisch löschen.",
+        "Einen Hinweis auslösen, ohne eine pauschale rechtliche Bewertung aller Wohnsituationen vorzutäuschen.",
+        "Die Besitzgrenze automatisch erhöhen."
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier empfiehlt einen Hinweis statt einer pauschalen rechtlichen Bewertung, da die Eignung von den Umständen abhängt.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q19",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "fehler-vermeiden",
+      "text": "Welche Verwechslung hebt das Dossier als typischen Fehler hervor?",
+      "answers": [
+        "Trockengewicht und Frischgewicht gleichzusetzen.",
+        "Pflanzenzahl und Raumtemperatur zu vergleichen.",
+        "Wohnsitz und gewöhnlichen Aufenthalt sprachlich zu unterscheiden.",
+        "§ 9 und § 10 als unterschiedliche Paragraphen zu lesen."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier nennt die Verwechslung von Frischgewicht und Trockengewicht ausdrücklich als zu vermeidenden Fehler.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t1_e01_q20",
+      "partId": "t1_e01_kcang_private_home_growing",
+      "sectionRef": "qm-rechtsstand",
+      "text": "Welcher Vorbehalt ist für den im Dossier dokumentierten Rechtsstand besonders wichtig?",
+      "answers": [
+        "Die Zusammenfassung ist zeitlich unbegrenzt gültig und braucht keine Aktualisierung.",
+        "Vor Veröffentlichung sind Gesetzesstand und Rechtsprechung nach dem 9. Dezember 2026 erneut zu prüfen.",
+        "Die im Dossier genannten Gerichtsentscheidungen ersetzen den Gesetzestext vollständig.",
+        "Die Spielanzeige ist eine verbindliche Rechtsauskunft."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier dokumentiert den Rechtsstand zum 9. Dezember 2026 und verlangt eine erneute Prüfung späterer Gesetzes- und Rechtsprechungsänderungen.",
+      "difficulty": "hard",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
