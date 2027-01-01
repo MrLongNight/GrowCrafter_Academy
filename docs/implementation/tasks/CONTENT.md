@@ -4,10 +4,6 @@
 > **Quellen:** `docs/content_review/part_template.md` und `docs/content_review/deepsearch/` (`00_Master_Curriculum_SimParams.md`; `01_Recherche_Track1_Erde_Indoor.md`; `08_Recherche_Track8_Genetiker_Samen_und_Stecklinge.md`; `09_Recherche_Track9_Ernte_Trocknung_Curing_und_Lagerung.md`). 
 > **Standard für `CONTENT-26`–`31`:** Entwurf nach `part_template.md` (Frontmatter `id`, `reviewStatus: needsReview`; Lernziele; `# Basiswissen`; `# Vertiefung`; `# Fragenpool-Entwurf` mit genau 5 Fragen, 4 Optionen, eine richtig; `# Quellenhinweise` mit ≥ 3 unabhängigen, geöffneten HTTPS-Quellen). Keine Marken, keine Verbrauchsanleitung, kein `approved`. Nachweis: `python3 tool/content/report_review_status.py --root docs/content_review/<t1|t8|t9>` Exit 0, `needsReview` steigt um 1; docs-only.
 
-## `CONTENT-30` · `P1` · `READY_FOR_QM` — T9_E04 Sicheres Trocknen im Dunkeln: Klima und Luftbewegung (DE, `needsReview`)
-- **Nachweis:** Inhalts-Commit `008433a806ebd85c823a73526e75845bc633b492` (Docs-only gemäß D-076; kein CI-Lauf erforderlich).
-- **Ziel-Datei:** `docs/content_review/t9/T9_E04.md` · **Quelle:** `09_Recherche_Track9_Ernte_Trocknung_Curing_und_Lagerung.md`
-
 ## `CONTENT-31` · `P1` · `OPEN` — T9_E05 Einstieg in das Curing und sichere Lagerung im Glas (DE, `needsReview`)
 - **Ziel-Datei:** `docs/content_review/t9/T9_E05.md` · **Quelle:** `09_Recherche_Track9_Ernte_Trocknung_Curing_und_Lagerung.md`
 
