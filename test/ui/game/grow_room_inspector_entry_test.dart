@@ -35,9 +35,8 @@ void main() {
       overrides: [gameSessionProvider.overrideWith(GameSession.new)],
     );
     addTearDown(container.dispose);
-    container.read(gameSessionProvider.notifier).currentState = initial.copyWith(
-      plants: [plant],
-    );
+    container.read(gameSessionProvider.notifier).currentState = initial
+        .copyWith(plants: [plant]);
 
     await tester.pumpWidget(
       UncontrolledProviderScope(
