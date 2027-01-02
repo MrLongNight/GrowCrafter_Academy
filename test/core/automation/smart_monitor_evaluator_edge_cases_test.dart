@@ -29,7 +29,7 @@ void main() {
     temperatureCelsius: 22,
     relativeHumidityPercent: 50,
   );
-  const now = DateTime.utc(2027, 1, 2, 12);
+  final now = DateTime.utc(2027, 1, 2, 12);
   const channel = SmartTelemetryChannel.tempHigh;
 
   SmartMonitorEvaluator evaluator() =>
