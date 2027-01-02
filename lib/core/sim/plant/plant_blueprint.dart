@@ -153,7 +153,7 @@ final class PlantBlueprint {
     final branchCount = dwarf ? 3 : broad ? 6 : tall ? 4 : 5;
     final internodeScale = 0.65 + internode * 0.7;
     final ageProgress = (ageDays / 90).clamp(0, 1).toDouble();
-    final nodeCount = (1 + ageDays / (dwarf ? 7 : 6)).floor().clamp(1, 16);
+    final nodeCount = (1 + ageDays / (dwarf ? 7 : 6)).floor().clamp(1, 16).toInt();
     final topEvent = interventions
         .where((event) => event.type == PlantTrainingType.topping &&
             event.ageDays <= ageDays)
@@ -165,7 +165,7 @@ final class PlantBlueprint {
     final defoliation = interventions
         .where((event) => event.type == PlantTrainingType.defoliation &&
             event.ageDays <= ageDays)
-        .fold<double>(0, (sum, event) => math.min(1, sum + event.intensity));
+        .fold<double>(0, (sum, event) => (sum + event.intensity).clamp(0, 1).toDouble());
 
     final shoots = <PlantBlueprintShoot>[];
     final leaves = <PlantBlueprintLeaf>[];
@@ -278,7 +278,7 @@ void _addLeaf(
   double removedFraction,
 ) {
   if (rng.nextDouble() < removedFraction) return;
-  final count = math.max(1, (maxFingers * (0.45 + bladeWidth * 0.55)).round());
+  final count = math.max(1, (maxFingers * (0.45 + bladeWidth * 0.55)).round()).toInt();
   leaves.add(PlantBlueprintLeaf(
     id: id,
     shootId: shootId,
