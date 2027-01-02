@@ -317,8 +317,9 @@ def prepare_face_crop_via_python(
     }
     code = r"""
 import json, math, sys
+from collections import deque
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageFilter
 
 cfg = json.loads(sys.argv[1])
 ref_path = Path(cfg["ref"])
@@ -387,11 +388,85 @@ y0 = max(0, min(h - 2, y0))
 x1 = max(x0 + 2, min(w, x1))
 y1 = max(y0 + 2, min(h, y1))
 
-crop = img.crop((x0, y0, x1, y1)).resize((512, 512), Image.Resampling.LANCZOS).convert("RGBA")
+crop = img.crop((x0, y0, x1, y1)).convert("RGBA")
+cw0, ch0 = crop.size
+new_h = 512
+new_w = max(2, int(round(cw0 * new_h / max(1, ch0))))
+crop = crop.resize((new_w, new_h), Image.Resampling.LANCZOS)
 cw, ch = crop.size
 cx, cy = (cw - 1) * 0.5, (ch - 1) * 0.5
 rx, ry = 0.48 * cw, 0.48 * ch
 px = crop.load()
+
+# Content-aware face mask: keep the skin region (plus enclosed features such as eyes,
+# brows, lips) and drop hair/background/line-art. This prevents pale background rims
+# and dark jaw outlines from being projected onto the 3D face.
+def _is_skin(r, g, b):
+    return r > 150 and r > g + 25 and g > b + 20 and b > 90 and (r - b) > 45
+
+skin = [[False] * cw for _ in range(ch)]
+for y in range(ch):
+    for x in range(cw):
+        cr, cg, cb, _ = px[x, y]
+        skin[y][x] = _is_skin(cr, cg, cb)
+
+seen = [[False] * cw for _ in range(ch)]
+best = []
+for sy in range(ch):
+    for sx in range(cw):
+        if skin[sy][sx] and not seen[sy][sx]:
+            q = deque([(sx, sy)])
+            seen[sy][sx] = True
+            comp = []
+            while q:
+                qx, qy = q.popleft()
+                comp.append((qx, qy))
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = qx + dx, qy + dy
+                    if 0 <= nx < cw and 0 <= ny < ch and skin[ny][nx] and not seen[ny][nx]:
+                        seen[ny][nx] = True
+                        q.append((nx, ny))
+            if len(comp) > len(best):
+                best = comp
+
+mask = [[False] * cw for _ in range(ch)]
+if len(best) >= 200:
+    for mx, my in best:
+        mask[my][mx] = True
+    outside = [[False] * cw for _ in range(ch)]
+    q = deque()
+    for x in range(cw):
+        for y in (0, ch - 1):
+            if not mask[y][x] and not outside[y][x]:
+                outside[y][x] = True
+                q.append((x, y))
+    for y in range(ch):
+        for x in (0, cw - 1):
+            if not mask[y][x] and not outside[y][x]:
+                outside[y][x] = True
+                q.append((x, y))
+    while q:
+        qx, qy = q.popleft()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nx, ny = qx + dx, qy + dy
+            if 0 <= nx < cw and 0 <= ny < ch and not mask[ny][nx] and not outside[ny][nx]:
+                outside[ny][nx] = True
+                q.append((nx, ny))
+    for y in range(ch):
+        for x in range(cw):
+            if not mask[y][x] and not outside[y][x]:
+                mask[y][x] = True
+    mask_img = Image.new("L", (cw, ch), 0)
+    mp = mask_img.load()
+    for y in range(ch):
+        for x in range(cw):
+            if mask[y][x]:
+                mp[x, y] = 255
+    mask_img = mask_img.filter(ImageFilter.GaussianBlur(radius=max(2.0, new_w * 0.014)))
+    mp = mask_img.load()
+else:
+    mp = None
+
 for y in range(ch):
     dy = (y - cy) / ry
     for x in range(cw):
@@ -404,6 +479,8 @@ for y in range(ch):
         else:
             t = (r - 0.90) / 0.10
             a = int(round(255.0 * 0.5 * (1.0 + math.cos(math.pi * t))))
+        if mp is not None:
+            a = min(a, mp[x, y])
         cr, cg, cb, _ = px[x, y]
         px[x, y] = (cr, cg, cb, a)
 
@@ -431,6 +508,92 @@ print(json.dumps([x0, y0, x1, y1]))
         return json.loads(proc.stdout.strip().splitlines()[-1])
 
 
+def _match_face_skin_tone(
+    base_img: bpy.types.Image,
+    face_img: bpy.types.Image,
+    low_obj: bpy.types.Object,
+    face_z_min: float,
+    face_z_max: float,
+    work_dir: Path,
+) -> dict:
+    """Tint the skin pixels of the 2D face crop to the baked body/face skin tone."""
+    import numpy as np
+
+    def srgb_to_lin(v):
+        return np.where(v <= 0.04045, v / 12.92, np.power((v + 0.055) / 1.055, 2.4))
+
+    def lin_to_srgb(v):
+        return np.where(v <= 0.0031308, v * 12.92, 1.055 * np.power(np.clip(v, 0.0, None), 1.0 / 2.4) - 0.055)
+
+    bw, bh = base_img.size
+    base_px = np.empty(bw * bh * 4, dtype=np.float32)
+    base_img.pixels.foreach_get(base_px)
+    base_px = base_px.reshape(bh, bw, 4)
+
+    me = low_obj.data
+    uv_layer = me.uv_layers.active or me.uv_layers[0]
+    uv_data = uv_layer.data
+    mat3 = low_obj.matrix_world.to_3x3()
+    target_samples = []
+    for poly in me.polygons:
+        for li in poly.loop_indices:
+            v = me.vertices[me.loops[li].vertex_index]
+            vw = low_obj.matrix_world @ v.co
+            nw = (mat3 @ v.normal).normalized()
+            if not (face_z_min <= vw.z <= face_z_max and abs(vw.x) <= 0.10 and nw.y < -0.40):
+                continue
+            u, vv = uv_data[li].uv
+            x = int((u % 1.0) * bw) % bw
+            y = int((vv % 1.0) * bh) % bh
+            c = base_px[y, x, :3]
+            lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+            if c[0] > 0.50 and c[0] > c[1] * 1.15 and c[0] > c[2] * 1.10 and c[1] > 0.20 and lum > 0.30:
+                target_samples.append(c)
+
+    fw, fh = face_img.size
+    face_px = np.empty(fw * fh * 4, dtype=np.float32)
+    face_img.pixels.foreach_get(face_px)
+    face_px = face_px.reshape(fh, fw, 4)
+    rgb = face_px[..., :3]
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    skin_mask = (r > 0.55) & (r > g + 0.10) & (g > b + 0.03) & (b > 0.25) & ((r - b) > 0.18) & (g > 0.30)
+
+    if len(target_samples) < 20 or int(skin_mask.sum()) < 100:
+        return {"applied": False, "reason": "not enough skin samples"}
+
+    target = np.median(np.array(target_samples, dtype=np.float32), axis=0)
+    source = np.median(rgb[skin_mask], axis=0)
+    gain_lin = np.clip(srgb_to_lin(target) / srgb_to_lin(source), 0.25, 2.0)
+    matched = lin_to_srgb(np.clip(srgb_to_lin(rgb) * gain_lin, 0.0, 1.0))
+
+    soft = skin_mask.astype(np.float32)
+    soft = (
+        soft
+        + np.roll(soft, 1, axis=0)
+        + np.roll(soft, -1, axis=0)
+        + np.roll(soft, 1, axis=1)
+        + np.roll(soft, -1, axis=1)
+    ) / 5.0
+    soft = soft[..., None]
+    face_px[..., :3] = rgb * (1.0 - soft) + matched * soft
+    face_img.pixels.foreach_set(face_px.ravel())
+    face_img.update()
+
+    matched_path = work_dir / "face_crop_skinmatched.png"
+    face_img.filepath_raw = str(matched_path)
+    face_img.file_format = "PNG"
+    face_img.save()
+
+    return {
+        "applied": True,
+        "source_skin_srgb": [round(float(x), 3) for x in source],
+        "target_skin_srgb": [round(float(x), 3) for x in target],
+        "target_skin_linear": [round(float(x), 4) for x in srgb_to_lin(target)],
+        "gain_linear": [round(float(x), 3) for x in gain_lin],
+        "skin_pixels_matched": int(skin_mask.sum()),
+    }
+
+
 def apply_frontal_face_projection(
     low_obj: bpy.types.Object,
     face_crop_png: Path,
@@ -452,16 +615,29 @@ def apply_frontal_face_projection(
             front_xs.append(vw.x)
             front_zs.append(vw.z)
 
+    face_img = bpy.data.images.load(str(face_crop_png), check_existing=False)
+    face_img.colorspace_settings.name = "sRGB"
+    crop_w, crop_h = face_img.size
+    crop_aspect = crop_w / float(max(1, crop_h))
+
     if len(front_xs) < 20:
-        face_x_min, face_x_max = -0.095, 0.095
-        face_z_min, face_z_max = mn.z + 0.84 * h, mn.z + 0.94 * h
+        face_cx, face_cz = 0.0, mn.z + 0.89 * h
+        raw_w = 0.19
+        span_z = 0.10 * h
+        span_x = min(span_z * crop_aspect, raw_w * 1.05)
     else:
         raw_x_min, raw_x_max = min(front_xs), max(front_xs)
         raw_z_min, raw_z_max = min(front_zs), max(front_zs)
-        px = max(0.004, 0.04 * (raw_x_max - raw_x_min))
-        pz = max(0.004, 0.04 * (raw_z_max - raw_z_min))
-        face_x_min, face_x_max = raw_x_min - px, raw_x_max + px
-        face_z_min, face_z_max = raw_z_min - pz, raw_z_max + pz
+        face_cx = 0.5 * (raw_x_min + raw_x_max)
+        face_cz = 0.5 * (raw_z_min + raw_z_max)
+        raw_w = max(1e-4, raw_x_max - raw_x_min)
+        raw_h = max(1e-4, raw_z_max - raw_z_min)
+        # Keep the source crop aspect ratio (no horizontal stretching) and extend the
+        # vertical span so the chin reaches the raw face/neck boundary.
+        span_z = raw_h * 1.12
+        span_x = min(span_z * crop_aspect, raw_w * 1.05)
+    face_x_min, face_x_max = face_cx - 0.5 * span_x, face_cx + 0.5 * span_x
+    face_z_min, face_z_max = face_cz - 0.5 * span_z, face_cz + 0.5 * span_z
 
     span_x = max(1e-4, face_x_max - face_x_min)
     span_z = max(1e-4, face_z_max - face_z_min)
@@ -476,8 +652,7 @@ def apply_frontal_face_projection(
     if base_img is None:
         raise RuntimeError("Base Color image missing on low_obj for face projection.")
 
-    face_img = bpy.data.images.load(str(face_crop_png), check_existing=False)
-    face_img.colorspace_settings.name = "sRGB"
+    skin_match = _match_face_skin_tone(base_img, face_img, low_obj, face_z_min, face_z_max, work_dir)
 
     proj_img = bpy.data.images.new(name="Char15F_BaseColor", width=tex_size, height=tex_size, alpha=False)
     proj_img.colorspace_settings.name = "sRGB"
@@ -555,6 +730,65 @@ def apply_frontal_face_projection(
     fac_mul2.inputs[1].default_value = clamped_strength
     nt.links.new(fac_mul1.outputs["Value"], fac_mul2.inputs[0])
 
+    # Clean the baked raw facial features (blurry brows/eyes/lips) to flat skin tone inside
+    # the face region before layering the sharp 2D face crop on top.
+    base_clean = base_tex.outputs["Color"]
+    if skin_match.get("applied"):
+        def math_node(op, a=None, b=None, clamp=False):
+            n = nt.nodes.new("ShaderNodeMath")
+            n.operation = op
+            n.use_clamp = clamp
+            if a is not None:
+                if hasattr(a, "is_output"):
+                    nt.links.new(a, n.inputs[0])
+                else:
+                    n.inputs[0].default_value = a
+            if b is not None:
+                if hasattr(b, "is_output"):
+                    nt.links.new(b, n.inputs[1])
+                else:
+                    n.inputs[1].default_value = b
+            return n.outputs["Value"]
+
+        u_val = u_div.outputs["Value"]
+        v_val = v_div.outputs["Value"]
+
+        def window_box(vx, u_lo, u_hi, v_lo, v_hi, soft):
+            wu = math_node(
+                "MULTIPLY",
+                math_node("DIVIDE", math_node("SUBTRACT", vx, u_lo), soft, clamp=True),
+                math_node("DIVIDE", math_node("SUBTRACT", u_hi, vx), soft, clamp=True),
+            )
+            wv = math_node(
+                "MULTIPLY",
+                math_node("DIVIDE", math_node("SUBTRACT", v_val, v_lo), soft, clamp=True),
+                math_node("DIVIDE", math_node("SUBTRACT", v_hi, v_val), soft, clamp=True),
+            )
+            return math_node("MULTIPLY", wu, wv)
+
+        # Clean the raw blurry facial features (central face) and the wide raw brow
+        # tails (brow band) while keeping the raw hairline and side hair intact.
+        central_box = window_box(u_val, 0.14, 0.86, 0.08, 0.72, 0.05)
+        brow_box = window_box(u_val, 0.04, 0.97, 0.47, 0.60, 0.04)
+        clean_shape = math_node("MAXIMUM", central_box, brow_box)
+        clean_gate = math_node("DIVIDE", ny_neg.outputs["Value"], 0.25, clamp=True)
+        fill_fac = math_node("MULTIPLY", clean_shape, clean_gate)
+
+        skin_color = nt.nodes.new("ShaderNodeRGB")
+        lin = skin_match["target_skin_linear"]
+        skin_color.outputs[0].default_value = (lin[0], lin[1], lin[2], 1.0)
+        clean_mix = nt.nodes.new("ShaderNodeMix")
+        clean_mix.data_type = "RGBA"
+        clean_mix.blend_type = "MIX"
+        c_fac = clean_mix.inputs.get("Factor", clean_mix.inputs[0])
+        c_a = clean_mix.inputs.get("A", clean_mix.inputs[6])
+        c_b = clean_mix.inputs.get("B", clean_mix.inputs[7])
+        c_res = clean_mix.outputs.get("Result", clean_mix.outputs[2])
+        nt.links.new(fill_fac, c_fac)
+        nt.links.new(base_tex.outputs["Color"], c_a)
+        nt.links.new(skin_color.outputs[0], c_b)
+        base_clean = c_res
+
     mix_node = nt.nodes.new("ShaderNodeMix")
     mix_node.data_type = "RGBA"
     mix_node.blend_type = "MIX"
@@ -563,7 +797,7 @@ def apply_frontal_face_projection(
     mix_b = mix_node.inputs.get("B", mix_node.inputs[7])
     mix_res = mix_node.outputs.get("Result", mix_node.outputs[2])
     nt.links.new(fac_mul2.outputs["Value"], mix_fac)
-    nt.links.new(base_tex.outputs["Color"], mix_a)
+    nt.links.new(base_clean, mix_a)
     nt.links.new(face_tex.outputs["Color"], mix_b)
     nt.links.new(mix_res, emit_node.inputs["Color"])
     nt.links.new(emit_node.outputs["Emission"], out_node.inputs["Surface"])
@@ -615,6 +849,7 @@ def apply_frontal_face_projection(
         "face_bounds_x": [round(face_x_min, 4), round(face_x_max, 4)],
         "face_bounds_z": [round(face_z_min, 4), round(face_z_max, 4)],
         "blend_strength": round(clamped_strength, 3),
+        "skin_match": skin_match,
     }
 
 
