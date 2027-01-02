@@ -6,10 +6,6 @@
 
 ## Reserve `ENGINE`
 
-## `DEV-32` · `P2` · `OPEN` — `SimClock` & `LocalTimeView` Zeitzonen-/DST-Tests
-- **Ziel-Dateien:** `test/core/time/local_time_dst_test.dart` (neu; lesend `lib/core/time/local_time_view.dart`, `lib/core/time/sim_clock.dart`)
-- Testet Sommer-/Winterzeit-Übergänge (Europe/Berlin) ohne negative Dauern oder verschobene Tagesgrenzen.
-
 ## `DEV-33` · `P1` · `OPEN` — `SaveMigration` Versions-Sprung- & Fallback-Tests
 - **Ziel-Dateien:** `test/data/save/save_migration_edge_cases_test.dart` (neu; lesend `lib/data/save/`)
 - Prüft Migration älterer Save-Schemata, unbekannte Felder und sichere Wiederherstellung ohne Datenverlust.
@@ -79,10 +75,6 @@
 ## `CHAR-25` · `P1` · `OPEN` — Welle-1-NPC-Batch (`c02` S01, `c06` S02, `c03` S08) (`C3`)
 - **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `game_assets/runtime/characters/manifest.json` (neu/erweitert)
 - Startet nach erfolgreichem `CHAR-15I`-Testrun die Batch-Konvertierung für `c02_handwerker_flanell`, `c06_frau_weste_gartenschere` und `c03_mann_beanie_jeansjacke` (`14–16k` Tris).
-
-## `CHAR-26` · `P1` · `OPEN` — Welle-2-Avatare & Stadt-NPCs (`c04`, `c05`, `c08`, `c09`, `c11`–`c16`; ohne `c10` Katze) (`C3`)
-- **Ziel-Dateien:** `docs/implementation/char/CHAR-wave2-batch.md` (neu), `game_assets/runtime/characters/manifest.json`
-- Batch-Verarbeitung der restlichen A-Pose-Quellen inkl. Polygon-/Lizenzreport. `c10_katze_orange` bleibt strikt ausgeschlossen vom 22-Bone-Humanoid-Rig.
 
 ## `PLANT-02` · `P1` · `OPEN` — 2D-Topf-Anker & Boden-Einbettung für 3 Töpfe im Growzelt (`P3`)
 - **Ziel-Dateien:** `lib/game/plant_3d_tent_overlay.dart`, `test/game/plant_pot_anchor_test.dart` (neu)
@@ -193,26 +185,6 @@
 - Formatiert Multi-Charakter-Pipeline-Läufe als kompakte Markdown-Tabelle inkl. Unit-Tests (ohne GPU).
 
 ## Reserve `CONTENT`
-
-## `CONTENT-53` · `P2` · `OPEN` — EN-Spiegel `T1_E04` (`needsReview`)
-- **Ziel-Dateien:** `docs/content_review/en/t1/T1_E04.md` (neu; Basis: `docs/content_review/t1/T1_E04.md`)
-- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
-
-## `CONTENT-54` · `P2` · `OPEN` — EN-Spiegel `T1_E05` (`needsReview`)
-- **Ziel-Dateien:** `docs/content_review/en/t1/T1_E05.md` (neu; Basis: `docs/content_review/t1/T1_E05.md`)
-- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
-
-## `CONTENT-55` · `P2` · `OPEN` — EN-Spiegel `T1_E06` (`needsReview`)
-- **Ziel-Dateien:** `docs/content_review/en/t1/T1_E06.md` (neu; Basis: `docs/content_review/t1/T1_E06.md`)
-- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
-
-## `CONTENT-56` · `P1` · `OPEN` — EN-Spiegel `T8_E01` (`needsReview`)
-- **Ziel-Dateien:** `docs/content_review/en/t8/T8_E01.md` (neu; Basis: `docs/content_review/t8/T8_E01.md`)
-- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
-
-## `CONTENT-57` · `P1` · `OPEN` — EN-Spiegel `T8_E02` (`needsReview`)
-- **Ziel-Dateien:** `docs/content_review/en/t8/T8_E02.md` (neu; Basis: `docs/content_review/t8/T8_E02.md`)
-- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
 
 ## `CONTENT-58` · `P1` · `OPEN` — EN-Spiegel `T8_E03` (`needsReview`)
 - **Ziel-Dateien:** `docs/content_review/en/t8/T8_E03.md` (neu; Basis: `docs/content_review/t8/T8_E03.md`)

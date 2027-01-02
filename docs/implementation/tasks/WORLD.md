@@ -76,3 +76,7 @@
 - **Code-SHA:** `c7ea2899bf334c8a6761ec2f66203369c92292b9`
 - **Ziel-Dateien:** `lib/game/character/npc_lod_manager.dart` (neu), `test/game/character/npc_lod_manager_test.dart` (neu)
 - Begrenzt aktive 3D-Figuren pro Szene auf max. `3`, recycelt geladene Modelle sauber und hält Textur-/RAM-Verbrauch stabil.
+
+## `CHAR-26` · `P1` · `OPEN` — Welle-2-Avatare & Stadt-NPCs (`c04`, `c05`, `c08`, `c09`, `c11`–`c16`; ohne `c10` Katze) (`C3`)
+- **Ziel-Dateien:** `docs/implementation/char/CHAR-wave2-batch.md` (neu), `game_assets/runtime/characters/manifest.json`
+- Batch-Verarbeitung der restlichen A-Pose-Quellen inkl. Polygon-/Lizenzreport. `c10_katze_orange` bleibt strikt ausgeschlossen vom 22-Bone-Humanoid-Rig.

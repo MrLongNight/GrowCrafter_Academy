@@ -15,21 +15,27 @@
 - **Ziel-Dateien:** `docs/content_review/dialogs/npc_oneliners.json` (neu)
 - Kurze, zitierfähige Comic-Sprüche für `ComicSpeechBubble` (DE/EN, `reviewStatus: needsReview`).
 
-## `CONTENT-49` · `P1` · `READY_FOR_QM` — 35-Fragen-Stufenexam-Pool `T9_S1`
-- **Ziel-Dateien:** `docs/content_review/pools/exams/T9_S1_exam_pool.json` (neu; Basis: `docs/content_review/t9/T9_E01..05.md`)
-- Commit-SHA: `b1de0f805ef64323ffe96dbb2149b665813dd6c9`.
-- 35 eindeutige Fragen (7 je Dossier), IDs eindeutig, je 4 eindeutige Antworten, correctIndex 0–3, mindestens 3 HTTPS-Hosts je Frage; alle `reviewStatus: needsReview`. Schema-Selbstprüfung am gespeicherten JSON bestanden; D-076 (docs-only), kein CI-Lauf erforderlich.
-
-## `CONTENT-50` · `P1` · `READY_FOR_QM` — EN-Spiegel `T1_E01` (`needsReview`)
-- **Ziel-Dateien:** `docs/content_review/en/t1/T1_E01.md` (neu; Basis: `docs/content_review/t1/T1_E01.md`)
-- Strukturgleiche englische Übersetzung inkl. Frontmatter; gespeicherte Datei geprüft (Frontmatter, Pflichtfelder, Kernabschnitte), `reviewStatus: needsReview`.
-- Commit-SHA: `7e802873420bf7aa831feea2b7340cf0df7122ee`; D-076 (docs-only), kein CI-Lauf erforderlich.
-
-## `CONTENT-51` · `P1` · `READY_FOR_QM` — EN-Spiegel `T1_E02` (`needsReview`)
-- **Ziel-Dateien:** `docs/content_review/en/t1/T1_E02.md` (neu; Basis: `docs/content_review/t1/T1_E02.md`)
-- Commit-SHA: `a31e9e0e4a646bcaf5dfeffc2d2ac78ea84ceae5`.
-- Gespeicherte Datei erneut abgerufen; Frontmatter, `needsReview` und alle Kernabschnitte geprüft. Docs-only nach D-076; kein CI-Lauf erforderlich.
-
-## `CONTENT-52` · `P1` · `READY_FOR_QM` — EN-Spiegel `T1_E03` (`needsReview`)
+## `CONTENT-52` · `P1` · `REWORK` — EN-Spiegel `T1_E03` (`needsReview`)
+- **REWORK (QM 2027-01-02T15:39Z):** EN-Spiegel weicht strukturell von der DE-Vorlage `docs/content_review/t1/T1_E03.md` ab: der gesamte Abschnitt `# Fragenpool-Entwurf` (5 Fragen mit Optionen A–D und richtiger Antwort) fehlt (EN 95 statt 130 Zeilen, 13 statt 14 Überschriften); Abschnitt übersetzen und ergänzen, danach erneut READY_FOR_QM.
 - **Ziel-Dateien:** `docs/content_review/en/t1/T1_E03.md` (neu; Basis: `docs/content_review/t1/T1_E03.md`)
 - Strukturgleiche englische Übersetzung inkl. Frontmatter gespeichert und erneut abgerufen; Frontmatter, `needsReview`, Kernabschnitte und alle drei Dossier-DOIs geprüft. Commit-SHA: `3dd4a69b151bd817be06eff5134508f82d293b45`; D-076 (docs-only), kein CI-Lauf erforderlich.
+
+## `CONTENT-53` · `P2` · `OPEN` — EN-Spiegel `T1_E04` (`needsReview`)
+- **Ziel-Dateien:** `docs/content_review/en/t1/T1_E04.md` (neu; Basis: `docs/content_review/t1/T1_E04.md`)
+- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
+
+## `CONTENT-54` · `P2` · `OPEN` — EN-Spiegel `T1_E05` (`needsReview`)
+- **Ziel-Dateien:** `docs/content_review/en/t1/T1_E05.md` (neu; Basis: `docs/content_review/t1/T1_E05.md`)
+- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
+
+## `CONTENT-55` · `P2` · `OPEN` — EN-Spiegel `T1_E06` (`needsReview`)
+- **Ziel-Dateien:** `docs/content_review/en/t1/T1_E06.md` (neu; Basis: `docs/content_review/t1/T1_E06.md`)
+- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
+
+## `CONTENT-56` · `P1` · `OPEN` — EN-Spiegel `T8_E01` (`needsReview`)
+- **Ziel-Dateien:** `docs/content_review/en/t8/T8_E01.md` (neu; Basis: `docs/content_review/t8/T8_E01.md`)
+- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
+
+## `CONTENT-57` · `P1` · `OPEN` — EN-Spiegel `T8_E02` (`needsReview`)
+- **Ziel-Dateien:** `docs/content_review/en/t8/T8_E02.md` (neu; Basis: `docs/content_review/t8/T8_E02.md`)
+- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
