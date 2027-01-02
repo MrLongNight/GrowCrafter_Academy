@@ -70,9 +70,10 @@
 - **Ziel-Dateien:** `test/core/sim/harvest/drying_cure_edge_cases_test.dart` (neu; lesend `lib/core/sim/harvest/harvest_process.dart`, `lib/core/config/harvest_config.dart`)
 - Verifiziert Schimmelrisiko bei hoher Feuchte, Qualitätsverlust bei Übertrocknung und deterministisches Curing-Ende.
 
-## `GAME-16` · `P1` · `IN_PROGRESS` — `Diagnosis` Symptom-Priorisierung & Konflikt-Tests
-- **Status:** `IN_PROGRESS`
+## `GAME-16` · `P1` · `READY_FOR_QM` — `Diagnosis` Symptom-Priorisierung & Konflikt-Tests
+- **Status:** `READY_FOR_QM`
 - **Code-SHA:** `7a79c08d3e35f4050ef7f5b06047e2eae491fac3`
+- **CI-Nachweis:** DEV · Build Pipeline #721 (`53228661326`) · SUCCESS
 - **Ziel-Dateien:** `test/core/sim/diagnosis/diagnosis_priority_test.dart` (neu; lesend `lib/core/sim/diagnosis/diagnosis.dart`)
 - Prüft kombinierte Stresszustände (Hitze + Trockenheit + Nährstoffmangel) auf stabile, reproduzierbare Befundreihenfolge.
 
