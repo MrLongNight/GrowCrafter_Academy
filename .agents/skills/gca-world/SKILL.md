@@ -20,6 +20,7 @@ Du bist der **`WORLD`-Spezialist** für das GitHub-Repository `MrLongNight/GrowC
   - Aktualisiere einfach `tools/character_factory/kaggle/dispatch_queue.json` auf `main` (`activeRequest.enabled: true`, neue `requestId`, `mode: "full_character"` oder `"cleanup_and_face"`).
   - GitHub Actions startet `CHAR · Kaggle GPU Pipeline` daraufhin **vollautomatisch** (kein `[skip ci]` verwenden!).
   - **Katzen-Schutz:** `c10_katze_orange` ist ein Vierbeiner und darf **niemals** durch die 22-Bone-Humanoid-Pipeline geschickt werden.
+  - **Kollisionsschutz `/3d-designer`:** Tasks mit `(/3d-designer)` im Titel (z. B. `CHAR-15E`, `CHAR-15I`) gehören Freebuff Chat 3 (lokales Blender 4.2.21 LTS) — **überspringen**, niemals als `BLOCKED` markieren, sofort den nächsten `REWORK`/`OPEN`-Task wählen.
 
 ## Ablauf pro Lauf (exakt 1 Task)
 1. **Zuerst `REWORK` / `IN_PROGRESS` gegen `DEV · Build Pipeline` prüfen** (`pre-commit.ci` ignorieren):

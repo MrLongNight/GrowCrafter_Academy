@@ -27,4 +27,4 @@ Rolle: **Freebuff Chat 2** (lokales Flutter SDK verfügbar). Arbeite direkt auf 
 - **NIEMALS** Features, Assets oder Dateien ohne Nutzer-JA löschen.
 - Jedes neue nicht-ARB `Text('...')` in `lib/` braucht `// l10n-ignore: <Grund>` (oder ARB-Eintrag).
 - Keine PRs, keine Umbauten außerhalb der CI-Fehlerursache, keine Lane-Verwaltung (das macht `/ops-manager`).
-- CI-Fixes per `python3 tool/ci/append_event.py --agent ci-fix --lane CI ...` in `ops/events.ndjson` protokollieren; `ntfy`-Alerts laufen zentral über `ops-watchdog.yml` (`tool/ci/notify_gate.py`).
+- CI-Fixes per `python3 tool/ci/append_event.py --agent ci-fix --lane CI ...` in `ops/events.ndjson` protokollieren. **Kein lokales `ntfy` nötig** — Push-Alerts laufen zentral über `ops-watchdog.yml` (`tool/ci/notify_gate.py`).

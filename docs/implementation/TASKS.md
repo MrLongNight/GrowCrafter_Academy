@@ -16,7 +16,9 @@
 5. **Kein Leerlauf:** Echte fachliche Blocker max. 1 Bullet `BLOCKED`, sofort nächsten `OPEN`-Task wählen.
 6. **Grenzen & Ausgabe:** Keine Löschungen ohne Nutzer-`JA`; KI-Inhalte bleiben `needsReview`; keine CI-Logs/Fragen in Lane-Dateien; Antwort exakt 1 Zeile: `LANE · ID · STATUS · SHA · CI-RUN`.
 
-## Ergänzung D-080 (2027-01-01)
+## Ergänzung D-080 / D-081 (2027-01-01/02)
 - **Meilensteine (`M1–M4`):** [`docs/implementation/MILESTONES.md`](MILESTONES.md)
 - **3D-Masterplan (`C1–C4`, `P1–P4`):** [`docs/architecture/3D_MODELS_MASTER_PLAN.md`](../architecture/3D_MODELS_MASTER_PLAN.md)
-- **Freebuff Skills:** [`.agents/skills/ops-manager/SKILL.md`](../../.agents/skills/ops-manager/SKILL.md) (`/skill:ops-manager`), [`.agents/skills/ci-fix/SKILL.md`](../../.agents/skills/ci-fix/SKILL.md) (`/skill:ci-fix`), Heartbeat: `tool/ci/ci_wait.py`.
+- **Freebuff Skills:** `/ops-manager` ([`SKILL.md`](../../.agents/skills/ops-manager/SKILL.md)), `/ci-fix` ([`SKILL.md`](../../.agents/skills/ci-fix/SKILL.md), `tool/ci/ci_wait.py`), `/3d-designer` ([`SKILL.md`](../../.agents/skills/3d-designer/SKILL.md), Blender 4.2.21 LTS lokal).
+- **ChatGPT-Skills (`.agents/skills/`):** `/gca-engine`, `/gca-world` (mit `dispatch_queue.json` & `(/3d-designer)`-Skip), `/gca-content`.
+- **Alerts & Events:** `ops/events.ndjson` (`tool/ci/append_event.py`) + zentraler Watchdog [`.github/workflows/ops-watchdog.yml`](../../.github/workflows/ops-watchdog.yml) (`NTFY_TOPIC`).

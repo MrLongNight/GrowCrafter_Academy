@@ -27,3 +27,4 @@ Du bist der **3D-Designer** für `MrLongNight/GrowCrafter_Academy` (`main`, kein
 - **`c10_katze_orange`** ist ein Vierbeiner und darf **niemals** ins 22-Bone-Humanoid-Rig.
 - **Keine Löschungen** von alten Assets/Dateien ohne explizites Nutzer-`JA`.
 - Ausgabe: max. **6 Zeilen** (Task, Tris/MB, Textur-Check, visuelle Prüfung, SHA, nächster Schritt).
+- **Kein lokales `ntfy` nötig** — Push-Alerts laufen zentral über `ops-watchdog.yml` (`tool/ci/notify_gate.py`).

@@ -1,16 +1,16 @@
-# Workflow-Playbook (`D-080` — 4-Stufen-Modell mit Skills & Custom GPTs)
+# Workflow-Playbook (`D-081` — Hybrid-Modell mit `.agents/skills/`, Blender & Watchdog)
 
-> **Ziel:** Google AI Pro (Antigravity) nur noch für strategische Planung & komplexe Aufgaben on-demand nutzen; Freebuff übernimmt den lokalen Ops-/QM- und CI-Fix-Takt per `/ops-manager` & `/ci-fix` (+ `tool/ci/ci_wait.py`); die 3 ChatGPT-Lanes laufen token-minimal als Custom GPTs (`@GCA-Engine`, `@GCA-World`, `@GCA-Content`).
+> **Ziel:** Google AI Pro (Antigravity) nur noch für strategische Planung & komplexe Aufgaben on-demand nutzen; Freebuff übernimmt `/ops-manager`, `/ci-fix` (+ `tool/ci/ci_wait.py`) und `/3d-designer` (Blender 4.2.21 LTS lokal); die 3 ChatGPT-Lanes laufen token-minimal über `.agents/skills/gca-*`. **Push-Alerts laufen zentral über `ops-watchdog.yml` — Freebuff braucht kein `ntfy`.**
 
 ## Rollen
 | Stufe | Tool / Agent | Aufgabe | Aufruf / Takt |
 | --- | --- | --- | --- |
 | 0 | **CEO (Nutzer)** | Produktentscheidungen, `approved`, Lösch-/Optik-/Release-`JA` | bei Bedarf |
-| 1 | **Antigravity (Google AI Pro)** | Strategischer Architekt: `BACKLOG.md` & `MILESTONES.md` planen, komplexe Bugfixes | **nur auf Abruf** (`/gca`, `/gca plan`, `/gca fix`, `/gca apk`) |
+| 1 | **Antigravity (Google AI Pro)** | Strategischer Architekt: `BACKLOG.md` & `MILESTONES.md` planen, komplexe Bugfixes | **nur auf Abruf** (`/gca`, `/gca fill`, `/gca plan`, `/gca fix`, `/gca apk`) |
 | 2 | **Freebuff Chat 1 (`/ops-manager`)** | `READY_FOR_QM` per **Anti-False-Done 3-Punkte-Gate** prüfen, `REWORK` setzen, `STALLED` melden, **Häppchen aus `BACKLOG.md`** auf **`6 OPEN`** pro Lane freigeben | on-demand / periodisch |
 | 3 | **Freebuff Chat 2 (`/ci-fix`)** | **Check-First**-Loop mit Heartbeat-Script `tool/ci/ci_wait.py`: rote `DEV · Build Pipeline` lokal fixen, bei Leerlauf sauber stoppen (`Exit 20`) | endliche Runden, Auto-Stopp |
 | 3b | **Freebuff Chat 3 (`/3d-designer`)** | Lokales **Blender 4.2.21 LTS** (Cycles CPU): Gesichts-Feinschliff (`--face-crop`), 22-Bone-Rigging (`CHAR-15E`), Blendshapes, 3D-Pflanzen & Quadruped-Rig (`c10`) | on-demand bei `CHAR-*`/`PLANT-*` |
-| 4 | **3 ChatGPT Custom GPTs** | Je Lauf exakt 1 Task direkt auf `main`, Antwort max. 1 Zeile | 9-Min.-Trigger mit `@GCA-*` |
+| 4 | **3 ChatGPT-Spezialisten (`.agents/skills/`)** | Je Lauf exakt 1 Task direkt auf `main`, Antwort max. 1 Zeile (`(/3d-designer)` überspringen!) | 9-Min.-Trigger mit `/gca-engine`, `/gca-world`, `/gca-content` |
 
 ## Warum `ci_wait.py` statt `sleep 600` (Freebuff)
 - Freebuff führt `run_terminal_command` **synchron/blockierend** aus — rohes `sleep 600` oder `while true` friert den Chat stumm ein.

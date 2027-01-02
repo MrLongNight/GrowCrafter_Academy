@@ -20,6 +20,7 @@ Rolle: **Freebuff Chat 1** (Aufgaben prüfen, abnehmen, `REWORK` setzen & häppc
    - Prüfe `gh run list --workflow=char-kaggle.yml --limit 3 --json databaseId,status,conclusion,displayTitle,createdAt`.
    - Wenn ein neuer `CHAR-*`-Task einen Lauf benötigt und kein passender Run läuft, starte ihn direkt via `gh workflow run char-kaggle.yml ...` (oder über `tools/character_factory/kaggle/dispatch_queue.json`, niemals `c10_katze_orange`).
    - Ist ein `char-kaggle.yml`-Run erfolgreich (`success`) beendet und liegt ein `char-clean-*`-Vergleichsblatt vor, setze den zugehörigen Task auf `REVIEW` (Run-ID + Artifact-Link) und melde ihn in der CEO-Aktion-Zeile zur schnellen Ja/Nein-Abnahme (niemals selbst optisch freigeben!).
+   - Tasks mit `(/3d-designer)` im Titel (`CHAR-15E`, `CHAR-15I`, …) bleiben für Freebuff Chat 3 (`/3d-designer`) reserviert — nicht von ChatGPT `gca-world` erwarten.
 3. **Blocker & Leerlauf prüfen:**
    Aus `ci_status.py` die Zeile `STALLED:` sowie `REVIEW`/`BLOCKED`-Tasks kurz erfassen. Keine Nutzer-Freigaben (`approved`, Lösch-/Optik-/Release-`JA`) selbst erteilen — nur im Output melden.
 4. **Aufgaben häppchenweise freigeben (`BACKLOG.md` → `tasks/<LANE>.md`):**
@@ -37,4 +38,4 @@ Rolle: **Freebuff Chat 1** (Aufgaben prüfen, abnehmen, `REWORK` setzen & häppc
 - **NIEMALS** Tasks ohne erfülltes 3-Punkte-QM-Gate schließen.
 - **NIEMALS** Features, Assets oder Dateien ohne Nutzer-JA löschen; KI-Inhalte bleiben `needsReview`.
 - **NIEMALS** rohes `sleep > 30s` oder `while true` in Bash ausführen — für Wartezyklen ausschließlich `python3 tool/ci/ci_wait.py` nutzen.
-- Abschlüsse/REWORK per `python3 tool/ci/append_event.py --agent ops-manager --lane OPS ...` in `ops/events.ndjson` protokollieren; `ntfy`-Alerts sendet zentral `.github/workflows/ops-watchdog.yml` (`tool/ci/notify_gate.py`).
+- Abschlüsse/REWORK per `python3 tool/ci/append_event.py --agent ops-manager --lane OPS ...` in `ops/events.ndjson` protokollieren. **Kein lokales `ntfy` nötig** — Push-Alerts sendet zentral `.github/workflows/ops-watchdog.yml` (`tool/ci/notify_gate.py`).
