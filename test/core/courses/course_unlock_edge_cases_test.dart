@@ -25,7 +25,7 @@ void main() {
 
     test('an incomplete part does not unlock its category or course', () {
       final state = UnlockService.completePart(
-        progress: const CourseProgress(courseId: 'botany', partId: 'intro'),
+        progress: CourseProgress(courseId: 'botany', partId: 'intro'),
         part: _part('intro'),
         courseType: CourseType.basic,
         examsEnabled: false,
