@@ -188,8 +188,8 @@ void main() {
         expect(growshop.products, hasLength(148));
         expect(seedshop.shopId, 'S02_seedshop');
         expect(seedshop.breeders, hasLength(6));
-        expect(seedshop.products, hasLength(34));
-        expect(seedshop.productById('clone_t1_01')?.unitType, 'clone');
+        expect(seedshop.products, hasLength(35));
+        expect(seedshop.productById('clone_t2_01')?.unitType, 'clone');
         expect(growshop.toJson(), growshopSource);
         expect(seedshop.toJson(), seedshopSource);
       },

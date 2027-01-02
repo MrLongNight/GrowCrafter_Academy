@@ -439,7 +439,7 @@ void main() {
     expect(seedEntry.remainingUnits, greaterThanOrEqualTo(3));
 
     // Clones remain strictly disabled even when T8_E01 & T8_E03 are complete.
-    final buyClone = find.byKey(const Key('seedshop-buy-clone_t1_01'));
+    final buyClone = find.byKey(const Key('seedshop-buy-clone_t2_01'));
     await tester.scrollUntilVisible(
       buyClone,
       400,

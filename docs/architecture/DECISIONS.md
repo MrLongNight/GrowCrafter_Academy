@@ -156,3 +156,6 @@
   2. **100 % CC0 + Eigenleistung:** Der 3D-Pflanzen-Baukasten ([`PLANT_3D_TECHNIK_KONZEPT_V7.md`](PLANT_3D_TECHNIK_KONZEPT_V7.md)) und der Ersatz für `hero_cannabis_v1.glb` (`D3D-PLANT-01`, `D3D-PLANT-02`) basieren ausschließlich auf `hemp_bs.blend` (**CC0 1.0 Universal**) sowie eigener prozeduraler Blender-Geometrie & eigener Comic-Textur (`/gca_fb_3d`).
   3. **Repo bleibt `PUBLIC`:** Unbegrenzte GitHub-Actions-Minuten und die kostenlose Control-PWA auf GitHub Pages bleiben dauerhaft erhalten.
   4. **Übergang:** Das alte `hero_cannabis_v1.glb` bleibt bis zur Nutzer-Abnahme der neuen CC0-Vorschau (`D3D-PLANT-01`) ungelöscht, wird danach ersetzt und optional aus der Git-Historie bereinigt.
+
+## D-086 — Echte Sortennamen & Seedshop-Katalog v2.1.2 (35 Produkte, 40–74 Blühtage) (2027-01-02)
+- **Entscheidung:** Nutzer bestätigt echte Sortennamen (`name` statt `display_name_safe_proposal`). `seedshop_catalog.json` (Schema `1.1.0`, Rev. `2.1.2`, 35 Produkte: 25 Seeds + 10 Stecklinge) und `seedshop_strain_mapping.json` (23 `mvp_playable`, 40–74 Blühtage) wurden in `game_assets/runtime/data/` übernommen; zugehörige Tests (`dmi_shop_services_test.dart`, `dmi_shops_screen_test.dart`, `academy_data_catalog_test.dart`) entsprechend angepasst.

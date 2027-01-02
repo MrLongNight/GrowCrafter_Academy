@@ -44,7 +44,7 @@ PACKAGE_SPECS: dict[str, dict[str, Any]] = {
         "expected_count": 25,
         "description": (
             "Wachstums-Bildsequenzen fürs Growzelt: 19 Seed-Strains + 6 Stecki-Strains "
-            "(Hinweis: seedshop_catalog.json führt insgesamt 15 clone_* Produkte)."
+            "(Hinweis: seedshop_catalog.json führt insgesamt 10 clone_* Produkte)."
         ),
     },
     "harvest_vessels_ui": {

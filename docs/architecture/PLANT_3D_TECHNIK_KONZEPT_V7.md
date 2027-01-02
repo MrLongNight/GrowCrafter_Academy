@@ -129,6 +129,6 @@ WICHTIG: Die Simulation darf KEINE Begrenzung der Blühzeit haben (B10).
 
 ## Teil E – Noch offen
 1. ~~Repo privat stellen~~ — **erledigt/entfällt per `D-085` (100 % CC0, Repo bleibt `PUBLIC`).**
-2. Echte Sortennamen oder `display_name_safe_proposal` (11 Sorten mit `high_trademark_or_ip`).
+2. ~~Echte Sortennamen oder `display_name_safe_proposal`~~ — **entschieden per `D-086`: echte Sortennamen nutzen (Katalog v2.1.2 + Mapping übernommen).**
 3. Referenz-Android für die Leistungstests.
 4. Visuelle Abnahme der ersten CC0-Vorschaubilder (`D3D-PLANT-01`).

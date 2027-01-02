@@ -65,7 +65,7 @@ void main() {
     expect(growshop.mvpProducts, hasLength(64));
 
     final playableStrains = strainMapping.playableStrains(seedCatalog);
-    expect(playableStrains, hasLength(17));
+    expect(playableStrains, hasLength(23));
     expect(strainMapping.entryForStrain('seedshop_seed_t1_01'), isNotNull);
   });
 
@@ -459,7 +459,7 @@ void main() {
 
     // Every single clone in seedshop_catalog.json is strictly blocked (D-065).
     final clones = seedCatalog.products.where((p) => p.unitType == 'clone');
-    expect(clones, hasLength(15));
+    expect(clones, hasLength(10));
     for (final clone in clones) {
       final res = seedshop.purchase(
         state: state,
