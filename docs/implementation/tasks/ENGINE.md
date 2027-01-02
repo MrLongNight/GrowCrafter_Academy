@@ -63,13 +63,16 @@
 - **Ziel-Dateien:** `test/core/automation/smart_monitor_evaluator_edge_cases_test.dart` (neu; lesend `lib/core/automation/smart_monitor_evaluator.dart`)
 - Prüft Alarmauslösung an exakten Temperatur-/Luftfeuchte-Grenzen, Deaktivierung bei `isEnabled=false` und fehlender Telemetrie.
 
-## `GAME-15` · `P1` · `IN_PROGRESS` — `DryingCure` Langzeit- & Über-/Untertrocknungs-Tests
-- **Status:** `IN_PROGRESS`
+## `GAME-15` · `P1` · `READY_FOR_QM` — `DryingCure` Langzeit- & Über-/Untertrocknungs-Tests
+- **Status:** `READY_FOR_QM`
 - **Code-SHA:** `726dd9a23cc3e8479de535b79abc174403c86646`
+- **CI-Nachweis:** DEV · Build Pipeline #718 (`53226505435`) · SUCCESS
 - **Ziel-Dateien:** `test/core/sim/harvest/drying_cure_edge_cases_test.dart` (neu; lesend `lib/core/sim/harvest/harvest_process.dart`, `lib/core/config/harvest_config.dart`)
 - Verifiziert Schimmelrisiko bei hoher Feuchte, Qualitätsverlust bei Übertrocknung und deterministisches Curing-Ende.
 
-## `GAME-16` · `P1` · `OPEN` — `Diagnosis` Symptom-Priorisierung & Konflikt-Tests
+## `GAME-16` · `P1` · `IN_PROGRESS` — `Diagnosis` Symptom-Priorisierung & Konflikt-Tests
+- **Status:** `IN_PROGRESS`
+- **Code-SHA:** `f7a17b5c1515c15d916e735f0bfe737f2fb1cac8`
 - **Ziel-Dateien:** `test/core/sim/diagnosis/diagnosis_priority_test.dart` (neu; lesend `lib/core/sim/diagnosis/diagnosis.dart`)
 - Prüft kombinierte Stresszustände (Hitze + Trockenheit + Nährstoffmangel) auf stabile, reproduzierbare Befundreihenfolge.
 
