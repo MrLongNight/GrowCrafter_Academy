@@ -39,7 +39,7 @@
 
 ## `WORLD-24` · `P1` · `IN_PROGRESS` — `DmiGrowshopScreen` Kategorien-Filter & Scroll-Tests
 - **Code-SHA:** `ccc72b8148490cb79fea303ae695be9595da31a2`
-- **DEV · Build Pipeline:** Push-Lauf für den Code-SHA noch nicht abrufbar; Status bleibt IN_PROGRESS.
+- **DEV · Build Pipeline:** Run `#733` (`53267859555`) · `PENDING` · Status bleibt IN_PROGRESS.
 - **Ziel-Dateien:** `test/ui/shop/dmi_growshop_filter_test.dart` (neu; lesend `lib/ui/shop/dmi_growshop_screen.dart`)
 - Widget-Test ergänzt: Kategorie-Umschaltung, gesperrter Kauf-Button und overflow-freies Layout auf 16:9 & 20:9.
 
