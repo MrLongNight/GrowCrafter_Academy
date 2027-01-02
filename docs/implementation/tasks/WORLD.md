@@ -37,9 +37,11 @@
 - **Ziel-Dateien:** `test/ui/shop/seedshop_navigation_test.dart` (neu; lesend `lib/ui/shop/seedshop_screen.dart`, `lib/game/seedshop_scene_stage.dart`)
 - Prüft Wechsel zwischen Tresen, Showroom/Schleuse und Mutterpflanzenraum sowie Semantics-Labels ≥ 48 dp.
 
-## `WORLD-24` · `P1` · `OPEN` — `DmiGrowshopScreen` Kategorien-Filter & Scroll-Tests
+## `WORLD-24` · `P1` · `IN_PROGRESS` — `DmiGrowshopScreen` Kategorien-Filter & Scroll-Tests
+- **Code-SHA:** `ccc72b8148490cb79fea303ae695be9595da31a2`
+- **DEV · Build Pipeline:** Push-Lauf für den Code-SHA noch nicht abrufbar; Status bleibt IN_PROGRESS.
 - **Ziel-Dateien:** `test/ui/shop/dmi_growshop_filter_test.dart` (neu; lesend `lib/ui/shop/dmi_growshop_screen.dart`)
-- Testet Kategorie-Umschaltung, gesperrte Kategorien und overflow-freies Layout auf 16:9 & 20:9.
+- Widget-Test ergänzt: Kategorie-Umschaltung, gesperrter Kauf-Button und overflow-freies Layout auf 16:9 & 20:9.
 
 ## `CHAR-23` · `P0` · `OPEN` — Multi-GLB-Registry & `characterId`-Auflösung in `FlutterSceneCharacterView` (`C2`)
 - **Ziel-Dateien:** `lib/game/character/flutter_scene_character_view.dart`, `lib/game/character/glb_character_model.dart`, `test/game/character/multi_glb_registry_test.dart` (neu)
