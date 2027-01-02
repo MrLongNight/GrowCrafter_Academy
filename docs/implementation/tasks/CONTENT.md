@@ -10,10 +10,6 @@
 ## `AUDIO-03` · `P2` · `BLOCKED` — TTS / Voice (`qwen3-tts`)
 - Geparkt für Stufe 3/5 (nicht gestrichen).
 
-## `CNT-QUEST-01` · `P1` · `READY_FOR_QM` — Datenpaket für 5 immer zugängliche Alltags-Sidequests (DE/EN, `needsReview`)
-- **Ziel-Dateien:** `docs/content_review/quests/everyday_sidequests.json`
-- Commit: `ab978d99323ee45327c8e14878c8ee011c699658`; JSON-Selbstprüfung bestanden (5 eindeutige IDs, DE/EN-Texte, Reward-Bereiche, 0 % Cannabisbezug, alle `needsReview`; docs-only gemäß D-076).
-
 ## `CNT-QUEST-02` · `P1` · `OPEN` — Datenpaket für 6 temporäre Glücks-Events (DE/EN, `needsReview`)
 - **Ziel-Dateien:** `docs/content_review/quests/lucky_encounters.json` (neu)
 - 6 zeit-/orts-/wetterabhängige Glücks-Events (Entlaufener Hund, Regen-Kurier, Straßenmusiker, Flohmarkt, Zeitungsrunde, Einkaufstüten; `needsReview`).
@@ -33,3 +29,7 @@
 ## `CONTENT-49` · `P1` · `OPEN` — 35-Fragen-Stufenexam-Pool `T9_S1`
 - **Ziel-Dateien:** `docs/content_review/pools/exams/T9_S1_exam_pool.json` (neu; Basis: `docs/content_review/t9/T9_E01..05.md`)
 - 35 eindeutige Fragen quer über `T9_E01`–`T9_E05` (`needsReview`). Nachweis: `audit_exam_pools.py` Exit 0.
+
+## `CONTENT-50` · `P1` · `OPEN` — EN-Spiegel `T1_E01` (`needsReview`)
+- **Ziel-Dateien:** `docs/content_review/en/t1/T1_E01.md` (neu; Basis: `docs/content_review/t1/T1_E01.md`)
+- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
