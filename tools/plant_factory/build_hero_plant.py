@@ -1,593 +1,635 @@
 #!/usr/bin/env python3
-"""Build GrowCrafter Academy's unified 3D timelapse Hero Cannabis GLB.
+"""Build GrowCrafter Academy's 100 % CC0 procedural 3D timelapse Hero Cannabis GLB (D-085).
 
-Combines:
-- `sativa_plant_mods.blend`: stem (`stem.001`), lightweight 40-tri fan leaves (`leaf`),
-  6 separate 3D buds (`top.003`..`top.010`), and single clean UV atlas (comic-harmonized
-  and downscaled to 1024px).
-- `hemp_bs.blend` (CC0) botanical posture & phase-shifted sine-wave wind principle.
-- Procedural `SeedlingMesh` (cotyledons + first starter leaf pair) for seed germination.
+No CGTrader / no sativa_plant_mods.blend. Everything is produced here:
+- Own procedural Blender geometry (Python lists -> mesh, Blender 4.2.21 LTS, Cycles CPU).
+- Own comic texture atlas (1024 px, painted in numpy) + own 512 px symptom mask.
+- Optional inventory of the CC0 reference `hemp_bs.blend` (BlendSwap #84220, CC0 1.0)
+  is recorded in the report (posture tiers, 83-bone wind reference); no geometry or
+  texture from the reference file is copied into the GLB.
 - 16-bone timelapse rig (`Root`, `Stem_0..3`, `Branch_1..4`, `SeedlingBone`,
-  `BudSocket_1..6`), 3 Morph Targets (`droop`, `taco_curl`, `bud_swell`),
-  Vertex Color (`R=height_norm`, `G=wind_flex`, `B=zone_id`),
-  auto-generated 512px `plant_symptom_mask.png`, and 3 baked glTF animation clips:
-  `grow_cycle`, `circadian_breath`, and `wind_sway`.
-
-NO pot is baked into the GLB (`Z = 0.0` at stem base) so the plant drops cleanly into
-all 43 existing 2D comic shop pots as well as future 3D inspect views.
+  `BudSocket_1..6`) with the runtime contract: 3 morph targets (`droop`, `taco_curl`,
+  `bud_swell`), vertex color `Col` (R=height_norm, G=wind_flex, B=zone_id) and the
+  three baked clips `grow_cycle`, `circadian_breath`, `wind_sway`.
 
 Usage:
   blender --background --python-exit-code 1 --python tools/plant_factory/build_hero_plant.py -- \
-    --sativa-mods /path/to/sativa_plant_mods.blend \
-    --output-dir game_assets/runtime/plants
+    --output-dir game_assets/runtime/plants \
+    [--hemp-blend /path/to/hemp_bs.blend] [--preview build/hero_cannabis_preview.png]
 """
 from __future__ import annotations
 
 import argparse
-from array import array
 import json
 import math
+import os
+import subprocess
 import sys
 from pathlib import Path
 
-import bmesh
 import bpy
+import numpy as np
 from mathutils import Euler, Vector
+
+ATLAS_SIZE = 1024
+MASK_SIZE = 512
+
+# Atlas regions (u0, v0, u1, v1) in bottom-up image coordinates.
+REGION_LEAF = (0.02, 0.34, 0.62, 0.98)
+REGION_STEM = (0.02, 0.02, 0.10, 0.30)
+REGION_SEED = (0.12, 0.02, 0.30, 0.30)
+REGION_BUD = (0.64, 0.02, 0.98, 0.98)
 
 
 def parse_args() -> argparse.Namespace:
     argv = sys.argv
     args = argv[argv.index("--") + 1 :] if "--" in argv else []
-    parser = argparse.ArgumentParser(description="Build GrowCrafter Hero 3D Plant GLB.")
-    parser.add_argument("--sativa-mods", required=True, help="Path to sativa_plant_mods.blend")
-    parser.add_argument("--output-dir", required=True, help="Output directory for GLB & mask")
-    parser.add_argument("--leaf-count-a", type=int, default=110, help="ParticleSystem.002 leaf count")
-    parser.add_argument("--leaf-count-b", type=int, default=100, help="ParticleSystem leaf count")
-    parser.add_argument("--bud-tuft-count", type=int, default=20, help="Per-bud sugar-leaf tuft count")
-    parser.add_argument("--bud-decimate", type=float, default=0.42, help="Bud body decimate ratio")
-    parser.add_argument("--color-size", type=int, default=768, help="Color atlas max edge px")
-    parser.add_argument("--aux-size", type=int, default=512, help="Normal/mask max edge px")
-    return parser.parse_args(args)
+    p = argparse.ArgumentParser(description="Build 100% CC0 procedural Hero Cannabis GLB.")
+    p.add_argument("--output-dir", required=True, help="Output directory for GLB, mask, report.")
+    p.add_argument("--hemp-blend", default="", help="Optional path to hemp_bs.blend (CC0) for inventory/provenance only.")
+    p.add_argument("--preview", default="", help="Optional 3-stage preview PNG output path.")
+    p.add_argument("--atlas-size", type=int, default=ATLAS_SIZE)
+    p.add_argument("--mask-size", type=int, default=MASK_SIZE)
+    p.add_argument("--seed", type=int, default=4)
+    return p.parse_args(args)
 
 
-def clear_scene_keep_sativa(blend_path: Path) -> None:
-    bpy.ops.wm.open_mainfile(filepath=str(blend_path))
-    keep_names = {
-        "stem.001",
-        "leaf",
-        "top_particles",
-        "top.003",
-        "top.006",
-        "top.007",
-        "top.008",
-        "top.009",
-        "top.010",
-    }
-    for obj in list(bpy.data.objects):
-        if obj.name not in keep_names:
-            bpy.data.objects.remove(obj, do_unlink=True)
+# --------------------------------------------------------------------------------------
+# Texture atlas (own comic painting, raw sRGB values)
+# --------------------------------------------------------------------------------------
+
+def paint_atlas(size: int, seed: int = 4) -> np.ndarray:
+    """Return (size, size, 3) float32 sRGB comic atlas (row 0 = bottom = v 0)."""
+    u = (np.arange(size, dtype=np.float32) + 0.5) / size
+    v = (np.arange(size, dtype=np.float32) + 0.5) / size
+    U, V = np.meshgrid(u, v)
+    rng = np.random.default_rng(seed)
+    img = np.zeros((size, size, 3), dtype=np.float32)
+    img[:] = (0.09, 0.22, 0.11)
+
+    # --- Leaf field: 5 finger strips centered at u = 0.065 + 0.11*k ---------------
+    leaf_m = (U >= REGION_LEAF[0]) & (U <= REGION_LEAF[2]) & (V >= REGION_LEAF[1]) & (V <= REGION_LEAF[3])
+    strip = (U - 0.065) / 0.11
+    k = np.floor(strip + 0.5)
+    d = (strip - k) * 0.11  # signed distance from strip center in u units
+    d_abs = np.abs(d)
+    vv = np.clip((V - 0.34) / 0.64, 0.0, 1.0)
+    c_base = np.array([0.13, 0.37, 0.17], dtype=np.float32)
+    c_mid = np.array([0.30, 0.63, 0.25], dtype=np.float32)
+    c_tip = np.array([0.56, 0.78, 0.28], dtype=np.float32)
+    leaf = c_base[None, None, :] * (1.0 - vv[..., None]) + c_tip[None, None, :] * vv[..., None]
+    bump = np.exp(-((vv - 0.45) / 0.28) ** 2)
+    leaf = leaf * (1.0 - 0.38 * bump[..., None]) + c_mid[None, None, :] * 0.38 * bump[..., None]
+    mid = np.exp(-(d_abs / 0.0065) ** 2)
+    leaf = leaf * (1.0 - 0.58 * mid[..., None]) + np.array([0.52, 0.73, 0.33], dtype=np.float32)[None, None, :] * 0.58 * mid[..., None]
+    vein = np.exp(-(((vv * 4.0 + 1.0 + k * 0.25) % 1.0 - 0.5) / 0.075) ** 2) * (d_abs < 0.041)
+    leaf = leaf * (1.0 - 0.30 * vein[..., None]) + np.array([0.43, 0.67, 0.29], dtype=np.float32)[None, None, :] * 0.30 * vein[..., None]
+    edge = np.clip((d_abs - 0.031) / 0.017, 0.0, 1.0)
+    leaf = leaf * (1.0 - 0.42 * edge[..., None]) + np.array([0.07, 0.20, 0.09], dtype=np.float32)[None, None, :] * 0.42 * edge[..., None]
+    serr = 0.5 + 0.5 * np.sin(vv * 92.0 + k * 1.7)
+    leaf = leaf * (0.94 + 0.06 * serr[..., None])
+    band = 0.5 + 0.5 * np.sin(vv * 21.0 + k * 1.3)
+    leaf = leaf * (0.93 + 0.07 * band[..., None])
+    in_strip = d_abs <= 0.052
+    use_leaf = leaf_m & in_strip
+    img[use_leaf] = leaf[use_leaf]
+
+    # --- Stem strip: light center, dark edges, node rings --------------------------
+    stem_m = (U >= REGION_STEM[0]) & (U <= REGION_STEM[2]) & (V >= REGION_STEM[1]) & (V <= REGION_STEM[3])
+    tc = np.clip(1.0 - np.abs((U - 0.06) / 0.04), 0.0, 1.0)
+    stem_col = (
+        np.array([0.12, 0.19, 0.08], dtype=np.float32)[None, None, :] * (1.0 - tc[..., None])
+        + np.array([0.30, 0.41, 0.17], dtype=np.float32)[None, None, :] * tc[..., None]
+    )
+    node = 1.0 - np.clip(np.abs(((V - 0.02) / 0.28 * 5.0) % 1.0 - 0.5) / 0.10, 0.0, 1.0) * 0.35
+    stem_col = stem_col * (0.80 + 0.20 * node[..., None])
+    img[stem_m] = stem_col[stem_m]
+
+    # --- Seedling strip: fresh bright green with midrib ----------------------------
+    seed_m = (U >= REGION_SEED[0]) & (U <= REGION_SEED[2]) & (V >= REGION_SEED[1]) & (V <= REGION_SEED[3])
+    s_t = np.clip(1.0 - np.abs((U - 0.21) / 0.085), 0.0, 1.0)
+    seed_col = (
+        np.array([0.24, 0.50, 0.19], dtype=np.float32)[None, None, :] * (1.0 - s_t[..., None])
+        + np.array([0.49, 0.76, 0.34], dtype=np.float32)[None, None, :] * s_t[..., None]
+    )
+    s_mid = np.exp(-(((U - 0.21) / 0.006) ** 2))
+    seed_col = seed_col * (1.0 - 0.5 * s_mid[..., None]) + np.array([0.74, 0.88, 0.50], dtype=np.float32)[None, None, :] * 0.5 * s_mid[..., None]
+    img[seed_m] = seed_col[seed_m]
+
+    # --- Bud field: calyx cells, orange pistils, frost, purple hints --------------
+    bud_m = (U >= REGION_BUD[0]) & (U <= REGION_BUD[2]) & (V >= REGION_BUD[1]) & (V <= REGION_BUD[3])
+    bu, bv = U - REGION_BUD[0], V - REGION_BUD[1]
+    cell_x = bu / 0.068
+    cell_y = bv / 0.068
+    gx, gy = np.floor(cell_x), np.floor(cell_y)
+    fx, fy = cell_x - gx - 0.5, cell_y - gy - 0.5
+    # jitter cell centers deterministically
+    jx = 0.18 * np.sin(gx * 12.9898 + gy * 78.233)
+    jy = 0.18 * np.sin(gx * 39.3467 + gy * 11.135)
+    rr = np.sqrt((fx - jx) ** 2 + (fy - jy) ** 2)
+    calyx = np.clip(1.0 - rr / 0.36, 0.0, 1.0)
+    cell_tone = 0.5 + 0.5 * np.sin(gx * 4.1 + gy * 2.7)
+    bud = (
+        np.array([0.26, 0.40, 0.16], dtype=np.float32)[None, None, :] * (1.0 - cell_tone[..., None])
+        + np.array([0.40, 0.56, 0.22], dtype=np.float32)[None, None, :] * cell_tone[..., None]
+    )
+    bud = bud * (1.0 - 0.62 * calyx[..., None]) + np.array([0.47, 0.70, 0.31], dtype=np.float32)[None, None, :] * 0.62 * calyx[..., None]
+    calyx_edge = np.exp(-((rr - 0.36) / 0.055) ** 2)
+    bud = bud * (1.0 - 0.40 * calyx_edge[..., None]) + np.array([0.14, 0.24, 0.10], dtype=np.float32)[None, None, :] * 0.40 * calyx_edge[..., None]
+    # wavy orange pistils (two scales)
+    p1 = np.abs(((bu * 9.0 + 0.22 * np.sin(bv * 46.0 + gx)) % 1.0) - 0.5)
+    p2 = np.abs(((bv * 7.0 + 0.18 * np.sin(bu * 52.0 + gy)) % 1.0) - 0.5)
+    pmin = np.minimum(p1, p2)
+    pistil = (pmin < 0.016) & (calyx_edge < 0.7)
+    bud[pistil] = (0.84, 0.44, 0.12)
+    pistil_hot = pmin < 0.008
+    bud[pistil_hot] = (0.96, 0.64, 0.22)
+    # frost speckles (deterministic hash)
+    hsh = np.mod(np.sin(bu * 12345.678 + bv * 7654.321 + gx * 3.7) * 43758.5453, 1.0)
+    frost = hsh > 0.988
+    bud[frost] = (0.93, 0.95, 0.82)
+    # purple hints
+    purple = (np.sin(bu * 61.0 + bv * 37.0) > 0.90) & (cell_tone > 0.45)
+    bud[purple] = bud[purple] * 0.55 + np.array([0.50, 0.30, 0.56], dtype=np.float32) * 0.45
+    img[bud_m] = bud[bud_m]
+
+    # subtle deterministic grain so flat colours stay lively
+    grain = (rng.random((size, size, 1), dtype=np.float32) - 0.5) * 0.025
+    img = np.clip(img + grain, 0.0, 1.0)
+    return img.astype(np.float32)
 
 
-def comic_harmonize_color_image(img: bpy.types.Image, target_size: int) -> tuple[int, array]:
-    """Downscale color atlas, apply Panel-B comic harmonization, and return (size, RGBA float array)."""
-    img.scale(target_size, target_size)
-    n = target_size * target_size
-    buf = array("f", [0.0]) * (n * 4)
-    img.pixels.foreach_get(buf)
-
-    opaque = bytearray(n)
-    for i in range(n):
-        o = i * 4
-        r, g, b, a = buf[o], buf[o + 1], buf[o + 2], buf[o + 3]
-        if a > 0.5:
-            opaque[i] = 1
-        lum = r * 0.2126 + g * 0.7152 + b * 0.0722
-        r = (lum + (r - lum) * 1.24) * 1.08
-        g = (lum + (g - lum) * 1.24) * 1.16
-        b = (lum + (b - lum) * 1.24) * 1.04
-        r = (r - 0.42) * 1.14 + 0.44
-        g = (g - 0.42) * 1.14 + 0.44
-        b = (b - 0.42) * 1.14 + 0.44
-        buf[o] = 0.0 if r < 0.0 else (1.0 if r > 1.0 else r)
-        buf[o + 1] = 0.0 if g < 0.0 else (1.0 if g > 1.0 else g)
-        buf[o + 2] = 0.0 if b < 0.0 else (1.0 if b > 1.0 else b)
-
-    w = target_size
-    for y in range(1, w - 1):
-        row = y * w
-        for x in range(1, w - 1):
-            idx = row + x
-            if opaque[idx] and (
-                not opaque[idx - 1]
-                or not opaque[idx + 1]
-                or not opaque[idx - w]
-                or not opaque[idx + w]
-            ):
-                o = idx * 4
-                buf[o] *= 0.66
-                buf[o + 1] *= 0.66
-                buf[o + 2] *= 0.66
-
-    img.pixels.foreach_set(buf)
-    return target_size, buf
+def paint_mask(size: int) -> np.ndarray:
+    """Return (size, size, 4) RGBA float32 symptom mask (R tips, G leaf interior, B bud)."""
+    u = (np.arange(size, dtype=np.float32) + 0.5) / size
+    v = (np.arange(size, dtype=np.float32) + 0.5) / size
+    U, V = np.meshgrid(u, v)
+    out = np.zeros((size, size, 4), dtype=np.float32)
+    out[..., 3] = 1.0
+    leaf_m = (U >= REGION_LEAF[0]) & (U <= REGION_LEAF[2]) & (V >= REGION_LEAF[1]) & (V <= REGION_LEAF[3])
+    strip = (U - 0.065) / 0.11
+    d_abs = np.abs((strip - np.floor(strip + 0.5)) * 0.11)
+    vv = np.clip((V - 0.34) / 0.64, 0.0, 1.0)
+    in_strip = leaf_m & (d_abs <= 0.052)
+    out[..., 1] = np.where(in_strip, 0.82, 0.0)
+    tip = in_strip & ((vv > 0.78) & (d_abs > 0.018) | (d_abs > 0.036))
+    out[..., 0] = np.where(tip, np.clip(0.55 + 0.45 * (vv - 0.78) / 0.22, 0.0, 1.0), 0.0)
+    bud_m = (U >= REGION_BUD[0]) & (U <= REGION_BUD[2]) & (V >= REGION_BUD[1]) & (V <= REGION_BUD[3])
+    out[..., 2] = np.where(bud_m, 1.0, 0.0)
+    return out
 
 
-def generate_symptom_mask(src_size: int, color_rgba: array, mask_path: Path, mask_size: int = 512) -> None:
-    """Auto-generate 512x512 plant_symptom_mask.png from UV atlas layout and alpha edges.
-
-    Channels:
-      R = leaf tip & serrated margin mask (crispyTips)
-      G = leaf blade interior mask (yellowLowerLeaves, autumnFade, purpleFade)
-      B = bud/pistil region mask (bud maturity, whiteFuzz)
-      A = 1.0
-    """
-    n = mask_size * mask_size
-    cur = bytearray(n)
-    for y in range(mask_size):
-        sy = min(src_size - 1, int(y * src_size / mask_size))
-        srow = sy * src_size
-        drow = y * mask_size
-        for x in range(mask_size):
-            sx = min(src_size - 1, int(x * src_size / mask_size))
-            if color_rgba[(srow + sx) * 4 + 3] > 0.5:
-                cur[drow + x] = 1
-
-    orig = bytes(cur)
-    dist = bytearray(n)
-    w = mask_size
-    for _ in range(7):
-        nxt = bytearray(n)
-        for y in range(1, w - 1):
-            row = y * w
-            for x in range(1, w - 1):
-                i = row + x
-                if cur[i] and cur[i - 1] and cur[i + 1] and cur[i - w] and cur[i + w]:
-                    nxt[i] = 1
-                    dist[i] += 1
-        cur = nxt
-
-    out = array("f", [0.0]) * (n * 4)
-    inv_w = 1.0 / max(1, mask_size - 1)
-    for y in range(mask_size):
-        v = y * inv_w
-        row = y * mask_size
-        for x in range(mask_size):
-            i = row + x
-            o = i * 4
-            out[o + 3] = 1.0
-            if not orig[i]:
-                continue
-            u = x * inv_w
-            is_bud = (
-                ((0.355 <= u < 0.68) and (v >= 0.77))
-                or ((0.31 <= u < 0.68) and (0.665 <= v < 0.77))
-                or ((0.45 <= u < 0.68) and (0.56 <= v < 0.665))
-            )
-            is_big_leaf = (u < 0.65) and (v < 0.665) and not is_bud and not (u < 0.09 and v > 0.60)
-            is_small_leaf = (0.095 <= u < 0.355) and (v >= 0.68) and not is_bud
-            is_leaf = is_big_leaf or is_small_leaf
-
-            tip = max(0.0, min(1.0, 1.0 - dist[i] / 6.0))
-            if is_leaf:
-                out[o] = min(1.0, tip * 1.15)
-                out[o + 1] = 0.65 + 0.35 * (1.0 - tip)
-            if is_bud:
-                out[o + 2] = 1.0
-
-    mask_img = bpy.data.images.new("plant_symptom_mask", width=mask_size, height=mask_size, alpha=True)
-    mask_img.pixels.foreach_set(out)
-    mask_img.filepath_raw = str(mask_path)
-    mask_img.file_format = "PNG"
-    mask_img.save()
-    bpy.data.images.remove(mask_img)
-
-
-def save_and_reload_clean(img: bpy.types.Image, out_path: Path, file_format: str, is_non_color: bool = False) -> bpy.types.Image:
-    """Save scaled image to disk and load a fresh unbloated image datablock (no stale 4K packed bytes)."""
-    scene = bpy.context.scene
-    scene.render.image_settings.file_format = file_format
-    if file_format == "JPEG":
-        scene.render.image_settings.quality = 80
-        scene.render.image_settings.color_mode = "RGB"
+def save_image_datablock(name: str, rgb: np.ndarray, path: Path, *, raw_srgb: bool = True, alpha: bool = False) -> None:
+    """Write float array (row 0 = bottom) to a PNG through a Non-Color image (no colour transform)."""
+    h, w = rgb.shape[:2]
+    img = bpy.data.images.new(name, width=w, height=h, alpha=alpha, float_buffer=False)
+    img.colorspace_settings.name = "Non-Color"
+    if alpha:
+        rgba = rgb.astype(np.float32)
+        if rgba.shape[2] == 3:
+            rgba = np.concatenate([rgba, np.ones((h, w, 1), np.float32)], axis=2)
+        flat = np.ascontiguousarray(rgba.ravel())
     else:
-        scene.render.image_settings.compression = 100
-        scene.render.image_settings.color_mode = "RGBA"
-    img.filepath_raw = str(out_path)
-    img.file_format = file_format
+        flat = np.empty((h, w, 4), dtype=np.float32)
+        flat[..., :3] = rgb
+        flat[..., 3] = 1.0
+        flat = np.ascontiguousarray(flat.ravel())
+    img.pixels.foreach_set(flat)
+    img.filepath_raw = str(path)
+    img.file_format = "PNG"
     img.save()
-    fresh = bpy.data.images.load(str(out_path), check_existing=False)
-    fresh.name = out_path.stem
-    if is_non_color:
-        fresh.colorspace_settings.name = "Non-Color"
-    fresh.pack()
-    return fresh
+    bpy.data.images.remove(img)
 
 
-def prepare_material_and_textures(args: argparse.Namespace, mask_path: Path) -> bpy.types.Material:
-    orig_color = bpy.data.images.get("sativa_plant_color.png")
-    orig_normal = bpy.data.images.get("sativa_plant_normal.png")
+def convert_png_to_webp(png_path: Path, webp_path: Path) -> bool:
+    """Convert PNG mask to WebP via Pillow (Blender python or system python3 fallback)."""
+    code = (
+        "import sys\n"
+        "from PIL import Image\n"
+        "im = Image.open(sys.argv[1]); im.save(sys.argv[2], 'WEBP', quality=90, method=6)\n"
+    )
+    try:
+        from PIL import Image  # type: ignore
 
-    if orig_color is None:
-        raise RuntimeError("Missing sativa_plant_color.png in sativa_plant_mods.blend")
+        Image.open(png_path).save(webp_path, "WEBP", quality=90, method=6)
+        return True
+    except Exception:
+        pass
+    try:
+        subprocess.run([sys.executable, "-c", code, str(png_path), str(webp_path)], check=True)
+        return True
+    except Exception:
+        pass
+    try:
+        subprocess.run(["python3", "-c", code, str(png_path), str(webp_path)], check=True)
+        return True
+    except Exception:
+        return False
 
-    tmp_tex = mask_path.parent / "_tmp_tex"
-    tmp_tex.mkdir(parents=True, exist_ok=True)
 
-    src_size, color_rgba = comic_harmonize_color_image(orig_color, args.color_size)
-    color_img = save_and_reload_clean(orig_color, tmp_tex / "hero_plant_color.png", "PNG", is_non_color=False)
+# --------------------------------------------------------------------------------------
+# Geometry builder
+# --------------------------------------------------------------------------------------
 
-    generate_symptom_mask(src_size, color_rgba, mask_path, args.aux_size)
+class PlantBuilder:
+    def __init__(self) -> None:
+        self.verts: list[tuple[float, float, float]] = []
+        self.faces: list[tuple[int, ...]] = []
+        self.face_uvs: list[list[tuple[float, float]]] = []
+        self.v_zone: list[int] = []   # 0 stem, 1 leaf, 2..7 bud 0..5, 8 seedling
+        self.v_tier: list[int] = []   # Branch_1..4 for branch/leaf verts, else 0
+        self.v_bud: list[int] = []    # bud index 0..5 when zone 2..7
+        self.v_special: list[int] = []  # 0 normal, 1 branch tube (zone 0, tier bone), 8 seeding base
 
-    normal_img = None
-    if orig_normal is not None:
-        orig_normal.scale(args.aux_size, args.aux_size)
-        normal_img = save_and_reload_clean(orig_normal, tmp_tex / "hero_plant_normal.jpg", "JPEG", is_non_color=True)
+    def vert(self, co, zone: int, tier: int = 0, bud: int = -1, special: int = 0) -> int:
+        idx = len(self.verts)
+        self.verts.append((float(co[0]), float(co[1]), float(co[2])))
+        self.v_zone.append(zone)
+        self.v_tier.append(tier)
+        self.v_bud.append(bud)
+        self.v_special.append(special)
+        return idx
 
-    keep_imgs = {i.name for i in (color_img, normal_img) if i is not None}
-    for img in list(bpy.data.images):
-        if img.name not in keep_imgs:
-            bpy.data.images.remove(img)
+    def face(self, idxs, uvs) -> None:
+        self.faces.append(tuple(idxs))
+        self.face_uvs.append([(float(u), float(v)) for u, v in uvs])
 
-    # Clean glTF-2.0 compliant Principled BSDF material (matte comic scalar roughness 0.68)
-    mat = bpy.data.materials.get("sativa_plant_texture") or bpy.data.materials.new("sativa_plant_texture")
-    mat.name = "hero_cannabis_mat"
+    # -- primitive helpers ---------------------------------------------------------
+    def add_tube(self, points, radii, sides: int, *, zone: int, tier: int = 0, bud: int = -1,
+                 special: int = 0, uv_fn=None) -> list[list[int]]:
+        rings = []
+        n = len(points)
+        for i, (p, r) in enumerate(zip(points, radii)):
+            p = Vector(p)
+            if i == 0:
+                tangent = (Vector(points[1]) - p).normalized()
+            elif i == n - 1:
+                tangent = (p - Vector(points[i - 1])).normalized()
+            else:
+                tangent = (Vector(points[i + 1]) - Vector(points[i - 1])).normalized()
+            ref = Vector((1.0, 0.0, 0.0)) if abs(tangent.x) < 0.8 else Vector((0.0, 1.0, 0.0))
+            side = tangent.cross(ref).normalized()
+            up = side.cross(tangent).normalized()
+            ring = []
+            for s in range(sides):
+                a = 2.0 * math.pi * s / sides
+                co = p + side * (math.cos(a) * r) + up * (math.sin(a) * r)
+                ring.append(self.vert(co, zone, tier, bud, special))
+            rings.append(ring)
+        for i in range(n - 1):
+            t0, t1 = i / (n - 1), (i + 1) / (n - 1)
+            for s in range(sides):
+                ns = (s + 1) % sides
+                a0, a1 = 2.0 * math.pi * s / sides, 2.0 * math.pi * (s + 1) / sides
+                quad = (rings[i][s], rings[i][ns], rings[i + 1][ns], rings[i + 1][s])
+                if uv_fn is not None:
+                    uvs = [uv_fn(t0, a0), uv_fn(t0, a1), uv_fn(t1, a1), uv_fn(t1, a0)]
+                else:
+                    uvs = [(0.06, 0.02 + 0.28 * t0), (0.06, 0.02 + 0.28 * t0), (0.06, 0.02 + 0.28 * t1), (0.06, 0.02 + 0.28 * t1)]
+                self.face(quad, uvs)
+        return rings
+
+    def add_finger(self, origin: Vector, fwd: Vector, side: Vector, up: Vector, *, length: float, width: float,
+                   half_angle: float, base_angle: float, zone: int, tier: int, leaf_seed: int, finger_idx: int,
+                   arch: float = 0.16, cup: float = 0.10, uv_v0: float = 0.36, uv_v1: float = 0.96,
+                   uv_u_center: float = 0.175) -> None:
+        dir2 = fwd * math.cos(half_angle) + side * math.sin(half_angle)
+        nrm = up
+        ts = [0.0, 0.28, 0.60, 0.88, 1.0]
+        ws = [0.10, 1.0, 0.86, 0.42, 0.0]
+        rows = []
+        for t, wf in zip(ts[:-1], ws[:-1]):
+            center = origin + dir2 * (length * t) - nrm * (arch * length * t * t) + nrm * (cup * length * t)
+            hw = width * 0.5 * wf
+            vl = self.vert(center - side * hw + nrm * (-0.004 * (1.0 if t > 0 else 0.0)), zone, tier, -1)
+            vr = self.vert(center + side * hw + nrm * (-0.004 * (1.0 if t > 0 else 0.0)), zone, tier, -1)
+            rows.append((vl, vr, t, hw))
+        tip = origin + dir2 * length - nrm * (arch * length) + nrm * (cup * length)
+        vt = self.vert(tip, zone, tier, -1)
+        u0 = uv_u_center - 0.040
+        u1 = uv_u_center + 0.040
+        for i in range(len(rows) - 1):
+            l0, r0, t0, hw0 = rows[i]
+            l1, r1, t1, hw1 = rows[i + 1]
+            v0 = uv_v0 + (uv_v1 - uv_v0) * t0
+            v1 = uv_v0 + (uv_v1 - uv_v0) * t1
+            self.face((l0, r0, r1, l1), [(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
+        l_last, r_last, t_last, _ = rows[-1]
+        v_last = uv_v0 + (uv_v1 - uv_v0) * t_last
+        self.face((l_last, r_last, vt), [(u0, v_last), (u1, v_last), (uv_u_center, uv_v1)])
+
+    def add_fan_leaf(self, origin: Vector, yaw: float, pitch: float, length: float, fingers: int, *,
+                     zone: int, tier: int, rng: np.random.Generator, cup_angle: float = 0.35) -> None:
+        fwd = Vector((math.cos(yaw) * math.cos(pitch), math.sin(yaw) * math.cos(pitch), math.sin(pitch)))
+        side = Vector((-math.sin(yaw), math.cos(yaw), 0.0))
+        up = side.cross(fwd).normalized()
+        if up.z < 0:
+            up = -up
+        # make the leaf face mostly upward (pitch shallow) with a little roll
+        if fingers >= 7:
+            angles = [-68, -45, -23, 0, 23, 45, 68]
+            lens = [0.42, 0.62, 0.82, 1.0, 0.82, 0.62, 0.42]
+        elif fingers == 5:
+            angles = [-58, -30, 0, 30, 58]
+            lens = [0.52, 0.78, 1.0, 0.78, 0.52]
+        else:
+            angles = [-50, 0, 50]
+            lens = [0.62, 1.0, 0.62]
+        leaf_seed = int(rng.integers(0, 100000))
+        uc_base = 0.065 + (leaf_seed % 5) * 0.11
+        for fi, (ang, lf) in enumerate(zip(angles, lens)):
+            ha = math.radians(ang)
+            uc = uc_base + ((fi % 3) - 1) * 0.012
+            self.add_finger(
+                origin, fwd, side, up,
+                length=length * lf, width=length * (0.36 if fingers >= 5 else 0.40),
+                half_angle=ha, base_angle=yaw, zone=zone, tier=tier, leaf_seed=leaf_seed,
+                finger_idx=fi, arch=0.20 + 0.05 * (fi % 2), cup=cup_angle * (1.0 - 0.25 * abs(ang) / 68.0),
+                uv_u_center=uc,
+            )
+
+    def add_bud(self, center: Vector, axis: Vector, radius: float, length: float, *, bud_idx: int, tier: int,
+                rng: np.random.Generator) -> None:
+        zone = 2 + bud_idx
+        axis = axis.normalized()
+        ref = Vector((1.0, 0.0, 0.0)) if abs(axis.x) < 0.8 else Vector((0.0, 1.0, 0.0))
+        bx = axis.cross(ref).normalized()
+        by = axis.cross(bx).normalized()
+        base = center - axis * (length * 0.5)
+        # core ovoid (6 sides, 4 rings)
+        rings = []
+        for t, rf in ((0.0, 0.30), (0.30, 0.85), (0.62, 1.0), (0.86, 0.72), (1.0, 0.18)):
+            ring = []
+            r = radius * rf
+            c = base + axis * (length * t)
+            for s in range(6):
+                a = 2.0 * math.pi * s / 6
+                ring.append(self.vert(c + bx * (math.cos(a) * r) + by * (math.sin(a) * r), zone, tier, bud_idx))
+            rings.append(ring)
+        for i in range(len(rings) - 1):
+            t0, t1 = i / 4.0, (i + 1) / 4.0
+            for s in range(6):
+                ns = (s + 1) % 6
+                u0, u1 = 0.66 + s * 0.014, 0.66 + (s + 1) * 0.014
+                self.face(
+                    (rings[i][s], rings[i][ns], rings[i + 1][ns], rings[i + 1][s]),
+                    [(u0, 0.06 + 0.86 * t0), (u1, 0.06 + 0.86 * t0), (u1, 0.06 + 0.86 * t1), (u0, 0.06 + 0.86 * t1)],
+                )
+        # bract lozenges around the ovoid
+        bract_count = max(34, int(round(44 * (radius / 0.055))))
+        for bi in range(bract_count):
+            t = float(rng.uniform(0.10, 0.96))
+            a = float(rng.uniform(0.0, 2.0 * math.pi))
+            rf = (0.34, 0.90, 1.0, 0.78, 0.26)
+            # interpolate profile
+            seg = min(3, int(t / 0.25))
+            ft = (t - seg * 0.25) / 0.25
+            prof = rf[seg] * (1.0 - ft) + rf[seg + 1] * ft
+            radial = bx * math.cos(a) + by * math.sin(a)
+            surf = base + axis * (length * t) + radial * (radius * prof)
+            d = (radial * 0.72 + axis * (0.62 + 0.25 * rng.random())).normalized()
+            tang = d.cross(axis)
+            if tang.length < 1e-4:
+                tang = bx.copy()
+            tang.normalize()
+            L = radius * float(rng.uniform(0.62, 0.95))
+            W = radius * float(rng.uniform(0.55, 0.85))
+            s0 = surf - axis * (radius * 0.15)
+            s1 = s0 + d * (L * 0.42) - tang * (W * 0.5)
+            s2 = s0 + d * L
+            s3 = s0 + d * (L * 0.42) + tang * (W * 0.5)
+            rr = s0 + d * (L * 0.40)
+            ids = [
+                self.vert(s0, zone, tier, bud_idx),
+                self.vert(s1, zone, tier, bud_idx),
+                self.vert(s2, zone, tier, bud_idx),
+                self.vert(s3, zone, tier, bud_idx),
+                self.vert(rr + (radial * 0.25 - axis * 0.0) * (W * 0.18), zone, tier, bud_idx),
+            ]
+            u0 = float(rng.uniform(0.66, 0.90))
+            v0 = float(rng.uniform(0.04, 0.88))
+            du, dv = 0.065, 0.065
+            # two folded triangles (tent) + two side triangles for a fuller lozenge
+            self.face((ids[0], ids[1], ids[4]), [(u0, v0), (u0, v0 + dv * 0.5), (u0 + du * 0.42, v0 + dv * 0.5)])
+            self.face((ids[4], ids[1], ids[2]), [(u0 + du * 0.42, v0 + dv * 0.5), (u0, v0 + dv * 0.5), (u0 + du * 0.5, v0 + dv)])
+            self.face((ids[0], ids[4], ids[3]), [(u0, v0), (u0 + du * 0.42, v0 + dv * 0.5), (u0 + du, v0 + dv * 0.5)])
+            self.face((ids[4], ids[2], ids[3]), [(u0 + du * 0.42, v0 + dv * 0.5), (u0 + du * 0.5, v0 + dv), (u0 + du, v0 + dv * 0.5)])
+        # pistil spikes
+        for _ in range(max(8, int(round(12 * (radius / 0.055))))):
+            t = float(rng.uniform(0.25, 0.98))
+            a = float(rng.uniform(0.0, 2.0 * math.pi))
+            radial = bx * math.cos(a) + by * math.sin(a)
+            base_p = base + axis * (length * t) + radial * (radius * (0.85 if 0.3 < t < 0.9 else 0.5))
+            d = (radial * 0.8 + axis * 0.5 + Vector((float(rng.uniform(-0.25, 0.25)), float(rng.uniform(-0.25, 0.25)), 0.0))).normalized()
+            hw = 0.0045 * (radius / 0.055)
+            p0 = base_p - axis.cross(radial) * hw
+            p1 = base_p + axis.cross(radial) * hw
+            p2 = base_p + d * (radius * float(rng.uniform(0.55, 0.9)))
+            i0 = self.vert(p0, zone, tier, bud_idx)
+            i1 = self.vert(p1, zone, tier, bud_idx)
+            i2 = self.vert(p2, zone, tier, bud_idx)
+            u0 = float(rng.uniform(0.68, 0.92))
+            v0 = float(rng.uniform(0.10, 0.85))
+            self.face((i0, i1, i2), [(u0, v0), (u0 + 0.02, v0), (u0 + 0.01, v0 + 0.05)])
+
+
+def stem_surface(z_top: float, z: float) -> Vector:
+    return Vector((0.022 * math.sin(z * 3.4 + 0.4) * (z / max(z_top, 1e-4)), 0.016 * math.sin(z * 2.7), z))
+
+
+def build_plant_mesh(seed: int = 4):
+    rng = np.random.default_rng(seed)
+    b = PlantBuilder()
+    z_top = 1.30
+
+    # --- main stem ------------------------------------------------------------------
+    stem_pts = []
+    stem_rad = []
+    for i in range(9):
+        z = z_top * i / 8.0
+        stem_pts.append(stem_surface(z_top, z))
+        stem_rad.append(0.019 * (1.0 - 0.68 * i / 8.0))
+    b.add_tube(
+        stem_pts, stem_rad, 6, zone=0, special=0,
+        uv_fn=lambda t, a: (0.06 + 0.04 * math.cos(a), 0.02 + 0.28 * t),
+    )
+
+    # --- branches + leaves ------------------------------------------------------------
+    tier_settings = [
+        # tier, z_frac, branches, elev_deg, length, leaf_len, fingers
+        (1, 0.30, 5, 66.0, 0.46, 0.165, 7),
+        (2, 0.52, 5, 60.0, 0.37, 0.155, 7),
+        (3, 0.72, 5, 52.0, 0.28, 0.140, 5),
+        (4, 0.88, 5, 44.0, 0.21, 0.125, 5),
+    ]
+    branch_tips: list[tuple[int, int, Vector, float]] = []  # (tier, k, tip, az)
+    for tier, zf, nb, elev, blen, llen, fingers in tier_settings:
+        for k in range(nb):
+            az = 0.35 + tier * 0.55 + k * (2.0 * math.pi / nb)
+            z0 = z_top * zf
+            attach = stem_surface(z_top, z0)
+            el = math.radians(elev)
+            ddir = Vector((math.cos(az) * math.sin(el), math.sin(az) * math.sin(el), math.cos(el)))
+            p0 = attach
+            p1 = attach + ddir * (blen * 0.55) + Vector((0, 0, 0.02))
+            p2 = attach + ddir * blen + Vector((0, 0, 0.055))
+            b.add_tube(
+                [p0, p1, p2], [0.0075 * (1.0 - 0.12 * tier), 0.0052, 0.0028], 4,
+                zone=0, tier=tier, special=1,
+                uv_fn=lambda t, a: (0.06 + 0.04 * math.cos(a), 0.02 + 0.28 * t),
+            )
+            branch_tips.append((tier, k, p2.copy(), az))
+            yaw_h = math.atan2(ddir.y, ddir.x)
+            # fan leaf at 60 % along the branch, pointing outward/up
+            mid = p1.lerp(p2, 0.15)
+            b.add_fan_leaf(mid, yaw_h + 0.25, math.radians(12.0 + 3.0 * tier), llen * 0.88, 5, zone=1, tier=tier, rng=rng)
+            # fan leaf at branch tip (tilted outward/up so the comic blade faces the camera)
+            b.add_fan_leaf(p2, yaw_h, math.radians(6.0 + 3.5 * tier), llen, fingers, zone=1, tier=tier, rng=rng)
+        # one extra stem leaf per tier for a fuller comic canopy
+        az = 0.35 + tier * 0.55 + 0.8
+        z0 = z_top * (zf + 0.055)
+        b.add_fan_leaf(stem_surface(z_top, z0), az, math.radians(15.0), llen * 0.95, 5, zone=1, tier=tier, rng=rng)
+
+    # --- crown fan leaves around the main cola ---------------------------------------
+    for k in range(6):
+        az = k * (2.0 * math.pi / 6.0) + 0.2
+        b.add_fan_leaf(stem_surface(z_top, z_top * 0.985), az, math.radians(26.0), 0.092 if k % 2 else 0.108, 5, zone=1, tier=4, rng=rng)
+
+    # --- buds at the main stem top and selected upper branch tips --------------------
+    buds_spec = []  # (center, axis, radius, length, tier)
+    top_center = stem_surface(z_top, z_top) + Vector((0, 0, 0.095))
+    buds_spec.append((top_center, Vector((0.05, 0.02, 1.0)), 0.074, 0.215, 4))
+    tier4 = [t for t in branch_tips if t[0] == 4]
+    tier3 = [t for t in branch_tips if t[0] == 3]
+    for idx in range(3):
+        _, _, tip, az = tier4[idx % len(tier4)]
+        axis = (Vector((math.cos(az) * 0.35, math.sin(az) * 0.35, 1.0))).normalized()
+        buds_spec.append((tip + axis * 0.05, axis, 0.054, 0.145, 4))
+    for idx in range(2):
+        _, _, tip, az = tier3[idx % len(tier3)]
+        axis = (Vector((math.cos(az) * 0.42, math.sin(az) * 0.42, 1.0))).normalized()
+        buds_spec.append((tip + axis * 0.045, axis, 0.048, 0.130, 3))
+    for bi, (center, axis, radius, length, tier) in enumerate(buds_spec):
+        b.add_bud(center, axis, radius, length, bud_idx=bi, tier=tier, rng=rng)
+        # two small sugar leaves at the bud base
+        for s in range(2):
+            az = math.atan2(center.y, center.x) + (0.0 if s == 0 else math.pi) + 0.4 * bi
+            base = center - axis.normalized() * (length * 0.45)
+            b.add_fan_leaf(base, az, math.radians(10.0 + 12.0 * s), radius * 1.15, 3, zone=1, tier=tier, rng=rng, cup_angle=0.2)
+
+    # --- seedling (zone 8, SeedlingBone) ---------------------------------------------
+    seed_pts = [Vector((0, 0, 0.0)), Vector((0.004, 0.0, 0.055)), Vector((-0.003, 0.0, 0.118))]
+    b.add_tube(seed_pts, [0.0080, 0.0062, 0.0044], 5, zone=8, special=8,
+               uv_fn=lambda t, a: (0.15 + 0.12 * t, 0.03 + 0.25 * t))
+    # cotyledons (rounded oval cards, clearly visible in the seedling stage)
+    for side_sign in (-1.0, 1.0):
+        origin = Vector((0.0, 0.0, 0.116))
+        d = Vector((-0.10, side_sign, 0.06)).normalized()
+        tang = Vector((0.0, 1.0, 0.0)) * side_sign
+        up = Vector((0.0, 0.0, 1.0))
+        L, W = 0.086, 0.046
+        p0 = origin
+        pl = origin + d * (L * 0.42) - tang * (W * 0.5) + up * 0.008
+        pr = origin + d * (L * 0.42) + tang * (W * 0.5) + up * 0.008
+        pt = origin + d * L + up * 0.004
+        i0 = b.vert(p0, 8, 0, -1, 8); il = b.vert(pl, 8, 0, -1, 8); ir = b.vert(pr, 8, 0, -1, 8); it = b.vert(pt, 8, 0, -1, 8)
+        b.face((i0, il, ir), [(0.16, 0.04), (0.18, 0.14), (0.24, 0.14)])
+        b.face((il, it, ir), [(0.18, 0.14), (0.21, 0.26), (0.24, 0.14)])
+    # first tiny true leaves
+    for k, az in enumerate((0.45, 0.45 + math.pi)):
+        b.add_fan_leaf(Vector((0.0, 0.0, 0.12)), az, math.radians(28.0), 0.088, 3, zone=8, tier=0, rng=rng, cup_angle=0.15)
+
+    return b, buds_spec, z_top
+
+
+# --------------------------------------------------------------------------------------
+# Mesh / material / rig / animation
+# --------------------------------------------------------------------------------------
+
+def create_mesh_object(b: PlantBuilder, material: bpy.types.Material) -> bpy.types.Object:
+    mesh = bpy.data.meshes.new("HeroCannabisMesh")
+    mesh.from_pydata(b.verts, [], b.faces)
+    mesh.update()
+    uv_layer = mesh.uv_layers.new(name="UVMap")
+    for poly, uvs in zip(mesh.polygons, b.face_uvs):
+        for li, uv in zip(poly.loop_indices, uvs):
+            uv_layer.data[li].uv = uv
+    mesh.validate()
+    mesh.update()
+    obj = bpy.data.objects.new("HeroCannabis", mesh)
+    obj.data.materials.append(material)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def build_material(atlas_path: Path) -> bpy.types.Material:
+    atlas = bpy.data.images.load(str(atlas_path), check_existing=False)
+    atlas.name = "HeroComicAtlas"
+    atlas.colorspace_settings.name = "sRGB"
+    atlas.pack()
+    mat = bpy.data.materials.new("hero_cannabis_mat")
     mat.use_nodes = True
     mat.blend_method = "CLIP"
     mat.alpha_threshold = 0.5
     mat.use_backface_culling = False
-
     nt = mat.node_tree
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    bsdf.inputs["Roughness"].default_value = 0.68
+    bsdf.inputs["Roughness"].default_value = 0.88
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.20
-
-    tex_col = nt.nodes.new("ShaderNodeTexImage")
-    tex_col.image = color_img
-    nt.links.new(tex_col.outputs["Color"], bsdf.inputs["Base Color"])
-    nt.links.new(tex_col.outputs["Alpha"], bsdf.inputs["Alpha"])
-
-    if normal_img is not None:
-        tex_n = nt.nodes.new("ShaderNodeTexImage")
-        tex_n.image = normal_img
-        nmap = nt.nodes.new("ShaderNodeNormalMap")
-        nmap.inputs["Strength"].default_value = 0.60
-        nt.links.new(tex_n.outputs["Color"], nmap.inputs["Color"])
-        nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
-
+        bsdf.inputs["Specular IOR Level"].default_value = 0.12
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = atlas
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
     return mat
 
 
-def realize_particles_to_mesh(emitter: bpy.types.Object, new_name: str, mat: bpy.types.Material) -> bpy.types.Object:
-    """Realize active HAIR particle instances on emitter into one merged mesh object."""
-    depsgraph = bpy.context.evaluated_depsgraph_get()
-    bm = bmesh.new()
-    uv_layer = bm.loops.layers.uv.new("UVMap")
-
-    # Cache source mesh polygons/UVs by object data
-    eval_cache: dict[str, bpy.types.Mesh] = {}
-    instance_count = 0
-
-    for inst in depsgraph.object_instances:
-        if not inst.is_instance or inst.parent is None or inst.parent.original != emitter:
-            continue
-        src = inst.object
-        if src.type != "MESH":
-            continue
-        mesh = eval_cache.get(src.name)
-        if mesh is None:
-            mesh = src.to_mesh()
-            eval_cache[src.name] = mesh
-
-        src_uv = next((u for u in mesh.uv_layers if u.active_render), None) or mesh.uv_layers.get("bake") or mesh.uv_layers.active
-        xform = inst.matrix_world.copy()
-        vert_map = [bm.verts.new(xform @ v.co) for v in mesh.vertices]
-
-        for poly in mesh.polygons:
-            verts = [vert_map[vi] for vi in poly.vertices]
-            try:
-                face = bm.faces.new(verts)
-            except ValueError:
-                continue
-            face.smooth = True
-            if src_uv is not None:
-                for loop, li in zip(face.loops, poly.loop_indices):
-                    loop[uv_layer].uv = src_uv.data[li].uv
-        instance_count += 1
-
-    # Clear cached temp meshes
-    for inst in depsgraph.object_instances:
-        if inst.is_instance and inst.object.name in eval_cache:
-            inst.object.to_mesh_clear()
-            del eval_cache[inst.object.name]
-
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    out_mesh = bpy.data.meshes.new(new_name)
-    bm.to_mesh(out_mesh)
-    bm.free()
-
-    obj = bpy.data.objects.new(new_name, out_mesh)
-    obj.data.materials.append(mat)
-    bpy.context.scene.collection.objects.link(obj)
-    print(f"Realized {new_name}: {instance_count} instances, {len(out_mesh.vertices)} verts, {len(out_mesh.polygons)} polys")
-    return obj
-
-
-def build_seedling_mesh(mat: bpy.types.Material) -> bpy.types.Object:
-    """Build procedural seedling (~220 tris): slender stem + 2 cotyledons + 1st tiny true leaf pair."""
-    bm = bmesh.new()
-    uv_layer = bm.loops.layers.uv.new("UVMap")
-
-    def add_stem_tube(p0: Vector, p1: Vector, r0: float, r1: float, segs: int = 8) -> None:
-        rings = []
-        for t, r in ((0.0, r0), (0.5, (r0 + r1) * 0.55), (1.0, r1)):
-            c = p0.lerp(p1, t)
-            ring = []
-            for i in range(segs):
-                a = 2.0 * math.pi * i / segs
-                ring.append(bm.verts.new(c + Vector((r * math.cos(a), r * math.sin(a), 0.0))))
-            rings.append(ring)
-        for ri in range(len(rings) - 1):
-            for i in range(segs):
-                ni = (i + 1) % segs
-                f = bm.faces.new((rings[ri][i], rings[ri][ni], rings[ri + 1][ni], rings[ri + 1][i]))
-                f.smooth = True
-                for lp in f.loops:
-                    lp[uv_layer].uv = (0.79, 0.45)
-
-    def add_leaf_card(origin: Vector, yaw: float, pitch: float, length: float, width: float, pointed: bool) -> None:
-        rot = Euler((pitch, 0.0, yaw), "XYZ").to_matrix()
-        rows = []
-        for si in range(5):
-            t = si / 4.0
-            y = t * length
-            arch = math.sin(t * math.pi) * length * 0.14
-            half_w = width * 0.5 * (math.sin(t * math.pi) ** (0.65 if pointed else 0.45))
-            if si == 0:
-                half_w = width * 0.08
-            elif si == 4:
-                half_w = width * (0.04 if pointed else 0.18)
-            v_l = bm.verts.new(origin + rot @ Vector((-half_w, y, arch)))
-            v_c = bm.verts.new(origin + rot @ Vector((0.0, y, arch - 0.004)))
-            v_r = bm.verts.new(origin + rot @ Vector((half_w, y, arch)))
-            rows.append((v_l, v_c, v_r))
-        for si in range(4):
-            a0, b0, c0 = rows[si]
-            a1, b1, c1 = rows[si + 1]
-            for quad in ((a0, b0, b1, a1), (b0, c0, c1, b1)):
-                f = bm.faces.new(quad)
-                f.smooth = True
-                for lp in f.loops:
-                    # Solid bright green fan-leaf interior in bake atlas
-                    lp[uv_layer].uv = (0.29, 0.23)
-
-    # Clear, readable seedling (~20cm tall so it pops in the 2D grow tent pot!)
-    add_stem_tube(Vector((0.0, 0.0, 0.0)), Vector((0.0, 0.0, 0.20)), 0.008, 0.0048)
-    add_leaf_card(Vector((0.0, 0.0, 0.135)), 0.0, math.radians(-10), 0.085, 0.042, pointed=False)
-    add_leaf_card(Vector((0.0, 0.0, 0.135)), math.pi, math.radians(-10), 0.085, 0.042, pointed=False)
-    add_leaf_card(Vector((0.0, 0.0, 0.195)), math.pi * 0.5, math.radians(16), 0.135, 0.056, pointed=True)
-    add_leaf_card(Vector((0.0, 0.0, 0.195)), math.pi * 1.5, math.radians(16), 0.135, 0.056, pointed=True)
-
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    mesh = bpy.data.meshes.new("SeedlingMesh")
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new("SeedlingMesh", mesh)
-    obj.data.materials.append(mat)
-    bpy.context.scene.collection.objects.link(obj)
-    return obj
-
-
-def clean_uv_layers(obj: bpy.types.Object) -> None:
-    """Keep only the active render UV layer ('bake') renamed to UVMap."""
-    uvs = obj.data.uv_layers
-    if not uvs:
-        return
-    target = next((u for u in uvs if u.active_render), None) or uvs.get("bake") or uvs.active
-    for layer in list(uvs):
-        if layer != target:
-            uvs.remove(layer)
-    target.name = "UVMap"
-
-
-def build_unified_plant(args: argparse.Namespace, mat: bpy.types.Material):
-    stem = bpy.data.objects["stem.001"]
-    leaf_src = bpy.data.objects["leaf"]
-
-    # Adjust particle counts on stem.001 for optimal mobile tri budget (~240 fan leaves)
-    for ps in stem.particle_systems:
-        if ps.name == "ParticleSystem.002":
-            ps.settings.count = args.leaf_count_a
-        else:
-            ps.settings.count = args.leaf_count_b
-
-    # Slightly lift the leaf template upward (+14 deg) for a healthy upright rest pose
-    # inspired by hemp_bs.blend, so the `droop` morph produces a super clear visual change!
-    leaf_src.rotation_euler = Euler((math.radians(-14.0), 0.0, 0.0), "XYZ")
-    bpy.context.view_layer.update()
-
-    leaves_obj = realize_particles_to_mesh(stem, "HeroLeaves", mat)
-
-    # Clear particle modifiers from stem now that leaves are baked into HeroLeaves
-    for mod in list(stem.modifiers):
-        if mod.type == "PARTICLE_SYSTEM":
-            stem.modifiers.remove(mod)
-    clean_uv_layers(stem)
-    stem.data.materials.clear()
-    stem.data.materials.append(mat)
-
-    # Collect & optimize the 6 separate 3D buds (`top.003`..`top.010`)
-    bud_names = ["top.003", "top.006", "top.007", "top.008", "top.009", "top.010"]
-    bud_centers: list[Vector] = []
-    bud_meshes_info: list[tuple[bpy.types.Object, int, Vector]] = []
-
-    for b_idx, bname in enumerate(bud_names):
-        bud = bpy.data.objects[bname]
-        # Reduce sugar-leaf tufts per bud for lean mobile performance
-        for ps in bud.particle_systems:
-            ps.settings.count = args.bud_tuft_count
-        bpy.context.view_layer.update()
-
-        tufts_obj = realize_particles_to_mesh(bud, f"BudTufts_{b_idx}", mat)
-
-        # Strip particle modifier from bud body and decimate gently
-        for mod in list(bud.modifiers):
-            if mod.type == "PARTICLE_SYSTEM":
-                bud.modifiers.remove(mod)
-        dec = bud.modifiers.new("DecimateBud", type="DECIMATE")
-        dec.ratio = args.bud_decimate
-
-        depsgraph = bpy.context.evaluated_depsgraph_get()
-        eval_bud = bud.evaluated_get(depsgraph)
-        m_copy = bpy.data.meshes.new_from_object(eval_bud)
-        bud_clean = bpy.data.objects.new(f"BudClean_{b_idx}", m_copy)
-        bud_clean.matrix_world = bud.matrix_world.copy()
-        bpy.context.scene.collection.objects.link(bud_clean)
-        clean_uv_layers(bud_clean)
-        bud_clean.data.materials.clear()
-        bud_clean.data.materials.append(mat)
-
-        # Apply world transform on bud_clean
-        bpy.ops.object.select_all(action="DESELECT")
-        bud_clean.select_set(True)
-        bpy.context.view_layer.objects.active = bud_clean
-        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-
-        # Compute bud world center
-        verts_w = [v.co for v in bud_clean.data.vertices]
-        center = sum(verts_w, Vector((0.0, 0.0, 0.0))) / max(1, len(verts_w))
-        bud_centers.append(center)
-
-        bud_meshes_info.append((bud_clean, b_idx, center))
-        bud_meshes_info.append((tufts_obj, b_idx, center))
-
-    # Build procedural seedling mesh
-    seedling_obj = build_seedling_mesh(mat)
-
-    # Remove original template/bud objects now that clean baked copies exist
-    for rem_name in ["leaf", "top_particles", *bud_names]:
-        o = bpy.data.objects.get(rem_name)
-        if o is not None:
-            bpy.data.objects.remove(o, do_unlink=True)
-
-    # Apply stem world transform so everything is in canonical world space with Z=0 at base
-    bpy.ops.object.select_all(action="DESELECT")
-    stem.select_set(True)
-    bpy.context.view_layer.objects.active = stem
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-
-    # Tag each sub-object with per-vertex zone metadata before joining:
-    # zone_id: 0=stem, 1=leaf, 2..7=bud 0..5, 8=seedling
-    tagged_parts: list[tuple[bpy.types.Object, int]] = [
-        (stem, 0),
-        (leaves_obj, 1),
-        (seedling_obj, 8),
-    ]
-    for b_obj, b_idx, _ in bud_meshes_info:
-        tagged_parts.append((b_obj, 2 + b_idx))
-
-    # Merge manually via bmesh so we keep EXACT per-vertex zone_id & bud_idx!
-    merged_bm = bmesh.new()
-    uv_dst = merged_bm.loops.layers.uv.new("UVMap")
-    vert_zones: list[int] = []
-
-    for part_obj, zone_code in tagged_parts:
-        m = part_obj.data
-        uv_src = m.uv_layers.get("UVMap") or m.uv_layers.active
-        mw = part_obj.matrix_world
-        vmap = []
-        for v in m.vertices:
-            nv = merged_bm.verts.new(mw @ v.co)
-            vmap.append(nv)
-            vert_zones.append(zone_code)
-        for p in m.polygons:
-            fverts = [vmap[vi] for vi in p.vertices]
-            try:
-                f = merged_bm.faces.new(fverts)
-            except ValueError:
-                continue
-            f.smooth = True
-            if uv_src is not None:
-                for lp, li in zip(f.loops, p.loop_indices):
-                    lp[uv_dst].uv = uv_src.data[li].uv
-
-    merged_mesh = bpy.data.meshes.new("HeroCannabisMesh")
-    merged_bm.to_mesh(merged_mesh)
-    merged_bm.free()
-
-    # Delete temporary part objects
-    for part_obj, _ in tagged_parts:
-        bpy.data.objects.remove(part_obj, do_unlink=True)
-
-    hero = bpy.data.objects.new("HeroCannabis", merged_mesh)
-    hero.data.materials.append(mat)
-    bpy.context.scene.collection.objects.link(hero)
-
-    # Shift Z slightly so min_z is strictly 0.0
-    min_z = min(v.co.z for v in hero.data.vertices)
-    if abs(min_z) > 1e-5:
-        for v in hero.data.vertices:
-            v.co.z -= min_z
-        bud_centers = [c - Vector((0.0, 0.0, min_z)) for c in bud_centers]
-    max_z = max(v.co.z for v in hero.data.vertices)
-
-    # Populate Vertex Color attribute `Col`: R=height_norm, G=wind_flex, B=zone_id
-    col_attr = hero.data.color_attributes.new(name="Col", type="BYTE_COLOR", domain="CORNER")
-    verts = hero.data.vertices
-    for poly in hero.data.polygons:
+def add_vertex_colors_shape_keys(obj: bpy.types.Object, b: PlantBuilder, buds_spec, max_z: float) -> None:
+    me = obj.data
+    col_attr = me.color_attributes.new(name="Col", type="BYTE_COLOR", domain="CORNER")
+    verts = me.vertices
+    for poly in me.polygons:
         for li in poly.loop_indices:
-            vi = hero.data.loops[li].vertex_index
+            vi = me.loops[li].vertex_index
             co = verts[vi].co
-            zc = vert_zones[vi]
+            zc = b.v_zone[vi]
             h_norm = max(0.0, min(1.0, co.z / max(max_z, 1e-4)))
             rad = math.hypot(co.x, co.y)
-            if zc == 0:  # stem
+            if zc == 0:
                 zone_b = 0.0
                 wind_g = max(0.0, min(1.0, h_norm * 0.65))
-            elif zc == 1 or zc == 8:  # leaf / seedling
+            elif zc == 1 or zc == 8:
                 zone_b = 0.5
                 wind_g = max(0.0, min(1.0, 0.25 + h_norm * 0.45 + min(1.0, rad / 0.35) * 0.30))
-            else:  # bud
+            else:
                 zone_b = 1.0
                 wind_g = max(0.0, min(1.0, 0.35 + h_norm * 0.55))
             col_attr.data[li].color = (h_norm, wind_g, zone_b, 1.0)
 
-    # Add 3 Morph Targets (Shape Keys): droop, taco_curl, bud_swell
-    hero.shape_key_add(name="Basis", from_mix=False)
-    sk_droop = hero.shape_key_add(name="droop", from_mix=False)
-    sk_taco = hero.shape_key_add(name="taco_curl", from_mix=False)
-    sk_swell = hero.shape_key_add(name="bud_swell", from_mix=False)
-
+    obj.shape_key_add(name="Basis", from_mix=False)
+    sk_droop = obj.shape_key_add(name="droop", from_mix=False)
+    sk_taco = obj.shape_key_add(name="taco_curl", from_mix=False)
+    sk_swell = obj.shape_key_add(name="bud_swell", from_mix=False)
+    bud_centers = [Vector(c) for c, _, _, _, _ in buds_spec]
     for vi, v in enumerate(verts):
         co = v.co
-        zc = vert_zones[vi]
+        zc = b.v_zone[vi]
         rad = math.hypot(co.x, co.y)
-
-        # 1. droop: leaves clearly sag downward proportional to radial distance from central stem
         if zc == 1 or zc == 8:
             sag = min(0.24, rad * 0.62) * (0.50 + 0.50 * (co.z / max(max_z, 1e-4)))
             inward = 0.14 * min(1.0, rad / 0.30)
             sk_droop.data[vi].co = Vector((co.x * (1.0 - inward), co.y * (1.0 - inward), co.z - sag))
         else:
             sk_droop.data[vi].co = co.copy()
-
-        # 2. taco_curl: outer leaf blades curl upward & slightly inward under heat stress
         if zc == 1:
             curl_amt = min(0.085, rad * 0.22)
             ang = math.atan2(co.y, co.x)
             margin_wave = 0.65 + 0.35 * abs(math.sin(ang * 7.0 + co.z * 14.0))
-            sk_taco.data[vi].co = Vector((
-                co.x * 0.94,
-                co.y * 0.94,
-                co.z + curl_amt * margin_wave,
-            ))
+            sk_taco.data[vi].co = Vector((co.x * 0.94, co.y * 0.94, co.z + curl_amt * margin_wave))
         else:
             sk_taco.data[vi].co = co.copy()
-
-        # 3. bud_swell: buds expand radially outward from their local center (+36%)
         if 2 <= zc <= 7:
             bc = bud_centers[zc - 2]
             delta = co - bc
@@ -595,112 +637,85 @@ def build_unified_plant(args: argparse.Namespace, mat: bpy.types.Material):
         else:
             sk_swell.data[vi].co = co.copy()
 
-    return hero, vert_zones, bud_centers, max_z
 
-
-def build_16_bone_rig(hero: bpy.types.Object, vert_zones: list[int], bud_centers: list[Vector], max_z: float):
-    """Build the clean 16-bone timelapse armature (all vertical axes -> zero scale shear)."""
+def build_rig(obj: bpy.types.Object, b: PlantBuilder, buds_spec, max_z: float) -> bpy.types.Object:
     arm_data = bpy.data.armatures.new("PlantRigData")
-    arm_obj = bpy.data.objects.new("PlantRig", arm_data)
-    bpy.context.scene.collection.objects.link(arm_obj)
-    bpy.context.view_layer.objects.active = arm_obj
+    arm = bpy.data.objects.new("PlantRig", arm_data)
+    bpy.context.scene.collection.objects.link(arm)
+    bpy.context.view_layer.objects.active = arm
     bpy.ops.object.mode_set(mode="EDIT")
-
     eb = arm_data.edit_bones
 
-    def add_bone(name: str, head: tuple[float, float, float], tail: tuple[float, float, float], parent_name: str | None = None):
-        b = eb.new(name)
-        b.head = Vector(head)
-        b.tail = Vector(tail)
-        if parent_name:
-            b.parent = eb[parent_name]
-            b.inherit_scale = "FULL"
-        return b
+    def add_bone(name, head, tail, parent=None):
+        bone = eb.new(name)
+        bone.head = Vector(head)
+        bone.tail = Vector(tail)
+        if parent:
+            bone.parent = eb[parent]
+        return bone
 
-    # 1. Root
-    add_bone("Root", (0.0, 0.0, 0.0), (0.0, 0.0, 0.06))
-    # 2-5. Stem chain (4 vertical bones)
-    z1, z2, z3, z4 = max_z * 0.25, max_z * 0.50, max_z * 0.76, max_z * 1.00
-    add_bone("Stem_0", (0.0, 0.0, 0.0), (0.0, 0.0, z1), "Root")
-    add_bone("Stem_1", (0.0, 0.0, z1), (0.0, 0.0, z2), "Stem_0")
-    add_bone("Stem_2", (0.0, 0.0, z2), (0.0, 0.0, z3), "Stem_1")
-    add_bone("Stem_3", (0.0, 0.0, z3), (0.0, 0.0, z4), "Stem_2")
-
-    # 6-9. 4 progressive canopy tiers (strictly vertical on central stem -> zero shear!)
-    add_bone("Branch_1", (0.0, 0.0, z1 * 0.72), (0.0, 0.0, z1 * 0.72 + 0.12), "Stem_0")
-    add_bone("Branch_2", (0.0, 0.0, (z1 + z2) * 0.5), (0.0, 0.0, (z1 + z2) * 0.5 + 0.12), "Stem_1")
-    add_bone("Branch_3", (0.0, 0.0, (z2 + z3) * 0.5), (0.0, 0.0, (z2 + z3) * 0.5 + 0.12), "Stem_2")
-    add_bone("Branch_4", (0.0, 0.0, (z3 + z4) * 0.5), (0.0, 0.0, (z3 + z4) * 0.5 + 0.12), "Stem_3")
-
-    # 10. SeedlingBone
-    add_bone("SeedlingBone", (0.0, 0.0, 0.0), (0.0, 0.0, 0.18), "Root")
-
-    # 11-16. 6 BudSocket bones positioned at each bud's exact center
-    for i, bc in enumerate(bud_centers):
-        if bc.z < z2:
-            parent_stem = "Stem_1"
-        elif bc.z < z3:
-            parent_stem = "Stem_2"
+    add_bone("Root", (0, 0, 0), (0, 0, 0.06))
+    z1, z2, z3, z4 = max_z * 0.25, max_z * 0.50, max_z * 0.76, max_z
+    add_bone("Stem_0", (0, 0, 0), (0, 0, z1), "Root")
+    add_bone("Stem_1", (0, 0, z1), (0, 0, z2), "Stem_0")
+    add_bone("Stem_2", (0, 0, z2), (0, 0, z3), "Stem_1")
+    add_bone("Stem_3", (0, 0, z3), (0, 0, z4), "Stem_2")
+    add_bone("Branch_1", (0, 0, z1 * 0.72), (0, 0, z1 * 0.72 + 0.12), "Stem_0")
+    add_bone("Branch_2", (0, 0, (z1 + z2) * 0.5), (0, 0, (z1 + z2) * 0.5 + 0.12), "Stem_1")
+    add_bone("Branch_3", (0, 0, (z2 + z3) * 0.5), (0, 0, (z2 + z3) * 0.5 + 0.12), "Stem_2")
+    add_bone("Branch_4", (0, 0, (z3 + z4) * 0.5), (0, 0, (z3 + z4) * 0.5 + 0.12), "Stem_3")
+    add_bone("SeedlingBone", (0, 0, 0), (0, 0, 0.18), "Root")
+    for i, (c, _, _, _, _) in enumerate(buds_spec):
+        if c.z < z2:
+            parent = "Stem_1"
+        elif c.z < z3:
+            parent = "Stem_2"
         else:
-            parent_stem = "Stem_3"
-        add_bone(
-            f"BudSocket_{i + 1}",
-            (bc.x, bc.y, bc.z - 0.03),
-            (bc.x, bc.y, bc.z + 0.06),
-            parent_stem,
-        )
-
+            parent = "Stem_3"
+        add_bone(f"BudSocket_{i + 1}", (c.x, c.y, c.z - 0.03), (c.x, c.y, c.z + 0.06), parent)
     bpy.ops.object.mode_set(mode="OBJECT")
     assert len(arm_data.bones) == 16, f"Expected 16 bones, got {len(arm_data.bones)}"
 
-    bone_names = [b.name for b in arm_data.bones]
-    vgroups = {name: hero.vertex_groups.new(name=name) for name in bone_names}
-
-    for vi, v in enumerate(hero.data.vertices):
-        zc = vert_zones[vi]
-        z = v.co.z
-        if zc == 8:
-            vgroups["SeedlingBone"].add([vi], 1.0, "REPLACE")
+    names = [bone.name for bone in arm_data.bones]
+    groups = {name: obj.vertex_groups.new(name=name) for name in names}
+    verts = obj.data.vertices
+    for vi, v in enumerate(verts):
+        zc = b.v_zone[vi]
+        tier = b.v_tier[vi]
+        special = b.v_special[vi]
+        if zc == 8 or special == 8:
+            groups["SeedlingBone"].add([vi], 1.0, "REPLACE")
         elif 2 <= zc <= 7:
-            vgroups[f"BudSocket_{zc - 1}"].add([vi], 1.0, "REPLACE")
-        elif zc == 1:
-            t = max(0.0, min(1.0, z / max(max_z, 1e-4)))
-            if t < 0.28:
-                vgroups["Branch_1"].add([vi], 1.0, "REPLACE")
-            elif t < 0.54:
-                vgroups["Branch_2"].add([vi], 1.0, "REPLACE")
-            elif t < 0.78:
-                vgroups["Branch_3"].add([vi], 1.0, "REPLACE")
-            else:
-                vgroups["Branch_4"].add([vi], 1.0, "REPLACE")
+            groups[f"BudSocket_{zc - 1}"].add([vi], 1.0, "REPLACE")
+        elif zc == 1 or special == 1:
+            tname = f"Branch_{min(4, max(1, tier))}"
+            groups[tname].add([vi], 1.0, "REPLACE")
         else:
-            t = max(0.0, min(1.0, z / max(max_z, 1e-4)))
+            t = max(0.0, min(1.0, v.co.z / max(max_z, 1e-4)))
             if t < 0.25:
-                vgroups["Stem_0"].add([vi], 1.0, "REPLACE")
+                groups["Stem_0"].add([vi], 1.0, "REPLACE")
             elif t < 0.50:
                 w = (t - 0.25) / 0.25
-                vgroups["Stem_0"].add([vi], 1.0 - w, "REPLACE")
-                vgroups["Stem_1"].add([vi], w, "REPLACE")
+                groups["Stem_0"].add([vi], 1.0 - w, "REPLACE")
+                groups["Stem_1"].add([vi], w, "REPLACE")
             elif t < 0.76:
                 w = (t - 0.50) / 0.26
-                vgroups["Stem_1"].add([vi], 1.0 - w, "REPLACE")
-                vgroups["Stem_2"].add([vi], w, "REPLACE")
+                groups["Stem_1"].add([vi], 1.0 - w, "REPLACE")
+                groups["Stem_2"].add([vi], w, "REPLACE")
             else:
                 w = (t - 0.76) / 0.24
-                vgroups["Stem_2"].add([vi], 1.0 - w, "REPLACE")
-                vgroups["Stem_3"].add([vi], w, "REPLACE")
+                groups["Stem_2"].add([vi], 1.0 - w, "REPLACE")
+                groups["Stem_3"].add([vi], w, "REPLACE")
 
-    hero.parent = arm_obj
-    mod = hero.modifiers.new("PlantArmature", type="ARMATURE")
-    mod.object = arm_obj
+    obj.parent = arm
+    mod = obj.modifiers.new("PlantArmature", type="ARMATURE")
+    mod.object = arm
+    return arm
 
-    return arm_obj
 
-
-def bake_timelapse_animations(arm_obj: bpy.types.Object, hero: bpy.types.Object) -> None:
-    """Create 3 baked glTF animation clips and stash them as NLA tracks."""
+def bake_animations(arm: bpy.types.Object, max_z: float) -> None:
     bpy.context.scene.render.fps = 24
-    pbones = arm_obj.pose.bones
+    pbones = arm.pose.bones
     for pb in pbones:
         pb.rotation_mode = "XYZ"
 
@@ -710,113 +725,82 @@ def bake_timelapse_animations(arm_obj: bpy.types.Object, hero: bpy.types.Object)
             pb.rotation_euler = (0.0, 0.0, 0.0)
             pb.scale = (1.0, 1.0, 1.0)
 
-    def key_all(frame: int) -> None:
-        for pb in pbones:
-            pb.keyframe_insert(data_path="scale", frame=frame)
-            pb.keyframe_insert(data_path="rotation_euler", frame=frame)
-
-    def push_to_nla(action: bpy.types.Action, track_name: str) -> None:
-        if arm_obj.animation_data is None:
-            arm_obj.animation_data_create()
-        track = arm_obj.animation_data.nla_tracks.new()
+    def push_to_nla(action, track_name):
+        if arm.animation_data is None:
+            arm.animation_data_create()
+        track = arm.animation_data.nla_tracks.new()
         track.name = track_name
         strip = track.strips.new(name=track_name, start=int(action.frame_range[0]), action=action)
         strip.action_frame_end = action.frame_range[1]
-        arm_obj.animation_data.action = None
+        arm.animation_data.action = None
 
-    def smoothstep(edge0: float, edge1: float, x: float) -> float:
-        t = max(0.0, min(1.0, (x - edge0) / max(edge1 - edge0, 1e-5)))
+    def smoothstep(e0, e1, x):
+        t = max(0.0, min(1.0, (x - e0) / max(e1 - e0, 1e-5)))
         return t * t * (3.0 - 2.0 * t)
 
-    # --- CLIP 1: grow_cycle (0..120 frames = 5.0s normalized timeline 0.0 -> 1.0) ---
-    arm_obj.animation_data_create()
-    act_grow = bpy.data.actions.new("grow_cycle")
-    arm_obj.animation_data.action = act_grow
-
+    # grow_cycle (0..120 frames = 5 s normalized timeline 0.0 -> 1.0)
+    arm.animation_data_create()
+    act = bpy.data.actions.new("grow_cycle")
+    arm.animation_data.action = act
     for frame in range(0, 121, 5):
         p = frame / 120.0
         reset_pose()
-
-        # Seedling emerges early (0.01..0.14) and retracts cleanly as main stem overtakes (0.18..0.28)
         s_up = smoothstep(0.01, 0.13, p)
         s_down = 1.0 - smoothstep(0.18, 0.28, p)
         seed_sc = max(0.001, s_up * s_down)
         pbones["SeedlingBone"].scale = (seed_sc, seed_sc, seed_sc)
-
-        # Uniform cumulative stem growth (zero shearing!) from base upward:
-        # Stem_0 drives base emergence -> Stem_1..3 unlock sequentially as plant rises
-        st0 = max(0.001, smoothstep(0.08, 0.42, p))
-        st1 = max(0.001, smoothstep(0.20, 0.56, p))
-        st2 = max(0.001, smoothstep(0.34, 0.70, p))
-        st3 = max(0.001, smoothstep(0.46, 0.84, p))
-
-        pbones["Stem_0"].scale = (st0, st0, st0)
-        pbones["Stem_1"].scale = (st1, st1, st1)
-        pbones["Stem_2"].scale = (st2, st2, st2)
-        pbones["Stem_3"].scale = (st3, st3, st3)
-
-        # Each canopy tier scales cleanly in sync with its parent stem (uniform scale, gentle unfold)
-        tier_windows = [
-            ("Branch_1", 0.14, 0.40),
-            ("Branch_2", 0.26, 0.56),
-            ("Branch_3", 0.38, 0.70),
-            ("Branch_4", 0.50, 0.82),
-        ]
-        for bname, t0, t1 in tier_windows:
-            u = smoothstep(t0, t1, p)
+        for idx, name in enumerate(("Stem_0", "Stem_1", "Stem_2", "Stem_3")):
+            t0 = 0.08 + 0.10 * idx
+            st = max(0.001, smoothstep(t0, t0 + 0.34, p))
+            pbones[name].scale = (st, st, st)
+        for idx, name in enumerate(("Branch_1", "Branch_2", "Branch_3", "Branch_4")):
+            t0 = 0.14 + 0.12 * idx
+            u = smoothstep(t0, t0 + 0.28, p)
             sc = max(0.001, u)
-            pbones[bname].scale = (sc, sc, sc)
-
-        # 6 Buds emerge in preflower (0.54) and swell to full density through flowering -> ripe
+            pbones[name].scale = (sc, sc, sc)
         for bi in range(6):
             stagger = bi * 0.022
             b_u = smoothstep(0.54 + stagger, 0.94 + stagger * 0.4, p)
             bsc = max(0.001, b_u)
             pbones[f"BudSocket_{bi + 1}"].scale = (bsc, bsc, bsc)
+        for pb in pbones:
+            pb.keyframe_insert(data_path="scale", frame=frame)
+    push_to_nla(act, "grow_cycle")
 
-        key_all(frame)
-
-    push_to_nla(act_grow, "grow_cycle")
-
-    # --- CLIP 2: circadian_breath (0..48 frames = 2.0s seamless praying/sleeping loop) ---
-    act_circ = bpy.data.actions.new("circadian_breath")
-    arm_obj.animation_data.action = act_circ
+    # circadian_breath (0..48 frames = 2 s loop)
+    act = bpy.data.actions.new("circadian_breath")
+    arm.animation_data.action = act
     for frame in range(0, 49, 4):
-        phase = 2.0 * math.pi * (frame / 48.0)  # 0=midnight, pi=noon
-        # -cos(phase): -1 at midnight (sleeping/drooped), +1 at noon (praying/raised)
+        phase = 2.0 * math.pi * (frame / 48.0)
         breath = -math.cos(phase)
         reset_pose()
-        for idx, bname in enumerate(("Branch_1", "Branch_2", "Branch_3", "Branch_4")):
+        for idx, name in enumerate(("Branch_1", "Branch_2", "Branch_3", "Branch_4")):
             amp = math.radians(6.5 + idx * 1.4)
-            pbones[bname].rotation_euler = (-amp * breath, 0.0, 0.0)
-            pbones[bname].keyframe_insert(data_path="rotation_euler", frame=frame)
-    push_to_nla(act_circ, "circadian_breath")
+            pbones[name].rotation_euler = (-amp * breath, 0.0, 0.0)
+            pbones[name].keyframe_insert(data_path="rotation_euler", frame=frame)
+        for pb in pbones:
+            pb.keyframe_insert(data_path="scale", frame=frame)
+    push_to_nla(act, "circadian_breath")
 
-    # --- CLIP 3: wind_sway (0..72 frames = 3.0s seamless phase-shifted sine wind loop) ---
-    act_wind = bpy.data.actions.new("wind_sway")
-    arm_obj.animation_data.action = act_wind
+    # wind_sway (0..72 frames = 3 s loop, phase-shifted sine)
+    act = bpy.data.actions.new("wind_sway")
+    arm.animation_data.action = act
     for frame in range(0, 73, 4):
         t = 2.0 * math.pi * (frame / 72.0)
         reset_pose()
-        for idx, sname in enumerate(("Stem_0", "Stem_1", "Stem_2", "Stem_3")):
+        for idx, name in enumerate(("Stem_0", "Stem_1", "Stem_2", "Stem_3")):
             lag = idx * 0.55
             amp = math.radians(1.0 + idx * 1.35)
-            rx = amp * math.sin(t - lag)
-            rz = amp * 0.65 * math.cos(t * 2.0 - lag)
-            pbones[sname].rotation_euler = (rx, 0.0, rz)
-            pbones[sname].keyframe_insert(data_path="rotation_euler", frame=frame)
-        for idx, bname in enumerate(("Branch_1", "Branch_2", "Branch_3", "Branch_4")):
+            pbones[name].rotation_euler = (amp * math.sin(t - lag), 0.0, amp * 0.65 * math.cos(t * 2.0 - lag))
+            pbones[name].keyframe_insert(data_path="rotation_euler", frame=frame)
+        for idx, name in enumerate(("Branch_1", "Branch_2", "Branch_3", "Branch_4")):
             lag = idx * 0.75 + 0.4
             amp = math.radians(2.2 + idx * 1.1)
-            pbones[bname].rotation_euler = (
-                amp * math.sin(t * 2.0 - lag),
-                amp * 0.7 * math.cos(t - lag),
-                0.0,
-            )
-            pbones[bname].keyframe_insert(data_path="rotation_euler", frame=frame)
-    push_to_nla(act_wind, "wind_sway")
-
-    # Leave armature in clean mature rest pose for default preview
+            pbones[name].rotation_euler = (amp * math.sin(t * 2.0 - lag), amp * 0.7 * math.cos(t - lag), 0.0)
+            pbones[name].keyframe_insert(data_path="rotation_euler", frame=frame)
+        for pb in pbones:
+            pb.keyframe_insert(data_path="scale", frame=frame)
+    push_to_nla(act, "wind_sway")
     reset_pose()
 
 
@@ -840,17 +824,143 @@ def export_glb(glb_path: Path) -> None:
         "export_animation_mode": "NLA_TRACKS",
         "export_optimize_animation_size": True,
     }
-    # Blender 4.0 vs 4.2 color attribute export kwarg compatibility
     op_props = bpy.ops.export_scene.gltf.get_rna_type().properties.keys()
     if "export_vertex_color" in op_props:
         kwargs["export_vertex_color"] = "MATERIAL"
     elif "export_colors" in op_props:
         kwargs["export_colors"] = True
     if "export_image_quality" in op_props:
-        kwargs["export_image_quality"] = 85
-    # Filter to supported kwargs on current Blender version
+        kwargs["export_image_quality"] = 88
     filtered = {k: v for k, v in kwargs.items() if k in op_props}
     bpy.ops.export_scene.gltf(**filtered)
+
+
+def hemp_inventory(blend_path: Path) -> dict:
+    """Record provenance facts about the CC0 hemp_bs.blend without copying any data."""
+    info = {"file": blend_path.name, "license": "CC0 1.0 Universal (BlendSwap #84220)", "exists": blend_path.is_file()}
+    if not blend_path.is_file():
+        return info
+    try:
+        with bpy.data.libraries.load(str(blend_path), link=False) as (data_from, _data_to):
+            info["objects"] = sorted(data_from.objects)[:40]
+            info["armatures"] = sorted(data_from.armatures)
+            info["meshes"] = sorted(data_from.meshes)
+            info["actions"] = sorted(data_from.actions)
+    except Exception as exc:  # pragma: no cover - optional provenance info
+        info["error"] = f"{type(exc).__name__}: {exc}"
+    return info
+
+
+def render_preview(arm: bpy.types.Object, out_path: Path) -> bool:
+    """Render three grow_cycle stages (seedling / late veg / ripe bloom) into one PNG."""
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 24
+    scene.render.resolution_x = 420
+    scene.render.resolution_y = 620
+    scene.render.resolution_percentage = 100
+    scene.render.image_settings.file_format = "PNG"
+    scene.view_settings.view_transform = "Standard"
+    world = bpy.data.worlds.new("PreviewWorld")
+    scene.world = world
+    world.use_nodes = True
+    bg = world.node_tree.nodes.get("Background")
+    if bg:
+        bg.inputs[0].default_value = (0.86, 0.90, 0.86, 1.0)
+        bg.inputs[1].default_value = 0.85
+
+    cam_data = bpy.data.cameras.new("PreviewCam")
+    cam = bpy.data.objects.new("PreviewCam", cam_data)
+    scene.collection.objects.link(cam)
+    cam.rotation_euler = (Vector((0.0, 0.0, 0.62)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    cam_data.lens = 46
+    scene.camera = cam
+
+    sun_data = bpy.data.lights.new("PreviewSun", type="SUN")
+    sun_data.energy = 3.2
+    sun = bpy.data.objects.new("PreviewSun", sun_data)
+    scene.collection.objects.link(sun)
+    sun.rotation_euler = Euler((math.radians(52.0), 0.0, math.radians(-35.0)), "XYZ")
+    fill_data = bpy.data.lights.new("PreviewFill", type="AREA")
+    fill_data.energy = 60.0
+    fill_data.size = 3.0
+    fill = bpy.data.objects.new("PreviewFill", fill_data)
+    scene.collection.objects.link(fill)
+    fill.location = (1.8, -1.6, 1.6)
+    fill.rotation_euler = (Vector((0.0, 0.0, 0.62)) - fill.location).to_track_quat("-Z", "Y").to_euler()
+
+    tracks = {t.name: t for t in arm.animation_data.nla_tracks}
+    for name, tr in tracks.items():
+        tr.mute = name != "grow_cycle"
+    tmp_dir = out_path.parent / "_preview_tmp"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    stages = [(0.105, "seedling"), (0.64, "late_veg"), (0.965, "ripe_bloom")]
+    panel_paths = []
+    for prog, label in stages:
+        if label == "seedling":
+            cam.location = (0.0, -2.35, 0.34)
+            cam.rotation_euler = (Vector((0.0, 0.0, 0.10)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+            cam_data.lens = 150
+        else:
+            cam.location = (0.0, -2.10, 1.00)
+            cam.rotation_euler = (Vector((0.0, 0.0, 0.68)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+            cam_data.lens = 42
+        scene.frame_set(int(round(prog * 120.0)))
+        panel = tmp_dir / f"panel_{label}.png"
+        scene.render.filepath = str(panel)
+        bpy.ops.render.render(write_still=True)
+        panel_paths.append(panel)
+    for tr in tracks.values():
+        tr.mute = False
+    scene.frame_set(0)
+    bpy.data.objects.remove(cam, do_unlink=True)
+    bpy.data.objects.remove(sun, do_unlink=True)
+    bpy.data.objects.remove(fill, do_unlink=True)
+
+    compose = (
+        "import sys\n"
+        "from PIL import Image, ImageDraw\n"
+        "paths, out = sys.argv[1:4], sys.argv[4]\n"
+        "labels = ['Seedling (seed_t1_04)', 'Late vegetation', 'Ripe bloom (White Widow)']\n"
+        "ims = [Image.open(p).convert('RGB') for p in paths]\n"
+        "w, h = ims[0].size\n"
+        "sheet = Image.new('RGB', (w * len(ims), h + 34), (24, 30, 26))\n"
+        "d = ImageDraw.Draw(sheet)\n"
+        "for i, (im, lab) in enumerate(zip(ims, labels)):\n"
+        "    sheet.paste(im, (i * w, 34))\n"
+        "    d.text((i * w + 10, 10), lab, fill=(235, 240, 230))\n"
+        "sheet.save(out)\n"
+    )
+    try:
+        from PIL import Image, ImageDraw  # type: ignore
+
+        ims = [Image.open(p).convert("RGB") for p in panel_paths]
+        w, h = ims[0].size
+        sheet = Image.new("RGB", (w * len(ims), h + 34), (24, 30, 26))
+        d = ImageDraw.Draw(sheet)
+        labels = ["Seedling (seed_t1_04)", "Late vegetation", "Ripe bloom (White Widow)"]
+        for i, (im, lab) in enumerate(zip(ims, labels)):
+            sheet.paste(im, (i * w, 34))
+            d.text((i * w + 10, 10), lab, fill=(235, 240, 230))
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        sheet.save(out_path)
+    except Exception:
+        try:
+            subprocess.run(["python3", "-c", compose, *(str(p) for p in panel_paths), str(out_path)], check=True)
+        except Exception as exc:  # pragma: no cover
+            print(f"[preview] PIL compose failed: {exc}")
+            return False
+    for p in panel_paths:
+        try:
+            p.unlink()
+        except OSError:
+            pass
+    try:
+        tmp_dir.rmdir()
+    except OSError:
+        pass
+    return out_path.is_file()
 
 
 def main() -> None:
@@ -858,34 +968,84 @@ def main() -> None:
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     glb_path = out_dir / "hero_cannabis_v1.glb"
-    mask_path = out_dir / "plant_symptom_mask.png"
+    mask_webp = out_dir / "plant_symptom_mask.webp"
     report_path = out_dir / "hero_plant_report.json"
+    work_tmp = out_dir / "_tmp_hero_plant"
+    work_tmp.mkdir(parents=True, exist_ok=True)
 
-    clear_scene_keep_sativa(Path(args.sativa_mods))
-    mat = prepare_material_and_textures(args, mask_path)
-    hero, vert_zones, bud_centers, max_z = build_unified_plant(args, mat)
-    arm_obj = build_16_bone_rig(hero, vert_zones, bud_centers, max_z)
-    bake_timelapse_animations(arm_obj, hero)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.scene.render.fps = 24
+
+    # 1. Own comic atlas + symptom mask
+    atlas = paint_atlas(args.atlas_size, seed=args.seed)
+    atlas_png = work_tmp / "hero_comic_atlas.png"
+    save_image_datablock("HeroComicAtlasSrc", atlas, atlas_png, alpha=False)
+    mask_rgba = paint_mask(args.mask_size)
+    mask_png = work_tmp / "plant_symptom_mask.png"
+    save_image_datablock("HeroSymptomMaskSrc", mask_rgba, mask_png, raw_srgb=True, alpha=True)
+    mask_ok = convert_png_to_webp(mask_png, mask_webp)
+    if not mask_ok:
+        mask_webp = out_dir / "plant_symptom_mask.png"
+        if mask_png != mask_webp:
+            mask_png.replace(mask_webp)
+
+    # 2. Geometry, material, vertex colors, morph targets, rig, clips
+    mat = build_material(atlas_png)
+    b, buds_spec, _z_top = build_plant_mesh(seed=args.seed)
+    hero = create_mesh_object(b, mat)
+    min_z = min(v.co.z for v in hero.data.vertices)
+    if abs(min_z) > 1e-5:
+        for v in hero.data.vertices:
+            v.co.z -= min_z
+        buds_spec = [(c - Vector((0, 0, min_z)), a, r, l, t) for c, a, r, l, t in buds_spec]
+    max_z = max(v.co.z for v in hero.data.vertices)
+    add_vertex_colors_shape_keys(hero, b, buds_spec, max_z)
+    arm = build_rig(hero, b, buds_spec, max_z)
+    bake_animations(arm, max_z)
+
+    # 3. Export GLB + report
     export_glb(glb_path)
-
     tri_count = sum(max(0, len(p.vertices) - 2) for p in hero.data.polygons)
     report = {
         "glb_path": str(glb_path),
         "glb_bytes": glb_path.stat().st_size,
         "glb_mb": round(glb_path.stat().st_size / (1024 * 1024), 3),
-        "mask_path": str(mask_path),
-        "mask_bytes": mask_path.stat().st_size,
+        "mask_path": str(mask_webp),
+        "mask_bytes": mask_webp.stat().st_size,
         "vertices": len(hero.data.vertices),
         "triangles": tri_count,
-        "bones": [b.name for b in arm_obj.data.bones],
+        "bones": [bone.name for bone in arm.data.bones],
         "shape_keys": [k.name for k in hero.data.shape_keys.key_blocks],
-        "animations": [t.name for t in arm_obj.animation_data.nla_tracks],
+        "animations": [t.name for t in arm.animation_data.nla_tracks],
         "height_m": round(max_z, 4),
-        "bud_centers": [[round(c.x, 4), round(c.y, 4), round(c.z, 4)] for c in bud_centers],
+        "bud_centers": [[round(c.x, 4), round(c.y, 4), round(c.z, 4)] for c, _, _, _, _ in buds_spec],
+        "atlas_size": args.atlas_size,
+        "mask_size": args.mask_size,
+        "sources": {
+            "geometry": "own procedural (tools/plant_factory/build_hero_plant.py)",
+            "texture": "own comic atlas (numpy painted, 100% original)",
+            "reference": "hemp_bs.blend (CC0 1.0, BlendSwap #84220) posture/wind reference only",
+            "sativa_plant_mods": "not used (D-085)",
+        },
+        "hemp_reference_inventory": hemp_inventory(Path(args.hemp_blend)) if args.hemp_blend else None,
         "blender_version": bpy.app.version_string,
     }
-    report_path.write_text(json.dumps(report, indent=2))
-    print("HERO_PLANT_BUILD_OK:", json.dumps(report))
+    if args.preview:
+        preview_path = Path(args.preview)
+        report["preview_path"] = str(preview_path)
+        report["preview_ok"] = render_preview(arm, preview_path)
+    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    for tmp_file in (atlas_png, mask_png):
+        if tmp_file.exists():
+            try:
+                tmp_file.unlink()
+            except OSError:
+                pass
+    try:
+        work_tmp.rmdir()
+    except OSError:
+        pass
+    print("HERO_PLANT_BUILD_OK:", json.dumps({k: report[k] for k in ("glb_mb", "vertices", "triangles", "height_m", "mask_path")}))
 
 
 if __name__ == "__main__":

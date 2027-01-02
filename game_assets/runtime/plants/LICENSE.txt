@@ -1,19 +1,23 @@
 GrowCrafter Academy — 3D Hero Plant Asset Provenance & License Notes
 ===================================================================
 
-Generated files:
+Generated files (D-085: 100 % CC0 + own work, repository stays PUBLIC):
 - hero_cannabis_v1.glb (built via tools/plant_factory/build_hero_plant.py)
-- plant_symptom_mask.webp (auto-generated UV/edge mask for runtime shader symptoms)
+- plant_symptom_mask.webp (procedurally generated 512 px UV/edge mask for the runtime shader)
+- hero_plant_report.json (build report + CC0 reference inventory)
 
-Sources:
-1. sativa_plant_mods.blend (Google Drive ID: 1Rxvz6Gyy0cv1sQPjFz8S2qp1XZX_I0DT)
-   - Stem, 40-tri fan-leaf cards, 6 separate 3D buds, and base PBR atlas.
-   - Commercial license verification note: verify & record original store/author
-     license proof here before Google Play production release.
-2. hemp_bs.blend (Google Drive ID: 1kvoVZsbrScWqA7Tl3ecvf2hOjRSf89xw)
-   - Confirmed CC0 1.0 Universal (BlendSwap #84220); used as botanical posture
-     and sine-wave wind reference.
-3. Procedural SeedlingMesh, 16-bone timelapse rig, 3 morph targets (droop,
-   taco_curl, bud_swell), and 3 baked clips (grow_cycle, circadian_breath,
-   wind_sway)
-   - Original procedural pipeline authored in tools/plant_factory/build_hero_plant.py.
+Sources (all CC0 1.0 Universal / own work — no commercial or CGTrader content):
+1. hemp_bs.blend — "Hemp, Weed, Cannabis Sativa" (BlendSwap #84220, CC0 1.0 Universal).
+   Used ONLY as botanical posture and wind reference (inventory: 4 hemp bushes ~1000 tris each,
+   three leaf meshes, 83-bone wind armature `windAction`, 24 fps). No mesh, texture or bone
+   data from this file is copied into hero_cannabis_v1.glb.
+2. Own procedural Blender geometry (tools/plant_factory/build_hero_plant.py, Blender 4.2.21 LTS):
+   main stem, 4 branch tiers (5 branches each), 5/7-finger fan leaves, 6 buds (cola + side buds),
+   seedling (stem, cotyledons, first true leaves), 16-bone timelapse rig, 3 morph targets
+   (`droop`, `taco_curl`, `bud_swell`) and 3 baked clips (`grow_cycle`, `circadian_breath`,
+   `wind_sway`).
+3. Own comic texture atlas (1024 px, painted in numpy inside the builder) and own 512 px
+   symptom mask (R = crispy tips, G = leaf interior, B = bud region).
+
+Removed: sativa_plant_mods.blend (commercial license not verified per D-085) is not used and
+not referenced by the builder or the build workflow.

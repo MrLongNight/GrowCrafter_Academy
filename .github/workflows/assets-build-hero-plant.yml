@@ -22,14 +22,29 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download sativa_plant_mods.blend from Google Drive
+      - name: Download CC0 reference hemp_bs.blend from Google Drive (provenance inventory only)
         shell: bash
         run: |
           set -euo pipefail
           python -m pip install --disable-pip-version-check gdown
           mkdir -p /tmp/plant-source build-output/plants
-          gdown "1Rxvz6Gyy0cv1sQPjFz8S2qp1XZX_I0DT" --output /tmp/plant-source/sativa_plant_mods.blend
-          test -s /tmp/plant-source/sativa_plant_mods.blend
+          gdown "1kvoVZsbrScWqA7Tl3ecvf2hOjRSf89xw" --output /tmp/plant-source/hemp_bs_download.blend
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          src = Path("/tmp/plant-source/hemp_bs_download.blend")
+          out = Path("/tmp/plant-source/hemp_bs.blend")
+          if zipfile.is_zipfile(src):
+              with zipfile.ZipFile(src) as z:
+                  for name in z.namelist():
+                      if name.lower().endswith(".blend"):
+                          out.write_bytes(z.read(name))
+                          break
+          else:
+              src.replace(out)
+          assert out.is_file() and out.stat().st_size > 1_000_000, "hemp_bs.blend missing"
+          print("hemp_bs.blend bytes:", out.stat().st_size)
+          PY
 
       - name: Install Blender 4.2.21
         shell: bash
@@ -40,17 +55,18 @@ jobs:
           tar -xJf /tmp/blender.tar.xz --strip-components=1 -C /opt/blender
           /opt/blender/blender --background --version
 
-      - name: Build hero_cannabis_v1.glb & plant_symptom_mask.png
+      - name: Build 100% CC0 hero_cannabis_v1.glb, symptom mask & 3-stage preview
         shell: bash
         run: |
           set -euo pipefail
           /opt/blender/blender --background --python-exit-code 1 \
             --python tools/plant_factory/build_hero_plant.py -- \
-            --sativa-mods /tmp/plant-source/sativa_plant_mods.blend \
-            --output-dir build-output/plants
-          rm -rf build-output/plants/_tmp_tex
+            --hemp-blend /tmp/plant-source/hemp_bs.blend \
+            --output-dir build-output/plants \
+            --preview build-output/plants/hero_cannabis_v1_preview.png
           test -s build-output/plants/hero_cannabis_v1.glb
-          test -s build-output/plants/plant_symptom_mask.png
+          test -s build-output/plants/plant_symptom_mask.webp
+          test -s build-output/plants/hero_cannabis_v1_preview.png
           ls -lh build-output/plants/
 
       - name: Upload hero plant artifacts

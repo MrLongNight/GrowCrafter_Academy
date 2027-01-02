@@ -1,11 +1,11 @@
 {
   "glb_path": "game_assets/runtime/plants/hero_cannabis_v1.glb",
-  "glb_bytes": 1999700,
-  "glb_mb": 1.907,
+  "glb_bytes": 2367076,
+  "glb_mb": 2.257,
   "mask_path": "game_assets/runtime/plants/plant_symptom_mask.webp",
-  "mask_bytes": 23430,
-  "vertices": 12060,
-  "triangles": 17706,
+  "mask_bytes": 4862,
+  "vertices": 4841,
+  "triangles": 4040,
   "bones": [
     "Root",
     "Stem_0",
@@ -13,14 +13,14 @@
     "Stem_2",
     "Stem_3",
     "Branch_4",
-    "BudSocket_5",
-    "BudSocket_6",
-    "Branch_3",
+    "BudSocket_1",
     "BudSocket_2",
     "BudSocket_3",
     "BudSocket_4",
+    "BudSocket_5",
+    "BudSocket_6",
+    "Branch_3",
     "Branch_2",
-    "BudSocket_1",
     "Branch_1",
     "SeedlingBone"
   ],
@@ -35,38 +35,86 @@
     "circadian_breath",
     "wind_sway"
   ],
-  "height_m": 1.2896,
+  "height_m": 1.5231,
   "bud_centers": [
     [
-      -0.0782,
-      0.2272,
-      0.5536
+      -0.0219,
+      -0.0058,
+      1.3958
     ],
     [
-      0.0749,
-      -0.2043,
-      0.7366
+      -0.1525,
+      0.0914,
+      1.398
     ],
     [
-      0.1667,
-      -0.0135,
-      0.8556
+      -0.1454,
+      -0.0994,
+      1.398
     ],
     [
-      -0.09,
-      -0.1453,
-      0.9048
+      0.0382,
+      -0.1517,
+      1.398
     ],
     [
-      0.1206,
-      -0.0589,
-      1.1563
+      -0.1058,
+      0.2257,
+      1.2057
     ],
     [
-      0.0078,
-      -0.0419,
-      1.23
+      -0.2433,
+      -0.0181,
+      1.2057
     ]
   ],
-  "blender_version": "4.0.2"
+  "atlas_size": 1024,
+  "mask_size": 512,
+  "sources": {
+    "geometry": "own procedural (tools/plant_factory/build_hero_plant.py)",
+    "texture": "own comic atlas (numpy painted, 100% original)",
+    "reference": "hemp_bs.blend (CC0 1.0, BlendSwap #84220) posture/wind reference only",
+    "sativa_plant_mods": "not used (D-085)"
+  },
+  "hemp_reference_inventory": {
+    "file": "hemp_bs.blend",
+    "license": "CC0 1.0 Universal (BlendSwap #84220)",
+    "exists": true,
+    "objects": [
+      "Camera",
+      "HempAnimated",
+      "HempBush1",
+      "HempBush2",
+      "HempBush3",
+      "HempBush3.002",
+      "LeaveBase",
+      "LeaveDetailed",
+      "LeaveSimple",
+      "Material_Preview_Dummy",
+      "Sun",
+      "Terrain",
+      "tree"
+    ],
+    "armatures": [
+      "tree"
+    ],
+    "meshes": [
+      "Landscape",
+      "Material_Preview_Mesh",
+      "Mesh",
+      "Mesh.003",
+      "Mesh.004",
+      "Mesh.005",
+      "Mesh.010",
+      "Plane.001",
+      "Plane.002",
+      "Plane.003"
+    ],
+    "actions": [
+      "windAction"
+    ]
+  },
+  "blender_version": "4.2.21 LTS",
+  "preview_path": "docs/implementation/char/hero_cannabis_v1_preview.png",
+  "preview_ok": true
 }
