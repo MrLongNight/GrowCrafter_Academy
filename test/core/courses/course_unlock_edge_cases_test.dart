@@ -24,6 +24,26 @@ void main() {
       },
     );
 
+    test('completing an already completed part is idempotent', () {
+      final initial = CourseUnlockState(
+        completedPartKeys: {'botany/intro', 'botany/seminar'},
+        completedCourseIds: {'botany'},
+        unlockedCourseIds: UnlockService.followUpCourseIds,
+        unlockedCategoryIds: {'intro_category', 'seminar_category'},
+      );
+
+      final result = _complete(
+        partId: 'seminar',
+        partIds: {'intro', 'seminar'},
+        initial: initial,
+      );
+
+      expect(result.completedPartKeys, initial.completedPartKeys);
+      expect(result.completedCourseIds, initial.completedCourseIds);
+      expect(result.unlockedCourseIds, initial.unlockedCourseIds);
+      expect(result.unlockedCategoryIds, initial.unlockedCategoryIds);
+    });
+
     test('an incomplete part does not unlock its category or course', () {
       final state = UnlockService.completePart(
         progress: CourseProgress(courseId: 'botany', partId: 'intro'),
