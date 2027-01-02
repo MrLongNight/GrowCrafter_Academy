@@ -32,20 +32,6 @@
 - Randfälle zu `D-061`/`D-062`: OR-Semantik auf `unlock_any_of`, leere Listen, unbekannte IDs, Tier-1-Abschluss schaltet Grow-Modus frei.
 - Nachweis: `flutter test test/core/academy/academy_unlock_edge_cases_test.dart` grün.
 
-## `DEV-27` · `P2` · `READY_FOR_QM` — `LogRedactor` & `FileAppLogger` Datenschutz-/PII-Tests
-- **Status:** `READY_FOR_QM`
-- **Code-SHA:** `bd6b6c05edc17a311f4a169e1727b9a00482e556`
-- **CI-Nachweis:** `DEV · Build Pipeline` #739 (`53293709080`, `SUCCESS`) auf exakt diesem SHA.
-- **Ziel-Dateien:** `test/data/logging/log_redactor_privacy_test.dart` (neu; lesend `lib/data/logging/log_redactor.dart`, `lib/data/logging/file_app_logger.dart`)
-- Prüft, dass Tokens, Secrets, Dateipfade mit Nutzernamen und E-Mail-Adressen zuverlässig maskiert werden, ohne Fehlerkontext zu zerstören.
-- Nachweis: `flutter test test/data/logging/log_redactor_privacy_test.dart` grün.
-
-## `DEV-28` · `P1` · `READY_FOR_QM` — `ExamPoolLoader` & `ExamEngine` Randfall-Tests
-- **Code-SHA:** `1073591f436a31f3a74be5caf2fd5d3bc485fcff`
-- **CI-Nachweis:** `DEV · Build Pipeline` #737 (`53276665785`, `SUCCESS`) auf exakt diesem SHA; QA/Format/Analyze/Unit- und Widget-Tests sowie Android-Release-APK-Build erfolgreich.
-- **Ziel-Dateien:** `test/core/courses/exam_pool_edge_cases_test.dart` (neu; lesend `lib/data/content/exam_pool_loader.dart`, `lib/core/courses/exam_engine.dart`)
-- Deterministische Tests für fehlendes Asset, ungültiges JSON, zu wenig Fragen, doppelte IDs und reproduzierbare Ziehung per `SeededRng`.
-
 ## `DEV-05` · `P0` · `REVIEW` — `flutter_scene`-Android-GPU-Abnahme
 - Wartet auf Nutzer-Sichtprüfung am Android-Gerät; `EnableFlutterGPU=true`, `flutter_scene: 0.25.1` und `hero_cannabis_v1.glb` sind grün. Sichtbare 3D-Prüfung im APK läuft über `WORLD-20`.
 
