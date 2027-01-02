@@ -22,7 +22,7 @@ void main() {
   late GrowshopService growshop;
   late SeedshopService seedshop;
 
-  const now = DateTime.utc(2027, 1, 2, 12);
+  final now = DateTime.utc(2027, 1, 2, 12);
 
   setUpAll(() {
     skillTree = AcademySkillTree.fromJson(
