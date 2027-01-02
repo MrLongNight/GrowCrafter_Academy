@@ -16,9 +16,10 @@ import os
 import sys
 import numpy as np
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Quaternion, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from anim_utils import quat_compatible, solve_two_bone_ik, twist_angle  # noqa: E402
 from head_preserving_decimate import decimate_preserving_head  # noqa: E402
 from pose2d_landmarks import (  # noqa: E402
     build_rig_landmarks,
@@ -108,6 +109,17 @@ ARM_AIM_BONES = {
     "DEF-hand.L",
     "DEF-hand.R",
 }
+
+# Locomotion clips run on the spot: horizontal root travel is removed, vertical bob stays.
+IN_PLACE_CLIPS = frozenset(
+    {
+        "Walk_Loop",
+        "Walk_Formal_Loop",
+        "Jog_Fwd_Loop",
+        "Sprint_Loop",
+        "Crouch_Fwd_Loop",
+    }
+)
 
 
 def parse_args():
@@ -737,8 +749,71 @@ def retarget_ual_animations(target_arm, ual_gltf, sample_step=2):
 
     target_arm.animation_data_create()
     nla_tracks = target_arm.animation_data.nla_tracks
+    rest_foot_z = min(
+        (target_arm.matrix_world @ target_arm.data.bones[bn].tail_local).z
+        for bn in ("DEF-foot.L", "DEF-toe.L", "DEF-foot.R", "DEF-toe.R")
+    )
+
+    def _apply_foot_ik(frame, prev_quat):
+        """Lift feet that dip below the rest ground level with analytic two-bone IK."""
+        bpy.context.view_layer.update()
+        corrected = False
+        max_lift = 0.0
+        for side in ("L", "R"):
+            pb_thigh = target_arm.pose.bones[f"DEF-thigh.{side}"]
+            pb_shin = target_arm.pose.bones[f"DEF-shin.{side}"]
+            pb_foot = target_arm.pose.bones[f"DEF-foot.{side}"]
+            pb_toe = target_arm.pose.bones[f"DEF-toe.{side}"]
+            for _pass in range(2):
+                bpy.context.view_layer.update()
+                foot_min = min(
+                    (target_arm.matrix_world @ pb_foot.tail).z,
+                    (target_arm.matrix_world @ pb_toe.tail).z,
+                )
+                lift = rest_foot_z - foot_min
+                if lift <= 1e-4:
+                    break
+                hip_p = tuple(pb_thigh.head)
+                knee_p = tuple(pb_shin.head)
+                ankle_p = tuple(pb_foot.head)
+                target_p = (ankle_p[0], ankle_p[1], ankle_p[2] + lift)
+                new_knee, new_ankle = solve_two_bone_ik(hip_p, knee_p, ankle_p, target_p)
+                R_hips = pb_thigh.parent.matrix.to_3x3().normalized()
+                R_thigh_w = pb_thigh.matrix.to_3x3().normalized()
+                R_shin_w = pb_shin.matrix.to_3x3().normalized()
+                R_foot_w = pb_foot.matrix.to_3x3().normalized()
+                q_th = (Vector(knee_p) - Vector(hip_p)).normalized().rotation_difference(
+                    (Vector(new_knee) - Vector(hip_p)).normalized()
+                )
+                R_thigh_new = (q_th.to_matrix() @ R_thigh_w).normalized()
+                q_sh = (Vector(ankle_p) - Vector(knee_p)).normalized().rotation_difference(
+                    (Vector(new_ankle) - Vector(new_knee)).normalized()
+                )
+                R_shin_new = (q_sh.to_matrix() @ R_shin_w).normalized()
+                for pb_x, parent_name, R_par, R_new in (
+                    (pb_thigh, "DEF-hips", R_hips, R_thigh_new),
+                    (pb_shin, f"DEF-thigh.{side}", R_thigh_new, R_shin_new),
+                    (pb_foot, f"DEF-shin.{side}", R_shin_new, R_foot_w),
+                ):
+                    R_rest_rel = tgt_rest[parent_name].inverted() @ tgt_rest[pb_x.name]
+                    R_local_ik = R_rest_rel.inverted() @ (R_par.inverted() @ R_new)
+                    q_ik = R_local_ik.to_quaternion().normalized()
+                    q_vals = quat_compatible(prev_quat.get(pb_x.name), (q_ik.w, q_ik.x, q_ik.y, q_ik.z))
+                    prev_quat[pb_x.name] = q_vals
+                    pb_x.rotation_mode = "QUATERNION"
+                    pb_x.rotation_quaternion = Quaternion(q_vals)
+                    pb_x.keyframe_insert(data_path="rotation_quaternion", frame=frame)
+                corrected = True
+                max_lift = max(max_lift, lift)
+        return corrected, max_lift
 
     baked = []
+    anim_stats = {
+        "quaternion_continuity": True,
+        "arm_twist": True,
+        "in_place_clips": sorted(IN_PLACE_CLIPS),
+        "foot_ik": {"frames_corrected": 0, "extra_frames": 0, "max_lift_m": 0.0, "clips": {}},
+    }
     for clip_name in SELECTED_CLIPS:
         src_act = new_actions.get(clip_name) or new_actions.get(f"{clip_name}_Rig")
         if src_act is None:
@@ -755,6 +830,9 @@ def retarget_ual_animations(target_arm, ual_gltf, sample_step=2):
         tgt_act = bpy.data.actions.new(name=clip_name)
         tgt_act.use_fake_user = True
         target_arm.animation_data.action = tgt_act
+        in_place = clip_name in IN_PLACE_CLIPS
+        prev_quat = {}
+        clip_ik_frames = 0
 
         for f in frames:
             bpy.context.scene.frame_set(f)
@@ -765,11 +843,20 @@ def retarget_ual_animations(target_arm, ual_gltf, sample_step=2):
                 R_src_world = (src_arm.matrix_world @ sb.matrix).to_3x3().normalized()
 
                 if bn in ARM_AIM_BONES:
-                    # Direct aim-axis alignment prevents A-pose/T-pose double-rotation
+                    # Aim the arm bone axis at the source, then transfer the source twist around it.
                     src_dir = (R_src_world @ Vector((0, 1, 0))).normalized()
                     tgt_rest_dir = (tgt_rest[bn] @ Vector((0, 1, 0))).normalized()
                     q_aim = tgt_rest_dir.rotation_difference(src_dir)
-                    R_tgt_world = (q_aim.to_matrix() @ tgt_rest[bn]).normalized()
+                    R_aim = (q_aim.to_matrix() @ tgt_rest[bn]).normalized()
+                    twist = twist_angle(
+                        tuple(src_dir),
+                        tuple(R_aim @ Vector((1, 0, 0))),
+                        tuple(R_src_world @ Vector((1, 0, 0))),
+                    )
+                    if abs(twist) > 1e-6:
+                        R_tgt_world = (Matrix.Rotation(twist, 3, src_dir) @ R_aim).normalized()
+                    else:
+                        R_tgt_world = R_aim
                 else:
                     R_delta = R_src_world @ src_rest[bn].inverted()
                     R_tgt_world = (R_delta @ tgt_rest[bn]).normalized()
@@ -779,6 +866,9 @@ def retarget_ual_animations(target_arm, ual_gltf, sample_step=2):
                     R_local = (target_arm.matrix_world.to_3x3().inverted() @ tgt_rest[bn].inverted() @ R_tgt_world)
                     src_pos = src_arm.matrix_world @ sb.matrix.translation
                     delta_pos = (src_pos - src_hips) * hip_scale
+                    if in_place:
+                        delta_pos.x = 0.0
+                        delta_pos.y = 0.0
                     M_rest_local = target_arm.data.bones[bn].matrix_local.to_3x3().inverted()
                     tb.location = M_rest_local @ delta_pos
                     tb.keyframe_insert(data_path="location", frame=f)
@@ -789,20 +879,51 @@ def retarget_ual_animations(target_arm, ual_gltf, sample_step=2):
                     R_local = R_rest_rel.inverted() @ R_pose_rel
 
                 tb.rotation_mode = "QUATERNION"
-                tb.rotation_quaternion = R_local.to_quaternion().normalized()
+                q_local = R_local.to_quaternion().normalized()
+                q_vals = quat_compatible(prev_quat.get(bn), (q_local.w, q_local.x, q_local.y, q_local.z))
+                prev_quat[bn] = q_vals
+                tb.rotation_quaternion = Quaternion(q_vals)
                 tb.keyframe_insert(data_path="rotation_quaternion", frame=f)
 
+            # Foot IK ground contact: lift a foot that dips below the rest ground level.
+            # The foot keeps its FK world orientation, so lifting the ankle lifts the sole too.
+            corrected, lift = _apply_foot_ik(f, prev_quat)
+            if corrected:
+                clip_ik_frames += 1
+                anim_stats["foot_ik"]["frames_corrected"] += 1
+                anim_stats["foot_ik"]["max_lift_m"] = round(
+                    max(anim_stats["foot_ik"]["max_lift_m"], lift), 4
+                )
+
+        # Extra keys on in-between frames whose interpolated pose still dips below ground.
+        frame_set = set(frames)
+        for f in range(f_start, f_end + 1):
+            if f in frame_set:
+                continue
+            bpy.context.scene.frame_set(f)
+            bpy.context.view_layer.update()
+            corrected, lift = _apply_foot_ik(f, prev_quat)
+            if corrected:
+                clip_ik_frames += 1
+                anim_stats["foot_ik"]["extra_frames"] += 1
+                anim_stats["foot_ik"]["frames_corrected"] += 1
+                anim_stats["foot_ik"]["max_lift_m"] = round(
+                    max(anim_stats["foot_ik"]["max_lift_m"], lift), 4
+                )
+
+        if clip_ik_frames:
+            anim_stats["foot_ik"]["clips"][clip_name] = clip_ik_frames
         tr = nla_tracks.new()
         tr.name = clip_name
         st = tr.strips.new(clip_name, f_start, tgt_act)
         st.name = clip_name
         baked.append(clip_name)
-        print(f"[ual] Retargeted '{clip_name}' ({len(frames)} keys)")
+        print(f"[ual] Retargeted '{clip_name}' ({len(frames)} keys, foot IK {clip_ik_frames}, in-place={in_place})")
 
     target_arm.animation_data.action = None
     for o in list(new_objs):
         bpy.data.objects.remove(o, do_unlink=True)
-    return baked
+    return baked, anim_stats
 
 
 def render_qa_shots(target_arm, qa_dir, height=1.7):
@@ -947,8 +1068,9 @@ def main():
     )
     weights_report["transfer"] = transfer_stats
 
-    baked = retarget_ual_animations(arm_obj, args.ual, args.sample_step)
+    baked, anim_stats = retarget_ual_animations(arm_obj, args.ual, args.sample_step)
     print(f"[ual] Baked {len(baked)} animations: {baked}")
+    print(f"[ual] Animation polish: {anim_stats}")
 
     bpy.ops.object.select_all(action="DESELECT")
     arm_obj.select_set(True)
@@ -984,6 +1106,7 @@ def main():
             "cutout": args.cutout,
             "pose_2d": pose_summary,
             "weights": weights_report,
+            "animation": anim_stats,
             "clips": list(baked),
             "qa_dir": args.qa_dir,
             "output_bytes": os.path.getsize(args.out) if os.path.isfile(args.out) else 0,
