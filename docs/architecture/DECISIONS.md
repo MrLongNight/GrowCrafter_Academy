@@ -120,3 +120,10 @@
   2. **Native Freebuff Repo-Skills:** `.agents/skills/ci-fix/SKILL.md` (`/skill:ci-fix`) und `.agents/skills/ops-manager/SKILL.md` (`/skill:ops-manager`).
   3. **Anti-False-Done 3-Point QM Gate:** Ein Task darf erst geschlossen werden, wenn (a) Diff gegen **jedes** Akzeptanzkriterium geprüft ist, (b) `DEV · Build Pipeline` auf dem Code-SHA grün ist und (c) bei UI/Szenen/3D ein Screenshot-/APK-Nachweis vorliegt.
   4. **Meilenstein-Steuerung:** `docs/implementation/MILESTONES.md` (`M1–M4`) ergänzt `BACKLOG.md` und die 3 Lanes.
+
+## D-081 — Hybrid-Workflow, Freebuff `/3d-designer` (Blender 4.2.21 LTS), ChatGPT `.agents/skills/` & Smart `ntfy` Watchdog (2027-01-02)
+- **Entscheidung:**
+  1. **ChatGPT Free `.agents/skills/`-Workaround:** Alle 3 Spezialisten-Lanes liegen als offene Skill-Dateien unter `.agents/skills/gca-engine|gca-world|gca-content/SKILL.md` (mit Skill-Router in den Custom Instructions).
+  2. **Freebuff Chat 3 (`/3d-designer`):** Lokales **Blender 4.2.21 LTS** (Cycles CPU) übernimmt alle iterativen 3D-Schritte (Gesichts-Feinschliff, 22-Bone-Rigging, Blendshapes, Pflanzen); GitHub/Kaggle (`char-kaggle.yml` + `dispatch_queue.json`) bleibt rein für GPU-Rohgenerierung. Tasks mit `(/3d-designer)` werden von `gca-world` übersprungen.
+  3. **Zentrales Push-Gate & Event-Log:** `.github/workflows/ops-watchdog.yml` (`tool/ci/notify_gate.py`, Secret `NTFY_TOPIC`) ist das alleinige, deduplizierte `ntfy`-Gate (Freebuff braucht kein lokales `ntfy`). Ereignisse werden kompakt in `ops/events.ndjson` (`tool/ci/append_event.py`) protokolliert.
+  4. **Hybrid-Kommunikation:** Lanes bleiben auf schnellen Repo-Dateien + `ops/events.ndjson`; nur CEO-Abnahmen & Notfälle nutzen `ntfy` + optionale Issues (`needs:ceo`). `CI-QA.md` und `qm-draft-world13-15.patch` wurden nach `docs/archive/` verschoben.

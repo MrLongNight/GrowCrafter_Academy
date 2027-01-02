@@ -9,7 +9,8 @@ reason and do not start movement.
 | S01_growshop | `growshop-counter` | `open_growshop` | `shop_available` | `shop_open` | `interact_reach` |
 | S02_seedshop | `seedshop-counter` | `open_seedshop` | `shop_available` | `shop_open` | `interact_reach` |
 | S03_wohnzimmer | `livingroom-phone` | `open_growlink` | `phone_owned` | `phone_open` | `inspect` |
-| S03_wohnzimmer | `livingroom-notebook` | `open_journal` | — | `paper_flip` | `inspect` |
+| S03_wohnzimmer | `livingroom-notebook` | `open_journal` | — *(Legacy — Entfernung nach Nutzer-`JA` vorgemerkt)* | `paper_flip` | `inspect` |
+| S03_wohnzimmer | `livingroom-door-bedroom` | `open_grow_room` | — | `door_open` | `interact_reach` |
 | S04_schlafzimmer_growzelt | `tent-zone-ceiling` | `ceiling` | `tent_open` | — | `interact_reach` |
 | S04_schlafzimmer_growzelt | `tent-zone-lamp` | `lamp` | `tent_open` | `lamp_switch` | `interact_reach` |
 | S04_schlafzimmer_growzelt | `tent-zone-poleWall` | `poleWall` | `tent_open` | — | `inspect` |

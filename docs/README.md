@@ -1,54 +1,61 @@
 # Dokumentation
 
-Die Dokumentation ist nach Themen gegliedert. Diese Datei ist der Einstiegspunkt.
+Die Dokumentation ist nach Themen gegliedert. Diese Datei ist der Einstiegspunkt (**Stand: 02.01.2027 · `D-081`**).
 
-## Produkt und Anforderungen
-- [Anforderungen und Produktumfang](product/ANFORDERUNGEN.md)
+## Steuerung & Umsetzung
+- [Task-Index (3 Lanes)](implementation/TASKS.md)
+- [Workflow-Playbook (`D-081`)](implementation/WORKFLOW_PLAYBOOK.md)
+- [Lane-Prompt & `.agents/skills/`-Workaround](implementation/LANE_PROMPT.md)
+- [Meilensteine (`M1–M4`)](implementation/MILESTONES.md)
+- [Strategischer Arbeitsvorrat (`BACKLOG.md`)](implementation/BACKLOG.md)
+- [MVP-Implementierungsplan](implementation/MVP-Implementierungsplan.md)
+- [Feature-Implementierungsplan nach dem MVP](implementation/Features-Implementierungsplan.md)
+- [Gemini-Drive-Sync](implementation/GEMINI-DRIVE-SYNC.md)
 
-## Architektur und technische Grundlagen
-- [Architekturentscheidungen](architecture/DECISIONS.md)
+## Architektur & 3D
+- [Architekturentscheidungen (`DECISIONS.md`)](architecture/DECISIONS.md)
+- [3D-Modelle Master-Plan (`C1–C4`, `P1–P4`)](architecture/3D_MODELS_MASTER_PLAN.md)
+- [3D-Pflanzen-Zeitraffer-Spezifikation](architecture/PLANT_3D_TIMELAPSE_SPEC.md)
+- [Simulationsparameter-Referenz](architecture/SIM_PARAMS_REFERENCE.md)
 - [Savegame-Schema](architecture/save_schema.md)
 
-## Produktdaten und Skillsystem
+## Gameplay & Game Design
+- [Gameplay & Konzept (Brainstorming)](gameplay/GAMEPLAY_UND_KONZEPT_BRAINSTORMING.md)
+- [Gameplay- & Entertainment-Optimierungsplan](gameplay/GAMEPLAY_OPTIMIZATION_PLAN.md)
+- [Interaktions-Matrix (MVP-Hotspots)](gameplay/INTERACTION_MATRIX.md)
+
+## Produkt & Katalogdaten
+- [Anforderungen und Produktumfang](product/ANFORDERUNGEN.md)
 - [Datenpaket – Übersicht und Integrationshinweise](product/DATENPAKET-README.md)
 - [Kurs- und Skillsystem](product/KURS_UND_SKILLSYSTEM.md)
 - [Growshop-Produktkatalog](product/GROWSHOP_PRODUKTE.md)
 - [Seedshop-Produktkatalog](product/SEEDSHOP_PRODUKTE.md)
-- [Datenmodell-Mapping / Bestandsaufnahme](implementation/DATENMODELL-MAPPING.md)
-- [Offene Integrations-To-dos](implementation/DATENMODELL-INTEGRATION-TODOS.md)
 
-## Umsetzung
-- [MVP-Implementierungsplan](implementation/MVP-Implementierungsplan.md)
-- [S01 Growshop – datengetriebenes Szenenlayout](implementation/S01-GROWSHOP-DATA-DRIVEN-LAYOUT.md)
-- [Feature-Implementierungsplan nach dem MVP](implementation/Features-Implementierungsplan.md)
-- [Audio- und Radio-Implementierungsplan](implementation/AUDIO_RADIO_IMPLEMENTATION_PLAN.md)
-- [M3 – Simulations-Implementierungsstatus und Abnahme](implementation/M3-simulation-status.md)
-
-## Assets
-- [Szenen-Generierungsinventar (10.12.2026)](assets/SCENE-GENERATION-INVENTORY-2026-12-10.md)
-- [Asset-Struktur-Audit](assets/ASSET-STRUCTURE-AUDIT.md)
+## Assets, Audio & TTS
 - [Asset-Workflow und Übersicht](assets/ASSETS.md)
 - [Asset-Namenskonventionen](assets/ASSET_NAMING.md)
 - [Asset-Status und Verifikation](assets/ASSET_STATUS.md)
-
-## Audio
-- [Audio-Inventur und Fehlbestandsliste](assets/AUDIO_INVENTORY.md)
+- [Szenen-Registry](assets/SCENE_REGISTRY.md)
+- [City-Map-Navigationsspezifikation](assets/CITY_MAP_NAVIGATION_SPEC.md)
+- [Audio-Bedarfsmatrix](assets/AUDIO_NEEDS_MATRIX.md)
 - [Game-Audio-Spezifikation](assets/AUDIO_SPEC.md)
 - [TTS-Alternativen für Lerninhalte](audio/tts-alternatives.md)
+- [TTS-05 Benchmark](tts/TTS-05-BENCHMARK.md)
+- [Voice-Line-Katalog](tts/VOICE_LINE_CATALOG.md)
 
-## Qualität und Betrieb
+## Qualität, Tests & Audit
+- [Doku-vs.-Code-Audit (02.01.2027)](quality/DOC_CODE_AUDIT_2027-01-02.md)
 - [Barrierefreiheit (a11y)](quality/a11y.md)
 - [Simulations-Balance-Report](quality/balance_report.md)
 - [Performance-Baselines](quality/perf.md)
-- [Android-Backup-Testprotokoll](quality/backup_test.md)
+- [Visual Verification Plan](testing/VISUAL_VERIFICATION_PLAN.md)
 
-## Recht und Compliance
+## Recht, Compliance & Verlauf
 - [Compliance-Leitplanken](legal/COMPLIANCE.md)
 - [Rechtlicher Status](legal/legal_status.md)
 - [Lizenzen](legal/licenses.md)
-
-## Projektverlauf
 - [Changelog](project/CHANGELOG.md)
-
-## Inhaltsprüfung
 - [Content-Review](content_review/README.md)
+
+## Archiv
+- [Archivierte Einmal-Audits & Altlasten](archive/README.md)
