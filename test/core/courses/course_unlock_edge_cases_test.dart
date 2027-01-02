@@ -5,13 +5,13 @@ import 'package:growcrafter_academy/core/courses/course_unlock_service.dart';
 
 void main() {
   group('Course unlock edge cases', () {
-    test('completing the final part unlocks the course and follow-up paths', () {
+    test(
+      'completing the final part unlocks the course and follow-up paths',
+      () {
       final result = _complete(
         partId: 'seminar',
         partIds: {'intro', 'seminar'},
-        initial: CourseUnlockState(
-          completedPartKeys: {'botany/intro'},
-        ),
+        initial: CourseUnlockState(completedPartKeys: {'botany/intro'}),
       );
 
       expect(result.completedPartKeys, contains('botany/seminar'));
@@ -20,8 +20,9 @@ void main() {
         result.unlockedCourseIds,
         containsAll(UnlockService.followUpCourseIds),
       );
-      expect(result.unlockedCategoryIds, contains('seminar_category'));
-    });
+        expect(result.unlockedCategoryIds, contains('seminar_category'));
+      },
+    );
 
     test('an incomplete part does not unlock its category or course', () {
       final state = UnlockService.completePart(
