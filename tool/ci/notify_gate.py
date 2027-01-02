@@ -8,11 +8,15 @@ individual agent chat needs to spam push notifications.
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import subprocess
 import sys
+import tempfile
+import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -290,6 +294,94 @@ def send_ntfy(topic: str, alert: dict[str, Any]) -> None:
         resp.read()
 
 
+def _b64url(data: bytes) -> str:
+    return base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii")
+
+
+def _sign_rs256_jwt(private_key_pem: str, payload: dict[str, Any]) -> str:
+    header = {"alg": "RS256", "typ": "JWT"}
+    signing_input = f"{_b64url(json.dumps(header, separators=(',', ':')).encode('utf-8'))}.{_b64url(json.dumps(payload, separators=(',', ':')).encode('utf-8'))}".encode("ascii")
+    tmp_path = None
+    try:
+        fd, tmp_path = tempfile.mkstemp(prefix="gca_fcm_", suffix=".pem")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(private_key_pem)
+        proc = subprocess.run(
+            ["openssl", "dgst", "-sha256", "-sign", tmp_path],
+            input=signing_input,
+            capture_output=True,
+            timeout=15,
+            check=True,
+        )
+        return f"{signing_input.decode('ascii')}.{_b64url(proc.stdout)}"
+    finally:
+        if tmp_path:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+
+
+def fetch_fcm_access_token(sa_info: dict[str, Any], now_ts: int | None = None) -> str:
+    iat = int(time.time() if now_ts is None else now_ts)
+    token_uri = str(sa_info.get("token_uri") or "https://oauth2.googleapis.com/token")
+    assertion = _sign_rs256_jwt(
+        str(sa_info["private_key"]),
+        {
+            "iss": str(sa_info["client_email"]),
+            "scope": "https://www.googleapis.com/auth/firebase.messaging",
+            "aud": token_uri,
+            "iat": iat,
+            "exp": iat + 3600,
+        },
+    )
+    body = urllib.parse.urlencode(
+        {"grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer", "assertion": assertion}
+    ).encode("utf-8")
+    req = urllib.request.Request(token_uri, data=body, method="POST")
+    req.add_header("Content-Type", "application/x-www-form-urlencoded")
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    return str(data["access_token"])
+
+
+def build_fcm_payload(device_token: str, alert: dict[str, Any]) -> dict[str, Any]:
+    click_url = str(alert.get("click") or "https://mrlongnight.github.io/GrowCrafter_Academy/")
+    return {
+        "message": {
+            "token": device_token,
+            "data": {
+                "title": str(alert.get("title") or "GCA Pipeline Control"),
+                "body": str(alert.get("message") or ""),
+                "url": click_url,
+                "key": str(alert.get("key") or "gca-alert"),
+                "priority": str(alert.get("priority") or "default"),
+            },
+            "webpush": {
+                "headers": {"Urgency": "high" if alert.get("priority") in ("urgent", "high") else "normal"},
+                "fcm_options": {"link": click_url},
+            },
+        }
+    }
+
+
+def send_fcm(
+    sa_info: dict[str, Any],
+    device_token: str,
+    alert: dict[str, Any],
+    access_token: str | None = None,
+) -> None:
+    project_id = str(sa_info["project_id"])
+    token = access_token or fetch_fcm_access_token(sa_info)
+    url = f"https://fcm.googleapis.com/v1/projects/{project_id}/messages:send"
+    data = json.dumps(build_fcm_payload(device_token, alert)).encode("utf-8")
+    req = urllib.request.Request(url, data=data, method="POST")
+    req.add_header("Authorization", f"Bearer {token}")
+    req.add_header("Content-Type", "application/json; charset=UTF-8")
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        resp.read()
+
+
 def gather_live_inputs(repo: Path, now_utc: datetime) -> dict[str, Any]:
     slug = _parse_repo_slug(repo)
     workstock = inspect_workstock(repo)
@@ -403,23 +495,56 @@ def main() -> int:
     ]
 
     topic = os.environ.get("NTFY_TOPIC", "").strip()
+    fcm_sa_raw = os.environ.get("FCM_SERVICE_ACCOUNT_JSON", "").strip()
+    fcm_device_token = os.environ.get("FCM_DEVICE_TOKEN", "").strip()
+    fcm_sa: dict[str, Any] | None = None
+    fcm_access_token: str | None = None
+    if fcm_sa_raw and fcm_device_token:
+        try:
+            parsed_sa = json.loads(fcm_sa_raw)
+            if isinstance(parsed_sa, dict) and parsed_sa.get("project_id") and parsed_sa.get("client_email") and parsed_sa.get("private_key"):
+                fcm_sa = parsed_sa
+        except json.JSONDecodeError:
+            fcm_sa = None
+
     summary_lines = [f"Watchdog: {len(candidates)} candidate(s), {len(to_send)} new alert(s)."]
     sent_count = 0
 
+    if not args.dry_run and fcm_sa and fcm_device_token and to_send:
+        try:
+            fcm_access_token = fetch_fcm_access_token(fcm_sa)
+        except Exception as exc:
+            summary_lines.append(f"- [FCM_AUTH_ERROR] {type(exc).__name__}")
+            fcm_sa = None
+
     for alert in to_send:
-        if args.dry_run or not topic:
-            mode = "DRY-RUN" if args.dry_run else "NO_TOPIC"
+        if args.dry_run or (not topic and not (fcm_sa and fcm_device_token)):
+            mode = "DRY-RUN" if args.dry_run else "NO_CHANNEL"
             summary_lines.append(f"- [{mode}] {alert['priority']} | {alert['key']} | {alert['title']}")
             continue
-        try:
-            send_ntfy(topic, alert)
+
+        delivered = False
+        if fcm_sa and fcm_device_token and fcm_access_token:
+            try:
+                send_fcm(fcm_sa, fcm_device_token, alert, access_token=fcm_access_token)
+                delivered = True
+                summary_lines.append(f"- [SENT_FCM] {alert['priority']} | {alert['key']} | {alert['title']}")
+            except (urllib.error.URLError, TimeoutError, KeyError) as exc:
+                summary_lines.append(f"- [FCM_ERROR] {alert['key']} | {type(exc).__name__}")
+
+        if topic:
+            try:
+                send_ntfy(topic, alert)
+                delivered = True
+                summary_lines.append(f"- [SENT_NTFY] {alert['priority']} | {alert['key']} | {alert['title']}")
+            except (urllib.error.URLError, TimeoutError) as exc:
+                summary_lines.append(f"- [NTFY_ERROR] {alert['key']} | {type(exc).__name__}")
+
+        if delivered:
             state.setdefault("sent", {})[alert["key"]] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
             sent_count += 1
-            summary_lines.append(f"- [SENT] {alert['priority']} | {alert['key']} | {alert['title']}")
-        except (urllib.error.URLError, TimeoutError) as exc:
-            summary_lines.append(f"- [ERROR] {alert['key']} | {type(exc).__name__}")
 
-    if not args.dry_run and topic and sent_count > 0:
+    if not args.dry_run and sent_count > 0:
         save_state(state_path, state)
 
     output = "\n".join(summary_lines)

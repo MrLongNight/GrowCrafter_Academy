@@ -50,10 +50,12 @@ jobs:
           restore-keys: |
             ntfy-watchdog-state-
 
-      - name: Run smart ntfy alert gate
+      - name: Run smart watchdog alert gate (FCM / ntfy)
         env:
           GH_TOKEN: ${{ github.token }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+          FCM_DEVICE_TOKEN: ${{ secrets.FCM_DEVICE_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail

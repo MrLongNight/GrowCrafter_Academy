@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gca-ctrl-v3';
+const CACHE_NAME = 'gca-ctrl-v4';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -47,6 +47,27 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     caches.match(req).then((cached) => cached || fetch(req))
+  );
+});
+
+self.addEventListener('push', (event) => {
+  let payload = {};
+  try { payload = event.data ? event.data.json() : {}; } catch {
+    try { payload = { notification: { title: 'GCA Pipeline Control', body: event.data.text() } }; } catch {}
+  }
+  const notif = payload.notification || {};
+  const data = payload.data || {};
+  const title = notif.title || data.title || 'GCA Pipeline Control';
+  const body = notif.body || data.body || data.message || '';
+  const url = data.url || data.click || (payload.fcmOptions && payload.fcmOptions.link) || './';
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body,
+      icon: './icon-192.png',
+      badge: './icon-192.png',
+      tag: data.key || data.tag || 'gca-fcm',
+      data: { url },
+    })
   );
 });
 

@@ -284,7 +284,16 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><span>Zentraler ntfy-Live-Stream</span><span id="sseStatus" class="chip">SSE: aus</span></div>
+        <div class="card-title"><span>Firebase Cloud Messaging (Lockscreen-Push)</span><span id="fcmStatus" class="chip">VAPID fehlt</span></div>
+        <div class="btn-grid">
+          <button id="btnEnableFcm" class="btn green sm">🔔 FCM aktivieren</button>
+          <button id="btnCopyFcmToken" class="btn blue sm">📋 Token kopieren</button>
+        </div>
+        <div id="fcmMeta" class="meta">Echte Sofort-Pushs (&lt; 2 Sek.) auch bei gesperrtem Handy — komplett ohne <code>ntfy</code>.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Zentraler ntfy-Live-Stream (optional)</span><span id="sseStatus" class="chip">SSE: aus</span></div>
         <div class="btn-grid">
           <button id="btnEnableNotif" class="btn green sm">🔔 App-Alerts an</button>
           <button id="btnTestAlert" class="btn blue sm">📨 Test-Alert</button>
@@ -442,7 +451,11 @@
       return h;
     }
     async function ghFetch(path, opts = {}) {
-      const res = await fetch(`https://api.github.com/repos/${settings.repo}${path}`, { ...opts, headers: ghHeaders(opts.headers || {}) });
+      const res = await fetch(`https://api.github.com/repos/${settings.repo}${path}`, {
+        cache: 'no-store',
+        ...opts,
+        headers: ghHeaders(opts.headers || {}),
+      });
       if (!res.ok) {
         const txt = await res.text().catch(() => '');
         throw new Error(`HTTP ${res.status}${txt ? ': ' + txt.slice(0, 80) : ''}`);
@@ -516,8 +529,9 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ref: 'main', inputs }),
         });
-        showToast(`✅ ${label} gespeichert/ausgelöst — aktualisiere in 10s…`);
-        setTimeout(() => refreshAll(true), 10000);
+        showToast(`✅ ${label} ausgelöst — aktualisiere automatisch…`);
+        setTimeout(() => refreshAll(true), 15000);
+        setTimeout(() => refreshAll(true), 35000);
       } catch (err) {
         showToast(`❌ Fehler: ${err.message}`);
       }
@@ -935,6 +949,7 @@
     function openSettings() {
       document.getElementById('sRepo').value = settings.repo;
       document.getElementById('sToken').value = settings.githubToken;
+      document.getElementById('sFcmVapid').value = settings.fcmVapidKey || '';
       document.getElementById('sNtfy').value = settings.ntfyTopic;
       document.getElementById('sRefresh').value = String(settings.autoRefreshSec);
       document.getElementById('sFbOps').value = settings.fbOpsUrl;
@@ -942,6 +957,24 @@
       document.getElementById('sFb3d').value = settings.fb3dUrl;
       document.getElementById('sCgpt').value = settings.cgptUrl;
       document.getElementById('settingsDialog').showModal();
+    }
+
+    function updateFcmUi() {
+      const pill = document.getElementById('fcmStatus');
+      const meta = document.getElementById('fcmMeta');
+      if (settings.fcmDeviceToken) {
+        pill.textContent = 'FCM: Aktiv';
+        pill.className = 'chip open';
+        meta.textContent = `Token aktiv (${settings.fcmDeviceToken.slice(0, 12)}…) — bereit für GitHub Secret FCM_DEVICE_TOKEN.`;
+      } else if (settings.fcmVapidKey) {
+        pill.textContent = 'FCM: bereit';
+        pill.className = 'chip prog';
+        meta.textContent = 'VAPID-Key hinterlegt — tippe auf „FCM aktivieren“ für das Handy-Token.';
+      } else {
+        pill.textContent = 'VAPID fehlt';
+        pill.className = 'chip review';
+        meta.textContent = 'Öffentlichen VAPID-Key aus Firebase Console → Cloud Messaging in ⚙️ eintragen.';
+      }
     }
 
     document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
@@ -954,8 +987,10 @@
     });
     document.getElementById('btnSaveSettings').addEventListener('click', () => {
       settings = {
+        ...settings,
         repo: document.getElementById('sRepo').value.trim() || DEFAULT_SETTINGS.repo,
         githubToken: document.getElementById('sToken').value.trim(),
+        fcmVapidKey: document.getElementById('sFcmVapid').value.trim(),
         ntfyTopic: document.getElementById('sNtfy').value.trim(),
         autoRefreshSec: Number(document.getElementById('sRefresh').value) || 0,
         fbOpsUrl: document.getElementById('sFbOps').value.trim() || DEFAULT_SETTINGS.fbOpsUrl,
@@ -964,8 +999,34 @@
         cgptUrl: document.getElementById('sCgpt').value.trim() || DEFAULT_SETTINGS.cgptUrl,
       };
       saveSettings(); document.getElementById('settingsDialog').close();
-      renderAgentsTab(); setupAutoRefresh(); refreshAll(); loadNtfyHistory(); connectNtfySse();
+      renderAgentsTab(); updateFcmUi(); setupAutoRefresh(); refreshAll(); loadNtfyHistory(); connectNtfySse();
       showToast('💾 Einstellungen gespeichert');
+    });
+    document.getElementById('btnEnableFcm').addEventListener('click', async () => {
+      if (!settings.fcmVapidKey) { showToast('Bitte erst VAPID-Key in ⚙️ eintragen'); openSettings(); return; }
+      if (!('Notification' in window)) { showToast('Browser unterstützt keine Push-Notifications'); return; }
+      try {
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') { showToast('🔕 Push-Berechtigung abgelehnt'); return; }
+        const reg = swReg || await navigator.serviceWorker.ready;
+        const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js');
+        const { getMessaging, getToken } = await import('https://www.gstatic.com/firebasejs/11.0.2/firebase-messaging.js');
+        const app = getApps().length ? getApps()[0] : initializeApp(FIREBASE_WEB_CONFIG);
+        const messaging = getMessaging(app);
+        const tok = await getToken(messaging, { vapidKey: settings.fcmVapidKey, serviceWorkerRegistration: reg });
+        if (!tok) throw new Error('Kein Token erhalten');
+        settings.fcmDeviceToken = tok;
+        saveSettings();
+        updateFcmUi();
+        showToast('🔔 FCM aktiv — jetzt „Token kopieren“!');
+      } catch (err) {
+        showToast(`❌ FCM-Fehler: ${err.message}`);
+      }
+    });
+    document.getElementById('btnCopyFcmToken').addEventListener('click', async () => {
+      if (!settings.fcmDeviceToken) { showToast('Noch kein FCM-Token erzeugt'); return; }
+      try { await navigator.clipboard.writeText(settings.fcmDeviceToken); showToast('📋 FCM-Token kopiert!'); }
+      catch { showToast('Kopieren fehlgeschlagen'); }
     });
     document.querySelectorAll('[data-sleep]').forEach((p) => {
       p.addEventListener('click', () => {
@@ -1006,7 +1067,7 @@
     document.getElementById('btnReloadAlerts').addEventListener('click', loadNtfyHistory);
 
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').then((reg) => { swReg = reg; }).catch(() => {});
-    renderAgentsTab(); setupAutoRefresh(); refreshAll(true); loadNtfyHistory(); connectNtfySse();
+    renderAgentsTab(); updateFcmUi(); setupAutoRefresh(); refreshAll(true); loadNtfyHistory(); connectNtfySse();
   </script>
 </body>
 </html>

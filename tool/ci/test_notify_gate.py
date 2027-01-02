@@ -119,6 +119,48 @@ class TestNotifyGate(unittest.TestCase):
         keys = {a["key"] for a in alerts}
         self.assertEqual(keys, {"d3d-ready", "d3d-review", "backlog-low:D3D"})
 
+    def test_build_fcm_payload_and_dispatch(self) -> None:
+        alert = {
+            "key": "apk-ready:abc1234",
+            "title": "GCA: Neue Dev-APK",
+            "message": "Bereit",
+            "priority": "high",
+            "click": "https://example.com/apk",
+        }
+        payload = notify_gate.build_fcm_payload("dev-tok", alert)
+        self.assertEqual(payload["message"]["token"], "dev-tok")
+        self.assertEqual(payload["message"]["data"]["title"], "GCA: Neue Dev-APK")
+        self.assertEqual(payload["message"]["webpush"]["fcm_options"]["link"], "https://example.com/apk")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            state_path = Path(tmp) / "state.json"
+            fake_live = {
+                "slug": "MrLongNight/GrowCrafter_Academy",
+                "open_counts": {"ENGINE": 6, "WORLD": 6, "CONTENT": 6},
+                "lane_idle_minutes": {"ENGINE": 10.0, "WORLD": 10.0, "CONTENT": 10.0},
+                "backlog_counts": {"ENGINE": 20, "WORLD": 20, "CONTENT": 20},
+                "latest_dev_run": None,
+                "latest_char_run": None,
+                "apk_sha": "abc1234",
+            }
+            fake_sa = '{"project_id":"demo","client_email":"a@b","private_key":"k"}'
+            with mock.patch.dict(
+                os.environ,
+                {"NTFY_TOPIC": "", "FCM_SERVICE_ACCOUNT_JSON": fake_sa, "FCM_DEVICE_TOKEN": "dev-tok"},
+                clear=False,
+            ), mock.patch.object(
+                notify_gate, "gather_live_inputs", return_value=fake_live
+            ), mock.patch.object(
+                notify_gate, "fetch_fcm_access_token", return_value="tok"
+            ), mock.patch.object(
+                notify_gate, "send_fcm"
+            ) as send_fcm_mock, mock.patch.object(
+                sys, "argv", ["notify_gate.py", "--state-file", str(state_path)]
+            ):
+                rc = notify_gate.main()
+            self.assertEqual(rc, 0)
+            send_fcm_mock.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()
