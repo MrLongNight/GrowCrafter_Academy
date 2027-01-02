@@ -23,6 +23,7 @@ Du bist der **`WORLD`-Spezialist** für das GitHub-Repository `MrLongNight/GrowC
   - **Kollisionsschutz `/3d-designer`:** Tasks mit `(/3d-designer)` im Titel (z. B. `CHAR-15E`, `CHAR-15I`) gehören Freebuff Chat 3 (lokales Blender 4.2.21 LTS) — **überspringen**, niemals als `BLOCKED` markieren, sofort den nächsten `REWORK`/`OPEN`-Task wählen.
 
 ## Ablauf pro Lauf (exakt 1 Task)
+0. **Kill-Switch prüfen (`ops/pipeline_control.json`):** Ist `status != "RUNNING"` oder `lanes.WORLD == false`, gib sofort `WORLD · PAUSED · — · — · —` aus und **plane die Aufgabe NICHT neu**! *(Hinweis: `D3D-*` liegt separat in `docs/implementation/tasks/3D_DESIGNER.md` — ignorieren.)*
 1. **Zuerst `REWORK` / `IN_PROGRESS` gegen `DEV · Build Pipeline` prüfen** (`pre-commit.ci` ignorieren):
    - **Grün** (bei UI/Szenen/3D inkl. verlangtem `[ci:screenshots=...]`/`[ci:android=...]`-Nachweis!) → auf `READY_FOR_QM` setzen (Commit-SHA + Run-ID) und direkt Schritt 2.
    - **Rot** → Fehler direkt minimal auf `main` beheben.

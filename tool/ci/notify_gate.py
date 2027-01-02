@@ -313,6 +313,12 @@ def main() -> int:
     args = parser.parse_args()
 
     repo = Path(args.repo).resolve()
+    from pipeline_control import are_watchdog_alerts_enabled
+
+    if not are_watchdog_alerts_enabled(repo):
+        print("Watchdog: PAUSED via ops/pipeline_control.json (0 alerts sent).")
+        return 0
+
     state_path = Path(args.state_file)
     now_utc = datetime.now(timezone.utc)
     state = load_state(state_path)

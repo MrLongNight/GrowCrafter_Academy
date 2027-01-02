@@ -66,9 +66,14 @@ Skill-Dateien liegen direkt im Repo unter `.agents/skills/gca-engine|gca-world|g
 - **Hybrid-Kommunikation (`D-081`):** Lanes + Freebuff bleiben auf schnellen Repo-Dateien + `ops/events.ndjson` + `dispatch_queue.json` (minimale API-Calls); nur CEO-Abnahmen & Notfälle laufen über `ntfy`-Alerts + optionale GitHub Issues (`needs:ceo`).
 
 ### Start-Prompt Freebuff Chat 3 (`/3d-designer`)
-Skill-Datei: [`.agents/skills/3d-designer/SKILL.md`](../../.agents/skills/3d-designer/SKILL.md)
+Skill-Datei: [`.agents/skills/3d-designer/SKILL.md`](../../.agents/skills/3d-designer/SKILL.md) · Task-Liste: [`tasks/3D_DESIGNER.md`](tasks/3D_DESIGNER.md)
 ```text
 /3d-designer
-Arbeite CHAR-15E (c01_spieler_hoodie mit projiziertem Gesicht riggen & ins Spiel übernehmen)
-und CHAR-15I (c07_frau_dutt_bomberjacke Gesicht ohne Dutt/„Bart“ neu projizieren) mit lokalem Blender 4.2.21 LTS ab.
+Arbeite D3D-RIG-01 (c01_spieler_hoodie mit projiziertem Gesicht riggen & ins Spiel übernehmen)
+und D3D-FACE-01 (c07_frau_dutt_bomberjacke Gesicht ohne Dutt/„Bart“ neu projizieren) mit lokalem Blender 4.2.21 LTS ab.
 ```
+
+## Schnellstart & 1-Klick-Stopp (`D-082`)
+- **Handy (GitHub App → Actions):** **`OPS · Pipeline Switch (START / STOP)`** → `STOP_ALL`, `START_ALL` oder `PAUSE_ALERTS_ONLY`.
+- **Antigravity:** `/gca stop` bzw. `/gca start`.
+- **Wirkung von `STOP_ALL`:** Schreibt `ops/pipeline_control.json` (`status: "PAUSED"`): ChatGPT-Skills planen sich **nicht** neu, Freebuff `/ci-fix` (`ci_wait.py`) beendet sich mit `Exit 20` und `ops-watchdog.yml` sendet **0 `ntfy`-Alerts**.

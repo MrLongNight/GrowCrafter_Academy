@@ -127,3 +127,10 @@
   2. **Freebuff Chat 3 (`/3d-designer`):** Lokales **Blender 4.2.21 LTS** (Cycles CPU) übernimmt alle iterativen 3D-Schritte (Gesichts-Feinschliff, 22-Bone-Rigging, Blendshapes, Pflanzen); GitHub/Kaggle (`char-kaggle.yml` + `dispatch_queue.json`) bleibt rein für GPU-Rohgenerierung. Tasks mit `(/3d-designer)` werden von `gca-world` übersprungen.
   3. **Zentrales Push-Gate & Event-Log:** `.github/workflows/ops-watchdog.yml` (`tool/ci/notify_gate.py`, Secret `NTFY_TOPIC`) ist das alleinige, deduplizierte `ntfy`-Gate (Freebuff braucht kein lokales `ntfy`). Ereignisse werden kompakt in `ops/events.ndjson` (`tool/ci/append_event.py`) protokolliert.
   4. **Hybrid-Kommunikation:** Lanes bleiben auf schnellen Repo-Dateien + `ops/events.ndjson`; nur CEO-Abnahmen & Notfälle nutzen `ntfy` + optionale Issues (`needs:ceo`). `CI-QA.md` und `qm-draft-world13-15.patch` wurden nach `docs/archive/` verschoben.
+
+## D-082 — Eindeutiges Task-ID-Schema, `3D_DESIGNER.md`, 1-Klick-Switch & Alltags-Sidequests (2027-01-02)
+- **Entscheidung:**
+  1. **Klare Task-IDs:** `<AGENT>-<BEREICH>-<NR>` (`ENG-*`, `WLD-*`, `CNT-*`, `D3D-*`); Alt-IDs laufen rückwärtskompatibel aus.
+  2. **Eigene 3D-Task-Liste:** `docs/implementation/tasks/3D_DESIGNER.md` trennt Freebuff `/3d-designer` (`D3D-*`) sauber von `WORLD.md` (`WLD-*`).
+  3. **1-Klick-Start/Stop:** `ops/pipeline_control.json` + `.github/workflows/ops-pipeline-switch.yml` (`/gca start`, `/gca stop`) steuert ChatGPT-Skills, `ci_wait.py` und `ops-watchdog.yml` zentral.
+  4. **Basis-Polish, Job-Karriere & Alltags-Sidequests:** In `BACKLOG.md` übernommen (`ENG-JOB-01/02`, `ENG-QUEST-01/02`, `WLD-MAP-01`, `WLD-UI-01/02`, `WLD-MINI-01..03`, `CNT-QUEST-01/02`, `CNT-DIALOG-01`) — Sidequests sind **0 % Weed**, teils immer verfügbar, teils temporäre Glücks-Events mit Minispielen.

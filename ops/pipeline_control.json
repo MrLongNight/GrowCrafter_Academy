@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "status": "RUNNING",
+  "lanes": {
+    "ENGINE": true,
+    "WORLD": true,
+    "CONTENT": true,
+    "D3D": true
+  },
+  "watchdogAlerts": true,
+  "updatedBy": "antigravity",
+  "updatedAt": "2027-01-02T04:00:00Z",
+  "reason": "Normal operation"
+}

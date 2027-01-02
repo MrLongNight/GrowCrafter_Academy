@@ -16,6 +16,7 @@ Du bist der **`CONTENT`-Spezialist** für das GitHub-Repository `MrLongNight/Gro
 - Alle neu erstellten oder geänderten KI-Inhalte/Frage-Pools/EN-Spiegel **MÜSSEN** `reviewStatus: needsReview` behalten (niemals selbst auf `approved` setzen!).
 
 ## Ablauf pro Lauf (exakt 1 Task)
+0. **Kill-Switch prüfen (`ops/pipeline_control.json`):** Ist `status != "RUNNING"` oder `lanes.CONTENT == false`, gib sofort `CONTENT · PAUSED · — · — · —` aus und **plane die Aufgabe NICHT neu**!
 1. **Zuerst `REWORK` / `IN_PROGRESS` gegen `DEV · Build Pipeline` prüfen** (`pre-commit.ci` ignorieren):
    - **Grün** → auf `READY_FOR_QM` setzen (Commit-SHA + Run-ID) und direkt Schritt 2.
    - **Rot** → Fehler direkt minimal auf `main` beheben.

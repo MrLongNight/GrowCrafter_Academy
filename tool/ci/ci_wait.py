@@ -21,6 +21,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CI_STATUS_SCRIPT = ROOT / "tool" / "ci" / "ci_status.py"
+_SCRIPT_DIR = Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+from pipeline_control import is_pipeline_paused  # noqa: E402
 
 EXIT_WAKE = 0
 EXIT_TIMEOUT = 10
@@ -162,6 +166,10 @@ def main(argv: list[str] | None = None) -> int:
 
     poll = max(1, args.poll)
     max_seconds = max(0, args.max_seconds)
+
+    if is_pipeline_paused(ROOT):
+        print("STOP: PIPELINE_PAUSED (ops/pipeline_control.json)", flush=True)
+        return EXIT_IDLE_STOP
 
     baseline_remote = get_remote_head()
     raw = run_ci_status(args.repo)

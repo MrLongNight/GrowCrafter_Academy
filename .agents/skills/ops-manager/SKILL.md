@@ -20,7 +20,8 @@ Rolle: **Freebuff Chat 1** (Aufgaben prüfen, abnehmen, `REWORK` setzen & häppc
    - Prüfe `gh run list --workflow=char-kaggle.yml --limit 3 --json databaseId,status,conclusion,displayTitle,createdAt`.
    - Wenn ein neuer `CHAR-*`-Task einen Lauf benötigt und kein passender Run läuft, starte ihn direkt via `gh workflow run char-kaggle.yml ...` (oder über `tools/character_factory/kaggle/dispatch_queue.json`, niemals `c10_katze_orange`).
    - Ist ein `char-kaggle.yml`-Run erfolgreich (`success`) beendet und liegt ein `char-clean-*`-Vergleichsblatt vor, setze den zugehörigen Task auf `REVIEW` (Run-ID + Artifact-Link) und melde ihn in der CEO-Aktion-Zeile zur schnellen Ja/Nein-Abnahme (niemals selbst optisch freigeben!).
-   - Tasks mit `(/3d-designer)` im Titel (`CHAR-15E`, `CHAR-15I`, …) bleiben für Freebuff Chat 3 (`/3d-designer`) reserviert — nicht von ChatGPT `gca-world` erwarten.
+   - Tasks mit `D3D-*` liegen separat in **`docs/implementation/tasks/3D_DESIGNER.md`** (Freebuff Chat 3 `/3d-designer`) — dort ebenfalls `READY_FOR_QM`/`REVIEW` prüfen, nicht von ChatGPT `gca-world` erwarten.
+   - Neue Tasks nutzen das Schema `<AGENT>-<BEREICH>-<NR>` (`ENG-*`, `WLD-*`, `CNT-*`, `D3D-*`).
 3. **Blocker & Leerlauf prüfen:**
    Aus `ci_status.py` die Zeile `STALLED:` sowie `REVIEW`/`BLOCKED`-Tasks kurz erfassen. Keine Nutzer-Freigaben (`approved`, Lösch-/Optik-/Release-`JA`) selbst erteilen — nur im Output melden.
 4. **Aufgaben häppchenweise freigeben (`BACKLOG.md` → `tasks/<LANE>.md`):**

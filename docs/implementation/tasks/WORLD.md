@@ -16,15 +16,6 @@
 - **Ziel-Dateien:** `lib/game/plant_3d_tent_overlay.dart`, `tool/assets/validate_plant_shader.py` (nach `WORLD-20`)
 - `game_assets/shaders/plant_comic.fmat` liegt bereits regelkonform unter `game_assets/shaders/`; offen ist nur noch die Laufzeit-Materialbindung in `plant_3d_tent_overlay.dart` mit PBR-Fallback + Test.
 
-## `CHAR-15I` · `P0` · `REWORK` — `c07_frau_dutt_bomberjacke` Gesicht ohne Dutt/„Bart“ neu projizieren (`/3d-designer`)
-- **Code-SHA:** `4b3a261d9a1e505921df2855c31ce27c0bcd9a80`
-- **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py` (nur falls nötig), neues Vergleichsblatt `c07_frau_dutt_bomberjacke_comparison_sheet.png`
-- Roh-GLB liegt in Run `53216885930` (`char-c07-trellis2-output/char15c_apose_raw.glb`, 0 s GPU). Lokal in `/3d-designer` mit `--face-projection --face-crop 655,265,845,455` (ohne Dutt!) feinjustieren, bis die Mund-Doppelung („Bart“) verschwunden ist; Vergleichsblatt zeigen und auf `REVIEW` setzen.
-
-## `CHAR-15E` · `P0` · `OPEN` — Rig & Integration `c01_spieler_hoodie` ins Spiel (`/3d-designer`)
-- **Ziel-Dateien:** `game_assets/runtime/characters/C01_textured/c01_trellis2_v1.glb` (ersetzen), optional `lib/game/character/glb_character_model.dart` (nur falls Clip-Alias nötig)
-- Nutzer-`JA` für `c01` liegt vor (Run `53216855790`, Artifact `char-clean-c01_spieler_hoodie/c01_spieler_hoodie_clean.glb`). Lokal in `/3d-designer` mit `tools/character_factory/rig_image_to_3d_glb.py` riggen (22 `DEF-*`-Bones, 21 CC0-UAL-Clips, **projizierte `2048×2048` `Char15F_BaseColor`-Textur erhalten!**), QA-Renders prüfen und mit `[CHAR-15E] [ci:android=05_s04_grow_room]` direkt auf `main` committen.
-
 ## `CHAR-15G` · `P1` · `OPEN` — Gesichts-Rig: Visemes/Ausdrücke als Blendshapes
 - **Ziel-Dateien:** `tools/character_factory/face_blendshapes.py`, `tools/character_factory/test_face_blendshapes.py` (neu)
 - Isoliertes Blender-/Python-Modul + Unit-Tests für Shape-Key-Definitionen (A/E/I/O/U/M, Blinzeln, Lächeln, Brauen) und GLB-Morph-Target-Export.

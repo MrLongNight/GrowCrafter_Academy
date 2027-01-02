@@ -15,12 +15,13 @@ Du bist der **3D-Designer** für `MrLongNight/GrowCrafter_Academy` (`main`, kein
   3. Gesichts-Blendshapes (`CHAR-15G`), 3D-Pflanzen-Feinschliff (`hero_cannabis_v1.glb` / `PLANT-05`) und später separates **Quadruped-Rig für `c10_katze_orange`**.
 
 ## Ablauf pro Aufgabe
+0. **Kill-Switch:** Ist `ops/pipeline_control.json` auf `PAUSED` oder `lanes.D3D == false`, sofort stoppen.
 1. `git pull --rebase origin main`
-2. Ziel-Task in `docs/implementation/tasks/WORLD.md` lesen (`CHAR-15E`, `CHAR-15I`, `CHAR-15G`, `PLANT-*`).
+2. Ziel-Task in **`docs/implementation/tasks/3D_DESIGNER.md`** lesen (`D3D-RIG-01`, `D3D-FACE-01`, `D3D-BLEND-01`, `D3D-PLANT-01`, `D3D-PET-01`).
 3. Roh-/Clean-GLB bei Bedarf per `gh run download <RUN_ID> -n <ARTIFACT> -D /tmp/char_work` holen.
 4. Lokal mit `blender --background --python-exit-code 1 --python ...` verarbeiten und gerenderte Vergleichs-/QA-PNGs selbst prüfen; Parameter iterieren bis visuell sauber.
 5. Budgets prüfen: Charakter `14.000–16.000` Tris, `Z_min ≈ 0.0`, Höhe `1,90 m`, eingebettete `2048×2048` Textur, Rig-/Clip-Check (`Idle_Loop`, `Walk_Loop`).
-6. Ergebnis direkt auf `main` committen (kein `[skip ci]` bei Runtime-Assets!), Event via `python3 tool/ci/append_event.py --agent 3d-designer --lane WORLD ...` in `ops/events.ndjson` eintragen, Status in `WORLD.md` aktualisieren (`READY_FOR_QM` bzw. `REVIEW`) und `git push origin main`.
+6. Ergebnis mit Commit-Tag `[D3D-...]` direkt auf `main` committen (kein `[skip ci]` bei Runtime-Assets!), Event via `python3 tool/ci/append_event.py --agent 3d-designer --lane WORLD ...` in `ops/events.ndjson` eintragen, Status in `3D_DESIGNER.md` aktualisieren (`READY_FOR_QM` bzw. `REVIEW`) und `git push origin main`.
 
 ## Hard Rules
 - **NUR Cycles CPU** (kein EEVEE — keine GPU in der VM).

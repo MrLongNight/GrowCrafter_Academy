@@ -1,0 +1,85 @@
+name: "OPS · Pipeline Switch (START / STOP)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Pipeline control action"
+        required: true
+        type: choice
+        default: "STOP_ALL"
+        options:
+          - "STOP_ALL"
+          - "START_ALL"
+          - "PAUSE_ALERTS_ONLY"
+      reason:
+        description: "Optional short reason"
+        required: false
+        type: string
+        default: "Manual switch via GitHub"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ops-pipeline-switch
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    name: Toggle ops/pipeline_control.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update pipeline control & log event
+        env:
+          ACTION: ${{ inputs.action }}
+          REASON: ${{ inputs.reason }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          set -euo pipefail
+          STATUS_LINE="$(python3 tool/ci/pipeline_control.py --action "${ACTION}" --actor "${ACTOR}" --reason "${REASON}")"
+          echo "${STATUS_LINE}"
+          python3 tool/ci/append_event.py --agent pipeline-switch --lane OPS --event "${ACTION}" --note "${REASON}"
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            echo "## OPS · Pipeline Switch" >> "${GITHUB_STEP_SUMMARY}"
+            echo "" >> "${GITHUB_STEP_SUMMARY}"
+            echo "- **Action:** \`${ACTION}\` by \`${ACTOR}\`" >> "${GITHUB_STEP_SUMMARY}"
+            echo "- **State:** \`${STATUS_LINE}\`" >> "${GITHUB_STEP_SUMMARY}"
+          fi
+
+      - name: Commit and push control state to main
+        shell: bash
+        env:
+          ACTION: ${{ inputs.action }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ops/pipeline_control.json ops/events.ndjson
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "ops(pipeline): ${ACTION} [skip ci]"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another main update (attempt $attempt/3)."
+          done
+          echo "::error::Could not push pipeline control state after 3 attempts."
+          exit 1

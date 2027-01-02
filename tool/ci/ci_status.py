@@ -26,14 +26,14 @@ from check_workstock import LANES, inspect_workstock  # noqa: E402
 DEFAULT_REPO = Path(__file__).resolve().parents[2]
 DEFAULT_SLUG = "MrLongNight/GrowCrafter_Academy"
 NON_SPECIALIST_GREP = (
-    r"^(\[CI-FIX\]|\[QM\]|docs\(manager\):|docs\(ops\):|docs\(workflow\):|"
+    r"^(\[CI-FIX\]|\[QM\]|\[D3D-|ops\(pipeline\):|docs\(manager\):|docs\(ops\):|docs\(workflow\):|"
     r"docs\(3d-ops\):|docs\(audit\):|docs\(plan\):|feat\(ops\):|"
     r"feat\(char-pipeline\):|chore\(clean\):|chore\(cleanup\):)"
 )
 LANE_TAG_GREP: dict[str, str] = {
-    "ENGINE": r"^\[(DEV|GAME|ENGINE)",
-    "WORLD": r"^\[(WORLD|CHAR|PLANT|ASSETS)",
-    "CONTENT": r"^\[(CONTENT|AUDIO)",
+    "ENGINE": r"^\[(ENG-|DEV-|GAME-|ENGINE)",
+    "WORLD": r"^\[(WLD-|WORLD-|CHAR-|PLANT-|ASSETS-)",
+    "CONTENT": r"^\[(CNT-|CONTENT-|AUDIO-)",
 }
 _APK_SHA_RE = re.compile(r"\(([0-9a-fA-F]{7,40})\)")
 _GITHUB_SLUG_RE = re.compile(r"github\.com[:/](?P<slug>[^/\s]+/[^/\s]+?)(?:\.git)?/?$")
