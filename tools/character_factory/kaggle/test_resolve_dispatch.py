@@ -94,10 +94,108 @@ class TestResolveDispatch(unittest.TestCase):
                 queue_path=self.queue,
                 repo_root=self.root,
             )
+        with self.assertRaises(ValueError) as ctx:
+            resolve_dispatch(
+                event_name="workflow_dispatch",
+                env={
+                    "INPUT_MODE": "cleanup_and_face",
+                    "INPUT_SOURCE_RUN_ID": "",
+                    "INPUT_INPUT_IMAGE": "game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg",
+                },
+                queue_path=self.queue,
+                repo_root=self.root,
+            )
+        self.assertIn("source_run_id", str(ctx.exception))
+
+    def test_input_image_is_required_without_test_face_fallback(self) -> None:
+        env = {
+            "INPUT_MODE": "cleanup_and_face",
+            "INPUT_CHARACTER_ID": "c07_frau_dutt_bomberjacke",
+            "INPUT_SOURCE_RUN_ID": "123456",
+        }
+        with self.assertRaises(ValueError) as ctx:
+            resolve_dispatch(event_name="workflow_dispatch", env=env, queue_path=self.queue, repo_root=self.root)
+        self.assertIn("input_image", str(ctx.exception))
+
+        self.queue.write_text(
+            json.dumps(
+                {
+                    "schemaVersion": 1,
+                    "activeRequest": {
+                        "requestId": "req-no-image",
+                        "characterId": "c07_frau_dutt_bomberjacke",
+                        "mode": "cleanup_and_face",
+                        "sourceRunId": "123456",
+                        "enabled": True,
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+        with self.assertRaises(ValueError) as ctx:
+            resolve_dispatch(event_name="push", env={}, queue_path=self.queue, repo_root=self.root)
+        self.assertIn("input_image", str(ctx.exception))
+
+    def test_target_height_and_yaw_defaults_per_character(self) -> None:
+        expectations = {
+            "c01_spieler_hoodie": ("1.8", "0"),
+            "c02_handwerker_flanell": ("1.8", "0"),
+            "c07_frau_dutt_bomberjacke": ("1.68", "0"),
+            "c09_frau_parka_cargo": ("1.68", "0"),
+        }
+        for char_id, (height, yaw) in expectations.items():
+            env = {
+                "INPUT_MODE": "cleanup_and_face",
+                "INPUT_CHARACTER_ID": char_id,
+                "INPUT_INPUT_IMAGE": "game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg",
+                "INPUT_SOURCE_RUN_ID": "123456",
+            }
+            res = resolve_dispatch(event_name="workflow_dispatch", env=env, queue_path=self.queue, repo_root=self.root)
+            self.assertEqual(res["target_height"], height, char_id)
+            self.assertEqual(res["yaw_deg"], yaw, char_id)
+
+    def test_queue_target_height_and_yaw_override(self) -> None:
+        self.queue.write_text(
+            json.dumps(
+                {
+                    "schemaVersion": 1,
+                    "activeRequest": {
+                        "requestId": "req-c07",
+                        "characterId": "c07_frau_dutt_bomberjacke",
+                        "mode": "cleanup_and_face",
+                        "inputImage": "game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg",
+                        "sourceRunId": "123456",
+                        "targetHeight": 1.70,
+                        "yawDeg": -8,
+                        "enabled": True,
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+        res = resolve_dispatch(event_name="push", env={}, queue_path=self.queue, repo_root=self.root)
+        self.assertEqual(res["target_height"], "1.7")
+        self.assertEqual(res["yaw_deg"], "-8")
+
+    def test_invalid_target_height_or_yaw_rejected(self) -> None:
+        base = {
+            "INPUT_MODE": "cleanup_and_face",
+            "INPUT_CHARACTER_ID": "c07_frau_dutt_bomberjacke",
+            "INPUT_INPUT_IMAGE": "game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg",
+            "INPUT_SOURCE_RUN_ID": "123456",
+        }
+        for bad_height in ("0", "-1", "9", "abc"):
+            with self.assertRaises(ValueError):
+                resolve_dispatch(
+                    event_name="workflow_dispatch",
+                    env={**base, "INPUT_TARGET_HEIGHT": bad_height},
+                    queue_path=self.queue,
+                    repo_root=self.root,
+                )
         with self.assertRaises(ValueError):
             resolve_dispatch(
                 event_name="workflow_dispatch",
-                env={"INPUT_MODE": "cleanup_and_face", "INPUT_SOURCE_RUN_ID": ""},
+                env={**base, "INPUT_YAW_DEG": "361"},
                 queue_path=self.queue,
                 repo_root=self.root,
             )

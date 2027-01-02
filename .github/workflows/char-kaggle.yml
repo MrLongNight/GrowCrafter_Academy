@@ -27,10 +27,20 @@ on:
         type: string
         default: ""
       input_image:
-        description: "Repo path to source A-pose PNG/JPG"
+        description: "Repo path to source A-pose PNG/JPG (required; no test-image default)"
         required: false
         type: string
-        default: "game_assets/source/characters/test/apose.png"
+        default: ""
+      target_height:
+        description: "Target standing height in meters (empty = per-character default: men 1.80, women 1.68, cat 0.28)"
+        required: false
+        type: string
+        default: ""
+      yaw_deg:
+        description: "Optional Z rotation in degrees to align front to -Y"
+        required: false
+        type: string
+        default: "0"
       source_run_id:
         description: "GitHub Actions run ID with raw GLB artifact (for cleanup_and_face)"
         required: false
@@ -90,6 +100,8 @@ jobs:
       timeout_seconds: ${{ steps.resolve.outputs.timeout_seconds }}
       tex_size: ${{ steps.resolve.outputs.tex_size }}
       target_tris: ${{ steps.resolve.outputs.target_tris }}
+      target_height: ${{ steps.resolve.outputs.target_height }}
+      yaw_deg: ${{ steps.resolve.outputs.yaw_deg }}
       raw_artifact_name: ${{ steps.resolve.outputs.raw_artifact_name }}
       clean_artifact_name: ${{ steps.resolve.outputs.clean_artifact_name }}
     steps:
@@ -116,6 +128,8 @@ jobs:
           INPUT_KERNEL_SLUG: ${{ inputs.kernel_slug }}
           INPUT_KAGGLE_USERNAME: ${{ inputs.kaggle_username }}
           INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+          INPUT_TARGET_HEIGHT: ${{ inputs.target_height }}
+          INPUT_YAW_DEG: ${{ inputs.yaw_deg }}
         run: python3 tools/character_factory/kaggle/resolve_dispatch.py --repo-root .
 
   preprocess-and-stage:
@@ -712,6 +726,8 @@ jobs:
       FACE_CROP: ${{ needs.resolve-params.outputs.face_crop }}
       TEX_SIZE: ${{ needs.resolve-params.outputs.tex_size }}
       TARGET_TRIS: ${{ needs.resolve-params.outputs.target_tris }}
+      TARGET_HEIGHT: ${{ needs.resolve-params.outputs.target_height }}
+      YAW_DEG: ${{ needs.resolve-params.outputs.yaw_deg }}
       RAW_ARTIFACT_NAME: ${{ needs.resolve-params.outputs.raw_artifact_name }}
       CLEAN_ARTIFACT_NAME: ${{ needs.resolve-params.outputs.clean_artifact_name }}
     steps:
@@ -778,7 +794,11 @@ jobs:
             echo "::error::No raw .glb found in raw-in/."
             exit 1
           fi
-          echo "Using raw GLB: ${RAW_GLB}"
+          if [ -z "${INPUT_IMAGE:-}" ] || [ ! -f "${INPUT_IMAGE}" ]; then
+            echo "::error::input_image is required and must exist in the repo: '${INPUT_IMAGE:-}'."
+            exit 1
+          fi
+          echo "Using raw GLB: ${RAW_GLB} | input_image=${INPUT_IMAGE} | target_height=${TARGET_HEIGHT}m | yaw=${YAW_DEG}deg"
           mkdir -p clean-out
           FACE_REF_ARGS=()
           if [ -f "preprocess-in/apose_cutout_rgba.png" ]; then
@@ -793,6 +813,8 @@ jobs:
             --sheet "clean-out/${CHAR_ID}_comparison_sheet.png" \
             --report "clean-out/cleanup_report.json" \
             --target-tris "${TARGET_TRIS}" \
+            --target-height "${TARGET_HEIGHT}" \
+            --yaw-deg "${YAW_DEG}" \
             --tex-size "${TEX_SIZE}" \
             --character-id "${CHAR_ID}" \
             --face-projection \

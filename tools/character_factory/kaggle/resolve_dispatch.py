@@ -21,6 +21,54 @@ VALID_MODES = (
     "collect_only",
 )
 
+# Character pipeline rule (CHARACTER_PIPELINE_REVIEW F4): no shared 1.90 m height.
+# Explicit queue targetHeight wins; otherwise use the per-character default.
+DEFAULT_TARGET_HEIGHT = {
+    "c01": "1.80",
+    "c02": "1.80",
+    "c03": "1.80",
+    "c04": "1.80",
+    "c05": "1.68",
+    "c06": "1.68",
+    "c07": "1.68",
+    "c08": "1.68",
+    "c09": "1.68",
+    "c10": "0.28",
+}
+INPUT_IMAGE_REQUIRED_MODES = (
+    "full_character",
+    "cleanup_and_face",
+    "preprocess_and_stage",
+    "trellis2_infer",
+)
+
+
+def default_target_height(char_id_raw: str) -> str:
+    short = _short_char_slug(clean_slug(char_id_raw, "c01"))
+    return DEFAULT_TARGET_HEIGHT.get(short, "1.80")
+
+
+def _validate_target_height(value: str) -> str:
+    text = (value or "").strip()
+    try:
+        number = float(text)
+    except ValueError as exc:
+        raise ValueError(f"::error::Invalid targetHeight '{value}'. Expected meters as a number.") from exc
+    if not (0.05 <= number <= 3.0):
+        raise ValueError(f"::error::Invalid targetHeight '{value}'. Expected 0.05..3.0 meters.")
+    return f"{number:.3f}".rstrip("0").rstrip(".")
+
+
+def _validate_yaw_deg(value: str) -> str:
+    text = (value or "").strip() or "0"
+    try:
+        number = float(text)
+    except ValueError as exc:
+        raise ValueError(f"::error::Invalid yawDeg '{value}'. Expected degrees as a number.") from exc
+    if not (-360.0 <= number <= 360.0):
+        raise ValueError(f"::error::Invalid yawDeg '{value}'. Expected -360..360 degrees.")
+    return f"{number:.3f}".rstrip("0").rstrip(".") or "0"
+
 
 def clean_slug(val: str, fallback: str = "") -> str:
     slug = re.sub(r"[^a-z0-9-]+", "-", (val or "").strip().lower()).strip("-")
@@ -54,7 +102,9 @@ def resolve_dispatch(
         task_id = str(req.get("taskId") or "").strip()
         char_id_raw = str(req.get("characterId") or "").strip()
         mode = str(req.get("mode") or "").strip()
-        input_image = str(req.get("inputImage") or "game_assets/source/characters/test/apose.png").strip()
+        input_image = str(req.get("inputImage") or "").strip()
+        target_height_raw = str(req.get("targetHeight") or "").strip()
+        yaw_deg_raw = str(req.get("yawDeg") or "").strip()
         source_run_id = str(req.get("sourceRunId") or "").strip()
         face_crop = str(req.get("faceCrop") or "auto").strip()
         dataset_slug_raw = str(req.get("datasetSlug") or "").strip()
@@ -68,7 +118,9 @@ def resolve_dispatch(
         task_id = env.get("INPUT_TASK_ID", "").strip()
         char_id_raw = env.get("INPUT_CHARACTER_ID", "").strip()
         mode = env.get("INPUT_MODE", "full_character").strip()
-        input_image = env.get("INPUT_INPUT_IMAGE", "game_assets/source/characters/test/apose.png").strip()
+        input_image = env.get("INPUT_INPUT_IMAGE", "").strip()
+        target_height_raw = env.get("INPUT_TARGET_HEIGHT", "").strip()
+        yaw_deg_raw = env.get("INPUT_YAW_DEG", "").strip()
         source_run_id = env.get("INPUT_SOURCE_RUN_ID", "").strip()
         face_crop = env.get("INPUT_FACE_CROP", "auto").strip() or "auto"
         dataset_slug_raw = env.get("INPUT_DATASET_SLUG", "").strip()
@@ -95,15 +147,22 @@ def resolve_dispatch(
                 f"::error::mode=cleanup_and_face requires a numeric source_run_id (got '{source_run_id}')."
             )
 
-    if mode in ("preprocess_and_stage", "full_character"):
+    if mode in INPUT_IMAGE_REQUIRED_MODES:
+        if not input_image:
+            raise ValueError(
+                "::error::input_image is required for mode "
+                f"'{mode}'. Set inputImage in dispatch_queue.json or pass the workflow input."
+            )
         img_path = repo_root / input_image
-        if not input_image or not img_path.is_file():
+        if not img_path.is_file():
             raise ValueError(
                 f"::error::Input image '{input_image}' not found under repository root '{repo_root}'."
             )
 
     char_id = clean_slug(char_id_raw, "c01_spieler_hoodie").replace("-", "_")
     short_slug = _short_char_slug(char_id)
+    target_height = _validate_target_height(target_height_raw or default_target_height(char_id_raw))
+    yaw_deg = _validate_yaw_deg(yaw_deg_raw)
     is_legacy_c01 = not char_id_raw or short_slug == "c01"
 
     default_ds = "gca-char-15c-input" if is_legacy_c01 else f"gca-char-{short_slug}-input"
@@ -140,6 +199,8 @@ def resolve_dispatch(
         "timeout_seconds": timeout_seconds,
         "tex_size": tex_size,
         "target_tris": target_tris,
+        "target_height": target_height,
+        "yaw_deg": yaw_deg,
         "raw_artifact_name": raw_artifact_name,
         "clean_artifact_name": clean_artifact_name,
     }

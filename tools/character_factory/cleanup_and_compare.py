@@ -4,11 +4,12 @@
 Usage (headless Blender 4.x, 100% CPU):
   blender --background --python-exit-code 1 --python tools/character_factory/cleanup_and_compare.py -- \
     --src /path/to/char15c_apose_raw.glb \
-    --ref game_assets/source/characters/test/apose.png \
+    --ref game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg \
     --out /tmp/char15d/char15d_apose_clean.glb \
     --sheet /tmp/char15d/char15d_comparison_sheet.png \
     --report /tmp/char15d/cleanup_report.json \
-    [--target-tris 15000] [--target-height 1.90] [--yaw-deg 0] [--tex-size 2048]
+    --target-height 1.68 \
+    [--target-tris 15000] [--yaw-deg 0] [--tex-size 2048]
 """
 
 from __future__ import annotations
@@ -33,13 +34,13 @@ def parse_args() -> argparse.Namespace:
         argv = []
     p = argparse.ArgumentParser(description="Clean up static GLB and render CHAR-15D comparison sheet.")
     p.add_argument("--src", required=True, help="Input raw GLB path.")
-    p.add_argument("--ref", default="", help="Reference 2D A-pose PNG path.")
+    p.add_argument("--ref", default="", help="Reference 2D A-pose PNG path (required with --face-projection).")
     p.add_argument("--out", required=True, help="Output cleaned GLB path.")
     p.add_argument("--sheet", required=True, help="Output 3x2 comparison sheet PNG path.")
     p.add_argument("--report", default="", help="Optional JSON report path.")
     p.add_argument("--work-dir", default="/tmp/char15d_renders", help="Temp directory for panel renders.")
     p.add_argument("--target-tris", type=int, default=15000, help="Target triangle count (CHAR-15A: 14000-16000).")
-    p.add_argument("--target-height", type=float, default=1.90, help="Target standing height in meters.")
+    p.add_argument("--target-height", type=float, required=True, help="Standing height in meters (required; pass targetHeight from the queue).")
     p.add_argument("--yaw-deg", type=float, default=0.0, help="Optional Z rotation in degrees to align front to -Y.")
     p.add_argument("--min-part-ratio", type=float, default=0.02, help="Drop loose islands < ratio of largest island tris.")
     p.add_argument("--tex-size", type=int, default=2048, help="Rebaked Base Color texture resolution (default: 2048).")
@@ -1595,6 +1596,13 @@ def main() -> int:
 
     if not src_path.is_file():
         raise FileNotFoundError(f"Source GLB not found: {src_path}")
+    if args.target_height <= 0:
+        raise ValueError("--target-height must be greater than 0 (pass targetHeight from the queue).")
+    if args.face_projection:
+        if not args.ref:
+            raise ValueError("--face-projection requires --ref <input image>; no test-face fallback.")
+        if not Path(args.ref).is_file():
+            raise FileNotFoundError(f"--ref image not found: {args.ref}")
 
     clear_scene()
     bpy.ops.import_scene.gltf(filepath=str(src_path))
@@ -1626,7 +1634,7 @@ def main() -> int:
     )
 
     face_proj_report: dict = {"enabled": False}
-    if args.face_projection and args.ref and Path(args.ref).is_file():
+    if args.face_projection:
         face_crop_png = work_dir / "face_crop_feathered.png"
         crop_px = prepare_face_crop_via_python(
             ref_path=args.ref,
@@ -1710,6 +1718,7 @@ def main() -> int:
             "height_m": round(mx.z - mn.z, 4),
             "width_m": round(mx.x - mn.x, 4),
             "depth_m": round(mx.y - mn.y, 4),
+            "target_height_applied": args.target_height,
             "yaw_deg_applied": args.yaw_deg,
             "materials": mat_info,
         },
