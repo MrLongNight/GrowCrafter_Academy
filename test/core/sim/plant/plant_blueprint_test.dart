@@ -27,12 +27,18 @@ void main() {
     );
 
     expect(first.profileId, 'seed_t1_01');
-    expect(first.shoots.map((s) => [s.id, s.x, s.y, s.z, s.length]).toList(),
-        second.shoots.map((s) => [s.id, s.x, s.y, s.z, s.length]).toList());
-    expect(first.leaves.map((l) => [l.id, l.rotation]).toList(),
-        second.leaves.map((l) => [l.id, l.rotation]).toList());
-    expect(first.flowers.map((f) => [f.id, f.scale]).toList(),
-        second.flowers.map((f) => [f.id, f.scale]).toList());
+    expect(
+      first.shoots.map((s) => [s.id, s.x, s.y, s.z, s.length]).toList(),
+      second.shoots.map((s) => [s.id, s.x, s.y, s.z, s.length]).toList(),
+    );
+    expect(
+      first.leaves.map((l) => [l.id, l.rotation]).toList(),
+      second.leaves.map((l) => [l.id, l.rotation]).toList(),
+    );
+    expect(
+      first.flowers.map((f) => [f.id, f.scale]).toList(),
+      second.flowers.map((f) => [f.id, f.scale]).toList(),
+    );
   });
 
   test('age increases structural detail and enables flower clusters', () {
@@ -63,10 +69,7 @@ void main() {
       seed: 8,
       ageDays: 70,
       interventions: const [
-        PlantTrainingEvent(
-          type: PlantTrainingType.topping,
-          ageDays: 25,
-        ),
+        PlantTrainingEvent(type: PlantTrainingType.topping, ageDays: 25),
         PlantTrainingEvent(
           type: PlantTrainingType.lst,
           ageDays: 30,
@@ -108,19 +111,11 @@ void main() {
 
   test('rejects invalid profile values and training events', () {
     expect(
-      () => PlantBlueprint.generate(
-        profile: profile,
-        seed: -1,
-        ageDays: 1,
-      ),
+      () => PlantBlueprint.generate(profile: profile, seed: -1, ageDays: 1),
       throwsArgumentError,
     );
     expect(
-      () => PlantBlueprint.generate(
-        profile: profile,
-        seed: 1,
-        ageDays: -1,
-      ),
+      () => PlantBlueprint.generate(profile: profile, seed: 1, ageDays: -1),
       throwsArgumentError,
     );
     expect(
