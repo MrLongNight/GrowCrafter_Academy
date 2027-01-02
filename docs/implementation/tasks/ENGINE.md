@@ -40,7 +40,7 @@
 
 ## `DEV-27` · `P2` · `IN_PROGRESS` — `LogRedactor` & `FileAppLogger` Datenschutz-/PII-Tests
 - **Status:** `IN_PROGRESS`
-- **Code-SHA:** `e9b45205ec0fb8ea0c2256d9831ea044d3a7661d`
+- **Code-SHA:** `839107c4ba4773ce564c92c7ed4c70c95b86d146`
 - **Ziel-Dateien:** `test/data/logging/log_redactor_privacy_test.dart` (neu; lesend `lib/data/logging/log_redactor.dart`, `lib/data/logging/file_app_logger.dart`)
 - Prüft, dass Tokens, Secrets, Dateipfade mit Nutzernamen und E-Mail-Adressen zuverlässig maskiert werden, ohne Fehlerkontext zu zerstören.
 - Nachweis: `flutter test test/data/logging/log_redactor_privacy_test.dart` grün.
