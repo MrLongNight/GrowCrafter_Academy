@@ -55,9 +55,10 @@
 - **Ziel-Dateien:** `lib/game/world_scene_stages.dart`, `test/game/scene_mood_and_oneliners_test.dart` (neu)
 - Kurze humorvolle Oneliner beim Betreten + dezente Tageszeit-/Zeltlicht-Tönung ohne Lesbarkeitsverlust.
 
-## `WLD-UI-02` · `P1` · `OPEN` — `Weedify`-Radio-Mini-Player & Wohnzimmer-Trophäenregal (`S03`)
+## `WLD-UI-02` · `P1` · `BLOCKED` — `Weedify`-Radio-Mini-Player & Wohnzimmer-Trophäenregal (`S03`)
 - **Ziel-Dateien:** `lib/ui/game/grow_room_screen.dart`, `lib/ui/game/world_stage_screen.dart`, `test/ui/game/homebase_props_test.dart` (neu)
 - Kleines Radio-Widget (`lib/app/radio_catalog.dart`) und sichtbares Urkunden-/Erfolg-Regal in `S03_wohnzimmer`.
+- **BLOCKED:** `RadioCatalog` enthält absichtlich keine freigegebenen Tracks; technische QA, Lizenzprüfung und Listening-Freigabe fehlen. Ein abspielbarer Mini-Player wäre ohne freigegebene Audioinhalte nicht umsetzbar.
 
 ## `WLD-MINI-01` · `P1` · `OPEN` — Minispiel-Overlay + Pfand- & Recycling-Sortier-Run (`S08`/`S10`)
 - **Ziel-Dateien:** `lib/ui/minigames/recycling_sort_game.dart` (neu), `test/ui/minigames/recycling_sort_game_test.dart` (neu)
