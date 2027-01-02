@@ -356,6 +356,8 @@
       <input id="sToken" type="password" placeholder="github_pat_...">
       <button id="btnToggleToken" class="icon-btn" type="button">👁️</button>
     </div>
+    <label for="sFcmVapid">FCM Public VAPID-Key (Web Push, vorausgefüllt)</label>
+    <input id="sFcmVapid" placeholder="BPobYo...">
     <label for="sNtfy">ntfy-Topic (optional für Live-Pushs)</label>
     <input id="sNtfy" placeholder="z. B. gca-dein-geheimes-topic">
     <label for="sRefresh">Auto-Refresh Intervall</label>
@@ -963,16 +965,29 @@
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
     }
     function openSettings() {
-      document.getElementById('sRepo').value = settings.repo;
-      document.getElementById('sToken').value = settings.githubToken;
-      document.getElementById('sFcmVapid').value = settings.fcmVapidKey || '';
-      document.getElementById('sNtfy').value = settings.ntfyTopic;
-      document.getElementById('sRefresh').value = String(settings.autoRefreshSec);
-      document.getElementById('sFbOps').value = settings.fbOpsUrl;
-      document.getElementById('sFbCifix').value = settings.fbCifixUrl;
-      document.getElementById('sFb3d').value = settings.fb3dUrl;
-      document.getElementById('sCgpt').value = settings.cgptUrl;
-      document.getElementById('settingsDialog').showModal();
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+      setVal('sRepo', settings.repo);
+      setVal('sToken', settings.githubToken);
+      setVal('sFcmVapid', settings.fcmVapidKey || '');
+      setVal('sNtfy', settings.ntfyTopic);
+      setVal('sRefresh', String(settings.autoRefreshSec));
+      setVal('sFbOps', settings.fbOpsUrl);
+      setVal('sFbCifix', settings.fbCifixUrl);
+      setVal('sFb3d', settings.fb3dUrl);
+      setVal('sCgpt', settings.cgptUrl);
+      const dlg = document.getElementById('settingsDialog');
+      if (!dlg) return;
+      if (typeof dlg.showModal === 'function') {
+        if (!dlg.open) dlg.showModal();
+      } else {
+        dlg.setAttribute('open', '');
+      }
+    }
+    function closeSettings() {
+      const dlg = document.getElementById('settingsDialog');
+      if (!dlg) return;
+      if (typeof dlg.close === 'function') dlg.close();
+      else dlg.removeAttribute('open');
     }
 
     function updateFcmUi() {
@@ -997,7 +1012,7 @@
     document.getElementById('inboxBanner').addEventListener('click', () => switchTab('abnahme'));
     document.getElementById('btnRefresh').addEventListener('click', () => { refreshAll(); loadNtfyHistory(); });
     document.getElementById('btnSettings').addEventListener('click', openSettings);
-    document.getElementById('btnCloseSettings').addEventListener('click', () => document.getElementById('settingsDialog').close());
+    document.getElementById('btnCloseSettings').addEventListener('click', closeSettings);
     document.getElementById('btnToggleToken').addEventListener('click', () => {
       const i = document.getElementById('sToken'); i.type = i.type === 'password' ? 'text' : 'password';
     });
@@ -1006,7 +1021,7 @@
         ...settings,
         repo: document.getElementById('sRepo').value.trim() || DEFAULT_SETTINGS.repo,
         githubToken: document.getElementById('sToken').value.trim(),
-        fcmVapidKey: document.getElementById('sFcmVapid').value.trim(),
+        fcmVapidKey: (document.getElementById('sFcmVapid')?.value.trim()) || DEFAULT_SETTINGS.fcmVapidKey,
         ntfyTopic: document.getElementById('sNtfy').value.trim(),
         autoRefreshSec: Number(document.getElementById('sRefresh').value) || 0,
         fbOpsUrl: document.getElementById('sFbOps').value.trim() || DEFAULT_SETTINGS.fbOpsUrl,
@@ -1014,7 +1029,7 @@
         fb3dUrl: document.getElementById('sFb3d').value.trim() || DEFAULT_SETTINGS.fb3dUrl,
         cgptUrl: document.getElementById('sCgpt').value.trim() || DEFAULT_SETTINGS.cgptUrl,
       };
-      saveSettings(); document.getElementById('settingsDialog').close();
+      saveSettings(); closeSettings();
       renderAgentsTab(); updateFcmUi(); setupAutoRefresh(); refreshAll(); loadNtfyHistory(); connectNtfySse();
       showToast('💾 Einstellungen gespeichert');
     });
@@ -1024,7 +1039,7 @@
       try {
         const perm = await Notification.requestPermission();
         if (perm !== 'granted') { showToast('🔕 Push-Berechtigung abgelehnt'); return; }
-        const reg = swReg || await navigator.serviceWorker.ready;
+        const reg = (swReg && swReg.active) ? swReg : await navigator.serviceWorker.ready;
         const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js');
         const { getMessaging, getToken } = await import('https://www.gstatic.com/firebasejs/11.0.2/firebase-messaging.js');
         const app = getApps().length ? getApps()[0] : initializeApp(FIREBASE_WEB_CONFIG);
@@ -1041,8 +1056,24 @@
     });
     document.getElementById('btnCopyFcmToken').addEventListener('click', async () => {
       if (!settings.fcmDeviceToken) { showToast('Noch kein FCM-Token erzeugt'); return; }
-      try { await navigator.clipboard.writeText(settings.fcmDeviceToken); showToast('📋 FCM-Token kopiert!'); }
-      catch { showToast('Kopieren fehlgeschlagen'); }
+      try {
+        await navigator.clipboard.writeText(settings.fcmDeviceToken);
+        showToast('📋 FCM-Token kopiert!');
+      } catch {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = settings.fcmDeviceToken;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) { showToast('📋 FCM-Token kopiert!'); return; }
+        } catch {}
+        prompt('FCM-Token kopieren:', settings.fcmDeviceToken);
+      }
     });
     document.querySelectorAll('[data-sleep]').forEach((p) => {
       p.addEventListener('click', () => {
