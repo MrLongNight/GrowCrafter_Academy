@@ -1,0 +1,445 @@
+{
+  "id": "T9_E05_pool",
+  "questions": [
+    {
+      "id": "t9_e05_q01",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "curing",
+      "text": "Was bezeichnet „Curing“ im Kontext des Dossiers?",
+      "answers": [
+        "Eine amtliche Sicherheitszertifizierung",
+        "Eine Nacherntephase, in der sich Eigenschaften während der Aufbewahrung verändern können",
+        "Eine Garantie für unveränderte Inhaltsstoffe",
+        "Eine standardisierte Sterilisationsprüfung"
+      ],
+      "correctIndex": 1,
+      "explanation": "Der Begriff beschreibt eine Phase möglicher Veränderungen, aber weder Sterilität noch eine Sicherheitsfreigabe.",
+      "difficulty": "easy",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q02",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "garantie",
+      "text": "Welche Schlussfolgerung ist aus der Bezeichnung „Curing“ allein zulässig?",
+      "answers": [
+        "Das Material ist mikrobiologisch unbedenklich",
+        "Alle Inhaltsstoffe sind stabil",
+        "Es liegt eine amtliche Prüfung vor",
+        "Keine Sicherheits- oder Qualitätsgarantie lässt sich daraus ableiten"
+      ],
+      "correctIndex": 3,
+      "explanation": "Eine Prozessbezeichnung ersetzt weder chemische Analytik noch mikrobiologische Untersuchung.",
+      "difficulty": "easy",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q03",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "wasser",
+      "text": "Welche Aussage unterscheidet Wassergehalt und Wasseraktivität korrekt?",
+      "answers": [
+        "Beide Begriffe bezeichnen exakt dieselbe Messgröße",
+        "Wassergehalt beschreibt den Anteil an Wasser, Wasseraktivität dessen Verfügbarkeit",
+        "Wasseraktivität misst ausschließlich Raumfeuchte",
+        "Wassergehalt weist Mykotoxine nach"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier definiert Wassergehalt und Wasseraktivität als unterschiedliche Größen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q04",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "raumwert",
+      "text": "Was kann ein einzelner Umgebungswert über die mikrobiologische Sicherheit einer Probe aussagen?",
+      "answers": [
+        "Er beweist die Abwesenheit relevanter Mikroorganismen",
+        "Er quantifiziert den Mykotoxingehalt",
+        "Er liefert Kontext, aber keine Sicherheitsfreigabe der Probe",
+        "Er ersetzt die Probenahme"
+      ],
+      "correctIndex": 2,
+      "explanation": "Raum- und Materialmessungen beantworten unterschiedliche Fragen; ein Umgebungswert ist kein Laborbefund.",
+      "difficulty": "easy",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q05",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "volatilom",
+      "text": "Was umfasst der Begriff „Volatilom“?",
+      "answers": [
+        "Die Gesamtheit flüchtiger chemischer Verbindungen einer Probe",
+        "Ausschließlich die Gesamtzahl lebender Bakterien",
+        "Die rechtlich zulässige Besitzmenge",
+        "Den gesamten Wassergehalt einer Probe"
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier verwendet Volatilom für die Gesamtheit flüchtiger Verbindungen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q06",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "aroma",
+      "text": "Welche Aussage zum Aromaprofil ist fachlich korrekt?",
+      "answers": [
+        "Ein unverändertes Aromaprofil beweist Keimfreiheit",
+        "Ein verändertes Aromaprofil beweist Mykotoxine",
+        "Das Aromaprofil ersetzt mikrobiologische Analytik",
+        "Chemische Profiländerungen sind nicht gleichbedeutend mit mikrobiologischer Sicherheit"
+      ],
+      "correctIndex": 3,
+      "explanation": "Chemische Messgrößen und mikrobielle Belastung sind getrennte Untersuchungsdimensionen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q07",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "studien",
+      "text": "Warum lassen sich Ergebnisse einer einzelnen Nachernte-Studie nicht automatisch verallgemeinern?",
+      "answers": [
+        "Weil Laborstudien keine Messwerte enthalten",
+        "Weil Genotyp, Probe, Versuchsbedingungen und Methoden den Befund beeinflussen",
+        "Weil alle Sorten identisch reagieren",
+        "Weil Veröffentlichungsdaten keine Rolle spielen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier begrenzt die Übertragbarkeit auf die untersuchten Sorten und Bedingungen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q08",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "kontamination",
+      "text": "Welche Aussage zur Herkunft mikrobieller Belastungen wird in der Fachliteratur beschrieben?",
+      "answers": [
+        "Belastungen können bereits vor der Ernte vorhanden sein oder während nachgelagerter Schritte hinzukommen",
+        "Mikroorganismen entstehen ausschließlich in versiegelten Verpackungen",
+        "Nach der Ernte ist eine Kontamination grundsätzlich ausgeschlossen",
+        "Nur Raumluft kann eine Quelle sein"
+      ],
+      "correctIndex": 0,
+      "explanation": "Die referenzierte Übersicht beschreibt sowohl vorbestehende als auch während der Nacherntephase mögliche Kontaminationen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q09",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "mykotoxine",
+      "text": "Was sind Mykotoxine?",
+      "answers": [
+        "Pflanzliche Farbstoffe",
+        "Messwerte für Wasseraktivität",
+        "Stoffwechselprodukte bestimmter Pilze, die gesundheitsschädlich sein können",
+        "Unbedenkliche Aromastoffe"
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier beschreibt Mykotoxine als potenziell gesundheitsschädliche pilzliche Stoffwechselprodukte.",
+      "difficulty": "easy",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q10",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "sichtkontrolle",
+      "text": "Welche Aussage zur Sichtkontrolle ist zutreffend?",
+      "answers": [
+        "Sie schließt unsichtbare mikrobielle Belastung sicher aus",
+        "Sie quantifiziert alle Mykotoxine",
+        "Sie ersetzt jede Laboruntersuchung",
+        "Sie kann Auffälligkeiten erkennen, schließt Belastungen aber nicht zuverlässig aus"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ein unauffälliges Erscheinungsbild ist kein analytischer Nachweis für Abwesenheit von Mikroorganismen oder Toxinen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q11",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "geruch",
+      "text": "Was lässt sich aus einem neutralen oder unauffälligen Geruch ableiten?",
+      "answers": [
+        "Dass keine Mykotoxine vorhanden sind",
+        "Allein daraus lässt sich keine mikrobiologische Sicherheitsfreigabe ableiten",
+        "Dass die Probe steril ist",
+        "Dass jede mögliche Kontamination ausgeschlossen ist"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier warnt ausdrücklich davor, Sinneseindrücke als Sicherheitsprüfung zu verwenden.",
+      "difficulty": "easy",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q12",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "probenahme",
+      "text": "Warum ist die Probenahme für eine Laborbewertung relevant?",
+      "answers": [
+        "Weil Belastungen zwischen Proben und Teilbereichen variieren können",
+        "Weil sie den Genotyp verändert",
+        "Weil sie automatisch Toxine neutralisiert",
+        "Weil dadurch jeder Messwert universell wird"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ein Laborbefund bezieht sich auf das untersuchte Probenmaterial und das eingesetzte Verfahren.",
+      "difficulty": "medium",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q13",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "nachweis",
+      "text": "Welche Rolle spielt die Nachweisgrenze eines Analyseverfahrens?",
+      "answers": [
+        "Sie gibt die zulässige Besitzmenge an",
+        "Sie beweist, dass nicht untersuchte Stoffe fehlen",
+        "Sie begrenzt, welche Konzentrationen mit dem Verfahren erfasst werden können",
+        "Sie ersetzt eine geeignete Probenahme"
+      ],
+      "correctIndex": 2,
+      "explanation": "Die Aussagekraft eines Befunds hängt unter anderem von Methode und Nachweisgrenze ab.",
+      "difficulty": "medium",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q14",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "gesamtkeimzahl",
+      "text": "Was kann ein Gesamtkeimzahlwert nicht automatisch leisten?",
+      "answers": [
+        "Er beschreibt eine gemessene mikrobielle Kenngröße",
+        "Er kann für Vergleiche unter definierten Bedingungen nützlich sein",
+        "Er dokumentiert das Ergebnis einer konkreten Methode",
+        "Er schließt jeden einzelnen pathogenen Organismus und jedes Toxin sicher aus"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ein Gesamtwert schließt nicht automatisch jeden relevanten Erreger oder jedes Toxin aus.",
+      "difficulty": "hard",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q15",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "toxinanalyse",
+      "text": "Welche Aussage zu Mykotoxin-Untersuchungen ist korrekt?",
+      "answers": [
+        "Sie benötigen geeignete analytische Verfahren; Geruch oder Farbe sind kein Ersatz",
+        "Ein sichtbarer Pilzbelag ist die einzige Nachweismöglichkeit",
+        "Ein negativer Geruchstest quantifiziert Toxine",
+        "Ein einzelner Raumwert weist Toxine nach"
+      ],
+      "correctIndex": 0,
+      "explanation": "Die referenzierte Fachliteratur beschreibt spezifische analytische Verfahren für Aflatoxine und Ochratoxin A.",
+      "difficulty": "medium",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q16",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "trennung",
+      "text": "Welche zwei Bewertungsbereiche müssen getrennt betrachtet werden?",
+      "answers": [
+        "Farbe und Schriftgröße",
+        "Chemische Veränderungen und mikrobiologische Belastung",
+        "Raumlicht und Besitzgrenzen",
+        "Geruch und Verpackungsfarbe"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier trennt chemische Veränderungen ausdrücklich von mikrobiologischer Belastung.",
+      "difficulty": "easy",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q17",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "negativbefund",
+      "text": "Worauf bezieht sich ein negativer Laborbefund unmittelbar?",
+      "answers": [
+        "Auf jede Charge und alle denkbaren Stoffe",
+        "Auf alle künftigen Proben",
+        "Auf die untersuchte Probe und die Leistungsfähigkeit des verwendeten Verfahrens",
+        "Auf die rechtliche Zulässigkeit des Besitzes"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ein Befund ist durch Probenahme, untersuchte Stoffgruppe und Methode begrenzt.",
+      "difficulty": "hard",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q18",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "lagerung",
+      "text": "Welche Aussage beschreibt die Ergebnisse von Lagerungsstudien angemessen?",
+      "answers": [
+        "Messbare Veränderungen können material- und bedingungsabhängig sein",
+        "Jede Studie begründet eine universelle Sicherheitsregel",
+        "Ein verändertes Volatilom beweist Sterilität",
+        "Alle chemischen und mikrobiologischen Werte verändern sich stets gleich"
+      ],
+      "correctIndex": 0,
+      "explanation": "Die referierten Arbeiten zeigen kontextabhängige Veränderungen, keine universelle Freigabemethode.",
+      "difficulty": "medium",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q19",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "methoden",
+      "text": "Welche Aussage trennt mikrobiologische und chemische Prüfungen richtig?",
+      "answers": [
+        "Eine chemische Profilanalyse erfasst automatisch alle Mikroorganismen",
+        "Mikrobiologische Belastung lässt sich vollständig am Geruch erkennen",
+        "Ein mikrobiologischer Befund beschreibt automatisch das gesamte Volatilom",
+        "Beide Prüfbereiche benötigen jeweils passende Fragestellungen und Methoden"
+      ],
+      "correctIndex": 3,
+      "explanation": "Die im Dossier getrennten Fragestellungen dürfen nicht miteinander gleichgesetzt werden.",
+      "difficulty": "medium",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "t9_e05_q20",
+      "partId": "t9_e05_curing_storage_evidence",
+      "sectionRef": "modell",
+      "text": "Was ist die zentrale Grenze des im Dossier beschriebenen Lernmodells?",
+      "answers": [
+        "Es erteilt eine verbindliche Sicherheitszertifizierung",
+        "Es vermittelt Risikozusammenhänge, ersetzt aber keine Laborbewertung und gibt keine Prozessanleitung",
+        "Es berechnet aus Raumdaten die Abwesenheit von Toxinen",
+        "Es garantiert die Übertragbarkeit einzelner Studien"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier beschränkt das Spielmodell auf Wissens- und Risikobewertung ohne operative Prozessparameter oder Sicherheitsfreigabe.",
+      "difficulty": "hard",
+      "sources": [
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w",
+        "https://www.mdpi.com/1420-3049/27/5/1719",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "https://pubmed.ncbi.nlm.nih.gov/31558181/"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
