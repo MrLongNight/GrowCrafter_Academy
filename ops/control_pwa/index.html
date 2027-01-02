@@ -729,13 +729,35 @@
         </div>`;
       };
 
+      const renderDoneDecCard = (d) => {
+        const cls = (d.status || 'open').toLowerCase();
+        return `<div class="inbox-card" style="padding:8px 10px">
+          <div class="row" style="flex-wrap:wrap;gap:6px">
+            <span class="chip ${cls}">${esc(d.status)}</span>
+            <strong>${esc(d.id)}</strong>
+            <span class="list-sub" style="flex:1;min-width:120px">${esc(d.title)}</span>
+            <button class="btn sm" data-reopen-id="${esc(d.id)}">↺ Korrektur</button>
+          </div>
+          ${d.note ? `<div class="list-sub" style="margin-top:4px">Notiz: ${esc(d.note)}</div>` : ''}
+        </div>`;
+      };
+
       document.getElementById('decisionsList').innerHTML = openDecs.length
         ? openDecs.map(renderDecCard).join('')
         : '<div class="meta">🎉 Keine offenen Entscheidungen!</div>';
 
       const doneWrap = document.getElementById('decDoneWrap');
       doneWrap.style.display = doneDecs.length ? 'block' : 'none';
-      document.getElementById('decisionsDoneList').innerHTML = doneDecs.map(renderDecCard).join('');
+      document.getElementById('decisionsDoneList').innerHTML = doneDecs.map(renderDoneDecCard).join('');
+      document.querySelectorAll('[data-reopen-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = (ceoInbox.decisions || []).find((x) => x.id === btn.dataset.reopenId);
+          if (!item) return;
+          item.status = 'OPEN';
+          renderInbox();
+          showToast(`↺ ${item.id} zur Korrektur geöffnet — jetzt neu mit JA/NEIN speichern.`);
+        });
+      });
 
       document.getElementById('apkTestsList').innerHTML = tests.length
         ? tests.map((t) => {

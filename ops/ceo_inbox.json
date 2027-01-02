@@ -7,21 +7,21 @@
       "category": "3d_review",
       "taskId": "D3D-FACE-01",
       "lane": "D3D",
-      "status": "APPROVED",
+      "status": "REJECTED",
       "title": "3D-Gesicht c07_frau_dutt_bomberjacke abnehmen",
       "summary": "Neues Vergleichsblatt ohne Dutt/„Bart“ (15.000 Tris, 2048×2048 Textur). Bei JA startet Rigging (D3D-CHAR-02).",
       "imagePath": "docs/implementation/char/c07_frau_dutt_bomberjacke_comparison_sheet.png",
       "linkPath": "docs/implementation/tasks/3D_DESIGNER.md",
-      "note": "Sounds hören sich schon mal ganz gut an! Allerdings muss es noch eine zweite Endabnahme geben wenn die Sounds mit den visuellen Elementen verbunden sind und es unter Umständen mehrere sounds gleichzeitig sind und die Lautstärke der sounds im Mix passen muss",
-      "updatedBy": "MrLongNight",
-      "updatedAt": "2027-01-02T14:05:26Z"
+      "note": "Altmodell c07 verworfen (02.01.2027); Neuaufbau nach D3D-PIPE-01..03 mit neuem Vorlagenbild.",
+      "updatedBy": "antigravity",
+      "updatedAt": "2027-01-02T14:10:00Z"
     },
     {
       "id": "DEC-AUDIO-05B",
       "category": "audio",
       "taskId": "AUDIO-05B",
       "lane": "CONTENT",
-      "status": "OPEN",
+      "status": "APPROVED",
       "title": "OGG-Audio-Cues Hörfreigabe (18 SFX gesammelt)",
       "summary": "Alle 18 QA-Cues mit 0,6 s Pause am Stück (17,5 s) direkt unten im Miniplayer anhören.",
       "imagePath": "",
@@ -47,9 +47,9 @@
         "16.5s — water_splash (0.43s)"
       ],
       "linkPath": "docs/implementation/tasks/CONTENT.md",
-      "note": "Direkt hier in der App anhören und mit JA freigeben (oder per Notiz einzelne Cues ablehnen).",
-      "updatedBy": "antigravity",
-      "updatedAt": "2027-01-02T13:38:00Z"
+      "note": "Sounds hören sich schon mal ganz gut an! Allerdings muss es noch eine zweite Endabnahme geben wenn die Sounds mit den visuellen Elementen verbunden sind und es unter Umständen mehrere sounds gleichzeitig sind und die Lautstärke der sounds im Mix passen muss",
+      "updatedBy": "MrLongNight",
+      "updatedAt": "2027-01-02T14:05:26Z"
     }
   ],
   "apkTests": [
