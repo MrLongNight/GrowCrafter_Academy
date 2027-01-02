@@ -690,6 +690,7 @@
       const renderDecCard = (d) => {
         const cls = (d.status || 'open').toLowerCase();
         const imgUrl = d.imagePath ? `https://raw.githubusercontent.com/${settings.repo}/main/${d.imagePath}` : '';
+        const audioUrl = d.audioPath ? `https://raw.githubusercontent.com/${settings.repo}/main/${d.audioPath}` : '';
         const ghUrl = d.linkPath ? `https://github.com/${settings.repo}/blob/main/${d.linkPath}` : '';
         return `<div class="inbox-card">
           <div class="row" style="flex-wrap:wrap;gap:6px">
@@ -702,6 +703,7 @@
           <div style="font-weight:700;margin-top:5px">${esc(d.title)}</div>
           <div class="list-sub">${esc(d.summary || '')}</div>
           ${imgUrl ? `<a href="${esc(imgUrl)}" target="_blank" rel="noopener"><img class="review-img" src="${esc(imgUrl)}" alt="${esc(d.title)}" loading="lazy"></a>` : ''}
+          ${audioUrl ? `<audio controls preload="metadata" src="${esc(audioUrl)}" style="width:100%;margin-top:8px"></audio>` : ''}
           ${d.note ? `<div class="list-sub" style="margin-top:4px">Notiz: ${esc(d.note)}</div>` : ''}
           <input class="note-input" id="note-${esc(d.id)}" placeholder="Optionale kurze Notiz (z. B. Grund bei NEIN)…">
           <div class="btn-grid">

@@ -22,13 +22,14 @@
       "taskId": "AUDIO-05B",
       "lane": "CONTENT",
       "status": "OPEN",
-      "title": "OGG-Audio-Cues Hörfreigabe (M3/M4)",
-      "summary": "Hörprüfung der OGG-Cues für Einbindung über AudioCueManifestBridge (aktuell zurückgestellt bis M3/M4).",
+      "title": "OGG-Audio-Cues Hörfreigabe (18 SFX gesammelt)",
+      "summary": "Alle 18 QA-Cues mit 0,6 s Pause am Stück (17,5 s): 0.0 coin, 1.1 fan, 1.8 flashlight, 2.5–4.6 footsteps (4×), 5.5 level_up, 6.3 paper_bag, 7.7 phone_ping, 8.5 plant_seed, 9.5–13.9 tent_zipper (4×), 14.9 ui_confirm, 15.7 ui_error, 16.5 water_splash.",
       "imagePath": "",
+      "audioPath": "game_assets/audio/preview/qa_sfx_combined.wav",
       "linkPath": "docs/implementation/tasks/CONTENT.md",
-      "note": "Zurückgestellt bis M3/M4",
-      "updatedBy": "",
-      "updatedAt": ""
+      "note": "Direkt hier in der App anhören und mit JA freigeben (oder per Notiz einzelne Cues ablehnen).",
+      "updatedBy": "antigravity",
+      "updatedAt": "2027-01-02T13:38:00Z"
     }
   ],
   "apkTests": [
