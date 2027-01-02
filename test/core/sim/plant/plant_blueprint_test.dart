@@ -193,13 +193,7 @@ void main() {
       ),
       throwsUnsupportedError,
     );
-    expect(
-      () => blueprint.leaves.clear(),
-      throwsUnsupportedError,
-    );
-    expect(
-      () => blueprint.flowers.clear(),
-      throwsUnsupportedError,
-    );
+    expect(() => blueprint.leaves.clear(), throwsUnsupportedError);
+    expect(() => blueprint.flowers.clear(), throwsUnsupportedError);
   });
 }
