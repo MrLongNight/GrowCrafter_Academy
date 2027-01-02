@@ -15,6 +15,7 @@
 - Kurze, zitierfähige Comic-Sprüche für `ComicSpeechBubble` (DE/EN, `reviewStatus: needsReview`).
 
 ## `CONTENT-46` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T9_E05`
+- **Status:** `READY_FOR_QM` — Pool-Commit `2110aab4019bc2dfef2e8b51c171b8ac99e7e2c7`; 20 Fragen, Schema-Selbstprüfung erfolgreich; docs-only gemäß D-076.
 - **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E05_pool.json` (neu; Basis: `docs/content_review/t9/T9_E05.md`)
 - 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
 
