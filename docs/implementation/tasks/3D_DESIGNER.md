@@ -43,9 +43,14 @@
 - **Probe c07 (1,68 m, 15.124 Tris):** 2D-Pose: Schulter 0,223 · Hüfte 0,533 · Schritt 0,558 · Hand 0,538 · Knöchel 0,910 (Schulter z 1,305 m, Hüfte z 0,784 m). Data Transfer: **20.457 / 21.107 Vertreter (96,9 %)** aus dem Mannequin, **650** Rückfall per Abstand; 22 Bones, 21 UAL-Clips, GLB 2,09 MB; max. 4 Einflüsse, 0 unnormalisierte Vertreter (21.305 nach Export-Split). Prüfung `Walk_Loop`, `Idle_Loop`, `Dance_Loop`: bewegt, Füße am Boden (z ≈ 0); 3 Cycles-CPU-Kontrollbilder (A-Pose, Schritt, Sitzen) visuell geprüft, sauber. Legacy-Lauf `--weights distance` ohne Cutout exit 0 (21.107 / 21.107 Rückfall).
 - **Nachweis:** 35 Tests in `tools/character_factory` (6 neue in `test_pose2d_landmarks.py`: Silhouette, synthetische Pose, Landmarken, Masken, starre Teile) und 22 Tests in `kaggle` grün, `py_compile` OK, Blender-Probeläufe exit 0.
 
-## `D3D-RIG-02` · `P1` · `OPEN` — Workflow-Job `rig-and-validate` mit Gehzyklus-Prüfbildern
-- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`
-- Rigging als eigenen Workflow-Job mit automatischen Prüfrenders (Vorderansicht, Seite, Rücken, Hand-Nahaufnahme, Gehzyklus) anhängen.
+## `D3D-RIG-02` · `P1` · `READY_FOR_QM` — Workflow-Job `rig-and-validate` mit Gehzyklus-Prüfbildern
+- **Status:** `READY_FOR_QM` (DEV-Lauf `#767` / Run-ID `53313993608`, Head `fc676a3d35ab0d9896ffda5f37533eee8c715035`, grün; Workflow-YAML + `bash -n` OK; 35+22 Tests grün)
+- **Code-SHA:** `fc676a3d35ab0d9896ffda5f37533eee8c715035`
+- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/rig_image_to_3d_glb.py`
+- **Workflow-Job:** Neuer Job `rig-and-validate` (`CHAR · Rig 22-bone UAL & QA renders (CPU)`, `needs: [resolve-params, cleanup-and-face]`, startet nach erfolgreichem Cleanup in `full_character` und `cleanup_and_face`): lädt `char-clean-<char>` und optional `char-preprocess-<char>` (Cutout), nutzt den gecachten Blender 4.2.21, ruft `rig_image_to_3d_glb.py` mit `--yaw-deg 0 --character-id <CHAR_ID> --weights auto --cutout ... --qa-dir rig-out/qa --report rig-out/rig_report.json` auf und schreibt eine Zusammenfassung (GLB-Größe, 2D-Pose, Data-Transfer-Quote, starres Teil, Clip-Zahl, QA-Liste) in die Step-Summary. Artefakt `char-rigged-<char>` enthält GLB, Report und QA-Bilder (14 Tage).
+- **QA-Renders (Cycles CPU):** `render_qa_shots` rendert 11 PNGs (320×400, 12 Samples): `front`, `side`, `back` (Idle-Pose), `hand_closeup` (Kamera folgt `DEF-hand.L`), Gehzyklus `walk_side_00/25/50/75` + `walk_front_25`, dazu `act_dance` und `act_sit` (3/4-Ansicht).
+- **Probe c07:** Lauf 21,8 s lokal, 11/11 PNGs, Rig-GLB 2,09 MB, 20.457/21.107 Transfer-Vertreter, 650 Rückfall; Kontaktblatt visuell geprüft (Vorn/Seite/Hinten, Hand-Nahaufnahme, 4 Gehzyklus-Frames, Tanz, Sitzen sauber).
+- **Nachweis:** Workflow-YAML mit PyYAML geparst (5 Jobs), alle `run`-Blöcke `bash -n` exit 0, `py_compile` OK, 35+22 Tests grün, Blender-Probe exit 0.
 
 ## `D3D-ANIM-01` · `P1` · `OPEN` — Flüssige Animationen: `make_compatible`, Arm-Twist, Fuß-IK & In-Place-Walk
 - **Ziel-Dateien:** `tools/character_factory/rig_image_to_3d_glb.py`
