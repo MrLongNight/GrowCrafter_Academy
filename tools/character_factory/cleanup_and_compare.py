@@ -39,6 +39,7 @@ from face_projection_geometry import (  # noqa: E402
     head_uv_chart_dims,
 )
 from head_preserving_decimate import decimate_preserving_head  # noqa: E402
+from face_blendshapes import apply_face_blendshapes  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
@@ -87,6 +88,12 @@ def parse_args() -> argparse.Namespace:
         "--face-image",
         default="",
         help="Optional frontal portrait (queue faceImage, min. 1024 px); eye/mouth points place the face crop (2a).",
+    )
+    p.add_argument(
+        "--face-blendshapes",
+        action="store_true",
+        default=False,
+        help="Create facial blendshape shape keys (visemes, blink, smile, brows) before GLB export (D3D-BLEND-01).",
     )
     p.add_argument(
         "--face-blend-strength",
@@ -1841,6 +1848,21 @@ def main() -> int:
         face_proj_report["face_vertices_matched"] = len(front_points)
         face_proj_report["mesh_height_m"] = round(face_mx.z - face_mn.z, 4)
 
+    blendshape_report: dict = {"enabled": False}
+    if args.face_blendshapes:
+        bs_mn, bs_mx = world_bbox(obj)
+        bs_points = measure_front_face_points(obj, bs_mn, bs_mx)
+        bs_bounds = compute_face_bounds(bs_points, mesh_min_z=bs_mn.z, mesh_max_z=bs_mx.z)
+        bs_names = apply_face_blendshapes(obj, bs_bounds, max_ny=-0.15)
+        blendshape_report = {
+            "enabled": True,
+            "shapes": list(bs_names),
+            "shape_count": len(bs_names),
+            "face_bounds": {k: round(float(v), 4) for k, v in bs_bounds.items()},
+            "front_normal_max_y": -0.15,
+            "vertices_total": len(obj.data.vertices),
+        }
+
     clean_tris = tri_count(obj)
     clean_verts = len(obj.data.vertices)
     mn, mx = world_bbox(obj)
@@ -1859,6 +1881,7 @@ def main() -> int:
         export_texcoords=True,
         export_normals=True,
         export_materials="EXPORT",
+        export_morph=bool(blendshape_report.get("shape_count")),
     )
 
     panel_paths = render_panels(obj, work_dir=work_dir, panel_size=args.panel_size, samples=args.samples)
@@ -1891,6 +1914,7 @@ def main() -> int:
         "output_mb": round(out_glb.stat().st_size / (1024 * 1024), 2),
         "comparison_sheet": str(out_sheet),
         "face_projection": face_proj_report,
+        "blendshapes": blendshape_report,
         "raw": {
             "triangles": raw_tris,
             "vertices": raw_verts,
