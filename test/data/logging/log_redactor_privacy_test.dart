@@ -1,7 +1,33 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:growcrafter_academy/data/logging/file_app_logger.dart';
 import 'package:growcrafter_academy/data/logging/log_redactor.dart';
 
 void main() {
+  test('FileAppLogger redacts persisted error context', () async {
+    final directory = await Directory.systemTemp.createTemp('logger-privacy-');
+    final logger = FileAppLogger(logDirectory: directory);
+
+    try {
+      logger.error(
+        'Request failed for alice@example.com',
+        tag: 'network',
+        error: 'Authorization: Bearer secret-token',
+      );
+      await logger.flush();
+
+      final persisted = await logger.activeLogFile.readAsString();
+      expect(persisted, contains('Request failed for [REDACTED_EMAIL]'));
+      expect(persisted, contains('Bearer [REDACTED_TOKEN]'));
+      expect(persisted, isNot(contains('alice@example.com')));
+      expect(persisted, isNot(contains('secret-token')));
+    } finally {
+      await logger.close();
+      await directory.delete(recursive: true);
+    }
+  });
+
   group('redactSensitiveData privacy boundaries', () {
     test('masks bearer tokens and credential assignments', () {
       final result = redactSensitiveData(
