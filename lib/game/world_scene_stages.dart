@@ -883,7 +883,7 @@ class _SceneEntryBubbleState extends State<_SceneEntryBubble> {
           child: Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
+              constraints: const BoxConstraints(maxWidth: 400),
               child: ComicSpeechBubble(
                 tail: ComicBubbleTail.left,
                 padding: const EdgeInsets.symmetric(
