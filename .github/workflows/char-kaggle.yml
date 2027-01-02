@@ -869,3 +869,129 @@ jobs:
           name: ${{ needs.resolve-params.outputs.clean_artifact_name }}
           path: clean-out/
           retention-days: 14
+
+  rig-and-validate:
+    name: CHAR · Rig 22-bone UAL & QA renders (CPU)
+    needs: [resolve-params, cleanup-and-face]
+    if: ${{ always() && needs.resolve-params.outputs.should_run == 'true' && needs.cleanup-and-face.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CHAR_ID: ${{ needs.resolve-params.outputs.character_id }}
+      TARGET_TRIS: ${{ needs.resolve-params.outputs.target_tris }}
+      TARGET_HEIGHT: ${{ needs.resolve-params.outputs.target_height }}
+      CLEAN_ARTIFACT_NAME: ${{ needs.resolve-params.outputs.clean_artifact_name }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download cleaned GLB artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.resolve-params.outputs.clean_artifact_name }}
+          path: clean-in
+
+      - name: Download preprocess cutout artifact (optional, for 2D pose)
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: char-preprocess-${{ needs.resolve-params.outputs.character_id }}
+          path: preprocess-in
+
+      - name: Cache Blender 4.2.21
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/blender-4.2.21
+          key: blender-4.2.21-linux-x64
+
+      - name: Install Blender 4.2.21 when cache is empty
+        shell: bash
+        run: |
+          set -euo pipefail
+          BLENDER="$HOME/.cache/blender-4.2.21/blender"
+          if [ ! -x "$BLENDER" ]; then
+            mkdir -p "$HOME/.cache/blender-4.2.21"
+            curl -fL --retry 3 https://mirror.blender.org/release/Blender4.2/blender-4.2.21-linux-x64.tar.xz -o /tmp/blender.tar.xz
+            tar -xJf /tmp/blender.tar.xz --strip-components=1 -C "$HOME/.cache/blender-4.2.21"
+            rm /tmp/blender.tar.xz
+          fi
+          "$BLENDER" --background --version
+
+      - name: Run 22-bone rig, UAL weight transfer & QA renders
+        shell: bash
+        run: |
+          set -euo pipefail
+          RIG_SRC="$(find clean-in -name '*.glb' | head -n 1 || true)"
+          if [ -z "${RIG_SRC}" ] || [ ! -f "${RIG_SRC}" ]; then
+            echo "::error::No cleaned .glb found in clean-in/."
+            exit 1
+          fi
+          mkdir -p rig-out/qa
+          CUTOUT_ARGS=()
+          if [ -f "preprocess-in/apose_cutout_rgba.png" ]; then
+            CUTOUT_ARGS=(--cutout "preprocess-in/apose_cutout_rgba.png")
+          fi
+          echo "Rigging ${RIG_SRC} | character=${CHAR_ID} | cutout=${CUTOUT_ARGS[*]:-none} | height=${TARGET_HEIGHT}m | tris=${TARGET_TRIS}"
+          "$HOME/.cache/blender-4.2.21/blender" --background --python-exit-code 1 \
+            --python tools/character_factory/rig_image_to_3d_glb.py -- \
+            --src "${RIG_SRC}" \
+            --out "rig-out/${CHAR_ID}_rigged.glb" \
+            --target-tris "${TARGET_TRIS}" \
+            --target-height "${TARGET_HEIGHT}" \
+            --yaw-deg 0 \
+            --character-id "${CHAR_ID}" \
+            --weights auto \
+            "${CUTOUT_ARGS[@]}" \
+            --qa-dir rig-out/qa \
+            --report rig-out/rig_report.json
+
+      - name: Summarize rig report & QA renders
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          lines = [f"## CHAR · Rig & QA ({os.environ.get('CHAR_ID', '?')})", ""]
+          report_path = Path("rig-out/rig_report.json")
+          if report_path.is_file():
+              rep = json.loads(report_path.read_text(encoding="utf-8"))
+              weights = rep.get("weights", {})
+              transfer = weights.get("transfer") or {}
+              rigid = weights.get("rigid_accessory") or {}
+              lines += [
+                  f"- **Rigged GLB:** `{rep.get('output_bytes', 0) / 1048576:.2f} MB`, height `{rep.get('height_m')} m`",
+                  f"- **2D cutout pose:** `{bool(rep.get('cutout'))}`",
+                  f"- **Weights:** `{weights.get('source')}`, transferred `{weights.get('transferred_vertices')}`, fallback `{weights.get('fallback_vertices')}`, arm angle `{transfer.get('arm_angle_deg')} deg`",
+                  f"- **Rigid accessory:** `{rigid.get('part') or 'none'}` -> `{rigid.get('bone') or '-'}` ({rigid.get('vertices', 0)} verts)",
+                  f"- **Clips:** `{len(rep.get('clips', []))}`",
+              ]
+          else:
+              lines.append("- **rig_report.json missing**")
+          qa_dir = Path("rig-out/qa")
+          qa = sorted(p.name for p in qa_dir.glob("*.png")) if qa_dir.is_dir() else []
+          lines.append("- **QA renders:** " + (", ".join(f"`{name}`" for name in qa) if qa else "none"))
+          summary = "\n".join(lines) + "\n"
+          print(summary)
+          gh_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if gh_summary:
+              with Path(gh_summary).open("a", encoding="utf-8") as f:
+                  f.write(summary)
+          PY
+
+      - name: Upload rigged GLB, report & QA renders
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: char-rigged-${{ needs.resolve-params.outputs.character_id }}
+          path: rig-out/
+          retention-days: 14

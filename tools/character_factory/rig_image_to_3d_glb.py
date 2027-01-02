@@ -805,61 +805,95 @@ def retarget_ual_animations(target_arm, ual_gltf, sample_step=2):
     return baked
 
 
-def render_qa_shots(target_arm, qa_dir):
+def render_qa_shots(target_arm, qa_dir, height=1.7):
+    """Render automatic QA checks on Cycles CPU: front, side, back, hand close-up, walk cycle."""
     os.makedirs(qa_dir, exist_ok=True)
     scene = bpy.context.scene
-    scene.render.engine = "BLENDER_WORKBENCH"
-    scene.display.shading.light = "FLAT"
-    scene.display.shading.color_type = "TEXTURE"
-    scene.render.resolution_x = 360
-    scene.render.resolution_y = 430
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 12
+    if hasattr(scene.cycles, "use_denoising"):
+        scene.cycles.use_denoising = False
+    scene.render.resolution_x = 320
+    scene.render.resolution_y = 400
     scene.render.image_settings.file_format = "PNG"
-    scene.world = bpy.data.worlds.new("QAWorld")
-    scene.world.color = (0.95, 0.93, 0.89)
+    scene.render.film_transparent = False
+    world = bpy.data.worlds.new("QAWorld")
+    world.use_nodes = True
+    background = world.node_tree.nodes.get("Background")
+    if background is not None:
+        background.inputs[0].default_value = (0.95, 0.93, 0.89, 1.0)
+        background.inputs[1].default_value = 1.0
+    scene.world = world
+    sun_data = bpy.data.lights.new("QASun", "SUN")
+    sun_data.energy = 3.0
+    sun = bpy.data.objects.new("QASun", sun_data)
+    sun.rotation_euler = (0.9, 0.2, 0.5)
+    scene.collection.objects.link(sun)
 
     cam_data = bpy.data.cameras.new("QACam")
-    cam_data.lens = 50
     cam = bpy.data.objects.new("QACam", cam_data)
     scene.collection.objects.link(cam)
     scene.camera = cam
+
+    s = float(height) / 1.7
+    center_z = 0.52 * float(height)
+    dist = 2.25 * float(height)
 
     def aim_cam(loc, target):
         cam.location = Vector(loc)
         cam.rotation_euler = (Vector(target) - cam.location).to_track_quat("-Z", "Y").to_euler()
 
-    def render_shot(act_name, frac, cam_loc, out_name):
+    def pose_at(act_name, frac):
         act = bpy.data.actions.get(act_name)
         if not act:
-            return
+            return None
         target_arm.animation_data.action = act
         for tr in target_arm.animation_data.nla_tracks:
             tr.mute = True
         f0, f1 = act.frame_range[0], act.frame_range[1]
         scene.frame_set(int(round(f0 + frac * (f1 - f0))))
-        aim_cam(cam_loc, (0.0, 0.0, 0.98))
+        bpy.context.view_layer.update()
+        return act
+
+    def render_shot(act_name, frac, cam_loc, target, out_name, lens=50):
+        if pose_at(act_name, frac) is None:
+            return False
+        cam_data.lens = lens
+        aim_cam(cam_loc, target)
         scene.render.filepath = os.path.join(qa_dir, out_name)
         bpy.ops.render.render(write_still=True)
+        return True
 
-    # Walk cycle: side & back perspectives
-    render_shot("Walk_Loop", 0.00, (3.8, 0.0, 1.08), "walk_side_00.png")
-    render_shot("Walk_Loop", 0.25, (3.8, 0.0, 1.08), "walk_side_25.png")
-    render_shot("Walk_Loop", 0.50, (3.8, 0.0, 1.08), "walk_side_50.png")
-    render_shot("Walk_Loop", 0.75, (3.8, 0.0, 1.08), "walk_side_75.png")
-    render_shot("Walk_Loop", 0.20, (0.0, 3.8, 1.08), "walk_back_20.png")
-    render_shot("Walk_Loop", 0.70, (0.0, 3.8, 1.08), "walk_back_70.png")
+    # A-pose orthogonal checks: front, side, back.
+    render_shot("Idle_Loop", 0.0, (0.0, -dist, 0.55 * height), (0.0, 0.0, center_z), "front.png")
+    render_shot("Idle_Loop", 0.0, (dist, 0.0, 0.55 * height), (0.0, 0.0, center_z), "side.png")
+    render_shot("Idle_Loop", 0.0, (0.0, dist, 0.55 * height), (0.0, 0.0, center_z), "back.png")
 
-    # Fun & interaction clips
-    render_shot("Dance_Loop", 0.20, (1.6, -3.5, 1.10), "act_dance_a.png")
-    render_shot("Dance_Loop", 0.65, (1.6, -3.5, 1.10), "act_dance_b.png")
-    render_shot("Jump_Loop", 0.40, (2.2, -3.2, 1.25), "act_jump.png")
-    render_shot("PickUp_Table", 0.50, (2.4, -2.8, 1.05), "act_pickup.png")
-    render_shot("Fixing_Kneeling", 0.40, (2.4, -2.8, 0.85), "act_kneel_fix.png")
-    render_shot("Sitting_Talking_Loop", 0.35, (1.8, -3.4, 0.90), "act_sit_talk.png")
+    # Hand close-up: camera follows the left hand bone in the idle pose.
+    if pose_at("Idle_Loop", 0.0) is not None:
+        hand = target_arm.matrix_world @ target_arm.pose.bones["DEF-hand.L"].head
+        cam_data.lens = 70
+        aim_cam((hand.x + 0.45 * s, hand.y - 0.80 * s, hand.z + 0.12 * s), hand)
+        scene.render.filepath = os.path.join(qa_dir, "hand_closeup.png")
+        bpy.ops.render.render(write_still=True)
+
+    # Walk cycle: four side frames plus one front frame.
+    for frac, tag in ((0.00, "00"), (0.25, "25"), (0.50, "50"), (0.75, "75")):
+        render_shot("Walk_Loop", frac, (dist, 0.0, 0.55 * height), (0.0, 0.0, center_z), f"walk_side_{tag}.png")
+    render_shot("Walk_Loop", 0.25, (0.0, -dist, 0.55 * height), (0.0, 0.0, center_z), "walk_front_25.png")
+
+    # Expression & pose checks (three-quarter views).
+    render_shot("Dance_Loop", 0.25, (0.65 * dist, -1.25 * dist, 0.6 * height), (0.0, 0.0, center_z), "act_dance.png")
+    render_shot(
+        "Sitting_Idle_Loop", 0.5, (0.60 * dist, -1.15 * dist, 0.48 * height), (0.0, 0.0, 0.40 * height), "act_sit.png"
+    )
 
     for tr in target_arm.animation_data.nla_tracks:
         tr.mute = False
     target_arm.animation_data.action = None
     bpy.data.objects.remove(cam, do_unlink=True)
+    bpy.data.objects.remove(sun, do_unlink=True)
 
 
 def main():
@@ -937,7 +971,7 @@ def main():
     print(f"[export] Wrote animated GLB: {args.out} ({os.path.getsize(args.out):,} bytes)")
 
     if args.qa_dir:
-        render_qa_shots(arm_obj, args.qa_dir)
+        render_qa_shots(arm_obj, args.qa_dir, height=float(lm["height"]))
 
     if args.report:
         report_data = {
