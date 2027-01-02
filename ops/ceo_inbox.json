@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T08:58:30Z",
+  "updatedAt": "2027-01-02T10:42:30Z",
   "decisions": [
     {
       "id": "DEC-D3D-FACE-01",
@@ -12,9 +12,9 @@
       "summary": "Neues Vergleichsblatt ohne Dutt/„Bart“ (15.000 Tris, 2048×2048 Textur). Bei JA startet Rigging (D3D-CHAR-02).",
       "imagePath": "docs/implementation/char/c07_frau_dutt_bomberjacke_comparison_sheet.png",
       "linkPath": "docs/implementation/tasks/3D_DESIGNER.md",
-      "note": "Rework geliefert: Hautton an Körper angepasst, Augenabstand und Proportionen korrigiert; neues Vergleichsblatt und Code-SHA ee314fe5",
+      "note": "Erneutes Rework geliefert: Mund gerade/symmetrisch/größer, Nase symmetrisch, Beule an der Schläfe entfernt, Hautton Peach wie Original, Gesichtsrand unsichtbar; neues Vergleichsblatt und Code-SHA 238843f1",
       "updatedBy": "gca_fb_3d",
-      "updatedAt": "2027-01-02T08:58:30Z"
+      "updatedAt": "2027-01-02T10:42:30Z"
     },
     {
       "id": "DEC-AUDIO-05B",
