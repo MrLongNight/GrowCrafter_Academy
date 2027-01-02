@@ -53,6 +53,7 @@
 - Deterministische 1×/Schicht-Option für Bonus-Coins bei Überstunde ohne Verletzung der Start-/Endzeit-Invarianten.
 
 ## `ENG-QUEST-01` · `P1` · `OPEN` — `SideQuestService` für immer zugängliche Alltags-Sidequests (0 % Weed)
+- **BLOCKED:** Für die fünf Sidequests sind weder Auszahlungswerte noch das Tages-Cap fachlich festgelegt; diese Ökonomieparameter lassen sich aus den vorhandenen `Wallet`-Verträgen nicht ableiten, ohne Spielbalance zu erfinden.
 - **Ziel-Dateien:** `lib/core/economy/side_quest_service.dart` (neu), `test/core/economy/side_quest_service_test.dart` (neu)
 - Deterministische Auszahlung & Tages-Cap für Pfand-Sortieren, Paket-Tetris, Handwerkerhilfe, Kiosk-Stoßzeit & Hunde-Gassi über `Wallet`.
 
