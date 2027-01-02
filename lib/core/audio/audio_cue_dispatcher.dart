@@ -1,3 +1,4 @@
+import 'package:growcrafter_academy/core/audio/audio_service.dart';
 import 'package:growcrafter_academy/core/audio/scene_audio_router.dart';
 
 /// Pure Core identifiers for approved runtime SFX cues routed by
@@ -33,6 +34,31 @@ final class AudioCueDispatcher {
     required Set<String> approvedCueIds,
   }) : _onPlayCue = onPlayCue,
        _approvedCueIds = Set<String>.unmodifiable(approvedCueIds);
+
+  /// Creates a dispatcher backed by [AudioService], including [OggAudioService].
+  ///
+  /// The service is called only after the manifest-derived allowlist passes.
+  factory AudioCueDispatcher.forAudioService({
+    required AudioService audioService,
+    required Set<String> approvedCueIds,
+  }) => AudioCueDispatcher(
+    onPlayCue: (cue) async {
+      await audioService.play(
+        _assetPaths[cue]!,
+        channel: AudioChannel.sfx,
+      );
+    },
+    approvedCueIds: approvedCueIds,
+  );
+
+  static const Map<AudioCueTarget, String> _assetPaths = {
+    AudioCueTarget.plantSeed: 'game_assets/runtime/audio/sfx/s04_seed_plant.ogg',
+    AudioCueTarget.waterSplash: 'game_assets/runtime/audio/sfx/s04_water.ogg',
+    AudioCueTarget.fanSwitch: 'game_assets/runtime/audio/sfx/s04_fan_switch.ogg',
+    AudioCueTarget.uiConfirm: 'game_assets/runtime/audio/sfx/global_ui_button.ogg',
+    AudioCueTarget.uiError: 'game_assets/runtime/audio/sfx/global_ui_error.ogg',
+    AudioCueTarget.levelUp: 'game_assets/runtime/audio/sfx/global_academy_pass.ogg',
+  };
 
   final Future<void> Function(AudioCueTarget cue) _onPlayCue;
   final Set<String> _approvedCueIds;
