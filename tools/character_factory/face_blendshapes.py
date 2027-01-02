@@ -136,7 +136,7 @@ def fit_face_blendshapes(
                 w = 0.0
             if w > 0.0:
                 strict.append((idx, fx, fz, w))
-        if len(strict) >= 3:
+        if len(strict) >= 3 and max(item[3] for item in strict) >= 0.2:
             return strict
         candidates: list[tuple[float, int, float, float]] = []
         for idx, fx, fz in points:
@@ -152,7 +152,7 @@ def fit_face_blendshapes(
             return []
         dmax = max(item[0] for item in chosen) or 1.0
         return [
-            (idx, fx, fz, _falloff(min(1.0, d / dmax * 0.95))) for d, idx, fx, fz in chosen
+            (idx, fx, fz, _falloff(min(1.0, d / dmax * 0.6))) for d, idx, fx, fz in chosen
         ]
 
     mouth_pts = _region_points(0.0, FACE_MOUTH_FZ, FACE_MOUTH_RX, FACE_MOUTH_RZ)
