@@ -16,9 +16,9 @@
 - **Ziel-Dateien:** `tools/character_factory/face_blendshapes.py`, `tools/character_factory/test_face_blendshapes.py` (neu)
 - Shape-Keys (A/E/I/O/U/M, Blinzeln, Lächeln, Brauen) für GLB-Morph-Target-Export erstellen & lokal testen.
 
-## `D3D-PLANT-01` · `P1` · `OPEN` — 3D-Pflanze `hero_cannabis_v1.glb` Feinschliff & CC0-Lizenzprüfung (`PLANT-05`)
-- **Ziel-Dateien:** `game_assets/runtime/plants/LICENSE.txt`, optional `game_assets/runtime/plants/hero_cannabis_v1.glb`
-- Prüft Lizenz von `sativa_plant_mods.blend` vor Play-Store-Release und optimiert Morph-Targets (`droop`, `taco_curl`, `bud_swell`).
+## `D3D-PLANT-01` · `P0` · `OPEN` — 100 % CC0-Ersatz für `hero_cannabis_v1.glb` + Vorschau (`D-085`, kein CGTrader)
+- **Ziel-Dateien:** `game_assets/runtime/plants/hero_cannabis_v1.glb`, `game_assets/runtime/plants/LICENSE.txt`, `tools/plant_factory/build_hero_plant.py`
+- Baut die Hero-Pflanze **ausschließlich** aus `hemp_bs.blend` (CC0 1.0) + eigener prozeduraler Blender-Geometrie & eigener Comic-Textur neu (**KEIN** `sativa_plant_mods.blend` / CGTrader, damit das Repo `PUBLIC` bleibt!). Rendert Vorschaubilder für `seed_t1_04` (Keimling / Veg / Blüte) zur Nutzer-Abnahme (`REVIEW`) und stellt `LICENSE.txt` auf 100 % CC0 + Eigenleistung um.
 
 ## `D3D-PET-01` · `P2` · `OPEN` — Separates Quadruped-Rig für Wohnzimmer-Katze `c10_katze_orange`
 - **Ziel-Dateien:** `game_assets/runtime/characters/c10_katze/` (neu), `tools/character_factory/rig_quadruped.py` (neu)

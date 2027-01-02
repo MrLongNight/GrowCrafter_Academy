@@ -44,16 +44,16 @@
 | `hero_cannabis_v1.glb` | `1.907 MB`, `17.706` Tris, `16` Bones, 3 Morph-Targets (`droop`, `taco_curl`, `bud_swell`), 3 Clips (`grow_cycle`, `circadian_breath`, `wind_sway`) | Im Repo, Demo-Ansicht im offenen Zelt aktiv |
 | `plant_symptom_mask.webp` | Symptom-Maske für Verfärbung/Stress | Im Repo, noch nicht per Shader angebunden (`WORLD-06B`) |
 | `game_assets/shaders/plant_comic.fmat` | Comic-Shader-Material | Im Repo, noch ungebunden (`WORLD-06B`) |
-| `LICENSE.txt` | Verweis auf `sativa_plant_mods.blend` | **Lizenz vor Play-Store-Release prüfen / CC0 ersetzen (`PLANT-05`)** |
+| `LICENSE.txt` | Alt-Verweis auf `sativa_plant_mods.blend` (CGTrader) | **Verworfen per `D-085` → 100 % CC0 (`hemp_bs.blend` + Eigenleistung) in `D3D-PLANT-01`** |
 
-### 2. Umsetzungsphasen (`P1–P4`)
+### 2. Umsetzungsphasen (`P1–P4`, Zielarchitektur: [`PLANT_3D_TECHNIK_KONZEPT_V7.md`](PLANT_3D_TECHNIK_KONZEPT_V7.md))
 
 | Phase | Fokus | Tasks | Abnahme-Gate |
 | --- | --- | --- | --- |
 | **`P1`** | **Android-GPU-Abnahme & Demo-Zugang** — sicherstellen, dass 3D-Pflanze im echten APK rendert | `DEV-05` (`REVIEW`), `PLANT-01` (`P0`) | Screenshot im echten Android-APK (`[ci:android=05_s04_grow_room]`) |
-| **`P2`** | **Comic-Shader & lokale Symptom-Visualisierung** — `plant_comic.fmat` + `plant_symptom_mask.webp` | `WORLD-06B` (`BLOCKED` auf Shader-Toolchain) | Sichtbare Symptom-Zustände (`droop`, `taco_curl`, Verfärbung) |
-| **`P3`** | **2D-Topf-Anker, Stecklinge & Sorten-Morphologie** — exakte Einbettung im Growzelt & Sorten-Variation | `PLANT-02` (`P1`), `PLANT-03` (`P1`) | 3 Töpfe stehen bodennah ohne Clipping; Auto vs. Photo unterscheidbar |
-| **`P4`** | **360°-Diagnose, Trichom-Erntecheck & Lizenz-Abschluss** — spielerische Nutzung & Release-Sicherheit | `PLANT-04` (`P1`), `PLANT-05` (`P1`) | Lupen-/Trichom-Ansicht nutzbar; CC0-/Lizenz-Nachweis grün |
+| **`P2`** | **Comic-Shader & Technik-Spike (`V7` B7 / Tor G3)** — `plant_comic.fmat` + `plant_symptom_mask.webp` | `WLD-PLANT-05` (`P0`), `WORLD-06B` | Android-Spike bestanden (Instancing vs. Merged-Mesh-Fallback) |
+| **`P3`** | **100 % CC0-Baukasten & Bauplan (`D-085`)** — `hemp_bs.blend` + eigene prozedurale Teile | `D3D-PLANT-01` (`P0`), `D3D-PLANT-02` (`P1`), `ENG-PLANT-01` (`P1`), `PLANT-02`, `PLANT-03` | 3 Töpfe bodennah ohne Clipping; 0 % CGTrader; Repo bleibt `PUBLIC` |
+| **`P4`** | **360°-Diagnose, Trichom-Erntecheck & CC0-Lizenz-Abschluss** | `PLANT-04` (`P1`), `D3D-PLANT-01` (`LICENSE.txt`) | Lupen-/Trichom-Ansicht nutzbar; 100 % CC0-/Eigenleistungs-Nachweis |
 
 ---
 

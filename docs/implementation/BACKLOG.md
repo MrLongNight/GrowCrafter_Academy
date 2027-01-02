@@ -6,6 +6,10 @@
 
 ## Reserve `ENGINE`
 
+## `ENG-PLANT-01` · `P1` · `OPEN` — Deterministischer 3D-Pflanzen-Bauplan-Generator (reines Dart, `V7` B3)
+- **Ziel-Dateien:** `lib/core/sim/plant/plant_blueprint.dart` (neu), `test/core/sim/plant/plant_blueprint_test.dart` (neu)
+- Erzeugt ohne GPU deterministisch Nodien, Triebe, Blätter und Blüten aus Profil (`docs/architecture/plant_3d_profiles_v3_1.json`), Seed, Alter und Eingriffen (Topping/LST/Entlauben).
+
 ## `ENG-JOB-01` · `P1` · `OPEN` — 4-stufige Job-Karriere (`JobDef`-Katalog inkl. 4h-Kurier + Regenbonus)
 - **Ziel-Dateien:** `lib/core/jobs/job_catalog.dart` (neu), `test/core/jobs/job_catalog_test.dart` (neu)
 - Warenlager (`S09`), Lieferfahrrad-Kurier (`4h Flex`, `+15 %` Regenbonus), Growshop-Aushilfe (`S01`, `-5 %` Rabatt) & Gewächshaus-Techniker inkl. Freischaltbedingungen & Tests.
@@ -156,9 +160,9 @@
 - **Ziel-Dateien:** `lib/game/tent_interior_stage.dart`, `test/game/plant_trichome_inspection_test.dart` (neu)
 - Ermöglicht Lupen-/360°-Fokus auf die 3D-Pflanze inkl. klarem Reife-Hinweis vor der Ernte.
 
-## `PLANT-05` · `P1` · `OPEN` — Lizenz-Abschluss `game_assets/runtime/plants/LICENSE.txt` (CC0-Prüfung/Ersatz) (`P4`)
-- **Ziel-Dateien:** `game_assets/runtime/plants/LICENSE.txt`, `docs/architecture/PLANT_3D_TIMELAPSE_SPEC.md`
-- Prüft die Lizenz von `sativa_plant_mods.blend` für den Play-Store-Release und dokumentiert CC0-Nachweis bzw. Ersatzbedarf.
+## `WLD-PLANT-05` · `P0` · `OPEN` — `flutter_scene` 0.25 Android-Technik-Spike für Pflanzen-Baukasten (`V7` B7 / Tor G3)
+- **Ziel-Dateien:** `lib/game/plant_3d_tent_overlay.dart`, `docs/architecture/PLANT_3D_TECHNIK_KONZEPT_V7.md`
+- Prüft auf Android Instancing/Custom-Shader je Blatt in `flutter_scene: ^0.25.0` vs. Merged-Mesh-Fallback (je Pflanze neu erzeugt bei sichtbaren Änderungen, Wind/Symptome im Shader).
 
 ## `CHAR-27` · `P2` · `OPEN` — Gesichts-Blendshapes & Mimik-Trigger für Dialoge (`C4`)
 - **Ziel-Dateien:** `lib/game/character/character_expression_controller.dart` (neu), `test/game/character/character_expression_test.dart` (neu)
@@ -361,9 +365,9 @@
 - **Ziel-Dateien:** `game_assets/runtime/characters/c02/`, `c06/`, `c03/`
 - Roh-GLBs aus Kaggle-Batch lokal in Blender 4.2.21 LTS bereinigen, frontal projizieren (`14–16k` Tris) und Vergleichsblätter für CEO-`REVIEW` erstellen.
 
-## `D3D-PLANT-02` · `P1` · `OPEN` — 3D-Pflanzen-Baukasten Bauteile (Blätter 3/5/7/9 Finger, 5 Bud-Typen, Atlas)
+## `D3D-PLANT-02` · `P1` · `OPEN` — 3D-Pflanzen-Baukasten Bauteile (100 % CC0, `D-085`: Blätter 3/5/7/9 Finger, 5 Bud-Typen, Atlas)
 - **Ziel-Dateien:** `tools/plant_factory/`, `game_assets/runtime/plants/parts/` (neu)
-- Nach `PLANT_3D_TECHNIK_KONZEPT_V7` (Teil B2): Bauteile inkl. Vertex-Daten & LOD0/LOD1. **Blockiert bis Repo privat gestellt ist!**
+- Nach `PLANT_3D_TECHNIK_KONZEPT_V7.md` (Teil B2): Bauteile inkl. Vertex-Daten & LOD0/LOD1 ausschließlich aus `hemp_bs.blend` (CC0 1.0) + eigener prozeduraler Blender-Geometrie & eigenem Comic-Atlas (**kein CGTrader**, Repo bleibt `PUBLIC`).
 
 ## `D3D-CHAR-04` · `P2` · `OPEN` — Welle-2-NPCs (`c04`, `c05`, `c08`, `c09`) Cleanup & Rig-Batch
 - **Ziel-Dateien:** `game_assets/runtime/characters/c04/`, `c05/`, `c08/`, `c09/`

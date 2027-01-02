@@ -149,3 +149,10 @@
   1. **Kürzerer `SLEEP`-Takt:** Standard von `60 Min.` auf **`20 Min.`** gesenkt (wählbar `15 / 20 / 30 Min.` in `ops-pipeline-switch.yml`, `pipeline_control.py --sleep-minutes` und der Control-PWA). Freebuff-Agents beenden sich bei `SLEEP` weiterhin sofort (`Exit 20`).
   2. **Volle `D3D`-Lane-Integration (`/gca_fb_3d`):** `3D_DESIGNER.md` ist als 4. Lane in `append_event.py` (`VALID_LANES`), `check_workstock.py` (`optionalLanes`), `ci_status.py` (Commits `[D3D-*]` zählen als Spezialisten-Arbeit, eigene `D3D:`-Statuszeile), `notify_gate.py` (`d3d-ready`, `d3d-review`, `backlog-low:D3D`) und `BACKLOG.md` (`## Reserve \`D3D\``) integriert.
   3. **Mobile Control-PWA (`ops/control_pwa/`):** Installierbare Dark-Mode-Android-Web-App (GitHub Pages via `.github/workflows/ops-control-pwa-pages.yml`) mit 1-Tap `START / SLEEP / STOP / ALERTS`, 4-Lane-Übersicht, zentralem `ntfy`-SSE-Alert-Feed + PWA-Benachrichtigungen, APK-Build/-Download und Prompt-Copier.
+
+## D-085 — 100 % CC0 & prozedurale 3D-Pflanzen (Option 1: kein CGTrader, Repo bleibt `PUBLIC`) (2027-01-02)
+- **Entscheidung:**
+  1. **Kein CGTrader:** `sativa_plant_mods.blend` / `sativa_plant_fixed.blend` werden verworfen. Keine Royalty-Free/No-AI-Teile im Repo oder in der APK.
+  2. **100 % CC0 + Eigenleistung:** Der 3D-Pflanzen-Baukasten ([`PLANT_3D_TECHNIK_KONZEPT_V7.md`](PLANT_3D_TECHNIK_KONZEPT_V7.md)) und der Ersatz für `hero_cannabis_v1.glb` (`D3D-PLANT-01`, `D3D-PLANT-02`) basieren ausschließlich auf `hemp_bs.blend` (**CC0 1.0 Universal**) sowie eigener prozeduraler Blender-Geometrie & eigener Comic-Textur (`/gca_fb_3d`).
+  3. **Repo bleibt `PUBLIC`:** Unbegrenzte GitHub-Actions-Minuten und die kostenlose Control-PWA auf GitHub Pages bleiben dauerhaft erhalten.
+  4. **Übergang:** Das alte `hero_cannabis_v1.glb` bleibt bis zur Nutzer-Abnahme der neuen CC0-Vorschau (`D3D-PLANT-01`) ungelöscht, wird danach ersetzt und optional aus der Git-Historie bereinigt.
