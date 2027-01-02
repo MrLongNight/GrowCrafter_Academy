@@ -17,6 +17,9 @@ import numpy as np
 import bpy
 from mathutils import Vector
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from head_preserving_decimate import decimate_preserving_head  # noqa: E402
+
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DEFAULT_UAL_GLTF = os.path.join(
     REPO_ROOT,
@@ -195,11 +198,13 @@ def import_and_clean_character(src_glb, target_tris, target_height, yaw_deg=0.0)
     clean_material(char)
 
     if len(char.data.polygons) > target_tris + 2000:
-        mod = char.modifiers.new("Decimate", "DECIMATE")
-        mod.ratio = float(target_tris) / max(1, len(char.data.polygons))
-        mod.use_collapse_triangulate = True
-        bpy.ops.object.modifier_apply(modifier=mod.name)
-        print(f"[char] Decimated verts={len(char.data.vertices)}, polys={len(char.data.polygons)}")
+        info = decimate_preserving_head(char, target_tris)
+        char = bpy.context.view_layer.objects.active
+        print(
+            f"[char] Decimated verts={len(char.data.vertices)}, polys={len(char.data.polygons)}, "
+            f"tris={info.get('tris_after')}, head_tris={info.get('head_tris_after')}/{info.get('head_tris_before')}, "
+            f"body_tris={info.get('body_tris_after')}/{info.get('body_tris_before')}"
+        )
 
     char.name = "CharacterMesh"
     char.data.name = "CharacterMeshData"

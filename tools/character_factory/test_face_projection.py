@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import math
 import sys
 import unittest
 from pathlib import Path
@@ -201,6 +202,39 @@ class TestPortraitLandmarks(unittest.TestCase):
         pts = {"valid": True, "eye_left": [0.4, 0.4], "eye_right": [0.4, 0.4], "mouth": [0.4, 0.7]}
         with self.assertRaises(ValueError):
             geo.compute_portrait_face_crop(pts, (1024, 1024))
+
+
+class TestHeadUvAndDecimateProtection(unittest.TestCase):
+    def test_head_uv_chart_doubles_area(self) -> None:
+        w0, h0 = geo.head_uv_chart_dims(0.25, 0.36, 1.0)
+        self.assertAlmostEqual(w0, 0.25, places=6)
+        self.assertAlmostEqual(h0, 0.36, places=6)
+        w2, h2 = geo.head_uv_chart_dims(0.25, 0.36, 2.0)
+        self.assertAlmostEqual(w2, 0.25 * math.sqrt(2.0), places=6)
+        self.assertAlmostEqual(h2, 0.36 * math.sqrt(2.0), places=6)
+        self.assertAlmostEqual((w2 * h2) / (w0 * h0), 2.0, places=6)
+        self.assertEqual(geo.HEAD_UV_AREA_FACTOR, 2.0)
+
+    def test_head_uv_rejects_bad_factor_or_base(self) -> None:
+        for bad in (0.0, -1.0, 20.0):
+            with self.assertRaises(ValueError):
+                geo.head_uv_chart_dims(0.25, 0.36, bad)
+        with self.assertRaises(ValueError):
+            geo.head_uv_chart_dims(0.0, 0.36, 2.0)
+
+    def test_split_head_protect_indices(self) -> None:
+        zs = [0.0, 0.8, 1.343, 1.344, 1.68]
+        body, head = geo.split_head_protect_indices(zs, 0.0, 1.68)
+        self.assertEqual(body, [0, 1, 2])
+        self.assertEqual(head, [3, 4])
+        body2, head2 = geo.split_head_protect_indices(zs, 0.0, 1.68, 0.5)
+        self.assertEqual(body2, [0, 1])
+        self.assertEqual(head2, [2, 3, 4])
+        with self.assertRaises(ValueError):
+            geo.split_head_protect_indices(zs, 1.0, 1.0)
+        for bad in (0.0, 1.0, -0.2):
+            with self.assertRaises(ValueError):
+                geo.split_head_protect_indices(zs, 0.0, 1.68, bad)
 
 
 if __name__ == "__main__":

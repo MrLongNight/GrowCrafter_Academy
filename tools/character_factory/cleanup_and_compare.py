@@ -31,8 +31,14 @@ from face_projection_geometry import (  # noqa: E402
     FACE_BAND_LO,
     FACE_MAX_ABS_X,
     FACE_MIN_FRONT_NY,
+    HEAD_PROTECT_FRAC,
+    HEAD_UV_AREA_FACTOR,
+    HEAD_UV_CHART_H,
+    HEAD_UV_CHART_W,
     compute_face_bounds,
+    head_uv_chart_dims,
 )
+from head_preserving_decimate import decimate_preserving_head  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
@@ -53,6 +59,12 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--yaw-deg", type=float, default=0.0, help="Optional Z rotation in degrees to align front to -Y.")
     p.add_argument("--min-part-ratio", type=float, default=0.02, help="Drop loose islands < ratio of largest island tris.")
     p.add_argument("--tex-size", type=int, default=2048, help="Rebaked Base Color texture resolution (default: 2048).")
+    p.add_argument(
+        "--head-uv-scale",
+        type=float,
+        default=2.0,
+        help="Head UV chart area factor vs. base chart (default: 2.0 = 2x head UV area, D3D-FACE-03).",
+    )
     p.add_argument("--panel-size", type=int, default=512, help="Square panel render resolution in px.")
     p.add_argument("--samples", type=int, default=16, help="Cycles CPU render samples per panel.")
     p.add_argument(
@@ -305,6 +317,8 @@ def weld_decimate_and_rebake(
     tex_size: int,
     min_part_ratio: float,
     work_dir: Path,
+    head_uv_scale: float = HEAD_UV_AREA_FACTOR,
+    stats: dict | None = None,
 ) -> tuple[bpy.types.Object, int, int]:
     """Create a seam-free low-poly mesh by welding UV seams before removing loose parts & decimation,
     then baking unlit Base Color from the untouched high-poly mesh."""
@@ -331,15 +345,13 @@ def weld_decimate_and_rebake(
     low_obj = bpy.context.view_layer.objects.active
     low_obj.name = "CharacterMesh"
 
-    # 3. Decimate welded mesh smoothly to target triangle budget.
-    current = tri_count(low_obj)
-    if current > target_tris:
-        ratio = max(0.01, min(1.0, float(target_tris) / float(current)))
-        mod = low_obj.modifiers.new(name="Char15D_Decimate", type="DECIMATE")
-        mod.decimate_type = "COLLAPSE"
-        mod.ratio = ratio
-        mod.use_collapse_triangulate = True
-        bpy.ops.object.modifier_apply(modifier=mod.name)
+    # 3. Decimate welded mesh to target triangle budget; the head band keeps a larger share of
+    #    the budget (D3D-FACE-03) so facial topology stays dense for the frontal projection.
+    if stats is not None:
+        stats["head_protect"] = decimate_preserving_head(low_obj, target_tris, HEAD_PROTECT_FRAC)
+    else:
+        decimate_preserving_head(low_obj, target_tris, HEAD_PROTECT_FRAC)
+    low_obj = bpy.context.view_layer.objects.active
 
     # 3b. Flatten the raw hair-lock spikes next to the eyes and mark them as 'lock'.
     _flatten_temple_locks(low_obj)
@@ -360,7 +372,17 @@ def weld_decimate_and_rebake(
 
     # Replace the fragmented face islands with one seamless planar chart, shrink the remaining body
     # islands a little so the face chart keeps high resolution, then pack everything once.
-    face_loops = _apply_face_planar_uvs(low_obj, chart_w=0.25, chart_h=0.36)
+    # D3D-FACE-03: the head chart area is doubled (linear scale sqrt(area_factor)).
+    chart_w, chart_h = head_uv_chart_dims(HEAD_UV_CHART_W, HEAD_UV_CHART_H, head_uv_scale)
+    face_loops = _apply_face_planar_uvs(low_obj, chart_w=chart_w, chart_h=chart_h)
+    if stats is not None:
+        stats["head_uv"] = {
+            "area_factor": float(head_uv_scale),
+            "chart_w": round(chart_w, 4),
+            "chart_h": round(chart_h, 4),
+            "body_shrink": 0.62,
+            "face_loops": len(face_loops),
+        }
     if face_loops:
         uv_data = low_obj.data.uv_layers.active.data
         for li in range(len(uv_data)):
@@ -771,6 +793,7 @@ for y in range(ch):
 
 out_path.parent.mkdir(parents=True, exist_ok=True)
 crop.save(out_path, format="PNG")
+border_alpha = [px[x, 0][3] for x in range(cw)] + [px[x, ch - 1][3] for x in range(cw)] + [px[0, y][3] for y in range(ch)] + [px[cw - 1, y][3] for y in range(ch)]
 print(json.dumps({
     "crop_px": [x0, y0, x1, y1],
     "crop_source": crop_source,
@@ -778,6 +801,7 @@ print(json.dumps({
     "crop_native_size": [cw0, ch0],
     "crop_size": [cw, ch],
     "face_image": portrait_used,
+    "border_alpha_max": int(max(border_alpha)) if border_alpha else 0,
 }))
 """
     try:
@@ -1618,6 +1642,8 @@ def render_panels(obj: bpy.types.Object, work_dir: Path, panel_size: int, sample
         "side": ((3.55, 0.0, mid_z), (0.0, 0.0, mid_z), 50.0),
         "back": ((0.0, 3.55, mid_z), (0.0, 0.0, mid_z), 50.0),
         "face_closeup": ((head_c[0], head_c[1] - 0.85, head_c[2] + 0.02), head_c, 65.0),
+        "face_34_left": ((head_c[0] - 0.55, head_c[1] - 0.68, head_c[2] + 0.05), head_c, 65.0),
+        "face_34_right": ((head_c[0] + 0.55, head_c[1] - 0.68, head_c[2] + 0.05), head_c, 65.0),
         "hand_closeup": ((hand_c[0] + 0.04, hand_c[1] - 0.62, hand_c[2] + 0.02), hand_c, 65.0),
     }
 
@@ -1659,7 +1685,28 @@ panel_size = int(cfg["panel_size"])
 margin = 16
 label_h = 34
 header_h = 44
-cols, rows = 3, 2
+p = cfg["panels"]
+slots = [
+    ("1. Referenz (Porträt)", Path(cfg["ref"]) if cfg["ref"] and Path(cfg["ref"]).is_file() else None),
+    ("2. Vorn (-Y)", Path(p["front"])),
+    ("3. Seite (+X)", Path(p["side"])),
+    ("4. Hinten (+Y)", Path(p["back"])),
+    ("5. Nahaufnahme Gesicht (frontal)", Path(p["face_closeup"])),
+    ("6. Nahaufnahme Hand", Path(p["hand_closeup"])),
+]
+if "face_34_left" in p and "face_34_right" in p:
+    slots = [
+        ("1. Referenz (Porträt)", Path(cfg["ref"]) if cfg["ref"] and Path(cfg["ref"]).is_file() else None),
+        ("2. Vorn (-Y)", Path(p["front"])),
+        ("3. Seite (+X)", Path(p["side"])),
+        ("4. Hinten (+Y)", Path(p["back"])),
+        ("5. Gesicht frontal", Path(p["face_closeup"])),
+        ("6. Gesicht 3/4 links", Path(p["face_34_left"])),
+        ("7. Gesicht 3/4 rechts", Path(p["face_34_right"])),
+        ("8. Nahaufnahme Hand", Path(p["hand_closeup"])),
+    ]
+cols = 4 if len(slots) > 6 else 3
+rows = (len(slots) + cols - 1) // cols
 sheet_w = cols * panel_size + (cols + 1) * margin
 sheet_h = header_h + rows * (panel_size + label_h) + (rows + 1) * margin
 
@@ -1681,15 +1728,6 @@ def fit_image(path: Path, bg=(232, 236, 240)):
     bg_img.paste(img, ((panel_size - img.width) // 2, (panel_size - img.height) // 2))
     return bg_img
 
-p = cfg["panels"]
-slots = [
-    ("1. Referenz (apose.png)", Path(cfg["ref"]) if cfg["ref"] and Path(cfg["ref"]).is_file() else None),
-    ("2. Vorn (-Y)", Path(p["front"])),
-    ("3. Seite (+X)", Path(p["side"])),
-    ("4. Hinten (+Y)", Path(p["back"])),
-    ("5. Nahaufnahme Gesicht", Path(p["face_closeup"])),
-    ("6. Nahaufnahme Hand", Path(p["hand_closeup"])),
-]
 for idx, (label, path) in enumerate(slots):
     r, c = idx // cols, idx % cols
     x = margin + c * (panel_size + margin)
@@ -1760,12 +1798,15 @@ def main() -> int:
 
     normalize_transform(high_obj, target_height=args.target_height, yaw_deg=args.yaw_deg)
 
+    cleanup_stats: dict = {}
     obj, parts_total, parts_dropped = weld_decimate_and_rebake(
         high_obj,
         target_tris=args.target_tris,
         tex_size=args.tex_size,
         min_part_ratio=args.min_part_ratio,
         work_dir=work_dir,
+        head_uv_scale=args.head_uv_scale,
+        stats=cleanup_stats,
     )
 
     face_proj_report: dict = {"enabled": False}
@@ -1796,6 +1837,7 @@ def main() -> int:
         face_proj_report["crop_px"] = crop_info.get("crop_px")
         face_proj_report["crop_info"] = crop_info
         face_proj_report["face_image_used"] = crop_info.get("crop_source") == "portrait-landmarks"
+        face_proj_report["edge_fade"] = {"crop_border_alpha_max": crop_info.get("border_alpha_max")}
         face_proj_report["face_vertices_matched"] = len(front_points)
         face_proj_report["mesh_height_m"] = round(face_mx.z - face_mn.z, 4)
 
@@ -1868,6 +1910,8 @@ def main() -> int:
             "depth_m": round(mx.y - mn.y, 4),
             "target_height_applied": args.target_height,
             "yaw_deg_applied": args.yaw_deg,
+            "head_uv": cleanup_stats.get("head_uv"),
+            "head_protect": cleanup_stats.get("head_protect"),
             "materials": mat_info,
         },
         "elapsed_seconds": round(time.monotonic() - t0, 2),

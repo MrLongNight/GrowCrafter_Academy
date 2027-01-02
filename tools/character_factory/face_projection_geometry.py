@@ -13,6 +13,7 @@ Pure Python (no bpy, no PIL) so it can be unit-tested with plain python3.
 """
 from __future__ import annotations
 
+import math
 from typing import Sequence
 
 # Frontal face band on the normalized mesh (fraction of standing height).
@@ -348,3 +349,53 @@ def compute_portrait_face_crop(
     ix1 = max(ix0 + 2, min(img_w, int(round(x1))))
     iy1 = max(iy0 + 2, min(img_h, int(round(y1))))
     return (ix0, iy0, ix1, iy1)
+
+
+# ---------------------------------------------------------------------------
+# D3D-FACE-03 (2a): larger head UV chart (2x area) and head protection while decimating.
+# ---------------------------------------------------------------------------
+HEAD_UV_AREA_FACTOR = 2.0
+HEAD_UV_CHART_W = 0.25
+HEAD_UV_CHART_H = 0.36
+HEAD_UV_MIN_FACTOR = 0.25
+HEAD_UV_MAX_FACTOR = 8.0
+HEAD_PROTECT_FRAC = 0.80
+
+
+def head_uv_chart_dims(
+    base_w: float = HEAD_UV_CHART_W,
+    base_h: float = HEAD_UV_CHART_H,
+    area_factor: float = HEAD_UV_AREA_FACTOR,
+) -> tuple[float, float]:
+    """Scale the planar head UV chart so its area grows by `area_factor` (linear x sqrt)."""
+    if base_w <= 0.0 or base_h <= 0.0:
+        raise ValueError("base chart size must be positive")
+    factor = float(area_factor)
+    if not (HEAD_UV_MIN_FACTOR <= factor <= HEAD_UV_MAX_FACTOR):
+        raise ValueError(f"head UV area factor must be in {HEAD_UV_MIN_FACTOR}..{HEAD_UV_MAX_FACTOR}")
+    k = math.sqrt(factor)
+    return (base_w * k, base_h * k)
+
+
+def split_head_protect_indices(
+    z_values: Sequence[float],
+    min_z: float,
+    max_z: float,
+    protect_frac: float = HEAD_PROTECT_FRAC,
+) -> tuple[list[int], list[int]]:
+    """Split vertex indices into (body, head) so decimation leaves the head untouched."""
+    height = float(max_z) - float(min_z)
+    if height <= 0.0:
+        raise ValueError("max_z must be greater than min_z")
+    frac = float(protect_frac)
+    if not (0.0 < frac < 1.0):
+        raise ValueError("protect_frac must be in (0, 1)")
+    limit = float(min_z) + frac * height
+    body: list[int] = []
+    head: list[int] = []
+    for idx, z in enumerate(z_values):
+        if float(z) >= limit:
+            head.append(idx)
+        else:
+            body.append(idx)
+    return body, head
