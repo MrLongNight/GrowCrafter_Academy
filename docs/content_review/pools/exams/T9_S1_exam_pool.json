@@ -1,0 +1,747 @@
+{
+  "id": "T9_S1_pool",
+  "questions": [
+    {
+      "id": "T9_S1_Q001",
+      "partId": "T9_E01",
+      "sectionRef": "T9_E01#Basiswissen",
+      "text": "Welche Bezugsgröße nennt das Dossier für die Besitzgrenze?",
+      "answers": [
+        "Das Gewicht nach dem Trocknen.",
+        "Das nasse Frischgewicht.",
+        "Das Volumen der Ernte.",
+        "Die Zahl der Pflanzen."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Bestandsbewertung bezieht sich auf getrocknetes Material.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q002",
+      "partId": "T9_E01",
+      "sectionRef": "T9_E01#Basiswissen",
+      "text": "Was gehört zur Gesamtbestandsübersicht?",
+      "answers": [
+        "Nur die jüngste Ernte.",
+        "Getrocknete Ernte und bereits vorhandene Vorräte.",
+        "Nur Material außerhalb des Wohnsitzes.",
+        "Ausschließlich lebende Pflanzen."
+      ],
+      "correctIndex": 1,
+      "explanation": "Vorhandene Vorräte dürfen nicht ausgeblendet werden.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q003",
+      "partId": "T9_E01",
+      "sectionRef": "T9_E01#Basiswissen",
+      "text": "Welche Pflicht ist von der Mengenprüfung getrennt zu betrachten?",
+      "answers": [
+        "Zugriffsschutz vor Dritten.",
+        "Farbe der Blüten.",
+        "Kalenderdatum der Ernte.",
+        "Anzahl der Behälter."
+      ],
+      "correctIndex": 0,
+      "explanation": "Der Zugriffsschutz ist eine eigenständige Pflicht.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q004",
+      "partId": "T9_E01",
+      "sectionRef": "T9_E01#Basiswissen",
+      "text": "Wie behandelt das Dossier lebende Pflanzen bei der 50-g-Besitzmenge?",
+      "answers": [
+        "Sie werden laut zitierter Ausschussbegründung nicht angerechnet.",
+        "Sie zählen stets doppelt.",
+        "Sie werden als Frischgewicht angerechnet.",
+        "Das Dossier macht dazu keine Aussage."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Einordnung wird auf die zitierte Ausschussbegründung zurückgeführt.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q005",
+      "partId": "T9_E01",
+      "sectionRef": "T9_E01#Basiswissen",
+      "text": "Welche Aussage zur Weitergabe beschreibt das Dossier?",
+      "answers": [
+        "Weitergabe ist eine reguläre Überschusslösung.",
+        "Weitergabe und Überschussentsorgung sind getrennte Pflichten; Weitergabe ist keine zulässige Lösung.",
+        "Weitergabe ist nur bei kleinen Mengen erlaubt.",
+        "Weitergabe ersetzt Zugriffsschutz."
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier hebt das Weitergabeverbot hervor.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q006",
+      "partId": "T9_E01",
+      "sectionRef": "T9_E01#Basiswissen",
+      "text": "Was ist bei Überschüssen laut Dossier vorgesehen?",
+      "answers": [
+        "Unverzügliche Unbrauchbarmachung und zugriffssichere Vernichtung.",
+        "Lagerung bis zur nächsten Ernte.",
+        "Abgabe an andere Personen.",
+        "Umrechnung in Frischgewicht."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt die Vernichtung als Umgang mit Überschüssen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q007",
+      "partId": "T9_E01",
+      "sectionRef": "T9_E01#Basiswissen",
+      "text": "Warum ist die Rechtsfassung vor Veröffentlichung erneut zu prüfen?",
+      "answers": [
+        "Weil Grenzwerte und Rechtsfolgen juristisch anhand des geltenden Gesetzes zu verifizieren sind.",
+        "Weil Studien Gesetzestexte ersetzen.",
+        "Weil Besitzgrenzen vom Spielstand abhängen.",
+        "Weil Quellenhinweise entfallen können."
+      ],
+      "correctIndex": 0,
+      "explanation": "Der Dossierhinweis verlangt juristische QM-Prüfung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://doi.org/10.25592/uhhfdm.17993"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q008",
+      "partId": "T9_E02",
+      "sectionRef": "T9_E02#Basiswissen",
+      "text": "Welche Pflanzenstruktur ist für die im Dossier beschriebene Trichom-Beurteilung besonders relevant?",
+      "answers": [
+        "Blütennahe Brakteen.",
+        "Äußere Blattspitzen.",
+        "Wurzeln.",
+        "Stängelbasis."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier hebt Drüsentrichome auf Brakteen hervor.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/10/1532"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q009",
+      "partId": "T9_E02",
+      "sectionRef": "T9_E02#Basiswissen",
+      "text": "Welche Aussage zur BBCH-Skala ist korrekt?",
+      "answers": [
+        "Sie ordnet Entwicklungsstadien ein, liefert aber keinen universellen Kalendertermin.",
+        "Sie bestimmt für jeden Genotyp denselben Erntetag.",
+        "Sie misst direkt Cannabinoidkonzentrationen.",
+        "Sie ersetzt die Pflanzenbeobachtung."
+      ],
+      "correctIndex": 0,
+      "explanation": "Entwicklungsstadien sind keine festen Kalendertermine.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/10/1532"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q010",
+      "partId": "T9_E02",
+      "sectionRef": "T9_E02#Basiswissen",
+      "text": "Was bedeutet asynchrone Reifung?",
+      "answers": [
+        "Verschiedene Bereiche können gleichzeitig unterschiedliche Reifestadien zeigen.",
+        "Alle Blüten reifen gleichzeitig.",
+        "Nur die Wurzeln verändern sich.",
+        "Die Reife ist unabhängig vom Genotyp."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt räumliche und zeitliche Unterschiede.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/10/1532"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q011",
+      "partId": "T9_E02",
+      "sectionRef": "T9_E02#Basiswissen",
+      "text": "Welche Aussage über Stigmenfarbe ist angemessen?",
+      "answers": [
+        "Sie ist ein Hinweis, aber kein allein ausreichender Reifeschlüssel.",
+        "Sie bestimmt den Reifezustand universell.",
+        "Sie ersetzt die Trichom-Beobachtung vollständig.",
+        "Sie ist eine chemische Laboranalyse."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier warnt vor einer alleinigen Bewertung anhand der Stigmen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/10/1532"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q012",
+      "partId": "T9_E02",
+      "sectionRef": "T9_E02#Basiswissen",
+      "text": "Was zeigt eine Lupe unmittelbar?",
+      "answers": [
+        "Morphologische Merkmale, keine chemischen Konzentrationswerte.",
+        "Exakte Cannabinoidwerte.",
+        "Mikrobiologische Sterilität.",
+        "Gesetzliche Besitzmengen."
+      ],
+      "correctIndex": 0,
+      "explanation": "Optische Beobachtung ist keine chemische Analytik.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/10/1532"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q013",
+      "partId": "T9_E02",
+      "sectionRef": "T9_E02#Basiswissen",
+      "text": "Welche Faktoren beeinflussen laut Dossier Trichom-Entwicklung und -Verteilung?",
+      "answers": [
+        "Pflanzenalter und Genotyp.",
+        "Nur die Kalenderwoche.",
+        "Ausschließlich die Behältergröße.",
+        "Nur die Raumbeleuchtung."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Studien beschreiben Einflüsse von Alter und Genotyp.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/10/1532"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q014",
+      "partId": "T9_E02",
+      "sectionRef": "T9_E02#Basiswissen",
+      "text": "Warum ist ein einzelner Bildausschnitt begrenzt aussagekräftig?",
+      "answers": [
+        "Weil Reifung räumlich variieren kann und der Ausschnitt nicht den Gesamtzustand repräsentiert.",
+        "Weil Bilder grundsätzlich keine Pflanzen zeigen.",
+        "Weil Trichome nicht sichtbar sind.",
+        "Weil jede Pflanze identisch ist."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier betont die asynchrone Verteilung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1111/tpj.14516",
+        "https://link.springer.com/article/10.1186/s42238-023-00178-9",
+        "https://www.mdpi.com/2223-7747/14/10/1532"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q015",
+      "partId": "T9_E03",
+      "sectionRef": "T9_E03#Basiswissen",
+      "text": "Was beschreibt Frischmasse?",
+      "answers": [
+        "Die Masse vor dem Trocknen einschließlich des hohen Wasseranteils.",
+        "Die Masse nach dem Trocknen.",
+        "Nur die mineralischen Bestandteile.",
+        "Die rechtliche Besitzgrenze."
+      ],
+      "correctIndex": 0,
+      "explanation": "Frischmasse ist die Ausgangsmasse vor dem Trocknen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1159/000539192",
+        "https://www.sciencedirect.com/science/article/pii/S0926669024009999",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q016",
+      "partId": "T9_E03",
+      "sectionRef": "T9_E03#Basiswissen",
+      "text": "Welche Aussage zu publizierten Masseverlustwerten ist korrekt?",
+      "answers": [
+        "Sie sind studienbezogen und kein universeller Umrechnungsfaktor.",
+        "Sie gelten für jede Sorte exakt gleich.",
+        "Sie ersetzen die Messung einer konkreten Probe.",
+        "Sie sind gesetzliche Grenzwerte."
+      ],
+      "correctIndex": 0,
+      "explanation": "Probenmaterial und Endpunkt beeinflussen das Ergebnis.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1159/000539192",
+        "https://www.sciencedirect.com/science/article/pii/S0926669024009999",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q017",
+      "partId": "T9_E03",
+      "sectionRef": "T9_E03#Basiswissen",
+      "text": "Welche Größe bleibt bei angenommener Verlustquote von 75 Prozent rechnerisch übrig?",
+      "answers": [
+        "Ein Viertel der Frischmasse.",
+        "Drei Viertel der Frischmasse.",
+        "Die gesamte Frischmasse.",
+        "Die doppelte Frischmasse."
+      ],
+      "correctIndex": 0,
+      "explanation": "Bei 75 Prozent Verlust verbleiben rechnerisch 25 Prozent.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1159/000539192",
+        "https://www.sciencedirect.com/science/article/pii/S0926669024009999",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q018",
+      "partId": "T9_E03",
+      "sectionRef": "T9_E03#Basiswissen",
+      "text": "Was kann mechanischer Kontakt laut Dossier beeinträchtigen?",
+      "answers": [
+        "Empfindliche Drüsentrichome.",
+        "Die gesetzliche Besitzgrenze.",
+        "Die Luftfeuchtigkeit im Raum.",
+        "Die BBCH-Skala."
+      ],
+      "correctIndex": 0,
+      "explanation": "Druck und Reibung können Trichomköpfe beeinträchtigen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1159/000539192",
+        "https://www.sciencedirect.com/science/article/pii/S0926669024009999",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q019",
+      "partId": "T9_E03",
+      "sectionRef": "T9_E03#Basiswissen",
+      "text": "Was beweist eine unauffällige Sichtkontrolle?",
+      "answers": [
+        "Sie beweist keine mikrobiologische Unbedenklichkeit.",
+        "Sie beweist Sterilität.",
+        "Sie schließt Mykotoxine aus.",
+        "Sie ersetzt Laboranalytik."
+      ],
+      "correctIndex": 0,
+      "explanation": "Sichtkontrolle ist kein mikrobiologischer Nachweis.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1159/000539192",
+        "https://www.sciencedirect.com/science/article/pii/S0926669024009999",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q020",
+      "partId": "T9_E03",
+      "sectionRef": "T9_E03#Basiswissen",
+      "text": "Welche beiden Informationsbereiche trennt das Spielmodell?",
+      "answers": [
+        "Hygienestatus und Massenbilanz.",
+        "Kaufpreis und Verkaufserlös.",
+        "Kalender und Wetterbericht.",
+        "Farbe und Pflanzenhöhe."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier trennt Hygieneindikatoren von der Massenbilanz.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1159/000539192",
+        "https://www.sciencedirect.com/science/article/pii/S0926669024009999",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q021",
+      "partId": "T9_E03",
+      "sectionRef": "T9_E03#Basiswissen",
+      "text": "Warum ist eine Trockenmasse aus Frischgewicht nur eine Schätzung?",
+      "answers": [
+        "Wasseranteil, Probenmaterial und Endpunkt variieren.",
+        "Weil Frischmasse immer null ist.",
+        "Weil das Gewicht rechtlich irrelevant ist.",
+        "Weil Studien keine Messwerte enthalten."
+      ],
+      "correctIndex": 0,
+      "explanation": "Biologische und methodische Streuung begrenzt die Prognose.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1159/000539192",
+        "https://www.sciencedirect.com/science/article/pii/S0926669024009999",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q022",
+      "partId": "T9_E04",
+      "sectionRef": "T9_E04#Basiswissen",
+      "text": "Was beschreibt Wasseraktivität (aw)?",
+      "answers": [
+        "Die Verfügbarkeit von Wasser für biologische und chemische Prozesse.",
+        "Den gesamten Wassergehalt identisch.",
+        "Ausschließlich die Raumtemperatur.",
+        "Die Mykotoxinkonzentration."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wasseraktivität und Wassergehalt sind unterschiedliche Größen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q023",
+      "partId": "T9_E04",
+      "sectionRef": "T9_E04#Basiswissen",
+      "text": "Warum reichen allgemeine Raumwerte nicht als Sicherheitsnachweis?",
+      "answers": [
+        "Lokale Mikroklimata und Probenbedingungen können abweichen.",
+        "Raumwerte messen automatisch jede Probe.",
+        "Temperatur ist immer irrelevant.",
+        "Sie ersetzen mikrobiologische Tests."
+      ],
+      "correctIndex": 0,
+      "explanation": "Ein Raumwert bildet nicht zwingend das Mikroklima des Materials ab.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q024",
+      "partId": "T9_E04",
+      "sectionRef": "T9_E04#Basiswissen",
+      "text": "Was sind Mykotoxine?",
+      "answers": [
+        "Potentiell gesundheitsschädliche Stoffwechselprodukte bestimmter Pilze.",
+        "Pflanzliche Farbstoffe.",
+        "Messgeräte für Feuchte.",
+        "Mineralische Nährstoffe."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier definiert Mykotoxine als Pilzstoffwechselprodukte.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q025",
+      "partId": "T9_E04",
+      "sectionRef": "T9_E04#Basiswissen",
+      "text": "Welche Aussage zu sichtbarem Bewuchs ist korrekt?",
+      "answers": [
+        "Fehlender sichtbarer Bewuchs schließt mikrobielle Belastung nicht zuverlässig aus.",
+        "Ohne sichtbaren Bewuchs ist jede Probe steril.",
+        "Sichtprüfung misst Wasseraktivität.",
+        "Bewuchs sagt exakt den Toxingehalt voraus."
+      ],
+      "correctIndex": 0,
+      "explanation": "Mikrobielle Belastung kann ohne sichtbare Zeichen bestehen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q026",
+      "partId": "T9_E04",
+      "sectionRef": "T9_E04#Basiswissen",
+      "text": "Was folgt aus einer einzelnen Nachernte-Studie?",
+      "answers": [
+        "Ergebnisse gelten zunächst für die untersuchten Proben und Bedingungen.",
+        "Das Ergebnis gilt universell für alle Sorten.",
+        "Laborprüfung ist künftig unnötig.",
+        "Jede Umgebung reagiert identisch."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier betont die begrenzte Übertragbarkeit.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q027",
+      "partId": "T9_E04",
+      "sectionRef": "T9_E04#Basiswissen",
+      "text": "Wie sollte ein auffälliger Sichtbefund im Spielmodell behandelt werden?",
+      "answers": [
+        "Als Warnsignal, nicht als Laborfreigabe.",
+        "Als automatische Sicherheitsfreigabe.",
+        "Als exakter Toxingehalt.",
+        "Als irrelevantes Ereignis."
+      ],
+      "correctIndex": 0,
+      "explanation": "Sichtbefund und analytischer Prüfstatus bleiben getrennt.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q028",
+      "partId": "T9_E04",
+      "sectionRef": "T9_E04#Basiswissen",
+      "text": "Welche Unterscheidung ist für das Lernmodell zentral?",
+      "answers": [
+        "Qualitätsmerkmale und mikrobiologische Sicherheit getrennt bewerten.",
+        "Farbe und Raumtemperatur gleichsetzen.",
+        "Geruch als Laborbefund behandeln.",
+        "Lichtstatus als Sterilitätsnachweis verwenden."
+      ],
+      "correctIndex": 0,
+      "explanation": "Chemische Stabilität und mikrobiologische Sicherheit sind nicht dasselbe.",
+      "difficulty": "medium",
+      "sources": [
+        "https://doi.org/10.1002/ps.6307",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620813/",
+        "https://www.mdpi.com/2223-7747/14/3/414"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q029",
+      "partId": "T9_E05",
+      "sectionRef": "T9_E05#Basiswissen",
+      "text": "Was bezeichnet Curing im Dossier?",
+      "answers": [
+        "Eine Nachernte-Aufbewahrungsphase, in der sich Eigenschaften verändern können.",
+        "Eine amtliche Keimfreiheitsbescheinigung.",
+        "Eine gesetzliche Laborpflicht.",
+        "Eine Garantie unveränderter Inhaltsstoffe."
+      ],
+      "correctIndex": 0,
+      "explanation": "Curing ist eine Prozessbezeichnung, kein Prüfsiegel.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/__3.html",
+        "https://www.gesetze-im-internet.de/kcang/__10.html",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q030",
+      "partId": "T9_E05",
+      "sectionRef": "T9_E05#Basiswissen",
+      "text": "Welche Aussage trennt chemische und mikrobiologische Qualität korrekt?",
+      "answers": [
+        "Beides sind getrennte Untersuchungsfragen.",
+        "Ein Aromaprofil beweist Keimfreiheit.",
+        "Geruch ersetzt Laboranalytik.",
+        "Beide Größen folgen direkt aus Raumtemperatur."
+      ],
+      "correctIndex": 0,
+      "explanation": "Chemische Veränderungen beantworten nicht automatisch die mikrobiologische Frage.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/__3.html",
+        "https://www.gesetze-im-internet.de/kcang/__10.html",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q031",
+      "partId": "T9_E05",
+      "sectionRef": "T9_E05#Basiswissen",
+      "text": "Was beschreibt Wasseraktivität?",
+      "answers": [
+        "Die Verfügbarkeit von Wasser in einem Material.",
+        "Den Wassergehalt als identische Größe.",
+        "Die Konzentration flüchtiger Stoffe.",
+        "Die Besitzmenge."
+      ],
+      "correctIndex": 0,
+      "explanation": "Wassergehalt und Wasseraktivität sind unterschiedliche Größen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/__3.html",
+        "https://www.gesetze-im-internet.de/kcang/__10.html",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q032",
+      "partId": "T9_E05",
+      "sectionRef": "T9_E05#Basiswissen",
+      "text": "Was lässt sich aus unauffälligem Geruch zuverlässig schließen?",
+      "answers": [
+        "Allein daraus lässt sich keine mikrobiologische Sicherheitsfreigabe ableiten.",
+        "Die Probe ist steril.",
+        "Mykotoxine fehlen sicher.",
+        "Jede Belastung ist ausgeschlossen."
+      ],
+      "correctIndex": 0,
+      "explanation": "Sinneseindrücke ersetzen keine geeignete Analytik.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/__3.html",
+        "https://www.gesetze-im-internet.de/kcang/__10.html",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q033",
+      "partId": "T9_E05",
+      "sectionRef": "T9_E05#Basiswissen",
+      "text": "Warum sind Ergebnisse einer einzelnen Studie nicht universell?",
+      "answers": [
+        "Sie hängen unter anderem von Genotyp, Probe, Bedingungen und Methode ab.",
+        "Weil Studien keine Daten erfassen.",
+        "Weil alle Sorten identisch sind.",
+        "Weil Laborbedingungen keine Rolle spielen."
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Übertragbarkeit ist durch den Versuchsaufbau begrenzt.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/__3.html",
+        "https://www.gesetze-im-internet.de/kcang/__10.html",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q034",
+      "partId": "T9_E05",
+      "sectionRef": "T9_E05#Basiswissen",
+      "text": "Welche Pflicht beschreibt § 10 KCanG laut Dossier?",
+      "answers": [
+        "Cannabis und Vermehrungsmaterial vor dem Zugriff Dritter schützen.",
+        "Jede Probe sensorisch prüfen.",
+        "Ein Aromaprofil dokumentieren.",
+        "Alle Messwerte öffentlich machen."
+      ],
+      "correctIndex": 0,
+      "explanation": "§ 10 behandelt Schutzmaßnahmen im privaten Raum.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/__3.html",
+        "https://www.gesetze-im-internet.de/kcang/__10.html",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T9_S1_Q035",
+      "partId": "T9_E05",
+      "sectionRef": "T9_E05#Basiswissen",
+      "text": "Welche Aussage zu Mykotoxinen ist richtig?",
+      "answers": [
+        "Ein fehlender sichtbarer Pilzbelag schließt sie nicht zuverlässig aus.",
+        "Sie sind immer sichtbar.",
+        "Sie werden durch Geruch sicher erkannt.",
+        "Sie sind mit Wassergehalt identisch."
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier betont die Grenzen sensorischer und visueller Prüfung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/__3.html",
+        "https://www.gesetze-im-internet.de/kcang/__10.html",
+        "https://www.mdpi.com/2223-7747/14/3/414",
+        "https://link.springer.com/article/10.1007/s00216-024-05321-w"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
