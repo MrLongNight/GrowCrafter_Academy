@@ -63,3 +63,11 @@
 ## `GAME-18` · `P2` · `OPEN` — `GrowshopService` & `SeedshopService` Atomaritäts-Tests
 - **Ziel-Dateien:** `test/core/economy/shop_atomicity_edge_cases_test.dart` (neu; lesend `lib/core/economy/growshop_service.dart`, `lib/core/economy/seedshop_service.dart`)
 - Prüft, dass fehlende Coins, gesperrte Kategorie oder volles 3-Topf-Limit keinen Teilzustand verändern.
+
+## `DEV-31` · `P2` · `OPEN` — `SaveRepository` & `DebouncedSaveTrigger` Fehler-/Retry-Tests
+- **Ziel-Dateien:** `test/data/save/save_trigger_edge_cases_test.dart` (neu; lesend `lib/data/save/save_trigger.dart`, `lib/data/save/save_repository.dart`)
+- Prüft Debounce-Zusammenführung, sauberes `dispose()` ohne Datenverlust und sichere Fehlerbehandlung bei Schreibfehlern.
+
+## `GAME-19` · `P2` · `OPEN` — `CatchUpService` Langzeit-Offline-Segmentierung (30 Tage)
+- **Ziel-Dateien:** `test/core/time/catch_up_long_offline_test.dart` (neu; lesend `lib/core/time/catch_up_service.dart`)
+- Verifiziert Performance, Determinismus und korrekte Boost-Segmentierung über 30 Tage Offline-Zeit.

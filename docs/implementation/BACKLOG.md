@@ -6,14 +6,6 @@
 
 ## Reserve `ENGINE`
 
-## `DEV-31` · `P2` · `OPEN` — `SaveRepository` & `DebouncedSaveTrigger` Fehler-/Retry-Tests
-- **Ziel-Dateien:** `test/data/save/save_trigger_edge_cases_test.dart` (neu; lesend `lib/data/save/save_trigger.dart`, `lib/data/save/save_repository.dart`)
-- Prüft Debounce-Zusammenführung, sauberes `dispose()` ohne Datenverlust und sichere Fehlerbehandlung bei Schreibfehlern.
-
-## `GAME-19` · `P2` · `OPEN` — `CatchUpService` Langzeit-Offline-Segmentierung (30 Tage)
-- **Ziel-Dateien:** `test/core/time/catch_up_long_offline_test.dart` (neu; lesend `lib/core/time/catch_up_service.dart`)
-- Verifiziert Performance, Determinismus und korrekte Boost-Segmentierung über 30 Tage Offline-Zeit.
-
 ## `GAME-20` · `P2` · `OPEN` — `PlantState` & `RoomEnvironment` Invarianten-Tests
 - **Ziel-Dateien:** `test/core/sim/plant_state_invariants_test.dart` (neu; lesend `lib/core/sim/plant_state.dart`, `lib/core/sim/room_environment.dart`)
 - Prüft `0..100`-Clamping, keine `NaN`/`Infinity`-Werte und konsistente JSON-Serialisierung/Deserialisierung.
@@ -218,10 +210,6 @@
 
 ## Reserve `CONTENT`
 
-## `CONTENT-49` · `P1` · `OPEN` — 35-Fragen-Stufenexam-Pool `T9_S1`
-- **Ziel-Dateien:** `docs/content_review/pools/exams/T9_S1_exam_pool.json` (neu; Basis: `docs/content_review/t9/T9_E01..05.md`)
-- 35 eindeutige Fragen quer über `T9_E01`–`T9_E05` (`needsReview`). Nachweis: `audit_exam_pools.py` Exit 0.
-
 ## `CONTENT-50` · `P1` · `OPEN` — EN-Spiegel `T1_E01` (`needsReview`)
 - **Ziel-Dateien:** `docs/content_review/en/t1/T1_E01.md` (neu; Basis: `docs/content_review/t1/T1_E01.md`)
 - Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
@@ -293,79 +281,7 @@
 
 ## Reserve `D3D`
 
-## `D3D-CHAR-02` · `P1` · `OPEN` — `c07_frau_dutt_bomberjacke` mit neuem Vorlagenbild neu bauen & riggen
-- **Ziel-Dateien:** `game_assets/runtime/characters/c07/` (neu), `tools/character_factory/rig_image_to_3d_glb.py`
-- *Altmodell verworfen (02.01.2027).* Nach `D3D-PIPE-01..03` (`P0`) mit neuem Vorlagenbild neu erzeugen, mit gemessenen Gelenken riggen und als Video abnehmen.
-
-## `D3D-CHAR-03` · `P1` · `OPEN` — Welle-1-NPCs (`c02`, `c06`, `c03`) Cleanup, Face-Projektion & 22-Bone-Rig
-- **Ziel-Dateien:** `game_assets/runtime/characters/c02/`, `c06/`, `c03/`
-- Roh-GLBs aus Kaggle-Batch lokal in Blender 4.2.21 LTS bereinigen, frontal projizieren (`14–16k` Tris) und Vergleichsblätter für CEO-`REVIEW` erstellen.
-
-## `D3D-PLANT-02` · `P1` · `OPEN` — 3D-Pflanzen-Baukasten Bauteile (100 % CC0, `D-085`: Blätter 3/5/7/9 Finger, 5 Bud-Typen, Atlas)
-- **Ziel-Dateien:** `tools/plant_factory/`, `game_assets/runtime/plants/parts/` (neu)
-- Nach `PLANT_3D_TECHNIK_KONZEPT_V7.md` (Teil B2): Bauteile inkl. Vertex-Daten & LOD0/LOD1 ausschließlich aus `hemp_bs.blend` (CC0 1.0) + eigener prozeduraler Blender-Geometrie & eigenem Comic-Atlas (**kein CGTrader**, Repo bleibt `PUBLIC`).
-
-## `D3D-CHAR-04` · `P2` · `OPEN` — Welle-2-NPCs (`c04`, `c05`, `c08`, `c09`) Cleanup & Rig-Batch
-- **Ziel-Dateien:** `game_assets/runtime/characters/c04/`, `c05/`, `c08/`, `c09/`
-- Zweite NPC-Welle nach Abschluss und Abnahme von Welle 1 (neue Vorlagen: `C01` ohne Kopfhörer, `C05` schlichtes Motiv, `C09` ohne Gurte).
-
-## `D3D-PIPE-01` · `P0` · `OPEN` — Kaggle SHA-256- & `request_id`-Prüfung (`F2+F3`)
-- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/trellis2_infer.py`
-- Nach `CHARACTER_PIPELINE_REVIEW.md`: vor Push auf Dataset-Status `ready` warten, `__EXPECTED_SHA__` & `__REQUEST_ID__` injizieren, im Kernel prüfen und in `infer_report.json` beim Abholen verifizieren.
-
-## `D3D-PIPE-02` · `P0` · `OPEN` — Gefährliche Fallbacks entfernen & `targetHeight`/`--yaw-deg` (`F4`)
-- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/cleanup_and_compare.py`, `tools/character_factory/rig_image_to_3d_glb.py`
-- `find_input_image()`-Fallback und Testgesicht-Default ersatzlos streichen (`input_image` Pflicht); `targetHeight` (M ~`1,80 m`, W ~`1,68 m`) und `--yaw-deg` aus der Queue durchreichen.
-
-## `D3D-PIPE-03` · `P0` · `OPEN` — Gesichtsprojektion auf gemeinsamen Maßstab (`F1`) + Unit-Test
-- **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py`, `tools/character_factory/test_face_projection.py` (neu)
-- Crop direkt aus `apose_cutout_rgba.png` über `ppm = (by1 - by0) / (mesh_max_z - mesh_min_z)` und Mesh-Gesichtsgrenzen berechnen; Unit-Test der Koordinatenrechnung.
-
-## `D3D-FACE-02` · `P1` · `OPEN` — Optionales Porträt `faceImage` & Augen-/Mund-Ausrichtung (`2a`)
-- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/cleanup_and_compare.py`
-- Optionales Queue-Feld `faceImage` (mind. 1024 px, frontal); Ausrichtung über Augen-/Mundpunkte statt Körperbox (Rückfall: Cutout-Ausschnitt).
-
-## `D3D-FACE-03` · `P1` · `OPEN` — Kopf-UV-Fläche (2×), weicher Übergang, Dezimier-Schutz & Nahaufnahmen (`2a`)
-- **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py`, `tools/character_factory/rig_image_to_3d_glb.py`
-- Kopf-UV-Inseln vor dem Backen vergrößern (Faktor 2, 1024 vs. 2048 px testen), Rand zu Haaren/Hals ausblenden, Kopf beim Dezimieren schützen, Nahaufnahmen frontal & 3/4 erzeugen.
-
-## `D3D-RIG-01` · `P1` · `OPEN` — Gelenkmessung (2D-Pose), Data-Transfer-Gewichte & starre Teile
-- **Ziel-Dateien:** `tools/character_factory/rig_image_to_3d_glb.py`
-- Schultern/Hüfte/Masken per 2D-Pose auf dem Cutout messen, UAL-Referenzgewichte per Data Transfer übertragen (Abstandsgewichtung nur Rückfall), Taschen/Brillen (`C02`, `C06`) starr an 1 Knochen binden.
-
-## `D3D-RIG-02` · `P1` · `OPEN` — Workflow-Job `rig-and-validate` mit Gehzyklus-Prüfbildern
-- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`
-- Rigging als eigenen Workflow-Job mit automatischen Prüfrenders (Vorderansicht, Seite, Rücken, Hand-Nahaufnahme, Gehzyklus) anhängen.
-
-## `D3D-ANIM-01` · `P1` · `OPEN` — Flüssige Animationen: `make_compatible`, Arm-Twist, Fuß-IK & In-Place-Walk
-- **Ziel-Dateien:** `tools/character_factory/rig_image_to_3d_glb.py`
-- Quaternion-Vorzeichensprünge mit `make_compatible` beheben, Arm-Verdrehung übertragen, Bodenkontakt per IK backen, Gehen auf der Stelle (`in-place`); Abnahme als **Video** auf dem Gerät.
-
 ## `WLD-CHAR-01` · `P1` · `OPEN` — In-Game Übergänge (0,2–0,3 s), Speed-Kopplung & Ruhevarianten
 - **Ziel-Dateien:** `lib/game/character/flutter_scene_character_view.dart`
 - Clip-Crossfade (`0,2–0,3 s`), Wiedergabetempo an Laufgeschwindigkeit koppeln, 2–3 Ruhevarianten mit versetztem Start, Blinzeln per Texturwechsel.
-
-## `D3D-STYLE-01` · `P1` · `OPEN` — Ganzkörper-Frontprojektion & Farbpaletten-Glättung (`C02`, `C07`)
-- **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py`
-- Saubere Linien der Vorlage per Flächenwinkel auf die ganze Figur projizieren, Rücken farblich angleichen, Doppelprojektion an Armen prüfen, Palette beruhigen.
-
-## `D3D-STYLE-02` · `P1` · `OPEN` — Comic-Shader (`.fmat`), Kontur-Test (`#3B2A20`) & Kontaktschatten
-- **Ziel-Dateien:** `game_assets/runtime/characters/`, `lib/game/character/flutter_scene_character_view.dart`
-- Comic-Shader analog `plant_comic.fmat` (ohne Glanz, schwache warme Schattenstufe), prüfen ob `flutter_scene` Backface-Culling für Konturhülle erlaubt, FPS/Dreiecke mit 3 Figuren messen.
-
-## `D3D-PARAM-01` · `P2` · `OPEN` — TRELLIS.2 Parameter-Schalter & A/B-Test (`shift=3`, `0.769`/`0.667`, UV-Padding)
-- **Ziel-Dateien:** `tools/character_factory/trellis2_infer.py`
-- Nach `CHARACTER_PIPELINE_PARAMETER.md`: alle Schalter mit aktuellem Stand als Standard einbauen, A/B-Läufe mit gleichem Bild & Seed durchführen; Wechsel erst nach CEO-Sichtabnahme.
-
-## `D3D-BATCH-01` · `P2` · `OPEN` — 3 Seeds, Batch-Liste, `~/.u2net`-Cache, Version-Pins & Modul-Refactor
-- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/`
-- Mehrere Figuren & 3 Seeds je Kernel-Start, `rembg`-Cache, feste Paketversionen, eingebettete YAML-/`exec()`-Python-Blöcke in testbare Module auslagern; DINOv3-Lizenz prüfen.
-
-## `D3D-QUAD-01` · `P2` · `OPEN` — Queue-Feld `bodyType: "quadruped"` & Abbruch im Humanoid-Rig
-- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/rig_image_to_3d_glb.py`
-- Erlaubt saubere Trennung von Humanoids und Vierbeinern (`C10` Katze); Humanoid-Rig bricht bei `bodyType: "quadruped"` explizit ab.
-
-## `D3D-QUAD-02` · `P2` · `OPEN` — `C10` Katzen-Rig (~25 Knochen, `0,28 m`) & CC0-/Keyframe-Clips
-- **Ziel-Dateien:** `tools/character_factory/rig_quadruped.py` (neu), `game_assets/runtime/characters/c10/`
-- Wartet auf neues 3/4-Seitenansichts-Vorlagenbild (alle 4 Beine + Schwanz frei); Clips: Atmen, Schwanzschwingen, Ohrzucken, Sitzen, Schlafen, Gehen, Strecken, Putzen.
 

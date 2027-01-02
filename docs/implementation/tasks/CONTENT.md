@@ -26,11 +26,10 @@
 - **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E05_pool.json` (neu; Basis: `docs/content_review/t9/T9_E05.md`)
 - 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
 
-## `CONTENT-47` · `P0` · `READY_FOR_QM` — 35-Fragen-Stufenexam-Pool `T1_S1`
-- **Ziel-Datei:** `docs/content_review/pools/exams/T1_S1_exam_pool.json`
-- **Nachweis:** 35 eindeutige Fragen aus `T1_E01`–`T1_E06`; vier eindeutige Antwortoptionen je Frage; `correctIndex` 0–3; mindestens drei unabhängige HTTPS-Hosts je Frage; ausschließlich `reviewStatus: needsReview`.
-- **Inhalts-Commit:** `a1ef1d31b6e2390817b033ef07d9bbaee9d30bdf` (Docs-only gemäß D-076; Schema-Selbstprüfung bestanden).
-
 ## `CONTENT-48` · `P1` · `OPEN` — 35-Fragen-Stufenexam-Pool `T8_S1`
 - **Ziel-Dateien:** `docs/content_review/pools/exams/T8_S1_exam_pool.json` (neu; Basis: `docs/content_review/t8/T8_E01..04.md`)
 - 35 eindeutige Fragen quer über `T8_E01`–`T8_E04` ohne Klon-Freischaltung in 1.0 (`needsReview`). Nachweis: `audit_exam_pools.py` Exit 0.
+
+## `CONTENT-49` · `P1` · `OPEN` — 35-Fragen-Stufenexam-Pool `T9_S1`
+- **Ziel-Dateien:** `docs/content_review/pools/exams/T9_S1_exam_pool.json` (neu; Basis: `docs/content_review/t9/T9_E01..05.md`)
+- 35 eindeutige Fragen quer über `T9_E01`–`T9_E05` (`needsReview`). Nachweis: `audit_exam_pools.py` Exit 0.

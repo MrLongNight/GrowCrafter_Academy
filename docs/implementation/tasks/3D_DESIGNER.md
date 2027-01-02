@@ -4,14 +4,9 @@
 > **ID-Schema:** `D3D-<BEREICH>-<NR>` (`RIG`, `FACE`, `BLEND`, `CHAR`, `PLANT`, `PET`, `PIPE`, `ANIM`, `STYLE`, `PARAM`, `BATCH`, `QUAD`).
 > **Hinweis:** ChatGPT `/gca_cgpt_world` liest diese Datei **NICHT**! Keine PRs, direkt auf `main`.
 
-## `D3D-PIPE-02` · `P0` · `READY_FOR_QM` — Gefährliche Fallbacks entfernen & `targetHeight`/`--yaw-deg` (`F4`)
-- **Status:** `READY_FOR_QM`
-- **Code-SHA:** `6efc4a993f46cfd298f67c7b0945e9ef3dfc8ea7`
-- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/cleanup_and_compare.py`, `tools/character_factory/rig_image_to_3d_glb.py`, `tools/character_factory/kaggle/resolve_dispatch.py`, `tools/character_factory/kaggle/test_resolve_dispatch.py`
-- **Ergebnis:** `input_image` ist für `full_character`, `cleanup_and_face`, `preprocess_and_stage` und `trellis2_infer` Pflicht (kein `test/apose.png`-Default mehr); der Workflow-Default ist leer. Queue und Workflow reichen `targetHeight` und `yawDeg` durch: Default je Figur (M `1,80 m`, W `1,68 m`, Katze `0,28 m`), Queue-Werte überschreiben; ungültige Werte brechen ab. `cleanup_and_compare.py` verlangt `--target-height`, `--ref` bei `--face-projection`, schreibt `target_height_applied` in den Report und skaliert exakt. `rig_image_to_3d_glb.py` verlangt `--target-height` (kein `1,90 m`-Default), skaliert auf ±0,005 m exakt und unterstützt `--yaw-deg`. Nachweis: 21 Unit-Tests der Kaggle-Suite grün, `py_compile` OK, Workflow-YAML gültig, alle Shell-Blöcke `bash -n` OK.
-
-## `D3D-PIPE-03` · `P0` · `READY_FOR_QM` — Gesichtsprojektion auf gemeinsamen Maßstab (`F1`) + Unit-Test
-- **Status:** `READY_FOR_QM`
+## `D3D-PIPE-03` · `P0` · `REWORK` — Gesichtsprojektion auf gemeinsamen Maßstab (`F1`) + Unit-Test
+- **Status:** `REWORK`
+- **REWORK (QM 2027-01-02T13:28Z):** Nachweis nicht verifiziert – kein `DEV · Build Pipeline`-Lauf für Code-SHA `fc0ac250b94708e4dc9705b70a3e5ee051cb32c7` (Pfad `tools/**` löst den Workflow nicht aus; `ASSETS · Build 3D Characters` #48 ist grün, führt die geänderten Tests aber nicht aus). 16 Unit-Tests in `test_face_projection.py` lokal grün. Nächster Schritt: grünen `DEV · Build Pipeline`-Lauf für den Task-Code auslösen (`workflow_dispatch` oder Push mit Workflow-Pfad) und Run-ID nachtragen; danach erneut `READY_FOR_QM`.
 - **Code-SHA:** `fc0ac250b94708e4dc9705b70a3e5ee051cb32c7`
 - **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py`, `tools/character_factory/face_projection_geometry.py` (neu), `tools/character_factory/test_face_projection.py` (neu)
 - **Ergebnis:** Die Gesichtsgrenzen werden zuerst am normalisierten Mesh gemessen (Front-Vertices im Kopfband, `compute_face_bounds`), danach mit EINEM Maßstab ins Bild projiziert (`ppm = (by1 - by0) / (mesh_max_z - mesh_min_z)`, `x = cx + x·ppm`, `y = by1 − (z − min_z)·ppm`). Bei `--face-crop auto` wird direkt aus `apose_cutout_rgba.png` geschnitten (Alpha-Bbox); ohne Cutout dieselbe Formel auf `--ref`, explizite Pixel-Crops bleiben auf `--ref`. Die Projektion nutzt exakt dieselben Mesh-Grenzen (kein Masken-Center-Rescale, keine Armspannweiten-Fraktionen mehr). Probe-Lauf c07 (`--face-crop auto`, `--target-height 1.68`): `crop_px = [462, 81, 557, 213]` (`cutout-shared-scale`, 95×132 px nativ), `face_bounds_x = [-0.0857, 0.0793]`, `face_bounds_z = [1.3611, 1.5901]`, 14.999 Tris, 1,68 m, 2,91 MB; Gesicht sitzt mittig (Augen, Nase, Mund). Nachweis: 16 Unit-Tests in `test_face_projection.py` grün, `py_compile` OK.
