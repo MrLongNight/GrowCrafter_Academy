@@ -4,10 +4,8 @@ import 'package:growcrafter_academy/core/sim/harvest/drying_cure.dart';
 void main() {
   group('DryingCure edge cases', () {
     test('mold risk starts at the exact cumulative humidity boundary', () {
-      final belowBoundary = DryingBatch.start(
-        wetWeightGrams: 200,
-        initialQuality: 0.8,
-      ).advance(
+      final belowBoundary =
+          DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.8).advance(
         elapsed: const Duration(seconds: 259199),
         temperatureCelsius: 20,
         relativeHumidityPercent: 70,
@@ -23,10 +21,8 @@ void main() {
     });
 
     test('completed drying cannot over-dry or reduce mass further', () {
-      final batch = DryingBatch.start(
-        wetWeightGrams: 200,
-        initialQuality: 0.8,
-      ).advance(
+      final batch = DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.8)
+          .advance(
         elapsed: const Duration(days: 10),
         temperatureCelsius: 20,
         relativeHumidityPercent: 60,
@@ -45,10 +41,8 @@ void main() {
     });
 
     test('fast drying reduces quality while remaining within valid bounds', () {
-      final fast = DryingBatch.start(
-        wetWeightGrams: 200,
-        initialQuality: 0.8,
-      ).advance(
+      final fast = DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.8)
+          .advance(
         elapsed: const Duration(days: 10),
         temperatureCelsius: 20,
         relativeHumidityPercent: 30,
@@ -60,10 +54,8 @@ void main() {
     });
 
     test('long curing has deterministic quality at the same endpoint', () {
-      final dried = DryingBatch.start(
-        wetWeightGrams: 200,
-        initialQuality: 0.7,
-      ).advance(
+      final dried = DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.7)
+          .advance(
         elapsed: const Duration(days: 10),
         temperatureCelsius: 20,
         relativeHumidityPercent: 60,
@@ -74,14 +66,8 @@ void main() {
         roomHumidityPercent: 60,
       );
       final segmented = jar
-          .advance(
-            elapsed: const Duration(days: 28),
-            roomHumidityPercent: 60,
-          )
-          .advance(
-            elapsed: const Duration(days: 28),
-            roomHumidityPercent: 60,
-          );
+          .advance(elapsed: const Duration(days: 28), roomHumidityPercent: 60)
+          .advance(elapsed: const Duration(days: 28), roomHumidityPercent: 60);
 
       expect(segmented.elapsedSeconds, continuous.elapsedSeconds);
       expect(segmented.qualityFactor, closeTo(continuous.qualityFactor, 1e-12));
