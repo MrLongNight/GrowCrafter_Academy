@@ -71,7 +71,22 @@
 - **Probe c07 (roh → 1024er-Textur):** 15.124 Tris, 6.680 Verts, 1,68 m, GLB 1,53 MB; Arm-Überlappung 0,0 % (756 Arm-Punkte, 3.349 Rumpf-Punkte), seitwärts gerichtete Arm-Normalen 19,2 % (durch Winkelgewicht unterdrückt); Rückenton sRGB [0,57, 0,57, 0,55]; Palette 24 Farben, mittlere Verschiebung 0,0096, Varianz 0,0887 → 0,0880. Kontaktblatt `/tmp/d3d_work/r23_style01/c07_sheet.png` und Textur `work/style01_body_basecolor.png` visuell geprüft: Vorderseite folgt den Referenzlinien (Jacke, Shirt, Hose), Rücken farblich angeglichen, Gesicht unverändert. C02 hat noch kein Rohmodell (Welle 1), daher nur c07-Probe.
 - **Nachweis:** 47 Tests in `tools/character_factory` (8 neue in `test_style_projection.py`) und 26 Tests in `kaggle` grün, `py_compile` OK, Blender-Probelauf mit `--body-projection` exit 0.
 
-## `D3D-STYLE-02` · `P1` · `OPEN` — Comic-Shader (`.fmat`), Kontur-Test (`#3B2A20`) & Kontaktschatten
+## `D3D-PARAM-01` · `P2` · `READY_FOR_QM` — TRELLIS.2 Parameter-Schalter & A/B-Test (`shift=3`, `0.769`/`0.667`, UV-Padding)
+- **Status:** `READY_FOR_QM` (Schalter eingebaut, Standard unverändert; 54+32 Tests grün; Gate: DEV-Lauf auf `main` ausstehend, QA-Job „Core coverage“ blockiert derzeit)
+- **Code-SHA:** `c2f48140a4833ef50cb576b8a0012e85926f13ef`
+- **Ziel-Dateien:** `tools/character_factory/kaggle/trellis2_params.py` (neu), `tools/character_factory/kaggle/test_trellis2_params.py` (neu), `tools/character_factory/kaggle/trellis2_infer.py`
+- **Ergebnis:** Profile `current` (heutiger Stand: Struktur 0,667/shift 5, Form 0,769/ohne shift, Textur ohne shift, UV-Padding 1, Crease 180, 16 Schritte) und `ab_test` (Struktur 0,769, Form 0,667 + shift 3, Textur shift 3, UV-Padding 4). Schalter `--param-profile current|ab_test` und Einzel-Overrides `--structure-shift`, `--structure-guidance-end`, `--shape-shift`, `--shape-guidance-end`, `--texture-shift`, `--uv-padding`, `--crease-angle`, `--*-steps` (auch per Env `GCA_TRELLIS2_*`), mit Bereichsprüfung. `build_trellis2_prompt` verdrahtet die Werte (ModelSamplingSD3-Knoten 31/32 für Form/Textur, Guidance-Enden, Schritte, Padding, Crease); Report-Feld `params`. **Offen:** A/B-Läufe auf Kaggle (gleiches Bild, Seed 42) brauchen GPU-Kernel und stehen aus; Standardwechsel erst nach CEO-Sichtabnahme.
+- **Nachweis:** 54 Tests in `tools/character_factory` und 32 Tests in `kaggle` (6 neue in `test_trellis2_params.py`) grün, `py_compile` OK.
+
+## `D3D-PET-01` · `P2` · `READY_FOR_QM` (Werkzeug) — Separates Quadruped-Rig für Wohnzimmer-Katze `c10_katze_orange`
+- **Status:** `READY_FOR_QM` als Werkzeug; **BLOCKED** für das fertige Asset: es gibt noch kein c10-Roh-GLB (nur Quellbild `game_assets/source/characters/c10_katze_orange/apose.jpg`; neues 3/4-Template fehlt), daher kein Eintrag in `game_assets/runtime/characters/c10_katze/`. Gate: DEV-Lauf ausstehend (QA-Blocker).
+- **Code-SHA:** `db4f408e8d37339ea0d2b09d3e54889fc256bdf0`
+- **Ziel-Dateien:** `tools/character_factory/rig_quadruped.py` (neu), `tools/character_factory/rig_quadruped_spec.py` (neu), `tools/character_factory/test_quadruped_rig.py` (neu)
+- **Ergebnis:** Eigenes Vierbeiner-Rig, **nie** das 22-Bone-Humanoid-Rig: 25 Knochen (root, hips, spine, chest, neck, head, jaw, ear.L/R, tail.01–04, 4 Beine × upper/lower/paw) auf 0,28 m skaliert; Gewichte per nächstem Knochensegment; prozedurale Clips `idle` (60 F, 2,5 s), `walk` (24 F, 1,0 s, diagonale Paare versetzt), `sleep` (96 F, 4,0 s, Beine angezogen, Kopf gesenkt); Export per NLA-Tracks. Report: `rig: quadruped`, `humanoid_rig_used: false`.
+- **Probe (Blockout-Mesh 108 Tris, kein c10-Asset):** Blender exit 0, GLB 85 KB, 25 Gelenke, Animationen `idle`/`walk`/`sleep`, 0,28 m.
+- **Nachweis:** 54 Tests in `tools/character_factory` (7 neue in `test_quadruped_rig.py`) und 32 Tests in `kaggle` grün, `py_compile` OK, Blockout-Probe exit 0, GLB-Parser OK. **Offen:** echtes c10-Modell riggen, sobald Vorlage/Roh-GLB da ist.
+
+## `D3D-STYLE-02` · `P1` · `BLOCKED` (offen) — Comic-Shader (`.fmat`), Kontur-Test (`#3B2A20`) & Kontaktschatten
 - **Ziel-Dateien:** `game_assets/runtime/characters/`, `lib/game/character/flutter_scene_character_view.dart`
 - Comic-Shader analog `plant_comic.fmat` (ohne Glanz, schwache warme Schattenstufe), prüfen ob `flutter_scene` Backface-Culling für Konturhülle erlaubt, FPS/Dreiecke mit 3 Figuren messen.
 
@@ -83,19 +98,23 @@
 - **Workflow-Nachweis:** `ASSETS · Build 3D Timelapse Hero Plant GLB` **#3 grün** (Run-ID `53305615181`, Head `af74511f42331308cc26a92e070052488bdb6013`; Pillow-Schritt für WebP-Maske/Vorschau ergänzt).
 - **Ergebnis:** Komplett prozeduraler Neuaufbau **ohne** `sativa_plant_mods.blend` / CGTrader: eigener Comic-Atlas (1024 px, numpy gemalt), eigene 512-px-Symptommaske (WebP), Hauptstamm, 4 Astetagen (5 Äste je Etage), 5-/7-Finger-Fächerblätter, 6 Blüten (Hauptcola + Seitenblüten), Keimling, 16-Bone-Rig, 3 Morph-Targets, 3 Clips. Inventar der CC0-Referenz `hemp_bs.blend` (BlendSwap #84220; 4 Büsche ~1000 Tris, 3 Blattmeshes, 83-Bone-`windAction`, 24 fps) ist nur als Haltungs-/Wind-Referenz im Report; keine Daten daraus kopiert. Lauf: **4.040 Tris**, **4.841 Verts**, Höhe **1,5231 m**, **2,26 MB** GLB, 1 eingebettetes PNG (`hero_comic_atlas`), 16 Joints, Morphs `droop`/`taco_curl`/`bud_swell`, Clips `grow_cycle`/`circadian_breath`/`wind_sway`. Nachweis: `tool/assets/test_plant_shader.py` 4 Tests grün, Workflow-YAML gültig, Shell-Blöcke `bash -n` OK, GLB-Vertrag per Parser geprüft, Vorschau visuell geprüft.
 
-## `D3D-PLANT-02` · `P1` · `OPEN` — 3D-Pflanzen-Baukasten Bauteile (100 % CC0, `D-085`: Blätter 3/5/7/9 Finger, 5 Bud-Typen, Atlas)
+## `D3D-PLANT-02` · `P1` · `BLOCKED` — 3D-Pflanzen-Baukasten Bauteile (100 % CC0, `D-085`: Blätter 3/5/7/9 Finger, 5 Bud-Typen, Atlas)
+- **Blocker (2027-01-02):** CC0-Quelle `hemp_bs.blend` (BlendSwap #84220) liegt nicht lokal/im Repo vor; ohne sie keine Bauteile aus ihr exportieren (kein CGTrader).
 - **Ziel-Dateien:** `tools/plant_factory/`, `game_assets/runtime/plants/parts/` (neu)
 - Nach `PLANT_3D_TECHNIK_KONZEPT_V7.md` (Teil B2): Bauteile inkl. Vertex-Daten & LOD0/LOD1 ausschließlich aus `hemp_bs.blend` (CC0 1.0) + eigener prozeduraler Blender-Geometrie & eigenem Comic-Atlas (**kein CGTrader**, Repo bleibt `PUBLIC`).
 
-## `D3D-CHAR-02` · `P1` · `OPEN` — `c07_frau_dutt_bomberjacke` mit neuem Vorlagenbild neu bauen & riggen
+## `D3D-CHAR-02` · `P1` · `BLOCKED` — `c07_frau_dutt_bomberjacke` mit neuem Vorlagenbild neu bauen & riggen
+- **Blocker (2027-01-02):** neues Vorlagenbild für c07 noch nicht im Repo; PIPE-01..03 liefern die Vorlage. Bis dahin kein Neubau.
 - **Ziel-Dateien:** `game_assets/runtime/characters/c07/` (neu), `tools/character_factory/rig_image_to_3d_glb.py`
 - *Altmodell verworfen (02.01.2027).* Nach `D3D-PIPE-01..03` (`P0`) mit neuem Vorlagenbild neu erzeugen, mit gemessenen Gelenken riggen und als Video abnehmen.
 
-## `D3D-CHAR-03` · `P1` · `OPEN` — Welle-1-NPCs (`c02`, `c06`, `c03`) Cleanup, Face-Projektion & 22-Bone-Rig
+## `D3D-CHAR-03` · `P1` · `BLOCKED` — Welle-1-NPCs (`c02`, `c06`, `c03`) Cleanup, Face-Projektion & 22-Bone-Rig
+- **Blocker (2027-01-02):** keine Roh-GLBs der Welle-1-NPCs lokal/im Repo; Kaggle-Batch-Artefakte fehlen.
 - **Ziel-Dateien:** `game_assets/runtime/characters/c02/`, `c06/`, `c03/`
 - Roh-GLBs aus Kaggle-Batch lokal in Blender 4.2.21 LTS bereinigen, frontal projizieren (`14–16k` Tris) und Vergleichsblätter für CEO-`REVIEW` erstellen.
 
-## `D3D-CHAR-04` · `P2` · `OPEN` — Welle-2-NPCs (`c04`, `c05`, `c08`, `c09`) Cleanup & Rig-Batch
+## `D3D-CHAR-04` · `P2` · `BLOCKED` — Welle-2-NPCs (`c04`, `c05`, `c08`, `c09`) Cleanup & Rig-Batch
+- **Blocker (2027-01-02):** wartet auf Welle 1 und neue Vorlagen (`C01` ohne Kopfhörer, `C05` schlichtes Motiv, `C09` ohne Gurte); keine Roh-GLBs.
 - **Ziel-Dateien:** `game_assets/runtime/characters/c04/`, `c05/`, `c08/`, `c09/`
 - Zweite NPC-Welle nach Abschluss und Abnahme von Welle 1 (neue Vorlagen: `C01` ohne Kopfhörer, `C05` schlichtes Motiv, `C09` ohne Gurte).
 
@@ -103,7 +122,8 @@
 - **Ziel-Dateien:** `tools/character_factory/kaggle/trellis2_infer.py`
 - Nach `CHARACTER_PIPELINE_PARAMETER.md`: alle Schalter mit aktuellem Stand als Standard einbauen, A/B-Läufe mit gleichem Bild & Seed durchführen; Wechsel erst nach CEO-Sichtabnahme.
 
-## `D3D-BATCH-01` · `P2` · `OPEN` — 3 Seeds, Batch-Liste, `~/.u2net`-Cache, Version-Pins & Modul-Refactor
+## `D3D-BATCH-01` · `P2` · `BLOCKED` (offen) — 3 Seeds, Batch-Liste, `~/.u2net`-Cache, Version-Pins & Modul-Refactor
+- **Hinweis (2027-01-02):** `batch_manifest.py` (Batch-Liste, Seeds) existiert bereits; der Workflow-Umbau (eingebettete Python-Blöcke → Module, `rembg`-Cache, DINOv3-Lizenzprüfung) braucht einen eigenen größeren Lauf und wurde in Runde 20 nicht begonnen.
 - **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/`
 - Mehrere Figuren & 3 Seeds je Kernel-Start, `rembg`-Cache, feste Paketversionen, eingebettete YAML-/`exec()`-Python-Blöcke in testbare Module auslagern; DINOv3-Lizenz prüfen.
 
@@ -118,6 +138,7 @@
 - **Ziel-Dateien:** `game_assets/runtime/characters/c10_katze/` (neu), `tools/character_factory/rig_quadruped.py` (neu)
 - **NIEMALS** durch das 22-Bone-Humanoid-Rig schicken! Eigenes einfaches Vierbeiner-Rig (`idle`, `walk`, `sleep`) für `S03_wohnzimmer`.
 
-## `D3D-QUAD-02` · `P2` · `OPEN` — `C10` Katzen-Rig (~25 Knochen, `0,28 m`) & CC0-/Keyframe-Clips
+## `D3D-QUAD-02` · `P2` · `BLOCKED` — `C10` Katzen-Rig (~25 Knochen, `0,28 m`) & CC0-/Keyframe-Clips
+- **Blocker (2027-01-02):** wartet auf neues 3/4-Seitenansichts-Vorlagenbild (alle 4 Beine + Schwanz frei) und c10-Roh-GLB; Rig-Werkzeug steht mit D3D-PET-01 bereit.
 - **Ziel-Dateien:** `tools/character_factory/rig_quadruped.py` (neu), `game_assets/runtime/characters/c10/`
 - Wartet auf neues 3/4-Seitenansichts-Vorlagenbild (alle 4 Beine + Schwanz frei); Clips: Atmen, Schwanzschwingen, Ohrzucken, Sitzen, Schlafen, Gehen, Strecken, Putzen.
