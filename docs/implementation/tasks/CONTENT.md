@@ -10,9 +10,10 @@
 ## `AUDIO-03` · `P2` · `BLOCKED` — TTS / Voice (`qwen3-tts`)
 - Geparkt für Stufe 3/5 (nicht gestrichen).
 
-## `CNT-QUEST-02` · `P1` · `OPEN` — Datenpaket für 6 temporäre Glücks-Events (DE/EN, `needsReview`)
+## `CNT-QUEST-02` · `P1` · `READY_FOR_QM` — Datenpaket für 6 temporäre Glücks-Events (DE/EN, `needsReview`)
+- **Commit-SHA:** `40a5107984c4e5cca6f9c6381de81078cb18c7e4`
 - **Ziel-Dateien:** `docs/content_review/quests/lucky_encounters.json` (neu)
-- 6 zeit-/orts-/wetterabhängige Glücks-Events (Entlaufener Hund, Regen-Kurier, Straßenmusiker, Flohmarkt, Zeitungsrunde, Einkaufstüten; `needsReview`).
+- 6 zeit-/orts-/wetterabhängige Glücks-Events (Entlaufener Hund, Regen-Kurier, Straßenmusiker, Flohmarkt, Zeitungsrunde, Einkaufstüten; `needsReview`). Schema-Selbstprüfung: 6 eindeutige IDs, DE/EN-Titel und -Beschreibungen, Szene-/Zeit-/Wetterbedingungen, Reward-Spannen, `cannabisReference: false`, alle `needsReview`. Docs-only gemäß D-076; kein CI-Lauf erforderlich.
 
 ## `CNT-DIALOG-01` · `P2` · `OPEN` — 24 humorvolle Alltags-Oneliner für `S01`/`S02`/`S05`/`S06`/`S08` (DE/EN, `needsReview`)
 - **Ziel-Dateien:** `docs/content_review/dialogs/npc_oneliners.json` (neu)
