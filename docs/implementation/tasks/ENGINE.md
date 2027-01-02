@@ -77,7 +77,9 @@
 - **Ziel-Dateien:** `test/core/sim/diagnosis/diagnosis_priority_test.dart` (neu; lesend `lib/core/sim/diagnosis/diagnosis.dart`)
 - Prüft kombinierte Stresszustände (Hitze + Trockenheit + Nährstoffmangel) auf stabile, reproduzierbare Befundreihenfolge.
 
-## `DEV-30` · `P2` · `OPEN` — `CourseUnlockService` Mehrstufen- & Seminar-Tests
+## `DEV-30` · `P2` · `IN_PROGRESS` — `CourseUnlockService` Mehrstufen- & Seminar-Tests
+- **Status:** `IN_PROGRESS`
+- **Code-SHA:** `3f30465bf60fc54a518c38d1bdba0ef996f63649`
 - **Ziel-Dateien:** `test/core/courses/course_unlock_edge_cases_test.dart` (neu; lesend `lib/core/courses/course_unlock_service.dart`)
 - Prüft Vorbedingungen über mehrere Stufen, parallele Freischaltpfade und Ablehnung bei nicht bestandener Prüfung.
 
