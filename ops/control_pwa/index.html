@@ -471,6 +471,24 @@
       const m = String(name || '').match(/\(([0-9a-fA-F]{7,40})\)/);
       return m ? m[1].toLowerCase() : '';
     }
+    function parsePubspecVersion(yaml) {
+      const m = String(yaml || '').match(/^version:\s*([^\s#]+)/m);
+      return m ? m[1].trim() : '';
+    }
+    function parseReleaseVersion(title) {
+      const m = String(title || '').match(/v(\d+\.\d+\.\d+(?:\+\d+)?(?:\s+#\d+)?)/);
+      return m ? m[1].trim() : '';
+    }
+    function parseRunId(body) {
+      const m = String(body || '').match(/Run\s+(\d+)/i);
+      return m ? m[1] : '';
+    }
+    function formatDeDateTime(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      return d.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    }
     function parseTasks(md) {
       const re = /^## `([^`]+)` · `(P[0-2])` · `([^`]+)` — (.+)$/gm;
       const tasks = []; let m;
@@ -528,16 +546,30 @@
     async function loadApkAndLinks() {
       document.getElementById('btnOpenKaggle').href = `https://github.com/${settings.repo}/actions/workflows/char-kaggle.yml`;
       try {
-        const rel = await ghFetch('/releases/tags/latest-dev-apk');
+        const [rel, pubspecTxt] = await Promise.all([
+          ghFetch('/releases/tags/latest-dev-apk'),
+          fetchRepoFileText('pubspec.yaml').catch(() => ''),
+        ]);
         latestApkSha = parseApkSha(rel.name);
+        const appVer = parseReleaseVersion(rel.name) || parsePubspecVersion(pubspecTxt);
+        const runId = parseRunId(rel.body);
         const asset = (rel.assets || []).find((a) => (a.name || '').endsWith('.apk')) || (rel.assets || [])[0];
         const url = asset ? asset.browser_download_url : (rel.html_url || '#');
         document.getElementById('btnDownloadApk').href = url;
         document.getElementById('btnDownloadApkBig').href = url;
         if (asset) {
           const mb = (asset.size / (1024 * 1024)).toFixed(1);
-          const meta = `${rel.name || asset.name} · ${mb} MB · ${timeAgo(rel.published_at)}`;
-          document.getElementById('apkBadge').textContent = `APK: ${mb} MB`;
+          const builtIso = asset.updated_at || asset.created_at || rel.published_at;
+          const verLabel = appVer ? `v${appVer}` : '';
+          const parts = [];
+          if (verLabel) parts.push(verLabel);
+          if (latestApkSha) parts.push(latestApkSha.slice(0, 7));
+          if (runId) parts.push(`Run #${runId}`);
+          parts.push(`${mb} MB`);
+          const dtStr = formatDeDateTime(builtIso);
+          parts.push(dtStr ? `${dtStr} (${timeAgo(builtIso)})` : timeAgo(builtIso));
+          const meta = parts.join(' · ');
+          document.getElementById('apkBadge').textContent = verLabel ? `${verLabel} · ${mb} MB` : `APK: ${mb} MB`;
           document.getElementById('apkMeta').textContent = meta;
           document.getElementById('apkCardMeta').textContent = meta;
         } else {

@@ -55,15 +55,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ github.sha }}
           RUN_ID: ${{ github.run_id }}
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
           APK_PATH="build/app/outputs/flutter-apk/app-release.apk"
           SHORT_SHA="${SHA:0:7}"
-          NOTES="Aktuellste gruene DEV-APK (Commit ${SHORT_SHA}, Run ${RUN_ID})."
+          APP_VERSION="$(awk '/^version:/ {print $2; exit}' pubspec.yaml || echo '1.0.0+1')"
+          TITLE="Latest DEV APK v${APP_VERSION} #${RUN_NUMBER} (${SHORT_SHA})"
+          NOTES="Aktuellste gruene DEV-APK v${APP_VERSION} (Build #${RUN_NUMBER}, Commit ${SHORT_SHA}, Run ${RUN_ID})."
           if gh release view latest-dev-apk >/dev/null 2>&1; then
             gh release upload latest-dev-apk "$APK_PATH" --clobber
-            gh release edit latest-dev-apk --title "Latest DEV APK (${SHORT_SHA})" --notes "$NOTES" --prerelease
+            gh release edit latest-dev-apk --title "$TITLE" --notes "$NOTES" --prerelease
           else
-            gh release create latest-dev-apk "$APK_PATH" --title "Latest DEV APK (${SHORT_SHA})" --notes "$NOTES" --prerelease --latest=false
+            gh release create latest-dev-apk "$APK_PATH" --title "$TITLE" --notes "$NOTES" --prerelease --latest=false
           fi
 
       - name: Write APK job summary
