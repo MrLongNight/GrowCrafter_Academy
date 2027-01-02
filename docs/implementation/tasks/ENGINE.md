@@ -41,7 +41,9 @@
 
 ## `DEV-28` · `P1` · `IN_PROGRESS` — `ExamPoolLoader` & `ExamEngine` Randfall-Tests
 - **Status:** `IN_PROGRESS`
+- **Status:** `READY_FOR_QM`
 - **Code-SHA:** `f86685153354cb62488ce959eb0a4342b037ce13`
+- **CI-Nachweis:** `DEV · Build Pipeline` #737 (`53276665785`, `SUCCESS`) auf Nachfolge-Commit `1073591f436a31f3a74be5caf2fd5d3bc485fcff`; der Task-Code-SHA ist dessen Vorfahr.
 - **Ziel-Dateien:** `test/core/courses/exam_pool_edge_cases_test.dart` (neu; lesend `lib/data/content/exam_pool_loader.dart`, `lib/core/courses/exam_engine.dart`)
 - Deterministische Tests für fehlendes Asset, ungültiges JSON, zu wenig Fragen, doppelte IDs und reproduzierbare Ziehung per `SeededRng`.
 
