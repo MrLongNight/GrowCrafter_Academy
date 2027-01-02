@@ -180,6 +180,7 @@ jobs:
           import shutil
           import subprocess
           import sys
+          import time
           from pathlib import Path
 
           def detect_username() -> str:
@@ -274,6 +275,30 @@ jobs:
           if res.returncode != 0:
               sys.exit(res.returncode)
 
+          # F2: dataset processing is asynchronous. Wait for status ready before
+          # the GPU job can start, so the kernel never reads an old dataset version.
+          ready = False
+          for attempt in range(1, 37):
+              st = subprocess.run(
+                  ["kaggle", "datasets", "status", dataset_id],
+                  capture_output=True,
+                  text=True,
+                  timeout=30,
+                  check=False,
+              )
+              status_text = (st.stdout + " " + st.stderr).strip()
+              print(f"[dataset {attempt}] {status_text}")
+              low = status_text.lower()
+              if st.returncode == 0 and "ready" in low and "not ready" not in low:
+                  ready = True
+                  break
+              if any(tok in low for tok in ("error", "cancel", "failed")):
+                  break
+              time.sleep(5)
+          if not ready:
+              print(f"::error::Kaggle dataset {dataset_id} did not reach status ready.")
+              sys.exit(1)
+
           gh_summary = os.environ.get("GITHUB_STEP_SUMMARY")
           if gh_summary:
               rep = json.loads(Path("preprocess-out/preprocess_report.json").read_text(encoding="utf-8"))
@@ -310,6 +335,7 @@ jobs:
       INPUT_TIMEOUT_SECONDS: ${{ needs.resolve-params.outputs.timeout_seconds }}
       RAW_ARTIFACT_NAME: ${{ needs.resolve-params.outputs.raw_artifact_name }}
       CHARACTER_ID: ${{ needs.resolve-params.outputs.character_id }}
+      REQUEST_ID: ${{ needs.resolve-params.outputs.request_id }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -483,6 +509,45 @@ jobs:
           )
           PY
 
+          if [ "${INPUT_MODE}" = "trellis2_infer" ]; then
+            if [ -z "${REQUEST_ID:-}" ]; then
+              echo "::error::Missing request_id for trellis2_infer."
+              exit 1
+            fi
+            # F2: never start a kernel while the dataset version is still processing.
+            DS_READY=0
+            for attempt in $(seq 1 36); do
+              ds_status="$(kaggle datasets status "${DATASET_ID}" 2>&1 || true)"
+              echo "[dataset ${attempt}] ${ds_status}"
+              ds_lower="$(echo "${ds_status}" | tr '[:upper:]' '[:lower:]')"
+              if echo "${ds_lower}" | grep -q 'ready' && ! echo "${ds_lower}" | grep -q 'not ready'; then
+                DS_READY=1
+                break
+              fi
+              if echo "${ds_lower}" | grep -qE 'error|cancel|failed'; then
+                break
+              fi
+              sleep 5
+            done
+            if [ "${DS_READY}" != "1" ]; then
+              echo "::error::Kaggle dataset ${DATASET_ID} did not reach status ready before kernel push."
+              exit 1
+            fi
+
+            # F3: hash the staged image the kernel will read and inject it together
+            # with the dispatch request_id into the kernel source.
+            rm -rf /tmp/gca-dataset-check
+            mkdir -p /tmp/gca-dataset-check
+            kaggle datasets download -d "${DATASET_ID}" -p /tmp/gca-dataset-check --unzip
+            EXPECTED_SHA="$(python3 tools/character_factory/kaggle/kernel_provenance.py sha256 /tmp/gca-dataset-check/apose_trellis2_1024.png)"
+            echo "Dataset input SHA-256: ${EXPECTED_SHA}"
+            python3 tools/character_factory/kaggle/kernel_provenance.py inject \
+              tools/character_factory/kaggle/trellis2_infer.py \
+              --out /tmp/gca-kaggle-kernel/trellis2_infer.py \
+              --expected-sha "${EXPECTED_SHA}" \
+              --request-id "${REQUEST_ID}"
+          fi
+
           echo "Pushing private kernel ${KERNEL_ID} (mode=${INPUT_MODE}, GPU T4 x2, internet=true)..."
           push_out="$(kaggle kernels push -p /tmp/gca-kaggle-kernel -t "${TIMEOUT_SEC}" 2>&1)" || {
             echo "${push_out}" | tee kaggle-out/push_error.log
@@ -508,8 +573,25 @@ jobs:
             echo "[${ELAPSED}s] ${status_out}" | tee -a kaggle-out/status.log
             lower="$(echo "${status_out}" | tr '[:upper:]' '[:lower:]')"
             if echo "${lower}" | grep -q 'complete'; then
-              final_status="complete"
-              break
+              if [ "${INPUT_MODE}" = "trellis2_infer" ] || [ "${INPUT_MODE}" = "trellis2_collect" ]; then
+                # F3: "complete" can still be the previous kernel version. Accept only
+                # outputs whose infer_report.json carries this dispatch's request_id.
+                rm -rf kaggle-out/probe
+                mkdir -p kaggle-out/probe
+                if kaggle kernels output "${KERNEL_ID}" -p kaggle-out/probe >/dev/null 2>&1 \
+                  && python3 tools/character_factory/kaggle/kernel_provenance.py check-report \
+                       kaggle-out/probe/infer_report.json --request-id "${REQUEST_ID}" >/dev/null 2>&1; then
+                  echo "[${ELAPSED}s] Kernel output request_id matches ${REQUEST_ID}."
+                  rm -rf kaggle-out/probe
+                  final_status="complete"
+                  break
+                fi
+                rm -rf kaggle-out/probe
+                echo "[${ELAPSED}s] Kernel reports complete, but infer_report.json request_id != ${REQUEST_ID} (stale run); continuing to poll."
+              else
+                final_status="complete"
+                break
+              fi
             fi
             if echo "${lower}" | grep -qE 'error|cancel|failed'; then
               final_status="failed"
@@ -551,6 +633,11 @@ jobs:
                   print("::error::infer_report.json missing from kernel outputs.")
                   sys.exit(1)
               report = json.loads(report_path.read_text(encoding="utf-8"))
+              expected_request_id = os.environ.get("REQUEST_ID", "").strip()
+              got_request_id = str(report.get("request_id") or "").strip()
+              if expected_request_id and got_request_id != expected_request_id:
+                  print(f"::error::infer_report.json belongs to request '{got_request_id}', expected '{expected_request_id}'.")
+                  sys.exit(1)
               glb_path = Path("kaggle-out/char15c_apose_raw.glb")
               metrics = report.get("glb_metrics", {})
               summary = "\n".join(
@@ -558,6 +645,8 @@ jobs:
                       f"## CHAR · TRELLIS.2 Image-to-3D Result ({os.environ.get('CHARACTER_ID', 'c01')})",
                       "",
                       f"- **Status:** `{report.get('status')}`",
+                      f"- **Request ID:** `{report.get('request_id')}`",
+                      f"- **Input SHA-256:** `{str(report.get('input_sha256') or '')[:16]}...`",
                       f"- **Tier:** `{report.get('selected_tier')}`",
                       f"- **Total Runtime:** `{report.get('total_runtime_seconds')}s` (setup `{report.get('setup_seconds')}s`, inference `{report.get('inference_seconds')}s`)",
                       f"- **Peak VRAM:** `{report.get('max_peak_vram_mib')} MiB`",

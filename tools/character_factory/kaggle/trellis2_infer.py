@@ -14,6 +14,7 @@ Design goals:
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import os
 import shutil
@@ -42,6 +43,10 @@ MODEL_FILES = [
 ]
 
 BASE_SEED = int(os.environ.get("GCA_SEED", "42"))
+# Provenance placeholders: the workflow injects the dataset image SHA-256 and the
+# dispatch request_id before pushing this kernel (CHARACTER_PIPELINE_REVIEW F3).
+EXPECTED_INPUT_SHA = "__EXPECTED_SHA__"
+REQUEST_ID = "__REQUEST_ID__"
 COMFY_PORT = 8188
 COMFY_BASE_URL = f"http://127.0.0.1:{COMFY_PORT}"
 
@@ -116,22 +121,36 @@ class VramMonitor:
 
 
 def find_input_image() -> Path:
-    candidates = [
-        Path("/kaggle/input/gca-char-15c-input/apose_trellis2_1024.png"),
-        Path("/kaggle/input/datasets/vinylkulturtv/gca-char-15c-input/apose_trellis2_1024.png"),
-    ]
-    for p in candidates:
-        if p.is_file():
-            return p
-    for root in [Path("/kaggle/input")]:
-        if root.exists():
-            matches = sorted(root.rglob("apose_trellis2_1024.png"))
-            if matches:
-                return matches[0]
-            any_png = sorted(root.rglob("*.png"))
-            if any_png:
-                return any_png[0]
+    """Find the staged preprocessed image. Never falls back to any other PNG."""
+    root = Path("/kaggle/input")
+    if root.exists():
+        matches = sorted(root.rglob("apose_trellis2_1024.png"))
+        if matches:
+            return matches[0]
     raise FileNotFoundError("Could not find apose_trellis2_1024.png under /kaggle/input")
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def verify_provenance(input_img: Path) -> str:
+    """Abort when the kernel was not injected or the input image changed."""
+    if len(EXPECTED_INPUT_SHA) != 64 or any(c not in "0123456789abcdef" for c in EXPECTED_INPUT_SHA):
+        raise RuntimeError("Kernel provenance missing: expected input SHA-256 was not injected. Aborting.")
+    if not REQUEST_ID or REQUEST_ID.startswith("__"):
+        raise RuntimeError("Kernel provenance missing: request_id was not injected. Aborting.")
+    actual_sha = sha256_file(input_img)
+    if actual_sha != EXPECTED_INPUT_SHA:
+        raise RuntimeError(
+            "Input image SHA-256 mismatch: expected "
+            f"{EXPECTED_INPUT_SHA}, got {actual_sha}. Old dataset version or wrong image; aborting."
+        )
+    return actual_sha
 
 
 def pick_scratch_dir() -> tuple[Path, bool]:
@@ -610,6 +629,7 @@ def main() -> int:
 
     report: dict[str, Any] = {
         "task": "CHAR-15C",
+        "request_id": REQUEST_ID,
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "status": "failed",
         "pinned": {
@@ -626,6 +646,9 @@ def main() -> int:
         input_img = find_input_image()
         log(f"Found preprocessed input image: {input_img} ({input_img.stat().st_size} bytes)")
         report["input_image"] = str(input_img)
+        report["expected_input_sha256"] = EXPECTED_INPUT_SHA
+        report["input_sha256"] = verify_provenance(input_img)
+        log(f"Provenance OK: request_id={REQUEST_ID} input_sha256={report['input_sha256']}")
 
         t_setup0 = time.monotonic()
         comfy_dir = install_comfyui(scratch)
