@@ -8,6 +8,7 @@
     "D3D": true
   },
   "watchdogAlerts": true,
+  "sleepMinutes": 20,
   "updatedBy": "antigravity",
   "updatedAt": "2027-01-02T04:00:00Z",
   "reason": "Normal operation"

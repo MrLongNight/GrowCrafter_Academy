@@ -22,7 +22,7 @@ Wenn ich einen Befehl mit / oder $ starte (z. B. /gca_cgpt_engine, /gca_cgpt_wor
 
 > **3-Zustands-Steuerung (`ops/pipeline_control.json`):**
 > - **`RUNNING`**: Normaler Lauf → danach **`+9 Minuten`** neu planen.
-> - **`SLEEP` (Schlummer-Modus)**: Keine Arbeit, 0 Alerts → danach **`+60 Minuten`** neu planen (wacht bei `START_ALL` automatisch wieder auf!).
+> - **`SLEEP` (Schlummer-Modus)**: Keine Arbeit, 0 Alerts → danach **`+<sleepMinutes> Minuten`** (Default **`+20 Min.`**, wählbar `15/20/30 Min.`) neu planen (wacht bei `START_ALL` automatisch wieder auf!).
 > - **`PAUSED` (`STOP_ALL`)**: Hard-Stop → Aufgabe **nicht** neu planen.
 >
 > **Einschränkung:** Prompt-/Workflow-Skills laufen sofort; lokale Python-/Bash-Skripte führt ChatGPT Free nicht selbst aus. Für 3D-Charakter-Builds trägt `/gca_cgpt_world` stattdessen den Auftrag in `tools/character_factory/kaggle/dispatch_queue.json` ein — GitHub Actions startet `CHAR · Kaggle GPU Pipeline` dann vollautomatisch.

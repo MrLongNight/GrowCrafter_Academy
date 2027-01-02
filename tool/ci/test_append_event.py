@@ -28,6 +28,8 @@ class TestAppendEvent(unittest.TestCase):
             self.assertEqual(len(read_tail(p, 1)), 1)
 
     def test_invalid_lane_raises(self) -> None:
+        e_d3d = build_event(agent="gca_fb_3d", lane="D3D", task="D3D-RIG-01", event="READY_FOR_QM")
+        self.assertEqual(e_d3d["lane"], "D3D")
         with self.assertRaises(ValueError):
             build_event(agent="x", lane="UNKNOWN", event="TEST")
 

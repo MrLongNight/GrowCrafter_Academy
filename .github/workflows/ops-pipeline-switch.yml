@@ -13,6 +13,15 @@ on:
           - "START_ALL"
           - "STOP_ALL"
           - "PAUSE_ALERTS_ONLY"
+      sleep_minutes:
+        description: "SLEEP interval in minutes (used when action=SLEEP)"
+        required: false
+        type: choice
+        default: "20"
+        options:
+          - "15"
+          - "20"
+          - "30"
       reason:
         description: "Optional short reason"
         required: false
@@ -46,11 +55,12 @@ jobs:
       - name: Update pipeline control & log event
         env:
           ACTION: ${{ inputs.action }}
+          SLEEP_MINUTES: ${{ inputs.sleep_minutes }}
           REASON: ${{ inputs.reason }}
           ACTOR: ${{ github.actor }}
         run: |
           set -euo pipefail
-          STATUS_LINE="$(python3 tool/ci/pipeline_control.py --action "${ACTION}" --actor "${ACTOR}" --reason "${REASON}")"
+          STATUS_LINE="$(python3 tool/ci/pipeline_control.py --action "${ACTION}" --sleep-minutes "${SLEEP_MINUTES}" --actor "${ACTOR}" --reason "${REASON}")"
           echo "${STATUS_LINE}"
           python3 tool/ci/append_event.py --agent pipeline-switch --lane OPS --event "${ACTION}" --note "${REASON}"
           if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then

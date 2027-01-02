@@ -143,3 +143,9 @@
      - **Freebuff (`fb`):** `gca_fb_ops`, `gca_fb_cifix`, `gca_fb_3d` (`.agents/skills/`).
      - **Antigravity (`agy`):** `gca_agy_ctrl`, `gca_agy_plan`, `gca_agy_clean` (Alt-Skills `gca`, `gca_manager`, `gca_clean`, `gca_check`, `gca_hour`, `gca_check_10..50` entfernt).
   3. **Tooling-Bewertung (`agentrelay.com` vs. DIY):** Die 0-€ GitHub-native DIY-Pipeline (`main` + `ops/pipeline_control.json` + `ops/events.ndjson` + `ops-watchdog.yml` + `ntfy`) bleibt aktiv, da sie 100 % Cloud-/Mobile-fähig ohne Always-on-PC oder bezahlte Desktop-Bridge läuft. `agentrelay.com` (`AgentWorkforce/relay`) wird erst bei einem künftigen Umstieg auf mehrere parallele lokale CLI-Agents wieder geprüft.
+
+## D-084 — `GCA Pipeline Control` PWA, kürzerer `SLEEP` (`20 Min.`) & volle `D3D`-Integration (2027-01-02)
+- **Entscheidung:**
+  1. **Kürzerer `SLEEP`-Takt:** Standard von `60 Min.` auf **`20 Min.`** gesenkt (wählbar `15 / 20 / 30 Min.` in `ops-pipeline-switch.yml`, `pipeline_control.py --sleep-minutes` und der Control-PWA). Freebuff-Agents beenden sich bei `SLEEP` weiterhin sofort (`Exit 20`).
+  2. **Volle `D3D`-Lane-Integration (`/gca_fb_3d`):** `3D_DESIGNER.md` ist als 4. Lane in `append_event.py` (`VALID_LANES`), `check_workstock.py` (`optionalLanes`), `ci_status.py` (Commits `[D3D-*]` zählen als Spezialisten-Arbeit, eigene `D3D:`-Statuszeile), `notify_gate.py` (`d3d-ready`, `d3d-review`, `backlog-low:D3D`) und `BACKLOG.md` (`## Reserve \`D3D\``) integriert.
+  3. **Mobile Control-PWA (`ops/control_pwa/`):** Installierbare Dark-Mode-Android-Web-App (GitHub Pages via `.github/workflows/ops-control-pwa-pages.yml`) mit 1-Tap `START / SLEEP / STOP / ALERTS`, 4-Lane-Übersicht, zentralem `ntfy`-SSE-Alert-Feed + PWA-Benachrichtigungen, APK-Build/-Download und Prompt-Copier.

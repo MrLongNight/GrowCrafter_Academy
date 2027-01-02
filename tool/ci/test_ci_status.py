@@ -113,6 +113,29 @@ class CiStatusTest(unittest.TestCase):
         self.assertIn("OPEN E/W/C: 1/1/1", lines[2])
         self.assertIn("BACKLOG E/W/C: 0/0/0", lines[3])
 
+    def test_d3d_backlog_and_report_line(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_minimal_lanes(root)
+            d3d_path = root / "docs" / "implementation" / "tasks" / "3D_DESIGNER.md"
+            d3d_path.write_text(
+                "## `D3D-RIG-01` · `P0` · `OPEN` — Rig\n"
+                "## `D3D-FACE-01` · `P0` · `REVIEW` — Face\n",
+                encoding="utf-8",
+            )
+            (root / "docs" / "implementation" / "BACKLOG.md").write_text(
+                "## Reserve `D3D`\n"
+                "## `D3D-CHAR-02` · `P1` · `OPEN` — Next\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(collect_backlog_counts(root)["D3D"], 1)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = main(["--repo", str(root), "--skip-gh"])
+            output = buf.getvalue()
+        self.assertEqual(rc, 0)
+        self.assertIn("D3D: OPEN=1 | REWORK=0 | READY=0 | REVIEW=1 | BACKLOG=1", output)
+
 
 if __name__ == "__main__":
     unittest.main()

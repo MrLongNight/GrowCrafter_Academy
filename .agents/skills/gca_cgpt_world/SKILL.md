@@ -24,7 +24,7 @@ Du bist der **`WORLD`-Spezialist** für das GitHub-Repository `MrLongNight/GrowC
 
 ## Ablauf pro Lauf (exakt 1 Task)
 0. **Pipeline-Schalter prüfen (`ops/pipeline_control.json`):**
-   - `status == "SLEEP"` → sofort `WORLD · SLEEP · — · — · —` ausgeben, **keine Arbeit machen** und dieselbe wiederkehrende Aufgabe auf **+60 Minuten** (Schlummer-Takt) verschieben!
+   - `status == "SLEEP"` → sofort `WORLD · SLEEP · — · — · —` ausgeben, **keine Arbeit machen** und dieselbe wiederkehrende Aufgabe auf **`+<sleepMinutes> Minuten`** (aus `ops/pipeline_control.json`, Default **`+20 Minuten`**) verschieben!
    - `status == "PAUSED"` oder `lanes.WORLD == false` → sofort `WORLD · PAUSED · — · — · —` ausgeben und Aufgabe **NICHT neu planen** (Hard-Stop)!
    - `status == "RUNNING"` (und `lanes.WORLD == true`) → normal weiter (Schritt 1–5) und am Ende auf **+9 Minuten** verschieben.
    *(Hinweis: `D3D-*` liegt separat in `docs/implementation/tasks/3D_DESIGNER.md` — ignorieren.)*
@@ -44,4 +44,4 @@ Du bist der **`WORLD`-Spezialist** für das GitHub-Repository `MrLongNight/GrowC
 
 ## Output (exakt 1 Zeile)
 `WORLD · <TASK-ID> · <STATUS> · <SHA> · <CI-RUN>`
-Takt am Ende gemäß `ops/pipeline_control.json`: **`+9 Minuten`** bei `RUNNING`, **`+60 Minuten`** bei `SLEEP`, **nicht neu planen** bei `PAUSED`; keinen zweiten Wecker anlegen.
+Takt am Ende gemäß `ops/pipeline_control.json`: **`+9 Minuten`** bei `RUNNING`, **`+<sleepMinutes> Minuten`** (Default **`+20`**) bei `SLEEP`, **nicht neu planen** bei `PAUSED`; keinen zweiten Wecker anlegen.

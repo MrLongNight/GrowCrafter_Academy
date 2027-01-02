@@ -26,7 +26,7 @@ from check_workstock import LANES, inspect_workstock  # noqa: E402
 DEFAULT_REPO = Path(__file__).resolve().parents[2]
 DEFAULT_SLUG = "MrLongNight/GrowCrafter_Academy"
 NON_SPECIALIST_GREP = (
-    r"^(\[CI-FIX\]|\[QM\]|\[D3D-|ops\(pipeline\):|docs\(manager\):|docs\(ops\):|docs\(workflow\):|"
+    r"^(\[CI-FIX\]|\[QM\]|ops\(pipeline\):|docs\(manager\):|docs\(ops\):|docs\(workflow\):|"
     r"docs\(3d-ops\):|docs\(audit\):|docs\(plan\):|feat\(ops\):|"
     r"feat\(char-pipeline\):|chore\(clean\):|chore\(cleanup\):)"
 )
@@ -34,10 +34,17 @@ LANE_TAG_GREP: dict[str, str] = {
     "ENGINE": r"^\[(ENG-|DEV-|GAME-|ENGINE)",
     "WORLD": r"^\[(WLD-|WORLD-|CHAR-|PLANT-|ASSETS-)",
     "CONTENT": r"^\[(CNT-|CONTENT-|AUDIO-)",
+    "D3D": r"^\[D3D-",
+}
+LANE_TASK_FILES: dict[str, str] = {
+    "ENGINE": "ENGINE.md",
+    "WORLD": "WORLD.md",
+    "CONTENT": "CONTENT.md",
+    "D3D": "3D_DESIGNER.md",
 }
 _APK_SHA_RE = re.compile(r"\(([0-9a-fA-F]{7,40})\)")
 _GITHUB_SLUG_RE = re.compile(r"github\.com[:/](?P<slug>[^/\s]+/[^/\s]+?)(?:\.git)?/?$")
-_BACKLOG_SECTION_RE = re.compile(r"^## Reserve `(?P<lane>ENGINE|WORLD|CONTENT)`\s*$")
+_BACKLOG_SECTION_RE = re.compile(r"^## Reserve `(?P<lane>ENGINE|WORLD|CONTENT|D3D|3D_DESIGNER)`\s*$")
 
 
 def _run(cmd: list[str], cwd: Path, timeout: int = 20) -> tuple[int, str]:
@@ -129,7 +136,7 @@ def lane_last_specialist_commit_age(
     file_sha, file_age = _parse_git_commit_age(
         repo,
         now_utc,
-        path_filter=f"docs/implementation/tasks/{lane}.md",
+        path_filter=f"docs/implementation/tasks/{LANE_TASK_FILES.get(lane, f'{lane}.md')}",
     )
     tag_pat = LANE_TAG_GREP.get(lane)
     tag_sha: str | None = None
@@ -175,7 +182,10 @@ def collect_backlog_counts(repo: Path) -> dict[str, int]:
     for line in lines:
         section_match = _BACKLOG_SECTION_RE.match(line.strip())
         if section_match:
-            active_lane = section_match.group("lane")
+            raw_lane = section_match.group("lane")
+            active_lane = "D3D" if raw_lane in ("D3D", "3D_DESIGNER") else raw_lane
+            if active_lane == "D3D":
+                counts.setdefault("D3D", 0)
             continue
         if line.startswith("## ") and line.startswith("## `") and active_lane in counts:
             counts[active_lane] += 1
@@ -374,7 +384,7 @@ def collect_status(
         git_info["idleMinutes"],
         idle_stop_minutes,
     )
-    return {
+    status: dict[str, Any] = {
         "head": git_info["head"],
         "lastSpecialistSha": git_info["lastSpecialistSha"],
         "idleMinutes": git_info["idleMinutes"],
@@ -390,6 +400,10 @@ def collect_status(
         "backlog": backlog,
         "stalled": git_info["stalled"],
     }
+    optional_d3d = workstock.get("optionalLanes", {}).get("D3D")
+    if optional_d3d:
+        status["d3d"] = {**optional_d3d, "BACKLOG": backlog.get("D3D", 0)}
+    return status
 
 
 def format_report(data: dict[str, Any]) -> str:
@@ -434,6 +448,13 @@ def format_report(data: dict[str, Any]) -> str:
         f"STALLED: {stalled_text}",
         f"FAILED: {failed_text}",
     ]
+    d3d = data.get("d3d")
+    if isinstance(d3d, dict):
+        lines.append(
+            f"D3D: OPEN={d3d.get('OPEN', 0)} | REWORK={d3d.get('REWORK', 0)} | "
+            f"READY={d3d.get('READY_FOR_QM', 0)} | REVIEW={d3d.get('REVIEW', 0)} | "
+            f"BACKLOG={d3d.get('BACKLOG', 0)}"
+        )
     ws_errors = data.get("workstockErrors") or []
     if ws_errors:
         lines.append(f"WORKSTOCK_ERRORS: {len(ws_errors)}")

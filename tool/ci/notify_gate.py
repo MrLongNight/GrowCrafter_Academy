@@ -101,6 +101,8 @@ def evaluate_alerts(
     latest_dev_run: dict[str, Any] | None,
     latest_char_run: dict[str, Any] | None,
     apk_sha: str | None,
+    d3d_counts: dict[str, int] | None = None,
+    d3d_backlog: int | None = None,
     stall_minutes: int = 45,
     ci_red_minutes: int = 30,
     backlog_min: int = 6,
@@ -228,6 +230,50 @@ def evaluate_alerts(
                 }
             )
 
+    # 6. 3D Designer (D3D) lane alerts
+    if d3d_counts:
+        d3d_ready = int(d3d_counts.get("READY_FOR_QM", 0))
+        if d3d_ready > 0:
+            alerts.append(
+                {
+                    "key": "d3d-ready",
+                    "one_shot": False,
+                    "cooldown_minutes": 180,
+                    "title": f"GCA: 3D-Designer READY_FOR_QM ({d3d_ready})",
+                    "priority": "high",
+                    "tags": "art,white_check_mark",
+                    "message": f"3D_DESIGNER.md hat {d3d_ready} Aufgabe(n) bereit zur QM-Pruefung (/gca_fb_ops).",
+                    "click": f"https://github.com/{slug}/blob/main/docs/implementation/tasks/3D_DESIGNER.md",
+                }
+            )
+        d3d_review = int(d3d_counts.get("REVIEW", 0))
+        if d3d_review > 0:
+            alerts.append(
+                {
+                    "key": "d3d-review",
+                    "one_shot": False,
+                    "cooldown_minutes": 360,
+                    "title": f"GCA: 3D-Abnahme wartet ({d3d_review})",
+                    "priority": "high",
+                    "tags": "eyes,art",
+                    "message": f"3D_DESIGNER.md hat {d3d_review} 3D-Asset(s) im Status REVIEW — bitte in Control App / Chat abnehmen.",
+                    "click": f"https://github.com/{slug}/blob/main/docs/implementation/tasks/3D_DESIGNER.md",
+                }
+            )
+    if d3d_backlog is not None and d3d_backlog < 3:
+        alerts.append(
+            {
+                "key": "backlog-low:D3D",
+                "one_shot": False,
+                "cooldown_minutes": backlog_cooldown_minutes,
+                "title": f"GCA: BACKLOG LOW (D3D: {d3d_backlog})",
+                "priority": "high",
+                "tags": "clipboard,art",
+                "message": "3D-Designer Reserve unter 3 — bitte /gca_agy_ctrl plan ausfuehren.",
+                "click": f"https://github.com/{slug}/blob/main/docs/implementation/BACKLOG.md",
+            }
+        )
+
     return alerts
 
 
@@ -298,6 +344,8 @@ def gather_live_inputs(repo: Path, now_utc: datetime) -> dict[str, Any]:
         "latest_dev_run": latest_dev,
         "latest_char_run": latest_char,
         "apk_sha": apk_sha,
+        "d3d_counts": workstock.get("optionalLanes", {}).get("D3D"),
+        "d3d_backlog": backlog_counts.get("D3D"),
     }
 
 
@@ -334,6 +382,8 @@ def main() -> int:
         latest_dev_run=live["latest_dev_run"],
         latest_char_run=live["latest_char_run"],
         apk_sha=live["apk_sha"],
+        d3d_counts=live.get("d3d_counts"),
+        d3d_backlog=live.get("d3d_backlog"),
         stall_minutes=args.stall_minutes,
         ci_red_minutes=args.ci_red_minutes,
         backlog_min=args.backlog_min,

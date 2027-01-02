@@ -29,13 +29,14 @@ Rolle: **Freebuff Chat 1** (Aufgaben prüfen, abnehmen, `REWORK` setzen & häppc
 4. **Aufgaben häppchenweise freigeben (`BACKLOG.md` → `tasks/<LANE>.md`):**
    Für jede Lane (`ENGINE`, `WORLD`, `CONTENT`):
    - Wenn `OPEN < 6` (insbes. `< 4`), verschiebe die obersten kollisionsfreien Tasks aus `docs/implementation/BACKLOG.md` (`## Reserve \`<LANE>\``) **unverändert** in `docs/implementation/tasks/<LANE>.md` und entferne sie aus `BACKLOG.md`, bis jede Lane **`6 OPEN`** hat.
+   - Für **`D3D` (`3D_DESIGNER.md`)**: Wenn `OPEN < 3`, aus `## Reserve \`D3D\`` nach `3D_DESIGNER.md` nachschieben; bei Reserve `< 3` → `BACKLOG LOW (D3D) → /gca_agy_ctrl plan` melden.
    - Exaktes Überschriftenformat beibehalten: `## \`ID\` · \`P0-2\` · \`STATUS\` — Titel`
    - Wenn die Reserve einer Lane in `BACKLOG.md` unter **`6`** fällt: im Output `BACKLOG LOW (<LANE>) → /gca_agy_ctrl plan` melden.
 5. **Validieren & Pushen:**
    `python3 tool/ci/check_workstock.py --min-open 6` (Exit 0 Pflicht!)
    Doku-Commit `docs(ops): QM check & refill lanes [skip ci]` und `git push origin main`.
 6. **Kompakte Ausgabe (max. 8 Zeilen):**
-   `Closed · REWORK · Released E/W/C · OPEN E/W/C · BACKLOG E/W/C · STALLED · CEO-Aktion`
+   `Closed · REWORK · Released E/W/C/D3D · OPEN E/W/C/D3D · BACKLOG E/W/C/D3D · STALLED · CEO-Aktion`
 
 ## Hard Rules
 - **NIEMALS** Tasks ohne erfülltes 3-Punkte-QM-Gate schließen.

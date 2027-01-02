@@ -103,6 +103,22 @@ class TestNotifyGate(unittest.TestCase):
                 rc = notify_gate.main()
             self.assertEqual(rc, 0)
 
+    def test_d3d_alerts(self) -> None:
+        alerts = notify_gate.evaluate_alerts(
+            now_utc=self.now,
+            slug="MrLongNight/GrowCrafter_Academy",
+            open_counts={"ENGINE": 6, "WORLD": 6, "CONTENT": 6},
+            lane_idle_minutes={"ENGINE": 0, "WORLD": 0, "CONTENT": 0},
+            backlog_counts={"ENGINE": 10, "WORLD": 10, "CONTENT": 10},
+            latest_dev_run=None,
+            latest_char_run=None,
+            apk_sha=None,
+            d3d_counts={"READY_FOR_QM": 1, "REVIEW": 2},
+            d3d_backlog=2,
+        )
+        keys = {a["key"] for a in alerts}
+        self.assertEqual(keys, {"d3d-ready", "d3d-review", "backlog-low:D3D"})
+
 
 if __name__ == "__main__":
     unittest.main()

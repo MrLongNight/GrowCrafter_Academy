@@ -350,3 +350,21 @@
 - EN-Spiegel für `T8_E01..04` und `T9_E01..05` (`docs/content_review/en/t8|t9/`).
 - Tier-2 Standard DE-Einheiten aus den vorhandenen DeepResearch-Dossiers (`T1_S01..07`, `T8_S01..06`, `T9_S01..06`).
 - Drive-Transfer der freigegebenen Kursdateien für Gemini Podcast („Weedify“) & Video („WeedTube“).
+
+## Reserve `D3D`
+
+## `D3D-CHAR-02` · `P0` · `OPEN` — `c07_frau_dutt_bomberjacke` nach Gesichts-JA riggen & integrieren
+- **Ziel-Dateien:** `game_assets/runtime/characters/c07/` (neu), `tools/character_factory/rig_image_to_3d_glb.py`
+- Nach CEO-Freigabe des korrigierten `D3D-FACE-01`-Vergleichsblatts mit 22 `DEF-*`-Bones & 21 CC0-UAL-Clips riggen und einbauen.
+
+## `D3D-CHAR-03` · `P1` · `OPEN` — Welle-1-NPCs (`c02`, `c06`, `c03`) Cleanup, Face-Projektion & 22-Bone-Rig
+- **Ziel-Dateien:** `game_assets/runtime/characters/c02/`, `c06/`, `c03/`
+- Roh-GLBs aus Kaggle-Batch lokal in Blender 4.2.21 LTS bereinigen, frontal projizieren (`14–16k` Tris) und Vergleichsblätter für CEO-`REVIEW` erstellen.
+
+## `D3D-PLANT-02` · `P1` · `OPEN` — 3D-Pflanzen-Baukasten Bauteile (Blätter 3/5/7/9 Finger, 5 Bud-Typen, Atlas)
+- **Ziel-Dateien:** `tools/plant_factory/`, `game_assets/runtime/plants/parts/` (neu)
+- Nach `PLANT_3D_TECHNIK_KONZEPT_V7` (Teil B2): Bauteile inkl. Vertex-Daten & LOD0/LOD1. **Blockiert bis Repo privat gestellt ist!**
+
+## `D3D-CHAR-04` · `P2` · `OPEN` — Welle-2-NPCs (`c04`, `c05`, `c08`, `c09`) Cleanup & Rig-Batch
+- **Ziel-Dateien:** `game_assets/runtime/characters/c04/`, `c05/`, `c08/`, `c09/`
+- Zweite NPC-Welle nach Abschluss und Abnahme von Welle 1.

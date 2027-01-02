@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>GCA Pipeline Control</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #131d31;
+      --card-2: #192640;
+      --border: #24334f;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.16);
+      --radius: 14px;
+      --nav-h: 64px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px; line-height: 1.4;
+      min-height: 100dvh;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px;
+      background: rgba(11, 18, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 10px var(--green);
+    }
+    .brand-dot.sleep { background: var(--blue); box-shadow: 0 0 10px var(--blue); }
+    .brand-dot.paused { background: var(--red); box-shadow: 0 0 10px var(--red); }
+    .hdr-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      min-width: 40px; height: 40px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--text); font-size: 17px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .icon-btn:active { transform: scale(0.95); }
+    main {
+      max-width: 720px; margin: 0 auto;
+      padding: 12px 12px calc(var(--nav-h) + env(safe-area-inset-bottom) + 20px);
+    }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); font-weight: 700; margin: 0 0 10px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .status-hero {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      font-weight: 800; font-size: 15px; letter-spacing: 0.02em;
+    }
+    .status-badge.running { background: var(--green-bg); color: var(--green); border: 1px solid rgba(16,185,129,.4); }
+    .status-badge.sleep { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(56,189,248,.4); }
+    .status-badge.paused { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,.4); }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .pill-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .pill {
+      flex: 1; min-height: 36px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card-2);
+      color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .pill.active {
+      background: var(--blue-bg); color: var(--blue);
+      border-color: rgba(56,189,248,.55);
+    }
+    .btn-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 9px;
+    }
+    .btn {
+      min-height: 50px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--text);
+      font-weight: 700; font-size: 14px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 8px 10px; text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.green { background: var(--green-bg); color: #34d399; border-color: rgba(16,185,129,.45); }
+    .btn.blue { background: var(--blue-bg); color: #7dd3fc; border-color: rgba(56,189,248,.45); }
+    .btn.red { background: var(--red-bg); color: #fca5a5; border-color: rgba(239,68,68,.45); }
+    .btn.amber { background: var(--amber-bg); color: #fcd34d; border-color: rgba(245,158,11,.45); }
+    .btn.purple { background: var(--purple-bg); color: #c4b5fd; border-color: rgba(167,139,250,.45); }
+    .btn.sm { min-height: 38px; font-size: 12.5px; padding: 6px 10px; }
+    .lane-strip {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    }
+    .lane-mini {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 9px 10px; cursor: pointer;
+    }
+    .lane-mini-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 700; font-size: 13px; margin-bottom: 5px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip {
+      font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: #1e293b; color: var(--muted);
+    }
+    .chip.open { background: var(--green-bg); color: #34d399; }
+    .chip.prog { background: var(--blue-bg); color: #7dd3fc; }
+    .chip.ready { background: var(--purple-bg); color: #c4b5fd; }
+    .chip.rework { background: var(--red-bg); color: #fca5a5; }
+    .chip.review { background: var(--amber-bg); color: #fcd34d; }
+    .chip.blocked { background: rgba(148,163,184,.18); color: #cbd5e1; }
+    .list-item {
+      padding: 9px 0; border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    }
+    .list-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .list-main { flex: 1; min-width: 0; }
+    .list-title { font-weight: 600; font-size: 13px; word-break: break-word; }
+    .list-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .run-dot {
+      width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; flex-shrink: 0;
+    }
+    .run-dot.success { background: var(--green); }
+    .run-dot.failure { background: var(--red); }
+    .run-dot.running { background: var(--amber); animation: pulse 1.2s infinite; }
+    .run-dot.other { background: var(--muted); }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    details.lane-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); margin-bottom: 10px; overflow: hidden;
+    }
+    details.lane-card summary {
+      list-style: none; padding: 12px 13px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    details.lane-card summary::-webkit-details-marker { display: none; }
+    .lane-body { padding: 0 13px 12px; border-top: 1px solid var(--border); }
+    .task-row {
+      padding: 8px 0; border-bottom: 1px solid rgba(36,51,79,.6);
+      font-size: 12.5px;
+    }
+    .task-row:last-child { border-bottom: 0; }
+    .prompt-card {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 11px; margin-bottom: 9px;
+    }
+    .prompt-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; font-weight: 700; font-size: 13px;
+    }
+    .prompt-code {
+      margin: 0; padding: 8px; border-radius: 8px;
+      background: #0a101d; color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; white-space: pre-wrap; word-break: break-word;
+    }
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(11, 18, 32, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .nav-btn {
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 11px; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      position: relative;
+    }
+    .nav-btn .ico { font-size: 19px; line-height: 1; }
+    .nav-btn.active { color: var(--green); }
+    .nav-badge {
+      position: absolute; top: 8px; right: calc(50% - 22px);
+      min-width: 17px; height: 17px; padding: 0 5px;
+      border-radius: 999px; background: var(--red); color: #fff;
+      font-size: 10px; font-weight: 800; display: none;
+      align-items: center; justify-content: center;
+    }
+    .nav-badge.show { display: inline-flex; }
+    dialog {
+      width: min(94vw, 480px); max-height: 90dvh; overflow-y: auto;
+      border: 1px solid var(--border); border-radius: 16px;
+      background: var(--card); color: var(--text); padding: 16px;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+    label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin: 10px 0 4px; }
+    input, select {
+      width: 100%; min-height: 42px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0a101d; color: var(--text);
+      padding: 8px 10px; font-size: 13px;
+    }
+    .toast {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px);
+      background: #1e293b; color: #f8fafc; border: 1px solid var(--green);
+      padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 12.5px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.45);
+      opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 50;
+      max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+    .hint {
+      font-size: 11.5px; color: var(--muted);
+      background: rgba(56,189,248,.08); border: 1px solid rgba(56,189,248,.22);
+      border-radius: 10px; padding: 8px 10px; margin-top: 8px;
+    }
+    a.inline-link { color: var(--blue); text-decoration: none; font-weight: 700; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .spacer { flex: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span id="hdrDot" class="brand-dot"></span>
+      <span>GCA Pipeline Control</span>
+    </div>
+    <div class="hdr-actions">
+      <button id="btnRefresh" class="icon-btn" title="Aktualisieren">↻</button>
+      <button id="btnSettings" class="icon-btn" title="Einstellungen">⚙️</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: STEUERUNG -->
+    <section id="tab-home" class="tab active">
+      <div class="card">
+        <div class="status-hero">
+          <span id="statusBadge" class="status-badge running">⏳ Lade…</span>
+          <span id="alertsPill" class="chip">Alerts: —</span>
+        </div>
+        <div id="statusMeta" class="meta">Lade ops/pipeline_control.json…</div>
+        <div id="tokenNotice" class="hint" style="display:none">
+          🔑 Für 1-Tap-Steuerung (und private Repos) bitte in <b>⚙️ Einstellungen</b> einen GitHub Fine-Grained Token hinterlegen (<code>Actions: Write</code>, <code>Contents: Read</code>).
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Pipeline-Schalter (1-Tap)</span>
+          <span id="sleepHint">SLEEP: 20m</span>
+        </div>
+        <div class="pill-row" role="group" aria-label="SLEEP Intervall">
+          <button class="pill" data-sleep="15">15 Min.</button>
+          <button class="pill active" data-sleep="20">20 Min.</button>
+          <button class="pill" data-sleep="30">30 Min.</button>
+        </div>
+        <div class="btn-grid">
+          <button class="btn green" data-switch="START_ALL">🟢 START ALL</button>
+          <button class="btn blue" data-switch="SLEEP">🌙 SLEEP</button>
+          <button class="btn red" data-switch="STOP_ALL">🔴 STOP ALL</button>
+          <button class="btn amber" data-switch="PAUSE_ALERTS_ONLY">🔕 ALERTS AUS</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Schnellaktionen</span><span id="apkBadge" class="chip">APK: —</span></div>
+        <div class="btn-grid">
+          <button id="btnWatchdog" class="btn purple">🔔 Watchdog jetzt</button>
+          <button id="btnBuildApk" class="btn green">📦 APK bauen</button>
+          <a id="btnDownloadApk" class="btn blue" href="#" target="_blank" rel="noopener">⬇️ APK laden</a>
+          <a id="btnOpenKaggle" class="btn" href="#" target="_blank" rel="noopener">🎨 3D Kaggle</a>
+        </div>
+        <div id="apkMeta" class="meta">Prüfe latest-dev-apk Release…</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>4 Lanes (Live)</span><span class="chip">Tippen für Details</span></div>
+        <div id="laneStrip" class="lane-strip"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Letzte GitHub-Actions-Runs</span><span id="runsUpdated" class="chip">—</span></div>
+        <div id="runsList"><div class="meta">Lade…</div></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LANES -->
+    <section id="tab-lanes" class="tab">
+      <div class="card">
+        <div class="card-title"><span>Alle 4 Pipeline-Lanes</span><span id="backlogTotal" class="chip">BACKLOG: —</span></div>
+        <div class="meta">Inkl. 3D Designer (<code>3D_DESIGNER.md</code>) &amp; Reserve aus <code>BACKLOG.md</code>.</div>
+      </div>
+      <div id="lanesContainer"></div>
+    </section>
+
+    <!-- TAB 3: ALERTS -->
+    <section id="tab-alerts" class="tab">
+      <div class="card">
+        <div class="card-title">
+          <span>Zentrale Benachrichtigungen</span>
+          <span id="sseStatus" class="chip">SSE: aus</span>
+        </div>
+        <div class="btn-grid">
+          <button id="btnEnableNotif" class="btn green sm">🔔 App-Alerts an</button>
+          <button id="btnTestAlert" class="btn blue sm">📨 Test-Alert</button>
+          <button id="btnMarkRead" class="btn sm">✅ Alle gelesen</button>
+          <button id="btnReloadAlerts" class="btn sm">↻ Feed laden</button>
+        </div>
+        <div class="hint">
+          Live-Pushs erscheinen direkt hier + als Android-Notification, solange die App offen/aktiv ist. Für Alerts im Standby die kostenlose <b>ntfy</b>-App auf demselben Topic abonnieren.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Alert-Verlauf (ntfy, 24h)</span><span id="alertCount" class="chip">0</span></div>
+        <div id="alertsList"><div class="meta">Trage dein <code>ntfy</code>-Topic in ⚙️ Einstellungen ein.</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Agent-Events (<code>ops/events.ndjson</code>)</span><span id="eventCount" class="chip">0</span></div>
+        <div id="eventsList"><div class="meta">Lade…</div></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: AGENTS -->
+    <section id="tab-agents" class="tab">
+      <div class="card">
+        <div class="card-title"><span>Chat-Schnellzugriff</span></div>
+        <div id="quickLinks" class="btn-grid"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>1-Tap Start-Prompts (<code>D-084</code>)</span></div>
+        <div id="promptsContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="nav-btn active" data-tab="home"><span class="ico">🎛️</span><span>Steuerung</span></button>
+    <button class="nav-btn" data-tab="lanes"><span class="ico">📋</span><span>Lanes</span></button>
+    <button class="nav-btn" data-tab="alerts">
+      <span class="ico">🔔</span><span>Alerts</span>
+      <span id="unreadBadge" class="nav-badge">0</span>
+    </button>
+    <button class="nav-btn" data-tab="agents"><span class="ico">🤖</span><span>Agents</span></button>
+  </nav>
+
+  <dialog id="settingsDialog">
+    <div class="row" style="margin-bottom:6px">
+      <strong style="font-size:16px">⚙️ Einstellungen</strong>
+      <span class="spacer"></span>
+      <button id="btnCloseSettings" class="icon-btn" style="min-width:34px;height:34px">✕</button>
+    </div>
+    <label for="sRepo">GitHub Repository (owner/repo)</label>
+    <input id="sRepo" placeholder="MrLongNight/GrowCrafter_Academy">
+
+    <label for="sToken">GitHub Fine-Grained Token (nur lokal gespeichert)</label>
+    <div class="row">
+      <input id="sToken" type="password" placeholder="github_pat_...">
+      <button id="btnToggleToken" class="icon-btn" type="button">👁️</button>
+    </div>
+
+    <label for="sNtfy">ntfy-Topic (zentrale Alerts)</label>
+    <input id="sNtfy" placeholder="z. B. gca-dein-geheimes-topic">
+
+    <label for="sRefresh">Auto-Refresh Intervall</label>
+    <select id="sRefresh">
+      <option value="0">Aus</option>
+      <option value="15">Alle 15 Sek.</option>
+      <option value="30">Alle 30 Sek.</option>
+      <option value="60">Alle 60 Sek.</option>
+    </select>
+
+    <label for="sFbOps">Quick-Link: Freebuff Ops (/gca_fb_ops)</label>
+    <input id="sFbOps" placeholder="https://freebuff.com/...">
+
+    <label for="sFbCifix">Quick-Link: Freebuff CI-Fix (/gca_fb_cifix)</label>
+    <input id="sFbCifix" placeholder="https://freebuff.com/...">
+
+    <label for="sFb3d">Quick-Link: Freebuff 3D (/gca_fb_3d)</label>
+    <input id="sFb3d" placeholder="https://freebuff.com/...">
+
+    <label for="sCgpt">Quick-Link: ChatGPT Lanes</label>
+    <input id="sCgpt" placeholder="https://chatgpt.com/...">
+
+    <div class="hint">
+      Token erstellen: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained → nur dieses Repo → <b>Actions: Read &amp; Write</b> + <b>Contents: Read</b>.
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button id="btnSaveSettings" class="btn green" style="flex:1">💾 Speichern</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'gca_ctrl_settings_v1';
+    const SEEN_ALERTS_KEY = 'gca_ctrl_seen_alerts_v1';
+    const DEFAULT_SETTINGS = {
+      repo: 'MrLongNight/GrowCrafter_Academy',
+      githubToken: '',
+      ntfyTopic: '',
+      autoRefreshSec: 30,
+      fbOpsUrl: 'https://freebuff.com/',
+      fbCifixUrl: 'https://freebuff.com/',
+      fb3dUrl: 'https://freebuff.com/',
+      cgptUrl: 'https://chatgpt.com/'
+    };
+
+    const LANE_DEFS = [
+      { key: 'ENGINE', label: 'ENGINE', file: 'ENGINE.md', icon: '⚙️' },
+      { key: 'WORLD', label: 'WORLD', file: 'WORLD.md', icon: '🌍' },
+      { key: 'CONTENT', label: 'CONTENT', file: 'CONTENT.md', icon: '📚' },
+      { key: 'D3D', label: '3D DESIGNER', file: '3D_DESIGNER.md', icon: '🎨' },
+    ];
+
+    const PROMPTS = [
+      { title: 'ChatGPT Skill-Router (Custom Instructions)', code: 'Wenn ich einen Befehl mit / oder $ starte (z. B. /gca_cgpt_engine, /gca_cgpt_world, /gca_cgpt_content) oder dich bitte, einen Skill auszuführen: Nutze den GitHub Connector, lies im Repository MrLongNight/GrowCrafter_Academy (Branch main) im Pfad .agents/skills/<skill-name>/SKILL.md die dortige Datei (sowie ggf. verlinkte Dateien im Ordner) vollständig ein und führe die darin definierten Anweisungen exakt aus.' },
+      { title: 'ChatGPT · ENGINE', code: '/gca_cgpt_engine Führe genau einen ENGINE-Lauf auf main aus (Takt gemäß ops/pipeline_control.json).' },
+      { title: 'ChatGPT · WORLD', code: '/gca_cgpt_world Führe genau einen WORLD-Lauf auf main aus (Takt gemäß ops/pipeline_control.json).' },
+      { title: 'ChatGPT · CONTENT', code: '/gca_cgpt_content Führe genau einen CONTENT-Lauf auf main aus (Takt gemäß ops/pipeline_control.json).' },
+      { title: 'Freebuff 1 · /gca_fb_ops', code: '/gca_fb_ops\nFühre einen Durchlauf aus: READY_FOR_QM (inkl. 3D_DESIGNER.md) mit dem 3-Punkte-QM-Gate prüfen, STALLED melden, Lanes aus BACKLOG.md auf 6/6/6 OPEN (+ D3D Reserve) auffüllen und check_workstock.py --min-open 6 prüfen. Kein Warten, keine PRs, max. 8 Zeilen Zusammenfassung.' },
+      { title: 'Freebuff 2 · /gca_fb_cifix (Test 3×3 Min.)', code: '/gca_fb_cifix\nPRODUKTIVTEST: Starte max. 3 Runden direkt auf main.\nWarten NUR mit: python3 tool/ci/ci_wait.py --max-seconds 180 --poll 30 --idle-stop 40\nKein rohes sleep, kein while true. Bei Exit 20 (IDLE / PIPELINE_SLEEP / PIPELINE_PAUSED) sofort 3 Zeilen Status und STOP.' },
+      { title: 'Freebuff 2 · /gca_fb_cifix (Regelbetrieb)', code: '/gca_fb_cifix\nStarte bis zu 18 Runden direkt auf main.\nWarten NUR mit: python3 tool/ci/ci_wait.py --max-seconds 600 --poll 30 --idle-stop 40\nBei Exit 20 (Idle-Stop / SLEEP / PAUSED) sofort 3 Zeilen Status ausgeben und STOP.' },
+      { title: 'Freebuff 3 · /gca_fb_3d', code: '/gca_fb_3d\nPrüfe docs/implementation/tasks/3D_DESIGNER.md und arbeite den obersten offenen/REWORK D3D-Task mit lokalem Blender 4.2.21 LTS (Cycles CPU) ab. Event in ops/events.ndjson mit --lane D3D loggen.' },
+      { title: 'Antigravity · Steuerung', code: '/gca_agy_ctrl' },
+    ];
+
+    let settings = loadSettings();
+    let selectedSleepMin = 20;
+    let refreshTimer = null;
+    let sseSource = null;
+    let swReg = null;
+    let alerts = [];
+    let seenAlertIds = loadSeenIds();
+    let unreadCount = 0;
+
+    function loadSettings() {
+      try {
+        return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') };
+      } catch {
+        return { ...DEFAULT_SETTINGS };
+      }
+    }
+    function saveSettings() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    }
+    function loadSeenIds() {
+      try { return new Set(JSON.parse(localStorage.getItem(SEEN_ALERTS_KEY) || '[]')); }
+      catch { return new Set(); }
+    }
+    function saveSeenIds() {
+      localStorage.setItem(SEEN_ALERTS_KEY, JSON.stringify([...seenAlertIds].slice(-120)));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function ghHeaders(extra = {}) {
+      const h = { Accept: 'application/vnd.github+json', ...extra };
+      if (settings.githubToken) h.Authorization = `Bearer ${settings.githubToken}`;
+      return h;
+    }
+
+    async function ghFetch(path, opts = {}) {
+      const url = `https://api.github.com/repos/${settings.repo}${path}`;
+      const res = await fetch(url, { ...opts, headers: ghHeaders(opts.headers || {}) });
+      if (!res.ok) {
+        const txt = await res.text().catch(() => '');
+        throw new Error(`HTTP ${res.status}${txt ? ': ' + txt.slice(0, 80) : ''}`);
+      }
+      if (res.status === 204) return null;
+      return res.json();
+    }
+
+    function decodeBase64Utf8(b64) {
+      const bin = atob((b64 || '').replace(/\s/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    async function fetchRepoFileText(filePath) {
+      const data = await ghFetch(`/contents/${filePath}?ref=main`);
+      return decodeBase64Utf8(data.content);
+    }
+
+    function timeAgo(iso) {
+      if (!iso) return '—';
+      const ms = Date.now() - new Date(iso).getTime();
+      const min = Math.max(0, Math.round(ms / 60000));
+      if (min < 1) return 'gerade eben';
+      if (min < 60) return `vor ${min}m`;
+      const h = Math.round(min / 60);
+      if (h < 48) return `vor ${h}h`;
+      return `vor ${Math.round(h / 24)}d`;
+    }
+
+    function parseTasks(md) {
+      const re = /^## `([^`]+)` · `(P[0-2])` · `([^`]+)` — (.+)$/gm;
+      const tasks = [];
+      let m;
+      while ((m = re.exec(md)) !== null) {
+        tasks.push({ id: m[1], prio: m[2], status: m[3], title: m[4].trim() });
+      }
+      const counts = { OPEN: 0, IN_PROGRESS: 0, READY_FOR_QM: 0, REWORK: 0, REVIEW: 0, BLOCKED: 0 };
+      for (const t of tasks) if (counts[t.status] !== undefined) counts[t.status]++;
+      return { tasks, counts };
+    }
+
+    function parseBacklogCounts(md) {
+      const out = { ENGINE: 0, WORLD: 0, CONTENT: 0, D3D: 0 };
+      let active = null;
+      for (const line of md.split(/\r?\n/)) {
+        const sm = line.trim().match(/^## Reserve `(ENGINE|WORLD|CONTENT|D3D|3D_DESIGNER)`$/);
+        if (sm) {
+          active = (sm[1] === '3D_DESIGNER') ? 'D3D' : sm[1];
+          continue;
+        }
+        if (line.startsWith('## `') && active) out[active]++;
+        else if (line.startsWith('## ')) active = null;
+      }
+      return out;
+    }
+
+    async function dispatchWorkflow(workflowFile, inputs = {}, label = workflowFile) {
+      if (!settings.githubToken) {
+        showToast('Bitte erst GitHub-Token in ⚙️ eintragen');
+        openSettings();
+        return;
+      }
+      try {
+        await ghFetch(`/actions/workflows/${workflowFile}/dispatches`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ref: 'main', inputs }),
+        });
+        showToast(`✅ ${label} ausgelöst — aktualisiere in 8s…`);
+        setTimeout(() => refreshAll(true), 8000);
+      } catch (err) {
+        showToast(`❌ Fehler: ${err.message}`);
+      }
+    }
+
+    async function loadControlState() {
+      const txt = await fetchRepoFileText('ops/pipeline_control.json');
+      const ctrl = JSON.parse(txt);
+      const status = ctrl.status || 'RUNNING';
+      const sleepMin = ctrl.sleepMinutes || 20;
+      const badge = document.getElementById('statusBadge');
+      const dot = document.getElementById('hdrDot');
+      badge.className = 'status-badge ' + status.toLowerCase();
+      dot.className = 'brand-dot ' + status.toLowerCase();
+
+      if (status === 'RUNNING') badge.textContent = '🟢 RUNNING';
+      else if (status === 'SLEEP') badge.textContent = `🌙 SLEEP (${sleepMin}m)`;
+      else badge.textContent = '🔴 PAUSED';
+
+      const alertsOn = ctrl.watchdogAlerts !== false && status === 'RUNNING';
+      const alertsPill = document.getElementById('alertsPill');
+      alertsPill.textContent = alertsOn ? 'Alerts: AN' : 'Alerts: AUS';
+      alertsPill.className = 'chip ' + (alertsOn ? 'open' : 'blocked');
+
+      document.getElementById('statusMeta').textContent =
+        `Von ${ctrl.updatedBy || '—'} · ${timeAgo(ctrl.updatedAt)}${ctrl.reason ? ' · ' + ctrl.reason : ''}`;
+      document.getElementById('tokenNotice').style.display = settings.githubToken ? 'none' : 'block';
+    }
+
+    async function loadApkAndLinks() {
+      document.getElementById('btnOpenKaggle').href =
+        `https://github.com/${settings.repo}/actions/workflows/char-kaggle.yml`;
+      try {
+        const rel = await ghFetch('/releases/tags/latest-dev-apk');
+        const asset = (rel.assets || []).find((a) => (a.name || '').endsWith('.apk')) || (rel.assets || [])[0];
+        const dl = document.getElementById('btnDownloadApk');
+        if (asset) {
+          dl.href = asset.browser_download_url;
+          const mb = (asset.size / (1024 * 1024)).toFixed(1);
+          document.getElementById('apkBadge').textContent = `APK: ${mb} MB`;
+          document.getElementById('apkMeta').textContent = `${rel.name || asset.name} · ${timeAgo(rel.published_at)}`;
+        } else {
+          dl.href = rel.html_url || '#';
+          document.getElementById('apkBadge').textContent = 'APK: fehlt';
+          document.getElementById('apkMeta').textContent = 'Kein .apk Asset im Release gefunden.';
+        }
+      } catch {
+        document.getElementById('apkBadge').textContent = 'APK: n/a';
+        document.getElementById('apkMeta').textContent = 'latest-dev-apk Release nicht erreichbar.';
+      }
+    }
+
+    async function loadRuns() {
+      const data = await ghFetch('/actions/runs?per_page=5');
+      const runs = data.workflow_runs || [];
+      document.getElementById('runsUpdated').textContent = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      const html = runs.map((r) => {
+        const cls = r.status !== 'completed' ? 'running' : (r.conclusion === 'success' ? 'success' : (r.conclusion === 'failure' ? 'failure' : 'other'));
+        const sha = (r.head_sha || '').slice(0, 7);
+        return `<div class="list-item">
+          <span class="run-dot ${cls}"></span>
+          <div class="list-main">
+            <div class="list-title">${esc(r.name || 'Workflow')}</div>
+            <div class="list-sub">${esc(sha)} · ${esc(r.conclusion || r.status)} · ${timeAgo(r.updated_at || r.created_at)}</div>
+          </div>
+          <a class="inline-link" href="${esc(r.html_url)}" target="_blank" rel="noopener">↗</a>
+        </div>`;
+      }).join('');
+      document.getElementById('runsList').innerHTML = html || '<div class="meta">Keine Runs gefunden.</div>';
+    }
+
+    async function loadLanes() {
+      const [backlogMd, ...laneTexts] = await Promise.all([
+        fetchRepoFileText('docs/implementation/BACKLOG.md').catch(() => ''),
+        ...LANE_DEFS.map((l) => fetchRepoFileText(`docs/implementation/tasks/${l.file}`).catch(() => '')),
+      ]);
+      const backlog = parseBacklogCounts(backlogMd);
+      const totalBl = Object.values(backlog).reduce((a, b) => a + b, 0);
+      document.getElementById('backlogTotal').textContent = `BACKLOG: ${totalBl}`;
+
+      const stripHtml = [];
+      const detailHtml = [];
+      LANE_DEFS.forEach((lane, i) => {
+        const { tasks, counts } = parseTasks(laneTexts[i]);
+        const bl = backlog[lane.key] || 0;
+        stripHtml.push(`<div class="lane-mini" data-jump-lane="${lane.key}">
+          <div class="lane-mini-top"><span>${lane.icon} ${lane.label}</span><span class="chip">${bl} BL</span></div>
+          <div class="chips">
+            <span class="chip open">O:${counts.OPEN}</span>
+            <span class="chip ready">Q:${counts.READY_FOR_QM}</span>
+            ${counts.REWORK ? `<span class="chip rework">RW:${counts.REWORK}</span>` : ''}
+            ${counts.REVIEW ? `<span class="chip review">RV:${counts.REVIEW}</span>` : ''}
+          </div>
+        </div>`);
+
+        const taskRows = tasks.length
+          ? tasks.map((t) => {
+              const cls = t.status === 'OPEN' ? 'open' : t.status === 'READY_FOR_QM' ? 'ready' : t.status === 'REWORK' ? 'rework' : t.status === 'REVIEW' ? 'review' : t.status === 'IN_PROGRESS' ? 'prog' : 'blocked';
+              return `<div class="task-row">
+                <div class="row" style="gap:6px;flex-wrap:wrap">
+                  <span class="chip ${cls}">${esc(t.status)}</span>
+                  <strong>${esc(t.id)}</strong>
+                  <span class="chip">${esc(t.prio)}</span>
+                </div>
+                <div style="margin-top:3px;color:var(--text)">${esc(t.title)}</div>
+              </div>`;
+            }).join('')
+          : '<div class="meta">Keine Tasks in dieser Datei.</div>';
+
+        const ghUrl = `https://github.com/${settings.repo}/blob/main/docs/implementation/tasks/${lane.file}`;
+        detailHtml.push(`<details class="lane-card" id="lane-${lane.key}" ${lane.key === 'D3D' || counts.REWORK || counts.REVIEW ? 'open' : ''}>
+          <summary>
+            <div class="row">
+              <strong>${lane.icon} ${lane.label}</strong>
+              <span class="spacer"></span>
+              <span class="chip">Reserve: ${bl}</span>
+              <a class="inline-link" href="${ghUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">GitHub ↗</a>
+            </div>
+            <div class="chips">
+              <span class="chip open">OPEN ${counts.OPEN}</span>
+              <span class="chip prog">IN_PROG ${counts.IN_PROGRESS}</span>
+              <span class="chip ready">READY ${counts.READY_FOR_QM}</span>
+              <span class="chip rework">REWORK ${counts.REWORK}</span>
+              <span class="chip review">REVIEW ${counts.REVIEW}</span>
+              <span class="chip blocked">BLOCKED ${counts.BLOCKED}</span>
+            </div>
+          </summary>
+          <div class="lane-body">${taskRows}</div>
+        </details>`);
+      });
+
+      document.getElementById('laneStrip').innerHTML = stripHtml.join('');
+      document.getElementById('lanesContainer').innerHTML = detailHtml.join('');
+      document.querySelectorAll('[data-jump-lane]').forEach((el) => {
+        el.addEventListener('click', () => {
+          switchTab('lanes');
+          const d = document.getElementById('lane-' + el.dataset.jumpLane);
+          if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        });
+      });
+    }
+
+    async function loadEvents() {
+      const txt = await fetchRepoFileText('ops/events.ndjson').catch(() => '');
+      const lines = txt.split(/\r?\n/).filter((l) => l.trim()).slice(-15).reverse();
+      document.getElementById('eventCount').textContent = String(lines.length);
+      document.getElementById('eventsList').innerHTML = lines.length
+        ? lines.map((line) => {
+            try {
+              const e = JSON.parse(line);
+              return `<div class="list-item"><div class="list-main">
+                <div class="list-title">[${esc(e.lane || 'OPS')}] ${esc(e.event || '')} ${e.task ? '· ' + esc(e.task) : ''}</div>
+                <div class="list-sub">${esc(e.agent || '')} · ${timeAgo(e.ts)}${e.note ? ' · ' + esc(e.note) : ''}</div>
+              </div></div>`;
+            } catch { return ''; }
+          }).join('')
+        : '<div class="meta">Noch keine Events.</div>';
+    }
+
+    function updateUnreadBadge() {
+      unreadCount = alerts.filter((a) => !seenAlertIds.has(a.id)).length;
+      const b = document.getElementById('unreadBadge');
+      b.textContent = unreadCount > 9 ? '9+' : String(unreadCount);
+      b.classList.toggle('show', unreadCount > 0);
+    }
+
+    function renderAlerts() {
+      document.getElementById('alertCount').textContent = String(alerts.length);
+      const list = document.getElementById('alertsList');
+      if (!settings.ntfyTopic) {
+        list.innerHTML = '<div class="meta">Trage dein <code>ntfy</code>-Topic in ⚙️ Einstellungen ein.</div>';
+        return;
+      }
+      if (!alerts.length) {
+        list.innerHTML = '<div class="meta">Keine Alerts in den letzten 24h.</div>';
+        return;
+      }
+      list.innerHTML = alerts.slice(0, 25).map((a) => {
+        const unread = !seenAlertIds.has(a.id);
+        const prioCls = a.priority >= 5 ? 'rework' : (a.priority >= 4 ? 'review' : 'prog');
+        return `<div class="list-item">
+          <div class="list-main">
+            <div class="list-title">${unread ? '🔵 ' : ''}${esc(a.title || 'GCA Alert')}</div>
+            <div class="list-sub">${esc(a.message || '')}</div>
+            <div class="chips" style="margin-top:4px">
+              <span class="chip ${prioCls}">P${a.priority || 3}</span>
+              <span class="chip">${timeAgo(a.time ? new Date(a.time * 1000).toISOString() : '')}</span>
+            </div>
+          </div>
+          ${a.click ? `<a class="inline-link" href="${esc(a.click)}" target="_blank" rel="noopener">↗</a>` : ''}
+        </div>`;
+      }).join('');
+      updateUnreadBadge();
+    }
+
+    function pushLocalNotification(a) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      const opts = {
+        body: a.message || '',
+        icon: './icon-192.png',
+        badge: './icon-192.png',
+        tag: a.id || 'gca-alert',
+        data: { url: a.click || './' },
+      };
+      if (swReg && swReg.showNotification) swReg.showNotification(a.title || 'GCA Pipeline Control', opts);
+      else try { new Notification(a.title || 'GCA Pipeline Control', opts); } catch {}
+    }
+
+    async function loadNtfyHistory() {
+      if (!settings.ntfyTopic) { renderAlerts(); return; }
+      try {
+        const res = await fetch(`https://ntfy.sh/${encodeURIComponent(settings.ntfyTopic)}/json?poll=1&since=24h`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        const items = text.split(/\r?\n/).filter(Boolean).map((l) => {
+          try { return JSON.parse(l); } catch { return null; }
+        }).filter((x) => x && x.event === 'message').reverse();
+        alerts = items;
+        renderAlerts();
+      } catch (err) {
+        document.getElementById('alertsList').innerHTML = `<div class="meta">ntfy-Feed Fehler: ${esc(err.message)}</div>`;
+      }
+    }
+
+    function connectNtfySse() {
+      if (sseSource) { sseSource.close(); sseSource = null; }
+      const pill = document.getElementById('sseStatus');
+      if (!settings.ntfyTopic) { pill.textContent = 'SSE: kein Topic'; pill.className = 'chip'; return; }
+      try {
+        sseSource = new EventSource(`https://ntfy.sh/${encodeURIComponent(settings.ntfyTopic)}/sse`);
+        sseSource.onopen = () => { pill.textContent = 'SSE: Live'; pill.className = 'chip open'; };
+        sseSource.onerror = () => { pill.textContent = 'SSE: retry…'; pill.className = 'chip review'; };
+        sseSource.onmessage = (ev) => {
+          try {
+            const msg = JSON.parse(ev.data);
+            if (msg.event !== 'message') return;
+            if (!alerts.some((a) => a.id === msg.id)) {
+              alerts.unshift(msg);
+              renderAlerts();
+              pushLocalNotification(msg);
+              showToast(`🔔 ${msg.title || 'Neuer Alert'}`);
+            }
+          } catch {}
+        };
+      } catch {
+        pill.textContent = 'SSE: Fehler'; pill.className = 'chip rework';
+      }
+    }
+
+    function renderAgentsTab() {
+      const links = [
+        { label: 'Freebuff Ops', url: settings.fbOpsUrl, ico: '🗂️' },
+        { label: 'Freebuff CI-Fix', url: settings.fbCifixUrl, ico: '🛠️' },
+        { label: 'Freebuff 3D', url: settings.fb3dUrl, ico: '🎨' },
+        { label: 'ChatGPT Lanes', url: settings.cgptUrl, ico: '💬' },
+      ];
+      document.getElementById('quickLinks').innerHTML = links.map((l) =>
+        `<a class="btn sm" href="${esc(l.url || '#')}" target="_blank" rel="noopener">${l.ico} ${esc(l.label)}</a>`
+      ).join('');
+
+      document.getElementById('promptsContainer').innerHTML = PROMPTS.map((p, idx) =>
+        `<div class="prompt-card">
+          <div class="prompt-head">
+            <span>${esc(p.title)}</span>
+            <button class="btn sm green" style="min-height:30px;padding:4px 9px" data-copy-idx="${idx}">Kopieren</button>
+          </div>
+          <pre class="prompt-code">${esc(p.code)}</pre>
+        </div>`
+      ).join('');
+      document.querySelectorAll('[data-copy-idx]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const text = PROMPTS[Number(btn.dataset.copyIdx)].code;
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast('📋 Prompt kopiert!');
+          } catch {
+            showToast('Kopieren fehlgeschlagen');
+          }
+        });
+      });
+    }
+
+    async function refreshAll(silent = false) {
+      try {
+        await Promise.all([
+          loadControlState(),
+          loadApkAndLinks(),
+          loadRuns(),
+          loadLanes(),
+          loadEvents(),
+        ]);
+        if (!silent) showToast('↻ Aktualisiert');
+      } catch (err) {
+        if (!silent) showToast(`⚠️ ${err.message}`);
+      }
+    }
+
+    function setupAutoRefresh() {
+      if (refreshTimer) clearInterval(refreshTimer);
+      const sec = Number(settings.autoRefreshSec) || 0;
+      if (sec > 0) refreshTimer = setInterval(() => refreshAll(true), sec * 1000);
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.id === 'tab-' + name));
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+    }
+
+    function openSettings() {
+      document.getElementById('sRepo').value = settings.repo;
+      document.getElementById('sToken').value = settings.githubToken;
+      document.getElementById('sNtfy').value = settings.ntfyTopic;
+      document.getElementById('sRefresh').value = String(settings.autoRefreshSec);
+      document.getElementById('sFbOps').value = settings.fbOpsUrl;
+      document.getElementById('sFbCifix').value = settings.fbCifixUrl;
+      document.getElementById('sFb3d').value = settings.fb3dUrl;
+      document.getElementById('sCgpt').value = settings.cgptUrl;
+      document.getElementById('settingsDialog').showModal();
+    }
+
+    // Bind events
+    document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('btnRefresh').addEventListener('click', () => { refreshAll(); loadNtfyHistory(); });
+    document.getElementById('btnSettings').addEventListener('click', openSettings);
+    document.getElementById('btnCloseSettings').addEventListener('click', () => document.getElementById('settingsDialog').close());
+    document.getElementById('btnToggleToken').addEventListener('click', () => {
+      const i = document.getElementById('sToken');
+      i.type = i.type === 'password' ? 'text' : 'password';
+    });
+    document.getElementById('btnSaveSettings').addEventListener('click', () => {
+      settings = {
+        repo: document.getElementById('sRepo').value.trim() || DEFAULT_SETTINGS.repo,
+        githubToken: document.getElementById('sToken').value.trim(),
+        ntfyTopic: document.getElementById('sNtfy').value.trim(),
+        autoRefreshSec: Number(document.getElementById('sRefresh').value) || 0,
+        fbOpsUrl: document.getElementById('sFbOps').value.trim() || DEFAULT_SETTINGS.fbOpsUrl,
+        fbCifixUrl: document.getElementById('sFbCifix').value.trim() || DEFAULT_SETTINGS.fbCifixUrl,
+        fb3dUrl: document.getElementById('sFb3d').value.trim() || DEFAULT_SETTINGS.fb3dUrl,
+        cgptUrl: document.getElementById('sCgpt').value.trim() || DEFAULT_SETTINGS.cgptUrl,
+      };
+      saveSettings();
+      document.getElementById('settingsDialog').close();
+      renderAgentsTab();
+      setupAutoRefresh();
+      refreshAll();
+      loadNtfyHistory();
+      connectNtfySse();
+      showToast('💾 Einstellungen gespeichert');
+    });
+
+    document.querySelectorAll('[data-sleep]').forEach((p) => {
+      p.addEventListener('click', () => {
+        selectedSleepMin = Number(p.dataset.sleep);
+        document.querySelectorAll('[data-sleep]').forEach((x) => x.classList.toggle('active', x === p));
+        document.getElementById('sleepHint').textContent = `SLEEP: ${selectedSleepMin}m`;
+      });
+    });
+
+    document.querySelectorAll('[data-switch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const action = btn.dataset.switch;
+        const inputs = { action, reason: 'GCA Control PWA' };
+        if (action === 'SLEEP') inputs.sleep_minutes = String(selectedSleepMin);
+        dispatchWorkflow('ops-pipeline-switch.yml', inputs, action === 'SLEEP' ? `SLEEP (${selectedSleepMin}m)` : action);
+      });
+    });
+
+    document.getElementById('btnWatchdog').addEventListener('click', () =>
+      dispatchWorkflow('ops-watchdog.yml', { dry_run: 'false' }, 'Watchdog'));
+    document.getElementById('btnBuildApk').addEventListener('click', () =>
+      dispatchWorkflow('dev-build-pipeline.yml', {}, 'APK-Build'));
+
+    document.getElementById('btnEnableNotif').addEventListener('click', async () => {
+      if (!('Notification' in window)) { showToast('Browser unterstützt keine Notifications'); return; }
+      const perm = await Notification.requestPermission();
+      showToast(perm === 'granted' ? '🔔 App-Benachrichtigungen aktiviert' : '🔕 Berechtigung abgelehnt');
+    });
+    document.getElementById('btnTestAlert').addEventListener('click', async () => {
+      if (!settings.ntfyTopic) { showToast('Bitte erst ntfy-Topic eintragen'); openSettings(); return; }
+      try {
+        await fetch(`https://ntfy.sh/${encodeURIComponent(settings.ntfyTopic)}`, {
+          method: 'POST',
+          headers: { Title: 'GCA Control Test-Alert', Priority: 'high', Tags: 'white_check_mark' },
+          body: 'Zentrale Benachrichtigung der GCA Pipeline Control PWA funktioniert!',
+        });
+        showToast('📨 Test-Alert gesendet');
+      } catch (err) {
+        showToast(`❌ ${err.message}`);
+      }
+    });
+    document.getElementById('btnMarkRead').addEventListener('click', () => {
+      alerts.forEach((a) => seenAlertIds.add(a.id));
+      saveSeenIds();
+      renderAlerts();
+      showToast('✅ Alle als gelesen markiert');
+    });
+    document.getElementById('btnReloadAlerts').addEventListener('click', loadNtfyHistory);
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').then((reg) => { swReg = reg; }).catch(() => {});
+    }
+
+    renderAgentsTab();
+    setupAutoRefresh();
+    refreshAll(true);
+    loadNtfyHistory();
+    connectNtfySse();
+  </script>
+</body>
+</html>

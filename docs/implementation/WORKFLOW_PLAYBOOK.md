@@ -75,12 +75,13 @@ Arbeite D3D-RIG-01 (c01_spieler_hoodie mit projiziertem Gesicht riggen & ins Spi
 und D3D-FACE-01 (c07_frau_dutt_bomberjacke Gesicht ohne Dutt/„Bart“ neu projizieren) mit lokalem Blender 4.2.21 LTS ab.
 ```
 
-## Schnellstart, Schlummer-Modus (`SLEEP`) & 1-Klick-Stopp (`D-083`)
-- **Handy (GitHub App → Actions):** **`OPS · Pipeline Switch (START / SLEEP / STOP)`** → `SLEEP` (Default), `START_ALL`, `STOP_ALL` oder `PAUSE_ALERTS_ONLY`.
+## Schnellstart, Schlummer-Modus (`SLEEP`) & Control-PWA (`D-084`)
+- **Mobile Control-PWA (empfohlen):** `ops/control_pwa/` (GitHub Pages: `https://mrlongnight.github.io/GrowCrafter_Academy/`) — 1-Tap `START / SLEEP (15|20|30m) / STOP / ALERTS`, 4-Lane-Übersicht (`ENGINE`, `WORLD`, `CONTENT`, `D3D`), zentraler `ntfy`-Alert-Feed + PWA-Benachrichtigungen, APK-Build/-Download & Prompt-Copier.
+- **Handy (GitHub App → Actions):** **`OPS · Pipeline Switch (START / SLEEP / STOP)`** → `SLEEP` (Default, `sleep_minutes`: `15`/`20`/`30`), `START_ALL`, `STOP_ALL` oder `PAUSE_ALERTS_ONLY`.
 - **Antigravity:** `/gca_agy_ctrl sleep`, `/gca_agy_ctrl start` bzw. `/gca_agy_ctrl stop`.
 
-| Modus (`ops/pipeline_control.json`) | ChatGPT-Lanes (`gca_cgpt_*`) | Freebuff `/gca_fb_cifix` | `ops-watchdog.yml` (`ntfy`) | Aufwecken |
+| Modus (`ops/pipeline_control.json`) | ChatGPT-Lanes (`gca_cgpt_*`) | Freebuff `/gca_fb_cifix` & `/gca_fb_3d` | `ops-watchdog.yml` (`ntfy`) | Aufwecken |
 | --- | --- | --- | --- | --- |
-| **`START_ALL` (`RUNNING`)** | Arbeiten normal (**+9 Min.**) | Läuft normal | Alerts **AN** | aktiv |
-| **`SLEEP` (Schlummer-Modus)** | Keine Arbeit (**+60 Min.**) | Stoppt (`Exit 20`, `PIPELINE_SLEEP`) | **0 Alerts** | **`START_ALL`** (≤ 60 Min. automatisch!) |
-| **`STOP_ALL` (`PAUSED`)** | **Nicht** neu planen (Hard-Stop) | Stoppt (`Exit 20`, `PIPELINE_PAUSED`) | **0 Alerts** | `START_ALL` + Wecker manuell neu starten |
+| **`START_ALL` (`RUNNING`)** | Arbeiten normal (**+9 Min.**) | Laufen normal | Alerts **AN** | aktiv |
+| **`SLEEP` (Schlummer-Modus)** | Keine Arbeit (**+20 Min.**, wählbar `15/20/30`) | Stoppen sofort (`Exit 20`, `PIPELINE_SLEEP`) | **0 Alerts** | **`START_ALL`** (≤ `sleepMinutes` automatisch!) |
+| **`STOP_ALL` (`PAUSED`)** | **Nicht** neu planen (Hard-Stop) | Stoppen sofort (`Exit 20`, `PIPELINE_PAUSED`) | **0 Alerts** | `START_ALL` + Wecker manuell neu starten |

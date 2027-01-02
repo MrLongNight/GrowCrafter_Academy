@@ -90,6 +90,21 @@ class CheckWorkstockTest(unittest.TestCase):
             _lanes(root, "", "", "")
             self.assertEqual(main(["--root", str(root)]), 0)
 
+    def test_optional_d3d_lane_is_validated_and_checks_duplicates(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            _lanes(root, "## `D3D-RIG-01` · `P0` · `OPEN` — Dup\n", "", "")
+            d3d_path = root / "docs" / "implementation" / "tasks" / "3D_DESIGNER.md"
+            d3d_path.write_text(
+                "# Lane 3D\n## `D3D-RIG-01` · `P0` · `OPEN` — Dup\n"
+                "## `D3D-FACE-01` · `P0` · `REWORK` — Face\n",
+                encoding="utf-8",
+            )
+            report = inspect_workstock(root)
+        self.assertEqual(report["optionalLanes"]["D3D"]["OPEN"], 1)
+        self.assertEqual(report["optionalLanes"]["D3D"]["REWORK"], 1)
+        self.assertTrue(any("duplicate task ID 'D3D-RIG-01'" in e for e in report["errors"]))
+
 
 if __name__ == "__main__":
     unittest.main()

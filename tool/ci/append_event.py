@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-VALID_LANES = ("ENGINE", "WORLD", "CONTENT", "OPS", "CI")
+VALID_LANES = ("ENGINE", "WORLD", "CONTENT", "D3D", "OPS", "CI")
 DEFAULT_FILE = Path("ops/events.ndjson")
 
 
@@ -65,7 +65,7 @@ def main() -> int:
     parser.add_argument("--file", default=str(DEFAULT_FILE), help="Path to events.ndjson file.")
     parser.add_argument("--tail", type=int, default=0, help="Print the last N event lines and exit.")
     parser.add_argument("--agent", default="", help="Agent name (e.g. gca_cgpt_world, gca_fb_ops, gca_fb_cifix, gca_fb_3d, gca_agy_ctrl).")
-    parser.add_argument("--lane", default="", help="Lane: ENGINE|WORLD|CONTENT|OPS|CI.")
+    parser.add_argument("--lane", default="", help="Lane: ENGINE|WORLD|CONTENT|D3D|OPS|CI.")
     parser.add_argument("--task", default="", help="Task ID (e.g. CHAR-15F).")
     parser.add_argument("--event", default="", help="Short event name (e.g. REVIEW, READY_FOR_QM, CI_FIX).")
     parser.add_argument("--sha", default="", help="Optional commit SHA.")

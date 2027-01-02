@@ -13,7 +13,7 @@ from typing import Any
 CONTROL_REL_PATH = Path("ops/pipeline_control.json")
 ALL_LANES = ("ENGINE", "WORLD", "CONTENT", "D3D")
 VALID_STATUSES = ("RUNNING", "SLEEP", "PAUSED")
-DEFAULT_SLEEP_MINUTES = 60
+DEFAULT_SLEEP_MINUTES = 20
 
 
 def _default_state() -> dict[str, Any]:
@@ -82,6 +82,7 @@ def update_control(
     action: str,
     actor: str = "cli",
     reason: str = "",
+    sleep_minutes: int | None = None,
 ) -> dict[str, Any]:
     act = (action or "").strip().upper()
     ctrl = load_control(repo)
@@ -99,7 +100,8 @@ def update_control(
         for lane in ALL_LANES:
             lanes[lane] = True
         ctrl["watchdogAlerts"] = False
-        ctrl["sleepMinutes"] = DEFAULT_SLEEP_MINUTES
+        chosen = DEFAULT_SLEEP_MINUTES if sleep_minutes is None else int(sleep_minutes)
+        ctrl["sleepMinutes"] = max(10, min(60, chosen))
     elif act == "STOP_ALL":
         ctrl["status"] = "PAUSED"
         for lane in ALL_LANES:
@@ -151,6 +153,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Control ops/pipeline_control.json (START/SLEEP/STOP).")
     parser.add_argument("--repo", default=".", help="Repository root.")
     parser.add_argument("--action", default="", help="START_ALL | SLEEP | STOP_ALL | PAUSE_ALERTS_ONLY | PAUSE_LANE:<L> | RESUME_LANE:<L>")
+    parser.add_argument("--sleep-minutes", type=int, default=None, help="SLEEP interval in minutes (10..60, default 20).")
     parser.add_argument("--actor", default="cli")
     parser.add_argument("--reason", default="")
     parser.add_argument("--status", action="store_true", help="Print 1-line status and exit.")
@@ -159,7 +162,13 @@ def main() -> int:
     repo = Path(args.repo).resolve()
     if args.action:
         try:
-            ctrl = update_control(repo, action=args.action, actor=args.actor, reason=args.reason)
+            ctrl = update_control(
+                repo,
+                action=args.action,
+                actor=args.actor,
+                reason=args.reason,
+                sleep_minutes=args.sleep_minutes,
+            )
         except ValueError as exc:
             print(f"ERROR: {exc}", file=sys.stderr)
             return 1
