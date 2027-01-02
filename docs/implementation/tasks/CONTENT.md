@@ -4,8 +4,8 @@
 > **Regeln:** [`TASKS.md`](../TASKS.md). Docs-only-Tasks brauchen keinen CI-Lauf (`D-076`). KI-Entwürfe bleiben `needsReview`; `approved` setzt nur der Nutzer.
 > **Pool-Schema (`tool/content/audit_exam_pools.py`):** `{"id": "<UNIT_ID>_pool", "questions": [20 Objekte mit id, partId, sectionRef, text, answers(4 eindeutig), correctIndex(0..3), explanation, difficulty(easy|medium|hard), sources(>=3 unabhängige HTTPS-Hosts), reviewStatus:"needsReview"]}`. Nachweis: `python3 tool/content/audit_exam_pools.py --root docs/content_review/pools` Exit 0.
 
-## `AUDIO-05B` · `P1` · `BLOCKED` — Freigegebene OGG-Cues anbinden
-- Wartet auf Nutzer-Hörfreigabe der OGG-Cues. Danach über `OggAudioService`, `audio_manifest.json`, `AudioCueDispatcher` und `AudioCueManifestBridge` einbinden.
+## `AUDIO-05B` · `P1` · `OPEN` — Freigegebene OGG-Cues anbinden
+- **Hörfreigabe erteilt (CEO `DEC-AUDIO-05B` APPROVED, 2027-01-02T14:05:26Z):** Cues klingen gut; zweite Endabnahme folgt, sobald die Sounds mit den visuellen Elementen verbunden sind (mehrere Sounds gleichzeitig, Mix-Lautstärke). Jetzt über `OggAudioService`, `audio_manifest.json`, `AudioCueDispatcher` und `AudioCueManifestBridge` einbinden.
 
 ## `AUDIO-03` · `P2` · `BLOCKED` — TTS / Voice (`qwen3-tts`)
 - Geparkt für Stufe 3/5 (nicht gestrichen).

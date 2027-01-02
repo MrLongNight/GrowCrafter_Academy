@@ -52,7 +52,7 @@
 - **Ziel-Dateien:** `lib/core/economy/job_pay_service.dart`, `test/core/economy/job_overtime_test.dart` (neu)
 - Deterministische 1×/Schicht-Option für Bonus-Coins bei Überstunde ohne Verletzung der Start-/Endzeit-Invarianten.
 
-## `ENG-QUEST-01` · `P1` · `OPEN` — `SideQuestService` für immer zugängliche Alltags-Sidequests (0 % Weed)
+## `ENG-QUEST-01` · `P1` · `BLOCKED` — `SideQuestService` für immer zugängliche Alltags-Sidequests (0 % Weed)
 - **BLOCKED:** Für die fünf Sidequests sind weder Auszahlungswerte noch das Tages-Cap fachlich festgelegt; diese Ökonomieparameter lassen sich aus den vorhandenen `Wallet`-Verträgen nicht ableiten, ohne Spielbalance zu erfinden.
 - **Ziel-Dateien:** `lib/core/economy/side_quest_service.dart` (neu), `test/core/economy/side_quest_service_test.dart` (neu)
 - Deterministische Auszahlung & Tages-Cap für Pfand-Sortieren, Paket-Tetris, Handwerkerhilfe, Kiosk-Stoßzeit & Hunde-Gassi über `Wallet`.
@@ -72,3 +72,7 @@
 ## `GAME-19` · `P2` · `OPEN` — `CatchUpService` Langzeit-Offline-Segmentierung (30 Tage)
 - **Ziel-Dateien:** `test/core/time/catch_up_long_offline_test.dart` (neu; lesend `lib/core/time/catch_up_service.dart`)
 - Verifiziert Performance, Determinismus und korrekte Boost-Segmentierung über 30 Tage Offline-Zeit.
+
+## `GAME-20` · `P2` · `OPEN` — `PlantState` & `RoomEnvironment` Invarianten-Tests
+- **Ziel-Dateien:** `test/core/sim/plant_state_invariants_test.dart` (neu; lesend `lib/core/sim/plant_state.dart`, `lib/core/sim/room_environment.dart`)
+- Prüft `0..100`-Clamping, keine `NaN`/`Infinity`-Werte und konsistente JSON-Serialisierung/Deserialisierung.
