@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "id": "lucky_encounters",
+  "description": "Sechs zeit-, orts- und wetterabhängige, optionale Alltags-Glücks-Events ohne Cannabisbezug. Sichtbarkeit richtet sich nach Echtzeit, Szene und Wetter; alle Inhalte bleiben ungeprüfte KI-Entwürfe.",
+  "scheduling": {
+    "clock": "RealClock",
+    "deterministicWindows": true,
+    "randomSource": "SeededRng",
+    "offlineCapable": true,
+    "dailyCap": {
+      "scope": "allLuckyEncounters",
+      "maxCompletions": 1
+    },
+    "note": {
+      "de": "Pro Echtzeitfenster höchstens ein Event anbieten; die Tagesgrenze gilt laneweit für alle Glücks-Events.",
+      "en": "Offer at most one event per real-time window; the daily limit applies across all lucky encounters."
+    }
+  },
+  "events": [
+    {
+      "id": "LE_LOST_DOG_NEIGHBOUR_CAT",
+      "title": {
+        "de": "Entlaufener Hund oder Nachbars-Katze",
+        "en": "Lost Dog or Neighbour's Cat"
+      },
+      "description": {
+        "de": "Im Stadtpark wirkt ein Hund oder eine Katze verunsichert und hat den Anschluss verloren. Suche ruhig die Umgebung ab und locke das Tier mit Abstand und Geduld zu seiner Bezugsperson.",
+        "en": "A dog or cat in the city park seems unsettled and has become separated from its person. Search the area calmly and guide the animal back with patience and plenty of space."
+      },
+      "location": {
+        "sceneIds": [
+          "S08"
+        ],
+        "de": "Stadtpark",
+        "en": "City park"
+      },
+      "minigame": {
+        "type": "search_and_lure",
+        "durationSeconds": 30,
+        "successRule": {
+          "de": "Finde die passenden Spuren und wähle ruhige Lockpunkte; hektische Schritte verschrecken das Tier.",
+          "en": "Find the right clues and choose calm lure points; rushed moves frighten the animal."
+        }
+      },
+      "rewardCoins": {
+        "min": 60,
+        "max": 100
+      },
+      "availability": {
+        "type": "random_time_window",
+        "clock": "RealClock",
+        "windowMinutes": 15,
+        "timeRanges": [
+          {
+            "start": "14:00",
+            "end": "22:00"
+          }
+        ],
+        "sceneIds": [
+          "S08"
+        ],
+        "weather": "any",
+        "dailyCap": 1
+      },
+      "cannabisReference": false,
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "LE_RAIN_COURIER_EXPRESS",
+      "title": {
+        "de": "Regen-Kurier-Eilauftrag",
+        "en": "Rainy-Day Courier Rush"
+      },
+      "description": {
+        "de": "Ein Kurier braucht kurzfristig Hilfe, eine kleine Sendung trocken ans Ziel zu bringen. Wähle auf dem regennassen Weg sichere Ausweichmanöver und halte die Lieferung im Blick.",
+        "en": "A courier needs quick help getting a small parcel to its destination without soaking it. Choose safe evasive moves on the rain-slick route and keep the delivery secure."
+      },
+      "location": {
+        "sceneIds": [
+          "S05",
+          "S06"
+        ],
+        "de": "Wohnviertel und Kioskstraße",
+        "en": "Residential district and kiosk street"
+      },
+      "minigame": {
+        "type": "puddle_dodge",
+        "durationSeconds": 30,
+        "successRule": {
+          "de": "Weiche Pfützen und Hindernissen aus, ohne die Sendung fallen zu lassen.",
+          "en": "Dodge puddles and obstacles without dropping the parcel."
+        }
+      },
+      "rewardCoins": {
+        "min": 55,
+        "max": 90
+      },
+      "availability": {
+        "type": "weather_condition",
+        "clock": "RealClock",
+        "weather": "isRaining",
+        "sceneIds": [
+          "S05",
+          "S06"
+        ],
+        "windowMinutes": 15,
+        "dailyCap": 1
+      },
+      "cannabisReference": false,
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "LE_STREET_MUSICIAN_RHYTHM",
+      "title": {
+        "de": "Straßenmusiker-Rhythmus-Session",
+        "en": "Street Musician Rhythm Session"
+      },
+      "description": {
+        "de": "Ein Straßenmusiker lädt dich ein, bei einem kurzen Rhythmusstück mitzumachen. Höre auf den Takt und setze die Einsätze passend zur Musik.",
+        "en": "A street musician invites you to join a short rhythm piece. Listen to the beat and tap in at the right moments."
+      },
+      "location": {
+        "sceneIds": [
+          "S06"
+        ],
+        "de": "Kioskstraße",
+        "en": "Kiosk street"
+      },
+      "minigame": {
+        "type": "rhythm_tap",
+        "durationSeconds": 30,
+        "successRule": {
+          "de": "Tippe die markierten Schläge im Takt; zu frühe oder verspätete Eingaben kosten Punkte.",
+          "en": "Tap the marked beats in time; early or late inputs lose points."
+        }
+      },
+      "rewardCoins": {
+        "min": 45,
+        "max": 80
+      },
+      "availability": {
+        "type": "evening_or_weekend",
+        "clock": "RealClock",
+        "timeRanges": [
+          {
+            "start": "18:00",
+            "end": "23:00"
+          }
+        ],
+        "weekdays": [
+          "SAT",
+          "SUN"
+        ],
+        "sceneIds": [
+          "S06"
+        ],
+        "windowMinutes": 15,
+        "dailyCap": 1
+      },
+      "cannabisReference": false,
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "LE_WEEKEND_FLEA_MARKET_BARGAIN",
+      "title": {
+        "de": "Wochenend-Flohmarkt-Feilschduell",
+        "en": "Weekend Flea Market Bargaining Duel"
+      },
+      "description": {
+        "de": "Am Flohmarkt verhandeln zwei Stände um gebrauchte Lampen und Vinylplatten. Schätze die angebotenen Stücke ein und wähle ein faires Gegenangebot.",
+        "en": "Two flea-market stalls are negotiating over second-hand lamps and vinyl records. Estimate the items and choose a fair counter-offer."
+      },
+      "location": {
+        "sceneIds": [
+          "S08",
+          "S06"
+        ],
+        "de": "Stadtpark und Kioskstraße",
+        "en": "City park and kiosk street"
+      },
+      "minigame": {
+        "type": "price_estimation_duel",
+        "durationSeconds": 20,
+        "successRule": {
+          "de": "Ordne jedem Gegenstand eine plausible Preisspanne zu und bleibe mit deinem Angebot nahe am Schätzwert.",
+          "en": "Assign each item a plausible price range and keep your offer close to the estimate."
+        }
+      },
+      "rewardCoins": {
+        "min": 50,
+        "max": 120
+      },
+      "availability": {
+        "type": "weekday_window",
+        "clock": "RealClock",
+        "weekdays": [
+          "SAT",
+          "SUN"
+        ],
+        "windowMinutes": 20,
+        "sceneIds": [
+          "S08",
+          "S06"
+        ],
+        "dailyCap": 1
+      },
+      "cannabisReference": false,
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "LE_NEWSPAPER_ROUND",
+      "title": {
+        "de": "Früh- oder Spät-Zeitungsrunde",
+        "en": "Early or Late Newspaper Round"
+      },
+      "description": {
+        "de": "Eine kurze Zeitungsrunde ist liegen geblieben. Wirf die Zeitungen gezielt in die richtigen Briefkästen, ohne Wege oder Hauseingänge zu blockieren.",
+        "en": "A short newspaper round has been left unfinished. Aim each paper at the correct letterbox without blocking paths or entrances."
+      },
+      "location": {
+        "sceneIds": [
+          "S05"
+        ],
+        "de": "Wohnviertel",
+        "en": "Residential district"
+      },
+      "minigame": {
+        "type": "letterbox_target_throw",
+        "durationSeconds": 30,
+        "successRule": {
+          "de": "Triff die markierten Briefkästen mit möglichst wenigen Fehlwürfen.",
+          "en": "Hit the marked letterboxes with as few missed throws as possible."
+        }
+      },
+      "rewardCoins": {
+        "min": 40,
+        "max": 75
+      },
+      "availability": {
+        "type": "clock_window",
+        "clock": "RealClock",
+        "timeRanges": [
+          {
+            "start": "06:00",
+            "end": "08:30"
+          },
+          {
+            "start": "21:00",
+            "end": "23:00"
+          }
+        ],
+        "windowMinutes": 15,
+        "sceneIds": [
+          "S05"
+        ],
+        "dailyCap": 1
+      },
+      "cannabisReference": false,
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "LE_GROCERY_BAG_BALANCE",
+      "title": {
+        "de": "Einkaufstüten-Balance",
+        "en": "Grocery Bag Balance"
+      },
+      "description": {
+        "de": "Nach dem Einkauf müssen mehrere Tüten sicher nach Hause getragen werden. Verteile das Gewicht geschickt und halte beim Gehen das Gleichgewicht.",
+        "en": "After shopping, several bags need to be carried home safely. Distribute the weight carefully and keep your balance while walking."
+      },
+      "location": {
+        "sceneIds": [
+          "S05"
+        ],
+        "de": "Wohnviertel",
+        "en": "Residential district"
+      },
+      "minigame": {
+        "type": "balance",
+        "durationSeconds": 30,
+        "successRule": {
+          "de": "Halte die Last im Gleichgewicht und korrigiere Ausschläge rechtzeitig, damit keine Tüte herunterfällt.",
+          "en": "Keep the load balanced and correct swings in time so no bag falls."
+        }
+      },
+      "rewardCoins": {
+        "min": 35,
+        "max": 60
+      },
+      "rewardBonus": {
+        "type": "decoration",
+        "description": {
+          "de": "Kleines, rein kosmetisches Deko-Objekt für die Homebase.",
+          "en": "A small, purely cosmetic decoration for the home base."
+        }
+      },
+      "availability": {
+        "type": "random_time_window",
+        "clock": "RealClock",
+        "windowMinutes": 10,
+        "sceneIds": [
+          "S05"
+        ],
+        "weather": "any",
+        "dailyCap": 1
+      },
+      "cannabisReference": false,
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
