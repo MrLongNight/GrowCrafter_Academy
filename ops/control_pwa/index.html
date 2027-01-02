@@ -386,9 +386,19 @@
   <script>
     const STORAGE_KEY = 'gca_ctrl_settings_v1';
     const SEEN_ALERTS_KEY = 'gca_ctrl_seen_alerts_v1';
+    const FIREBASE_WEB_CONFIG = {
+      apiKey: "AIzaSyBQbrLUzARpx27m9R5kctawzqIu1p3aUWg",
+      authDomain: "growcrafter-academy.firebaseapp.com",
+      projectId: "growcrafter-academy",
+      storageBucket: "growcrafter-academy.firebasestorage.app",
+      messagingSenderId: "58565438237",
+      appId: "1:58565438237:web:0cc23ac24bbf27b0084ff4"
+    };
     const DEFAULT_SETTINGS = {
       repo: 'MrLongNight/GrowCrafter_Academy',
       githubToken: '',
+      fcmVapidKey: 'BPobYo2a50xIalIzCNMouos-O71oTjAoY6dO5IklmSxbFOWAO1GdC7w4LNdpjDKCyCN1rHqnSJJrw8Ri2IuRMLU',
+      fcmDeviceToken: '',
       ntfyTopic: '',
       autoRefreshSec: 30,
       fbOpsUrl: 'https://freebuff.com/',
@@ -428,8 +438,14 @@
     let ceoInbox = { decisions: [], apkTests: [] };
 
     function loadSettings() {
-      try { return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; }
-      catch { return { ...DEFAULT_SETTINGS }; }
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        const merged = { ...DEFAULT_SETTINGS, ...saved };
+        if (!merged.fcmVapidKey) merged.fcmVapidKey = DEFAULT_SETTINGS.fcmVapidKey;
+        return merged;
+      } catch {
+        return { ...DEFAULT_SETTINGS };
+      }
     }
     function saveSettings() { localStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); }
     function loadSeenIds() {
