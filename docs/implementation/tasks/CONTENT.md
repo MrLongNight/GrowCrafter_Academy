@@ -15,8 +15,8 @@
 - **Ziel-Dateien:** `docs/content_review/dialogs/npc_oneliners.json` (neu)
 - Kurze, zitierfähige Comic-Sprüche für `ComicSpeechBubble` (DE/EN, `reviewStatus: needsReview`).
 
-## `CONTENT-52` · `P1` · `IN_PROGRESS` — EN-Spiegel `T1_E03` (`needsReview`)
-- Content-SHA: `6ad9f591c0574e456926efb69acc5485fa557e69` (docs-only; D-076; fünf Fragen mit Antwortoptionen und korrekten Lösungen ergänzt; `needsReview` beibehalten).
+## `CONTENT-52` · `P1` · `READY_FOR_QM` — EN-Spiegel `T1_E03` (`needsReview`)
+- Content-SHA: `6ad9f591c0574e456926efb69acc5485fa557e69`; D-076 (docs-only, kein CI-Lauf erforderlich). REWORK behoben: fünf Fragen mit Antwortoptionen und korrekten Lösungen ergänzt; `reviewStatus: needsReview` beibehalten.
 - **Ziel-Dateien:** `docs/content_review/en/t1/T1_E03.md` (neu; Basis: `docs/content_review/t1/T1_E03.md`)
 
 ## `CONTENT-53` · `P2` · `OPEN` — EN-Spiegel `T1_E04` (`needsReview`)
