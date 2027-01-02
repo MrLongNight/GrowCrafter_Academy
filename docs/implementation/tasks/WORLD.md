@@ -61,3 +61,7 @@
 ## `WLD-MINI-01` · `P1` · `OPEN` — Minispiel-Overlay + Pfand- & Recycling-Sortier-Run (`S08`/`S10`)
 - **Ziel-Dateien:** `lib/ui/minigames/recycling_sort_game.dart` (neu), `test/ui/minigames/recycling_sort_game_test.dart` (neu)
 - Wiederverwendbares 30-Sek.-Minispiel-Overlay (immer verfügbar, 0 % Weed, `Coins`-Reward via `SideQuestService`).
+
+## `WLD-MINI-02` · `P1` · `OPEN` — Paket-Tetris (`S09`) & Kiosk-Stoßzeit (`S06`)
+- **Ziel-Dateien:** `lib/ui/minigames/packet_stack_game.dart` (neu), `test/ui/minigames/packet_stack_game_test.dart` (neu)
+- Kompakte 40–45-Sek.-Alltags-Minispiele für Coins außerhalb der Schicht.
