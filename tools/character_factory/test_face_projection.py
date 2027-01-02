@@ -123,5 +123,85 @@ class TestProjection(unittest.TestCase):
             )
 
 
+def _synthetic_portrait(w: int = 160, h: int = 200, *, with_face: bool = True) -> bytes:
+    """Frontal test face: skin oval, two dark eyes and a dark mouth on a blue-gray background."""
+    buf = bytearray(w * h * 3)
+
+    def put(x: int, y: int, rgb: tuple[int, int, int]) -> None:
+        if 0 <= x < w and 0 <= y < h:
+            i = (y * w + x) * 3
+            buf[i], buf[i + 1], buf[i + 2] = rgb
+
+    for y in range(h):
+        for x in range(w):
+            put(x, y, (70, 90, 140))
+    if not with_face:
+        return bytes(buf)
+    cx, cy, rx, ry = 80, 96, 46, 66
+    for y in range(h):
+        for x in range(w):
+            if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1.0:
+                put(x, y, (232, 190, 160))
+    for y in range(cy - 78, cy - 42):
+        for x in range(cx - 52, cx + 52):
+            if ((x - cx) / 52.0) ** 2 + ((y - (cy - 10)) / 78.0) ** 2 <= 1.0:
+                put(x, y, (48, 34, 26))
+    for ex, ey in ((63, 88), (97, 88)):
+        for y in range(ey - 5, ey + 6):
+            for x in range(ex - 6, ex + 7):
+                if ((x - ex) / 6.0) ** 2 + ((y - ey) / 4.0) ** 2 <= 1.0:
+                    put(x, y, (28, 22, 20))
+    for y in range(126, 131):
+        for x in range(68, 93):
+            put(x, y, (120, 52, 48))
+    return bytes(buf)
+
+
+class TestPortraitLandmarks(unittest.TestCase):
+    def test_detects_eyes_and_mouth_on_frontal_portrait(self) -> None:
+        w, h = 160, 200
+        lm = geo.detect_portrait_landmarks(_synthetic_portrait(w, h), w, h)
+        self.assertTrue(lm["valid"])
+        self.assertAlmostEqual(lm["eye_left"][0], 63 / w, delta=0.02)
+        self.assertAlmostEqual(lm["eye_left"][1], 88 / h, delta=0.02)
+        self.assertAlmostEqual(lm["eye_right"][0], 97 / w, delta=0.02)
+        self.assertAlmostEqual(lm["eye_right"][1], 88 / h, delta=0.02)
+        self.assertAlmostEqual(lm["mouth"][0], 80 / w, delta=0.03)
+        self.assertAlmostEqual(lm["mouth"][1], 128 / h, delta=0.03)
+
+    def test_rejects_image_without_face(self) -> None:
+        w, h = 96, 120
+        lm = geo.detect_portrait_landmarks(_synthetic_portrait(w, h, with_face=False), w, h)
+        self.assertFalse(lm["valid"])
+        with self.assertRaises(ValueError):
+            geo.detect_portrait_landmarks(b"", w, h)
+
+    def test_crop_places_eyes_and_mouth_at_defined_fractions(self) -> None:
+        w, h = 160, 200
+        lm = geo.detect_portrait_landmarks(_synthetic_portrait(w, h), w, h)
+        size = (1024, 1024)
+        x0, y0, x1, y1 = geo.compute_portrait_face_crop(lm, size)
+        self.assertGreater(x1, x0 + 2)
+        self.assertGreater(y1, y0 + 2)
+        cw, ch = x1 - x0, y1 - y0
+        eye_x = 0.5 * (lm["eye_left"][0] + lm["eye_right"][0]) * size[0]
+        eye_y = 0.5 * (lm["eye_left"][1] + lm["eye_right"][1]) * size[1]
+        mouth_y = lm["mouth"][1] * size[1]
+        self.assertAlmostEqual((eye_x - x0) / cw, 0.5, delta=0.03)
+        self.assertAlmostEqual((eye_y - y0) / ch, geo.PORTRAIT_EYE_LINE_FRAC, delta=0.03)
+        self.assertAlmostEqual((mouth_y - y0) / ch, geo.PORTRAIT_MOUTH_LINE_FRAC, delta=0.05)
+
+    def test_portrait_min_size_and_invalid_landmarks(self) -> None:
+        self.assertEqual(geo.validate_portrait_size((1024, 1024)), (1024, 1024))
+        self.assertEqual(geo.validate_portrait_size((2048, 1024)), (2048, 1024))
+        with self.assertRaises(ValueError):
+            geo.validate_portrait_size((1024, 1023))
+        with self.assertRaises(ValueError):
+            geo.compute_portrait_face_crop({"valid": False}, (1024, 1024))
+        pts = {"valid": True, "eye_left": [0.4, 0.4], "eye_right": [0.4, 0.4], "mouth": [0.4, 0.7]}
+        with self.assertRaises(ValueError):
+            geo.compute_portrait_face_crop(pts, (1024, 1024))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -51,6 +51,11 @@ on:
         required: false
         type: string
         default: "auto"
+      face_image:
+        description: "Optional frontal portrait repo path (faceImage, min. 1024 px, aligned by eye/mouth points)"
+        required: false
+        type: string
+        default: ""
       dataset_slug:
         description: "Private Kaggle dataset slug (auto per character if empty)"
         required: false
@@ -94,6 +99,7 @@ jobs:
       input_image: ${{ steps.resolve.outputs.input_image }}
       source_run_id: ${{ steps.resolve.outputs.source_run_id }}
       face_crop: ${{ steps.resolve.outputs.face_crop }}
+      face_image: ${{ steps.resolve.outputs.face_image }}
       dataset_slug: ${{ steps.resolve.outputs.dataset_slug }}
       kernel_slug: ${{ steps.resolve.outputs.kernel_slug }}
       kaggle_username: ${{ steps.resolve.outputs.kaggle_username }}
@@ -124,6 +130,7 @@ jobs:
           INPUT_INPUT_IMAGE: ${{ inputs.input_image }}
           INPUT_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
           INPUT_FACE_CROP: ${{ inputs.face_crop }}
+          INPUT_FACE_IMAGE: ${{ inputs.face_image }}
           INPUT_DATASET_SLUG: ${{ inputs.dataset_slug }}
           INPUT_KERNEL_SLUG: ${{ inputs.kernel_slug }}
           INPUT_KAGGLE_USERNAME: ${{ inputs.kaggle_username }}
@@ -724,6 +731,7 @@ jobs:
       INPUT_IMAGE: ${{ needs.resolve-params.outputs.input_image }}
       SOURCE_RUN_ID: ${{ needs.resolve-params.outputs.source_run_id }}
       FACE_CROP: ${{ needs.resolve-params.outputs.face_crop }}
+      FACE_IMAGE: ${{ needs.resolve-params.outputs.face_image }}
       TEX_SIZE: ${{ needs.resolve-params.outputs.tex_size }}
       TARGET_TRIS: ${{ needs.resolve-params.outputs.target_tris }}
       TARGET_HEIGHT: ${{ needs.resolve-params.outputs.target_height }}
@@ -804,11 +812,21 @@ jobs:
           if [ -f "preprocess-in/apose_cutout_rgba.png" ]; then
             FACE_REF_ARGS=(--face-ref "preprocess-in/apose_cutout_rgba.png")
           fi
+          FACE_IMAGE_ARGS=()
+          if [ -n "${FACE_IMAGE:-}" ]; then
+            if [ ! -f "${FACE_IMAGE}" ]; then
+              echo "::error::faceImage is required to exist in the repo: '${FACE_IMAGE}'."
+              exit 1
+            fi
+            FACE_IMAGE_ARGS=(--face-image "${FACE_IMAGE}")
+          fi
+          echo "faceImage=${FACE_IMAGE:-none}"
           "$HOME/.cache/blender-4.2.21/blender" --background --python-exit-code 1 \
             --python tools/character_factory/cleanup_and_compare.py -- \
             --src "${RAW_GLB}" \
             --ref "${INPUT_IMAGE}" \
             "${FACE_REF_ARGS[@]}" \
+            "${FACE_IMAGE_ARGS[@]}" \
             --out "clean-out/${CHAR_ID}_clean.glb" \
             --sheet "clean-out/${CHAR_ID}_comparison_sheet.png" \
             --report "clean-out/cleanup_report.json" \

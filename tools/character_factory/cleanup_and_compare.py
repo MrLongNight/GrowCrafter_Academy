@@ -72,6 +72,11 @@ def parse_args() -> argparse.Namespace:
         help="Optional RGBA cutout PNG (e.g. apose_cutout_rgba.png) used for auto face-crop bbox detection.",
     )
     p.add_argument(
+        "--face-image",
+        default="",
+        help="Optional frontal portrait (queue faceImage, min. 1024 px); eye/mouth points place the face crop (2a).",
+    )
+    p.add_argument(
         "--face-blend-strength",
         type=float,
         default=1.0,
@@ -505,12 +510,15 @@ def prepare_face_crop_via_python(
     face_bounds: dict | None = None,
     mesh_min_z: float | None = None,
     mesh_max_z: float | None = None,
+    face_image_path: str = "",
 ) -> dict:
     """Crop the frontal face and apply a feathered content mask.
 
     F1 (CHARACTER_PIPELINE_REVIEW): with `face_bounds` and crop 'auto' the crop is cut from
     the RGBA cutout using ONE common scale (cutout alpha bbox <-> mesh height). Explicit
     'x0,y0,x1,y1' crops stay on --ref. Without mesh bounds the old fraction fallback is used.
+    2a (D3D-FACE-02): with `face_image_path` (frontal portrait, min. 1024 px) and crop 'auto'
+    the crop is placed on the portrait from eye/mouth landmarks; fallback is the cutout crop.
     """
     payload = {
         "ref": ref_path,
@@ -520,6 +528,7 @@ def prepare_face_crop_via_python(
         "face_bounds": face_bounds,
         "mesh_min_z": mesh_min_z,
         "mesh_max_z": mesh_max_z,
+        "face_image": face_image_path,
         "geometry_dir": str(Path(__file__).resolve().parent),
     }
     code = r"""
@@ -531,6 +540,7 @@ from PIL import Image, ImageFilter
 cfg = json.loads(sys.argv[1])
 ref_path = Path(cfg["ref"])
 face_ref_path = Path(cfg["face_ref"]) if cfg.get("face_ref") else None
+face_image_path = Path(cfg["face_image"]) if cfg.get("face_image") else None
 crop_spec = (cfg.get("crop_spec") or "auto").strip().lower()
 out_path = Path(cfg["out"])
 face_bounds = cfg.get("face_bounds")
@@ -538,7 +548,13 @@ mesh_min_z = cfg.get("mesh_min_z")
 mesh_max_z = cfg.get("mesh_max_z")
 if cfg.get("geometry_dir"):
     sys.path.insert(0, cfg["geometry_dir"])
-from face_projection_geometry import alpha_bbox_from_rgba, project_face_bounds_to_image
+from face_projection_geometry import (
+    alpha_bbox_from_rgba,
+    compute_portrait_face_crop,
+    detect_portrait_landmarks,
+    project_face_bounds_to_image,
+    validate_portrait_size,
+)
 
 img = Image.open(ref_path).convert("RGB")
 w, h = img.size
@@ -578,6 +594,29 @@ def detect_fg_bbox(path):
         return (min(xs), min(ys), max(xs) + 1, max(ys) + 1), (bw, bh)
     return (0, 0, bw, bh), (bw, bh)
 
+portrait_rect = None
+portrait_used = ""
+if crop_spec == "auto" and face_image_path is not None and face_image_path.is_file():
+    # 2a: frontal portrait -> eye/mouth landmarks -> face crop on the portrait.
+    p_img = Image.open(face_image_path).convert("RGB")
+    pw, ph = p_img.size
+    validate_portrait_size((pw, ph))
+    work = p_img.copy()
+    work.thumbnail((192, 192), Image.BILINEAR)
+    ww, wh = work.size
+    lm = detect_portrait_landmarks(work.tobytes(), ww, wh)
+    if lm.get("valid"):
+        portrait_rect = compute_portrait_face_crop(lm, (pw, ph))
+        img = p_img
+        w, h = pw, ph
+        portrait_used = str(face_image_path)
+        print(
+            f"[face-crop] faceImage={face_image_path.name} eyes=({lm['eye_left'][0]:.3f},{lm['eye_left'][1]:.3f})/({lm['eye_right'][0]:.3f},{lm['eye_right'][1]:.3f}) mouth=({lm['mouth'][0]:.3f},{lm['mouth'][1]:.3f}) rect={portrait_rect}",
+            file=sys.stderr,
+        )
+    else:
+        print("[face-crop] faceImage landmarks not found; fallback to cutout crop", file=sys.stderr)
+
 cutout_ok = face_ref_path is not None and face_ref_path.is_file()
 crop_source = "ref-explicit"
 if crop_spec != "auto":
@@ -585,6 +624,9 @@ if crop_spec != "auto":
     if len(parts) != 4:
         raise ValueError(f"Invalid --face-crop '{crop_spec}'; expected 'auto' or 'x0,y0,x1,y1'.")
     x0, y0, x1, y1 = parts
+elif portrait_rect is not None:
+    x0, y0, x1, y1 = portrait_rect
+    crop_source = "portrait-landmarks"
 elif face_bounds and cutout_ok:
     # F1: cut directly from the cutout; mesh face bounds -> cutout pixels via one common scale.
     cut = Image.open(face_ref_path).convert("RGBA")
@@ -735,6 +777,7 @@ print(json.dumps({
     "source_size": [w, h],
     "crop_native_size": [cw0, ch0],
     "crop_size": [cw, ch],
+    "face_image": portrait_used,
 }))
 """
     try:
@@ -1693,6 +1736,8 @@ def main() -> int:
             raise ValueError("--face-projection requires --ref <input image>; no test-face fallback.")
         if not Path(args.ref).is_file():
             raise FileNotFoundError(f"--ref image not found: {args.ref}")
+        if args.face_image and not Path(args.face_image).is_file():
+            raise FileNotFoundError(f"--face-image not found: {args.face_image}")
 
     clear_scene()
     bpy.ops.import_scene.gltf(filepath=str(src_path))
@@ -1738,6 +1783,7 @@ def main() -> int:
             face_bounds=face_bounds,
             mesh_min_z=face_mn.z,
             mesh_max_z=face_mx.z,
+            face_image_path=args.face_image,
         )
         face_proj_report = apply_frontal_face_projection(
             low_obj=obj,
@@ -1749,6 +1795,7 @@ def main() -> int:
         )
         face_proj_report["crop_px"] = crop_info.get("crop_px")
         face_proj_report["crop_info"] = crop_info
+        face_proj_report["face_image_used"] = crop_info.get("crop_source") == "portrait-landmarks"
         face_proj_report["face_vertices_matched"] = len(front_points)
         face_proj_report["mesh_height_m"] = round(face_mx.z - face_mn.z, 4)
 

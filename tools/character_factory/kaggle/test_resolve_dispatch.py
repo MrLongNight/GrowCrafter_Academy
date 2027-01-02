@@ -200,6 +200,57 @@ class TestResolveDispatch(unittest.TestCase):
                 repo_root=self.root,
             )
 
+    def test_face_image_optional_from_queue_and_dispatch(self) -> None:
+        portrait = self.root / "game_assets/source/characters/c07_frau_dutt_bomberjacke/face.png"
+        portrait.write_bytes(b"\x89PNG")
+        portrait_rel = "game_assets/source/characters/c07_frau_dutt_bomberjacke/face.png"
+        base_queue = {
+            "requestId": "req-face",
+            "characterId": "c07_frau_dutt_bomberjacke",
+            "mode": "cleanup_and_face",
+            "inputImage": "game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg",
+            "sourceRunId": "123456",
+            "enabled": True,
+        }
+        self.queue.write_text(
+            json.dumps({"schemaVersion": 1, "activeRequest": {**base_queue, "faceImage": portrait_rel}}),
+            encoding="utf-8",
+        )
+        res = resolve_dispatch(event_name="push", env={}, queue_path=self.queue, repo_root=self.root)
+        self.assertEqual(res["face_image"], portrait_rel)
+
+        env = {
+            "INPUT_MODE": "cleanup_and_face",
+            "INPUT_CHARACTER_ID": "c07_frau_dutt_bomberjacke",
+            "INPUT_INPUT_IMAGE": "game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg",
+            "INPUT_SOURCE_RUN_ID": "123456",
+            "INPUT_FACE_IMAGE": portrait_rel,
+        }
+        res2 = resolve_dispatch(event_name="workflow_dispatch", env=env, queue_path=self.queue, repo_root=self.root)
+        self.assertEqual(res2["face_image"], portrait_rel)
+        res3 = resolve_dispatch(
+            event_name="workflow_dispatch",
+            env={k: v for k, v in env.items() if k != "INPUT_FACE_IMAGE"},
+            queue_path=self.queue,
+            repo_root=self.root,
+        )
+        self.assertEqual(res3["face_image"], "")
+
+        # Missing file and unsupported extension are rejected.
+        self.queue.write_text(
+            json.dumps({"schemaVersion": 1, "activeRequest": {**base_queue, "faceImage": "missing/face.png"}}),
+            encoding="utf-8",
+        )
+        with self.assertRaises(ValueError) as ctx:
+            resolve_dispatch(event_name="push", env={}, queue_path=self.queue, repo_root=self.root)
+        self.assertIn("faceImage", str(ctx.exception))
+        self.queue.write_text(
+            json.dumps({"schemaVersion": 1, "activeRequest": {**base_queue, "faceImage": "game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg.bmp"}}),
+            encoding="utf-8",
+        )
+        with self.assertRaises(ValueError):
+            resolve_dispatch(event_name="push", env={}, queue_path=self.queue, repo_root=self.root)
+
 
 if __name__ == "__main__":
     unittest.main()

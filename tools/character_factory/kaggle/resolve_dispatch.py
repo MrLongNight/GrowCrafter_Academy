@@ -107,6 +107,7 @@ def resolve_dispatch(
         yaw_deg_raw = str(req.get("yawDeg") or "").strip()
         source_run_id = str(req.get("sourceRunId") or "").strip()
         face_crop = str(req.get("faceCrop") or "auto").strip()
+        face_image = str(req.get("faceImage") or "").strip()
         dataset_slug_raw = str(req.get("datasetSlug") or "").strip()
         kernel_slug_raw = str(req.get("kernelSlug") or "").strip()
         kaggle_username = str(req.get("kaggleUsername") or "").strip()
@@ -123,6 +124,7 @@ def resolve_dispatch(
         yaw_deg_raw = env.get("INPUT_YAW_DEG", "").strip()
         source_run_id = env.get("INPUT_SOURCE_RUN_ID", "").strip()
         face_crop = env.get("INPUT_FACE_CROP", "auto").strip() or "auto"
+        face_image = env.get("INPUT_FACE_IMAGE", "").strip()
         dataset_slug_raw = env.get("INPUT_DATASET_SLUG", "").strip()
         kernel_slug_raw = env.get("INPUT_KERNEL_SLUG", "").strip()
         kaggle_username = env.get("INPUT_KAGGLE_USERNAME", "").strip()
@@ -159,6 +161,18 @@ def resolve_dispatch(
                 f"::error::Input image '{input_image}' not found under repository root '{repo_root}'."
             )
 
+    # Optional frontal portrait (D3D-FACE-02 / 2a): if set, it must be a repo image file.
+    if face_image:
+        ext = Path(face_image).suffix.lower()
+        if ext not in (".png", ".jpg", ".jpeg", ".webp"):
+            raise ValueError(
+                f"::error::faceImage '{face_image}' must be a PNG, JPG or WebP file."
+            )
+        if not (repo_root / face_image).is_file():
+            raise ValueError(
+                f"::error::faceImage '{face_image}' not found under repository root '{repo_root}'."
+            )
+
     char_id = clean_slug(char_id_raw, "c01_spieler_hoodie").replace("-", "_")
     short_slug = _short_char_slug(char_id)
     target_height = _validate_target_height(target_height_raw or default_target_height(char_id_raw))
@@ -193,6 +207,7 @@ def resolve_dispatch(
         "input_image": input_image,
         "source_run_id": source_run_id,
         "face_crop": face_crop,
+        "face_image": face_image,
         "dataset_slug": dataset_slug,
         "kernel_slug": kernel_slug,
         "kaggle_username": kaggle_username,
