@@ -84,9 +84,12 @@
 - **Ziel-Dateien:** `test/core/courses/course_unlock_edge_cases_test.dart` (neu; lesend `lib/core/courses/course_unlock_service.dart`)
 - Prüft Vorbedingungen über mehrere Stufen, parallele Freischaltpfade und Ablehnung bei nicht bestandener Prüfung.
 
-## `GAME-17` · `P2` · `OPEN` — `SeedGermination` Grenztemperatur- & Fehlerfall-Tests
-- **Ziel-Dateien:** `test/core/sim/genetics/seed_germination_edge_cases_test.dart` (neu; lesend `lib/core/sim/genetics/strain_def.dart`)
-- Deterministische Keimtests für Extremtemperaturen, alte Samen/geringe Vitalität und Reproduzierbarkeit über Seed.
+## `GAME-17` · `P2` · `IN_PROGRESS` — `SeedGermination` Grenztemperatur- & Fehlerfall-Tests
+- **Status:** `IN_PROGRESS`
+- **Code-SHA:** `2a25d399b4d393c163eb975316f39e9f968d6900`
+- **Ziel-Dateien:** `test/core/sim/genetics/seed_germination_edge_cases_test.dart` (neu; lesend `lib/core/sim/genetics/seed_germination.dart`, `lib/core/sim/genetics/strain_def.dart`)
+- Deterministische Tests für Temperaturgrenzen, ungültige Werte und Reproduzierbarkeit über Seed.
+- **BLOCKED:** Alte Samen/geringe Vitalität sind nicht testbar, da `SeedGermination.attempt` und `StrainDef` weder Samenalter noch Vitalität modellieren; dafür ist eine separate fachliche Modellentscheidung erforderlich.
 
 ## `DEV-05` · `P0` · `REVIEW` — `flutter_scene`-Android-GPU-Abnahme
 - Wartet auf Nutzer-Sichtprüfung am Android-Gerät; `EnableFlutterGPU=true`, `flutter_scene: 0.25.1` und `hero_cannabis_v1.glb` sind grün. Sichtbare 3D-Prüfung im APK läuft über `WORLD-20`.
