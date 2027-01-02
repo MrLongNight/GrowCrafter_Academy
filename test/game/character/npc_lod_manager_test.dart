@@ -18,8 +18,12 @@ void main() {
 
     test('memoizes the selection for repeated builds in one frame', () {
       final manager = NpcLodManager<String>();
-      final first = manager.updateFrame(7, const [NpcLodCandidate(id: 'npc', distanceSquared: 2)]);
-      final second = manager.updateFrame(7, const [NpcLodCandidate(id: 'other', distanceSquared: 0)]);
+      final first = manager.updateFrame(7, const [
+        NpcLodCandidate(id: 'npc', distanceSquared: 2),
+      ]);
+      final second = manager.updateFrame(7, const [
+        NpcLodCandidate(id: 'other', distanceSquared: 0),
+      ]);
       expect(identical(first, second), isTrue);
       expect(second, ['npc']);
     });
@@ -27,13 +31,21 @@ void main() {
     test('reuses active models and disposes models after LOD eviction', () {
       final disposed = <String>[];
       final manager = NpcLodManager<String>(disposeModel: disposed.add);
-      manager.updateFrame(1, const [NpcLodCandidate(id: 'a', distanceSquared: 1)]);
+      manager.updateFrame(1, const [
+        NpcLodCandidate(id: 'a', distanceSquared: 1),
+      ]);
       var creations = 0;
-      String create() { creations++; return 'model-' + creations.toString(); }
+      String create() {
+        creations++;
+        return 'model-' + creations.toString();
+      }
+
       expect(manager.modelFor('a', create), 'model-1');
       expect(manager.modelFor('a', create), 'model-1');
       expect(creations, 1);
-      manager.updateFrame(2, const [NpcLodCandidate(id: 'b', distanceSquared: 1)]);
+      manager.updateFrame(2, const [
+        NpcLodCandidate(id: 'b', distanceSquared: 1),
+      ]);
       expect(disposed, ['model-1']);
       expect(manager.modelFor('b', create), 'model-2');
     });
@@ -41,13 +53,21 @@ void main() {
     test('rejects inactive allocation and clear disposes remaining cache', () {
       final disposed = <String>[];
       final manager = NpcLodManager<String>(disposeModel: disposed.add);
-      manager.updateFrame(1, const [NpcLodCandidate(id: 'active', distanceSquared: 1)]);
-      expect(() => manager.modelFor('inactive', () => 'unused'), throwsStateError);
+      manager.updateFrame(1, const [
+        NpcLodCandidate(id: 'active', distanceSquared: 1),
+      ]);
+      expect(
+        () => manager.modelFor('inactive', () => 'unused'),
+        throwsStateError,
+      );
       manager.modelFor('active', () => 'model');
       manager.clear();
       manager.clear();
       expect(disposed, ['model']);
-      expect(() => manager.modelFor('active', () => 'unused'), throwsStateError);
+      expect(
+        () => manager.modelFor('active', () => 'unused'),
+        throwsStateError,
+      );
     });
 
     test('ignores invalid distances and empty identifiers', () {

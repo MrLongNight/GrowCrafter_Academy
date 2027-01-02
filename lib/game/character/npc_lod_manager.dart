@@ -36,10 +36,7 @@ class NpcLodManager<T extends Object> {
   /// Selects visible NPCs by priority, then nearest distance, then stable ID.
   ///
   /// Repeated calls for the same frame return the exact cached selection.
-  List<String> updateFrame(
-    int frameId,
-    Iterable<NpcLodCandidate> candidates,
-  ) {
+  List<String> updateFrame(int frameId, Iterable<NpcLodCandidate> candidates) {
     if (_cachedFrame == frameId) return _cachedSelection;
 
     final unique = <String, NpcLodCandidate>{};
