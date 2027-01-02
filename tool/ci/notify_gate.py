@@ -131,7 +131,7 @@ def evaluate_alerts(
                     "tags": "inbox_tray,warning",
                     "message": (
                         f"Lane {lane} hat 0 OPEN-Tasks ({ready_cnt} READY_FOR_QM, {backlog_cnt} im Backlog; {idle_txt}). "
-                        f"Bitte /ops-manager starten (oder /gca fill)!"
+                        f"Bitte /gca_fb_ops starten (oder /gca_agy_ctrl fill)!"
                     ),
                     "click": f"https://github.com/{slug}/blob/main/docs/implementation/tasks/{lane}.md",
                 }
@@ -171,7 +171,7 @@ def evaluate_alerts(
                     "title": f"GCA: DEV CI rot seit {int(age_min)} Min. ({sha_short})",
                     "priority": "urgent",
                     "tags": "x,fire",
-                    "message": f"Run #{run_id} ist fehlgeschlagen — bitte /ci-fix pruefen.",
+                    "message": f"Run #{run_id} ist fehlgeschlagen — bitte /gca_fb_cifix pruefen.",
                     "click": str(latest_dev_run.get("url") or f"https://github.com/{slug}/actions"),
                 }
             )
@@ -223,7 +223,7 @@ def evaluate_alerts(
                     "title": f"GCA: BACKLOG LOW ({lane}: {cnt})",
                     "priority": "high",
                     "tags": "clipboard",
-                    "message": f"Reserve fuer {lane} liegt unter {backlog_min}. Bitte /gca plan in Antigravity ausfuehren.",
+                    "message": f"Reserve fuer {lane} liegt unter {backlog_min}. Bitte /gca_agy_ctrl plan in Antigravity ausfuehren.",
                     "click": f"https://github.com/{slug}/blob/main/docs/implementation/BACKLOG.md",
                 }
             )
@@ -313,10 +313,10 @@ def main() -> int:
     args = parser.parse_args()
 
     repo = Path(args.repo).resolve()
-    from pipeline_control import are_watchdog_alerts_enabled
+    from pipeline_control import are_watchdog_alerts_enabled, get_pipeline_status
 
     if not are_watchdog_alerts_enabled(repo):
-        print("Watchdog: PAUSED via ops/pipeline_control.json (0 alerts sent).")
+        print(f"Watchdog: {get_pipeline_status(repo)} via ops/pipeline_control.json (0 alerts sent).")
         return 0
 
     state_path = Path(args.state_file)

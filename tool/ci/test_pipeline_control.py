@@ -47,5 +47,22 @@ class TestPipelineControl(unittest.TestCase):
             self.assertFalse(pc.is_pipeline_paused(root, "WORLD"))
 
 
+    def test_sleep_mode_and_wake(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ctrl = pc.update_control(root, action="SLEEP", actor="ceo", reason="evening")
+            self.assertEqual(pc.get_pipeline_status(root), "SLEEP")
+            self.assertTrue(pc.is_pipeline_sleeping(root))
+            self.assertTrue(pc.is_pipeline_paused(root))
+            self.assertFalse(pc.are_watchdog_alerts_enabled(root))
+            self.assertIn("SLEEP", pc.format_status_line(ctrl))
+
+            pc.update_control(root, action="START_ALL", actor="ceo", reason="morning")
+            self.assertEqual(pc.get_pipeline_status(root), "RUNNING")
+            self.assertFalse(pc.is_pipeline_sleeping(root))
+            self.assertFalse(pc.is_pipeline_paused(root))
+            self.assertTrue(pc.are_watchdog_alerts_enabled(root))
+
+
 if __name__ == "__main__":
     unittest.main()

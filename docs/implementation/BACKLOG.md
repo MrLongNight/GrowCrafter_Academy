@@ -1,8 +1,8 @@
 # Strategischer Arbeitsvorrat (`BACKLOG.md`)
 
-> **Besitzer:** Antigravity (Strategic Planner, `/gca plan`). **Konsument:** Freebuff Operations Manager (Häppchen-Release).
+> **Besitzer:** Antigravity (Strategic Planner, `/gca_agy_ctrl plan`). **Konsument:** Freebuff Operations Manager (`/gca_fb_ops`, Häppchen-Release).
 > **WICHTIG:** ChatGPT-Spezialisten-Lanes lesen diese Datei **NICHT**!
-> **Release-Regel (Freebuff Ops Manager):** Sinkt `OPEN` einer Lane unter `4`, die obersten **3–5 kollisionsfreien Tasks** aus `## Reserve \`<LANE>\`` unverändert nach `docs/implementation/tasks/<LANE>.md` verschieben und hier entfernen. Fällt die Reserve einer Lane unter `6`, CEO um `/gca plan` in Antigravity bitten.
+> **Release-Regel (Freebuff Ops Manager):** Sinkt `OPEN` einer Lane unter `4`, die obersten **3–5 kollisionsfreien Tasks** aus `## Reserve \`<LANE>\`` unverändert nach `docs/implementation/tasks/<LANE>.md` verschieben und hier entfernen. Fällt die Reserve einer Lane unter `6`, CEO um `/gca_agy_ctrl plan` in Antigravity bitten.
 
 ## Reserve `ENGINE`
 

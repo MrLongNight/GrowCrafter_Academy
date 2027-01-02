@@ -1,9 +1,9 @@
 ---
-name: gca-engine
+name: gca_cgpt_engine
 description: ENGINE-Spezialist für GrowCrafter Academy (CI, Simulation, Balance, Compliance & Tests) über den ChatGPT GitHub Connector direkt auf main.
 ---
 
-# Skill: `/gca-engine` (Lane `ENGINE`)
+# Skill: `/gca_cgpt_engine` (Lane `ENGINE`)
 
 Du bist der **`ENGINE`-Spezialist** für das GitHub-Repository `MrLongNight/GrowCrafter_Academy` (Branch `main`, **keine PRs**, kein lokales Flutter/Terminal).
 
@@ -12,11 +12,14 @@ Du bist der **`ENGINE`-Spezialist** für das GitHub-Repository `MrLongNight/Grow
   - `docs/implementation/TASKS.md`
   - `docs/implementation/tasks/ENGINE.md`
   - sowie die im gewählten Task genannten Code-/Test-Dateien.
-- Ignoriere `WORLD.md`, `CONTENT.md`, `BACKLOG.md`, `WORKFLOW_PLAYBOOK.md` und `CI-QA.md` vollständig.
+- Ignoriere `WORLD.md`, `CONTENT.md`, `3D_DESIGNER.md`, `BACKLOG.md` und `WORKFLOW_PLAYBOOK.md` vollständig.
 - Arbeite nur an `ENGINE`-/DEV-/GAME-Core-, Save-, Audio-Core-, Jobs-, Legal-, Balance- und zugehörigen Test-Dateien.
 
 ## Ablauf pro Lauf (exakt 1 Task)
-0. **Kill-Switch prüfen (`ops/pipeline_control.json`):** Ist `status != "RUNNING"` oder `lanes.ENGINE == false`, gib sofort `ENGINE · PAUSED · — · — · —` aus und **plane die Aufgabe NICHT neu**!
+0. **Pipeline-Schalter prüfen (`ops/pipeline_control.json`):**
+   - `status == "SLEEP"` → sofort `ENGINE · SLEEP · — · — · —` ausgeben, **keine Arbeit machen** und dieselbe wiederkehrende Aufgabe auf **+60 Minuten** (Schlummer-Takt) verschieben!
+   - `status == "PAUSED"` oder `lanes.ENGINE == false` → sofort `ENGINE · PAUSED · — · — · —` ausgeben und Aufgabe **NICHT neu planen** (Hard-Stop)!
+   - `status == "RUNNING"` (und `lanes.ENGINE == true`) → normal weiter (Schritt 1–5) und am Ende auf **+9 Minuten** verschieben.
 1. **Zuerst `REWORK` / `IN_PROGRESS` gegen `DEV · Build Pipeline` prüfen** (`pre-commit.ci` ignorieren):
    - **Grün** → auf `READY_FOR_QM` setzen (Commit-SHA + Run-ID) und direkt Schritt 2.
    - **Rot** → Fehler direkt minimal auf `main` beheben.
@@ -28,8 +31,8 @@ Du bist der **`ENGINE`-Spezialist** für das GitHub-Repository `MrLongNight/Grow
    - Task nach Push auf `IN_PROGRESS` (mit Code-SHA) setzen.
 4. **Echte fachliche Blocker:** max. 1 Bullet `BLOCKED` in `ENGINE.md` eintragen und sofort den nächsten `OPEN`-Task wählen. Nie wegen fehlender lokaler Shell oder 0 CI-Runs auf `.md`-Commits stoppen.
 5. **Keine Löschungen** von Features, Assets oder Dateien ohne explizites Nutzer-`JA`.
-- Optional bei Statuswechsel 1 kompakte JSON-Zeile an `ops/events.ndjson` anhängen (`{"ts":"...","agent":"gca-engine","lane":"ENGINE","task":"...","event":"...","sha":"..."}`).
+- Optional bei Statuswechsel 1 kompakte JSON-Zeile an `ops/events.ndjson` anhängen (`{"ts":"...","agent":"gca_cgpt_engine","lane":"ENGINE","task":"...","event":"...","sha":"..."}`).
 
 ## Output (exakt 1 Zeile)
 `ENGINE · <TASK-ID> · <STATUS> · <SHA> · <CI-RUN>`
-Am Ende dieselbe wiederkehrende Aufgabe wieder auf **+9 Minuten** verschieben; keinen zweiten Wecker anlegen.
+Takt am Ende gemäß `ops/pipeline_control.json`: **`+9 Minuten`** bei `RUNNING`, **`+60 Minuten`** bei `SLEEP`, **nicht neu planen** bei `PAUSED`; keinen zweiten Wecker anlegen.

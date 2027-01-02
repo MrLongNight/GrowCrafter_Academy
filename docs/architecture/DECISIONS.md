@@ -134,3 +134,12 @@
   2. **Eigene 3D-Task-Liste:** `docs/implementation/tasks/3D_DESIGNER.md` trennt Freebuff `/3d-designer` (`D3D-*`) sauber von `WORLD.md` (`WLD-*`).
   3. **1-Klick-Start/Stop:** `ops/pipeline_control.json` + `.github/workflows/ops-pipeline-switch.yml` (`/gca start`, `/gca stop`) steuert ChatGPT-Skills, `ci_wait.py` und `ops-watchdog.yml` zentral.
   4. **Basis-Polish, Job-Karriere & Alltags-Sidequests:** In `BACKLOG.md` übernommen (`ENG-JOB-01/02`, `ENG-QUEST-01/02`, `WLD-MAP-01`, `WLD-UI-01/02`, `WLD-MINI-01..03`, `CNT-QUEST-01/02`, `CNT-DIALOG-01`) — Sidequests sind **0 % Weed**, teils immer verfügbar, teils temporäre Glücks-Events mit Minispielen.
+
+## D-083 — Schlummer-Modus (`SLEEP`) & einheitliches Skill-Präfix `gca_<plattform>_<rolle>` (2027-01-02)
+- **Entscheidung:**
+  1. **`SLEEP`-Modus (`ops/pipeline_control.json`):** Ergänzt `RUNNING` und `PAUSED` (`STOP_ALL`). Bei `SLEEP` pausieren alle Lanes ohne Arbeit, `ops-watchdog.yml` sendet 0 `ntfy`-Alerts, Freebuff `/gca_fb_cifix` stoppt sauber (`Exit 20`, `PIPELINE_SLEEP`), und die 3 ChatGPT-Lanes verschieben ihren Wecker auf **`+60 Min.`** statt ihn abzubrechen — `START_ALL` weckt die gesamte Pipeline innerhalb ≤ 60 Min. automatisch wieder auf.
+  2. **Einheitliche Skill-Benennung (`gca_<plattform>_<rolle>`):**
+     - **ChatGPT (`cgpt`):** `gca_cgpt_engine`, `gca_cgpt_world`, `gca_cgpt_content` (`.agents/skills/`).
+     - **Freebuff (`fb`):** `gca_fb_ops`, `gca_fb_cifix`, `gca_fb_3d` (`.agents/skills/`).
+     - **Antigravity (`agy`):** `gca_agy_ctrl`, `gca_agy_plan`, `gca_agy_clean` (Alt-Skills `gca`, `gca_manager`, `gca_clean`, `gca_check`, `gca_hour`, `gca_check_10..50` entfernt).
+  3. **Tooling-Bewertung (`agentrelay.com` vs. DIY):** Die 0-€ GitHub-native DIY-Pipeline (`main` + `ops/pipeline_control.json` + `ops/events.ndjson` + `ops-watchdog.yml` + `ntfy`) bleibt aktiv, da sie 100 % Cloud-/Mobile-fähig ohne Always-on-PC oder bezahlte Desktop-Bridge läuft. `agentrelay.com` (`AgentWorkforce/relay`) wird erst bei einem künftigen Umstieg auf mehrere parallele lokale CLI-Agents wieder geprüft.

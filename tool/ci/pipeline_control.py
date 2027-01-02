@@ -12,6 +12,8 @@ from typing import Any
 
 CONTROL_REL_PATH = Path("ops/pipeline_control.json")
 ALL_LANES = ("ENGINE", "WORLD", "CONTENT", "D3D")
+VALID_STATUSES = ("RUNNING", "SLEEP", "PAUSED")
+DEFAULT_SLEEP_MINUTES = 60
 
 
 def _default_state() -> dict[str, Any]:
@@ -20,6 +22,7 @@ def _default_state() -> dict[str, Any]:
         "status": "RUNNING",
         "lanes": {lane: True for lane in ALL_LANES},
         "watchdogAlerts": True,
+        "sleepMinutes": DEFAULT_SLEEP_MINUTES,
         "updatedBy": "default",
         "updatedAt": "",
         "reason": "",
@@ -33,7 +36,7 @@ def load_control(repo: Path) -> dict[str, Any]:
         return _default_state()
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-        if isinstance(data, dict) and data.get("status") in ("RUNNING", "PAUSED"):
+        if isinstance(data, dict) and data.get("status") in VALID_STATUSES:
             lanes = data.get("lanes")
             if not isinstance(lanes, dict):
                 data["lanes"] = {lane: True for lane in ALL_LANES}
@@ -43,8 +46,18 @@ def load_control(repo: Path) -> dict[str, Any]:
     return _default_state()
 
 
+def get_pipeline_status(repo: Path) -> str:
+    """Return the global pipeline status: RUNNING, SLEEP, or PAUSED."""
+    return str(load_control(repo).get("status", "RUNNING"))
+
+
+def is_pipeline_sleeping(repo: Path) -> bool:
+    """Return True if the global pipeline is in SLEEP mode."""
+    return get_pipeline_status(repo) == "SLEEP"
+
+
 def is_pipeline_paused(repo: Path, lane: str | None = None) -> bool:
-    """Return True if the global pipeline or the specified lane is paused."""
+    """Return True if the global pipeline or the specified lane is paused or sleeping."""
     ctrl = load_control(repo)
     if ctrl.get("status") != "RUNNING":
         return True
@@ -81,6 +94,12 @@ def update_control(
         for lane in ALL_LANES:
             lanes[lane] = True
         ctrl["watchdogAlerts"] = True
+    elif act == "SLEEP":
+        ctrl["status"] = "SLEEP"
+        for lane in ALL_LANES:
+            lanes[lane] = True
+        ctrl["watchdogAlerts"] = False
+        ctrl["sleepMinutes"] = DEFAULT_SLEEP_MINUTES
     elif act == "STOP_ALL":
         ctrl["status"] = "PAUSED"
         for lane in ALL_LANES:
@@ -101,7 +120,7 @@ def update_control(
         ctrl["status"] = "RUNNING"
     else:
         raise ValueError(
-            f"Unknown action '{action}'. Valid: START_ALL, STOP_ALL, PAUSE_ALERTS_ONLY, "
+            f"Unknown action '{action}'. Valid: START_ALL, SLEEP, STOP_ALL, PAUSE_ALERTS_ONLY, "
             "PAUSE_LANE:<LANE>, RESUME_LANE:<LANE>"
         )
 
@@ -119,13 +138,19 @@ def format_status_line(ctrl: dict[str, Any]) -> str:
     lanes = ctrl.get("lanes", {})
     lane_str = " ".join(f"{k}={'ON' if lanes.get(k, True) else 'OFF'}" for k in ALL_LANES)
     alerts = "ON" if ctrl.get("watchdogAlerts", True) else "OFF"
-    return f"PIPELINE: {ctrl.get('status', 'RUNNING')} | ALERTS: {alerts} | {lane_str}"
+    status = ctrl.get("status", "RUNNING")
+    if status == "SLEEP":
+        sleep_min = ctrl.get("sleepMinutes", DEFAULT_SLEEP_MINUTES)
+        status_label = f"SLEEP ({sleep_min}m)"
+    else:
+        status_label = str(status)
+    return f"PIPELINE: {status_label} | ALERTS: {alerts} | {lane_str}"
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Control ops/pipeline_control.json (START/STOP).")
+    parser = argparse.ArgumentParser(description="Control ops/pipeline_control.json (START/SLEEP/STOP).")
     parser.add_argument("--repo", default=".", help="Repository root.")
-    parser.add_argument("--action", default="", help="START_ALL | STOP_ALL | PAUSE_ALERTS_ONLY | PAUSE_LANE:<L> | RESUME_LANE:<L>")
+    parser.add_argument("--action", default="", help="START_ALL | SLEEP | STOP_ALL | PAUSE_ALERTS_ONLY | PAUSE_LANE:<L> | RESUME_LANE:<L>")
     parser.add_argument("--actor", default="cli")
     parser.add_argument("--reason", default="")
     parser.add_argument("--status", action="store_true", help="Print 1-line status and exit.")

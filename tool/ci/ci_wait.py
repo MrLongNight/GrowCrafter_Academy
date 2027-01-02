@@ -24,7 +24,7 @@ CI_STATUS_SCRIPT = ROOT / "tool" / "ci" / "ci_status.py"
 _SCRIPT_DIR = Path(__file__).resolve().parent
 if str(_SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPT_DIR))
-from pipeline_control import is_pipeline_paused  # noqa: E402
+from pipeline_control import get_pipeline_status, is_pipeline_paused  # noqa: E402
 
 EXIT_WAKE = 0
 EXIT_TIMEOUT = 10
@@ -168,7 +168,8 @@ def main(argv: list[str] | None = None) -> int:
     max_seconds = max(0, args.max_seconds)
 
     if is_pipeline_paused(ROOT):
-        print("STOP: PIPELINE_PAUSED (ops/pipeline_control.json)", flush=True)
+        status_tag = "PIPELINE_SLEEP" if get_pipeline_status(ROOT) == "SLEEP" else "PIPELINE_PAUSED"
+        print(f"STOP: {status_tag} (ops/pipeline_control.json)", flush=True)
         return EXIT_IDLE_STOP
 
     baseline_remote = get_remote_head()

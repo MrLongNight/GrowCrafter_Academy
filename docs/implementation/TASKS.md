@@ -16,10 +16,11 @@
 5. **Kein Leerlauf:** Echte fachliche Blocker max. 1 Bullet `BLOCKED`, sofort nächsten `OPEN`-Task wählen.
 6. **Grenzen & Ausgabe:** Keine Löschungen ohne Nutzer-`JA`; KI-Inhalte bleiben `needsReview`; keine CI-Logs/Fragen in Lane-Dateien; Antwort exakt 1 Zeile: `LANE · ID · STATUS · SHA · CI-RUN`.
 
-## Ergänzung D-080 / D-081 / D-082 (2027-01-01/02)
-- **Eindeutiges Task-ID-Schema (`D-082`):** `<AGENT>-<BEREICH>-<NR>` — **`ENG-*`** (`tasks/ENGINE.md`), **`WLD-*`** (`tasks/WORLD.md`), **`CNT-*`** (`tasks/CONTENT.md`), **`D3D-*`** ([`tasks/3D_DESIGNER.md`](tasks/3D_DESIGNER.md), Freebuff `/3d-designer`). Alt-IDs (`DEV-*`, `GAME-*`, `WORLD-*`, `CHAR-*`, `CONTENT-*`, `AUDIO-*`) laufen rückwärtskompatibel aus.
-- **1-Klick Start/Stop (`D-082`):** `ops/pipeline_control.json` + [`.github/workflows/ops-pipeline-switch.yml`](../../.github/workflows/ops-pipeline-switch.yml) (`STOP_ALL` / `START_ALL` / `PAUSE_ALERTS_ONLY`) oder `/gca stop` / `/gca start`.
+## Ergänzung D-080 bis D-083 (2027-01-01/02)
+- **Eindeutiges Task-ID-Schema (`D-082`):** `<AGENT>-<BEREICH>-<NR>` — **`ENG-*`** (`tasks/ENGINE.md`), **`WLD-*`** (`tasks/WORLD.md`), **`CNT-*`** (`tasks/CONTENT.md`), **`D3D-*`** ([`tasks/3D_DESIGNER.md`](tasks/3D_DESIGNER.md), Freebuff `/gca_fb_3d`). Alt-IDs (`DEV-*`, `GAME-*`, `WORLD-*`, `CHAR-*`, `CONTENT-*`, `AUDIO-*`) laufen rückwärtskompatibel aus.
+- **1-Klick Start/Sleep/Stop (`D-083`):** `ops/pipeline_control.json` + [`.github/workflows/ops-pipeline-switch.yml`](../../.github/workflows/ops-pipeline-switch.yml) (`START_ALL` / `SLEEP` / `STOP_ALL` / `PAUSE_ALERTS_ONLY`) oder `/gca_agy_ctrl start|sleep|stop`.
+  - `SLEEP`: keine Arbeit, 0 Alerts, ChatGPT-Lanes planen sich **+60 Min.** neu (wachen bei `START_ALL` automatisch wieder auf).
 - **Meilensteine (`M1–M4`):** [`docs/implementation/MILESTONES.md`](MILESTONES.md) · **3D-Masterplan:** [`3D_MODELS_MASTER_PLAN.md`](../architecture/3D_MODELS_MASTER_PLAN.md)
-- **Freebuff Skills:** `/ops-manager`, `/ci-fix` (`tool/ci/ci_wait.py`), `/3d-designer` (Blender 4.2.21 LTS lokal).
-- **ChatGPT-Skills (`.agents/skills/`):** `/gca-engine`, `/gca-world`, `/gca-content`.
+- **Freebuff Skills:** `/gca_fb_ops`, `/gca_fb_cifix` (`tool/ci/ci_wait.py`), `/gca_fb_3d` (Blender 4.2.21 LTS lokal).
+- **ChatGPT-Skills (`.agents/skills/`):** `/gca_cgpt_engine`, `/gca_cgpt_world`, `/gca_cgpt_content`.
 - **Alerts & Events:** `ops/events.ndjson` (`tool/ci/append_event.py`) + zentraler Watchdog [`.github/workflows/ops-watchdog.yml`](../../.github/workflows/ops-watchdog.yml) (`NTFY_TOPIC`).

@@ -1,12 +1,12 @@
 # Lane `3D_DESIGNER` — Freebuff Chat 3 (Blender 4.2.21 LTS lokal, `D-082`)
 
-> **Owner:** Freebuff `/3d-designer` (`~/.local/bin/blender`, Cycles CPU, kein EEVEE).
+> **Owner:** Freebuff `/gca_fb_3d` (`~/.local/bin/blender`, Cycles CPU, kein EEVEE).
 > **ID-Schema:** `D3D-<BEREICH>-<NR>` (`RIG`, `FACE`, `BLEND`, `CHAR`, `PLANT`, `PET`).
-> **Hinweis:** ChatGPT `/gca-world` liest diese Datei **NICHT**! Keine PRs, direkt auf `main`.
+> **Hinweis:** ChatGPT `/gca_cgpt_world` liest diese Datei **NICHT**! Keine PRs, direkt auf `main`.
 
 ## `D3D-RIG-01` · `P0` · `OPEN` — Rig & Integration `c01_spieler_hoodie` ins Spiel (`ehem. CHAR-15E`)
 - **Ziel-Dateien:** `game_assets/runtime/characters/C01_textured/c01_trellis2_v1.glb` (ersetzen), optional `lib/game/character/glb_character_model.dart` (nur falls Clip-Alias nötig)
-- Nutzer-`JA` für `c01` liegt vor (Run `53216855790`, Artifact `char-clean-c01_spieler_hoodie/c01_spieler_hoodie_clean.glb`). Lokal in `/3d-designer` mit `tools/character_factory/rig_image_to_3d_glb.py` riggen (22 `DEF-*`-Bones, 21 CC0-UAL-Clips, **projizierte `2048×2048` `Char15F_BaseColor`-Textur erhalten!**), QA-Renders prüfen und mit `[D3D-RIG-01] [ci:android=05_s04_grow_room]` direkt auf `main` committen.
+- Nutzer-`JA` für `c01` liegt vor (Run `53216855790`, Artifact `char-clean-c01_spieler_hoodie/c01_spieler_hoodie_clean.glb`). Lokal in `/gca_fb_3d` mit `tools/character_factory/rig_image_to_3d_glb.py` riggen (22 `DEF-*`-Bones, 21 CC0-UAL-Clips, **projizierte `2048×2048` `Char15F_BaseColor`-Textur erhalten!**), QA-Renders prüfen und mit `[D3D-RIG-01] [ci:android=05_s04_grow_room]` direkt auf `main` committen.
 
 ## `D3D-FACE-01` · `P0` · `REWORK` — `c07_frau_dutt_bomberjacke` Gesicht ohne Dutt/„Bart“ neu projizieren (`ehem. CHAR-15I`)
 - **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py` (nur falls nötig), neues Vergleichsblatt `c07_frau_dutt_bomberjacke_comparison_sheet.png`

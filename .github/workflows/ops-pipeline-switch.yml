@@ -1,4 +1,4 @@
-name: "OPS · Pipeline Switch (START / STOP)"
+name: "OPS · Pipeline Switch (START / SLEEP / STOP)"
 
 on:
   workflow_dispatch:
@@ -7,10 +7,11 @@ on:
         description: "Pipeline control action"
         required: true
         type: choice
-        default: "STOP_ALL"
+        default: "SLEEP"
         options:
-          - "STOP_ALL"
+          - "SLEEP"
           - "START_ALL"
+          - "STOP_ALL"
           - "PAUSE_ALERTS_ONLY"
       reason:
         description: "Optional short reason"

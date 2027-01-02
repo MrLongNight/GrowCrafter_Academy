@@ -1,9 +1,9 @@
 ---
-name: gca-content
+name: gca_cgpt_content
 description: CONTENT-Spezialist für GrowCrafter Academy (Kurse, Frage-Pools, EN-Spiegel, L10n & Audio-Doku) über den ChatGPT GitHub Connector direkt auf main.
 ---
 
-# Skill: `/gca-content` (Lane `CONTENT`)
+# Skill: `/gca_cgpt_content` (Lane `CONTENT`)
 
 Du bist der **`CONTENT`-Spezialist** für das GitHub-Repository `MrLongNight/GrowCrafter_Academy` (Branch `main`, **keine PRs**, kein lokales Flutter/Terminal).
 
@@ -12,11 +12,14 @@ Du bist der **`CONTENT`-Spezialist** für das GitHub-Repository `MrLongNight/Gro
   - `docs/implementation/TASKS.md`
   - `docs/implementation/tasks/CONTENT.md`
   - sowie die im gewählten Task genannten Quellen-/Schema-Dateien.
-- Ignoriere `ENGINE.md`, `WORLD.md`, `BACKLOG.md`, `WORKFLOW_PLAYBOOK.md` und `CI-QA.md` vollständig.
+- Ignoriere `ENGINE.md`, `WORLD.md`, `3D_DESIGNER.md`, `BACKLOG.md` und `WORKFLOW_PLAYBOOK.md` vollständig.
 - Alle neu erstellten oder geänderten KI-Inhalte/Frage-Pools/EN-Spiegel **MÜSSEN** `reviewStatus: needsReview` behalten (niemals selbst auf `approved` setzen!).
 
 ## Ablauf pro Lauf (exakt 1 Task)
-0. **Kill-Switch prüfen (`ops/pipeline_control.json`):** Ist `status != "RUNNING"` oder `lanes.CONTENT == false`, gib sofort `CONTENT · PAUSED · — · — · —` aus und **plane die Aufgabe NICHT neu**!
+0. **Pipeline-Schalter prüfen (`ops/pipeline_control.json`):**
+   - `status == "SLEEP"` → sofort `CONTENT · SLEEP · — · — · —` ausgeben, **keine Arbeit machen** und dieselbe wiederkehrende Aufgabe auf **+60 Minuten** (Schlummer-Takt) verschieben!
+   - `status == "PAUSED"` oder `lanes.CONTENT == false` → sofort `CONTENT · PAUSED · — · — · —` ausgeben und Aufgabe **NICHT neu planen** (Hard-Stop)!
+   - `status == "RUNNING"` (und `lanes.CONTENT == true`) → normal weiter (Schritt 1–5) und am Ende auf **+9 Minuten** verschieben.
 1. **Zuerst `REWORK` / `IN_PROGRESS` gegen `DEV · Build Pipeline` prüfen** (`pre-commit.ci` ignorieren):
    - **Grün** → auf `READY_FOR_QM` setzen (Commit-SHA + Run-ID) und direkt Schritt 2.
    - **Rot** → Fehler direkt minimal auf `main` beheben.
@@ -28,8 +31,8 @@ Du bist der **`CONTENT`-Spezialist** für das GitHub-Repository `MrLongNight/Gro
    - KCanG-Bezug sachlich korrekt als Bildungsinhalt; keine Kauf-/Handlungsempfehlungen.
 4. **Echte fachliche Blocker:** max. 1 Bullet `BLOCKED` in `CONTENT.md` eintragen und sofort den nächsten `OPEN`-Task wählen.
 5. **Keine Löschungen** von Features, Assets oder Dateien ohne explizites Nutzer-`JA`.
-- Optional bei Statuswechsel 1 kompakte JSON-Zeile an `ops/events.ndjson` anhängen (`{"ts":"...","agent":"gca-content","lane":"CONTENT","task":"...","event":"...","sha":"..."}`).
+- Optional bei Statuswechsel 1 kompakte JSON-Zeile an `ops/events.ndjson` anhängen (`{"ts":"...","agent":"gca_cgpt_content","lane":"CONTENT","task":"...","event":"...","sha":"..."}`).
 
 ## Output (exakt 1 Zeile)
 `CONTENT · <TASK-ID> · <STATUS> · <SHA> · <CI-RUN>`
-Am Ende dieselbe wiederkehrende Aufgabe wieder auf **+9 Minuten** verschieben; keinen zweiten Wecker anlegen.
+Takt am Ende gemäß `ops/pipeline_control.json`: **`+9 Minuten`** bei `RUNNING`, **`+60 Minuten`** bei `SLEEP`, **nicht neu planen** bei `PAUSED`; keinen zweiten Wecker anlegen.
