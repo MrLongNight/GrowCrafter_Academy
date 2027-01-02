@@ -32,8 +32,8 @@
 - CLI `--profile modular|image3d` (Default `modular`): prüft Skin, `JOINTS_0`/`WEIGHTS_0`, max. 4 Bone-Einflüsse/Vertex, `DEF-*`-Bones, Clips `Idle_Loop`/`Walk_Loop` inkl. Unit-Tests.
 
 ## `WORLD-23` · `P1` · `IN_PROGRESS` — `SeedshopScreen` Subscene-Übergänge & A11y-Tests
-- **Code-SHA:** `145cc38c51d81feba7c0c85dfcb44410069dbe22`
-- **DEV · Build Pipeline:** vorheriger Lauf #730 (`53264813225`) fehlgeschlagen: QA-Analyse wegen `SemanticsNode.hasAction`/fehlendem `SemanticsAction`-Import in diesem Test. Minimalfix gepusht; neuer DEV-Lauf ausstehend. Status bleibt IN_PROGRESS.
+- **Code-SHA:** `5742ddcc2533a31517b62ca20b40e3dcb2843249`
+- **DEV · Build Pipeline:** Run `#731` (`53266937197`) FAILURE wegen nicht formatiertem Semantics-Assertion-Block; Formatfix gepusht, neuer DEV-Lauf für diesen SHA noch nicht abrufbar. Status bleibt IN_PROGRESS.
 - **Ziel-Dateien:** `test/ui/shop/seedshop_navigation_test.dart` (neu; lesend `lib/ui/shop/seedshop_screen.dart`, `lib/game/seedshop_scene_stage.dart`)
 - Prüft Wechsel zwischen Tresen, Showroom/Schleuse und Mutterpflanzenraum sowie Semantics-Labels ≥ 48 dp.
 
