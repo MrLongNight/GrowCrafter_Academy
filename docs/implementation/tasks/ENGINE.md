@@ -72,7 +72,7 @@
 
 ## `GAME-16` · `P1` · `IN_PROGRESS` — `Diagnosis` Symptom-Priorisierung & Konflikt-Tests
 - **Status:** `IN_PROGRESS`
-- **Code-SHA:** `f7a17b5c1515c15d916e735f0bfe737f2fb1cac8`
+- **Code-SHA:** `7a79c08d3e35f4050ef7f5b06047e2eae491fac3`
 - **Ziel-Dateien:** `test/core/sim/diagnosis/diagnosis_priority_test.dart` (neu; lesend `lib/core/sim/diagnosis/diagnosis.dart`)
 - Prüft kombinierte Stresszustände (Hitze + Trockenheit + Nährstoffmangel) auf stabile, reproduzierbare Befundreihenfolge.
 
