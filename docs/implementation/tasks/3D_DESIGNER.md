@@ -4,12 +4,6 @@
 > **ID-Schema:** `D3D-<BEREICH>-<NR>` (`RIG`, `FACE`, `BLEND`, `CHAR`, `PLANT`, `PET`).
 > **Hinweis:** ChatGPT `/gca_cgpt_world` liest diese Datei **NICHT**! Keine PRs, direkt auf `main`.
 
-## `D3D-RIG-01` · `P0` · `READY_FOR_QM` — Rig & Integration `c01_spieler_hoodie` ins Spiel (`ehem. CHAR-15E`)
-- **Status:** `READY_FOR_QM`
-- **Code-SHA:** `c3c55a117691837a0c535ff9e98e383f3885e532`
-- **Ziel-Dateien:** `game_assets/runtime/characters/C01_textured/c01_trellis2_v1.glb` (ersetzt; `lib/game/character/glb_character_model.dart` unverändert, Clip-Aliase sind bereits über `resolveTexturedGlbClipName` in `lib/game/character/flutter_scene_character_view.dart` abgedeckt)
-- **Nachweis:** `char-clean-c01_spieler_hoodie/c01_spieler_hoodie_clean.glb` (Run `53216855790`) lokal in Blender 4.2.21 LTS mit `tools/character_factory/rig_image_to_3d_glb.py --target-tris 16000` geriggt: **14.999 Tris**, **22 `DEF-*`-Bones**, **21 CC0-UAL-Clips**, Höhe **1,90 m**, `Z_min = 0.0`, eingebettete **`2048×2048` `Char15F_BaseColor`**-Textur (JPEG, 562 KB). QA-Renders geprüft (Idle, Walk, Dance, Gesicht, Seite, Rücken). Android-/Sichtnachweis über Commit `[D3D-RIG-01] [ci:android=05_s04_grow_room]`.
-
 ## `D3D-FACE-01` · `P0` · `REVIEW` — `c07_frau_dutt_bomberjacke` Gesicht ohne Dutt/„Bart“ neu projizieren (`ehem. CHAR-15I`)
 - **Status:** `REVIEW` (Rework nach CEO-`REJECTED`: Hautfarbe zu hell, Augen zu weit auseinander; CEO-Optik-`JA` steht aus)
 - **Code-SHA:** `ee314fe57be348ee2e3e709e981599735f60ff96`
