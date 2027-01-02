@@ -58,7 +58,8 @@
 - **Ziel-Dateien:** `lib/core/economy/side_quest_service.dart` (neu), `test/core/economy/side_quest_service_test.dart` (neu)
 - Deterministische Auszahlung & Tages-Cap für Pfand-Sortieren, Paket-Tetris, Handwerkerhilfe, Kiosk-Stoßzeit & Hunde-Gassi über `Wallet`.
 
-## `ENG-QUEST-02` · `P1` · `OPEN` — `LuckyEncounterScheduler` für temporäre Glücks-Events (`RealClock` + `SeededRng`)
+## `ENG-QUEST-02` · `P1` · `BLOCKED` — `LuckyEncounterScheduler` für temporäre Glücks-Events (`RealClock` + `SeededRng`)
+- **BLOCKED:** Für die Glücks-Events fehlen fachlich verbindliche Event-Definitionen sowie Häufigkeits-/Gewichtungsregeln je Uhrzeit, Wochentag, Szene und Regen; ohne diese Verträge würde der Scheduler Spielbalance und Event-Auswahl erfinden.
 - **Ziel-Dateien:** `lib/core/events/lucky_encounter_scheduler.dart` (neu), `test/core/events/lucky_encounter_scheduler_test.dart` (neu)
 - Berechnet offline-fähig deterministische 10–20-Min.-Zeitfenster nach Uhrzeit, Wochentag, Szene & Regen (`isRaining`) für seltene Alltags-Events.
 
