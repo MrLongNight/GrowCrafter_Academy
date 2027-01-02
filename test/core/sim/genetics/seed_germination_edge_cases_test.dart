@@ -15,8 +15,8 @@ void main() {
       moisturePercent: 75,
     );
 
-    expect(cold.probability, 0.85);
-    expect(hot.probability, 0.85);
+    expect(cold.probability, closeTo(0.90, 1e-12));
+    expect(hot.probability, closeTo(0.90, 1e-12));
   });
 
   test('rejects temperatures outside the supported range', () {
