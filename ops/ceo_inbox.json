@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T15:36:35Z",
+  "updatedAt": "2027-01-02T15:38:37Z",
   "decisions": [
     {
       "id": "DEC-D3D-FACE-01",
@@ -124,11 +124,11 @@
       "scene": "S05/S06 Straße",
       "title": "Straßenübergang & Kollisionsgrenzen",
       "whatToCheck": "Stehen Autos/Zaun auf dem Boden und läuft die Figur nicht in den grauen Rand?",
-      "status": "PENDING",
-      "testedApkSha": "",
+      "status": "FAIL",
+      "testedApkSha": "3e80045",
       "note": "",
-      "updatedBy": "",
-      "updatedAt": ""
+      "updatedBy": "MrLongNight",
+      "updatedAt": "2027-01-02T15:38:37Z"
     }
   ]
 }
