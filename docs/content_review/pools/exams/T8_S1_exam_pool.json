@@ -1,0 +1,740 @@
+{
+  "id": "T8_S1_pool",
+  "questions": [
+    {
+      "id": "T8_S1_Q001",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E01",
+      "text": "Welche Grenze nennt das Dossier für den privaten Eigenanbau?",
+      "answers": [
+        "Höchstens drei gleichzeitig lebende Pflanzen",
+        "Drei Pflanzen pro Monat",
+        "Unbegrenzt viele Jungpflanzen",
+        "Eine Pflanze je Zimmer"
+      ],
+      "correctIndex": 0,
+      "explanation": "§ 9 Abs. 1 KCanG nennt die Grenze von drei gleichzeitig lebenden Pflanzen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://www.bundesgerichtshof.de/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q002",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E01",
+      "text": "Welcher Zustand ist für die Pflanzenzählung besonders relevant?",
+      "answers": [
+        "Samenlagerung",
+        "Farbe des Topfes",
+        "Einpflanzen eines Stecklings",
+        "Höhe des Sprosses"
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier hebt den eingepflanzten Zustand als rechtlich bedeutsam hervor.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://www.bundesgerichtshof.de/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q003",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E01",
+      "text": "Welche Kategorien unterscheidet das Dossier?",
+      "answers": [
+        "Nur kleine und große Pflanzen",
+        "Samen, Stecklinge und eingepflanzte Jungpflanzen",
+        "Nur blühende Pflanzen",
+        "Nur Indoor- und Outdoor-Pflanzen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die Kategorien haben unterschiedliche gesetzliche Definitionen und Regelungsbereiche.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://www.bundesgerichtshof.de/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q004",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E01",
+      "text": "Wie ist Zugriffsschutz einzuordnen?",
+      "answers": [
+        "Nur bei blühenden Pflanzen relevant",
+        "Identisch mit Pflanzenzahl",
+        "Nur für öffentliche Räume",
+        "Eigenständige Pflicht zum Schutz vor Zugriff Dritter"
+      ],
+      "correctIndex": 3,
+      "explanation": "Zugriffsschutz ist unabhängig von der Pflanzenzählung zu prüfen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://www.bundesgerichtshof.de/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q005",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E01",
+      "text": "Was folgt aus einer Regelung für Samen nicht automatisch?",
+      "answers": [
+        "Eine allgemeine Erlaubnis zum Stecklingsversand",
+        "Dass Samen gesondert geregelt sind",
+        "Dass Herkunft geprüft werden kann",
+        "Dass Kategorien zu unterscheiden sind"
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Samenregelung ist keine allgemeine Erlaubnis zum Handel oder Versand von Stecklingen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://www.bundesgerichtshof.de/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q006",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E01",
+      "text": "Welche Prüfpunkte sollte das Lernmodell trennen?",
+      "answers": [
+        "Nur Topfgröße",
+        "Nur Pflanzenzahl",
+        "Pflanzenzahl, Herkunft und Zugriffsschutz",
+        "Nur Blütenstatus"
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier behandelt diese Pflichten als getrennte Prüfpunkte.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://www.bundesgerichtshof.de/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q007",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E01",
+      "text": "Welche Aussage zur rechtlichen Einordnung ist angemessen?",
+      "answers": [
+        "Aussehen allein entscheidet stets",
+        "Ein eingepflanzter Steckling kann anders eingeordnet werden als unverpflanztes Material",
+        "Alle Stecklinge sind ausgenommen",
+        "Nur Blüten zählen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Einpflanzung und Rechtsprechung sind für die Einordnung relevant.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://www.bundesgerichtshof.de/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q008",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E01",
+      "text": "Welche Quelle ist für die abschließende Rechtsprüfung maßgeblich?",
+      "answers": [
+        "Gartenblog",
+        "Forum",
+        "Produktseite",
+        "Aktuelle amtliche Gesetzesfassung"
+      ],
+      "correctIndex": 3,
+      "explanation": "Das Dossier verlangt die erneute Prüfung anhand des amtlichen Gesetzestextes.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://www.bundesgerichtshof.de/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q009",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E01",
+      "text": "Welche Zustände sollten in der Simulation getrennt bleiben?",
+      "answers": [
+        "Unverpflanztes Material und eingepflanzte Pflanzen",
+        "Nur Jung und Alt",
+        "Nur Indoor und Outdoor",
+        "Nur männlich und weiblich"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ein expliziter Zustandswechsel verhindert eine falsche Zusammenfassung der Kategorien.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://dserver.bundestag.de/btd/20/087/2008704.pdf",
+        "https://www.bundesgerichtshof.de/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q010",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E02",
+      "text": "Was bedeutet diözisch?",
+      "answers": [
+        "Beide Blütentypen stets auf jeder Pflanze",
+        "Geschlecht hängt nur vom Licht ab",
+        "Weibliche und männliche Blüten entstehen normalerweise auf getrennten Pflanzen",
+        "Alle Pflanzen sind identisch"
+      ],
+      "correctIndex": 2,
+      "explanation": "Diözisch bezeichnet das überwiegend zweihäusige Fortpflanzungssystem.",
+      "difficulty": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q011",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E02",
+      "text": "Welches Chromosomenmodell beschreibt das Dossier?",
+      "answers": [
+        "ZZ/ZW",
+        "XX/XY",
+        "AA/BB",
+        "Kein Chromosomenmodell"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier ordnet XX dem weiblichen und XY dem männlichen Typ zu.",
+      "difficulty": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q012",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E02",
+      "text": "Welche Elternkombination steht für reguläres Saatgut?",
+      "answers": [
+        "XX × XX",
+        "XY × XY ausschließlich",
+        "Ohne Elternpflanzen",
+        "XX × XY"
+      ],
+      "correctIndex": 3,
+      "explanation": "Das vereinfachte Grundmodell beschreibt reguläres Saatgut als XX × XY.",
+      "difficulty": "medium",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q013",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E02",
+      "text": "Welche Elternkombination beschreibt feminisiertes Saatgut?",
+      "answers": [
+        "XX × XX",
+        "XX × XY",
+        "XY × XY",
+        "YY × YY"
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier erklärt feminisiertes Saatgut über eine XX × XX-Elternkombination.",
+      "difficulty": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q014",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E02",
+      "text": "Wie ist die 1:1-Erwartung zu verstehen?",
+      "answers": [
+        "Feste Quote jeder Aussaat",
+        "Gesetzliche Quote",
+        "Statistische Erwartung, keine Garantie jeder kleinen Nachkommenschaft",
+        "Aussage zur Keimfähigkeit"
+      ],
+      "correctIndex": 2,
+      "explanation": "Die Aufteilung ist eine populationsbezogene Erwartung unter Modellannahmen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q015",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E02",
+      "text": "Wie hoch ist die Wahrscheinlichkeit für drei XX bei drei unabhängigen Nachkommen mit p=0,5?",
+      "answers": [
+        "50 %",
+        "12,5 %",
+        "25 %",
+        "75 %"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die Wahrscheinlichkeit beträgt 0,5 hoch 3, also 12,5 Prozent.",
+      "difficulty": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q016",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E02",
+      "text": "Was ist ein Stipel?",
+      "answers": [
+        "Pollensack",
+        "Geschlechtschromosom",
+        "Weibliche Narbe",
+        "Nebenblatt an der Nodie, kein Geschlechtsmerkmal"
+      ],
+      "correctIndex": 3,
+      "explanation": "Stipeln treten unabhängig vom Geschlecht auf.",
+      "difficulty": "medium",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q017",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E02",
+      "text": "Welches Merkmal beschreibt weibliche Vorblüten?",
+      "answers": [
+        "Kleine Blütenstruktur mit möglichen feinen Stigmen",
+        "Rundliche Pollensäcke",
+        "Samenschale",
+        "Stipel allein"
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt weibliche Vorblüten mit feinen Narbenfäden.",
+      "difficulty": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q018",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E02",
+      "text": "Welche Grenze hat optische Geschlechtszuordnung?",
+      "answers": [
+        "Immer direkt nach Keimung sicher",
+        "Samenschalenfarbe genügt",
+        "Vor der Vorblüte nicht sicher möglich",
+        "Topfgröße bestimmt das Geschlecht"
+      ],
+      "correctIndex": 2,
+      "explanation": "Die Sichtbarkeit ist entwicklungsabhängig.",
+      "difficulty": "easy",
+      "sources": [
+        "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085118",
+        "https://genome.cshlp.org/content/30/2/164",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2020.00718/full"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q019",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E03",
+      "text": "Was beeinflusst die Blütenbildung photoperiodischer Kurztagpflanzen?",
+      "answers": [
+        "Samenfarbe",
+        "Ausreichend lange ununterbrochene Dunkelphase",
+        "Topfalter",
+        "Beliebige Temperaturänderung"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier hebt die Bedeutung einer ausreichend langen Nacht hervor.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2022.991680/full",
+        "https://journals.ashs.org/horttech/view/journals/horttech/33/1/article-p138.xml",
+        "https://onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q020",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E03",
+      "text": "Was kennzeichnet tagneutrale Linien?",
+      "answers": [
+        "Zwingend kurze Tageslänge",
+        "Blüte unmittelbar nach Aussaat",
+        "Blühbeginn stärker alters- beziehungsweise entwicklungsabhängig",
+        "Keine genetische Variation"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tagneutrale Linien beginnen die Blüte unabhängig von einer bestimmten Tageslänge.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2022.991680/full",
+        "https://journals.ashs.org/horttech/view/journals/horttech/33/1/article-p138.xml",
+        "https://onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q021",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E03",
+      "text": "Wie wird Autoflower1 eingeordnet?",
+      "answers": [
+        "Temperaturfühler",
+        "Dunkelphasenname",
+        "Ertragsgarantie",
+        "Rezessiver Locus mit Einfluss auf Tageslängen-Unabhängigkeit"
+      ],
+      "correctIndex": 3,
+      "explanation": "Autoflower1 trägt wesentlich zur Tagneutralität bei.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2022.991680/full",
+        "https://journals.ashs.org/horttech/view/journals/horttech/33/1/article-p138.xml",
+        "https://onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q022",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E03",
+      "text": "Warum ist nächtliches Störlicht relevant?",
+      "answers": [
+        "Es kann das Signal ununterbrochener Dunkelheit stören",
+        "Es verändert Chromosomen",
+        "Es macht jede Pflanze tagneutral",
+        "Nur optische Bedeutung"
+      ],
+      "correctIndex": 0,
+      "explanation": "Störlicht kann die Wahrnehmung der langen Nacht beeinflussen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2022.991680/full",
+        "https://journals.ashs.org/horttech/view/journals/horttech/33/1/article-p138.xml",
+        "https://onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q023",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E03",
+      "text": "Wie ist die Zeitspanne von etwa drei bis vier Wochen einzuordnen?",
+      "answers": [
+        "Feste Frist jedes Individuums",
+        "Orientierungswert, keine starre Garantie",
+        "Gesetzliche Vorgabe",
+        "Zeit bis Ernte jeder Sorte"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier kennzeichnet sie als häufigen Orientierungswert.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2022.991680/full",
+        "https://journals.ashs.org/horttech/view/journals/horttech/33/1/article-p138.xml",
+        "https://onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q024",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E03",
+      "text": "Welche Aussage zur vegetativen Phase trifft zu?",
+      "answers": [
+        "Bei allen Genetiktypen identisch",
+        "Bei tagneutralen unbegrenzt verlängerbar",
+        "Bei photoperiodischen Linien grundsätzlich stärker steuerbar",
+        "Nur Topffarbe entscheidend"
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier beschreibt die photoperiodische vegetative Phase als grundsätzlich verlängerbar.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2022.991680/full",
+        "https://journals.ashs.org/horttech/view/journals/horttech/33/1/article-p138.xml",
+        "https://onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q025",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E03",
+      "text": "Wie sind Feld-Ertragsvergleiche einzuordnen?",
+      "answers": [
+        "Garantie für jede Genetik",
+        "Allgemeine Sortenrangliste",
+        "Umwelt ohne Einfluss",
+        "Kontextgebundene Ergebnisse bestimmter Kultivare und Bedingungen"
+      ],
+      "correctIndex": 3,
+      "explanation": "Die Ergebnisse hängen von Kultivaren und Umweltbedingungen ab.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2022.991680/full",
+        "https://journals.ashs.org/horttech/view/journals/horttech/33/1/article-p138.xml",
+        "https://onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q026",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E03",
+      "text": "Was sollte das Spielmodell getrennt berücksichtigen?",
+      "answers": [
+        "Tageslänge und Kontinuität der Dunkelphase",
+        "Nur Blattfarbe",
+        "Nur Saatgutalter",
+        "Nur Raumgröße"
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Kontinuität der Nacht ist neben den Lichtstunden relevant.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2022.991680/full",
+        "https://journals.ashs.org/horttech/view/journals/horttech/33/1/article-p138.xml",
+        "https://onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q027",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E03",
+      "text": "Welche Schlussfolgerung ist angemessen?",
+      "answers": [
+        "Alle Linien blühen am selben Tag",
+        "Genotyp und Umwelt ohne Einfluss",
+        "Etikett liefert Ertragsprognose",
+        "Entwicklungszeit variiert; Studienwerte sind kontextgebunden"
+      ],
+      "correctIndex": 3,
+      "explanation": "Einzelne Studienergebnisse dürfen nicht auf alle Genotypen übertragen werden.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2022.991680/full",
+        "https://journals.ashs.org/horttech/view/journals/horttech/33/1/article-p138.xml",
+        "https://onlinelibrary.wiley.com/doi/10.1002/cft2.20001"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q028",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E04",
+      "text": "Was kennzeichnet orthodoxes Saatgut?",
+      "answers": [
+        "Immer feucht und warm lagern",
+        "Verträgt deutliche Austrocknung und geeignete kühle Lagerung",
+        "Benötigt Licht",
+        "Unter 10 °C sofort tot"
+      ],
+      "correctIndex": 1,
+      "explanation": "Orthodoxe Samen tolerieren Austrocknung; geeignete Lagerbedingungen können Alterung verlangsamen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://onlinelibrary.wiley.com/doi/10.1111/rec.13174",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q029",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E04",
+      "text": "Warum ist hohe Samenfeuchte bei warmer Lagerung problematisch?",
+      "answers": [
+        "Stoppt Alterung",
+        "Macht jeden Samen keimfähig",
+        "Kann Alterungsprozesse beschleunigen",
+        "Ersetzt Embryoreife"
+      ],
+      "correctIndex": 2,
+      "explanation": "Feuchte und Temperatur wirken gemeinsam auf die Samenalterung.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://onlinelibrary.wiley.com/doi/10.1111/rec.13174",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q030",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E04",
+      "text": "Was bedeutet Imbibition?",
+      "answers": [
+        "Austritt des ersten Laubblatts",
+        "Bildung der Samenschale",
+        "Abbau des Embryos",
+        "Anfängliche Wasseraufnahme des Samens"
+      ],
+      "correctIndex": 3,
+      "explanation": "Imbibition bezeichnet die anfängliche Wasseraufnahme.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://onlinelibrary.wiley.com/doi/10.1111/rec.13174",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q031",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E04",
+      "text": "Warum ist wassergesättigtes Substrat riskant?",
+      "answers": [
+        "Es kann den Luftaustausch im Wurzelraum einschränken",
+        "Es erhöht immer Sauerstoff",
+        "Es verhindert Mikroben",
+        "Es macht Temperatur bedeutungslos"
+      ],
+      "correctIndex": 0,
+      "explanation": "Staunässe kann luftgefüllte Poren verdrängen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://onlinelibrary.wiley.com/doi/10.1111/rec.13174",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q032",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E04",
+      "text": "Welche Aussage zu rekalzitrantem Saatgut trifft zu?",
+      "answers": [
+        "Verträgt jede Austrocknung",
+        "Benötigt immer Frost",
+        "Lagerregeln orthodoxer Samen nicht ungeprüft übertragen",
+        "Ist künstlich"
+      ],
+      "correctIndex": 2,
+      "explanation": "Rekalzitrante Samen vertragen starke Austrocknung nicht.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://onlinelibrary.wiley.com/doi/10.1111/rec.13174",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q033",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E04",
+      "text": "Was beschreibt Lebensfähigkeit?",
+      "answers": [
+        "Samenschalenfarbe",
+        "Fähigkeit, unter geeigneten Bedingungen normalen Keimling hervorzubringen",
+        "Maximale Pflanzenhöhe",
+        "Nährlösungsmenge"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lebensfähigkeit bezieht sich auf das Hervorbringen eines normalen Keimlings.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://onlinelibrary.wiley.com/doi/10.1111/rec.13174",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q034",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E04",
+      "text": "Worin unterscheidet sich Vigor?",
+      "answers": [
+        "Nur Samengröße",
+        "Identisch mit Wassergehalt",
+        "Ausschließlich Lagerdauer",
+        "Umfasst Schnelligkeit, Gleichmäßigkeit und Robustheit"
+      ],
+      "correctIndex": 3,
+      "explanation": "Keimkraft beschreibt zusätzliche Dimensionen der Keimung und frühen Entwicklung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://onlinelibrary.wiley.com/doi/10.1111/rec.13174",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T8_S1_Q035",
+      "partId": "T8_S1",
+      "sectionRef": "T8_E04",
+      "text": "Wie sind Temperaturwerte einer Keimstudie zu interpretieren?",
+      "answers": [
+        "Zunächst für untersuchte Kultivare und Bedingungen",
+        "Universelle Sollwerte",
+        "Ersatz für Saatgutprüfung",
+        "Gesetzliche Vorgabe"
+      ],
+      "correctIndex": 0,
+      "explanation": "Studienwerte haben einen begrenzten Geltungsbereich.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://onlinelibrary.wiley.com/doi/10.1111/rec.13174",
+        "https://www.gesetze-im-internet.de/kcang/__10.html"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
