@@ -26,12 +26,14 @@ void main() {
       rng: SeededRng(42),
     );
 
-    firstContainer.read(characterAppearanceProvider.notifier).update(
-      const CharacterAppearanceProfile(
-        selectedItemIds: {WardrobeSlot.top: 'top_hoodie_black'},
-        topColor: 0xFF202020,
-      ),
-    );
+    firstContainer
+        .read(characterAppearanceProvider.notifier)
+        .update(
+          const CharacterAppearanceProfile(
+            selectedItemIds: {WardrobeSlot.top: 'top_hoodie_black'},
+            topColor: 0xFF202020,
+          ),
+        );
 
     final selectedState = session.currentState!;
     expect(
@@ -40,7 +42,7 @@ void main() {
     );
     expect(
       (selectedState.player.appearance['modular']! as Map)['selectedItemIds'],
-      { 'top': 'top_hoodie_black' },
+      {'top': 'top_hoodie_black'},
     );
 
     await repository.save(selectedState);
@@ -49,13 +51,16 @@ void main() {
 
     final restoredContainer = ProviderContainer();
     addTearDown(restoredContainer.dispose);
-    restoredContainer.read(gameSessionProvider.notifier).currentState = restored!;
+    restoredContainer.read(gameSessionProvider.notifier).currentState =
+        restored!;
 
     final restoredAppearance = restoredContainer.read(
       characterAppearanceProvider,
     );
-    expect(restoredAppearance.selectedItemIds[WardrobeSlot.top],
-        'top_hoodie_black');
+    expect(
+      restoredAppearance.selectedItemIds[WardrobeSlot.top],
+      'top_hoodie_black',
+    );
     expect(restoredAppearance.topColor, 0xFF202020);
   });
 }
