@@ -72,10 +72,6 @@
 
 ## Reserve `WORLD`
 
-## `CHAR-24` · `P0` · `OPEN` — NPC-LOD-Manager & Frame-Cache (`max. 3` gleichzeitige 3D-Figuren/Szene) (`C2`)
-- **Ziel-Dateien:** `lib/game/character/npc_lod_manager.dart` (neu), `test/game/character/npc_lod_manager_test.dart` (neu)
-- Begrenzt aktive 3D-Figuren pro Szene auf max. `3`, recycelt geladene Modelle sauber und hält Textur-/RAM-Verbrauch stabil.
-
 ## `PLANT-01` · `P0` · `OPEN` — Demo- & Diagnose-Sichtprüfung `hero_cannabis_v1.glb` im echten Android-APK (`P1`)
 - **Ziel-Dateien:** `test/game/plant_3d_tent_overlay_visibility_test.dart` (neu; lesend `lib/game/plant_3d_tent_overlay.dart`, `lib/game/tent_interior_stage.dart`)
 - Verifiziert `demoPlantPreview: true` bei `0/3` Pflanzen sowie echte Render-Pfade für `[ci:android=05_s04_grow_room]`.

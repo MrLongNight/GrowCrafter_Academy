@@ -71,3 +71,7 @@
 ## `WLD-MINI-03` · `P1` · `OPEN` — Temporäre Glücks-Events UI (Hinweis-Pin + Zeitungsrunde / Entlaufener Hund)
 - **Ziel-Dateien:** `lib/ui/minigames/lucky_encounter_sheet.dart` (neu), `test/ui/minigames/lucky_encounter_sheet_test.dart` (neu)
 - Zeigt den aktiven Szenen-Hinweis-Pin nur im echten Zeit-/Wetterfenster (`LuckyEncounterScheduler`) inkl. Briefkasten-Zielwurf-Minispiel.
+
+## `CHAR-24` · `P0` · `OPEN` — NPC-LOD-Manager & Frame-Cache (`max. 3` gleichzeitige 3D-Figuren/Szene) (`C2`)
+- **Ziel-Dateien:** `lib/game/character/npc_lod_manager.dart` (neu), `test/game/character/npc_lod_manager_test.dart` (neu)
+- Begrenzt aktive 3D-Figuren pro Szene auf max. `3`, recycelt geladene Modelle sauber und hält Textur-/RAM-Verbrauch stabil.
