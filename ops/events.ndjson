@@ -2,3 +2,4 @@
 {"ts":"2027-01-01T23:44:00Z","agent":"char-kaggle","lane":"WORLD","task":"CHAR-15I","event":"REVIEW","sha":"29c9226","run_id":"53216885930","note":"c07 full_character sheet ready (2.60 MB, 15000 tris; auto face_crop too tall)"}
 {"ts":"2027-01-02T01:28:24Z","agent":"ceo","lane":"WORLD","task":"CHAR-15F","event":"APPROVED","sha":"","run_id":"53216855790","note":"c01 face approved; unblocks CHAR-15E for /3d-designer"}
 {"ts":"2027-01-02T01:28:24Z","agent":"ceo","lane":"WORLD","task":"CHAR-15I","event":"REWORK","sha":"","run_id":"53216885930","note":"c07 face crop without bun/double-mouth for /3d-designer (--face-crop 655,265,845,455)"}
+{"ts":"2027-01-02T08:40:41Z","agent":"ceo-pwa","lane":"OPS","task":"DEC-D3D-FACE-01","event":"REJECTED","sha":"","run_id":"","note":"Rework ist direkt beim 3D Designer in Auftrag gegeben"}
