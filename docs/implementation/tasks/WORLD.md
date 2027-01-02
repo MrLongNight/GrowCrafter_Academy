@@ -16,9 +16,10 @@
 - **Ziel-Dateien:** `lib/game/plant_3d_tent_overlay.dart`, `tool/assets/validate_plant_shader.py` (nach `WORLD-20`)
 - `game_assets/shaders/plant_comic.fmat` liegt bereits regelkonform unter `game_assets/shaders/`; offen ist nur noch die Laufzeit-Materialbindung in `plant_3d_tent_overlay.dart` mit PBR-Fallback + Test.
 
-## `CHAR-15G` · `P1` · `OPEN` — Gesichts-Rig: Visemes/Ausdrücke als Blendshapes
-- **Ziel-Dateien:** `tools/character_factory/face_blendshapes.py`, `tools/character_factory/test_face_blendshapes.py` (neu)
-- Isoliertes Blender-/Python-Modul + Unit-Tests für Shape-Key-Definitionen (A/E/I/O/U/M, Blinzeln, Lächeln, Brauen) und GLB-Morph-Target-Export.
+## `CHAR-15G` · `P1` · `IN_PROGRESS` — Gesichts-Rig: Visemes/Ausdrücke als Blendshapes
+- **Code-SHA:** `d3a0e23ba5dcd933bed493b177cb7ecf13d4eac3`
+- **Ziel-Dateien:** `tools/character_factory/face_blendshapes.py`, `tools/character_factory/test_face_blendshapes.py`
+- Isoliertes Blender-/Python-Modul + Unit-Tests für Shape-Key-Definitionen (A/E/I/O/U/M, Blinzeln, Lächeln, Brauen) und GLB-Morph-Target-Export; charakterbezogene Vertex-Deltas bleiben explizite Eingabe, ohne erfundene Topologieannahmen.
 
 ## `CHAR-15H` · `P1` · `IN_PROGRESS` — Pipeline-Skalierung: `character_id`, Hash-Cache & Batch-Manifest
 - **Code-SHA:** `9a730491ec23e4e58ea6e590f40d5219f3bf8c34`
