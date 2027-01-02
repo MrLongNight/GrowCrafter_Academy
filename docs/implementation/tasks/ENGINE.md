@@ -85,9 +85,10 @@
 - **Ziel-Dateien:** `test/core/courses/course_unlock_edge_cases_test.dart` (neu; lesend `lib/core/courses/course_unlock_service.dart`)
 - Prüft Vorbedingungen über mehrere Stufen, parallele Freischaltpfade und Ablehnung bei nicht bestandener Prüfung.
 
-## `GAME-17` · `P2` · `IN_PROGRESS` — `SeedGermination` Grenztemperatur- & Fehlerfall-Tests
-- **Status:** `IN_PROGRESS`
+## `GAME-17` · `P2` · `READY_FOR_QM` — `SeedGermination` Grenztemperatur- & Fehlerfall-Tests
+- **Status:** `READY_FOR_QM`
 - **Code-SHA:** `4915a87e9bf98cf8a59326524d3625f1e9d6b4c7`
+- **CI-Nachweis:** DEV · Build Pipeline #726 (`53238624137`) · SUCCESS
 - **Ziel-Dateien:** `test/core/sim/genetics/seed_germination_edge_cases_test.dart` (neu; lesend `lib/core/sim/genetics/seed_germination.dart`, `lib/core/sim/genetics/strain_def.dart`)
 - Deterministische Tests für Temperaturgrenzen, ungültige Werte und Reproduzierbarkeit über Seed.
 - **BLOCKED:** Alte Samen/geringe Vitalität sind nicht testbar, da `SeedGermination.attempt` und `StrainDef` weder Samenalter noch Vitalität modellieren; dafür ist eine separate fachliche Modellentscheidung erforderlich.
