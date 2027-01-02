@@ -15,10 +15,9 @@
 - **Ziel-Dateien:** `docs/content_review/dialogs/npc_oneliners.json` (neu)
 - Kurze, zitierfähige Comic-Sprüche für `ComicSpeechBubble` (DE/EN, `reviewStatus: needsReview`).
 
-## `CONTENT-52` · `P1` · `REWORK` — EN-Spiegel `T1_E03` (`needsReview`)
-- **REWORK (QM 2027-01-02T15:39Z):** EN-Spiegel weicht strukturell von der DE-Vorlage `docs/content_review/t1/T1_E03.md` ab: der gesamte Abschnitt `# Fragenpool-Entwurf` (5 Fragen mit Optionen A–D und richtiger Antwort) fehlt (EN 95 statt 130 Zeilen, 13 statt 14 Überschriften); Abschnitt übersetzen und ergänzen, danach erneut READY_FOR_QM.
+## `CONTENT-52` · `P1` · `IN_PROGRESS` — EN-Spiegel `T1_E03` (`needsReview`)
+- Content-SHA: `6ad9f591c0574e456926efb69acc5485fa557e69` (docs-only; D-076; fünf Fragen mit Antwortoptionen und korrekten Lösungen ergänzt; `needsReview` beibehalten).
 - **Ziel-Dateien:** `docs/content_review/en/t1/T1_E03.md` (neu; Basis: `docs/content_review/t1/T1_E03.md`)
-- Strukturgleiche englische Übersetzung inkl. Frontmatter gespeichert und erneut abgerufen; Frontmatter, `needsReview`, Kernabschnitte und alle drei Dossier-DOIs geprüft. Commit-SHA: `3dd4a69b151bd817be06eff5134508f82d293b45`; D-076 (docs-only), kein CI-Lauf erforderlich.
 
 ## `CONTENT-53` · `P2` · `OPEN` — EN-Spiegel `T1_E04` (`needsReview`)
 - **Ziel-Dateien:** `docs/content_review/en/t1/T1_E04.md` (neu; Basis: `docs/content_review/t1/T1_E04.md`)
