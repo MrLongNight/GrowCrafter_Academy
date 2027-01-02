@@ -813,6 +813,8 @@ Color? _sceneMoodTint(SceneId scene, int hourOfDay) {
   };
 }
 
+const double _sceneEntryBubbleMaxWidth = 400;
+
 class _SceneEntryBubble extends StatefulWidget {
   const _SceneEntryBubble({required this.scene});
 
@@ -883,7 +885,9 @@ class _SceneEntryBubbleState extends State<_SceneEntryBubble> {
           child: Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 400),
+              constraints: const BoxConstraints(
+                maxWidth: _sceneEntryBubbleMaxWidth,
+              ),
               child: ComicSpeechBubble(
                 tail: ComicBubbleTail.left,
                 padding: const EdgeInsets.symmetric(
