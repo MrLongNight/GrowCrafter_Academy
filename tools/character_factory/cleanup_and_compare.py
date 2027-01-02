@@ -25,6 +25,15 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from face_projection_geometry import (  # noqa: E402
+    FACE_BAND_HI,
+    FACE_BAND_LO,
+    FACE_MAX_ABS_X,
+    FACE_MIN_FRONT_NY,
+    compute_face_bounds,
+)
+
 
 def parse_args() -> argparse.Namespace:
     argv = sys.argv
@@ -493,13 +502,25 @@ def prepare_face_crop_via_python(
     face_ref_path: str,
     crop_spec: str,
     out_crop_png: Path,
-) -> list[int]:
-    """Crop the frontal face from --ref (explicit x0,y0,x1,y1 or auto-detected bbox) and apply a feathered ellipse mask."""
+    face_bounds: dict | None = None,
+    mesh_min_z: float | None = None,
+    mesh_max_z: float | None = None,
+) -> dict:
+    """Crop the frontal face and apply a feathered content mask.
+
+    F1 (CHARACTER_PIPELINE_REVIEW): with `face_bounds` and crop 'auto' the crop is cut from
+    the RGBA cutout using ONE common scale (cutout alpha bbox <-> mesh height). Explicit
+    'x0,y0,x1,y1' crops stay on --ref. Without mesh bounds the old fraction fallback is used.
+    """
     payload = {
         "ref": ref_path,
         "face_ref": face_ref_path,
         "crop_spec": crop_spec,
         "out": str(out_crop_png),
+        "face_bounds": face_bounds,
+        "mesh_min_z": mesh_min_z,
+        "mesh_max_z": mesh_max_z,
+        "geometry_dir": str(Path(__file__).resolve().parent),
     }
     code = r"""
 import json, math, sys
@@ -512,6 +533,12 @@ ref_path = Path(cfg["ref"])
 face_ref_path = Path(cfg["face_ref"]) if cfg.get("face_ref") else None
 crop_spec = (cfg.get("crop_spec") or "auto").strip().lower()
 out_path = Path(cfg["out"])
+face_bounds = cfg.get("face_bounds")
+mesh_min_z = cfg.get("mesh_min_z")
+mesh_max_z = cfg.get("mesh_max_z")
+if cfg.get("geometry_dir"):
+    sys.path.insert(0, cfg["geometry_dir"])
+from face_projection_geometry import alpha_bbox_from_rgba, project_face_bounds_to_image
 
 img = Image.open(ref_path).convert("RGB")
 w, h = img.size
@@ -551,15 +578,44 @@ def detect_fg_bbox(path):
         return (min(xs), min(ys), max(xs) + 1, max(ys) + 1), (bw, bh)
     return (0, 0, bw, bh), (bw, bh)
 
+cutout_ok = face_ref_path is not None and face_ref_path.is_file()
+crop_source = "ref-explicit"
 if crop_spec != "auto":
     parts = [int(round(float(p.strip()))) for p in crop_spec.split(",")]
     if len(parts) != 4:
         raise ValueError(f"Invalid --face-crop '{crop_spec}'; expected 'auto' or 'x0,y0,x1,y1'.")
     x0, y0, x1, y1 = parts
+elif face_bounds and cutout_ok:
+    # F1: cut directly from the cutout; mesh face bounds -> cutout pixels via one common scale.
+    cut = Image.open(face_ref_path).convert("RGBA")
+    cut_w, cut_h = cut.size
+    cut_bbox = alpha_bbox_from_rgba(cut_w, cut_h, cut.tobytes())
+    x0, y0, x1, y1 = project_face_bounds_to_image(
+        face_bounds=face_bounds,
+        mesh_min_z=mesh_min_z,
+        mesh_max_z=mesh_max_z,
+        fg_bbox=cut_bbox,
+        image_size=(cut_w, cut_h),
+    )
+    img = cut.convert("RGB")
+    w, h = img.size
+    crop_source = "cutout-shared-scale"
+    print(f"[face-crop] cutout bbox={cut_bbox} ppm={((cut_bbox[3]-cut_bbox[1])/float(mesh_max_z-mesh_min_z)):.2f} rect={(x0, y0, x1, y1)}", file=sys.stderr)
+elif face_bounds:
+    # No cutout: same formula on --ref with its own detected foreground bbox.
+    (bx0, by0, bx1, by1), (sw, sh) = detect_fg_bbox(ref_path)
+    x0, y0, x1, y1 = project_face_bounds_to_image(
+        face_bounds=face_bounds,
+        mesh_min_z=mesh_min_z,
+        mesh_max_z=mesh_max_z,
+        fg_bbox=(bx0, by0, bx1, by1),
+        image_size=(w, h),
+    )
+    crop_source = "ref-shared-scale"
 else:
-    bbox_src = face_ref_path if (face_ref_path is not None and face_ref_path.is_file()) else ref_path
+    # Legacy fraction fallback (only when no mesh face bounds were supplied).
+    bbox_src = face_ref_path if cutout_ok else ref_path
     (bx0, by0, bx1, by1), (sw, sh) = detect_fg_bbox(bbox_src)
-    # Normalize bbox onto ref_path dimensions if face_ref had different size.
     sx = w / float(max(1, sw))
     sy = h / float(max(1, sh))
     rbx0, rby0 = bx0 * sx, by0 * sy
@@ -568,6 +624,7 @@ else:
     x1 = int(round(rbx0 + 0.62 * rbw))
     y0 = int(round(rby0 + 0.05 * rbh))
     y1 = int(round(rby0 + 0.21 * rbh))
+    crop_source = "ref-legacy"
 
 x0 = max(0, min(w - 2, x0))
 y0 = max(0, min(h - 2, y0))
@@ -672,7 +729,13 @@ for y in range(ch):
 
 out_path.parent.mkdir(parents=True, exist_ok=True)
 crop.save(out_path, format="PNG")
-print(json.dumps([x0, y0, x1, y1]))
+print(json.dumps({
+    "crop_px": [x0, y0, x1, y1],
+    "crop_source": crop_source,
+    "source_size": [w, h],
+    "crop_native_size": [cw0, ch0],
+    "crop_size": [cw, ch],
+}))
 """
     try:
         import PIL  # noqa: F401
@@ -1052,12 +1115,26 @@ def _match_face_skin_tone(
     }
 
 
+def measure_front_face_points(obj: bpy.types.Object, mn: Vector, mx: Vector) -> list[tuple[float, float]]:
+    """Collect front-facing head vertices (x, z) in mesh meters for F1 face bounds."""
+    h = max(1e-5, mx.z - mn.z)
+    mat3 = obj.matrix_world.to_3x3()
+    points: list[tuple[float, float]] = []
+    for v in obj.data.vertices:
+        vw = obj.matrix_world @ v.co
+        nw = (mat3 @ v.normal).normalized()
+        if mn.z + FACE_BAND_LO * h <= vw.z <= mn.z + FACE_BAND_HI * h and nw.y < FACE_MIN_FRONT_NY and abs(vw.x) <= FACE_MAX_ABS_X:
+            points.append((vw.x, vw.z))
+    return points
+
+
 def apply_frontal_face_projection(
     low_obj: bpy.types.Object,
     face_crop_png: Path,
     tex_size: int,
     blend_strength: float,
     work_dir: Path,
+    face_bounds: dict | None = None,
 ) -> dict:
     """Project the feathered 2D frontal face crop onto the baked Base Color texture via Cycles EMIT."""
     mn, mx = world_bbox(low_obj)
@@ -1069,7 +1146,7 @@ def apply_frontal_face_projection(
     for v in low_obj.data.vertices:
         vw = low_obj.matrix_world @ v.co
         nw = (mat3 @ v.normal).normalized()
-        if mn.z + 0.82 * h <= vw.z <= mn.z + 0.935 * h and nw.y < -0.45 and abs(vw.x) <= 0.14:
+        if mn.z + FACE_BAND_LO * h <= vw.z <= mn.z + FACE_BAND_HI * h and nw.y < FACE_MIN_FRONT_NY and abs(vw.x) <= FACE_MAX_ABS_X:
             front_xs.append(vw.x)
             front_zs.append(vw.z)
 
@@ -1080,14 +1157,26 @@ def apply_frontal_face_projection(
     crop_info = _process_face_crop(face_img, work_dir)
     mask_cx_frac = crop_info["mask_center_x_frac"]
     mask_cy_frac = crop_info["mask_center_y_frac"]
+    bounds_source = "mesh"
 
-    if len(front_xs) < 20:
+    if face_bounds is not None:
+        # F1: use the same mesh face rectangle that produced the image crop.
+        face_x_min = float(face_bounds["x_min"])
+        face_x_max = float(face_bounds["x_max"])
+        face_z_min = float(face_bounds["z_min"])
+        face_z_max = float(face_bounds["z_max"])
+        span_x = face_x_max - face_x_min
+        span_z = face_z_max - face_z_min
+    elif len(front_xs) < 20:
         face_cx, face_cz = 0.0, mn.z + 0.89 * h
         raw_w = 0.19
         span_x = raw_w * 1.08
         span_z = span_x / crop_aspect
         face_x_min = face_cx - mask_cx_frac * span_x
         face_z_min = face_cz - mask_cy_frac * span_z
+        face_x_max = face_x_min + span_x
+        face_z_max = face_z_min + span_z
+        bounds_source = "legacy"
     else:
         raw_x_min, raw_x_max = min(front_xs), max(front_xs)
         raw_z_min, raw_z_max = min(front_zs), max(front_zs)
@@ -1095,22 +1184,22 @@ def apply_frontal_face_projection(
         face_cz = 0.5 * (raw_z_min + raw_z_max)
         raw_w = max(1e-4, raw_x_max - raw_x_min)
         raw_h = max(1e-4, raw_z_max - raw_z_min)
-        # Baseline registration of the illustration mask centre (previous pass).
+        # Legacy mask-centre registration (only when no shared mesh face bounds were supplied).
         span_z_base = raw_h * 1.12
         span_x_base = min(span_z_base * crop_aspect, raw_w * 1.05)
         base_z_min = face_cz - 0.5 * span_z_base
         base_x_min = face_cx - 0.5 * span_x_base
         mask_center_z = base_z_min + mask_cy_frac * span_z_base
         mask_center_x = base_x_min + mask_cx_frac * span_x_base
-        # Keep the crop aspect ratio and enlarge the whole face by 8% (bigger mouth);
-        # centre the illustration face mask on the 3D face centre.
         span_x = span_x_base * 1.08
         span_z = span_x / crop_aspect
         face_x_min = mask_center_x - mask_cx_frac * span_x
         face_z_min = mask_center_z - mask_cy_frac * span_z
-    face_x_max = face_x_min + span_x
-    face_z_max = face_z_min + span_z
+        face_x_max = face_x_min + span_x
+        face_z_max = face_z_min + span_z
+        bounds_source = "legacy"
 
+    face_cx = 0.5 * (face_x_min + face_x_max)
     span_x = max(1e-4, face_x_max - face_x_min)
     span_z = max(1e-4, face_z_max - face_z_min)
 
@@ -1356,6 +1445,7 @@ def apply_frontal_face_projection(
     return {
         "enabled": True,
         "face_vertices_matched": len(front_xs),
+        "face_bounds_source": bounds_source,
         "face_bounds_x": [round(face_x_min, 4), round(face_x_max, 4)],
         "face_bounds_z": [round(face_z_min, 4), round(face_z_max, 4)],
         "face_span": {"x": round(span_x, 4), "z": round(span_z, 4)},
@@ -1635,12 +1725,19 @@ def main() -> int:
 
     face_proj_report: dict = {"enabled": False}
     if args.face_projection:
+        # F1: measure the face bounds on the mesh first, then project them into the image.
+        face_mn, face_mx = world_bbox(obj)
+        front_points = measure_front_face_points(obj, face_mn, face_mx)
+        face_bounds = compute_face_bounds(front_points, mesh_min_z=face_mn.z, mesh_max_z=face_mx.z)
         face_crop_png = work_dir / "face_crop_feathered.png"
-        crop_px = prepare_face_crop_via_python(
+        crop_info = prepare_face_crop_via_python(
             ref_path=args.ref,
             face_ref_path=args.face_ref,
             crop_spec=args.face_crop,
             out_crop_png=face_crop_png,
+            face_bounds=face_bounds,
+            mesh_min_z=face_mn.z,
+            mesh_max_z=face_mx.z,
         )
         face_proj_report = apply_frontal_face_projection(
             low_obj=obj,
@@ -1648,8 +1745,12 @@ def main() -> int:
             tex_size=args.tex_size,
             blend_strength=args.face_blend_strength,
             work_dir=work_dir,
+            face_bounds=face_bounds,
         )
-        face_proj_report["crop_px"] = crop_px
+        face_proj_report["crop_px"] = crop_info.get("crop_px")
+        face_proj_report["crop_info"] = crop_info
+        face_proj_report["face_vertices_matched"] = len(front_points)
+        face_proj_report["mesh_height_m"] = round(face_mx.z - face_mn.z, 4)
 
     clean_tris = tri_count(obj)
     clean_verts = len(obj.data.vertices)
