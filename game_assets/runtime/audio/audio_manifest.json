@@ -1,0 +1,1258 @@
+{
+  "schemaVersion": 1,
+  "budgetBytesPerFile": 1048576,
+  "runtimeDirectory": "game_assets/runtime/audio",
+  "cues": [
+    {
+      "id": "s01.ambience.day",
+      "type": "ambience",
+      "priority": "P0-MVP",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s01.ambience.weather",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s01.traffic.passby",
+      "type": "sfx",
+      "priority": "P0-MVP",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s01.traffic.scooter",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s01.traffic.skateboard",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s01.pedestrian.foley",
+      "type": "sfx",
+      "priority": "P0-MVP",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s01.dwc.loop",
+      "type": "loop",
+      "priority": "P0-MVP",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s01.fan.loop",
+      "type": "loop",
+      "priority": "P0-MVP",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s01.humidifier.loop",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s01.cat.groom",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s01.cat.purr",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s01.cat.meow",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s01.shop.paper",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s01.shop.voice",
+      "type": "voice",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s01.door.security",
+      "type": "sfx",
+      "priority": "P0-MVP",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s01.shop.transaction",
+      "type": "ui",
+      "priority": "P0-MVP",
+      "inventory": "QA vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s02.ambience.cleanroom",
+      "type": "ambience",
+      "priority": "P0-MVP",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s02.airlock.door",
+      "type": "sfx",
+      "priority": "P0-MVP",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s02.airlock.lock",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s02.fan.loop",
+      "type": "loop",
+      "priority": "P0-MVP",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s02.humidifier.loop",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s02.aerocloner.loop",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s02.climate.feedback",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s02.cat",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s02.purchase",
+      "type": "ui",
+      "priority": "P0-MVP",
+      "inventory": "QA vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.ambience.livingroom",
+      "type": "ambience",
+      "priority": "P0-MVP",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.robot.motor",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.robot.wipe",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.robot.water",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "QA vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.tea.kettle",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.curtain.air",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.fan.loop",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.plant.rustle",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.traffic.window",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.phone.notification",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.phone.vibration",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.humidifier.loop",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.zombie.sting",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.tv.boot",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.tv.program",
+      "type": "media",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.tv.underwater",
+      "type": "media",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.fireplace.loop",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.tv.jumpscare",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.phone.open",
+      "type": "ui",
+      "priority": "P0-MVP",
+      "inventory": "QA vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.journal.open",
+      "type": "ui",
+      "priority": "P0-MVP",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s03.world.doors",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.ambience.bedroom",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.ambience.tent",
+      "type": "ambience",
+      "priority": "P0-MVP",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.diffuser.loop",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.alarm.clock",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.curtain.air",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.zipper.open",
+      "type": "sfx",
+      "priority": "P0-MVP",
+      "inventory": "QA vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.zipper.close",
+      "type": "sfx",
+      "priority": "P0-MVP",
+      "inventory": "QA vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.tent.fan.loop",
+      "type": "loop",
+      "priority": "P0-MVP",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.tent.drip",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.tent.switch",
+      "type": "sfx",
+      "priority": "P0-MVP",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.seed.plant",
+      "type": "sfx",
+      "priority": "P0-MVP",
+      "inventory": "QA vorhanden",
+      "file": "sfx/s04_seed_plant.ogg",
+      "bytes": 8081,
+      "status": "approved"
+    },
+    {
+      "id": "s04.water",
+      "type": "sfx",
+      "priority": "P0-MVP",
+      "inventory": "QA vorhanden",
+      "file": "sfx/s04_water.ogg",
+      "bytes": 8523,
+      "status": "approved"
+    },
+    {
+      "id": "s04.feed",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.harvest",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.fan.switch",
+      "type": "sfx",
+      "priority": "P0-MVP",
+      "inventory": "QA vorhanden",
+      "file": "sfx/s04_fan_switch.ogg",
+      "bytes": 5443,
+      "status": "approved"
+    },
+    {
+      "id": "s04.equipment.loop",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.tent.klappe",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.curing.jar",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.curing.workflow",
+      "type": "ui",
+      "priority": "P0-MVP",
+      "inventory": "QA vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s04.disposal",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "QA vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s05.ambience.day",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s05.ambience.weather",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s05.traffic.car",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s05.bike",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s05.jogger",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s05.stroller",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s05.pigeon",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s05.bin",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s05.dog",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s05.ball.glass",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s05.dogpile.contact",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s05.weather.footing",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s06.ambience.day",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s06.ambience.weather",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s06.bus",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s06.bike",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s06.pedestrians",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s06.slip",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s06.bag.spill",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s06.rollgate",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s06.traffic.signal",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s06.shop.door",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s07.ambience.balcony",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s07.weather",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s07.plants",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s07.interactions",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s08.ambience.day",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s08.ambience.night",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s08.leaves",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s08.buddy.foley",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s08.patrol.foley",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s08.flashlight",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s08.animals",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s08.stealth",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s08.stealth.foley",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s08.handover",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s08.voice",
+      "type": "voice",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s08.witness.binocular",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s09.ambience.warehouse",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s09.equipment.loop",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s09.job.start",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "QA vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s09.job.work",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s09.job.complete",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s10.ambience.disposal",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s10.disposal.container",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s10.disposal.action",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "QA vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "s10.disposal.harvest",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "QA vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "city.ambience.day",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "city.ambience.night",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "city.ambience.weather",
+      "type": "ambience",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "city.traffic",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "city.fountain",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "city.rooftop.steam",
+      "type": "loop",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "city.map.navigation",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.ui.button",
+      "type": "ui",
+      "priority": "P0-MVP",
+      "inventory": "QA vorhanden",
+      "file": "sfx/global_ui_button.ogg",
+      "bytes": 5122,
+      "status": "approved"
+    },
+    {
+      "id": "global.ui.error",
+      "type": "ui",
+      "priority": "P0-MVP",
+      "inventory": "QA vorhanden",
+      "file": "sfx/global_ui_error.ogg",
+      "bytes": 5516,
+      "status": "approved"
+    },
+    {
+      "id": "global.ui.panel",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.ui.tab",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.notification",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.alarm.warning",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.alarm.critical",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.academy.pass",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "QA vorhanden",
+      "file": "sfx/global_academy_pass.ogg",
+      "bytes": 5994,
+      "status": "approved"
+    },
+    {
+      "id": "global.progress.unlock",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "QA vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.wardrobe",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.camera.scan",
+      "type": "ui",
+      "priority": "P1-Polish",
+      "inventory": "CC0-Rohkandidat vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.music.menu",
+      "type": "music",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.music.radio",
+      "type": "music",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.music.game",
+      "type": "music",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.footstep.wood",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "QA vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.footstep.concrete",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "QA vorhanden",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.footstep.laminate",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.footstep.gravel",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    },
+    {
+      "id": "global.footstep.other",
+      "type": "sfx",
+      "priority": "P1-Polish",
+      "inventory": "fehlt",
+      "file": null,
+      "bytes": null,
+      "status": "pending_approval"
+    }
+  ]
+}
