@@ -35,21 +35,19 @@ void main() {
   SmartMonitorEvaluator evaluator() =>
       SmartMonitorEvaluator(capabilities: capabilities);
 
-  SmartMonitorConfig config({
-    bool enabled = true,
-    int cooldownMinutes = 0,
-  }) => SmartMonitorConfig(
-    quietHoursStartHour: 0,
-    quietHoursEndHour: 0,
-    rules: [
-      SmartAlertRule(
-        channel: channel,
-        enabled: enabled,
-        maxThreshold: 30,
-        cooldownMinutes: cooldownMinutes,
-      ),
-    ],
-  );
+  SmartMonitorConfig config({bool enabled = true, int cooldownMinutes = 0}) =>
+      SmartMonitorConfig(
+        quietHoursStartHour: 0,
+        quietHoursEndHour: 0,
+        rules: [
+          SmartAlertRule(
+            channel: channel,
+            enabled: enabled,
+            maxThreshold: 30,
+            cooldownMinutes: cooldownMinutes,
+          ),
+        ],
+      );
 
   List<SmartAlertEvent> evaluate(
     Map<String, Object?> readings, {
@@ -77,10 +75,9 @@ void main() {
 
   test('does not alert when the rule is disabled', () {
     expect(
-      evaluate(
-        {'temperatureCelsius': 35},
-        monitorConfig: config(enabled: false),
-      ),
+      evaluate({
+        'temperatureCelsius': 35,
+      }, monitorConfig: config(enabled: false)),
       isEmpty,
     );
   });
