@@ -159,3 +159,6 @@
 
 ## D-086 — Echte Sortennamen & Seedshop-Katalog v2.1.2 (35 Produkte, 40–74 Blühtage) (2027-01-02)
 - **Entscheidung:** Nutzer bestätigt echte Sortennamen (`name` statt `display_name_safe_proposal`). `seedshop_catalog.json` (Schema `1.1.0`, Rev. `2.1.2`, 35 Produkte: 25 Seeds + 10 Stecklinge) und `seedshop_strain_mapping.json` (23 `mvp_playable`, 40–74 Blühtage) wurden in `game_assets/runtime/data/` übernommen; zugehörige Tests (`dmi_shop_services_test.dart`, `dmi_shops_screen_test.dart`, `academy_data_catalog_test.dart`) entsprechend angepasst.
+
+## D-087 — Zentrale CEO-Inbox (`ops/ceo_inbox.json`), `Abnahme`-Tab & `ops-ceo-action.yml` (2027-01-02)
+- **Entscheidung:** Die **GCA Pipeline Control PWA** (`ops/control_pwa/`, Cache `v2`) wird auf 5 Tabs erweitert (`Control`, **`Abnahme`**, `Lanes`, `Alerts`, `Agents`). Entscheidungen (`JA`/`NEIN`, inkl. 3D-Vergleichsbild direkt in der Karte) und gezielte APK-Tests (`APK-01..APK-07` + prominenter APK-Download & Sync-Status) werden über `ops/ceo_inbox.json` (`tool/ci/ceo_inbox.py`) und `.github/workflows/ops-ceo-action.yml` gespeichert — **ohne zusätzliche GitHub-Token-Rechte** (`Actions: Read & write` + `Contents: Read-only` genügen). Live-Status-Meldungen laufen direkt über die GitHub-API in der App; `ntfy` bleibt optionale passive Hintergrund-Wecker-Brücke für den gesperrten Handy-Standby.

@@ -1,0 +1,103 @@
+name: "OPS · CEO Decision & APK Test"
+
+on:
+  workflow_dispatch:
+    inputs:
+      item_id:
+        description: "Decision or APK test ID (e.g. DEC-D3D-FACE-01 or APK-04)"
+        required: true
+        type: string
+      verdict:
+        description: "Verdict for the item"
+        required: true
+        type: choice
+        options:
+          - "APPROVED"
+          - "REJECTED"
+          - "OPEN"
+          - "PASS"
+          - "FAIL"
+          - "PENDING"
+      note:
+        description: "Optional short note"
+        required: false
+        type: string
+        default: ""
+      apk_sha:
+        description: "Optional tested APK commit SHA"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ops-ceo-action
+  cancel-in-progress: false
+
+jobs:
+  record:
+    name: Update ops/ceo_inbox.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Record CEO verdict & log event
+        env:
+          ITEM_ID: ${{ inputs.item_id }}
+          VERDICT: ${{ inputs.verdict }}
+          NOTE: ${{ inputs.note }}
+          APK_SHA: ${{ inputs.apk_sha }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          set -euo pipefail
+          python3 tool/ci/ceo_inbox.py \
+            --item-id "${ITEM_ID}" \
+            --verdict "${VERDICT}" \
+            --note "${NOTE}" \
+            --apk-sha "${APK_SHA}" \
+            --actor "${ACTOR}"
+          python3 tool/ci/append_event.py \
+            --agent ceo-pwa \
+            --lane OPS \
+            --task "${ITEM_ID}" \
+            --event "${VERDICT}" \
+            --sha "${APK_SHA}" \
+            --note "${NOTE}"
+
+      - name: Commit and push CEO inbox to main
+        shell: bash
+        env:
+          ITEM_ID: ${{ inputs.item_id }}
+          VERDICT: ${{ inputs.verdict }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ops/ceo_inbox.json ops/events.ndjson
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "ops(ceo): ${ITEM_ID} -> ${VERDICT} [skip ci]"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another main update (attempt $attempt/3)."
+          done
+          echo "::error::Could not push CEO inbox update after 3 attempts."
+          exit 1

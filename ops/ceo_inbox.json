@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2027-01-02T08:00:00Z",
+  "decisions": [
+    {
+      "id": "DEC-D3D-FACE-01",
+      "category": "3d_review",
+      "taskId": "D3D-FACE-01",
+      "lane": "D3D",
+      "status": "OPEN",
+      "title": "3D-Gesicht c07_frau_dutt_bomberjacke abnehmen",
+      "summary": "Neues Vergleichsblatt ohne Dutt/„Bart“ (15.000 Tris, 2048×2048 Textur). Bei JA startet Rigging (D3D-CHAR-02).",
+      "imagePath": "docs/implementation/char/c07_frau_dutt_bomberjacke_comparison_sheet.png",
+      "linkPath": "docs/implementation/tasks/3D_DESIGNER.md",
+      "note": "",
+      "updatedBy": "",
+      "updatedAt": ""
+    },
+    {
+      "id": "DEC-AUDIO-05B",
+      "category": "audio",
+      "taskId": "AUDIO-05B",
+      "lane": "CONTENT",
+      "status": "OPEN",
+      "title": "OGG-Audio-Cues Hörfreigabe (M3/M4)",
+      "summary": "Hörprüfung der OGG-Cues für Einbindung über AudioCueManifestBridge (aktuell zurückgestellt bis M3/M4).",
+      "imagePath": "",
+      "linkPath": "docs/implementation/tasks/CONTENT.md",
+      "note": "Zurückgestellt bis M3/M4",
+      "updatedBy": "",
+      "updatedAt": ""
+    }
+  ],
+  "apkTests": [
+    {
+      "id": "APK-01",
+      "scene": "Onboarding 2",
+      "title": "LegalNoticeScreen im Landscape ohne Scrollen",
+      "whatToCheck": "Passt Screen 2 im Querformat komplett ohne vertikales Scrollen?",
+      "status": "PENDING",
+      "testedApkSha": "",
+      "note": "",
+      "updatedBy": "",
+      "updatedAt": ""
+    },
+    {
+      "id": "APK-02",
+      "scene": "Onboarding 3",
+      "title": "3D-Charakter c01 (neues Rig D3D-RIG-01) ohne Platzhalter-Flash",
+      "whatToCheck": "Ist der neue c01 mit projiziertem Gesicht direkt ohne alten Platzhalter sichtbar und WEITER ohne Scrollen erreichbar?",
+      "status": "PENDING",
+      "testedApkSha": "",
+      "note": "",
+      "updatedBy": "",
+      "updatedAt": ""
+    },
+    {
+      "id": "APK-03",
+      "scene": "S03 Wohnzimmer",
+      "title": "Wohnzimmer-Übergang & kein Grow-Tagebuch-Link",
+      "whatToCheck": "Echte Schlafzimmertür rechts, Figur auf Boden, kein leeres Grow-Tagebuch, FirstGrowChecklist einklappbar?",
+      "status": "PENDING",
+      "testedApkSha": "",
+      "note": "",
+      "updatedBy": "",
+      "updatedAt": ""
+    },
+    {
+      "id": "APK-04",
+      "scene": "S04 Growzelt",
+      "title": "3D-Charakter & 3D-Pflanze (DEV-05) im offenen Zelt",
+      "whatToCheck": "Echter 3D-Charakter statt Icons.person + 3D-Cannabis-Pflanze auch bei 0/3 Pflanzen sichtbar?",
+      "status": "PENDING",
+      "testedApkSha": "",
+      "note": "",
+      "updatedBy": "",
+      "updatedAt": ""
+    },
+    {
+      "id": "APK-05",
+      "scene": "S01/S02 Editor",
+      "title": "Szenen-Asset-Editor Touch, 2-Finger-Pinch & Pixel-Buttons",
+      "whatToCheck": "Direktes Antippen, 2-Finger-Pinch, dockbares 196px-Panel, -5/-1/+1/+5 px Buttons & vollständiges Alle-JSON?",
+      "status": "PENDING",
+      "testedApkSha": "",
+      "note": "",
+      "updatedBy": "",
+      "updatedAt": ""
+    },
+    {
+      "id": "APK-06",
+      "scene": "S02 Seedshop",
+      "title": "Seedshop Katalog v2.1.2 (35 Sorten, echte Namen)",
+      "whatToCheck": "Werden 25 Seeds + 10 Stecklinge mit echten Sortennamen sauber angezeigt und Stecklinge im MVP blockiert?",
+      "status": "PENDING",
+      "testedApkSha": "",
+      "note": "",
+      "updatedBy": "",
+      "updatedAt": ""
+    },
+    {
+      "id": "APK-07",
+      "scene": "S05/S06 Straße",
+      "title": "Straßenübergang & Kollisionsgrenzen",
+      "whatToCheck": "Stehen Autos/Zaun auf dem Boden und läuft die Figur nicht in den grauen Rand?",
+      "status": "PENDING",
+      "testedApkSha": "",
+      "note": "",
+      "updatedBy": "",
+      "updatedAt": ""
+    }
+  ]
+}

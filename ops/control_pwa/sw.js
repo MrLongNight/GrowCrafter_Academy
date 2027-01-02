@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gca-ctrl-v1';
+const CACHE_NAME = 'gca-ctrl-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',

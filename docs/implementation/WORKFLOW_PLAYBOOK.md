@@ -76,7 +76,7 @@ und D3D-FACE-01 (c07_frau_dutt_bomberjacke Gesicht ohne Dutt/„Bart“ neu proj
 ```
 
 ## Schnellstart, Schlummer-Modus (`SLEEP`) & Control-PWA (`D-084`)
-- **Mobile Control-PWA (empfohlen):** `ops/control_pwa/` (GitHub Pages: `https://mrlongnight.github.io/GrowCrafter_Academy/`) — 1-Tap `START / SLEEP (15|20|30m) / STOP / ALERTS`, 4-Lane-Übersicht (`ENGINE`, `WORLD`, `CONTENT`, `D3D`), zentraler `ntfy`-Alert-Feed + PWA-Benachrichtigungen, APK-Build/-Download & Prompt-Copier.
+- **Mobile Control-PWA (empfohlen, `D-087`):** `ops/control_pwa/` (GitHub Pages: `https://mrlongnight.github.io/GrowCrafter_Academy/`) — 5 Tabs: 1-Tap `START / SLEEP (15|20|30m) / STOP / ALERTS`, **`Abnahme`** (großer APK-Download, CEO-Entscheidungen inkl. 3D-Vorschaubild, APK-Tests via `ops/ceo_inbox.json` & `ops-ceo-action.yml` ohne extra Token-Rechte), 4 Lanes (`ENGINE`, `WORLD`, `CONTENT`, `D3D`), Live-Status + `ntfy`-Alerts & Prompt-Copier.
 - **Handy (GitHub App → Actions):** **`OPS · Pipeline Switch (START / SLEEP / STOP)`** → `SLEEP` (Default, `sleep_minutes`: `15`/`20`/`30`), `START_ALL`, `STOP_ALL` oder `PAUSE_ALERTS_ONLY`.
 - **Antigravity:** `/gca_agy_ctrl sleep`, `/gca_agy_ctrl start` bzw. `/gca_agy_ctrl stop`.
 

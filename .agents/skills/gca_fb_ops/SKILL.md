@@ -12,6 +12,7 @@ Rolle: **Freebuff Chat 1** (Aufgaben prüfen, abnehmen, `REWORK` setzen & häppc
    - Bei `status == "SLEEP"` oder `status == "PAUSED"` → kurz den Status melden und sauber stoppen (außer der CEO fordert explizit einen manuellen Lauf an).
 1. **Sync & Lagebild:**
    `git pull --rebase origin main && python3 tool/ci/ci_status.py`
+   *(Kurz `ops/ceo_inbox.json` prüfen: CEO-Urteile `APPROVED`/`REJECTED` oder APK-Test-`FAIL` direkt in der passenden Lane umsetzen; neue `REVIEW`-Assets dort eintragen.)*
 2. **Kontrollieren & Überprüfen — Anti-False-Done 3-Punkte-Gate:**
    Prüfe JEDEN `READY_FOR_QM`-Task in `docs/implementation/tasks/ENGINE.md`, `WORLD.md`, `CONTENT.md` (sowie `IN_PROGRESS`-Tasks, deren Code-CI bereits abgeschlossen ist):
    - **(a) Diff vs. Akzeptanzkriterien:** `git show <CODE_SHA>` gegen JEDEN Punkt der Task-Karte prüfen. Teil-Stubs, fehlende Tests oder ungeänderte Anforderungen → sofort `REWORK` mit konkreter Fehl-Liste!
