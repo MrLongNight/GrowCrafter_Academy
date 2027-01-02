@@ -4,12 +4,6 @@
 > **ID-Schema:** `D3D-<BEREICH>-<NR>` (`RIG`, `FACE`, `BLEND`, `CHAR`, `PLANT`, `PET`, `PIPE`, `ANIM`, `STYLE`, `PARAM`, `BATCH`, `QUAD`).
 > **Hinweis:** ChatGPT `/gca_cgpt_world` liest diese Datei **NICHT**! Keine PRs, direkt auf `main`.
 
-## `D3D-PIPE-01` · `P0` · `READY_FOR_QM` — Kaggle SHA-256- & `request_id`-Prüfung (`F2+F3`)
-- **Status:** `READY_FOR_QM`
-- **Code-SHA:** `b2d95c3308acac7834d9a2d08908eb43545ebb89`
-- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/kaggle/trellis2_infer.py`, `tools/character_factory/kaggle/kernel_provenance.py` (neu), `tools/character_factory/kaggle/test_kernel_provenance.py` (neu)
-- **Ergebnis:** Nach dem Dataset-Stage und vor jedem Kernel-Push wird `kaggle datasets status` bis `ready` abgewartet (max. 180 s, Abbruch bei Fehler/Timeout). Der Push lädt die Dataset-Version, berechnet die SHA-256 von `apose_trellis2_1024.png` und injiziert Hash + `request_id` in `trellis2_infer.py` (genau ein Platzhalter je Wert). Der Kernel bricht bei fehlender Injektion oder Hash-Abweichung ab und schreibt `request_id`, `input_sha256`, `expected_input_sha256` in `infer_report.json`; `find_input_image()` akzeptiert nur noch `apose_trellis2_1024.png` (kein `*.png`-Rückfall). Poll und Download akzeptieren nur Berichte mit passender `request_id`; ein veralteter `complete`-Status wird weiter gepollt. Nachweis: 17 Unit-Tests der Kaggle-Suite grün (`python3 -m unittest discover -s tools/character_factory/kaggle -p 'test_*.py'`), `trellis2_infer.py` kompiliert, Workflow-YAML gültig, alle Shell-Blöcke `bash -n` ohne Fehler.
-
 ## `D3D-PIPE-02` · `P0` · `READY_FOR_QM` — Gefährliche Fallbacks entfernen & `targetHeight`/`--yaw-deg` (`F4`)
 - **Status:** `READY_FOR_QM`
 - **Code-SHA:** `6efc4a993f46cfd298f67c7b0945e9ef3dfc8ea7`
