@@ -18,9 +18,9 @@ Verbindliche, visuell überprüfbare Meilensteine. Jeder Meilenstein gilt erst a
 - **Umfang:** `S03_wohnzimmer_layout.json` & `S04_schlafzimmer_layout.json`, `S09`/`S10`/`S07` City-Map-Statusmarker & fehlende Runtime-Assets, `S05`/`S06`/`S08` Feinschliff.
 - **Pflicht-Gate:** Screenshot-Nachweis City-Map + betroffene Szenen + grüne Dev-APK.
 
-## `M3` — 3D-Charakter-Pipeline (`P1 · OPEN`)
+## `M3` — 3D-Charakter-Pipeline (`P1 · IN_PROGRESS`)
 - **Ziel:** Saubere, EU-lizenzsichere 3D-Charaktere mit gutem Gesicht und funktionierenden Animationen im Spiel (`C1–C4`, [`3D_MODELS_MASTER_PLAN.md`](../architecture/3D_MODELS_MASTER_PLAN.md)).
-- **Umfang:** `C1` Face Quality Gate (`CHAR-15F` → `CHAR-15D`), `C2` Multi-GLB-Runtime & NPC-LOD (`CHAR-23`, `CHAR-24`, `CHAR-16`, max. 3 Figuren/Szene), `C3` Batch-Produktion (`CHAR-15I`, `CHAR-15H`, `CHAR-25`, `CHAR-26`), `C4` Blendshapes & EU-Lizenzhygiene (`CHAR-15G`, `CHAR-27`, `CHAR-11`).
+- **Umfang:** `C1` Face Quality Gate (`c01` **abgenommen**, `CHAR-15E` Rigging via `/3d-designer` offen), `C2` Multi-GLB-Runtime & NPC-LOD (`CHAR-23`, `CHAR-24`, `CHAR-16`, max. 3 Figuren/Szene), `C3` Batch-Produktion (`CHAR-15I` `c07` Gesichts-Feinschliff, `CHAR-15H`, `CHAR-25`, `CHAR-26`), `C4` Blendshapes & EU-Lizenzhygiene (`CHAR-15G`, `CHAR-27`, `CHAR-11`).
 - **Pflicht-Gate:** 360°-Vergleichsbild + In-App-Screenshot + Nutzer-JA.
 
 ## `M4` — Voller First-Grow-Loop, 3D-Pflanzen, Kurse & Audio-Abnahme (`P2 · OPEN`)

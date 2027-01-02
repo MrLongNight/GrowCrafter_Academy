@@ -24,10 +24,14 @@
 
 | Phase | Fokus | Tasks | Abnahme-Gate |
 | --- | --- | --- | --- |
-| **`C1`** | **Face Quality Gate** — Frontalprojektion statt unscharfem KI-Gesicht | `CHAR-15F` (`OPEN`) → `CHAR-15D` (`REVIEW`, Nutzer-JA) | 360°-Vergleichsbild + Nahaufnahme Gesicht im APK |
+| **`C1`** | **Face Quality Gate** — Frontalprojektion statt unscharfem KI-Gesicht | `c01` **abgenommen** (`CHAR-15F`/`15D`) → `CHAR-15E` (`P0 OPEN`, `/3d-designer`) | 360°-Vergleichsbild + In-App-Screenshot + Nutzer-JA |
 | **`C2`** | **Multi-GLB Runtime & NPC-LOD** — generische `characterId`-Auflösung, Cache, LOD | `CHAR-23` (`P0`), `CHAR-24` (`P0`), `CHAR-16` (`OPEN`) | **Max. 3 gleichzeitige 3D-Figuren pro Szene**, stabiler Frame-Cache |
-| **`C3`** | **2. Testrun & Welle-1-Batch-Produktion** — `c07`, `c02`, `c06`, `c03` + Welle 2 | `CHAR-15I` (`IN_PROGRESS`), `CHAR-15H` (`OPEN`), `CHAR-25` (`P1`), `CHAR-26` (`P1`) | `char-kaggle.yml` Report + polygon-/texturkonform (`14–16k` Tris) |
+| **`C3`** | **2. Testrun & Welle-1-Batch-Produktion** — `c07`, `c02`, `c06`, `c03` + Welle 2 | `CHAR-15I` (`REWORK`, `/3d-designer`), `CHAR-15H` (`OPEN`), `CHAR-25` (`P1`), `CHAR-26` (`P1`) | `char-kaggle.yml` Report + polygon-/texturkonform (`14–16k` Tris) |
 | **`C4`** | **Blendshapes, Mimik & EU-Lizenzhygiene** — saubere Release-Pipeline | `CHAR-15G` (`OPEN`), `CHAR-27` (`P2`), `CHAR-11` (`BLOCKED`, Lösch-JA) | Lizenz-Matrix vollständig, keine nicht-commercial-Artefakte |
+
+### 3. Arbeitsteilung: GitHub/Kaggle GPU vs. Freebuff `/3d-designer` (Blender 4.2.21 LTS lokal)
+- **Kaggle T4 (`char-kaggle.yml`):** ausschließlich GPU-Rohgenerierung (`Image → Raw GLB`).
+- **Freebuff Chat 3 (`/3d-designer`, Cycles CPU lokal):** alle iterativen Blender-Schritte mit 15-Sek.-Feedback (`cleanup_and_compare.py` Face-Crop-Feinschliff, `rig_image_to_3d_glb.py`, Blendshapes, 3D-Pflanzen & später Quadruped-Rig `c10_katze_orange`).
 
 ---
 

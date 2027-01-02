@@ -16,14 +16,14 @@
 - **Ziel-Dateien:** `lib/game/plant_3d_tent_overlay.dart`, `tool/assets/validate_plant_shader.py` (nach `WORLD-20`)
 - `game_assets/shaders/plant_comic.fmat` liegt bereits regelkonform unter `game_assets/shaders/`; offen ist nur noch die Laufzeit-Materialbindung in `plant_3d_tent_overlay.dart` mit PBR-Fallback + Test.
 
-## `CHAR-15I` · `P0` · `REVIEW` — TRELLIS.2-Parameter optimieren & 2. Testlauf mit nächstem Charakterbild
+## `CHAR-15I` · `P0` · `REWORK` — `c07_frau_dutt_bomberjacke` Gesicht ohne Dutt/„Bart“ neu projizieren (`/3d-designer`)
 - **Code-SHA:** `4b3a261d9a1e505921df2855c31ce27c0bcd9a80`
-- **Ziel-Datei:** `tools/character_factory/kaggle/trellis2_infer.py`
-- End-to-End-Lauf `full_character` (`c07_frau_dutt_bomberjacke`) grün: Run `53216885930` (`char-clean-c07_frau_dutt_bomberjacke`). Wartet auf Nutzer-Ja/Nein (ggf. engerer `face_crop` als 0-s-GPU-Nachlauf).
+- **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py` (nur falls nötig), neues Vergleichsblatt `c07_frau_dutt_bomberjacke_comparison_sheet.png`
+- Roh-GLB liegt in Run `53216885930` (`char-c07-trellis2-output/char15c_apose_raw.glb`, 0 s GPU). Lokal in `/3d-designer` mit `--face-projection --face-crop 655,265,845,455` (ohne Dutt!) feinjustieren, bis die Mund-Doppelung („Bart“) verschwunden ist; Vergleichsblatt zeigen und auf `REVIEW` setzen.
 
-## `CHAR-15F` · `P0` · `REVIEW` — GitHub-Blender-Action: Cleanup + Gesichts-Frontalprojektion (0 s GPU)
-- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/cleanup_and_compare.py`, `tools/character_factory/kaggle/dispatch_queue.json`
-- Auto-Trigger-Lauf `cleanup_and_face` (`c01_spieler_hoodie`, `crop=660,240,840,410`) grün: Run `53216855790` (`char-clean-c01_spieler_hoodie`). Wartet auf Nutzer-Ja/Nein.
+## `CHAR-15E` · `P0` · `OPEN` — Rig & Integration `c01_spieler_hoodie` ins Spiel (`/3d-designer`)
+- **Ziel-Dateien:** `game_assets/runtime/characters/C01_textured/c01_trellis2_v1.glb` (ersetzen), optional `lib/game/character/glb_character_model.dart` (nur falls Clip-Alias nötig)
+- Nutzer-`JA` für `c01` liegt vor (Run `53216855790`, Artifact `char-clean-c01_spieler_hoodie/c01_spieler_hoodie_clean.glb`). Lokal in `/3d-designer` mit `tools/character_factory/rig_image_to_3d_glb.py` riggen (22 `DEF-*`-Bones, 21 CC0-UAL-Clips, **projizierte `2048×2048` `Char15F_BaseColor`-Textur erhalten!**), QA-Renders prüfen und mit `[CHAR-15E] [ci:android=05_s04_grow_room]` direkt auf `main` committen.
 
 ## `CHAR-15G` · `P1` · `OPEN` — Gesichts-Rig: Visemes/Ausdrücke als Blendshapes
 - **Ziel-Dateien:** `tools/character_factory/face_blendshapes.py`, `tools/character_factory/test_face_blendshapes.py` (neu)
@@ -48,12 +48,6 @@
 ## `CHAR-23` · `P0` · `OPEN` — Multi-GLB-Registry & `characterId`-Auflösung in `FlutterSceneCharacterView` (`C2`)
 - **Ziel-Dateien:** `lib/game/character/flutter_scene_character_view.dart`, `lib/game/character/glb_character_model.dart`, `test/game/character/multi_glb_registry_test.dart` (neu)
 - Lädt Charaktere/NPCs generisch per `characterId` aus einem Manifest statt hardcoded `c01_trellis2_v1.glb`, ohne Platzhalter-Flash.
-
-## `CHAR-15D` · `P0` · `REVIEW` — Bereinigen und prüfen
-- Wartet auf Nutzer-Ja/-Nein zum Gesicht. `cleanup_and_compare.py` (`20,58 s` CPU, `14.999` Tris, `1,29 MB`) und Vergleichsblatt liegen vor.
-
-## `CHAR-15E` · `P1` · `BLOCKED` — Rig und Animation
-- Wartet auf Nutzer-Ja aus `CHAR-15D`. Danach `rig_image_to_3d_glb.py` + `glb_character_model.dart` (`idle`/`walk`, Toon-Shader, Lauf-GIF).
 
 ## `CHAR-15J` · `P2` · `BLOCKED` — Optionale A-Pose-Generierung via Nano Banana 3
 - Wartet auf Gemini-API-Guthaben (`GITHUB2GEMINI_API_KEY`, `HTTP 402`).

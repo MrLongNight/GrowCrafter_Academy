@@ -9,6 +9,7 @@
 | 1 | **Antigravity (Google AI Pro)** | Strategischer Architekt: `BACKLOG.md` & `MILESTONES.md` planen, komplexe Bugfixes | **nur auf Abruf** (`/gca`, `/gca plan`, `/gca fix`, `/gca apk`) |
 | 2 | **Freebuff Chat 1 (`/ops-manager`)** | `READY_FOR_QM` per **Anti-False-Done 3-Punkte-Gate** prüfen, `REWORK` setzen, `STALLED` melden, **Häppchen aus `BACKLOG.md`** auf **`6 OPEN`** pro Lane freigeben | on-demand / periodisch |
 | 3 | **Freebuff Chat 2 (`/ci-fix`)** | **Check-First**-Loop mit Heartbeat-Script `tool/ci/ci_wait.py`: rote `DEV · Build Pipeline` lokal fixen, bei Leerlauf sauber stoppen (`Exit 20`) | endliche Runden, Auto-Stopp |
+| 3b | **Freebuff Chat 3 (`/3d-designer`)** | Lokales **Blender 4.2.21 LTS** (Cycles CPU): Gesichts-Feinschliff (`--face-crop`), 22-Bone-Rigging (`CHAR-15E`), Blendshapes, 3D-Pflanzen & Quadruped-Rig (`c10`) | on-demand bei `CHAR-*`/`PLANT-*` |
 | 4 | **3 ChatGPT Custom GPTs** | Je Lauf exakt 1 Task direkt auf `main`, Antwort max. 1 Zeile | 9-Min.-Trigger mit `@GCA-*` |
 
 ## Warum `ci_wait.py` statt `sleep 600` (Freebuff)
@@ -62,3 +63,12 @@ Skill-Dateien liegen direkt im Repo unter `.agents/skills/gca-engine|gca-world|g
 ## Smart Alerts (`ntfy`) & Event-Log
 - **Zentrales Push-Gate:** [`.github/workflows/ops-watchdog.yml`](../../.github/workflows/ops-watchdog.yml) (`tool/ci/notify_gate.py`) läuft alle 30 Min. + nach `DEV · Build Pipeline` / `CHAR · Kaggle GPU Pipeline` (0 LLM-Tokens, mit Deduplizierung). Voraussetzung: Secret `NTFY_TOPIC` in GitHub *Settings → Secrets and variables → Actions* anlegen.
 - **Event-Log:** `ops/events.ndjson` (append-only, 1 kompakte JSON-Zeile pro Ereignis via `python3 tool/ci/append_event.py`).
+- **Hybrid-Kommunikation (`D-081`):** Lanes + Freebuff bleiben auf schnellen Repo-Dateien + `ops/events.ndjson` + `dispatch_queue.json` (minimale API-Calls); nur CEO-Abnahmen & Notfälle laufen über `ntfy`-Alerts + optionale GitHub Issues (`needs:ceo`).
+
+### Start-Prompt Freebuff Chat 3 (`/3d-designer`)
+Skill-Datei: [`.agents/skills/3d-designer/SKILL.md`](../../.agents/skills/3d-designer/SKILL.md)
+```text
+/3d-designer
+Arbeite CHAR-15E (c01_spieler_hoodie mit projiziertem Gesicht riggen & ins Spiel übernehmen)
+und CHAR-15I (c07_frau_dutt_bomberjacke Gesicht ohne Dutt/„Bart“ neu projizieren) mit lokalem Blender 4.2.21 LTS ab.
+```
