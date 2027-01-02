@@ -10,9 +10,9 @@
 ## `AUDIO-03` · `P2` · `BLOCKED` — TTS / Voice (`qwen3-tts`)
 - Geparkt für Stufe 3/5 (nicht gestrichen).
 
-## `CNT-QUEST-01` · `P1` · `OPEN` — Datenpaket für 5 immer zugängliche Alltags-Sidequests (DE/EN, `needsReview`)
-- **Ziel-Dateien:** `docs/content_review/quests/everyday_sidequests.json` (neu)
-- 5 normale Alltags-Sidequests (0 % Weed-Bezug, Texte DE/EN, Minispiel-Typ, Belohnungsbereich, `reviewStatus: needsReview`).
+## `CNT-QUEST-01` · `P1` · `READY_FOR_QM` — Datenpaket für 5 immer zugängliche Alltags-Sidequests (DE/EN, `needsReview`)
+- **Ziel-Dateien:** `docs/content_review/quests/everyday_sidequests.json`
+- Commit: `ab978d99323ee45327c8e14878c8ee011c699658`; JSON-Selbstprüfung bestanden (5 eindeutige IDs, DE/EN-Texte, Reward-Bereiche, 0 % Cannabisbezug, alle `needsReview`; docs-only gemäß D-076).
 
 ## `CNT-QUEST-02` · `P1` · `OPEN` — Datenpaket für 6 temporäre Glücks-Events (DE/EN, `needsReview`)
 - **Ziel-Dateien:** `docs/content_review/quests/lucky_encounters.json` (neu)
