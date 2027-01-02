@@ -51,6 +51,3 @@
 
 ## `CHAR-15J` · `P2` · `BLOCKED` — Optionale A-Pose-Generierung via Nano Banana 3
 - Wartet auf Gemini-API-Guthaben (`GITHUB2GEMINI_API_KEY`, `HTTP 402`).
-
-## `CHAR-11` · `P2` · `BLOCKED` — 2D-C01-Altlasten entfernen
-- Wartet auf Referenzsuche + explizites Nutzer-`JA`.

@@ -19,7 +19,6 @@ final class CityMapScreen extends StatelessWidget {
     this.academyLabel,
     this.onOpenAcademy,
     this.journalLabel,
-    this.onOpenJournal,
     this.inventoryLabel,
     this.onOpenInventory,
     this.growLinkLabel,
@@ -44,7 +43,6 @@ final class CityMapScreen extends StatelessWidget {
   final String? academyLabel;
   final VoidCallback? onOpenAcademy;
   final String? journalLabel;
-  final VoidCallback? onOpenJournal;
   final String? inventoryLabel;
   final VoidCallback? onOpenInventory;
   final String? growLinkLabel;

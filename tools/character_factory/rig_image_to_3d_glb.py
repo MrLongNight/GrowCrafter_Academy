@@ -5,7 +5,7 @@ using the repo's CC0 Quaternius Universal Animation Library (UAL).
 Usage (headless Blender):
   blender --background --python-exit-code 1 --python tools/character_factory/rig_image_to_3d_glb.py -- \
     --src /path/to/textured_mesh.glb \
-    --out game_assets/runtime/characters/C01_textured/c01_textured_v1.glb \
+    --out game_assets/runtime/characters/C01_textured/c01_trellis2_v1.glb \
     --qa-dir /tmp/c01_qa \
     [--fbx-out /tmp/character_mixamo_ready.fbx]
 """
@@ -31,7 +31,7 @@ DEFAULT_OUT_GLB = os.path.join(
     "runtime",
     "characters",
     "C01_textured",
-    "c01_textured_v1.glb",
+    "c01_trellis2_v1.glb",
 )
 
 # Locomotion, interaction/pickup, sitting, and fun clips from CC0 UAL

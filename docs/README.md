@@ -22,6 +22,7 @@ Die Dokumentation ist nach Themen gegliedert. Diese Datei ist der Einstiegspunkt
 ## Gameplay & Game Design
 - [Gameplay & Konzept (Brainstorming)](gameplay/GAMEPLAY_UND_KONZEPT_BRAINSTORMING.md)
 - [Gameplay- & Entertainment-Optimierungsplan](gameplay/GAMEPLAY_OPTIMIZATION_PLAN.md)
+- [Basis-Polish, Job-Karriere & Sidequests](gameplay/JOBS_SIDEQUESTS_AND_BASIS_POLISH.md)
 - [Interaktions-Matrix (MVP-Hotspots)](gameplay/INTERACTION_MATRIX.md)
 
 ## Produkt & Katalogdaten

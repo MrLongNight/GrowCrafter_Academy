@@ -1,9 +1,7 @@
-import 'package:growcrafter_academy/game/c01_character_sprite.dart';
 import 'package:growcrafter_academy/game/character/character_wardrobe_models.dart';
 import 'package:growcrafter_academy/game/character/modular_3d_character_sprite.dart';
 import 'package:growcrafter_academy/l10n/generated/app_localizations.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
-import 'package:growcrafter_academy/ui/onboarding/c01_rig_editor_panel.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// First-run identity screen for the one playable MVP character.
@@ -46,7 +44,6 @@ class CharacterSelectionScreen extends StatefulWidget {
 }
 
 class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
-  bool _editorActive = false;
   bool _appearanceChanged = false;
   late CharacterAppearanceProfile _appearance;
 
@@ -98,12 +95,6 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
     final future =
         futureCharacterLabel ?? l10n.character_selection_future_label;
     final continueText = continueLabel ?? l10n.character_selection_continue;
-
-    if (_editorActive) {
-      return C01RigEditorPanel(
-        onExit: () => setState(() => _editorActive = false),
-      );
-    }
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -213,12 +204,6 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
         ),
         const Spacer(),
         if (wide)
-          TextButton(
-            key: const Key('open-c01-rig-editor'),
-            onPressed: () => setState(() => _editorActive = !_editorActive),
-            child: Text(_editorActive ? 'EDITOR SCHLIESSEN' : 'EDITOR-MODUS'),
-          ),
-        if (wide)
           // l10n-ignore: Onboarding character screen label/brand copy pending ARB extraction
           Text(
             'CHARAKTER ERSTELLEN     •     01 / 04',
@@ -227,15 +212,6 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
               fontWeight: FontWeight.w800,
               letterSpacing: 1.1,
             ),
-          ),
-        if (!wide)
-          IconButton(
-            key: const Key('open-c01-rig-editor'),
-            tooltip: _editorActive
-                ? 'Editor schließen'
-                : 'Editor-Modus aktivieren',
-            onPressed: () => setState(() => _editorActive = !_editorActive),
-            icon: const Icon(Icons.tune),
           ),
       ],
     );
@@ -450,7 +426,7 @@ class _CharacterSelectionScreenState extends State<CharacterSelectionScreen> {
               onPressed: () => onComplete({
                 ...initialAppearance,
                 if (_appearanceChanged) 'modular': _appearance.toJson(),
-                'characterId': C01CharacterSprite.characterId,
+                'characterId': 'mvp_grower',
               }),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,

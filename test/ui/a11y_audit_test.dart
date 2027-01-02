@@ -18,7 +18,6 @@ import 'package:growcrafter_academy/ui/events/death_report_dialog.dart';
 import 'package:growcrafter_academy/ui/game/grow_room_screen.dart';
 import 'package:growcrafter_academy/ui/harvest/harvest_screen.dart';
 import 'package:growcrafter_academy/ui/home/home_screen.dart';
-import 'package:growcrafter_academy/ui/journal/journal_screen.dart';
 import 'package:growcrafter_academy/ui/settings/settings_screen.dart';
 import 'package:growcrafter_academy/ui/shop/dmi_growshop_screen.dart';
 import 'package:growcrafter_academy/ui/shop/seedshop_screen.dart';
@@ -223,7 +222,7 @@ void main() {
   );
 
   testWidgets(
-    'HomeScreen, JournalScreen, HarvestScreen & GrowRoomScreen render cleanly at 1.3x scale on 640x360',
+    'HomeScreen, HarvestScreen & GrowRoomScreen render cleanly at 1.3x scale on 640x360',
     (tester) async {
       await setCompactLandscapeViewport(tester);
       final container = seededContainer();
@@ -238,14 +237,6 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byType(HomeScreen), findsOneWidget);
-      expect(tester.takeException(), isNull);
-
-      // JournalScreen
-      await tester.pumpWidget(
-        wrapCompactScaled(JournalScreen(onBack: () {}), container: container),
-      );
-      await tester.pumpAndSettle();
-      expect(find.byType(JournalScreen), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       // HarvestScreen

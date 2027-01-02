@@ -8,18 +8,18 @@ void main() {
     test(
       'completing the final part unlocks the course and follow-up paths',
       () {
-      final result = _complete(
-        partId: 'seminar',
-        partIds: {'intro', 'seminar'},
-        initial: CourseUnlockState(completedPartKeys: {'botany/intro'}),
-      );
+        final result = _complete(
+          partId: 'seminar',
+          partIds: {'intro', 'seminar'},
+          initial: CourseUnlockState(completedPartKeys: {'botany/intro'}),
+        );
 
-      expect(result.completedPartKeys, contains('botany/seminar'));
-      expect(result.completedCourseIds, contains('botany'));
-      expect(
-        result.unlockedCourseIds,
-        containsAll(UnlockService.followUpCourseIds),
-      );
+        expect(result.completedPartKeys, contains('botany/seminar'));
+        expect(result.completedCourseIds, contains('botany'));
+        expect(
+          result.unlockedCourseIds,
+          containsAll(UnlockService.followUpCourseIds),
+        );
         expect(result.unlockedCategoryIds, contains('seminar_category'));
       },
     );

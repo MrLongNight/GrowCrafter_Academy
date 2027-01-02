@@ -17,9 +17,9 @@ Gezielter Abgleich zwischen Dokumentation, Katalogdaten, Assets und aktuellem Co
 | 9 | **Audio** | OGG-Cues warten auf Hörfreigabe | `132` Quell-Dateien in `game_assets/audio/`, `0` Runtime-OGGs in `game_assets/runtime/audio/` (korrekt blockiert in `AUDIO-05B`) | ✅ OK |
 | 10 | **Tests & Repo-Hygiene** | Sauberes Repo, gute Testdeckung | `152` Dart-Tests, `57` Python-Tests, `0` getrackte Temp-/Cache-Dateien, `0` Nicht-WebP/OGG-Medien in `runtime/`, `0` Dateien ≥ 5 MB | ✅ OK |
 
-## 2. Offene Aufräum-Kandidaten (erfordern explizites Nutzer-`JA`)
-1. **`game_assets/runtime/characters/C01_textured/c01_textured_v1.glb`** löschen (Hunyuan3D, EU-Lizenzsperre, 0 Code-Referenzen).
-2. **2D-C01-Altpfad (`CHAR-11`)** entfernen (`game_assets/C01_character-male_import_package/`, `lib/game/c01_*.dart`, `lib/ui/onboarding/c01_rig_editor_panel.dart`).
-3. **`JournalScreen` & `_AppRoute.journal`** aus `lib/app/my_app.dart` / `lib/ui/journal/journal_screen.dart` entfernen (`GrowJournal`-Simulationsdaten bleiben erhalten).
-4. **8 überlappende Audio-Dokus** in `docs/assets/` zu 1–2 Master-Dateien konsolidieren.
-5. **Endgültige Löschung** von `docs/archive/CI-QA.md` und `docs/archive/qm-draft-world13-15.patch`.
+## 2. Aufräum-Kandidaten — Alle 5 erledigt (02.01.2027, nach Nutzer-`5× JA`)
+1. ✅ **`c01_textured_v1.glb`** (Hunyuan3D, EU-Lizenzsperre) gelöscht & aus `pubspec.yaml` entfernt.
+2. ✅ **2D-C01-Altpfad (`CHAR-11`)** gelöscht (`C01_character-male_import_package/`, `lib/game/c01_*.dart`, `c01_rig_editor_panel.dart`, zugehörige Tests & `pubspec.yaml`-Einträge).
+3. ✅ **`JournalScreen` & `_AppRoute.journal`** aus `lib/app/my_app.dart`, `academy_shell_screen.dart`, `city_map_screen.dart`, `world_stage_screen.dart` & Tests entfernt (`GrowJournal`-Core-Daten bleiben erhalten).
+4. ✅ **6 redundante Audio-Dokus** in `docs/assets/` entfernt und in `AUDIO_SPEC.md` + `AUDIO_NEEDS_MATRIX.md` konsolidiert.
+5. ✅ **`docs/archive/CI-QA.md` & `docs/archive/qm-draft-world13-15.patch`** endgültig gelöscht.

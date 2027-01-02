@@ -213,7 +213,6 @@ void main() {
               onOpenMap: () => mapTapped = true,
               onNavigate: (_) {},
               onOpenAcademy: () {},
-              onOpenJournal: () {},
               onOpenBackpack: () {},
               onOpenGrowLink: () {},
               onOpenSettings: () {},

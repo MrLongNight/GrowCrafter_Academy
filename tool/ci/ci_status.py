@@ -26,8 +26,15 @@ from check_workstock import LANES, inspect_workstock  # noqa: E402
 DEFAULT_REPO = Path(__file__).resolve().parents[2]
 DEFAULT_SLUG = "MrLongNight/GrowCrafter_Academy"
 NON_SPECIALIST_GREP = (
-    r"^(\[CI-FIX\]|\[QM\]|docs\(manager\):|docs\(ops\):|docs\(workflow\):|chore\(clean\):)"
+    r"^(\[CI-FIX\]|\[QM\]|docs\(manager\):|docs\(ops\):|docs\(workflow\):|"
+    r"docs\(3d-ops\):|docs\(audit\):|docs\(plan\):|feat\(ops\):|"
+    r"feat\(char-pipeline\):|chore\(clean\):|chore\(cleanup\):)"
 )
+LANE_TAG_GREP: dict[str, str] = {
+    "ENGINE": r"^\[(DEV|GAME|ENGINE)",
+    "WORLD": r"^\[(WORLD|CHAR|PLANT|ASSETS)",
+    "CONTENT": r"^\[(CONTENT|AUDIO)",
+}
 _APK_SHA_RE = re.compile(r"\(([0-9a-fA-F]{7,40})\)")
 _GITHUB_SLUG_RE = re.compile(r"github\.com[:/](?P<slug>[^/\s]+/[^/\s]+?)(?:\.git)?/?$")
 _BACKLOG_SECTION_RE = re.compile(r"^## Reserve `(?P<lane>ENGINE|WORLD|CONTENT)`\s*$")
@@ -111,6 +118,46 @@ def _parse_git_commit_age(
         return sha, None
     minutes = max(0.0, (now_utc - dt.astimezone(timezone.utc)).total_seconds() / 60.0)
     return sha, minutes
+
+
+def lane_last_specialist_commit_age(
+    repo: Path,
+    lane: str,
+    now_utc: datetime,
+) -> tuple[str | None, float | None]:
+    """Return the freshest specialist commit age for a lane across task file and commit tag prefix."""
+    file_sha, file_age = _parse_git_commit_age(
+        repo,
+        now_utc,
+        path_filter=f"docs/implementation/tasks/{lane}.md",
+    )
+    tag_pat = LANE_TAG_GREP.get(lane)
+    tag_sha: str | None = None
+    tag_age: float | None = None
+    if tag_pat:
+        cmd = [
+            "git",
+            "log",
+            "-n",
+            "1",
+            "-E",
+            f"--grep={tag_pat}",
+            "--format=%h|%cI",
+        ]
+        rc, out = _run(cmd, repo)
+        if rc == 0 and "|" in out:
+            sha, iso_ts = out.splitlines()[0].split("|", 1)
+            try:
+                dt = datetime.fromisoformat(iso_ts.replace("Z", "+00:00"))
+                tag_sha = sha
+                tag_age = max(0.0, (now_utc - dt.astimezone(timezone.utc)).total_seconds() / 60.0)
+            except ValueError:
+                pass
+    candidates = [(age, sha) for sha, age in ((file_sha, file_age), (tag_sha, tag_age)) if age is not None]
+    if not candidates:
+        return None, None
+    best_age, best_sha = min(candidates, key=lambda item: item[0])
+    return best_sha, best_age
 
 
 def collect_backlog_counts(repo: Path) -> dict[str, int]:

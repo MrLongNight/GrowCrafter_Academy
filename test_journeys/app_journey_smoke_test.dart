@@ -341,7 +341,6 @@ void main() {
             onOpenMap: () => mapOpened = true,
             onNavigate: (_) {},
             onOpenAcademy: () {},
-            onOpenJournal: () {},
             onOpenBackpack: () {},
             onOpenGrowLink: () {},
             onOpenSettings: () {},

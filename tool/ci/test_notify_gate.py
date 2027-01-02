@@ -34,8 +34,9 @@ class TestNotifyGate(unittest.TestCase):
         alerts_recent_red = notify_gate.evaluate_alerts(
             now_utc=self.now,
             slug="MrLongNight/GrowCrafter_Academy",
-            open_counts={"ENGINE": 0, "WORLD": 6, "CONTENT": 6},
-            lane_idle_minutes={"ENGINE": 120.0, "WORLD": 50.0, "CONTENT": 10.0},
+            open_counts={"ENGINE": 0, "WORLD": 6, "CONTENT": 0},
+            ready_counts={"ENGINE": 0, "WORLD": 0, "CONTENT": 6},
+            lane_idle_minutes={"ENGINE": 120.0, "WORLD": 50.0, "CONTENT": 180.0},
             backlog_counts={"ENGINE": 4, "WORLD": 32, "CONTENT": 20},
             latest_dev_run={
                 "databaseId": 10,
@@ -56,6 +57,7 @@ class TestNotifyGate(unittest.TestCase):
         )
         keys = {a["key"] for a in alerts_recent_red}
         self.assertNotIn("stalled:ENGINE", keys)  # OPEN == 0
+        self.assertIn("lane-starved:CONTENT", keys)  # OPEN == 0 & READY_FOR_QM == 6
         self.assertIn("stalled:WORLD", keys)
         self.assertNotIn("ci-red:abcdef1", keys)  # < 30 min
         self.assertIn("char-done:20", keys)
@@ -67,7 +69,7 @@ class TestNotifyGate(unittest.TestCase):
         alerts_old_red = notify_gate.evaluate_alerts(
             now_utc=self.now,
             slug="MrLongNight/GrowCrafter_Academy",
-            open_counts={"ENGINE": 0, "WORLD": 0, "CONTENT": 0},
+            open_counts={"ENGINE": 6, "WORLD": 6, "CONTENT": 6},
             lane_idle_minutes={"ENGINE": 0, "WORLD": 0, "CONTENT": 0},
             backlog_counts={"ENGINE": 10, "WORLD": 10, "CONTENT": 10},
             latest_dev_run={

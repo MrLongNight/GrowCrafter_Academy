@@ -147,7 +147,6 @@ class WorldStageScreen extends StatefulWidget {
     required this.labels,
     required this.onNavigate,
     required this.onOpenAcademy,
-    this.onOpenJournal,
     required this.onOpenBackpack,
     required this.onOpenGrowLink,
     required this.onOpenSettings,
@@ -193,7 +192,6 @@ class WorldStageScreen extends StatefulWidget {
   final VoidCallback onOpenAcademy;
 
   /// Legacy optional callback retained for existing tests; journal UI removed.
-  final VoidCallback? onOpenJournal;
 
   /// Opens the backpack.
   final VoidCallback onOpenBackpack;

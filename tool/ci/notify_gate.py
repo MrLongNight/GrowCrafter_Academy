@@ -25,9 +25,9 @@ if str(_SCRIPT_DIR) not in sys.path:
 from check_workstock import LANES, inspect_workstock  # noqa: E402
 from ci_status import (  # noqa: E402
     DEFAULT_REPO,
-    _parse_git_commit_age,
     _parse_repo_slug,
     collect_backlog_counts,
+    lane_last_specialist_commit_age,
     parse_apk_sha,
 )
 
@@ -95,6 +95,7 @@ def evaluate_alerts(
     now_utc: datetime,
     slug: str,
     open_counts: dict[str, int],
+    ready_counts: dict[str, int] | None = None,
     lane_idle_minutes: dict[str, float | None],
     backlog_counts: dict[str, int],
     latest_dev_run: dict[str, Any] | None,
@@ -104,13 +105,39 @@ def evaluate_alerts(
     ci_red_minutes: int = 30,
     backlog_min: int = 6,
     cooldown_minutes: int = 240,
+    starved_cooldown_minutes: int = 120,
     backlog_cooldown_minutes: int = 720,
     max_recent_hours: float = 6.0,
 ) -> list[dict[str, Any]]:
     """Pure decision function returning candidate alerts with dedupe metadata."""
     alerts: list[dict[str, Any]] = []
+    ready_map = ready_counts or {}
 
-    # 1. STALLED lanes (OPEN > 0 and no specialist commit for >= stall_minutes)
+    # 1a. STARVED lanes (OPEN == 0 while READY_FOR_QM > 0 or BACKLOG > 0)
+    for lane in LANES:
+        open_cnt = open_counts.get(lane, 0)
+        ready_cnt = ready_map.get(lane, 0)
+        backlog_cnt = backlog_counts.get(lane, 0)
+        if open_cnt == 0 and (ready_cnt > 0 or backlog_cnt > 0):
+            idle = lane_idle_minutes.get(lane)
+            idle_txt = f"seit {int(idle)} Min. kein Commit" if idle is not None else "kein aktiver Vorrat"
+            alerts.append(
+                {
+                    "key": f"lane-starved:{lane}",
+                    "one_shot": False,
+                    "cooldown_minutes": starved_cooldown_minutes,
+                    "title": f"GCA: Lane {lane} leer (0 OPEN, {ready_cnt} READY_FOR_QM)",
+                    "priority": "high",
+                    "tags": "inbox_tray,warning",
+                    "message": (
+                        f"Lane {lane} hat 0 OPEN-Tasks ({ready_cnt} READY_FOR_QM, {backlog_cnt} im Backlog; {idle_txt}). "
+                        f"Bitte /ops-manager starten (oder /gca fill)!"
+                    ),
+                    "click": f"https://github.com/{slug}/blob/main/docs/implementation/tasks/{lane}.md",
+                }
+            )
+
+    # 1b. STALLED lanes (OPEN > 0 and no specialist commit for >= stall_minutes)
     for lane in LANES:
         if open_counts.get(lane, 0) <= 0:
             continue
@@ -124,7 +151,7 @@ def evaluate_alerts(
                     "title": f"GCA: Lane {lane} steht ({int(idle)} Min.)",
                     "priority": "urgent",
                     "tags": "rotating_light,warning",
-                    "message": f"Lane {lane} hat {open_counts[lane]} OPEN-Tasks, aber seit {int(idle)} Min. keinen Commit.",
+                    "message": f"Lane {lane} hat {open_counts[lane]} OPEN-Tasks, aber seit {int(idle)} Min. keinen Spezialisten-Commit.",
                     "click": f"https://github.com/{slug}/blob/main/docs/implementation/tasks/{lane}.md",
                 }
             )
@@ -221,11 +248,12 @@ def gather_live_inputs(repo: Path, now_utc: datetime) -> dict[str, Any]:
     slug = _parse_repo_slug(repo)
     workstock = inspect_workstock(repo)
     open_counts = {lane: int(workstock.get("lanes", {}).get(lane, {}).get("OPEN", 0)) for lane in LANES}
+    ready_counts = {lane: int(workstock.get("lanes", {}).get(lane, {}).get("READY_FOR_QM", 0)) for lane in LANES}
     backlog_counts = collect_backlog_counts(repo)
 
     lane_idle: dict[str, float | None] = {}
     for lane in LANES:
-        _, age = _parse_git_commit_age(repo, now_utc, path_filter=f"docs/implementation/tasks/{lane}.md")
+        _, age = lane_last_specialist_commit_age(repo, lane, now_utc)
         lane_idle[lane] = age
 
     dev_runs = _run_json(
@@ -264,6 +292,7 @@ def gather_live_inputs(repo: Path, now_utc: datetime) -> dict[str, Any]:
     return {
         "slug": slug,
         "open_counts": open_counts,
+        "ready_counts": ready_counts,
         "lane_idle_minutes": lane_idle,
         "backlog_counts": backlog_counts,
         "latest_dev_run": latest_dev,
@@ -293,6 +322,7 @@ def main() -> int:
         now_utc=now_utc,
         slug=live["slug"],
         open_counts=live["open_counts"],
+        ready_counts=live.get("ready_counts"),
         lane_idle_minutes=live["lane_idle_minutes"],
         backlog_counts=live["backlog_counts"],
         latest_dev_run=live["latest_dev_run"],

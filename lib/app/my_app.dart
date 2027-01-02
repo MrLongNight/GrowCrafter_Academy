@@ -49,7 +49,6 @@ import 'package:growcrafter_academy/ui/game/city_map_screen.dart';
 import 'package:growcrafter_academy/ui/game/scene_transition_screen.dart';
 import 'package:growcrafter_academy/ui/game/world_stage_screen.dart';
 import 'package:growcrafter_academy/ui/harvest/harvest_screen.dart';
-import 'package:growcrafter_academy/ui/journal/journal_screen.dart';
 import 'package:growcrafter_academy/ui/menu/intro_screen.dart';
 import 'package:growcrafter_academy/ui/onboarding/age_gate_screen.dart';
 import 'package:growcrafter_academy/ui/onboarding/character_selection_screen.dart';
@@ -115,7 +114,6 @@ enum _AppRoute {
   seedshop,
   harvest,
   academy,
-  journal,
   debugMenu,
 }
 
@@ -727,7 +725,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
           },
           onNavigate: _beginSceneTransition,
           onOpenAcademy: () => _pushRoute(_AppRoute.academy),
-          onOpenJournal: () => _pushRoute(_AppRoute.journal),
           onOpenBackpack: () => _pushRoute(_AppRoute.backpack),
           onOpenGrowLink: () => _pushRoute(_AppRoute.growLink),
           onOpenSettings: _openSettings,
@@ -844,10 +841,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         onBack: () => Navigator.of(routeContext).pop(),
         onPlayAudio: _playAudioCue,
       ),
-    ),
-    _AppRoute.journal => Builder(
-      builder: (routeContext) =>
-          JournalScreen(onBack: () => Navigator.of(routeContext).pop()),
     ),
     _AppRoute.debugMenu => DebugMenuScreen(
       state: ref.watch(gameSessionProvider),
@@ -1355,7 +1348,6 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
                       _AppRoute.seedshop => '/seedshop',
                       _AppRoute.harvest => '/harvest',
                       _AppRoute.academy => '/academy',
-                      _AppRoute.journal => '/journal',
                       _AppRoute.debugMenu => '/debug',
                     },
                     key: ValueKey<String>('${_routes[index].name}-$index'),
