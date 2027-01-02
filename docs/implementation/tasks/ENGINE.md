@@ -51,8 +51,9 @@
 - **Ziel-Dateien:** `test/core/courses/exam_pool_edge_cases_test.dart` (neu; lesend `lib/data/content/exam_pool_loader.dart`, `lib/core/courses/exam_engine.dart`)
 - Deterministische Tests für fehlendes Asset, ungültiges JSON, zu wenig Fragen, doppelte IDs und reproduzierbare Ziehung per `SeededRng`.
 
-## `DEV-29` · `P1` · `IN_PROGRESS` — `JobChangePolicy` & `JobSchedule` Schicht-/Mitternacht-Tests
-- **Status:** `IN_PROGRESS`
+## `DEV-29` · `P1` · `READY_FOR_QM` — `JobChangePolicy` & `JobSchedule` Schicht-/Mitternacht-Tests
+- **Status:** `READY_FOR_QM`
+- **CI-Nachweis:** DEV · Build Pipeline · Run-ID `53218516490` · SUCCESS
 - **Code-SHA:** `d50aab97016923d1a39ca564bfd1191cbc8de787`
 - **Ziel-Dateien:** `test/core/jobs/job_shift_edge_cases_test.dart` (neu; lesend `lib/core/jobs/job_change_policy.dart`, `lib/core/jobs/job_schedule.dart`)
 - Testet Schichtwechsel während/außerhalb der Arbeitszeit, Mitternachtsschichten, Wochenenden und 48h-Sperrlogik.
