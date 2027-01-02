@@ -182,10 +182,6 @@
 
 ## Reserve `CONTENT`
 
-## `CONTENT-58` · `P1` · `OPEN` — EN-Spiegel `T8_E03` (`needsReview`)
-- **Ziel-Dateien:** `docs/content_review/en/t8/T8_E03.md` (neu; Basis: `docs/content_review/t8/T8_E03.md`)
-- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
-
 ## `CONTENT-59` · `P2` · `OPEN` — EN-Spiegel `T8_E04` (`needsReview`)
 - **Ziel-Dateien:** `docs/content_review/en/t8/T8_E04.md` (neu; Basis: `docs/content_review/t8/T8_E04.md`)
 - Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
