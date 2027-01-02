@@ -65,7 +65,7 @@
 
 ## `GAME-15` · `P1` · `IN_PROGRESS` — `DryingCure` Langzeit- & Über-/Untertrocknungs-Tests
 - **Status:** `IN_PROGRESS`
-- **Code-SHA:** `f176f3bb16ce34f0990df143d63c3a79e3b1caef`
+- **Code-SHA:** `726dd9a23cc3e8479de535b79abc174403c86646`
 - **Ziel-Dateien:** `test/core/sim/harvest/drying_cure_edge_cases_test.dart` (neu; lesend `lib/core/sim/harvest/harvest_process.dart`, `lib/core/config/harvest_config.dart`)
 - Verifiziert Schimmelrisiko bei hoher Feuchte, Qualitätsverlust bei Übertrocknung und deterministisches Curing-Ende.
 
