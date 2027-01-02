@@ -44,7 +44,8 @@
 - **Nachweis:** 35 Tests in `tools/character_factory` (6 neue in `test_pose2d_landmarks.py`: Silhouette, synthetische Pose, Landmarken, Masken, starre Teile) und 22 Tests in `kaggle` grün, `py_compile` OK, Blender-Probeläufe exit 0.
 
 ## `D3D-RIG-02` · `P1` · `READY_FOR_QM` — Workflow-Job `rig-and-validate` mit Gehzyklus-Prüfbildern
-- **Status:** `READY_FOR_QM` (DEV-Lauf `#767` / Run-ID `53313993608`, Head `fc676a3d35ab0d9896ffda5f37533eee8c715035`, grün; Workflow-YAML + `bash -n` OK; 35+22 Tests grün)
+- **Status:** `READY_FOR_QM` (DEV-Lauf `#768` / Run-ID `53315642205`, Head `16e141a22a9d4d1732e8d89fb0a42a1b8993b77d`, grün; enthält RIG-02-Code `fc676a3d`; Workflow-YAML + `bash -n` OK; 35+22 Tests grün)
+- **Hinweis Gate (2027-01-02T15:20Z):** DEV-Lauf `#767` (Run-ID `53313993608`, Head `fc676a3d`) endete `failure` im QA-Job, Schritt „Enforce per-file and aggregate Core coverage failure“ (Dart/Flutter, nicht RIG-02); Scope-Job Asset-Tooling grün. Gate über grünen Folgelauf `#768` auf `16e141a2` (enthält `fc676a3d`) erfüllt.
 - **Code-SHA:** `fc676a3d35ab0d9896ffda5f37533eee8c715035`
 - **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/rig_image_to_3d_glb.py`
 - **Workflow-Job:** Neuer Job `rig-and-validate` (`CHAR · Rig 22-bone UAL & QA renders (CPU)`, `needs: [resolve-params, cleanup-and-face]`, startet nach erfolgreichem Cleanup in `full_character` und `cleanup_and_face`): lädt `char-clean-<char>` und optional `char-preprocess-<char>` (Cutout), nutzt den gecachten Blender 4.2.21, ruft `rig_image_to_3d_glb.py` mit `--yaw-deg 0 --character-id <CHAR_ID> --weights auto --cutout ... --qa-dir rig-out/qa --report rig-out/rig_report.json` auf und schreibt eine Zusammenfassung (GLB-Größe, 2D-Pose, Data-Transfer-Quote, starres Teil, Clip-Zahl, QA-Liste) in die Step-Summary. Artefakt `char-rigged-<char>` enthält GLB, Report und QA-Bilder (14 Tage).
@@ -52,9 +53,15 @@
 - **Probe c07:** Lauf 21,8 s lokal, 11/11 PNGs, Rig-GLB 2,09 MB, 20.457/21.107 Transfer-Vertreter, 650 Rückfall; Kontaktblatt visuell geprüft (Vorn/Seite/Hinten, Hand-Nahaufnahme, 4 Gehzyklus-Frames, Tanz, Sitzen sauber).
 - **Nachweis:** Workflow-YAML mit PyYAML geparst (5 Jobs), alle `run`-Blöcke `bash -n` exit 0, `py_compile` OK, 35+22 Tests grün, Blender-Probe exit 0.
 
-## `D3D-ANIM-01` · `P1` · `OPEN` — Flüssige Animationen: `make_compatible`, Arm-Twist, Fuß-IK & In-Place-Walk
-- **Ziel-Dateien:** `tools/character_factory/rig_image_to_3d_glb.py`
-- Quaternion-Vorzeichensprünge mit `make_compatible` beheben, Arm-Verdrehung übertragen, Bodenkontakt per IK backen, Gehen auf der Stelle (`in-place`); Abnahme als **Video** auf dem Gerät.
+## `D3D-ANIM-01` · `P1` · `READY_FOR_QM` — Flüssige Animationen: `make_compatible`, Arm-Twist, Fuß-IK & In-Place-Walk
+- **Status:** `READY_FOR_QM` (DEV-Lauf `#768` / Run-ID `53315642205`, Head `16e141a22a9d4d1732e8d89fb0a42a1b8993b77d`, grün; 39+22 Tests grün)
+- **Code-SHA:** `16e141a22a9d4d1732e8d89fb0a42a1b8993b77d`
+- **Offen (QM/CEO):** Abnahme als **Video** auf dem Gerät steht aus.
+- **Ziel-Dateien:** `tools/character_factory/rig_image_to_3d_glb.py`, `tools/character_factory/anim_utils.py` (neu), `tools/character_factory/test_anim_utils.py` (neu)
+- **Ergebnis:** Neues Modul `anim_utils.py` (pur, testbar): `quat_compatible` (Vorzeichen an Vorgänger-Quaternion angleichen), `twist_angle` (Drehwinkel um Achse), `solve_two_bone_ik` (analytische 2-Knochen-IK, Ellbogen/Knie nach vorn). `retarget_ual_animations` macht jetzt: Quaternion-Kontinuität über alle Frames, überträgt Arm-Twist um die Armlängsachse, entfernt Root-Bewegung in `IN_PLACE_CLIPS` (Walk_Loop, Walk_Formal_Loop, Jog_Fwd_Loop, Sprint_Loop, Crouch_Fwd_Loop: `delta_pos.x/y = 0`) und hebt Füße per Fuß-IK auf Rest-Bodenniveau (`rest_foot_z`, 2 Pässe, Fuß-Weltorientierung bleibt). Fuß-IK läuft auch auf Zwischenframes (neue Keys nur wo nötig). Report-Feld `animation` (`quaternion_continuity`, `arm_twist`, `in_place_clips`, `foot_ik` mit `frames_corrected`, `extra_frames`, `max_lift_m`, `clips`).
+- **Probe c07 (UAL, 24 fps, 21 Clips):** `frames_corrected` 544, `extra_frames` 98, `max_lift_m` 0,1049 m. Vergleich alt → neu (Fuß-Minimum am Boden, Hüft-Drift): Walk_Loop 0,0089 → **0,0250 m**, Drift 0,0603 → **0,0000**; Jog_Fwd_Loop −0,0475 → **0,0253 m**, Drift 0,0306 → **0,0000**; Idle_Loop 0,0216 → 0,0253; Sitting_Idle_Loop 0,0076 → 0,0253; Dance_Loop 0,0142 → 0,0252; Quaternion-Sprünge 0. GLB 2,18 MB, 21 Clips. Hinweis: an importierten glTF-Gelenken per FK geprüft (Blender-Reimport-Tails sind durch die Restpose-Rekonstruktion verfälscht, Gelenk-Ursprünge stimmen).
+- **QA-Bilder (Cycles CPU):** 11/11 PNGs in `/tmp/d3d_work/r22_anim01/qa/`, Kontaktblatt `/tmp/d3d_work/r22_anim01/qa_sheet.png` visuell geprüft (Gehzyklus 4 Phasen seitlich, Vorn, Sitzen, Hand-Nahaufnahme, Vorn/Hinten: sauber, Füße am Boden).
+- **Nachweis:** 39 Tests in `tools/character_factory` (4 neue in `test_anim_utils.py`) und 22 Tests in `kaggle` grün, `py_compile` OK, Blender-Probelauf exit 0, Vergleichsskript `check_anim.py` (alt/neu) OK.
 
 ## `D3D-STYLE-01` · `P1` · `OPEN` — Ganzkörper-Frontprojektion & Farbpaletten-Glättung (`C02`, `C07`)
 - **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py`
