@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "status": "RUNNING",
+  "label": "RUN",
+  "emoji": "🟢",
+  "color": "#22c55e",
+  "openDecisions": 0,
+  "pendingApkTests": 7,
+  "text": "🟢 RUN",
+  "updatedAt": "2027-01-02T14:42:38Z",
+  "pwaUrl": "https://mrlongnight.github.io/GrowCrafter_Academy/"
+}
