@@ -25,7 +25,7 @@ void main() {
       ),
     },
   );
-  const climate = RoomClimate(
+  final climate = RoomClimate(
     temperatureCelsius: 22,
     relativeHumidityPercent: 50,
   );
