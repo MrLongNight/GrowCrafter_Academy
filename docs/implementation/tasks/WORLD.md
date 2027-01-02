@@ -3,10 +3,11 @@
 > **Scope:** `lib/game/**`, `lib/ui/game/**`, `lib/ui/character/**`, `lib/ui/shell/**`, `lib/ui/journal/**`, `lib/app/my_app.dart`, `tool/assets/**`, `tools/**`, `game_assets/shaders/**`, `game_assets/scenes/**`, `game_assets/runtime/scenes/**`, `game_assets/runtime/characters/**`, `game_assets/runtime/plants/**`, `.github/workflows/char-kaggle.yml`, `test/game/**`, `test/ui/game/**`, `test/ui/shell/**`, `test/app/my_app_navigation_test.dart`, `test_screenshots/**`, `test_journeys/**`, `integration_test/**`.
 > **Regeln:** [`TASKS.md`](../TASKS.md). Ein Task/Lauf (`REWORK` > `IN_PROGRESS`-Check > höchster `OPEN`, P0→P2). `pre-commit.ci` ignorieren.
 
-## `CHAR-10` · `P1` · `IN_PROGRESS` — Persistenzprüfung statt doppelter Kleiderschrank-Implementierung
+## `CHAR-10` · `P1` · `READY_FOR_QM` — Persistenzprüfung statt doppelter Kleiderschrank-Implementierung
 - **Code-SHA:** `e3e366374821fe9269391368d6d888277e0ab6f6`
+- **DEV · Build Pipeline:** Run `#728` (`53241733655`) · `SUCCESS` · geprüft am 2027-01-02
 - **Ziel-Dateien:** `test/game/character_appearance_persistence_test.dart` (neu; lesend `lib/game/character/character_wardrobe_models.dart`)
-- End-to-End-Test ergänzt: Outfit über den bestehenden Notifier wählen, GameState speichern/laden und Auswahl nach Wiederherstellung prüfen; DEV-Gate ausstehend.
+- End-to-End-Test ergänzt: Outfit über den bestehenden Notifier wählen, GameState speichern/laden und Auswahl nach Wiederherstellung prüfen; DEV-Gate grün.
 
 ## `WORLD-17` · `P2` · `REWORK` — Tests für tatsächliche `SceneLayoutConfig`-Invarianten
 - **Ziel-Dateien:** `test/game/scene_layout_config_test.dart` (neu; lesend `lib/game/scene_layout_config.dart`, nach `WORLD-19`)
