@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "status": "RUNNING",
+  "status": "PAUSED",
   "lanes": {
-    "ENGINE": true,
-    "WORLD": true,
-    "CONTENT": true,
-    "D3D": true
+    "ENGINE": false,
+    "WORLD": false,
+    "CONTENT": false,
+    "D3D": false
   },
-  "watchdogAlerts": true,
+  "watchdogAlerts": false,
   "sleepMinutes": 20,
-  "updatedBy": "MrLongNight",
-  "updatedAt": "2027-01-02T13:12:09Z",
-  "reason": "GCA Control PWA"
+  "updatedBy": "gca_fb_ops",
+  "updatedAt": "2027-01-02T15:48:01Z",
+  "reason": "After round 5 per user request (PAUSED; workflow dispatch not available without GitHub token)"
 }
