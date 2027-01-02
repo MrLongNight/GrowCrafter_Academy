@@ -1,0 +1,758 @@
+{
+  "id": "T1_S1_exam_pool",
+  "questions": [
+    {
+      "id": "T1_S1_Q001",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E01",
+      "text": "Welche Voraussetzung nennt das Dossier für den privaten Eigenanbau nach dem KCanG?",
+      "answers": [
+        "Volljährigkeit und Wohnsitz oder gewöhnlichen Aufenthalt in Deutschland",
+        "Eine Mitgliedschaft in einem Anbauverein",
+        "Eine behördliche Einzelgenehmigung für jede Pflanze",
+        "Ein Mindestalter von 25 Jahren"
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier beschreibt den privaten Eigenanbau für volljährige Personen unter den gesetzlichen Voraussetzungen am Wohnsitz oder gewöhnlichen Aufenthalt in Deutschland.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q002",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E01",
+      "text": "Wie viele lebende Cannabispflanzen dürfen nach dem im Dossier beschriebenen § 9 Abs. 1 gleichzeitig privat angebaut werden?",
+      "answers": [
+        "Eine",
+        "Zwei",
+        "Drei",
+        "Fünf"
+      ],
+      "correctIndex": 2,
+      "explanation": "Die im Dossier wiedergegebene Grenze beträgt höchstens drei lebende Pflanzen gleichzeitig pro volljähriger Person am maßgeblichen Wohnsitz.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q003",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E01",
+      "text": "Welche Bezugsgröße nennt das Dossier für die 50-Gramm-Besitzgrenze am Wohnsitz?",
+      "answers": [
+        "Frischgewicht",
+        "Trockengewicht",
+        "Pflanzenhöhe",
+        "Volumen des Behälters"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die Besitzgrenze am Wohnsitz bezieht sich laut Dossier auf das Gewicht nach dem Trocknen, nicht auf das Frischgewicht.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q004",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E01",
+      "text": "Welche Aussage zur Zählung eines fest verwurzelten, eingepflanzten Stecklings gibt das Dossier wieder?",
+      "answers": [
+        "Er zählt erst nach sichtbarer Blütenbildung",
+        "Er zählt ab dem Einpflanzen nach der dort ausgewerteten Rechtsprechung",
+        "Er zählt nur bei einer Mindesthöhe",
+        "Er zählt grundsätzlich nie als Pflanze"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier führt die im BayObLG-Beschluss ausgewertete Einordnung an, nach der ein fest verwurzelter, eingepflanzter Steckling ab dem Einpflanzen mitzuzählen ist; die Reichweite bleibt juristisch zu prüfen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q005",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E01",
+      "text": "Welche Aussage beschreibt das Verhältnis von Pflanzenzahl und Besitzmenge korrekt?",
+      "answers": [
+        "Die Einhaltung der Pflanzenzahl hebt die Besitzgrenzen auf",
+        "Die Besitzmenge ersetzt die Pflanzenzählung",
+        "Pflanzenzahl und Besitzmenge sind getrennte rechtliche Anforderungen",
+        "Nur die Erntemenge ist rechtlich relevant"
+      ],
+      "correctIndex": 2,
+      "explanation": "Das Dossier betont, dass Pflanzenzahl und Besitzgrenzen eigenständige Pflichten sind und einander nicht ersetzen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q006",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E01",
+      "text": "Welche Schutzpflicht hebt das Dossier im Zusammenhang mit § 10 KCanG hervor?",
+      "answers": [
+        "Cannabis und Vermehrungsmaterial vor dem Zugriff Dritter schützen",
+        "Alle Pflanzen öffentlich kennzeichnen",
+        "Zugang nur tagsüber erlauben",
+        "Jede Aufbewahrung in Innenräumen verbieten"
+      ],
+      "correctIndex": 0,
+      "explanation": "§ 10 KCanG wird im Dossier als Pflicht beschrieben, Cannabis und Vermehrungsmaterial durch geeignete Maßnahmen vor dem Zugriff Dritter, insbesondere Minderjähriger, zu schützen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html",
+        "https://www.gesetze-bayern.de/Content/Document/Y-300-Z-BECKRS-B-2026-N-685",
+        "https://www.recht.bund.de/bgbl/1/2026/318/regelungstext.pdf?__blob=publicationFile&v=1",
+        "https://dserver.bundestag.de/btd/21/092/2109275.pdf"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q007",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E02",
+      "text": "Welche Funktion hat die Abluft im beschriebenen Indoor-Luftweg?",
+      "answers": [
+        "Sie führt warme und feuchte Luft aus dem Zelt ab",
+        "Sie bewegt ausschließlich die Luft innerhalb des Zelts",
+        "Sie misst die VOC-Konzentration",
+        "Sie ersetzt den Aktivkohlefilter"
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Abluft transportiert Wärme und Wasserdampf aus dem Innenraum nach außen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.sciencedirect.com/science/article/pii/0950421496000047",
+        "https://www.sciencedirect.com/science/article/pii/S0273117702007470",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://experts.illinois.edu/en/publications/removal-of-vocs-from-humidified-gas-streams-using-activated-carbo/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q008",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E02",
+      "text": "Was ist mit Umluft gemeint?",
+      "answers": [
+        "Luftaustausch zwischen Gebäude und Außenluft",
+        "Bewegung der Luft innerhalb des Zelts",
+        "Ausschließlich die Luft, die durch den Filter austritt",
+        "Der Druckunterschied zwischen Gebäude und Außenbereich"
+      ],
+      "correctIndex": 1,
+      "explanation": "Umluft bezeichnet die interne Luftbewegung im Zelt und ist vom Luftaustausch mit der Umgebung zu unterscheiden.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.sciencedirect.com/science/article/pii/0950421496000047",
+        "https://www.sciencedirect.com/science/article/pii/S0273117702007470",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://experts.illinois.edu/en/publications/removal-of-vocs-from-humidified-gas-streams-using-activated-carbo/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q009",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E02",
+      "text": "Welchen Prozess nutzt Aktivkohle zur Bindung geeigneter gasförmiger Stoffe?",
+      "answers": [
+        "Destillation",
+        "Adsorption an einer porösen inneren Oberfläche",
+        "Mechanische Kühlung",
+        "Elektrolyse"
+      ],
+      "correctIndex": 1,
+      "explanation": "Geeignete flüchtige organische Verbindungen können an der großen inneren Oberfläche poröser Aktivkohle adsorbieren.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.sciencedirect.com/science/article/pii/0950421496000047",
+        "https://www.sciencedirect.com/science/article/pii/S0273117702007470",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://experts.illinois.edu/en/publications/removal-of-vocs-from-humidified-gas-streams-using-activated-carbo/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q010",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E02",
+      "text": "Was kann eine leicht nach innen gewölbte Zeltwand anzeigen?",
+      "answers": [
+        "Einen qualitativen Hinweis auf leichten Unterdruck",
+        "Eine garantierte vollständige Geruchsbeseitigung",
+        "Eine exakt gemessene Filtereffizienz",
+        "Dass keine Zuluft vorhanden ist"
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Einwärtswölbung kann auf einen leichten Druckunterschied hinweisen, ist aber keine Messung und kein Beweis für vollständige Geruchskontrolle.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.sciencedirect.com/science/article/pii/0950421496000047",
+        "https://www.sciencedirect.com/science/article/pii/S0273117702007470",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://experts.illinois.edu/en/publications/removal-of-vocs-from-humidified-gas-streams-using-activated-carbo/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q011",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E02",
+      "text": "Warum ist die im Dossier genannte Feuchtegröße um 65 Prozent keine universelle Filtergrenze?",
+      "answers": [
+        "Weil Filterleistung von Medium und Betriebsbedingungen abhängt",
+        "Weil relative Luftfeuchtigkeit keinen Einfluss haben kann",
+        "Weil jeder Aktivkohlefilter bei 65 Prozent sofort ausfällt",
+        "Weil der Wert ausschließlich die Zeltgröße beschreibt"
+      ],
+      "correctIndex": 0,
+      "explanation": "Die zugrunde liegende Studie untersuchte bestimmte Aktivkohlemedien und VOCs; Medium, Temperatur, Luftstrom und weitere Bedingungen beeinflussen die Adsorption.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.sciencedirect.com/science/article/pii/0950421496000047",
+        "https://www.sciencedirect.com/science/article/pii/S0273117702007470",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://experts.illinois.edu/en/publications/removal-of-vocs-from-humidified-gas-streams-using-activated-carbo/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q012",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E02",
+      "text": "Welche Aussage zur Luftbewegung an Blättern ist im Dossier am besten gestützt?",
+      "answers": [
+        "Ein starker Dauerstrahl auf einen Punkt ist immer optimal",
+        "Moderate, gleichmäßige Luftbewegung kann Grenzschichten reduzieren",
+        "Umluft macht Abluft grundsätzlich überflüssig",
+        "Luftgeschwindigkeit hat keinen Einfluss auf den Gasaustausch"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die zitierte Untersuchung beschreibt den Einfluss der Luftbewegung auf Grenzschichtwiderstand und Gasaustausch; eine pauschale Optimalgeschwindigkeit für alle Bestände wird daraus nicht abgeleitet.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.sciencedirect.com/science/article/pii/0950421496000047",
+        "https://www.sciencedirect.com/science/article/pii/S0273117702007470",
+        "https://pubmed.ncbi.nlm.nih.gov/12578005/",
+        "https://experts.illinois.edu/en/publications/removal-of-vocs-from-humidified-gas-streams-using-activated-carbo/"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q013",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E03",
+      "text": "Was beschreibt die Photoperiode?",
+      "answers": [
+        "Die tägliche Abfolge von Licht- und Dunkelphase",
+        "Die elektrische Leistungsaufnahme der Leuchte",
+        "Die Blattoberflächentemperatur",
+        "Die Größe der beleuchteten Fläche"
+      ],
+      "correctIndex": 0,
+      "explanation": "Photoperiode bezeichnet die tägliche Licht- und Dunkelphase und ist von elektrischer Leistung oder Leuchtenabmessungen zu unterscheiden.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/dta.1531",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://openurl.ebsco.com/contentitem/gcd%3A145026201?crl=c&id=ebsco%3Agcd%3A145026201&jrnl=23743832&sid=ebsco%3Aplink%3Acrawler-gcd"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q014",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E03",
+      "text": "Was ist bei photoperiodischen Kurztagpflanzen für das Entwicklungssignal besonders relevant?",
+      "answers": [
+        "Die Summe beliebig verteilter Dunkelstunden",
+        "Eine ausreichend lange, zusammenhängende Dunkelphase",
+        "Ausschließlich die Wattzahl der Leuchte",
+        "Die Farbe des Zeltmaterials"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier beschreibt die ununterbrochene Nacht als wichtiges Signal; verteilte Dunkelstunden sind nicht gleichbedeutend mit einer zusammenhängenden Nacht.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/dta.1531",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://openurl.ebsco.com/contentitem/gcd%3A145026201?crl=c&id=ebsco%3Agcd%3A145026201&jrnl=23743832&sid=ebsco%3Aplink%3Acrawler-gcd"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q015",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E03",
+      "text": "Wofür steht PPFD?",
+      "answers": [
+        "Elektrische Effizienz des Netzteils",
+        "Photosynthetische Photonenflussdichte auf einer Fläche",
+        "Tägliche Raumtemperatur",
+        "Dauer der Dunkelphase"
+      ],
+      "correctIndex": 1,
+      "explanation": "PPFD beschreibt die Zahl photosynthetisch relevanter Photonen, die pro Fläche und Zeit eintreffen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/dta.1531",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://openurl.ebsco.com/contentitem/gcd%3A145026201?crl=c&id=ebsco%3Agcd%3A145026201&jrnl=23743832&sid=ebsco%3Aplink%3Acrawler-gcd"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q016",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E03",
+      "text": "Welche Schlussfolgerung zur Lichtintensität und Stoffkonzentration zieht das Dossier aus der Studie von Rodriguez-Morrison et al.?",
+      "answers": [
+        "Mehr Licht erhöht unter allen Bedingungen jede Stoffkonzentration proportional",
+        "Ertrag, Photosynthese und Konzentration eines Inhaltsstoffs sind unterschiedliche Messgrößen",
+        "PPFD misst direkt den Cannabinoidgehalt",
+        "Die Wattzahl sagt die Stoffkonzentration exakt voraus"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die Studie wird so eingeordnet, dass Biomasse- und Photosynthesereaktionen nicht automatisch eine proportionale Änderung der Konzentration pro Gramm bedeuten.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/dta.1531",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://openurl.ebsco.com/contentitem/gcd%3A145026201?crl=c&id=ebsco%3Agcd%3A145026201&jrnl=23743832&sid=ebsco%3Aplink%3Acrawler-gcd"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q017",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E03",
+      "text": "Warum ist die Wattzahl einer Pflanzenleuchte kein direkter Ersatz für eine PPFD-Messung?",
+      "answers": [
+        "Weil Watt die elektrische Leistungsaufnahme beschreibt, nicht die Photonenflussdichte am Messort",
+        "Weil PPFD nur nachts messbar ist",
+        "Weil jede Leuchte unabhängig vom Abstand dieselbe PPFD liefert",
+        "Weil PPFD ausschließlich die Raumtemperatur misst"
+      ],
+      "correctIndex": 0,
+      "explanation": "Elektrische Leistung und am Bestand ankommende Photonenflussdichte sind verschiedene Größen; Optik, Abstand, Dimmung und Verteilung beeinflussen die Messung.",
+      "difficulty": "medium",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/dta.1531",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://openurl.ebsco.com/contentitem/gcd%3A145026201?crl=c&id=ebsco%3Agcd%3A145026201&jrnl=23743832&sid=ebsco%3Aplink%3Acrawler-gcd"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q018",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E03",
+      "text": "Welche Aussage zur Nachtunterbrechung gibt das Dossier wieder?",
+      "answers": [
+        "Eine Lichtunterbrechung in der Nacht kann bei untersuchten Sorten die Blüteninduktion beeinflussen",
+        "Eine Nachtunterbrechung hat bei allen Pflanzen dieselbe Wirkung",
+        "Die Unterbrechung ersetzt jede Lichtmessung",
+        "Die Studie belegt eine universelle kritische Nachtlänge für alle Genotypen"
+      ],
+      "correctIndex": 0,
+      "explanation": "Die zitierte Untersuchung fand unter konkreten Bedingungen bei fünf Sorten eine Wirkung der Nachtunterbrechung; das Ergebnis wird nicht als identische Schwelle für alle Genotypen verallgemeinert.",
+      "difficulty": "hard",
+      "sources": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/dta.1531",
+        "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.646020/full",
+        "https://openurl.ebsco.com/contentitem/gcd%3A145026201?crl=c&id=ebsco%3Agcd%3A145026201&jrnl=23743832&sid=ebsco%3Aplink%3Acrawler-gcd"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q019",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E04",
+      "text": "Welche Kombination beschreibt die grundlegenden Funktionen eines Kultursubstrats am treffendsten?",
+      "answers": [
+        "Nur möglichst viel Wasser speichern",
+        "Wasser bereitstellen und zugleich ausreichende Luftporen erhalten",
+        "Jede Porengröße vollständig vermeiden",
+        "Nährstoffpufferung unabhängig von der Struktur betrachten"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wurzeln benötigen Wasser und Sauerstoff; Substratstruktur und Porenverteilung beeinflussen beide Funktionen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q020",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E04",
+      "text": "Welche Aussage zur Drainage eines Pflanzgefäßes ist korrekt?",
+      "answers": [
+        "Eine Kiesschicht ersetzt Abflussöffnungen",
+        "Ein Untersetzer sollte dauerhaft mit Wasser gefüllt sein",
+        "Freie Öffnungen im Gefäßboden ermöglichen den Abfluss überschüssigen Wassers",
+        "Drainage ist nur bei mineralischen Substraten erforderlich"
+      ],
+      "correctIndex": 2,
+      "explanation": "Freie Abflussöffnungen ermöglichen den Abfluss überschüssigen Wassers; eine Kiesschicht ersetzt sie nicht.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q021",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E04",
+      "text": "Was bedeutet Nährstoffpufferung?",
+      "answers": [
+        "Das Substrat verhindert jede Nährstoffaufnahme",
+        "Das Substrat kann Nährstoffe zeitweise speichern und wieder abgeben",
+        "Das Substrat ersetzt grundsätzlich alle anderen Wachstumsfaktoren",
+        "Der Begriff bezeichnet ausschließlich den pH-Wert des Gießwassers"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nährstoffpufferung bezeichnet die Fähigkeit eines Mediums, Nährstoffe zeitweise zu speichern und wieder an die Bodenlösung abzugeben.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q022",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E04",
+      "text": "Wie sollten Temperaturangaben aus Keimungsstudien interpretiert werden?",
+      "answers": [
+        "Als unveränderliche Werte für alle Genotypen",
+        "Als Ergebnisse, die nur im jeweiligen Versuchs- und Saatgutkontext gelten",
+        "Als rechtliche Vorgaben",
+        "Als Beleg dafür, dass Substratfeuchte keine Rolle spielt"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die Dossiers vergleichen Studien an unterschiedlichen Kultivaren beziehungsweise Ecotypen; Versuchsbedingungen und Genotyp begrenzen die Übertragbarkeit.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q023",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E04",
+      "text": "Warum ist eine dauerhaft wassergesättigte Substratstruktur problematisch?",
+      "answers": [
+        "Sie vergrößert grundsätzlich den Anteil luftgefüllter Poren",
+        "Sie kann luftgefüllte Poren verdrängen und den Gasaustausch einschränken",
+        "Sie macht die Gefäßgröße bedeutungslos",
+        "Sie verhindert jede Nährstoffaufnahme unabhängig von den Bedingungen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bei anhaltender Sättigung können luftgefüllte Poren verdrängt werden, wodurch die Sauerstoffversorgung und der Gasaustausch im Wurzelraum eingeschränkt werden.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q024",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E04",
+      "text": "Welche Aussage zur Keimungsforschung ist angemessen?",
+      "answers": [
+        "Ein einzelner Versuch liefert einen universellen Temperaturwert",
+        "Unterschiedliche Populationen können unterschiedliche Temperaturreaktionen zeigen",
+        "Genotyp und Versuchsaufbau sind ohne Bedeutung",
+        "Eine Keimungsstudie ersetzt die Prüfung der Saatgutqualität"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die Einheiten beschreiben unterschiedliche Ergebnisse für Industriehanf-Kultivare und lokale Ecotypen; daraus folgt gerade kein universelles Optimum.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.mdpi.com/2077-0472/15/18/1955",
+        "https://www.mdpi.com/2673-7655/2/4/29",
+        "https://ansinet.com/abstract.php?doi=ajcs.2024.6.21",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q025",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E05",
+      "text": "Warum ist dauerhaft wassergesättigtes Substrat problematisch?",
+      "answers": [
+        "Es erhöht grundsätzlich den Sauerstoffgehalt im Wurzelraum",
+        "Es kann luftgefüllte Poren verdrängen und den Gasaustausch einschränken",
+        "Es macht die Gefäßgröße bedeutungslos",
+        "Es verhindert jede Nährstoffaufnahme unabhängig von den Bedingungen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wasserüberschuss kann luftgefüllte Poren verdrängen und dadurch die Sauerstoffversorgung des Wurzelraums beeinträchtigen.",
+      "difficulty": "easy",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/23572895/",
+        "https://www.mdpi.com/2076-3417/9/20/4432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q026",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E05",
+      "text": "Was beschreibt die Topfgewicht-Methode?",
+      "answers": [
+        "Einen Vergleich des Gefäßgewichts mit seinem frisch gegossenen Zustand",
+        "Eine direkte Messung des pH-Werts",
+        "Eine Laboranalyse des Blattgewebes",
+        "Einen festen Gießrhythmus unabhängig vom Wetter"
+      ],
+      "correctIndex": 0,
+      "explanation": "Die Methode nutzt den Gewichtsvergleich als indirekten Hinweis und wird im Dossier mit der Beobachtung der Substratoberfläche kombiniert.",
+      "difficulty": "easy",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/23572895/",
+        "https://www.mdpi.com/2076-3417/9/20/4432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q027",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E05",
+      "text": "Wie sind die Temperaturergebnisse von Chandra et al. (2008) einzuordnen?",
+      "answers": [
+        "Als unveränderlicher Sollwert für jede Pflanze",
+        "Als Ergebnis eines bestimmten Versuchsaufbaus mit kontrollierten Bedingungen",
+        "Als gesetzliche Vorgabe",
+        "Als Beleg dafür, dass Licht und CO₂ keine Rolle spielen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die Studie variierte Temperatur, Licht und CO₂ unter kontrollierten Bedingungen; ihre Ergebnisse sind nicht automatisch universelle Sollwerte.",
+      "difficulty": "medium",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/23572895/",
+        "https://www.mdpi.com/2076-3417/9/20/4432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q028",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E05",
+      "text": "Warum ist ein sichtbares Blatt-Symptom allein keine sichere Nährstoffdiagnose?",
+      "answers": [
+        "Weil Pflanzen keine sichtbaren Reaktionen zeigen",
+        "Weil ähnliche Symptome unterschiedliche Ursachen haben können",
+        "Weil Nährstoffe nur in den Wurzeln vorkommen",
+        "Weil Blattgewebe grundsätzlich nicht untersucht werden kann"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier weist darauf hin, dass sichtbare Veränderungen mehrere Ursachen haben können und eine Gewebeanalyse zusätzliche Evidenz liefert.",
+      "difficulty": "medium",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/23572895/",
+        "https://www.mdpi.com/2076-3417/9/20/4432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q029",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E05",
+      "text": "Welche Aussage zu vorgedüngtem Substrat ist am besten begründet?",
+      "answers": [
+        "Es muss unmittelbar zusätzlich gedüngt werden",
+        "Es enthält bereits Nährstoffe; die Dauer der Versorgung hängt von mehreren Bedingungen ab",
+        "Es gibt Nährstoffe unabhängig von Bewässerung und Pflanzenaufnahme unbegrenzt ab",
+        "Es macht die Zusammensetzung des Mediums unwichtig"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die Versorgung hängt unter anderem von Mischung, Bewässerung und Wachstum ab; eine starre Kalenderannahme ist nicht belegt.",
+      "difficulty": "easy",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/23572895/",
+        "https://www.mdpi.com/2076-3417/9/20/4432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q030",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E05",
+      "text": "Warum kann die Position eines Thermo-Hygrometers die Aussagekraft seiner Messung beeinflussen?",
+      "answers": [
+        "Direkte Bestrahlung oder eine ungünstige Position können lokale Messwerte verzerren",
+        "Der Sensor misst immer den Mittelwert des gesamten Raums",
+        "Die Position verändert die gesetzliche Besitzgrenze",
+        "Ein Hygrometer misst ausschließlich die Substrattemperatur"
+      ],
+      "correctIndex": 0,
+      "explanation": "Das Dossier nennt direkte Bestrahlung und Positionierung unmittelbar am Boden als mögliche Ursachen verzerrter lokaler Messwerte.",
+      "difficulty": "medium",
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/23572895/",
+        "https://www.mdpi.com/2076-3417/9/20/4432",
+        "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/fertilizing-and-watering-container-plants"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q031",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E06",
+      "text": "Wozu dient die BBCH-Skala?",
+      "answers": [
+        "Sie legt für jede Pflanze einen festen Erntetag fest",
+        "Sie beschreibt Entwicklungsstadien anhand standardisierter Merkmale",
+        "Sie misst unmittelbar den Nährstoffgehalt",
+        "Sie ersetzt eine botanische Beobachtung"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die BBCH-Systematik ordnet beobachtbare Entwicklungsstadien in ein standardisiertes Codesystem ein; sie ist kein universeller Kalender.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q032",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E06",
+      "text": "Welche Aussage zur Übertragbarkeit von Entwicklungszeiten ist wissenschaftlich angemessen?",
+      "answers": [
+        "Ein Versuch liefert immer einen universellen Zeitplan",
+        "Entwicklungszeiten sind unabhängig von Genotyp und Umwelt",
+        "Ergebnisse müssen im Kontext von Material und Versuchsbedingungen gelesen werden",
+        "Eine BBCH-Klassifikation enthält automatisch eine Rechtsauskunft"
+      ],
+      "correctIndex": 2,
+      "explanation": "Genotyp, Umwelt und Versuchsbedingungen beeinflussen den Zeitpunkt von Entwicklungsstadien; die BBCH-Skala beschreibt Stadien statt fixer Tagesfristen.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q033",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E06",
+      "text": "Welche Schlussfolgerung folgt aus Punjas Übersicht zu Pflanzenkrankheiten?",
+      "answers": [
+        "Sichtbar gesundes Pflanzenmaterial ist garantiert frei von Mikroorganismen",
+        "Mikroorganismen können verschiedene Pflanzenteile und auch Nachernte-Material betreffen",
+        "Alle Pilze sind für Pflanzen grundsätzlich harmlos",
+        "Eine einzelne Klimazahl beweist mikrobiologische Sicherheit"
+      ],
+      "correctIndex": 1,
+      "explanation": "Die Übersicht behandelt Krankheiten und Erreger an verschiedenen Pflanzenteilen und nach der Ernte; eine Sichtkontrolle ist kein mikrobiologischer Sicherheitsnachweis.",
+      "difficulty": "medium",
+      "sources": [
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q034",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E06",
+      "text": "Auf welche Bezugsgröße stellt § 3 KCanG bei Blüten und blütennahem Pflanzenmaterial für die 50-Gramm-Grenze ab?",
+      "answers": [
+        "Auf das Gewicht direkt nach dem Abschneiden",
+        "Auf das Gewicht nach dem Trocknen",
+        "Auf das Volumen des Aufbewahrungsgefäßes",
+        "Auf eine Schätzung anhand der Pflanzenhöhe"
+      ],
+      "correctIndex": 1,
+      "explanation": "Das Dossier beschreibt für die genannte Besitzgrenze das Trockengewicht als maßgebliche Bezugsgröße.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "T1_S1_Q035",
+      "partId": "T1_S1",
+      "sectionRef": "T1_E06",
+      "text": "Welche Aussage beschreibt § 10 KCanG laut Dossier zutreffend?",
+      "answers": [
+        "Schutzmaßnahmen sind nur für öffentliche Räume vorgesehen",
+        "Cannabis muss für Besucher sichtbar aufbewahrt werden",
+        "Cannabis und Vermehrungsmaterial sind vor dem Zugriff Dritter, insbesondere Minderjähriger, zu schützen",
+        "Die Vorschrift hebt die Besitzgrenze aus § 3 auf"
+      ],
+      "correctIndex": 2,
+      "explanation": "§ 10 wird als Pflicht zum Schutz vor dem Zugriff Dritter, insbesondere von Kindern und Jugendlichen, dargestellt.",
+      "difficulty": "easy",
+      "sources": [
+        "https://www.lmaleidykla.lt/ojs/index.php/zemesukiomokslai/article/view/3496",
+        "https://onlinelibrary.wiley.com/doi/10.1002/ps.6307",
+        "https://www.gesetze-im-internet.de/kcang/BJNR06D0B0024.html"
+      ],
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
