@@ -34,8 +34,7 @@ void main() {
   testWidgets('entry quips appear only for S01, S02 and S08', (tester) async {
     const expected = {
       SceneId.s01Growshop: 'Schon wieder hier? Der Feierabend kann warten.',
-      SceneId.s02Seedshop:
-          'Die Pflanzen sehen heute verdächtig zufrieden aus.',
+      SceneId.s02Seedshop: 'Die Pflanzen sehen heute verdächtig zufrieden aus.',
       SceneId.s08Stadtpark:
           'Frische Luft. Fast so gut wie ein guter Grow-Plan.',
     };

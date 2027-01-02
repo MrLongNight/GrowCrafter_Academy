@@ -798,13 +798,16 @@ class _SceneLoopSpriteState extends State<_SceneLoopSprite>
 Color? _sceneMoodTint(SceneId scene, int hourOfDay) {
   final hour = hourOfDay % 24;
   return switch (scene) {
-    SceneId.s03Wohnzimmer when hour >= 6 && hour < 18 =>
-      const Color(0x12F6D6A4),
-    SceneId.s03Wohnzimmer when hour >= 18 && hour < 21 =>
-      const Color(0x20D98A55),
+    SceneId.s03Wohnzimmer when hour >= 6 && hour < 18 => const Color(
+      0x12F6D6A4,
+    ),
+    SceneId.s03Wohnzimmer when hour >= 18 && hour < 21 => const Color(
+      0x20D98A55,
+    ),
     SceneId.s03Wohnzimmer => const Color(0x243D5480),
-    SceneId.s04SchlafzimmerGrowzelt when hour >= 6 && hour < 18 =>
-      const Color(0x16F4C56B),
+    SceneId.s04SchlafzimmerGrowzelt when hour >= 6 && hour < 18 => const Color(
+      0x16F4C56B,
+    ),
     SceneId.s04SchlafzimmerGrowzelt => const Color(0x25E7A94F),
     _ => null,
   };
@@ -890,9 +893,8 @@ class _SceneEntryBubbleState extends State<_SceneEntryBubble> {
                 child: Text(
                   line,
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(fontWeight: FontWeight.w600),
                 ),
               ),
             ),
