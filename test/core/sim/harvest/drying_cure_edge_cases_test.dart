@@ -6,10 +6,10 @@ void main() {
     test('mold risk starts at the exact cumulative humidity boundary', () {
       final belowBoundary =
           DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.8).advance(
-        elapsed: const Duration(seconds: 259199),
-        temperatureCelsius: 20,
-        relativeHumidityPercent: 70,
-      );
+            elapsed: const Duration(seconds: 259199),
+            temperatureCelsius: 20,
+            relativeHumidityPercent: 70,
+          );
       final atBoundary = belowBoundary.advance(
         elapsed: const Duration(seconds: 1),
         temperatureCelsius: 20,
@@ -23,10 +23,10 @@ void main() {
     test('completed drying cannot over-dry or reduce mass further', () {
       final batch = DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.8)
           .advance(
-        elapsed: const Duration(days: 10),
-        temperatureCelsius: 20,
-        relativeHumidityPercent: 60,
-      );
+            elapsed: const Duration(days: 10),
+            temperatureCelsius: 20,
+            relativeHumidityPercent: 60,
+          );
 
       final afterAdditionalExposure = batch.advance(
         elapsed: const Duration(days: 30),
@@ -43,10 +43,10 @@ void main() {
     test('fast drying reduces quality while remaining within valid bounds', () {
       final fast = DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.8)
           .advance(
-        elapsed: const Duration(days: 10),
-        temperatureCelsius: 20,
-        relativeHumidityPercent: 30,
-      );
+            elapsed: const Duration(days: 10),
+            temperatureCelsius: 20,
+            relativeHumidityPercent: 30,
+          );
 
       expect(fast.isComplete, isTrue);
       expect(fast.qualityFactor, lessThan(0.8));
@@ -56,10 +56,10 @@ void main() {
     test('long curing has deterministic quality at the same endpoint', () {
       final dried = DryingBatch.start(wetWeightGrams: 200, initialQuality: 0.7)
           .advance(
-        elapsed: const Duration(days: 10),
-        temperatureCelsius: 20,
-        relativeHumidityPercent: 60,
-      );
+            elapsed: const Duration(days: 10),
+            temperatureCelsius: 20,
+            relativeHumidityPercent: 60,
+          );
       final jar = CuringJar.fromDryingBatch(dried);
       final continuous = jar.advance(
         elapsed: const Duration(days: 56),
