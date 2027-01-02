@@ -32,7 +32,8 @@
 - **Ziel-Dateien:** `docs/content_review/en/t1/T1_E06.md` (neu; Basis: `docs/content_review/t1/T1_E06.md`)
 - Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
 
-## `CONTENT-56` · `P1` · `OPEN` — EN-Spiegel `T8_E01` (`needsReview`)
+## `CONTENT-56` · `P1` · `IN_PROGRESS` — EN-Spiegel `T8_E01` (`needsReview`)
+- Code-/Content-SHA: `fbf0a0abe7783eb2c2d46ae5bf9811f42c5aee93` (docs-only; D-076).
 - **Ziel-Dateien:** `docs/content_review/en/t8/T8_E01.md` (neu; Basis: `docs/content_review/t8/T8_E01.md`)
 - Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
 
