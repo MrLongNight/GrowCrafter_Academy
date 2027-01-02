@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "id": "everyday_sidequests",
+  "description": "Fünf dauerhaft verfügbare, optionale Alltags-Sidequests ohne Cannabisbezug.",
+  "quests": [
+    {
+      "id": "SQ_RECYCLING_RUN",
+      "title": {
+        "de": "Pfand- und Recycling-Run",
+        "en": "Deposit and Recycling Run"
+      },
+      "description": {
+        "de": "Am Sammelpunkt haben sich Flaschen, Papier und Reststoffe vermischt. Sortiere die Gegenstände in die passenden Behälter, bevor der Timer endet.",
+        "en": "Bottles, paper and general waste have been mixed at the collection point. Sort each item into the correct bin before the timer runs out."
+      },
+      "location": {
+        "sceneIds": [
+          "S08",
+          "S10"
+        ],
+        "de": "Sammelpunkt und Stadtplatz",
+        "en": "Collection point and town square"
+      },
+      "minigame": {
+        "type": "drag_tap_sort",
+        "durationSeconds": 30,
+        "successRule": "Sortiere möglichst viele Gegenstände korrekt; Fehlwürfe kosten Zeit."
+      },
+      "rewardCoins": {
+        "min": 15,
+        "max": 35
+      },
+      "availability": {
+        "type": "always",
+        "repeatable": true
+      },
+      "cannabisReference": false,
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "SQ_PACKAGE_TETRIS",
+      "title": {
+        "de": "Paket- und Lager-Tetris",
+        "en": "Parcel and Warehouse Tetris"
+      },
+      "description": {
+        "de": "Im Lager müssen Pakete für die nächste Abholung platzsparend gestapelt werden. Drehe und platziere die Kisten so, dass möglichst wenig Fläche frei bleibt.",
+        "en": "The warehouse needs parcels stacked efficiently for the next pickup. Rotate and place the boxes to leave as little unused space as possible."
+      },
+      "location": {
+        "sceneIds": [
+          "S09"
+        ],
+        "de": "Lager, außerhalb einer Arbeitsschicht",
+        "en": "Warehouse, outside a work shift"
+      },
+      "minigame": {
+        "type": "timed_stack_puzzle",
+        "durationSeconds": 45,
+        "successRule": "Platziere die Pakete innerhalb des Zeitlimits stabil und ohne Überstand."
+      },
+      "rewardCoins": {
+        "min": 25,
+        "max": 50
+      },
+      "availability": {
+        "type": "always",
+        "repeatable": true,
+        "restriction": "Nicht während einer aktiven Arbeitsschicht."
+      },
+      "cannabisReference": false,
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "SQ_NEIGHBOR_FIX",
+      "title": {
+        "de": "Nachbarschafts-Handwerkerhilfe",
+        "en": "Neighbourhood Fix-It Help"
+      },
+      "description": {
+        "de": "Eine Nachbarin braucht Hilfe mit einer lockeren Fahrradlampe und einem wackelnden Regalgriff. Triff die richtigen Zeitfenster und bringe beide Kleinigkeiten sicher in Ordnung.",
+        "en": "A neighbour needs help with a loose bicycle light and a wobbly shelf handle. Hit the timing windows and safely fix both small problems."
+      },
+      "location": {
+        "sceneIds": [
+          "S03",
+          "S05"
+        ],
+        "de": "Wohnviertel",
+        "en": "Residential district"
+      },
+      "minigame": {
+        "type": "timing_repair",
+        "durationSeconds": 30,
+        "successRule": "Bestätige die Arbeitsschritte im markierten Zeitfenster; falsches Timing kostet Punkte."
+      },
+      "rewardCoins": {
+        "min": 25,
+        "max": 45
+      },
+      "availability": {
+        "type": "always",
+        "repeatable": true
+      },
+      "cannabisReference": false,
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "SQ_KIOSK_RUSH",
+      "title": {
+        "de": "Kiosk- und Kaffee-Stoßzeit",
+        "en": "Kiosk and Coffee Rush"
+      },
+      "description": {
+        "de": "Am Kiosk warten mehrere Gäste mit unterschiedlichen Bestellungen. Merke dir die Reihenfolge und stelle die passenden Getränke und Snacks zusammen.",
+        "en": "Several customers are waiting at the kiosk with different orders. Memorise the sequence and prepare the matching drinks and snacks."
+      },
+      "location": {
+        "sceneIds": [
+          "S06"
+        ],
+        "de": "Kiosk",
+        "en": "Kiosk"
+      },
+      "minigame": {
+        "type": "order_memory",
+        "durationSeconds": 40,
+        "successRule": "Gib die Bestellungen in der richtigen Reihenfolge aus; vertauschte Artikel zählen als Fehler."
+      },
+      "rewardCoins": {
+        "min": 30,
+        "max": 55
+      },
+      "availability": {
+        "type": "always",
+        "repeatable": true
+      },
+      "cannabisReference": false,
+      "reviewStatus": "needsReview"
+    },
+    {
+      "id": "SQ_DOG_WALK",
+      "title": {
+        "de": "Hunde-Gassi im Stadtpark",
+        "en": "Dog Walk in the City Park"
+      },
+      "description": {
+        "de": "Ein freundlicher Hund möchte seine Runde drehen. Weiche Hindernissen aus und sammle unterwegs die richtigen Leckerli ein, ohne den Hund aus den Augen zu verlieren.",
+        "en": "A friendly dog is ready for a walk. Avoid obstacles and collect the right treats along the way without losing sight of the dog."
+      },
+      "location": {
+        "sceneIds": [
+          "S08"
+        ],
+        "de": "Stadtpark",
+        "en": "City park"
+      },
+      "minigame": {
+        "type": "dodge_and_collect",
+        "durationSeconds": 35,
+        "successRule": "Weiche Hindernissen aus und sammle Leckerli; Zusammenstöße verringern die Wertung."
+      },
+      "rewardCoins": {
+        "min": 20,
+        "max": 40
+      },
+      "availability": {
+        "type": "always",
+        "repeatable": true
+      },
+      "cannabisReference": false,
+      "reviewStatus": "needsReview"
+    }
+  ]
+}
