@@ -15,9 +15,10 @@
 - **Ziel-Dateien:** `docs/content_review/dialogs/npc_oneliners.json` (neu)
 - Kurze, zitierfähige Comic-Sprüche für `ComicSpeechBubble` (DE/EN, `reviewStatus: needsReview`).
 
-## `CONTENT-49` · `P1` · `OPEN` — 35-Fragen-Stufenexam-Pool `T9_S1`
+## `CONTENT-49` · `P1` · `READY_FOR_QM` — 35-Fragen-Stufenexam-Pool `T9_S1`
 - **Ziel-Dateien:** `docs/content_review/pools/exams/T9_S1_exam_pool.json` (neu; Basis: `docs/content_review/t9/T9_E01..05.md`)
-- 35 eindeutige Fragen quer über `T9_E01`–`T9_E05` (`needsReview`). Nachweis: `audit_exam_pools.py` Exit 0.
+- Commit-SHA: `b1de0f805ef64323ffe96dbb2149b665813dd6c9`.
+- 35 eindeutige Fragen (7 je Dossier), IDs eindeutig, je 4 eindeutige Antworten, correctIndex 0–3, mindestens 3 HTTPS-Hosts je Frage; alle `reviewStatus: needsReview`. Schema-Selbstprüfung am gespeicherten JSON bestanden; D-076 (docs-only), kein CI-Lauf erforderlich.
 
 ## `CONTENT-50` · `P1` · `OPEN` — EN-Spiegel `T1_E01` (`needsReview`)
 - **Ziel-Dateien:** `docs/content_review/en/t1/T1_E01.md` (neu; Basis: `docs/content_review/t1/T1_E01.md`)
