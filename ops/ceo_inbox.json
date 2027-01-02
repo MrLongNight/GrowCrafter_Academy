@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T10:42:30Z",
+  "updatedAt": "2027-01-02T14:05:26Z",
   "decisions": [
     {
       "id": "DEC-D3D-FACE-01",
       "category": "3d_review",
       "taskId": "D3D-FACE-01",
       "lane": "D3D",
-      "status": "OPEN",
+      "status": "APPROVED",
       "title": "3D-Gesicht c07_frau_dutt_bomberjacke abnehmen",
       "summary": "Neues Vergleichsblatt ohne Dutt/„Bart“ (15.000 Tris, 2048×2048 Textur). Bei JA startet Rigging (D3D-CHAR-02).",
       "imagePath": "docs/implementation/char/c07_frau_dutt_bomberjacke_comparison_sheet.png",
       "linkPath": "docs/implementation/tasks/3D_DESIGNER.md",
-      "note": "Erneutes Rework geliefert: Mund gerade/symmetrisch/größer, Nase symmetrisch, Beule an der Schläfe entfernt, Hautton Peach wie Original, Gesichtsrand unsichtbar; neues Vergleichsblatt und Code-SHA 238843f1",
-      "updatedBy": "gca_fb_3d",
-      "updatedAt": "2027-01-02T10:42:30Z"
+      "note": "Sounds hören sich schon mal ganz gut an! Allerdings muss es noch eine zweite Endabnahme geben wenn die Sounds mit den visuellen Elementen verbunden sind und es unter Umständen mehrere sounds gleichzeitig sind und die Lautstärke der sounds im Mix passen muss",
+      "updatedBy": "MrLongNight",
+      "updatedAt": "2027-01-02T14:05:26Z"
     },
     {
       "id": "DEC-AUDIO-05B",
