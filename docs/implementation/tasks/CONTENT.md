@@ -5,7 +5,7 @@
 > **Pool-Schema (`tool/content/audit_exam_pools.py`):** `{"id": "<UNIT_ID>_pool", "questions": [20 Objekte mit id, partId, sectionRef, text, answers(4 eindeutig), correctIndex(0..3), explanation, difficulty(easy|medium|hard), sources(>=3 unabhängige HTTPS-Hosts), reviewStatus:"needsReview"]}`. Nachweis: `python3 tool/content/audit_exam_pools.py --root docs/content_review/pools` Exit 0.
 
 ## `AUDIO-05B` · `P1` · `IN_PROGRESS` — Freigegebene OGG-Cues anbinden
-- Code-SHA: `ea74475058434ba3fa1d9fde440f1b02085accf3`; Runtime-OGGs: `71aaa2ef20eb8c4398082a414dcccc54933c0744`; Manifest: `31358567481cf0832cd4459a3bf34f1beb86b639`.
+- Code-SHA: `1bd4c7a792ce80c9fa58e4ed5ac6850b21237608`; Runtime-OGGs: `71aaa2ef20eb8c4398082a414dcccc54933c0744`; Manifest: `31358567481cf0832cd4459a3bf34f1beb86b639`.
 - **Hörfreigabe erteilt (CEO `DEC-AUDIO-05B` APPROVED, 2027-01-02T14:05:26Z):** Cues klingen gut; zweite Endabnahme folgt, sobald die Sounds mit den visuellen Elementen verbunden sind (mehrere Sounds gleichzeitig, Mix-Lautstärke). Jetzt über `OggAudioService`, `audio_manifest.json`, `AudioCueDispatcher` und `AudioCueManifestBridge` einbinden.
 
 ## `AUDIO-03` · `P2` · `BLOCKED` — TTS / Voice (`qwen3-tts`)
