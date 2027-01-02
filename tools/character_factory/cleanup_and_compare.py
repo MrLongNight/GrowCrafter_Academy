@@ -40,6 +40,7 @@ from face_projection_geometry import (  # noqa: E402
 )
 from head_preserving_decimate import decimate_preserving_head  # noqa: E402
 from face_blendshapes import apply_face_blendshapes  # noqa: E402
+import style_projection  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
@@ -100,6 +101,30 @@ def parse_args() -> argparse.Namespace:
         type=float,
         default=1.0,
         help="Opacity of frontal face projection in [0.0, 1.0] (default: 1.0; crop alpha feathers the edge).",
+    )
+    p.add_argument(
+        "--body-projection",
+        action="store_true",
+        default=False,
+        help="Project the reference front lines onto the whole body by surface angle, align back tone and calm the palette (D3D-STYLE-01).",
+    )
+    p.add_argument(
+        "--body-blend-strength",
+        type=float,
+        default=0.85,
+        help="Opacity of the whole-body front projection in [0.0, 1.0] (default: 0.85).",
+    )
+    p.add_argument(
+        "--palette-strength",
+        type=float,
+        default=style_projection.PALETTE_STRENGTH,
+        help="Soft blend toward the palette colours in [0.0, 1.0] (default: 0.35).",
+    )
+    p.add_argument(
+        "--back-tone-strength",
+        type=float,
+        default=style_projection.BACK_TONE_STRENGTH,
+        help="Back colour alignment toward the reference tone in [0.0, 1.0] (default: 0.25).",
     )
     p.add_argument(
         "--character-id",
@@ -1531,6 +1556,288 @@ def apply_frontal_face_projection(
     }
 
 
+def apply_body_front_projection(
+    low_obj: bpy.types.Object,
+    ref_png: Path,
+    tex_size: int,
+    blend_strength: float,
+    palette_strength: float,
+    back_tone_strength: float,
+    work_dir: Path,
+    face_exclude_z: float | None = None,
+) -> dict:
+    """Project the reference front lines onto the whole body by surface angle (D3D-STYLE-01).
+
+    Front-facing surfaces (normal.y <= BODY_FULL_NY) receive the reference lines, grazing
+    side faces fade to zero so arms do not double-project onto the torso, the back keeps the
+    baked colour aligned toward the reference tone, and the baked texture is calmed toward a
+    small k-means palette.
+    """
+    import numpy as np
+
+    mn, mx = world_bbox(low_obj)
+    h = max(1e-5, mx.z - mn.z)
+    mat3 = low_obj.matrix_world.to_3x3()
+
+    arm_pts: list[tuple[float, float]] = []
+    torso_pts: list[tuple[float, float]] = []
+    arm_nys: list[float] = []
+    for v in low_obj.data.vertices:
+        vw = low_obj.matrix_world @ v.co
+        if not (mn.z + 0.35 * h <= vw.z <= mn.z + 0.90 * h):
+            continue
+        ny = (mat3 @ v.normal).normalized().y
+        if abs(vw.x) > 0.16 * h:
+            arm_pts.append((vw.x, vw.z))
+            arm_nys.append(ny)
+        elif abs(vw.x) <= 0.12 * h:
+            torso_pts.append((vw.x, vw.z))
+    overlap = style_projection.arm_double_projection_risk(arm_pts, torso_pts)
+    overlap["arm_side_facing_share"] = round(style_projection.side_facing_share(arm_nys), 4)
+
+    ref_img = bpy.data.images.load(str(ref_png), check_existing=False)
+    ref_img.colorspace_settings.name = "sRGB"
+    img_w, img_h = ref_img.size
+    ref_lin = np.empty(img_w * img_h * 4, dtype=np.float32)
+    ref_img.pixels.foreach_get(ref_lin)
+    ref_lin = ref_lin.reshape(img_h, img_w, 4)
+    # Foreground mask: alpha when present, else colour distance from the corner background.
+    alpha = ref_lin[:, :, 3]
+    if float(alpha.min()) < 0.98:
+        fg_mask = alpha > 0.06
+    else:
+        corners = np.array([
+            ref_lin[0, 0, :3], ref_lin[0, -1, :3], ref_lin[-1, 0, :3], ref_lin[-1, -1, :3]
+        ], dtype=np.float32)
+        bg = corners.mean(axis=0)
+        dist = np.sqrt(((ref_lin[:, :, :3] - bg) ** 2).sum(axis=2))
+        fg_mask = dist > 0.03
+    ys, xs = np.nonzero(fg_mask)
+    if len(xs) == 0:
+        raise RuntimeError(f"No foreground found in reference image: {ref_png}")
+    bx0, bx1 = int(xs.min()), int(xs.max()) + 1
+    by0, by1 = int(ys.min()), int(ys.max()) + 1  # image rows are bottom-up in Blender
+    ppm = (by1 - by0) / float(h)
+
+    def lin_to_srgb(v):
+        v = np.clip(v, 0.0, 1.0)
+        return np.where(v <= 0.0031308, v * 12.92, 1.055 * np.power(v, 1.0 / 2.4) - 0.055)
+
+    def srgb_to_lin(v):
+        v = np.clip(v, 0.0, 1.0)
+        return np.where(v <= 0.04045, v / 12.92, np.power((v + 0.055) / 1.055, 2.4))
+
+    # Sample foreground pixels for the back tone and palette (in sRGB 0..255).
+    stride = max(1, int(np.sqrt(len(xs) / 6000.0)) + 1)
+    sample_ys = ys[::stride]
+    sample_xs = xs[::stride]
+    srgb_sample = lin_to_srgb(ref_lin[sample_ys, sample_xs, :3])
+    rgba_sample = [
+        (float(srgb_sample[i, 0] * 255.0), float(srgb_sample[i, 1] * 255.0), float(srgb_sample[i, 2] * 255.0), 255.0)
+        for i in range(len(srgb_sample))
+    ]
+    back_tone_srgb = style_projection.mean_opaque_color(rgba_sample, skip_skin=True)
+    back_tone_lin = tuple(float(srgb_to_lin(np.float32(back_tone_srgb[i]))) for i in range(3))
+    palette_samples = [(float(c[0]), float(c[1]), float(c[2])) for c in srgb_sample.tolist()]
+    _, palette, palette_stats = style_projection.calm_palette(
+        palette_samples, strength=palette_strength, palette_size=style_projection.PALETTE_SIZE
+    )
+
+    orig_mat = low_obj.data.materials[0] if len(low_obj.data.materials) > 0 else None
+    base_img = None
+    if orig_mat and orig_mat.use_nodes and orig_mat.node_tree:
+        for n in orig_mat.node_tree.nodes:
+            if n.type == "TEX_IMAGE" and n.image:
+                base_img = n.image
+                break
+    if base_img is None:
+        raise RuntimeError("Base Color image missing on low_obj for body projection.")
+
+    z_cut = float(face_exclude_z) if face_exclude_z is not None else (mn.z + 0.86 * h)
+    proj_img = bpy.data.images.new(name="Style01_BaseColor", width=tex_size, height=tex_size, alpha=False)
+    proj_img.colorspace_settings.name = "sRGB"
+
+    tmp_mat = bpy.data.materials.new("TempBodyProjMat")
+    tmp_mat.use_nodes = True
+    nt = tmp_mat.node_tree
+    nt.nodes.clear()
+    out_node = nt.nodes.new("ShaderNodeOutputMaterial")
+    emit_node = nt.nodes.new("ShaderNodeEmission")
+
+    def math_node(op, a=None, b=None, clamp=False):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation = op
+        n.use_clamp = clamp
+        for idx, val in ((0, a), (1, b)):
+            if val is None:
+                continue
+            if hasattr(val, "is_output"):
+                nt.links.new(val, n.inputs[idx])
+            else:
+                n.inputs[idx].default_value = val
+        return n.outputs["Value"]
+
+    def smooth_node(t_out):
+        t2 = math_node("MULTIPLY", t_out, t_out)
+        three_minus = math_node("SUBTRACT", 3.0, math_node("MULTIPLY", t_out, 2.0))
+        return math_node("MULTIPLY", t2, three_minus)
+
+    base_tex = nt.nodes.new("ShaderNodeTexImage")
+    base_tex.image = base_img
+    geom = nt.nodes.new("ShaderNodeNewGeometry")
+    sep_pos = nt.nodes.new("ShaderNodeSeparateXYZ")
+    sep_nrm = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(geom.outputs["Position"], sep_pos.inputs["Vector"])
+    nt.links.new(geom.outputs["Normal"], sep_nrm.inputs["Vector"])
+
+    # u = (cx + X * ppm) / W ; v = (by0 + (Z - mn.z) * ppm) / H
+    u_mul = math_node("MULTIPLY", sep_pos.outputs["X"], ppm / float(img_w))
+    u_add = math_node("ADD", u_mul, (0.5 * (bx0 + bx1)) / float(img_w))
+    v_mul = math_node("MULTIPLY", sep_pos.outputs["Z"], ppm / float(img_h))
+    v_add = math_node("ADD", v_mul, (by0 - mn.z * ppm) / float(img_h))
+    comb_uv = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(u_add, comb_uv.inputs["X"])
+    nt.links.new(v_add, comb_uv.inputs["Y"])
+    ref_tex = nt.nodes.new("ShaderNodeTexImage")
+    ref_tex.image = ref_img
+    ref_tex.extension = "CLIP"
+    nt.links.new(comb_uv.outputs["Vector"], ref_tex.inputs["Vector"])
+
+    # Front weight: smoothstep(0,1, clamp((ZERO_NY - ny) / (ZERO_NY - FULL_NY)))
+    front_t = math_node(
+        "DIVIDE",
+        math_node("SUBTRACT", style_projection.BODY_ZERO_NY, sep_nrm.outputs["Y"]),
+        style_projection.BODY_ZERO_NY - style_projection.BODY_FULL_NY,
+        clamp=True,
+    )
+    front_w = smooth_node(front_t)
+    # Body zone: do not overwrite the face area (handled by FACE projection).
+    zone = math_node("DIVIDE", math_node("SUBTRACT", z_cut, sep_pos.outputs["Z"]), 0.01, clamp=True)
+    fac = math_node("MULTIPLY", ref_tex.outputs["Alpha"], front_w)
+    fac = math_node("MULTIPLY", fac, zone)
+    fac = math_node("MULTIPLY", fac, max(0.0, min(1.0, float(blend_strength))))
+
+    # Back tone: smoothstep((ny - start) / (end - start)) * back_tone_strength
+    back_t = math_node(
+        "DIVIDE",
+        math_node("SUBTRACT", sep_nrm.outputs["Y"], style_projection.BACK_TONE_START_NY),
+        style_projection.BACK_TONE_END_NY - style_projection.BACK_TONE_START_NY,
+        clamp=True,
+    )
+    back_w = smooth_node(back_t)
+    back_fac = math_node("MULTIPLY", back_w, max(0.0, min(1.0, float(back_tone_strength))))
+
+    back_col = nt.nodes.new("ShaderNodeRGB")
+    back_col.outputs[0].default_value = (back_tone_lin[0], back_tone_lin[1], back_tone_lin[2], 1.0)
+    back_mix = nt.nodes.new("ShaderNodeMix")
+    back_mix.data_type = "RGBA"
+    back_mix.blend_type = "MIX"
+    nt.links.new(back_fac, back_mix.inputs.get("Factor", back_mix.inputs[0]))
+    nt.links.new(base_tex.outputs["Color"], back_mix.inputs.get("A", back_mix.inputs[6]))
+    nt.links.new(back_col.outputs[0], back_mix.inputs.get("B", back_mix.inputs[7]))
+    base_clean = back_mix.outputs.get("Result", back_mix.outputs[2])
+
+    mix_node = nt.nodes.new("ShaderNodeMix")
+    mix_node.data_type = "RGBA"
+    mix_node.blend_type = "MIX"
+    nt.links.new(fac, mix_node.inputs.get("Factor", mix_node.inputs[0]))
+    nt.links.new(base_clean, mix_node.inputs.get("A", mix_node.inputs[6]))
+    nt.links.new(ref_tex.outputs["Color"], mix_node.inputs.get("B", mix_node.inputs[7]))
+    nt.links.new(mix_node.outputs.get("Result", mix_node.outputs[2]), emit_node.inputs["Color"])
+    nt.links.new(emit_node.outputs["Emission"], out_node.inputs["Surface"])
+
+    bake_ss = 2
+    hi_w = tex_size * bake_ss
+    bake_img = bpy.data.images.new(name="Style01_BakeHi", width=hi_w, height=hi_w, alpha=False)
+    bake_img.colorspace_settings.name = "sRGB"
+    target_tex = nt.nodes.new("ShaderNodeTexImage")
+    target_tex.image = bake_img
+    for n in nt.nodes:
+        n.select = False
+    target_tex.select = True
+    nt.nodes.active = target_tex
+
+    low_obj.data.materials.clear()
+    low_obj.data.materials.append(tmp_mat)
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 1
+    scene.cycles.use_denoising = False
+    scene.render.bake.use_selected_to_active = False
+    scene.render.bake.margin = 4
+    scene.render.bake.margin_type = "EXTEND"
+    bpy.ops.object.select_all(action="DESELECT")
+    low_obj.select_set(True)
+    bpy.context.view_layer.objects.active = low_obj
+    bpy.ops.object.bake(type="EMIT")
+
+    hi = np.empty(hi_w * hi_w * 4, dtype=np.float32)
+    bake_img.pixels.foreach_get(hi)
+    hi = hi.reshape(tex_size, bake_ss, tex_size, bake_ss, 4).mean(axis=(1, 3))
+    bpy.data.images.remove(bake_img)
+
+    # Palette calming on the baked texture: blend each texel toward its nearest palette colour.
+    palette_arr = np.array(palette, dtype=np.float32) if palette else np.zeros((0, 3), dtype=np.float32)
+    pal_strength = max(0.0, min(1.0, float(palette_strength)))
+    if len(palette_arr) > 0 and pal_strength > 0.0:
+        rgb_lin = hi[:, :, :3]
+        rgb_srgb = lin_to_srgb(rgb_lin).reshape(-1, 3)
+        calmed = np.empty_like(rgb_srgb)
+        chunk = 262144
+        for start in range(0, rgb_srgb.shape[0], chunk):
+            part = rgb_srgb[start:start + chunk]
+            d = ((part[:, None, :] - palette_arr[None, :, :]) ** 2).sum(axis=2)
+            idx = d.argmin(axis=1)
+            nearest = palette_arr[idx]
+            calmed[start:start + chunk] = part + (nearest - part) * pal_strength
+        hi[:, :, :3] = srgb_to_lin(calmed.reshape(tex_size, tex_size, 3))
+        palette_stats["applied_strength"] = round(pal_strength, 3)
+
+    proj_img.pixels.foreach_set(hi.ravel())
+    proj_img.update()
+    out_png = work_dir / "style01_body_basecolor.png"
+    proj_img.filepath_raw = str(out_png)
+    proj_img.file_format = "PNG"
+    proj_img.save()
+    proj_img.pack()
+
+    if orig_mat is not None:
+        for n in orig_mat.node_tree.nodes:
+            if n.type == "TEX_IMAGE":
+                n.image = proj_img
+                break
+        low_obj.data.materials.clear()
+        low_obj.data.materials.append(orig_mat)
+    bpy.data.materials.remove(tmp_mat, do_unlink=True)
+    bpy.data.images.remove(ref_img)
+
+    return {
+        "enabled": True,
+        "blend_strength": round(max(0.0, min(1.0, float(blend_strength))), 3),
+        "projection": {
+            "full_ny": style_projection.BODY_FULL_NY,
+            "zero_ny": style_projection.BODY_ZERO_NY,
+            "face_exclude_z": round(z_cut, 4),
+            "ref_fg_bbox": [bx0, by0, bx1, by1],
+            "pixels_per_meter": round(ppm, 2),
+        },
+        "arm_double_projection": overlap,
+        "back_tone": {
+            "strength": round(max(0.0, min(1.0, float(back_tone_strength))), 3),
+            "target_srgb": back_tone_srgb,
+            "start_ny": style_projection.BACK_TONE_START_NY,
+            "end_ny": style_projection.BACK_TONE_END_NY,
+        },
+        "palette": {
+            "colors": palette,
+            "stats": palette_stats,
+        },
+        "bake_supersample": bake_ss,
+        "out_png": str(out_png),
+    }
+
+
 def collect_material_info(obj: bpy.types.Object) -> list[dict]:
     info = []
     for mat in obj.data.materials:
@@ -1848,6 +2155,26 @@ def main() -> int:
         face_proj_report["face_vertices_matched"] = len(front_points)
         face_proj_report["mesh_height_m"] = round(face_mx.z - face_mn.z, 4)
 
+    body_proj_report: dict = {"enabled": False}
+    if args.body_projection:
+        if not args.ref:
+            raise ValueError("--body-projection requires --ref <input image>.")
+        if not Path(args.ref).is_file():
+            raise FileNotFoundError(f"--ref image not found: {args.ref}")
+        b_mn, b_mx = world_bbox(obj)
+        b_points = measure_front_face_points(obj, b_mn, b_mx)
+        b_bounds = compute_face_bounds(b_points, mesh_min_z=b_mn.z, mesh_max_z=b_mx.z)
+        body_proj_report = apply_body_front_projection(
+            low_obj=obj,
+            ref_png=Path(args.ref).resolve(),
+            tex_size=args.tex_size,
+            blend_strength=args.body_blend_strength,
+            palette_strength=args.palette_strength,
+            back_tone_strength=args.back_tone_strength,
+            work_dir=work_dir,
+            face_exclude_z=b_bounds["z_min"] - 0.005,
+        )
+
     blendshape_report: dict = {"enabled": False}
     if args.face_blendshapes:
         bs_mn, bs_mx = world_bbox(obj)
@@ -1914,6 +2241,7 @@ def main() -> int:
         "output_mb": round(out_glb.stat().st_size / (1024 * 1024), 2),
         "comparison_sheet": str(out_sheet),
         "face_projection": face_proj_report,
+        "body_projection": body_proj_report,
         "blendshapes": blendshape_report,
         "raw": {
             "triangles": raw_tris,
