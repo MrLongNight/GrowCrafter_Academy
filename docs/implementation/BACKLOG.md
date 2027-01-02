@@ -246,11 +246,11 @@
 
 ## `CHAR-20` · `P2` · `OPEN` — `FlutterSceneCharacterView` Fehler-Fallback- & Loading-Tests (`M3`)
 - **Ziel-Dateien:** `test/game/character/flutter_scene_character_loading_test.dart` (neu; lesend `lib/game/character/flutter_scene_character_view.dart`)
-- Verifiziert, dass `c01_trellis2_v1.glb` referenziert wird und während des Ladens kein alter Platzhalter blitzt.
+- Verifiziert, dass das jeweils freigegebene Charakter-GLB (ohne altes verworfenes `c01_trellis2_v1.glb`) referenziert wird und während des Ladens kein alter Platzhalter blitzt.
 
 ## `CHAR-21` · `P2` · `OPEN` — Rig-Pipeline-Doku & Qualitäts-Checkliste für weitere NPCs (`M3`)
 - **Ziel-Dateien:** `docs/assets/CHARACTER_PIPELINE_CHECKLIST.md` (neu)
-- Kompakte 1-Seiten-Abnahmeliste für A-Pose-Input, Polygon-Budget (`14–16k` Tris), Texturgröße, Lizenz & Animations-Clips.
+- Kompakte 1-Seiten-Abnahmeliste auf Basis von `CHARACTER_PIPELINE_REVIEW.md`, `CHARACTER_PIPELINE_PARAMETER.md` und `CHARACTER_PIPELINE_ANIMATION_STIL.md` (A-Pose-Input, Polygon-Budget `14–16k` Tris, Video-Abnahme, Lizenz).
 
 ## `CHAR-22` · `P2` · `OPEN` — Batch-Report-Formatter für `character_factory` (`M3`)
 - **Ziel-Dateien:** `tools/character_factory/format_batch_report.py`, `tools/character_factory/test_format_batch_report.py` (neu)
@@ -357,9 +357,9 @@
 
 ## Reserve `D3D`
 
-## `D3D-CHAR-02` · `P0` · `OPEN` — `c07_frau_dutt_bomberjacke` nach Gesichts-JA riggen & integrieren
+## `D3D-CHAR-02` · `P1` · `OPEN` — `c07_frau_dutt_bomberjacke` mit neuem Vorlagenbild neu bauen & riggen
 - **Ziel-Dateien:** `game_assets/runtime/characters/c07/` (neu), `tools/character_factory/rig_image_to_3d_glb.py`
-- Nach CEO-Freigabe des korrigierten `D3D-FACE-01`-Vergleichsblatts mit 22 `DEF-*`-Bones & 21 CC0-UAL-Clips riggen und einbauen.
+- *Altmodell verworfen (02.01.2027).* Nach `D3D-PIPE-01..03` (`P0`) mit neuem Vorlagenbild neu erzeugen, mit gemessenen Gelenken riggen und als Video abnehmen.
 
 ## `D3D-CHAR-03` · `P1` · `OPEN` — Welle-1-NPCs (`c02`, `c06`, `c03`) Cleanup, Face-Projektion & 22-Bone-Rig
 - **Ziel-Dateien:** `game_assets/runtime/characters/c02/`, `c06/`, `c03/`
@@ -371,4 +371,65 @@
 
 ## `D3D-CHAR-04` · `P2` · `OPEN` — Welle-2-NPCs (`c04`, `c05`, `c08`, `c09`) Cleanup & Rig-Batch
 - **Ziel-Dateien:** `game_assets/runtime/characters/c04/`, `c05/`, `c08/`, `c09/`
-- Zweite NPC-Welle nach Abschluss und Abnahme von Welle 1.
+- Zweite NPC-Welle nach Abschluss und Abnahme von Welle 1 (neue Vorlagen: `C01` ohne Kopfhörer, `C05` schlichtes Motiv, `C09` ohne Gurte).
+
+## `D3D-PIPE-01` · `P0` · `OPEN` — Kaggle SHA-256- & `request_id`-Prüfung (`F2+F3`)
+- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/trellis2_infer.py`
+- Nach `CHARACTER_PIPELINE_REVIEW.md`: vor Push auf Dataset-Status `ready` warten, `__EXPECTED_SHA__` & `__REQUEST_ID__` injizieren, im Kernel prüfen und in `infer_report.json` beim Abholen verifizieren.
+
+## `D3D-PIPE-02` · `P0` · `OPEN` — Gefährliche Fallbacks entfernen & `targetHeight`/`--yaw-deg` (`F4`)
+- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/cleanup_and_compare.py`, `tools/character_factory/rig_image_to_3d_glb.py`
+- `find_input_image()`-Fallback und Testgesicht-Default ersatzlos streichen (`input_image` Pflicht); `targetHeight` (M ~`1,80 m`, W ~`1,68 m`) und `--yaw-deg` aus der Queue durchreichen.
+
+## `D3D-PIPE-03` · `P0` · `OPEN` — Gesichtsprojektion auf gemeinsamen Maßstab (`F1`) + Unit-Test
+- **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py`, `tools/character_factory/test_face_projection.py` (neu)
+- Crop direkt aus `apose_cutout_rgba.png` über `ppm = (by1 - by0) / (mesh_max_z - mesh_min_z)` und Mesh-Gesichtsgrenzen berechnen; Unit-Test der Koordinatenrechnung.
+
+## `D3D-FACE-02` · `P1` · `OPEN` — Optionales Porträt `faceImage` & Augen-/Mund-Ausrichtung (`2a`)
+- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/cleanup_and_compare.py`
+- Optionales Queue-Feld `faceImage` (mind. 1024 px, frontal); Ausrichtung über Augen-/Mundpunkte statt Körperbox (Rückfall: Cutout-Ausschnitt).
+
+## `D3D-FACE-03` · `P1` · `OPEN` — Kopf-UV-Fläche (2×), weicher Übergang, Dezimier-Schutz & Nahaufnahmen (`2a`)
+- **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py`, `tools/character_factory/rig_image_to_3d_glb.py`
+- Kopf-UV-Inseln vor dem Backen vergrößern (Faktor 2, 1024 vs. 2048 px testen), Rand zu Haaren/Hals ausblenden, Kopf beim Dezimieren schützen, Nahaufnahmen frontal & 3/4 erzeugen.
+
+## `D3D-RIG-01` · `P1` · `OPEN` — Gelenkmessung (2D-Pose), Data-Transfer-Gewichte & starre Teile
+- **Ziel-Dateien:** `tools/character_factory/rig_image_to_3d_glb.py`
+- Schultern/Hüfte/Masken per 2D-Pose auf dem Cutout messen, UAL-Referenzgewichte per Data Transfer übertragen (Abstandsgewichtung nur Rückfall), Taschen/Brillen (`C02`, `C06`) starr an 1 Knochen binden.
+
+## `D3D-RIG-02` · `P1` · `OPEN` — Workflow-Job `rig-and-validate` mit Gehzyklus-Prüfbildern
+- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`
+- Rigging als eigenen Workflow-Job mit automatischen Prüfrenders (Vorderansicht, Seite, Rücken, Hand-Nahaufnahme, Gehzyklus) anhängen.
+
+## `D3D-ANIM-01` · `P1` · `OPEN` — Flüssige Animationen: `make_compatible`, Arm-Twist, Fuß-IK & In-Place-Walk
+- **Ziel-Dateien:** `tools/character_factory/rig_image_to_3d_glb.py`
+- Quaternion-Vorzeichensprünge mit `make_compatible` beheben, Arm-Verdrehung übertragen, Bodenkontakt per IK backen, Gehen auf der Stelle (`in-place`); Abnahme als **Video** auf dem Gerät.
+
+## `WLD-CHAR-01` · `P1` · `OPEN` — In-Game Übergänge (0,2–0,3 s), Speed-Kopplung & Ruhevarianten
+- **Ziel-Dateien:** `lib/game/character/flutter_scene_character_view.dart`
+- Clip-Crossfade (`0,2–0,3 s`), Wiedergabetempo an Laufgeschwindigkeit koppeln, 2–3 Ruhevarianten mit versetztem Start, Blinzeln per Texturwechsel.
+
+## `D3D-STYLE-01` · `P1` · `OPEN` — Ganzkörper-Frontprojektion & Farbpaletten-Glättung (`C02`, `C07`)
+- **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py`
+- Saubere Linien der Vorlage per Flächenwinkel auf die ganze Figur projizieren, Rücken farblich angleichen, Doppelprojektion an Armen prüfen, Palette beruhigen.
+
+## `D3D-STYLE-02` · `P1` · `OPEN` — Comic-Shader (`.fmat`), Kontur-Test (`#3B2A20`) & Kontaktschatten
+- **Ziel-Dateien:** `game_assets/runtime/characters/`, `lib/game/character/flutter_scene_character_view.dart`
+- Comic-Shader analog `plant_comic.fmat` (ohne Glanz, schwache warme Schattenstufe), prüfen ob `flutter_scene` Backface-Culling für Konturhülle erlaubt, FPS/Dreiecke mit 3 Figuren messen.
+
+## `D3D-PARAM-01` · `P2` · `OPEN` — TRELLIS.2 Parameter-Schalter & A/B-Test (`shift=3`, `0.769`/`0.667`, UV-Padding)
+- **Ziel-Dateien:** `tools/character_factory/trellis2_infer.py`
+- Nach `CHARACTER_PIPELINE_PARAMETER.md`: alle Schalter mit aktuellem Stand als Standard einbauen, A/B-Läufe mit gleichem Bild & Seed durchführen; Wechsel erst nach CEO-Sichtabnahme.
+
+## `D3D-BATCH-01` · `P2` · `OPEN` — 3 Seeds, Batch-Liste, `~/.u2net`-Cache, Version-Pins & Modul-Refactor
+- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/`
+- Mehrere Figuren & 3 Seeds je Kernel-Start, `rembg`-Cache, feste Paketversionen, eingebettete YAML-/`exec()`-Python-Blöcke in testbare Module auslagern; DINOv3-Lizenz prüfen.
+
+## `D3D-QUAD-01` · `P2` · `OPEN` — Queue-Feld `bodyType: "quadruped"` & Abbruch im Humanoid-Rig
+- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/rig_image_to_3d_glb.py`
+- Erlaubt saubere Trennung von Humanoids und Vierbeinern (`C10` Katze); Humanoid-Rig bricht bei `bodyType: "quadruped"` explizit ab.
+
+## `D3D-QUAD-02` · `P2` · `OPEN` — `C10` Katzen-Rig (~25 Knochen, `0,28 m`) & CC0-/Keyframe-Clips
+- **Ziel-Dateien:** `tools/character_factory/rig_quadruped.py` (neu), `game_assets/runtime/characters/c10/`
+- Wartet auf neues 3/4-Seitenansichts-Vorlagenbild (alle 4 Beine + Schwanz frei); Clips: Atmen, Schwanzschwingen, Ohrzucken, Sitzen, Schlafen, Gehen, Strecken, Putzen.
+
