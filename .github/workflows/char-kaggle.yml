@@ -26,6 +26,11 @@ on:
         required: false
         type: string
         default: ""
+      body_type:
+        description: "Body type: humanoid (default) or quadruped (blocked in the humanoid pipeline)"
+        required: false
+        type: string
+        default: ""
       input_image:
         description: "Repo path to source A-pose PNG/JPG (required; no test-image default)"
         required: false
@@ -96,6 +101,7 @@ jobs:
       task_id: ${{ steps.resolve.outputs.task_id }}
       mode: ${{ steps.resolve.outputs.mode }}
       character_id: ${{ steps.resolve.outputs.character_id }}
+      body_type: ${{ steps.resolve.outputs.body_type }}
       input_image: ${{ steps.resolve.outputs.input_image }}
       source_run_id: ${{ steps.resolve.outputs.source_run_id }}
       face_crop: ${{ steps.resolve.outputs.face_crop }}
@@ -127,6 +133,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_MODE: ${{ inputs.mode }}
           INPUT_CHARACTER_ID: ${{ inputs.character_id }}
+          INPUT_BODY_TYPE: ${{ inputs.body_type }}
           INPUT_INPUT_IMAGE: ${{ inputs.input_image }}
           INPUT_SOURCE_RUN_ID: ${{ inputs.source_run_id }}
           INPUT_FACE_CROP: ${{ inputs.face_crop }}
@@ -878,6 +885,7 @@ jobs:
     timeout-minutes: 25
     env:
       CHAR_ID: ${{ needs.resolve-params.outputs.character_id }}
+      BODY_TYPE: ${{ needs.resolve-params.outputs.body_type }}
       TARGET_TRIS: ${{ needs.resolve-params.outputs.target_tris }}
       TARGET_HEIGHT: ${{ needs.resolve-params.outputs.target_height }}
       CLEAN_ARTIFACT_NAME: ${{ needs.resolve-params.outputs.clean_artifact_name }}
@@ -938,7 +946,7 @@ jobs:
           if [ -f "preprocess-in/apose_cutout_rgba.png" ]; then
             CUTOUT_ARGS=(--cutout "preprocess-in/apose_cutout_rgba.png")
           fi
-          echo "Rigging ${RIG_SRC} | character=${CHAR_ID} | cutout=${CUTOUT_ARGS[*]:-none} | height=${TARGET_HEIGHT}m | tris=${TARGET_TRIS}"
+          echo "Rigging ${RIG_SRC} | character=${CHAR_ID} | body=${BODY_TYPE:-humanoid} | cutout=${CUTOUT_ARGS[*]:-none} | height=${TARGET_HEIGHT}m | tris=${TARGET_TRIS}"
           "$HOME/.cache/blender-4.2.21/blender" --background --python-exit-code 1 \
             --python tools/character_factory/rig_image_to_3d_glb.py -- \
             --src "${RIG_SRC}" \
@@ -947,6 +955,7 @@ jobs:
             --target-height "${TARGET_HEIGHT}" \
             --yaw-deg 0 \
             --character-id "${CHAR_ID}" \
+            --body-type "${BODY_TYPE:-humanoid}" \
             --weights auto \
             "${CUTOUT_ARGS[@]}" \
             --qa-dir rig-out/qa \

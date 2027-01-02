@@ -141,6 +141,11 @@ def parse_args():
     p.add_argument("--cutout", default="", help="Optional A-pose cutout RGBA PNG for 2D pose measurement.")
     p.add_argument("--character-id", default="", help="Character ID (enables rigid accessory binding for c02/c06).")
     p.add_argument(
+        "--body-type",
+        default="humanoid",
+        help="Body type: humanoid (default) or quadruped (quadruped aborts in the humanoid rig, D3D-QUAD-01).",
+    )
+    p.add_argument(
         "--weights",
         choices=("auto", "transfer", "distance"),
         default="auto",
@@ -1019,6 +1024,17 @@ def render_qa_shots(target_arm, qa_dir, height=1.7):
 
 def main():
     args = parse_args()
+    body_type = (args.body_type or "humanoid").strip().lower()
+    if body_type not in ("humanoid", "quadruped"):
+        raise SystemExit(
+            f"[rig] Unknown --body-type '{args.body_type}' (expected humanoid or quadruped)."
+        )
+    if body_type == "quadruped":
+        raise SystemExit(
+            "[rig] Refusing humanoid 22-bone rig for quadruped character "
+            f"'{args.character_id or args.src}' (--body-type quadruped). "
+            "Use the dedicated quadruped rig (rig_quadruped.py, D3D-PET-01)."
+        )
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     clear_scene()
     char = import_and_clean_character(args.src, args.target_tris, args.target_height, args.yaw_deg)
@@ -1099,6 +1115,7 @@ def main():
         report_data = {
             "task": "D3D-RIG-01",
             "character_id": args.character_id,
+            "body_type": body_type,
             "src": args.src,
             "out": args.out,
             "height_m": round(float(args.target_height), 4),

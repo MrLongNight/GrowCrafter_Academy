@@ -251,6 +251,60 @@ class TestResolveDispatch(unittest.TestCase):
         with self.assertRaises(ValueError):
             resolve_dispatch(event_name="push", env={}, queue_path=self.queue, repo_root=self.root)
 
+    def test_body_type_defaults_to_humanoid(self) -> None:
+        env = {
+            "INPUT_MODE": "full_character",
+            "INPUT_CHARACTER_ID": "c07_frau_dutt_bomberjacke",
+            "INPUT_INPUT_IMAGE": "game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg",
+        }
+        res = resolve_dispatch(event_name="workflow_dispatch", env=env, queue_path=self.queue, repo_root=self.root)
+        self.assertEqual(res["body_type"], "humanoid")
+        self.assertEqual(res["should_run"], "true")
+
+    def test_body_type_quadruped_blocked_for_any_character(self) -> None:
+        env = {
+            "INPUT_MODE": "full_character",
+            "INPUT_CHARACTER_ID": "c11_hund",
+            "INPUT_BODY_TYPE": "quadruped",
+            "INPUT_INPUT_IMAGE": "game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg",
+        }
+        with self.assertRaises(ValueError) as ctx:
+            resolve_dispatch(event_name="workflow_dispatch", env=env, queue_path=self.queue, repo_root=self.root)
+        self.assertIn("quadruped", str(ctx.exception))
+        self.assertIn("c11_hund", str(ctx.exception))
+
+    def test_body_type_invalid_rejected(self) -> None:
+        env = {
+            "INPUT_MODE": "full_character",
+            "INPUT_CHARACTER_ID": "c07_frau_dutt_bomberjacke",
+            "INPUT_BODY_TYPE": "bird",
+            "INPUT_INPUT_IMAGE": "game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg",
+        }
+        with self.assertRaises(ValueError) as ctx:
+            resolve_dispatch(event_name="workflow_dispatch", env=env, queue_path=self.queue, repo_root=self.root)
+        self.assertIn("bodyType", str(ctx.exception))
+
+    def test_queue_body_type_quadruped_blocked(self) -> None:
+        self.queue.write_text(
+            json.dumps(
+                {
+                    "schemaVersion": 1,
+                    "activeRequest": {
+                        "requestId": "req-quad",
+                        "characterId": "c11_hund",
+                        "bodyType": "quadruped",
+                        "mode": "full_character",
+                        "inputImage": "game_assets/source/characters/c07_frau_dutt_bomberjacke/apose.jpg",
+                        "enabled": True,
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+        with self.assertRaises(ValueError) as ctx:
+            resolve_dispatch(event_name="push", env={}, queue_path=self.queue, repo_root=self.root)
+        self.assertIn("quadruped", str(ctx.exception))
+
 
 if __name__ == "__main__":
     unittest.main()

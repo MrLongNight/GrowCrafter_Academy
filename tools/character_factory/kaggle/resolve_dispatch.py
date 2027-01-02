@@ -114,6 +114,7 @@ def resolve_dispatch(
         timeout_seconds = str(req.get("timeoutSeconds") or "1800").strip()
         tex_size = str(req.get("texSize") or "2048").strip()
         target_tris = str(req.get("targetTris") or "15000").strip()
+        body_type_raw = str(req.get("bodyType") or req.get("body_type") or "").strip()
     else:
         request_id = "manual-dispatch"
         task_id = env.get("INPUT_TASK_ID", "").strip()
@@ -131,16 +132,25 @@ def resolve_dispatch(
         timeout_seconds = env.get("INPUT_TIMEOUT_SECONDS", "1800").strip() or "1800"
         tex_size = env.get("INPUT_TEX_SIZE", "2048").strip() or "2048"
         target_tris = env.get("INPUT_TARGET_TRIS", "15000").strip() or "15000"
+        body_type_raw = env.get("INPUT_BODY_TYPE", "").strip()
 
     if mode not in VALID_MODES:
         raise ValueError(f"::error::Invalid mode '{mode}'. Valid: {', '.join(VALID_MODES)}")
 
-    # Quadruped safety guard: never send the orange cat through the 22-bone humanoid pipeline.
-    guard_haystack = f"{char_id_raw} {input_image}".lower()
-    if "c10_katze" in guard_haystack:
+    # D3D-QUAD-01: bodyType separates humanoids and quadrupeds.
+    body_type = (body_type_raw or "humanoid").lower()
+    if body_type not in ("humanoid", "quadruped"):
         raise ValueError(
-            "::error::Refusing to run humanoid 3D pipeline on quadruped asset 'c10_katze_orange'. "
-            "A dedicated quadruped rig is required."
+            f"::error::Invalid bodyType '{body_type_raw}'. Valid: humanoid, quadruped"
+        )
+
+    # Quadruped safety guard: never send a quadruped through the 22-bone humanoid pipeline.
+    guard_haystack = f"{char_id_raw} {input_image}".lower()
+    if body_type == "quadruped" or "c10_katze" in guard_haystack:
+        label = char_id_raw or "quadruped"
+        raise ValueError(
+            f"::error::Refusing to run humanoid 3D pipeline on quadruped asset '{label}'. "
+            "bodyType='quadruped' requires a dedicated quadruped rig (c10_katze_orange is a quadruped)."
         )
 
     if mode == "cleanup_and_face":
@@ -204,6 +214,7 @@ def resolve_dispatch(
         "task_id": task_id,
         "mode": mode,
         "character_id": char_id,
+        "body_type": body_type,
         "input_image": input_image,
         "source_run_id": source_run_id,
         "face_crop": face_crop,
