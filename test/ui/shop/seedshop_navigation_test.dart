@@ -65,11 +65,17 @@ void main() {
       expect(tester.getRect(counter).width, greaterThanOrEqualTo(48));
       expect(tester.getRect(counter).height, greaterThanOrEqualTo(48));
       expect(
-        tester.getSemantics(airlock).getSemanticsData().hasAction(SemanticsAction.tap),
+        tester
+            .getSemantics(airlock)
+            .getSemanticsData()
+            .hasAction(SemanticsAction.tap),
         isTrue,
       );
       expect(
-        tester.getSemantics(counter).getSemanticsData().hasAction(SemanticsAction.tap),
+        tester
+            .getSemantics(counter)
+            .getSemanticsData()
+            .hasAction(SemanticsAction.tap),
         isTrue,
       );
 
