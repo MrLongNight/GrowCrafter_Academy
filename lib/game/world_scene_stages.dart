@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/rendering.dart';
 import 'package:growcrafter_academy/game/asset_registry.dart';
 import 'package:growcrafter_academy/game/scene_manager.dart';
 import 'package:growcrafter_academy/ui/comic/comic_palette.dart';
 import 'package:growcrafter_academy/ui/comic/comic_panel.dart';
+import 'package:growcrafter_academy/ui/comic/comic_speech_bubble.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Localized text supplied by AppLocalizations at the application boundary.
@@ -179,6 +182,13 @@ class WorldSceneStages extends StatelessWidget {
                   key: const Key('world-stage-cleanplate'),
                   errorBuilder: (_, _, _) => const SizedBox.shrink(),
                 ),
+              if (_sceneMoodTint(scene, hourOfDay) case final tint?)
+                Positioned.fill(
+                  child: ColoredBox(
+                    key: const Key('world-stage-mood-tint'),
+                    color: tint,
+                  ),
+                ),
               for (final sprite in _sceneStaticSprites(registry, scene))
                 _positionedSprite(registry, scene, sprite, constraints),
               for (final sprite in _sceneLoopSprites(registry, scene))
@@ -194,6 +204,7 @@ class WorldSceneStages extends StatelessWidget {
                 ),
               if (base == null)
                 _FallbackScene(scene: scene, title: title, labels: labels),
+              _SceneEntryBubble(scene: scene),
             ],
           ),
         ),
@@ -782,6 +793,114 @@ class _SceneLoopSpriteState extends State<_SceneLoopSprite>
       );
     },
   );
+}
+
+Color? _sceneMoodTint(SceneId scene, int hourOfDay) {
+  final hour = hourOfDay % 24;
+  return switch (scene) {
+    SceneId.s03Wohnzimmer when hour >= 6 && hour < 18 =>
+      const Color(0x12F6D6A4),
+    SceneId.s03Wohnzimmer when hour >= 18 && hour < 21 =>
+      const Color(0x20D98A55),
+    SceneId.s03Wohnzimmer => const Color(0x243D5480),
+    SceneId.s04SchlafzimmerGrowzelt when hour >= 6 && hour < 18 =>
+      const Color(0x16F4C56B),
+    SceneId.s04SchlafzimmerGrowzelt => const Color(0x25E7A94F),
+    _ => null,
+  };
+}
+
+class _SceneEntryBubble extends StatefulWidget {
+  const _SceneEntryBubble({required this.scene});
+
+  final SceneId scene;
+
+  @override
+  State<_SceneEntryBubble> createState() => _SceneEntryBubbleState();
+}
+
+class _SceneEntryBubbleState extends State<_SceneEntryBubble> {
+  Timer? _hideTimer;
+  bool _visible = false;
+
+  String? get _line => switch (widget.scene) {
+    SceneId.s01Growshop =>
+      // l10n-ignore: short authored scene-entry quip.
+      'Schon wieder hier? Der Feierabend kann warten.',
+    SceneId.s02Seedshop =>
+      // l10n-ignore: short authored scene-entry quip.
+      'Die Pflanzen sehen heute verdächtig zufrieden aus.',
+    SceneId.s08Stadtpark =>
+      // l10n-ignore: short authored scene-entry quip.
+      'Frische Luft. Fast so gut wie ein guter Grow-Plan.',
+    _ => null,
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    _showForEntry();
+  }
+
+  @override
+  void didUpdateWidget(covariant _SceneEntryBubble oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.scene != widget.scene) _showForEntry();
+  }
+
+  void _showForEntry() {
+    _hideTimer?.cancel();
+    _visible = _line != null;
+    if (_visible) {
+      _hideTimer = Timer(const Duration(seconds: 4), () {
+        if (mounted) setState(() => _visible = false);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _hideTimer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final line = _line;
+    if (line == null) return const SizedBox.shrink();
+    return Positioned(
+      top: 18,
+      left: 18,
+      right: 18,
+      child: IgnorePointer(
+        child: AnimatedOpacity(
+          key: const Key('world-scene-entry-bubble'),
+          opacity: _visible ? 1 : 0,
+          duration: const Duration(milliseconds: 300),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: ComicSpeechBubble(
+                tail: ComicBubbleTail.left,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
+                child: Text(
+                  line,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 AssetManifestEntry? _sceneLight(
