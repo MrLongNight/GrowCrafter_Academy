@@ -44,3 +44,19 @@
 
 ## `CHAR-15J` · `P2` · `BLOCKED` — Optionale A-Pose-Generierung via Nano Banana 3
 - Wartet auf Gemini-API-Guthaben (`GITHUB2GEMINI_API_KEY`, `HTTP 402`).
+
+## `WLD-MAP-01` · `P0` · `OPEN` — Alle 15 fertigen `city_map`-Layer live rendern
+- **Ziel-Dateien:** `lib/ui/game/city_map_screen.dart`, `test/ui/game/city_map_layers_test.dart` (neu)
+- Aktiviert Verkehr, Fußgänger, Radfahrer, Brunnen, Dachdampf, Tag/Nacht & Regen aus `game_assets/runtime/scenes/city_map/` statt nur `city_master.webp`.
+
+## `WLD-UI-01` · `P1` · `OPEN` — `ComicSpeechBubble`-Oneliner (`S01`/`S02`/`S08`) & Tag/Nacht-Licht (`S03`/`S04`)
+- **Ziel-Dateien:** `lib/game/world_scene_stages.dart`, `test/game/scene_mood_and_oneliners_test.dart` (neu)
+- Kurze humorvolle Oneliner beim Betreten + dezente Tageszeit-/Zeltlicht-Tönung ohne Lesbarkeitsverlust.
+
+## `WLD-UI-02` · `P1` · `OPEN` — `Weedify`-Radio-Mini-Player & Wohnzimmer-Trophäenregal (`S03`)
+- **Ziel-Dateien:** `lib/ui/game/grow_room_screen.dart`, `lib/ui/game/world_stage_screen.dart`, `test/ui/game/homebase_props_test.dart` (neu)
+- Kleines Radio-Widget (`lib/app/radio_catalog.dart`) und sichtbares Urkunden-/Erfolg-Regal in `S03_wohnzimmer`.
+
+## `WLD-MINI-01` · `P1` · `OPEN` — Minispiel-Overlay + Pfand- & Recycling-Sortier-Run (`S08`/`S10`)
+- **Ziel-Dateien:** `lib/ui/minigames/recycling_sort_game.dart` (neu), `test/ui/minigames/recycling_sort_game_test.dart` (neu)
+- Wiederverwendbares 30-Sek.-Minispiel-Overlay (immer verfügbar, 0 % Weed, `Coins`-Reward via `SideQuestService`).

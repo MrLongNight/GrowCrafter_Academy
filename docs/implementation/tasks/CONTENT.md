@@ -9,3 +9,27 @@
 
 ## `AUDIO-03` · `P2` · `BLOCKED` — TTS / Voice (`qwen3-tts`)
 - Geparkt für Stufe 3/5 (nicht gestrichen).
+
+## `CNT-QUEST-01` · `P1` · `OPEN` — Datenpaket für 5 immer zugängliche Alltags-Sidequests (DE/EN, `needsReview`)
+- **Ziel-Dateien:** `docs/content_review/quests/everyday_sidequests.json` (neu)
+- 5 normale Alltags-Sidequests (0 % Weed-Bezug, Texte DE/EN, Minispiel-Typ, Belohnungsbereich, `reviewStatus: needsReview`).
+
+## `CNT-QUEST-02` · `P1` · `OPEN` — Datenpaket für 6 temporäre Glücks-Events (DE/EN, `needsReview`)
+- **Ziel-Dateien:** `docs/content_review/quests/lucky_encounters.json` (neu)
+- 6 zeit-/orts-/wetterabhängige Glücks-Events (Entlaufener Hund, Regen-Kurier, Straßenmusiker, Flohmarkt, Zeitungsrunde, Einkaufstüten; `needsReview`).
+
+## `CNT-DIALOG-01` · `P2` · `OPEN` — 24 humorvolle Alltags-Oneliner für `S01`/`S02`/`S05`/`S06`/`S08` (DE/EN, `needsReview`)
+- **Ziel-Dateien:** `docs/content_review/dialogs/npc_oneliners.json` (neu)
+- Kurze, zitierfähige Comic-Sprüche für `ComicSpeechBubble` (DE/EN, `reviewStatus: needsReview`).
+
+## `CONTENT-46` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T9_E05`
+- **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E05_pool.json` (neu; Basis: `docs/content_review/t9/T9_E05.md`)
+- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
+
+## `CONTENT-47` · `P0` · `OPEN` — 35-Fragen-Stufenexam-Pool `T1_S1`
+- **Ziel-Dateien:** `docs/content_review/pools/exams/T1_S1_exam_pool.json` (neu; Basis: `docs/content_review/t1/T1_E01..06.md`)
+- 35 eindeutige Fragen quer über `T1_E01`–`T1_E06` (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
+
+## `CONTENT-48` · `P1` · `OPEN` — 35-Fragen-Stufenexam-Pool `T8_S1`
+- **Ziel-Dateien:** `docs/content_review/pools/exams/T8_S1_exam_pool.json` (neu; Basis: `docs/content_review/t8/T8_E01..04.md`)
+- 35 eindeutige Fragen quer über `T8_E01`–`T8_E04` ohne Klon-Freischaltung in 1.0 (`needsReview`). Nachweis: `audit_exam_pools.py` Exit 0.

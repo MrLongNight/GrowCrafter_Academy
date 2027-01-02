@@ -37,3 +37,27 @@
 
 ## `DEV-09` · `P1` · `BLOCKED` — Release-Signing & `.aab`-Workflow
 - Wartet auf Upload-Keystore-Secrets vom Nutzer. Danach `android/app/build.gradle.kts` + Release-Workflow (Upload-Key aus CI-Secrets, R8, `versionCode`, 16-KB-Page-Size).
+
+## `ENG-PLANT-01` · `P1` · `OPEN` — Deterministischer 3D-Pflanzen-Bauplan-Generator (reines Dart, `V7` B3)
+- **Ziel-Dateien:** `lib/core/sim/plant/plant_blueprint.dart` (neu), `test/core/sim/plant/plant_blueprint_test.dart` (neu)
+- Erzeugt ohne GPU deterministisch Nodien, Triebe, Blätter und Blüten aus Profil (`docs/architecture/plant_3d_profiles_v3_1.json`), Seed, Alter und Eingriffen (Topping/LST/Entlauben).
+
+## `ENG-JOB-01` · `P1` · `OPEN` — 4-stufige Job-Karriere (`JobDef`-Katalog inkl. 4h-Kurier + Regenbonus)
+- **Ziel-Dateien:** `lib/core/jobs/job_catalog.dart` (neu), `test/core/jobs/job_catalog_test.dart` (neu)
+- Warenlager (`S09`), Lieferfahrrad-Kurier (`4h Flex`, `+15 %` Regenbonus), Growshop-Aushilfe (`S01`, `-5 %` Rabatt) & Gewächshaus-Techniker inkl. Freischaltbedingungen & Tests.
+
+## `ENG-JOB-02` · `P2` · `OPEN` — Optionale Schicht-Pausen-Entscheidung (Überstunde `+25 %` vs. pünktlich heim)
+- **Ziel-Dateien:** `lib/core/economy/job_pay_service.dart`, `test/core/economy/job_overtime_test.dart` (neu)
+- Deterministische 1×/Schicht-Option für Bonus-Coins bei Überstunde ohne Verletzung der Start-/Endzeit-Invarianten.
+
+## `ENG-QUEST-01` · `P1` · `OPEN` — `SideQuestService` für immer zugängliche Alltags-Sidequests (0 % Weed)
+- **Ziel-Dateien:** `lib/core/economy/side_quest_service.dart` (neu), `test/core/economy/side_quest_service_test.dart` (neu)
+- Deterministische Auszahlung & Tages-Cap für Pfand-Sortieren, Paket-Tetris, Handwerkerhilfe, Kiosk-Stoßzeit & Hunde-Gassi über `Wallet`.
+
+## `ENG-QUEST-02` · `P1` · `OPEN` — `LuckyEncounterScheduler` für temporäre Glücks-Events (`RealClock` + `SeededRng`)
+- **Ziel-Dateien:** `lib/core/events/lucky_encounter_scheduler.dart` (neu), `test/core/events/lucky_encounter_scheduler_test.dart` (neu)
+- Berechnet offline-fähig deterministische 10–20-Min.-Zeitfenster nach Uhrzeit, Wochentag, Szene & Regen (`isRaining`) für seltene Alltags-Events.
+
+## `GAME-18` · `P2` · `OPEN` — `GrowshopService` & `SeedshopService` Atomaritäts-Tests
+- **Ziel-Dateien:** `test/core/economy/shop_atomicity_edge_cases_test.dart` (neu; lesend `lib/core/economy/growshop_service.dart`, `lib/core/economy/seedshop_service.dart`)
+- Prüft, dass fehlende Coins, gesperrte Kategorie oder volles 3-Topf-Limit keinen Teilzustand verändern.

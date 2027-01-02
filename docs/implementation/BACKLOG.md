@@ -6,30 +6,6 @@
 
 ## Reserve `ENGINE`
 
-## `ENG-PLANT-01` · `P1` · `OPEN` — Deterministischer 3D-Pflanzen-Bauplan-Generator (reines Dart, `V7` B3)
-- **Ziel-Dateien:** `lib/core/sim/plant/plant_blueprint.dart` (neu), `test/core/sim/plant/plant_blueprint_test.dart` (neu)
-- Erzeugt ohne GPU deterministisch Nodien, Triebe, Blätter und Blüten aus Profil (`docs/architecture/plant_3d_profiles_v3_1.json`), Seed, Alter und Eingriffen (Topping/LST/Entlauben).
-
-## `ENG-JOB-01` · `P1` · `OPEN` — 4-stufige Job-Karriere (`JobDef`-Katalog inkl. 4h-Kurier + Regenbonus)
-- **Ziel-Dateien:** `lib/core/jobs/job_catalog.dart` (neu), `test/core/jobs/job_catalog_test.dart` (neu)
-- Warenlager (`S09`), Lieferfahrrad-Kurier (`4h Flex`, `+15 %` Regenbonus), Growshop-Aushilfe (`S01`, `-5 %` Rabatt) & Gewächshaus-Techniker inkl. Freischaltbedingungen & Tests.
-
-## `ENG-JOB-02` · `P2` · `OPEN` — Optionale Schicht-Pausen-Entscheidung (Überstunde `+25 %` vs. pünktlich heim)
-- **Ziel-Dateien:** `lib/core/economy/job_pay_service.dart`, `test/core/economy/job_overtime_test.dart` (neu)
-- Deterministische 1×/Schicht-Option für Bonus-Coins bei Überstunde ohne Verletzung der Start-/Endzeit-Invarianten.
-
-## `ENG-QUEST-01` · `P1` · `OPEN` — `SideQuestService` für immer zugängliche Alltags-Sidequests (0 % Weed)
-- **Ziel-Dateien:** `lib/core/economy/side_quest_service.dart` (neu), `test/core/economy/side_quest_service_test.dart` (neu)
-- Deterministische Auszahlung & Tages-Cap für Pfand-Sortieren, Paket-Tetris, Handwerkerhilfe, Kiosk-Stoßzeit & Hunde-Gassi über `Wallet`.
-
-## `ENG-QUEST-02` · `P1` · `OPEN` — `LuckyEncounterScheduler` für temporäre Glücks-Events (`RealClock` + `SeededRng`)
-- **Ziel-Dateien:** `lib/core/events/lucky_encounter_scheduler.dart` (neu), `test/core/events/lucky_encounter_scheduler_test.dart` (neu)
-- Berechnet offline-fähig deterministische 10–20-Min.-Zeitfenster nach Uhrzeit, Wochentag, Szene & Regen (`isRaining`) für seltene Alltags-Events.
-
-## `GAME-18` · `P2` · `OPEN` — `GrowshopService` & `SeedshopService` Atomaritäts-Tests
-- **Ziel-Dateien:** `test/core/economy/shop_atomicity_edge_cases_test.dart` (neu; lesend `lib/core/economy/growshop_service.dart`, `lib/core/economy/seedshop_service.dart`)
-- Prüft, dass fehlende Coins, gesperrte Kategorie oder volles 3-Topf-Limit keinen Teilzustand verändern.
-
 ## `DEV-31` · `P2` · `OPEN` — `SaveRepository` & `DebouncedSaveTrigger` Fehler-/Retry-Tests
 - **Ziel-Dateien:** `test/data/save/save_trigger_edge_cases_test.dart` (neu; lesend `lib/data/save/save_trigger.dart`, `lib/data/save/save_repository.dart`)
 - Prüft Debounce-Zusammenführung, sauberes `dispose()` ohne Datenverlust und sichere Fehlerbehandlung bei Schreibfehlern.
@@ -107,22 +83,6 @@
 - Prüft exakte Ertragsberechnung und automatische Überschuss-Markierung ab `> 50 g` Trockengewicht.
 
 ## Reserve `WORLD`
-
-## `WLD-MAP-01` · `P0` · `OPEN` — Alle 15 fertigen `city_map`-Layer live rendern
-- **Ziel-Dateien:** `lib/ui/game/city_map_screen.dart`, `test/ui/game/city_map_layers_test.dart` (neu)
-- Aktiviert Verkehr, Fußgänger, Radfahrer, Brunnen, Dachdampf, Tag/Nacht & Regen aus `game_assets/runtime/scenes/city_map/` statt nur `city_master.webp`.
-
-## `WLD-UI-01` · `P1` · `OPEN` — `ComicSpeechBubble`-Oneliner (`S01`/`S02`/`S08`) & Tag/Nacht-Licht (`S03`/`S04`)
-- **Ziel-Dateien:** `lib/game/world_scene_stages.dart`, `test/game/scene_mood_and_oneliners_test.dart` (neu)
-- Kurze humorvolle Oneliner beim Betreten + dezente Tageszeit-/Zeltlicht-Tönung ohne Lesbarkeitsverlust.
-
-## `WLD-UI-02` · `P1` · `OPEN` — `Weedify`-Radio-Mini-Player & Wohnzimmer-Trophäenregal (`S03`)
-- **Ziel-Dateien:** `lib/ui/game/grow_room_screen.dart`, `lib/ui/game/world_stage_screen.dart`, `test/ui/game/homebase_props_test.dart` (neu)
-- Kleines Radio-Widget (`lib/app/radio_catalog.dart`) und sichtbares Urkunden-/Erfolg-Regal in `S03_wohnzimmer`.
-
-## `WLD-MINI-01` · `P1` · `OPEN` — Minispiel-Overlay + Pfand- & Recycling-Sortier-Run (`S08`/`S10`)
-- **Ziel-Dateien:** `lib/ui/minigames/recycling_sort_game.dart` (neu), `test/ui/minigames/recycling_sort_game_test.dart` (neu)
-- Wiederverwendbares 30-Sek.-Minispiel-Overlay (immer verfügbar, 0 % Weed, `Coins`-Reward via `SideQuestService`).
 
 ## `WLD-MINI-02` · `P1` · `OPEN` — Paket-Tetris (`S09`) & Kiosk-Stoßzeit (`S06`)
 - **Ziel-Dateien:** `lib/ui/minigames/packet_stack_game.dart` (neu), `test/ui/minigames/packet_stack_game_test.dart` (neu)
@@ -257,30 +217,6 @@
 - Formatiert Multi-Charakter-Pipeline-Läufe als kompakte Markdown-Tabelle inkl. Unit-Tests (ohne GPU).
 
 ## Reserve `CONTENT`
-
-## `CNT-QUEST-01` · `P1` · `OPEN` — Datenpaket für 5 immer zugängliche Alltags-Sidequests (DE/EN, `needsReview`)
-- **Ziel-Dateien:** `docs/content_review/quests/everyday_sidequests.json` (neu)
-- 5 normale Alltags-Sidequests (0 % Weed-Bezug, Texte DE/EN, Minispiel-Typ, Belohnungsbereich, `reviewStatus: needsReview`).
-
-## `CNT-QUEST-02` · `P1` · `OPEN` — Datenpaket für 6 temporäre Glücks-Events (DE/EN, `needsReview`)
-- **Ziel-Dateien:** `docs/content_review/quests/lucky_encounters.json` (neu)
-- 6 zeit-/orts-/wetterabhängige Glücks-Events (Entlaufener Hund, Regen-Kurier, Straßenmusiker, Flohmarkt, Zeitungsrunde, Einkaufstüten; `needsReview`).
-
-## `CNT-DIALOG-01` · `P2` · `OPEN` — 24 humorvolle Alltags-Oneliner für `S01`/`S02`/`S05`/`S06`/`S08` (DE/EN, `needsReview`)
-- **Ziel-Dateien:** `docs/content_review/dialogs/npc_oneliners.json` (neu)
-- Kurze, zitierfähige Comic-Sprüche für `ComicSpeechBubble` (DE/EN, `reviewStatus: needsReview`).
-
-## `CONTENT-46` · `P1` · `OPEN` — 20-Fragen-Unit-Pool `T9_E05`
-- **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E05_pool.json` (neu; Basis: `docs/content_review/t9/T9_E05.md`)
-- 20 Fragen gemäß Pool-Schema (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
-
-## `CONTENT-47` · `P0` · `OPEN` — 35-Fragen-Stufenexam-Pool `T1_S1`
-- **Ziel-Dateien:** `docs/content_review/pools/exams/T1_S1_exam_pool.json` (neu; Basis: `docs/content_review/t1/T1_E01..06.md`)
-- 35 eindeutige Fragen quer über `T1_E01`–`T1_E06` (`needsReview`, ≥ 3 unabhängige HTTPS-Quellen-Hosts). Nachweis: `audit_exam_pools.py` Exit 0.
-
-## `CONTENT-48` · `P1` · `OPEN` — 35-Fragen-Stufenexam-Pool `T8_S1`
-- **Ziel-Dateien:** `docs/content_review/pools/exams/T8_S1_exam_pool.json` (neu; Basis: `docs/content_review/t8/T8_E01..04.md`)
-- 35 eindeutige Fragen quer über `T8_E01`–`T8_E04` ohne Klon-Freischaltung in 1.0 (`needsReview`). Nachweis: `audit_exam_pools.py` Exit 0.
 
 ## `CONTENT-49` · `P1` · `OPEN` — 35-Fragen-Stufenexam-Pool `T9_S1`
 - **Ziel-Dateien:** `docs/content_review/pools/exams/T9_S1_exam_pool.json` (neu; Basis: `docs/content_review/t9/T9_E01..05.md`)
