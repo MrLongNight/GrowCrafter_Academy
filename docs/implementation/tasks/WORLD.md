@@ -50,7 +50,8 @@
 - Aktiviert Verkehr, Fußgänger, Radfahrer, Brunnen, Dachdampf, Tag/Nacht & Regen aus `game_assets/runtime/scenes/city_map/` statt nur `city_master.webp`.
 - **BLOCKED:** City-Map-Manifest weist visuelle Prüfung und Runtime-Freigabe weiterhin als pending aus; Import Summary bestätigt keinen abgeschlossenen Runtime-Import. Layer dürfen vor visueller Freigabe und Runtime-Promotion nicht in die App eingebunden werden.
 
-## `WLD-UI-01` · `P1` · `OPEN` — `ComicSpeechBubble`-Oneliner (`S01`/`S02`/`S08`) & Tag/Nacht-Licht (`S03`/`S04`)
+## `WLD-UI-01` · `P1` · `IN_PROGRESS` — `ComicSpeechBubble`-Oneliner (`S01`/`S02`/`S08`) & Tag/Nacht-Licht (`S03`/`S04`)
+- **Code-SHA:** `ab1738af5fee8c0c8378afe13f57c631f5d5573a`
 - **Ziel-Dateien:** `lib/game/world_scene_stages.dart`, `test/game/scene_mood_and_oneliners_test.dart` (neu)
 - Kurze humorvolle Oneliner beim Betreten + dezente Tageszeit-/Zeltlicht-Tönung ohne Lesbarkeitsverlust.
 
