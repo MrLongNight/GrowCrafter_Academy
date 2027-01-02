@@ -26,8 +26,9 @@
 - Prüft, dass alle Event-Subtypen (inkl. `CourseCompleted`, `EquipmentPurchased`, `SeedPlanted`, `PlantCarePerformed`, `GrowModeUnlocked`, `SaveRecovered`) nicht-leere DE/EN-Texte liefern.
 - Nachweis: `flutter test test/core/events/game_event_exhaustiveness_test.dart` grün.
 
-## `DEV-26` · `P2` · `IN_PROGRESS` — `AcademyProgressService` & `CurriculumProgressResolver` OR-Unlock-Randfälle
-- **Code-SHA:** `97d01d19649c23eb16a3aeaba927d4323620fd99`
+## `DEV-26` · `P2` · `READY_FOR_QM` — `AcademyProgressService` & `CurriculumProgressResolver` OR-Unlock-Randfälle
+- **Code-SHA:** `e09bf07e2f56831d3b26df72e4481b0d4e32d933`
+- **CI-RUN:** [DEV · Build Pipeline #773 (53319349054)](https://github.com/MrLongNight/GrowCrafter_Academy/actions/runs/53319349054) — SUCCESS
 - **Ziel-Dateien:** `test/core/academy/academy_unlock_edge_cases_test.dart` (neu; lesend `lib/core/academy/academy_progress_service.dart`, `lib/data/content/curriculum_progress_resolver.dart`)
 - Randfälle zu `D-061`/`D-062`: OR-Semantik auf `unlock_any_of`, leere Listen, unbekannte IDs, Tier-1-Abschluss schaltet Grow-Modus frei.
 - Nachweis: `flutter test test/core/academy/academy_unlock_edge_cases_test.dart` grün.
@@ -84,6 +85,7 @@
 - **Ziel-Dateien:** `test/core/time/local_time_dst_test.dart` (neu; lesend `lib/core/time/local_time_view.dart`, `lib/core/time/sim_clock.dart`)
 - Testet Sommer-/Winterzeit-Übergänge (Europe/Berlin) ohne negative Dauern oder verschobene Tagesgrenzen.
 
-## `DEV-33` · `P1` · `OPEN` — `SaveMigration` Versions-Sprung- & Fallback-Tests
-- **Ziel-Dateien:** `test/data/save/save_migration_edge_cases_test.dart` (neu; lesend `lib/data/save/`)
-- Prüft Migration älterer Save-Schemata, unbekannte Felder und sichere Wiederherstellung ohne Datenverlust.
+## `DEV-33` · `P1` · `IN_PROGRESS` — `SaveMigration` Versions-Sprung- & Fallback-Tests
+- **Code-SHA:** `aaecfdb8c217878eaccc6905c3b8ccbaf05baf8b`
+- **Ziel-Dateien:** `test/data/save/save_migration_edge_cases_test.dart` (neu; lesend `lib/core/state/save_migrator.dart`, `lib/data/save/save_repository.dart`)
+- Prüft den Migrationspfad v1→v10 und v9-Fallbacks, unbekannte Felder, unveränderte Eingabedaten sowie die sichere Ablehnung ungültiger und zukünftiger Save-Schemata.
