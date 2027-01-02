@@ -81,7 +81,7 @@
 
 ## `DEV-30` · `P2` · `IN_PROGRESS` — `CourseUnlockService` Mehrstufen- & Seminar-Tests
 - **Status:** `IN_PROGRESS`
-- **Code-SHA:** `138353a2e003d9722bb57057636237de7270d76f`
+- **Code-SHA:** `5930f2d5f461f58aeb8c9c41992474b0e6ff8c45`
 - **Ziel-Dateien:** `test/core/courses/course_unlock_edge_cases_test.dart` (neu; lesend `lib/core/courses/course_unlock_service.dart`)
 - Prüft Vorbedingungen über mehrere Stufen, parallele Freischaltpfade und Ablehnung bei nicht bestandener Prüfung.
 
