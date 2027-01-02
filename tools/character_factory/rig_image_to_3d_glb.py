@@ -10,6 +10,7 @@ Usage (headless Blender):
     [--fbx-out /tmp/character_mixamo_ready.fbx]
 """
 import argparse
+import json
 import math
 import os
 import sys
@@ -19,6 +20,12 @@ from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from head_preserving_decimate import decimate_preserving_head  # noqa: E402
+from pose2d_landmarks import (  # noqa: E402
+    build_rig_landmarks,
+    measure_cutout_pose,
+    rigid_accessory_binding,
+    weight_regions,
+)
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DEFAULT_UAL_GLTF = os.path.join(
@@ -119,6 +126,15 @@ def parse_args():
     p.add_argument("--target-height", type=float, required=True, help="Standing height in meters (required; pass targetHeight from the queue).")
     p.add_argument("--yaw-deg", type=float, default=0.0, help="Optional Z rotation in degrees to align front to -Y.")
     p.add_argument("--sample-step", type=int, default=2, help="Keyframe sample step (2 = compact & smooth).")
+    p.add_argument("--cutout", default="", help="Optional A-pose cutout RGBA PNG for 2D pose measurement.")
+    p.add_argument("--character-id", default="", help="Character ID (enables rigid accessory binding for c02/c06).")
+    p.add_argument(
+        "--weights",
+        choices=("auto", "transfer", "distance"),
+        default="auto",
+        help="auto/transfer = UAL Data Transfer weights with distance fallback; distance = distance weights only.",
+    )
+    p.add_argument("--report", default="", help="Optional JSON report path (pose, weights, clips).")
     return p.parse_args(argv)
 
 
@@ -211,8 +227,14 @@ def import_and_clean_character(src_glb, target_tris, target_height, yaw_deg=0.0)
     return char
 
 
-def measure_character_landmarks(char):
-    """Measure symmetric landmarks directly from Blender Z-up mesh vertices."""
+def measure_character_landmarks(char, pose=None):
+    """Measure landmarks from Blender Z-up mesh vertices, or from a measured 2D cutout pose."""
+    if pose is not None:
+        zs = [float(v.co.z) for v in char.data.vertices]
+        raw = build_rig_landmarks(pose, max(zs) - min(zs))
+        return {
+            key: (Vector(value) if isinstance(value, tuple) else value) for key, value in raw.items()
+        }
     verts = np.array([v.co[:] for v in char.data.vertices], dtype=np.float64)
     z_min = float(verts[:, 2].min())
     z_max = float(verts[:, 2].max())
@@ -347,16 +369,180 @@ def point_to_segment_dist(pts, a, b):
     return np.linalg.norm(pts - proj, axis=1)
 
 
-def assign_clean_plane_separated_weights(char, arm_obj, scale):
+def _legacy_weight_regions(scale):
+    """Fallback thresholds of the pre-RIG-01 plane-separated distance weighting."""
+    return {
+        "arm_x": 0.235 * scale,
+        "arm_z": (0.65 * scale, 1.44 * scale),
+        "shoulder_blend_x": (0.16 * scale, 0.27 * scale),
+        "shoulder_blend_z": (1.24 * scale, 1.47 * scale),
+        "head_z": 1.54 * scale,
+        "solid_head_z": 1.60 * scale,
+        "leg_z": 0.86 * scale,
+        "foot_z": 0.09 * scale,
+        "strict_arm_x": 0.255 * scale,
+        "strict_arm_z": (0.65 * scale, 1.26 * scale),
+        "strict_torso_x": 0.225 * scale,
+        "strict_torso_z": 1.26 * scale,
+        "scale": scale,
+    }
+
+
+def transfer_ual_reference_weights(char, ual_gltf, target_height, arm_angle):
+    """Copy weights from the CC0 UAL mannequin (posed to the measured A-pose) via Data Transfer.
+
+    Returns (weights or None, stats). The mannequin sits in T-pose, so its upper arms are
+    rotated down by the measured arm angle and the pose is baked before the transfer.
     """
-    Hard anatomical region masks BEFORE edge smoothing eliminate rubber-band bleed
-    between arms/hands, torso/jacket/hips, and shoes.
+    from mathutils import Matrix
+
+    if not os.path.isfile(ual_gltf):
+        print(f"[rig] UAL reference missing ({ual_gltf}); distance weighting fallback.")
+        return None, {"enabled": False, "reason": "ual_missing"}
+    before_objects = set(bpy.data.objects)
+    before_actions = set(bpy.data.actions)
+    bpy.ops.import_scene.gltf(filepath=ual_gltf)
+    new_objects = [o for o in bpy.data.objects if o not in before_objects]
+    src_mesh = next((o for o in new_objects if o.type == "MESH" and len(o.vertex_groups) > 0), None)
+    src_arm = next((o for o in new_objects if o.type == "ARMATURE"), None)
+    if src_mesh is None or src_arm is None:
+        for o in new_objects:
+            bpy.data.objects.remove(o, do_unlink=True)
+        for act in set(bpy.data.actions) - before_actions:
+            bpy.data.actions.remove(act)
+        return None, {"enabled": False, "reason": "ual_reference_missing"}
+
+    stats = {
+        "enabled": True,
+        "source_mesh": src_mesh.name,
+        "source_vertices": len(src_mesh.data.vertices),
+        "arm_angle_deg": round(math.degrees(arm_angle), 1),
+    }
+
+    # 1) Rotate the T-pose upper arms down around the shoulder joints to the measured A-pose.
+    for name, sign in (("DEF-upper_arm.L", 1.0), ("DEF-upper_arm.R", -1.0)):
+        pb = src_arm.pose.bones.get(name)
+        if pb is None:
+            continue
+        head = pb.matrix.translation.copy()
+        rot = Matrix.Translation(head) @ Matrix.Rotation(sign * arm_angle, 4, "Y") @ Matrix.Translation(-head)
+        pb.matrix = rot @ pb.matrix
+        bpy.context.view_layer.update()
+
+    # 2) Bake the armature pose into the mannequin mesh and drop the source rig.
+    src_mesh.parent = None
+    src_mesh.matrix_world = Matrix.Identity(4)
+    bpy.ops.object.select_all(action="DESELECT")
+    src_mesh.select_set(True)
+    bpy.context.view_layer.objects.active = src_mesh
+    for modifier in list(src_mesh.modifiers):
+        if modifier.type == "ARMATURE":
+            bpy.ops.object.modifier_apply(modifier=modifier.name)
+    for obj in new_objects:
+        if obj != src_mesh and obj.name in bpy.data.objects:
+            bpy.data.objects.remove(obj, do_unlink=True)
+
+    # 3) Scale/translate the mannequin into the character's box (height, feet z, x/y centre).
+    mesh = src_mesh.data
+    coords = [v.co.copy() for v in mesh.vertices]
+    src_xs = [float(v.x) for v in coords]
+    src_ys = [float(v.y) for v in coords]
+    src_zs = [float(v.z) for v in coords]
+    src_height = max(1e-4, max(src_zs) - min(src_zs))
+    sf = float(target_height) / src_height
+    x_mid = 0.5 * (min(src_xs) + max(src_xs))
+    y_mid = 0.5 * (min(src_ys) + max(src_ys))
+    z_min = min(src_zs)
+    char_world = [char.matrix_world @ v.co for v in char.data.vertices]
+    char_ys = [float(p.y) for p in char_world]
+    char_zs = [float(p.z) for p in char_world]
+    char_y_mid = 0.5 * (min(char_ys) + max(char_ys))
+    char_z_min = min(char_zs)
+    for v in mesh.vertices:
+        p = coords[v.index]
+        v.co = (
+            (float(p.x) - x_mid) * sf,
+            (float(p.y) - y_mid) * sf + char_y_mid,
+            (float(p.z) - z_min) * sf + char_z_min,
+        )
+    mesh.update()
+    stats.update(
+        {
+            "source_height_m": round(src_height, 4),
+            "scale_factor": round(sf, 4),
+            "posed_to_apose": True,
+        }
+    )
+
+    # 4) Data Transfer of the vertex-group weights from the mannequin onto the character.
+    for bn in KEEP_BONES:
+        if bn not in char.vertex_groups:
+            char.vertex_groups.new(name=bn)
+    modifier = char.modifiers.new("UALWeights", "DATA_TRANSFER")
+    modifier.object = src_mesh
+    modifier.use_vert_data = True
+    modifier.data_types_verts = {"VGROUP_WEIGHTS"}
+    modifier.vert_mapping = "POLYINTERP_NEAREST"
+    modifier.layers_vgroup_select_src = "ALL"
+    modifier.layers_vgroup_select_dst = "NAME"
+    bpy.ops.object.select_all(action="DESELECT")
+    char.select_set(True)
+    bpy.context.view_layer.objects.active = char
+    bpy.ops.object.modifier_apply(modifier=modifier.name)
+
+    # 5) Read the transferred weights for the 22 kept bones; uncovered verts stay 0 (fallback).
+    bone_idx = {name: i for i, name in enumerate(KEEP_BONES)}
+    group_names = {g.index: g.name for g in char.vertex_groups}
+    weights = np.zeros((len(char.data.vertices), len(KEEP_BONES)), dtype=np.float64)
+    for v in char.data.vertices:
+        for g in v.groups:
+            name = group_names.get(g.group)
+            if name in bone_idx:
+                weights[v.index, bone_idx[name]] = float(g.weight)
+    sums = weights.sum(axis=1)
+    covered = sums > 0.05
+    stats.update(
+        {
+            "transferred_vertices": int(covered.sum()),
+            "covered_ratio": round(float(covered.mean()), 4) if len(covered) else 0.0,
+            "mean_weight_sum": round(float(sums.mean()), 4) if len(sums) else 0.0,
+        }
+    )
+
+    # 6) Remove the temporary mannequin and its imported actions.
+    bpy.data.objects.remove(src_mesh, do_unlink=True)
+    for act in set(bpy.data.actions) - before_actions:
+        bpy.data.actions.remove(act)
+    print(
+        f"[rig] UAL Data Transfer: {stats['transferred_vertices']}/{len(char.data.vertices)} "
+        f"verts covered ({stats['covered_ratio'] * 100:.1f}%), arm angle {stats['arm_angle_deg']} deg"
+    )
+    return weights, stats
+
+
+def assign_clean_plane_separated_weights(
+    char,
+    arm_obj,
+    scale,
+    *,
+    landmarks=None,
+    region=None,
+    transferred=None,
+    character_id="",
+    report=None,
+):
+    """
+    Assign skin weights: transferred UAL reference weights where available, otherwise the
+    plane-separated distance weighting (fallback only) with region masks from the measured
+    2D pose. Hard masks before edge smoothing eliminate rubber-band bleed between
+    arms/hands, torso/jacket/hips, and shoes; rigid accessories bind to one bone.
     """
     mesh = char.data
     n_verts = len(mesh.vertices)
     pts = np.array([v.co[:] for v in mesh.vertices], dtype=np.float64)
     b_idx = {n: i for i, n in enumerate(KEEP_BONES)}
     n_bones = len(KEEP_BONES)
+    r = region if region is not None else _legacy_weight_regions(scale)
 
     segs = {}
     for bn in KEEP_BONES:
@@ -366,20 +552,28 @@ def assign_clean_plane_separated_weights(char, arm_obj, scale):
             np.array(b.tail_local[:], dtype=np.float64),
         )
 
-    xs = pts[:, 0] / scale
-    zs = pts[:, 2] / scale
+    xs = pts[:, 0]
+    zs = pts[:, 2]
     abs_x = np.abs(xs)
+    arm_x = float(r["arm_x"])
+    arm_z0, arm_z1 = (float(v) for v in r["arm_z"])
+    sbx0, sbx1 = (float(v) for v in r["shoulder_blend_x"])
+    sbz0, sbz1 = (float(v) for v in r["shoulder_blend_z"])
+    head_z = float(r["head_z"])
+    solid_head_z = float(r["solid_head_z"])
+    leg_z = float(r["leg_z"])
+    foot_z = float(r["foot_z"])
 
-    is_arm_L = (xs > 0.235) & (zs > 0.65) & (zs < 1.44)
-    is_arm_R = (xs < -0.235) & (zs > 0.65) & (zs < 1.44)
-    is_sh_blend_L = (xs > 0.16) & (xs <= 0.27) & (zs >= 1.24) & (zs <= 1.47)
-    is_sh_blend_R = (xs < -0.16) & (xs >= -0.27) & (zs >= 1.24) & (zs <= 1.47)
-    is_head = zs >= 1.54
-    is_leg_L = (zs < 0.86) & (xs >= 0.0) & (~is_arm_L)
-    is_leg_R = (zs < 0.86) & (xs < 0.0) & (~is_arm_R)
+    is_arm_L = (xs > arm_x) & (zs > arm_z0) & (zs < arm_z1)
+    is_arm_R = (xs < -arm_x) & (zs > arm_z0) & (zs < arm_z1)
+    is_sh_blend_L = (xs > sbx0) & (xs <= sbx1) & (zs >= sbz0) & (zs <= sbz1)
+    is_sh_blend_R = (xs < -sbx0) & (xs >= -sbx1) & (zs >= sbz0) & (zs <= sbz1)
+    is_head = zs >= head_z
+    is_leg_L = (zs < leg_z) & (xs >= 0.0) & (~is_arm_L)
+    is_leg_R = (zs < leg_z) & (xs < 0.0) & (~is_arm_R)
     is_torso = (~is_arm_L) & (~is_arm_R) & (~is_head) & (~is_leg_L) & (~is_leg_R)
 
-    W = np.zeros((n_verts, n_bones), dtype=np.float64)
+    W_dist = np.zeros((n_verts, n_bones), dtype=np.float64)
 
     def add_group(mask, allowed_bones, power=4.5, eps=0.015):
         if not np.any(mask):
@@ -389,22 +583,22 @@ def assign_clean_plane_separated_weights(char, arm_obj, scale):
         inv = 1.0 / ((dists + eps * scale) ** power)
         inv /= inv.sum(axis=1, keepdims=True)
         for j, bn in enumerate(allowed_bones):
-            W[mask, b_idx[bn]] += inv[:, j]
+            W_dist[mask, b_idx[bn]] += inv[:, j]
 
     add_group(is_head, ["DEF-neck", "DEF-head"], power=5.0)
-    W[zs >= 1.60, :] = 0.0
-    W[zs >= 1.60, b_idx["DEF-head"]] = 1.0
+    W_dist[zs >= solid_head_z, :] = 0.0
+    W_dist[zs >= solid_head_z, b_idx["DEF-head"]] = 1.0
 
     add_group(is_arm_L, ["DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L"], power=5.0)
     add_group(is_arm_R, ["DEF-upper_arm.R", "DEF-forearm.R", "DEF-hand.R"], power=5.0)
 
     add_group(is_leg_L, ["DEF-hips", "DEF-thigh.L", "DEF-shin.L", "DEF-foot.L", "DEF-toe.L"], power=5.0)
     add_group(is_leg_R, ["DEF-hips", "DEF-thigh.R", "DEF-shin.R", "DEF-foot.R", "DEF-toe.R"], power=5.0)
-    foot_L = is_leg_L & (zs < 0.09)
-    foot_R = is_leg_R & (zs < 0.09)
-    W[foot_L, :] = 0.0
+    foot_L = is_leg_L & (zs < foot_z)
+    foot_R = is_leg_R & (zs < foot_z)
+    W_dist[foot_L, :] = 0.0
     add_group(foot_L, ["DEF-foot.L", "DEF-toe.L"], power=6.0)
-    W[foot_R, :] = 0.0
+    W_dist[foot_R, :] = 0.0
     add_group(foot_R, ["DEF-foot.R", "DEF-toe.R"], power=6.0)
 
     add_group(
@@ -413,15 +607,25 @@ def assign_clean_plane_separated_weights(char, arm_obj, scale):
         power=4.5,
     )
     if np.any(is_sh_blend_L):
-        W[is_sh_blend_L, :] = 0.0
+        W_dist[is_sh_blend_L, :] = 0.0
         add_group(is_sh_blend_L, ["DEF-spine.003", "DEF-shoulder.L", "DEF-upper_arm.L"], power=4.0)
     if np.any(is_sh_blend_R):
-        W[is_sh_blend_R, :] = 0.0
+        W_dist[is_sh_blend_R, :] = 0.0
         add_group(is_sh_blend_R, ["DEF-spine.003", "DEF-shoulder.R", "DEF-upper_arm.R"], power=4.0)
 
-    rs = W.sum(axis=1, keepdims=True)
+    rs = W_dist.sum(axis=1, keepdims=True)
     rs[rs < 1e-10] = 1.0
-    W /= rs
+    W_dist /= rs
+
+    if transferred is not None:
+        sums = transferred.sum(axis=1)
+        covered = sums > 0.05
+        W = W_dist.copy()
+        if np.any(covered):
+            W[covered] = transferred[covered] / sums[covered][:, None]
+    else:
+        covered = np.zeros(n_verts, dtype=bool)
+        W = W_dist
 
     edges = np.array([e.vertices[:] for e in mesh.edges], dtype=np.int32)
     adj_count = np.zeros(n_verts, dtype=np.float64)
@@ -429,9 +633,13 @@ def assign_clean_plane_separated_weights(char, arm_obj, scale):
     np.add.at(adj_count, edges[:, 1], 1.0)
     adj_count[adj_count < 1.0] = 1.0
 
-    strict_arm_L = (xs > 0.255) & (zs > 0.65) & (zs < 1.26)
-    strict_arm_R = (xs < -0.255) & (zs > 0.65) & (zs < 1.26)
-    strict_torso = (abs_x < 0.225) & (zs < 1.26)
+    strict_arm_x = float(r["strict_arm_x"])
+    strict_arm_z0, strict_arm_z1 = (float(v) for v in r["strict_arm_z"])
+    strict_torso_x = float(r["strict_torso_x"])
+    strict_torso_z = float(r["strict_torso_z"])
+    strict_arm_L = (xs > strict_arm_x) & (zs > strict_arm_z0) & (zs < strict_arm_z1)
+    strict_arm_R = (xs < -strict_arm_x) & (zs > strict_arm_z0) & (zs < strict_arm_z1)
+    strict_torso = (abs_x < strict_torso_x) & (zs < strict_torso_z)
     arm_L_bones = [b_idx["DEF-upper_arm.L"], b_idx["DEF-forearm.L"], b_idx["DEF-hand.L"]]
     arm_R_bones = [b_idx["DEF-upper_arm.R"], b_idx["DEF-forearm.R"], b_idx["DEF-hand.R"]]
 
@@ -453,6 +661,16 @@ def assign_clean_plane_separated_weights(char, arm_obj, scale):
         rs[rs < 1e-10] = 1.0
         W /= rs
 
+    # Rigid accessories (bag c02, glasses c06) bind 100% to one bone after smoothing.
+    rigid_stats = {"character_id": character_id, "part": "", "bone": "", "vertices": 0}
+    if character_id:
+        height = float(landmarks["height"]) if landmarks is not None else float(zs.max() - zs.min())
+        bone, indices, part = rigid_accessory_binding(character_id, pts, height)
+        if bone is not None and bone in b_idx and indices:
+            W[indices, :] = 0.0
+            W[indices, b_idx[bone]] = 1.0
+        rigid_stats.update({"part": part, "bone": bone or "", "vertices": len(indices)})
+
     # Keep max 4 influences per vertex (glTF standard)
     for v_i in range(n_verts):
         row = W[v_i]
@@ -464,6 +682,9 @@ def assign_clean_plane_separated_weights(char, arm_obj, scale):
         if s_row > 1e-10:
             row /= s_row
 
+    for bn in KEEP_BONES:
+        if bn in char.vertex_groups:
+            char.vertex_groups.remove(char.vertex_groups[bn])
     vgs = {bn: char.vertex_groups.new(name=bn) for bn in KEEP_BONES}
     for j, bn in enumerate(KEEP_BONES):
         nz = np.where(W[:, j] > 0.004)[0]
@@ -474,7 +695,21 @@ def assign_clean_plane_separated_weights(char, arm_obj, scale):
     char.parent = arm_obj
     mod = char.modifiers.new("Armature", "ARMATURE")
     mod.object = arm_obj
-    print(f"[rig] Assigned clean plane-separated weights to {n_verts} verts across {n_bones} bones.")
+    if report is not None:
+        report.update(
+            {
+                "source": "ual-data-transfer+distance-fallback" if transferred is not None else "distance-fallback",
+                "transferred_vertices": int(covered.sum()),
+                "fallback_vertices": int((~covered).sum()),
+                "rigid_accessory": rigid_stats,
+            }
+        )
+    print(
+        f"[rig] Assigned weights to {n_verts} verts across {n_bones} bones "
+        f"(source={report.get('source') if report is not None else 'distance-fallback'}, "
+        f"transferred={int(covered.sum())}, fallback={int((~covered).sum())}, "
+        f"rigid={rigid_stats['part'] or 'none'}:{rigid_stats['vertices']})."
+    )
 
 
 def retarget_ual_animations(target_arm, ual_gltf, sample_step=2):
@@ -647,9 +882,36 @@ def main():
         )
         print(f"[export] Wrote Mixamo-ready FBX: {args.fbx_out} ({os.path.getsize(args.fbx_out):,} bytes)")
 
-    lm = measure_character_landmarks(char)
+    pose = None
+    pose_summary = None
+    if args.cutout:
+        pose = measure_cutout_pose(args.cutout)
+        pose_summary = {k: round(float(v), 4) for k, v in pose.items()}
+        print(f"[pose] 2D cutout pose: {pose_summary}")
+    lm = measure_character_landmarks(char, pose)
+    arm_angle = math.atan2(
+        float(lm["sh_L"].z) - float(lm["el_L"].z), float(lm["el_L"].x) - float(lm["sh_L"].x)
+    )
     arm_obj = create_apose_armature(lm)
-    assign_clean_plane_separated_weights(char, arm_obj, lm["scale"])
+    transferred = None
+    transfer_stats = None
+    if args.weights in ("auto", "transfer"):
+        transferred, transfer_stats = transfer_ual_reference_weights(
+            char, args.ual, args.target_height, arm_angle
+        )
+    region = weight_regions(lm) if pose is not None else None
+    weights_report = {}
+    assign_clean_plane_separated_weights(
+        char,
+        arm_obj,
+        lm["scale"],
+        landmarks=lm,
+        region=region,
+        transferred=transferred,
+        character_id=args.character_id,
+        report=weights_report,
+    )
+    weights_report["transfer"] = transfer_stats
 
     baked = retarget_ual_animations(arm_obj, args.ual, args.sample_step)
     print(f"[ual] Baked {len(baked)} animations: {baked}")
@@ -676,6 +938,28 @@ def main():
 
     if args.qa_dir:
         render_qa_shots(arm_obj, args.qa_dir)
+
+    if args.report:
+        report_data = {
+            "task": "D3D-RIG-01",
+            "character_id": args.character_id,
+            "src": args.src,
+            "out": args.out,
+            "height_m": round(float(args.target_height), 4),
+            "target_tris": int(args.target_tris),
+            "cutout": args.cutout,
+            "pose_2d": pose_summary,
+            "weights": weights_report,
+            "clips": list(baked),
+            "qa_dir": args.qa_dir,
+            "output_bytes": os.path.getsize(args.out) if os.path.isfile(args.out) else 0,
+        }
+        report_dir = os.path.dirname(os.path.abspath(args.report))
+        if report_dir:
+            os.makedirs(report_dir, exist_ok=True)
+        with open(args.report, "w", encoding="utf-8") as handle:
+            json.dump(report_data, handle, indent=2, ensure_ascii=False)
+        print(f"[report] Wrote {args.report}")
 
 
 if __name__ == "__main__":
