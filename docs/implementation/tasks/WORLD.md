@@ -66,3 +66,7 @@
 ## `WLD-MINI-02` · `P1` · `OPEN` — Paket-Tetris (`S09`) & Kiosk-Stoßzeit (`S06`)
 - **Ziel-Dateien:** `lib/ui/minigames/packet_stack_game.dart` (neu), `test/ui/minigames/packet_stack_game_test.dart` (neu)
 - Kompakte 40–45-Sek.-Alltags-Minispiele für Coins außerhalb der Schicht.
+
+## `WLD-MINI-03` · `P1` · `OPEN` — Temporäre Glücks-Events UI (Hinweis-Pin + Zeitungsrunde / Entlaufener Hund)
+- **Ziel-Dateien:** `lib/ui/minigames/lucky_encounter_sheet.dart` (neu), `test/ui/minigames/lucky_encounter_sheet_test.dart` (neu)
+- Zeigt den aktiven Szenen-Hinweis-Pin nur im echten Zeit-/Wetterfenster (`LuckyEncounterScheduler`) inkl. Briefkasten-Zielwurf-Minispiel.
