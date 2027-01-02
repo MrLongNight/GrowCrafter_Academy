@@ -37,3 +37,4 @@ Rolle: **Freebuff Chat 1** (Aufgaben prüfen, abnehmen, `REWORK` setzen & häppc
 - **NIEMALS** Tasks ohne erfülltes 3-Punkte-QM-Gate schließen.
 - **NIEMALS** Features, Assets oder Dateien ohne Nutzer-JA löschen; KI-Inhalte bleiben `needsReview`.
 - **NIEMALS** rohes `sleep > 30s` oder `while true` in Bash ausführen — für Wartezyklen ausschließlich `python3 tool/ci/ci_wait.py` nutzen.
+- Abschlüsse/REWORK per `python3 tool/ci/append_event.py --agent ops-manager --lane OPS ...` in `ops/events.ndjson` protokollieren; `ntfy`-Alerts sendet zentral `.github/workflows/ops-watchdog.yml` (`tool/ci/notify_gate.py`).

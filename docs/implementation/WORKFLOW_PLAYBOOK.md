@@ -58,3 +58,7 @@ Skill-Dateien liegen direkt im Repo unter `.agents/skills/gca-engine|gca-world|g
 - `/gca fix` — Direkter CI-Fix auf `main` (Fallback für Freebuff Chat 2).
 - `/gca apk` — Manueller `DEV · Build Pipeline`-Lauf auf `main`.
 - `/gca ja <ID>` / `/gca nein <ID>` — Offene Nutzer-Entscheidung schließen und in der Lane umsetzen.
+
+## Smart Alerts (`ntfy`) & Event-Log
+- **Zentrales Push-Gate:** [`.github/workflows/ops-watchdog.yml`](../../.github/workflows/ops-watchdog.yml) (`tool/ci/notify_gate.py`) läuft alle 30 Min. + nach `DEV · Build Pipeline` / `CHAR · Kaggle GPU Pipeline` (0 LLM-Tokens, mit Deduplizierung). Voraussetzung: Secret `NTFY_TOPIC` in GitHub *Settings → Secrets and variables → Actions* anlegen.
+- **Event-Log:** `ops/events.ndjson` (append-only, 1 kompakte JSON-Zeile pro Ereignis via `python3 tool/ci/append_event.py`).

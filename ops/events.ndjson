@@ -1,0 +1,2 @@
+{"ts":"2027-01-01T23:36:00Z","agent":"char-kaggle","lane":"WORLD","task":"CHAR-15F","event":"REVIEW","sha":"29c9226","run_id":"53216855790","note":"c01 face projection sheet ready (2.54 MB, 14999 tris)"}
+{"ts":"2027-01-01T23:44:00Z","agent":"char-kaggle","lane":"WORLD","task":"CHAR-15I","event":"REVIEW","sha":"29c9226","run_id":"53216885930","note":"c07 full_character sheet ready (2.60 MB, 15000 tris; auto face_crop too tall)"}

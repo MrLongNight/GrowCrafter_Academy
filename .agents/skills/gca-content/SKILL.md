@@ -27,6 +27,7 @@ Du bist der **`CONTENT`-Spezialist** für das GitHub-Repository `MrLongNight/Gro
    - KCanG-Bezug sachlich korrekt als Bildungsinhalt; keine Kauf-/Handlungsempfehlungen.
 4. **Echte fachliche Blocker:** max. 1 Bullet `BLOCKED` in `CONTENT.md` eintragen und sofort den nächsten `OPEN`-Task wählen.
 5. **Keine Löschungen** von Features, Assets oder Dateien ohne explizites Nutzer-`JA`.
+- Optional bei Statuswechsel 1 kompakte JSON-Zeile an `ops/events.ndjson` anhängen (`{"ts":"...","agent":"gca-content","lane":"CONTENT","task":"...","event":"...","sha":"..."}`).
 
 ## Output (exakt 1 Zeile)
 `CONTENT · <TASK-ID> · <STATUS> · <SHA> · <CI-RUN>`

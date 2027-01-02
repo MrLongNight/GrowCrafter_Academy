@@ -15,14 +15,14 @@
 - **Ziel-Dateien:** `lib/game/plant_3d_tent_overlay.dart`, `tool/assets/validate_plant_shader.py` (nach `WORLD-20`)
 - `game_assets/shaders/plant_comic.fmat` liegt bereits regelkonform unter `game_assets/shaders/`; offen ist nur noch die Laufzeit-Materialbindung in `plant_3d_tent_overlay.dart` mit PBR-Fallback + Test.
 
-## `CHAR-15I` · `P0` · `IN_PROGRESS` — TRELLIS.2-Parameter optimieren & 2. Testlauf mit nächstem Charakterbild
+## `CHAR-15I` · `P0` · `REVIEW` — TRELLIS.2-Parameter optimieren & 2. Testlauf mit nächstem Charakterbild
 - **Code-SHA:** `4b3a261d9a1e505921df2855c31ce27c0bcd9a80`
 - **Ziel-Datei:** `tools/character_factory/kaggle/trellis2_infer.py`
-- 2. Testlauf (`full_character`, `c07_frau_dutt_bomberjacke/apose.jpg`, `face_crop=auto`) über `char-kaggle.yml` angestoßen.
+- End-to-End-Lauf `full_character` (`c07_frau_dutt_bomberjacke`) grün: Run `53216885930` (`char-clean-c07_frau_dutt_bomberjacke`). Wartet auf Nutzer-Ja/Nein (ggf. engerer `face_crop` als 0-s-GPU-Nachlauf).
 
-## `CHAR-15F` · `P0` · `IN_PROGRESS` — GitHub-Blender-Action: Cleanup + Gesichts-Frontalprojektion (0 s GPU)
+## `CHAR-15F` · `P0` · `REVIEW` — GitHub-Blender-Action: Cleanup + Gesichts-Frontalprojektion (0 s GPU)
 - **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/cleanup_and_compare.py`, `tools/character_factory/kaggle/dispatch_queue.json`
-- CPU-Mode `cleanup_and_face` (`source_run_id=52791613073`, `face_crop=660,240,840,410`, `tex_size=2048`) per `dispatch_queue.json` automatisch ausgelöst.
+- Auto-Trigger-Lauf `cleanup_and_face` (`c01_spieler_hoodie`, `crop=660,240,840,410`) grün: Run `53216855790` (`char-clean-c01_spieler_hoodie`). Wartet auf Nutzer-Ja/Nein.
 
 ## `CHAR-15G` · `P1` · `OPEN` — Gesichts-Rig: Visemes/Ausdrücke als Blendshapes
 - **Ziel-Dateien:** `tools/character_factory/face_blendshapes.py`, `tools/character_factory/test_face_blendshapes.py` (neu)

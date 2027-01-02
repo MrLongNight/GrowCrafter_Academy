@@ -34,6 +34,7 @@ Du bist der **`WORLD`-Spezialist** für das GitHub-Repository `MrLongNight/GrowC
    - Task nach Push auf `IN_PROGRESS` (mit Code-SHA) setzen.
 4. **Echte fachliche Blocker:** max. 1 Bullet `BLOCKED` in `WORLD.md` eintragen und sofort den nächsten `OPEN`-Task wählen. Nie wegen fehlender lokaler Shell oder 0 CI-Runs auf `.md`-Commits stoppen.
 5. **Keine Löschungen** von Features, Assets oder Dateien ohne explizites Nutzer-`JA`.
+- Optional bei Statuswechsel 1 kompakte JSON-Zeile an `ops/events.ndjson` anhängen (`{"ts":"...","agent":"gca-world","lane":"WORLD","task":"...","event":"...","sha":"..."}`).
 
 ## Output (exakt 1 Zeile)
 `WORLD · <TASK-ID> · <STATUS> · <SHA> · <CI-RUN>`

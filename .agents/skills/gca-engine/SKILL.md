@@ -27,6 +27,7 @@ Du bist der **`ENGINE`-Spezialist** für das GitHub-Repository `MrLongNight/Grow
    - Task nach Push auf `IN_PROGRESS` (mit Code-SHA) setzen.
 4. **Echte fachliche Blocker:** max. 1 Bullet `BLOCKED` in `ENGINE.md` eintragen und sofort den nächsten `OPEN`-Task wählen. Nie wegen fehlender lokaler Shell oder 0 CI-Runs auf `.md`-Commits stoppen.
 5. **Keine Löschungen** von Features, Assets oder Dateien ohne explizites Nutzer-`JA`.
+- Optional bei Statuswechsel 1 kompakte JSON-Zeile an `ops/events.ndjson` anhängen (`{"ts":"...","agent":"gca-engine","lane":"ENGINE","task":"...","event":"...","sha":"..."}`).
 
 ## Output (exakt 1 Zeile)
 `ENGINE · <TASK-ID> · <STATUS> · <SHA> · <CI-RUN>`

@@ -1,0 +1,64 @@
+name: "OPS · Smart Watchdog (ntfy)"
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_run:
+    workflows:
+      - "DEV · Build Pipeline"
+      - "CHAR · Kaggle GPU Pipeline"
+    types:
+      - completed
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Evaluate alerts without sending ntfy notifications"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ops-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    name: Evaluate alerts and notify via ntfy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main (with history for STALLED detection)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 50
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore ntfy dedupe state cache
+        uses: actions/cache@v4
+        with:
+          path: .ntfy_gate_state.json
+          key: ntfy-watchdog-state-${{ github.run_id }}
+          restore-keys: |
+            ntfy-watchdog-state-
+
+      - name: Run smart ntfy alert gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          EXTRA=()
+          if [ "${DRY_RUN:-false}" = "true" ]; then
+            EXTRA=(--dry-run)
+          fi
+          python3 tool/ci/notify_gate.py --state-file .ntfy_gate_state.json "${EXTRA[@]}"
