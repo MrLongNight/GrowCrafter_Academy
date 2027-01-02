@@ -1,3 +1,4 @@
+import 'package:growcrafter_academy/core/audio/audio_cue_manifest_bridge.dart';
 import 'package:growcrafter_academy/core/audio/audio_service.dart';
 import 'package:growcrafter_academy/core/audio/scene_audio_router.dart';
 
@@ -34,6 +35,17 @@ final class AudioCueDispatcher {
     required Set<String> approvedCueIds,
   }) : _onPlayCue = onPlayCue,
        _approvedCueIds = Set<String>.unmodifiable(approvedCueIds);
+
+  /// Creates a dispatcher from a decoded runtime manifest and [AudioService].
+  ///
+  /// Only manifest entries with the exact `approved` status are dispatched.
+  factory AudioCueDispatcher.fromManifest({
+    required AudioService audioService,
+    required Map<String, Object?> manifest,
+  }) => AudioCueDispatcher.forAudioService(
+    audioService: audioService,
+    approvedCueIds: AudioCueManifestBridge.approvedCueIds(manifest),
+  );
 
   /// Creates a dispatcher backed by [AudioService], including [OggAudioService].
   ///
