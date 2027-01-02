@@ -3,3 +3,4 @@
 {"ts":"2027-01-02T01:28:24Z","agent":"ceo","lane":"WORLD","task":"CHAR-15F","event":"APPROVED","sha":"","run_id":"53216855790","note":"c01 face approved; unblocks CHAR-15E for /3d-designer"}
 {"ts":"2027-01-02T01:28:24Z","agent":"ceo","lane":"WORLD","task":"CHAR-15I","event":"REWORK","sha":"","run_id":"53216885930","note":"c07 face crop without bun/double-mouth for /3d-designer (--face-crop 655,265,845,455)"}
 {"ts":"2027-01-02T08:40:41Z","agent":"ceo-pwa","lane":"OPS","task":"DEC-D3D-FACE-01","event":"REJECTED","sha":"","run_id":"","note":"Rework ist direkt beim 3D Designer in Auftrag gegeben"}
+{"ts":"2027-01-02T08:58:30Z","agent":"gca_fb_3d","lane":"D3D","task":"D3D-FACE-01","event":"REVIEW","sha":"ee314fe57be348ee2e3e709e981599735f60ff96","run_id":"","note":"c07 face rework: skin tone matched to body, eye spacing/proportions fixed; 15000 tris, 2048x2048, 2.51 MB"}

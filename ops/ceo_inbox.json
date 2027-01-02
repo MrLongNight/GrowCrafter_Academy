@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T08:40:41Z",
+  "updatedAt": "2027-01-02T08:58:30Z",
   "decisions": [
     {
       "id": "DEC-D3D-FACE-01",
       "category": "3d_review",
       "taskId": "D3D-FACE-01",
       "lane": "D3D",
-      "status": "REJECTED",
+      "status": "OPEN",
       "title": "3D-Gesicht c07_frau_dutt_bomberjacke abnehmen",
       "summary": "Neues Vergleichsblatt ohne Dutt/„Bart“ (15.000 Tris, 2048×2048 Textur). Bei JA startet Rigging (D3D-CHAR-02).",
       "imagePath": "docs/implementation/char/c07_frau_dutt_bomberjacke_comparison_sheet.png",
       "linkPath": "docs/implementation/tasks/3D_DESIGNER.md",
-      "note": "Rework ist direkt beim 3D Designer in Auftrag gegeben",
-      "updatedBy": "MrLongNight",
-      "updatedAt": "2027-01-02T08:40:41Z"
+      "note": "Rework geliefert: Hautton an Körper angepasst, Augenabstand und Proportionen korrigiert; neues Vergleichsblatt und Code-SHA ee314fe5",
+      "updatedBy": "gca_fb_3d",
+      "updatedAt": "2027-01-02T08:58:30Z"
     },
     {
       "id": "DEC-AUDIO-05B",

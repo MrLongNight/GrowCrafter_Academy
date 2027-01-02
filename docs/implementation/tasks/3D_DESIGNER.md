@@ -11,11 +11,11 @@
 - **Nachweis:** `char-clean-c01_spieler_hoodie/c01_spieler_hoodie_clean.glb` (Run `53216855790`) lokal in Blender 4.2.21 LTS mit `tools/character_factory/rig_image_to_3d_glb.py --target-tris 16000` geriggt: **14.999 Tris**, **22 `DEF-*`-Bones**, **21 CC0-UAL-Clips**, Höhe **1,90 m**, `Z_min = 0.0`, eingebettete **`2048×2048` `Char15F_BaseColor`**-Textur (JPEG, 562 KB). QA-Renders geprüft (Idle, Walk, Dance, Gesicht, Seite, Rücken). Android-/Sichtnachweis über Commit `[D3D-RIG-01] [ci:android=05_s04_grow_room]`.
 
 ## `D3D-FACE-01` · `P0` · `REVIEW` — `c07_frau_dutt_bomberjacke` Gesicht ohne Dutt/„Bart“ neu projizieren (`ehem. CHAR-15I`)
-- **Status:** `REVIEW` (CEO-Optik-`JA` steht aus)
-- **Code-SHA:** `bda8db0dbeb3c18a6ae086de0e00588838f693ea`
+- **Status:** `REVIEW` (Rework nach CEO-`REJECTED`: Hautfarbe zu hell, Augen zu weit auseinander; CEO-Optik-`JA` steht aus)
+- **Code-SHA:** `ee314fe57be348ee2e3e709e981599735f60ff96`
 - **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py`, `docs/implementation/char/c07_frau_dutt_bomberjacke_comparison_sheet.png`
 - **Vergleichsblatt:** `docs/implementation/char/c07_frau_dutt_bomberjacke_comparison_sheet.png`
-- **Fix:** Gesichts-Bounds `0.82..0.935` statt `0.835..0.945` (Dutt/Oberkopf nicht mehr Teil des Gesichts) und Ellipsen-Kern `0.90` statt `0.68` (Mund/Kinn voll überdeckt). Lauf aus Run `53216885930` (`char-c07-trellis2-output/char15c_apose_raw.glb`): `--face-projection --face-crop 655,200,845,470` (Blend `0.92`), `face_bounds_z = 1.5534..1.7845`, **15.000 Tris**, **1,90 m**, `Char15F_BaseColor` **2048×2048**. Mund-Doppelung/„Bart“ ist im Vergleichsblatt weg.
+- **Rework-Fix:** Crop-Seitenverhältnis bleibt erhalten (360×512 statt 512×512, keine horizontale Streckung) und die Projektion nutzt ein seitenverhältnistreues, vertikal größeres Fenster (`face_bounds_x = -0.0879..0.0806`, `face_bounds_z = 1.5491..1.7887`; Augenabstand ca. 30 % kleiner). Hauttöne der 2D-Gesichtsfläche werden linear an die gebackene Körperhaut angepasst (`skin_match`, Ziel-sRGB `0.773/0.424/0.388`). Konturbasierte Gesichtsmaske (nur Haut + umschlossene Augen/Brauen/Lippen, kein Haar/Hintergrund/Rand) und Bereinigung der unscharfen rohen Gesichtszüge auf Hautton vor der Projektion. Lauf aus Run `53216885930` (`char-c07-trellis2-output/char15c_apose_raw.glb`): `--face-projection --face-crop 655,200,845,470` (Blend `0.92`), **15.000 Tris**, **6.469 Verts**, **1,90 m**, `Z_min = 0.0002 m`, `Char15F_BaseColor` **2048×2048** (2,51 MB GLB). Mund-Doppelung/„Bart“, heller Hautton und zu weiter Augenabstand sind im Vergleichsblatt weg.
 
 ## `D3D-BLEND-01` · `P1` · `OPEN` — Gesichts-Blendshapes & Mimik für `c01`/`c07`
 - **Ziel-Dateien:** `tools/character_factory/face_blendshapes.py`, `tools/character_factory/test_face_blendshapes.py` (neu)
