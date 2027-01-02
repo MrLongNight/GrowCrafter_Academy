@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T14:05:26Z",
+  "updatedAt": "2027-01-02T15:36:35Z",
   "decisions": [
     {
       "id": "DEC-D3D-FACE-01",
@@ -69,11 +69,11 @@
       "scene": "Onboarding 3",
       "title": "3D-Charakter c01 (neues Rig D3D-RIG-01) ohne Platzhalter-Flash",
       "whatToCheck": "Ist der neue c01 mit projiziertem Gesicht direkt ohne alten Platzhalter sichtbar und WEITER ohne Scrollen erreichbar?",
-      "status": "PENDING",
-      "testedApkSha": "",
-      "note": "",
-      "updatedBy": "",
-      "updatedAt": ""
+      "status": "PASS",
+      "testedApkSha": "3e80045",
+      "note": "Ist sichtbar aber hässlich und schlecht animiert",
+      "updatedBy": "MrLongNight",
+      "updatedAt": "2027-01-02T15:36:35Z"
     },
     {
       "id": "APK-03",
