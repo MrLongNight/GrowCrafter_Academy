@@ -4,13 +4,18 @@
 > **ID-Schema:** `D3D-<BEREICH>-<NR>` (`RIG`, `FACE`, `BLEND`, `CHAR`, `PLANT`, `PET`).
 > **Hinweis:** ChatGPT `/gca_cgpt_world` liest diese Datei **NICHT**! Keine PRs, direkt auf `main`.
 
-## `D3D-RIG-01` · `P0` · `OPEN` — Rig & Integration `c01_spieler_hoodie` ins Spiel (`ehem. CHAR-15E`)
-- **Ziel-Dateien:** `game_assets/runtime/characters/C01_textured/c01_trellis2_v1.glb` (ersetzen), optional `lib/game/character/glb_character_model.dart` (nur falls Clip-Alias nötig)
-- Nutzer-`JA` für `c01` liegt vor (Run `53216855790`, Artifact `char-clean-c01_spieler_hoodie/c01_spieler_hoodie_clean.glb`). Lokal in `/gca_fb_3d` mit `tools/character_factory/rig_image_to_3d_glb.py` riggen (22 `DEF-*`-Bones, 21 CC0-UAL-Clips, **projizierte `2048×2048` `Char15F_BaseColor`-Textur erhalten!**), QA-Renders prüfen und mit `[D3D-RIG-01] [ci:android=05_s04_grow_room]` direkt auf `main` committen.
+## `D3D-RIG-01` · `P0` · `READY_FOR_QM` — Rig & Integration `c01_spieler_hoodie` ins Spiel (`ehem. CHAR-15E`)
+- **Status:** `READY_FOR_QM`
+- **Code-SHA:** `c3f8bbee21878165b05cc72d0bb209c6e1946b1a`
+- **Ziel-Dateien:** `game_assets/runtime/characters/C01_textured/c01_trellis2_v1.glb` (ersetzt; `lib/game/character/glb_character_model.dart` unverändert, Clip-Aliase sind bereits über `resolveTexturedGlbClipName` in `lib/game/character/flutter_scene_character_view.dart` abgedeckt)
+- **Nachweis:** `char-clean-c01_spieler_hoodie/c01_spieler_hoodie_clean.glb` (Run `53216855790`) lokal in Blender 4.2.21 LTS mit `tools/character_factory/rig_image_to_3d_glb.py --target-tris 16000` geriggt: **14.999 Tris**, **22 `DEF-*`-Bones**, **21 CC0-UAL-Clips**, Höhe **1,90 m**, `Z_min = 0.0`, eingebettete **`2048×2048` `Char15F_BaseColor`**-Textur (JPEG, 562 KB). QA-Renders geprüft (Idle, Walk, Dance, Gesicht, Seite, Rücken). Android-/Sichtnachweis über Commit `[D3D-RIG-01] [ci:android=05_s04_grow_room]`.
 
-## `D3D-FACE-01` · `P0` · `REWORK` — `c07_frau_dutt_bomberjacke` Gesicht ohne Dutt/„Bart“ neu projizieren (`ehem. CHAR-15I`)
-- **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py` (nur falls nötig), neues Vergleichsblatt `c07_frau_dutt_bomberjacke_comparison_sheet.png`
-- Roh-GLB liegt in Run `53216885930` (`char-c07-trellis2-output/char15c_apose_raw.glb`, 0 s GPU). Lokal mit `--face-projection --face-crop 655,265,845,455` (ohne Dutt!) feinjustieren, bis die Mund-Doppelung („Bart“) verschwunden ist; Vergleichsblatt zeigen und auf `REVIEW` setzen.
+## `D3D-FACE-01` · `P0` · `REVIEW` — `c07_frau_dutt_bomberjacke` Gesicht ohne Dutt/„Bart“ neu projizieren (`ehem. CHAR-15I`)
+- **Status:** `REVIEW` (CEO-Optik-`JA` steht aus)
+- **Code-SHA:** `PENDING`
+- **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py`, `docs/implementation/char/c07_frau_dutt_bomberjacke_comparison_sheet.png`
+- **Vergleichsblatt:** `docs/implementation/char/c07_frau_dutt_bomberjacke_comparison_sheet.png`
+- **Fix:** Gesichts-Bounds `0.82..0.935` statt `0.835..0.945` (Dutt/Oberkopf nicht mehr Teil des Gesichts) und Ellipsen-Kern `0.90` statt `0.68` (Mund/Kinn voll überdeckt). Lauf aus Run `53216885930` (`char-c07-trellis2-output/char15c_apose_raw.glb`): `--face-projection --face-crop 655,200,845,470` (Blend `0.92`), `face_bounds_z = 1.5534..1.7845`, **15.000 Tris**, **1,90 m**, `Char15F_BaseColor` **2048×2048**. Mund-Doppelung/„Bart“ ist im Vergleichsblatt weg.
 
 ## `D3D-BLEND-01` · `P1` · `OPEN` — Gesichts-Blendshapes & Mimik für `c01`/`c07`
 - **Ziel-Dateien:** `tools/character_factory/face_blendshapes.py`, `tools/character_factory/test_face_blendshapes.py` (neu)

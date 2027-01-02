@@ -397,12 +397,12 @@ for y in range(ch):
     for x in range(cw):
         dx = (x - cx) / rx
         r = math.sqrt(dx * dx + dy * dy)
-        if r <= 0.68:
+        if r <= 0.90:
             a = 255
         elif r >= 1.0:
             a = 0
         else:
-            t = (r - 0.68) / 0.32
+            t = (r - 0.90) / 0.10
             a = int(round(255.0 * 0.5 * (1.0 + math.cos(math.pi * t))))
         cr, cg, cb, _ = px[x, y]
         px[x, y] = (cr, cg, cb, a)
@@ -448,7 +448,7 @@ def apply_frontal_face_projection(
     for v in low_obj.data.vertices:
         vw = low_obj.matrix_world @ v.co
         nw = (mat3 @ v.normal).normalized()
-        if mn.z + 0.835 * h <= vw.z <= mn.z + 0.945 * h and nw.y < -0.45 and abs(vw.x) <= 0.14:
+        if mn.z + 0.82 * h <= vw.z <= mn.z + 0.935 * h and nw.y < -0.45 and abs(vw.x) <= 0.14:
             front_xs.append(vw.x)
             front_zs.append(vw.z)
 
