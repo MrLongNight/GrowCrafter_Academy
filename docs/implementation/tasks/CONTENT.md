@@ -35,10 +35,10 @@
 - 20 Fragen gemäß Pool-Schema; 20 Fragen, je vier eindeutige Antworten, gültige Antwortindizes, vier verifizierte HTTPS-Quellenhosts, alle `needsReview`.
 - **Commit-SHA:** `0a7ce6ad92c2a6e3722497d1c99518d9e5e4216f` · Docs-only (`D-076`), CI entfällt; kein Run erforderlich.
 
-## `CONTENT-45` · `P1` · `IN_PROGRESS` — 20-Fragen-Unit-Pool `T9_E04`
+## `CONTENT-45` · `P1` · `READY_FOR_QM` — 20-Fragen-Unit-Pool `T9_E04`
 - **Ziel-Dateien:** `docs/content_review/pools/t9/T9_E04_pool.json` (neu; Basis: `docs/content_review/t9/T9_E04.md`)
 - 20 Fragen gemäß Pool-Schema; vier eindeutige Antworten, gültige Indizes, vier HTTPS-Quellenhosts, alle `needsReview`; JSON-/Strukturprüfung bestanden.
-- **Code-SHA:** `d3ff1ce1deec599f520c5e1cc5ca8289b6830e27` · Docs-only (`D-076`), CI entfällt.
+- **Commit-SHA:** `d3ff1ce1deec599f520c5e1cc5ca8289b6830e27` · Docs-only (`D-076`), CI entfällt; kein DEV-Run erforderlich.
 
 ## `AUDIO-05B` · `P1` · `BLOCKED` — Freigegebene OGG-Cues anbinden
 - Wartet auf Nutzer-Hörfreigabe der OGG-Cues. Danach über `OggAudioService`, `audio_manifest.json`, `AudioCueDispatcher` und `AudioCueManifestBridge` einbinden.
