@@ -29,6 +29,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from trellis2_params import OVERRIDE_KEYS, profile_summary, resolve_params  # noqa: E402
+
 OUT_DIR = Path("/kaggle/working")
 COMFYUI_REPO = "https://github.com/Comfy-Org/ComfyUI.git"
 COMFYUI_TAG = "v0.50.0"
@@ -275,7 +278,11 @@ def build_trellis2_prompt(
     decimate_faces: int,
     texture_size: int,
     filename_prefix: str,
+    params: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    p = resolve_params("current")[1]
+    if params:
+        p.update({k: v for k, v in params.items() if k in p})
     prompt: dict[str, Any] = {
         "1": {
             "class_type": "LoadImage",
@@ -317,7 +324,7 @@ def build_trellis2_prompt(
             "inputs": {
                 "model": ["3", 0],
                 "cfg": 1.0,
-                "start_percent": 0.667,
+                "start_percent": p["structure_guidance_end"],
                 "end_percent": 1.0,
             },
         },
@@ -332,7 +339,7 @@ def build_trellis2_prompt(
             "class_type": "ModelSamplingSD3",
             "inputs": {
                 "model": ["9", 0],
-                "shift": 5.0,
+                "shift": p["structure_shift"],
             },
         },
         "11": {
@@ -343,8 +350,8 @@ def build_trellis2_prompt(
                 "negative": ["6", 1],
                 "latent_image": ["7", 0],
                 "seed": seed + 14,
-                "steps": 16,
-                "cfg": 7.5,
+                "steps": p["structure_steps"],
+                "cfg": p["structure_cfg"],
                 "sampler_name": "euler",
                 "scheduler": "normal",
                 "denoise": 1.0,
@@ -364,7 +371,7 @@ def build_trellis2_prompt(
             "inputs": {
                 "model": ["3", 0],
                 "cfg": 1.0,
-                "start_percent": 0.769,
+                "start_percent": p["shape_guidance_end"],
                 "end_percent": 1.0,
             },
         },
@@ -391,14 +398,23 @@ def build_trellis2_prompt(
                 "negative": ["15", 1],
                 "latent_image": ["15", 2],
                 "seed": seed,
-                "steps": 16,
-                "cfg": 7.5,
+                "steps": p["shape_steps"],
+                "cfg": p["shape_cfg"],
                 "sampler_name": "euler",
                 "scheduler": "normal",
                 "denoise": 1.0,
             },
         },
     }
+
+    shape_model_ref: list[Any] = ["14", 0]
+    if p.get("shape_shift") is not None:
+        prompt["31"] = {
+            "class_type": "ModelSamplingSD3",
+            "inputs": {"model": ["14", 0], "shift": p["shape_shift"]},
+        }
+        shape_model_ref = ["31", 0]
+        prompt["16"]["inputs"]["model"] = shape_model_ref
 
     if use_upsample:
         prompt["17"] = {
@@ -414,13 +430,13 @@ def build_trellis2_prompt(
         prompt["18"] = {
             "class_type": "KSampler",
             "inputs": {
-                "model": ["14", 0],
+                "model": shape_model_ref,
                 "positive": ["17", 0],
                 "negative": ["17", 1],
                 "latent_image": ["17", 2],
                 "seed": seed,
-                "steps": 16,
-                "cfg": 7.5,
+                "steps": p["upsample_steps"],
+                "cfg": p["shape_cfg"],
                 "sampler_name": "euler",
                 "scheduler": "simple",
                 "denoise": 1.0,
@@ -433,6 +449,14 @@ def build_trellis2_prompt(
         shape_latent_ref = ["16", 0]
         tex_pos_ref = ["15", 0]
         tex_neg_ref = ["15", 1]
+
+    texture_model_ref: list[Any] = ["3", 0]
+    if p.get("texture_shift") is not None:
+        prompt["32"] = {
+            "class_type": "ModelSamplingSD3",
+            "inputs": {"model": ["3", 0], "shift": p["texture_shift"]},
+        }
+        texture_model_ref = ["32", 0]
 
     prompt.update(
         {
@@ -454,13 +478,13 @@ def build_trellis2_prompt(
             "21": {
                 "class_type": "KSampler",
                 "inputs": {
-                    "model": ["3", 0],
+                    "model": texture_model_ref,
                     "positive": ["20", 0],
                     "negative": ["20", 1],
                     "latent_image": ["20", 2],
                     "seed": seed + 1,
-                    "steps": 16,
-                    "cfg": 1.0,
+                    "steps": p["texture_steps"],
+                    "cfg": p["texture_cfg"],
                     "sampler_name": "euler",
                     "scheduler": "normal",
                     "denoise": 1.0,
@@ -502,7 +526,7 @@ def build_trellis2_prompt(
                 "class_type": "MeshSmoothNormals",
                 "inputs": {
                     "mesh": ["24", 0],
-                    "crease_angle": 180.0,
+                    "crease_angle": p["crease_angle"],
                 },
             },
             "26": {
@@ -511,7 +535,7 @@ def build_trellis2_prompt(
                     "mesh": ["25", 0],
                     "segmenter": "pec",
                     "resolution": texture_size,
-                    "padding": 1,
+                    "padding": p["uv_padding"],
                     "weld_distance": 0.0002,
                 },
             },
@@ -537,7 +561,7 @@ def build_trellis2_prompt(
                 "class_type": "MeshSmoothNormals",
                 "inputs": {
                     "mesh": ["28", 0],
-                    "crease_angle": 180.0,
+                    "crease_angle": p["crease_angle"],
                 },
             },
             "30": {
@@ -617,8 +641,29 @@ def inspect_glb(glb_path: Path) -> dict[str, Any]:
     }
 
 
+def parse_cli_params(argv: list[str] | None = None) -> tuple[str, dict[str, Any]]:
+    import argparse
+
+    ap = argparse.ArgumentParser(description="TRELLIS.2 parameter profile (D3D-PARAM-01).")
+    ap.add_argument("--param-profile", default=os.environ.get("GCA_TRELLIS2_PROFILE", "current"))
+    for key in OVERRIDE_KEYS:
+        ap.add_argument(
+            f"--{key.replace('_', '-')}",
+            default=os.environ.get(f"GCA_TRELLIS2_{key.upper()}", None),
+        )
+    ns = ap.parse_args(argv)
+    overrides = {k: getattr(ns, k) for k in OVERRIDE_KEYS if getattr(ns, k) is not None}
+    return resolve_params(ns.param_profile, overrides)
+
+
 def main() -> int:
     t_total_start = time.monotonic()
+    try:
+        profile_name, params = parse_cli_params()
+    except ValueError as exc:
+        log(f"Invalid TRELLIS.2 parameters: {exc}")
+        return 2
+    log(f"TRELLIS.2 params: profile={profile_name} {profile_summary(params)}")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     vram_mon = VramMonitor(OUT_DIR / "vram_trace.csv")
     vram_mon.start()
@@ -639,6 +684,7 @@ def main() -> int:
             "hf_revision": HF_REVISION,
             "base_seed": BASE_SEED,
         },
+        "params": {"profile": profile_name, "resolved": profile_summary(params)},
         "attempts": [],
     }
 
@@ -750,6 +796,7 @@ def main() -> int:
                     decimate_faces=tier["decimate_faces"],
                     texture_size=tier["texture_size"],
                     filename_prefix=f"char15c_{tier['name']}",
+                    params=params,
                 )
                 try:
                     run_prompt(prompt, timeout_s=1800)
