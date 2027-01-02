@@ -39,7 +39,7 @@
 - Wartet auf Upload-Keystore-Secrets vom Nutzer. Danach `android/app/build.gradle.kts` + Release-Workflow (Upload-Key aus CI-Secrets, R8, `versionCode`, 16-KB-Page-Size).
 
 ## `ENG-PLANT-01` · `P1` · `IN_PROGRESS` — Deterministischer 3D-Pflanzen-Bauplan-Generator (reines Dart, `V7` B3)
-- **Code-SHA:** `a324839d5b7f6fb6657988850f6f94b19e208df8`
+- **Code-SHA:** `5b624fc4bbc86a9b6b6fad41e7893d8b1dfbb8f1`
 - **Ziel-Dateien:** `lib/core/sim/plant/plant_blueprint.dart` (neu), `test/core/sim/plant/plant_blueprint_test.dart` (neu)
 - Erzeugt ohne GPU deterministisch Nodien, Triebe, Blätter und Blüten aus Profil (`docs/architecture/plant_3d_profiles_v3_1.json`), Seed, Alter und Eingriffen (Topping/LST/Entlauben).
 
