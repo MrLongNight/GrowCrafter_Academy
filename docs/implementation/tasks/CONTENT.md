@@ -25,9 +25,10 @@
 - Strukturgleiche englische Übersetzung inkl. Frontmatter; gespeicherte Datei geprüft (Frontmatter, Pflichtfelder, Kernabschnitte), `reviewStatus: needsReview`.
 - Commit-SHA: `7e802873420bf7aa831feea2b7340cf0df7122ee`; D-076 (docs-only), kein CI-Lauf erforderlich.
 
-## `CONTENT-51` · `P1` · `OPEN` — EN-Spiegel `T1_E02` (`needsReview`)
+## `CONTENT-51` · `P1` · `READY_FOR_QM` — EN-Spiegel `T1_E02` (`needsReview`)
 - **Ziel-Dateien:** `docs/content_review/en/t1/T1_E02.md` (neu; Basis: `docs/content_review/t1/T1_E02.md`)
-- Strukturgleiche englische Übersetzung inkl. Frontmatter (`reviewStatus: needsReview`); Nachweis: `report_review_status.py` Exit 0.
+- Commit-SHA: `a31e9e0e4a646bcaf5dfeffc2d2ac78ea84ceae5`.
+- Gespeicherte Datei erneut abgerufen; Frontmatter, `needsReview` und alle Kernabschnitte geprüft. Docs-only nach D-076; kein CI-Lauf erforderlich.
 
 ## `CONTENT-52` · `P1` · `OPEN` — EN-Spiegel `T1_E03` (`needsReview`)
 - **Ziel-Dateien:** `docs/content_review/en/t1/T1_E03.md` (neu; Basis: `docs/content_review/t1/T1_E03.md`)
