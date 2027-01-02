@@ -83,3 +83,7 @@
 ## `DEV-32` · `P2` · `OPEN` — `SimClock` & `LocalTimeView` Zeitzonen-/DST-Tests
 - **Ziel-Dateien:** `test/core/time/local_time_dst_test.dart` (neu; lesend `lib/core/time/local_time_view.dart`, `lib/core/time/sim_clock.dart`)
 - Testet Sommer-/Winterzeit-Übergänge (Europe/Berlin) ohne negative Dauern oder verschobene Tagesgrenzen.
+
+## `DEV-33` · `P1` · `OPEN` — `SaveMigration` Versions-Sprung- & Fallback-Tests
+- **Ziel-Dateien:** `test/data/save/save_migration_edge_cases_test.dart` (neu; lesend `lib/data/save/`)
+- Prüft Migration älterer Save-Schemata, unbekannte Felder und sichere Wiederherstellung ohne Datenverlust.

@@ -6,10 +6,6 @@
 
 ## Reserve `ENGINE`
 
-## `DEV-33` · `P1` · `OPEN` — `SaveMigration` Versions-Sprung- & Fallback-Tests
-- **Ziel-Dateien:** `test/data/save/save_migration_edge_cases_test.dart` (neu; lesend `lib/data/save/`)
-- Prüft Migration älterer Save-Schemata, unbekannte Felder und sichere Wiederherstellung ohne Datenverlust.
-
 ## `DEV-34` · `P1` · `OPEN` — `BackupService` Export/Import Roundtrip- & Korruptions-Tests
 - **Ziel-Dateien:** `test/data/save/backup_roundtrip_edge_cases_test.dart` (neu; lesend `lib/data/save/`)
 - Testet vollständigen JSON-Export/Import, abgeschnittene Dateien, falsche Checksummen und leere Backups.
