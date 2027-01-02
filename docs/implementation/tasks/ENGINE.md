@@ -87,7 +87,7 @@
 
 ## `GAME-17` · `P2` · `IN_PROGRESS` — `SeedGermination` Grenztemperatur- & Fehlerfall-Tests
 - **Status:** `IN_PROGRESS`
-- **Code-SHA:** `2a25d399b4d393c163eb975316f39e9f968d6900`
+- **Code-SHA:** `4915a87e9bf98cf8a59326524d3625f1e9d6b4c7`
 - **Ziel-Dateien:** `test/core/sim/genetics/seed_germination_edge_cases_test.dart` (neu; lesend `lib/core/sim/genetics/seed_germination.dart`, `lib/core/sim/genetics/strain_def.dart`)
 - Deterministische Tests für Temperaturgrenzen, ungültige Werte und Reproduzierbarkeit über Seed.
 - **BLOCKED:** Alte Samen/geringe Vitalität sind nicht testbar, da `SeedGermination.attempt` und `StrainDef` weder Samenalter noch Vitalität modellieren; dafür ist eine separate fachliche Modellentscheidung erforderlich.
