@@ -64,8 +64,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "--face-blend-strength",
         type=float,
-        default=0.92,
-        help="Opacity of frontal face projection in [0.0, 1.0] (default: 0.92).",
+        default=1.0,
+        help="Opacity of frontal face projection in [0.0, 1.0] (default: 1.0; crop alpha feathers the edge).",
     )
     p.add_argument(
         "--character-id",
@@ -157,6 +157,133 @@ def normalize_transform(obj: bpy.types.Object, target_height: float, yaw_deg: fl
     bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)
 
 
+def _flatten_temple_locks(obj: bpy.types.Object, max_passes: int = 2) -> int:
+    """Pull protruding raw hair-lock geometry near both temples (next to the eyes) back toward the local surface.
+
+    The raw Image-to-3D mesh has thin hair strands that stick forward next to the eyes; they read as small
+    skin-coloured bumps. Affected vertices are moved back toward the local (median-filtered) surface and their
+    loops are marked with the color attribute 'lock' so the texture step can keep them dark (hair).
+    """
+    import bmesh
+    import numpy as np
+    from mathutils.bvhtree import BVHTree
+
+    me = obj.data
+    mw = obj.matrix_world.copy()
+    mw_inv = mw.inverted()
+    lock_w = np.zeros(len(me.vertices), dtype=np.float32)
+    nx, nz = 19, 88
+    x0, x1 = 0.050, 0.095
+    z0, z1 = 1.548, 1.765
+    gx = [x0 + (x1 - x0) * i / (nx - 1) for i in range(nx)]
+    gz = [z0 + (z1 - z0) * j / (nz - 1) for j in range(nz)]
+
+    def median_filter(grid: "np.ndarray", radius: int = 4) -> "np.ndarray":
+        out = grid.copy()
+        rows, cols = grid.shape
+        for r in range(rows):
+            for c in range(cols):
+                sub = grid[max(0, r - radius): r + radius + 1, max(0, c - radius): c + radius + 1]
+                vals = sub[~np.isnan(sub)]
+                if len(vals):
+                    out[r, c] = float(np.median(vals))
+        return out
+
+    for _pass in range(max_passes):
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bm.transform(mw)
+        bvh = BVHTree.FromBMesh(bm)
+        moved = 0
+        for side in (1.0, -1.0):
+            grid = np.full((nz, nx), np.nan, dtype=np.float64)
+            for jr, z in enumerate(gz):
+                for ic, x in enumerate(gx):
+                    hit = bvh.ray_cast(Vector((side * x, -1.0, z)), Vector((0.0, 1.0, 0.0)), 3.0)
+                    if hit[0] is not None:
+                        grid[jr, ic] = hit[0].y
+            base = median_filter(grid, radius=3)
+            prot = base - grid
+            for vi, v in enumerate(me.vertices):
+                co = mw @ v.co
+                ax = abs(co.x)
+                if not (x0 <= ax <= x1 + 0.004 and z0 <= co.z <= z1 and co.y < -0.02):
+                    continue
+                ic = int(round(min(max((ax - x0) / (x1 - x0) * (nx - 1), 0.0), nx - 1.0)))
+                jr = int(round(min(max((co.z - z0) / (z1 - z0) * (nz - 1), 0.0), nz - 1.0)))
+                if np.isnan(prot[jr, ic]) or np.isnan(base[jr, ic]):
+                    continue
+                w = float(np.clip((prot[jr, ic] - 0.0045) / 0.0055, 0.0, 1.0))
+                fx = float(np.clip((ax - 0.055) / 0.005, 0.0, 1.0) * np.clip((0.094 - ax) / 0.006, 0.0, 1.0))
+                fz = float(np.clip((co.z - 1.650) / 0.010, 0.0, 1.0) * np.clip((1.758 - co.z) / 0.010, 0.0, 1.0))
+                w *= fx * fz
+                # Side hair strands beside cheeks/jaw (lower z): mark as lock (keep dark hair tone)
+                # without moving them.
+                w_side = float(np.clip((prot[jr, ic] - 0.0045) / 0.005, 0.0, 1.0))
+                fx2 = float(np.clip((ax - 0.062) / 0.005, 0.0, 1.0) * np.clip((0.090 - ax) / 0.006, 0.0, 1.0))
+                fz2 = float(np.clip((co.z - 1.560) / 0.010, 0.0, 1.0) * np.clip((1.765 - co.z) / 0.010, 0.0, 1.0))
+                w_side *= fx2 * fz2
+                if w_side > 0.01 and 0.9 * w_side > lock_w[vi]:
+                    lock_w[vi] = 0.9 * w_side
+                if w <= 0.01:
+                    continue
+                target_y = float(base[jr, ic]) + 0.001
+                if co.y < target_y:
+                    new_y = co.y + w * 0.85 * (target_y - co.y)
+                    v.co = mw_inv @ Vector((co.x, new_y, co.z))
+                    moved += 1
+                    if w > lock_w[vi]:
+                        lock_w[vi] = w
+        bm.free()
+        me.update()
+        if moved == 0:
+            break
+
+    attr = me.color_attributes.get("lock")
+    if attr is None:
+        attr = me.color_attributes.new(name="lock", type="BYTE_COLOR", domain="CORNER")
+    for poly in me.polygons:
+        vals = [lock_w[me.loops[li].vertex_index] for li in poly.loop_indices]
+        w = sum(vals) / max(1, len(vals))
+        c = 1.0 if w > 0.35 else 0.0
+        for li in poly.loop_indices:
+            attr.data[li].color = (c, c, c, 1.0)
+    return int((lock_w > 0.05).sum())
+
+
+def _apply_face_planar_uvs(obj: bpy.types.Object, chart_w: float = 0.25, chart_h: float = 0.36) -> set:
+    """Give the front-face polygons one seamless planar UV chart (world X/Z, like a decal).
+
+    A single large chart avoids the hundreds of tiny Smart-UV islands around the eyes/brows/mouth,
+    so the projected illustration is sharp and free of seams and texel bleed. The chart aspect follows
+    the face region (0.19m x 0.26m).
+    """
+    me = obj.data
+    uv_data = me.uv_layers.active.data
+    mat = obj.matrix_world
+    mat3 = mat.to_3x3()
+    gx0, gx1, gz0, gz1 = -0.10, 0.09, 1.54, 1.80
+    xs = []
+    for v in me.vertices:
+        vw = mat @ v.co
+        nw = (mat3 @ v.normal).normalized()
+        if 1.60 <= vw.z <= 1.72 and abs(vw.x) <= 0.09 and nw.y < -0.45:
+            xs.append(vw.x)
+    cx = 0.5 * (min(xs) + max(xs)) if xs else 0.0
+    face_loops = set()
+    for poly in me.polygons:
+        c = mat @ poly.center
+        nrm = (mat3 @ poly.normal).normalized()
+        if 1.546 <= c.z <= 1.762 and abs(c.x - cx) <= 0.082 and nrm.y < -0.35 and nrm.z < 0.55:
+            for li in poly.loop_indices:
+                vw = mat @ me.vertices[me.loops[li].vertex_index].co
+                uv_data[li].uv.x = (vw.x - gx0) / (gx1 - gx0) * chart_w
+                uv_data[li].uv.y = (vw.z - gz0) / (gz1 - gz0) * chart_h + 0.02
+                face_loops.add(li)
+    me.update()
+    return face_loops
+
+
 def weld_decimate_and_rebake(
     high_obj: bpy.types.Object,
     target_tris: int,
@@ -199,7 +326,11 @@ def weld_decimate_and_rebake(
         mod.use_collapse_triangulate = True
         bpy.ops.object.modifier_apply(modifier=mod.name)
 
-    # 4. Clean normals + fresh Smart UV Project atlas with safe margins.
+    # 3b. Flatten the raw hair-lock spikes next to the eyes and mark them as 'lock'.
+    _flatten_temple_locks(low_obj)
+
+    # 4. Clean normals + fresh Smart UV Project atlas with tight packing; the front face
+    #    islands get 2.4x UV space so projected facial features stay sharp in the 2048 atlas.
     bpy.ops.object.shade_smooth()
     low_obj.data.materials.clear()
     uv_layers = low_obj.data.uv_layers
@@ -209,8 +340,23 @@ def weld_decimate_and_rebake(
 
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.uv.smart_project(angle_limit=math.radians(66.0), island_margin=0.008, area_weight=0.0, correct_aspect=True, scale_to_bounds=True)
+    bpy.ops.uv.smart_project(angle_limit=math.radians(89.0), island_margin=0.0005, area_weight=0.0, correct_aspect=True, scale_to_bounds=True)
     bpy.ops.object.mode_set(mode="OBJECT")
+
+    # Replace the fragmented face islands with one seamless planar chart, shrink the remaining body
+    # islands a little so the face chart keeps high resolution, then pack everything once.
+    face_loops = _apply_face_planar_uvs(low_obj, chart_w=0.25, chart_h=0.36)
+    if face_loops:
+        uv_data = low_obj.data.uv_layers.active.data
+        for li in range(len(uv_data)):
+            if li not in face_loops:
+                uv_data[li].uv.x *= 0.62
+                uv_data[li].uv.y *= 0.62
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.select_all(action="SELECT")
+        bpy.ops.uv.pack_islands(margin=0.0025)
+        bpy.ops.object.mode_set(mode="OBJECT")
 
     # 5. Prepare emission-proxy bake material on high_obj so Cycles bakes pure unlit Base Color (no shadows!).
     high_orig_mats = list(high_obj.data.materials)
@@ -283,7 +429,7 @@ def weld_decimate_and_rebake(
     scene.render.bake.use_selected_to_active = True
     scene.render.bake.cage_extrusion = 0.015
     scene.render.bake.max_ray_distance = 0.05
-    scene.render.bake.margin = 16
+    scene.render.bake.margin = 2
     scene.render.bake.margin_type = "EXTEND"
 
     bpy.ops.object.select_all(action="DESELECT")
@@ -297,6 +443,45 @@ def weld_decimate_and_rebake(
     baked_img.file_format = "PNG"
     baked_img.save()
     baked_img.pack()
+
+    # 7b. Bake the temple hair-lock mask (vertex color attribute 'lock') for the skin-recolor step.
+    if me_has_lock := ("lock" in low_obj.data.color_attributes):
+        lock_img = bpy.data.images.new(name="Char15D_LockMask", width=tex_size, height=tex_size, alpha=False)
+        lock_img.colorspace_settings.name = "Non-Color"
+        lock_mat = bpy.data.materials.new("TempLockMaskMat")
+        lock_mat.use_nodes = True
+        ntl = lock_mat.node_tree
+        ntl.nodes.clear()
+        out_l = ntl.nodes.new("ShaderNodeOutputMaterial")
+        emit_l = ntl.nodes.new("ShaderNodeEmission")
+        attr_l = ntl.nodes.new("ShaderNodeAttribute")
+        attr_l.attribute_name = "lock"
+        ntl.links.new(attr_l.outputs["Color"], emit_l.inputs["Color"])
+        ntl.links.new(emit_l.outputs["Emission"], out_l.inputs["Surface"])
+        tgt_l = ntl.nodes.new("ShaderNodeTexImage")
+        tgt_l.image = lock_img
+        for n in ntl.nodes:
+            n.select = False
+        tgt_l.select = True
+        ntl.nodes.active = tgt_l
+        low_obj.data.materials.clear()
+        low_obj.data.materials.append(lock_mat)
+        scene.render.bake.use_selected_to_active = False
+        scene.render.bake.margin = 2
+        bpy.ops.object.select_all(action="DESELECT")
+        low_obj.select_set(True)
+        bpy.context.view_layer.objects.active = low_obj
+        bpy.ops.object.bake(type="EMIT")
+        lock_path = work_dir / "char15d_lockmask.png"
+        lock_img.filepath_raw = str(lock_path)
+        lock_img.file_format = "PNG"
+        lock_img.save()
+        low_obj.data.materials.clear()
+        low_obj.data.materials.append(low_mat)
+        bpy.data.materials.remove(lock_mat, do_unlink=True)
+        lock_attr = low_obj.data.color_attributes.get("lock")
+        if lock_attr is not None:
+            low_obj.data.color_attributes.remove(lock_attr)
 
     bpy.data.objects.remove(high_obj, do_unlink=True)
     return low_obj, parts_total, parts_dropped
@@ -508,6 +693,278 @@ print(json.dumps([x0, y0, x1, y1]))
         return json.loads(proc.stdout.strip().splitlines()[-1])
 
 
+def _srgb_to_lin(v):
+    import numpy as np
+
+    return np.where(v <= 0.04045, v / 12.92, np.power((v + 0.055) / 1.055, 2.4))
+
+
+def _rgb_to_hsv(rgb):
+    import numpy as np
+
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    mx = np.maximum(np.maximum(r, g), b)
+    mn = np.minimum(np.minimum(r, g), b)
+    d = mx - mn
+    s = np.where(mx > 1e-6, d / np.maximum(mx, 1e-6), 0.0)
+    h = np.zeros_like(mx)
+    rm = (mx == r) & (d > 1e-6)
+    gm = (mx == g) & (d > 1e-6) & ~rm
+    bm = (mx == b) & (d > 1e-6) & ~rm & ~gm
+    h[rm] = np.mod((g - b)[rm] / d[rm], 6.0)
+    h[gm] = ((b - r)[gm] / d[gm]) + 2.0
+    h[bm] = ((r - g)[bm] / d[bm]) + 4.0
+    return np.mod(h * 60.0, 360.0), s, mx
+
+
+def _hsv_to_rgb(h, s, v):
+    import numpy as np
+
+    h6 = np.mod(h, 360.0) / 60.0
+    c = v * s
+    x = c * (1.0 - np.abs(np.mod(h6, 2.0) - 1.0))
+    m = v - c
+    z = np.zeros_like(c)
+    r = np.where(h6 < 1, c, np.where(h6 < 2, x, np.where(h6 < 3, z, np.where(h6 < 4, z, np.where(h6 < 5, x, c)))))
+    g = np.where(h6 < 1, x, np.where(h6 < 2, c, np.where(h6 < 3, c, np.where(h6 < 4, x, np.where(h6 < 5, z, z)))))
+    b = np.where(h6 < 1, z, np.where(h6 < 2, z, np.where(h6 < 3, x, np.where(h6 < 4, c, np.where(h6 < 5, c, x)))))
+    return np.stack([r + m, g + m, b + m], axis=-1)
+
+
+def _prepare_baked_skin(base_img: bpy.types.Image, face_img: bpy.types.Image, work_dir: Path) -> dict:
+    """Recolor all baked skin toward the original illustration skin tone and build a cleanup gate image.
+
+    The baked body skin is far too red compared to the 2D illustration. Every skin pixel
+    (face, neck, hands, ears) is remapped in HSV space to the median tone of the face crop,
+    so body and projected face share the original colour. The gate image is 1 for skin and
+    facial-feature pixels and 0 for hair pixels, so cleanup/projection never paint skin over hair.
+    """
+    import numpy as np
+
+    bw, bh = base_img.size
+    px = np.empty(bw * bh * 4, dtype=np.float32)
+    base_img.pixels.foreach_get(px)
+    arr = px.reshape(bh, bw, 4)
+    rgb = arr[..., :3]
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    mx = np.maximum(np.maximum(r, g), b)
+    mn = np.minimum(np.minimum(r, g), b)
+
+    skin_raw = (r - g > 0.22) & (r > 0.42) & (g - b > 0.015)
+    source_median = np.median(rgb[skin_raw], axis=0) if int(skin_raw.sum()) > 0 else np.zeros(3, dtype=np.float32)
+    is_skin_or_lips = (r - g > 0.22) & (r > 0.40) & (g >= b * 0.9)
+    neutral_black = (mx < 0.16) & ((mx - mn) < 0.025)
+    eye_gray = (mx > 0.35) & (np.abs(r - g) < 0.09) & (np.abs(g - b) < 0.09) & (b > 0.30)
+    lock_mask = None
+    lock_img = bpy.data.images.get("Char15D_LockMask")
+    if lock_img is not None and tuple(int(v) for v in lock_img.size) == (bw, bh):
+        lp = np.empty(bw * bh * 4, dtype=np.float32)
+        lock_img.pixels.foreach_get(lp)
+        lock_mask = lp.reshape(bh, bw, 4)[..., 0] > 0.5
+        if int(lock_mask.sum()) > 0:
+            skin_raw = skin_raw & ~lock_mask
+            is_skin_or_lips = is_skin_or_lips & ~lock_mask
+    gate = (is_skin_or_lips | neutral_black | eye_gray).astype(np.float32)
+    lock_soft = np.zeros((bh, bw), dtype=np.float32)
+    if lock_mask is not None and int(lock_mask.sum()) > 0:
+        gate[lock_mask] = 0.0
+        lm = lock_mask.astype(np.float32)
+        lock_soft = (lm + np.roll(lm, 1, 0) + np.roll(lm, -1, 0) + np.roll(lm, 1, 1) + np.roll(lm, -1, 1)) / 5.0
+    gate = (gate + np.roll(gate, 1, 0) + np.roll(gate, -1, 0) + np.roll(gate, 1, 1) + np.roll(gate, -1, 1)) / 5.0
+
+    # Target skin tone: median of the untinted illustration face crop.
+    fw, fh = face_img.size
+    fp = np.empty(fw * fh * 4, dtype=np.float32)
+    face_img.pixels.foreach_get(fp)
+    fpx = fp.reshape(fh, fw, 4)
+    fr, fg, fb, fa = fpx[..., 0], fpx[..., 1], fpx[..., 2], fpx[..., 3]
+    fskin = (fa > 0.5) & (fr > 0.60) & (fr - fg > 0.08) & (fg - fb > 0.03) & (fg > 0.35)
+    if int(fskin.sum()) < 100 or int(skin_raw.sum()) < 100:
+        return {"applied": False, "reason": "not enough skin pixels", "gate_img": None}
+    target = np.median(fpx[fskin][:, :3], axis=0).astype(np.float32)
+
+    hh, ss, vv = _rgb_to_hsv(rgb)
+    hs = float(np.median(hh[skin_raw]))
+    ss_s = float(np.median(ss[skin_raw]))
+    vs = float(np.median(vv[skin_raw]))
+    ht, st, vt = _rgb_to_hsv(target)
+    ht, st, vt = float(ht), float(st), float(vt)
+    dh = (ht - hs + 180.0) % 360.0 - 180.0
+    new_rgb = np.clip(
+        _hsv_to_rgb(
+            np.mod(hh + dh, 360.0),
+            ss * (st / max(ss_s, 1e-4)),
+            vv * (vt / max(vs, 1e-4)),
+        ),
+        0.0,
+        1.0,
+    )
+    w = skin_raw.astype(np.float32)
+    w = (w + np.roll(w, 1, 0) + np.roll(w, -1, 0) + np.roll(w, 1, 1) + np.roll(w, -1, 1)) / 5.0
+    arr[..., :3] = np.clip(rgb * (1.0 - w[..., None]) + new_rgb * w[..., None], 0.0, 1.0).astype(np.float32)
+    # Hair-lock triangles near the temples keep a dark hair tone (derived from the raw hair colour).
+    if lock_mask is not None and int(lock_mask.sum()) > 0:
+        hairlike = (r > 0.12) & (r < 0.50) & (r - g > 0.04) & (r - g < 0.22) & (g - b > 0.015) & (b < g * 0.9)
+        if int(hairlike.sum()) > 100:
+            hair_src = np.median(rgb[hairlike], axis=0)
+            hair_gain = (hair_src / np.maximum(source_median, 1e-4)).astype(np.float32)
+            arr[..., :3][lock_mask] = np.clip(rgb[lock_mask] * hair_gain, 0.0, 1.0).astype(np.float32)
+    base_img.pixels.foreach_set(arr.astype(np.float32).ravel())
+    base_img.update()
+    out_png = work_dir / "char15d_basecolor_skin.png"
+    base_img.filepath_raw = str(out_png)
+    base_img.file_format = "PNG"
+    base_img.save()
+
+    gate_img = bpy.data.images.new(name="Char15F_SkinGate", width=bw, height=bh, alpha=False)
+    gate_img.colorspace_settings.name = "Non-Color"
+    gp = np.ones((bh, bw, 4), dtype=np.float32)
+    gp[..., 0] = gate          # R: raw skin/feature gate (1 = recolored skin / facial features)
+    gp[..., 1] = 1.0 - lock_soft  # G: 1 = normal geometry, 0 = temple/side hair-lock strand (keep dark)
+    gp[..., 2] = 1.0
+    gate_img.pixels.foreach_set(gp.ravel())
+    gate_img.update()
+    gate_png = work_dir / "cleanup_gate.png"
+    gate_img.filepath_raw = str(gate_png)
+    gate_img.file_format = "PNG"
+    gate_img.save()
+
+    return {
+        "applied": True,
+        "source_skin_srgb": [round(float(x), 3) for x in source_median],
+        "target_skin_srgb": [round(float(x), 3) for x in target],
+        "target_skin_linear": [round(float(x), 4) for x in _srgb_to_lin(target)],
+        "hue_shift_deg": round(dh, 2),
+        "saturation_gain": round(st / max(ss_s, 1e-4), 3),
+        "value_gain": round(vt / max(vs, 1e-4), 3),
+        "skin_pixels_recolored": int(skin_raw.sum()),
+        "gate_skin_pixels": int(is_skin_or_lips.sum()),
+        "lock_mask_pixels": int(lock_mask.sum()) if lock_mask is not None else 0,
+        "gate_img": gate_img,
+    }
+
+
+def _process_face_crop(face_img: bpy.types.Image, work_dir: Path) -> dict:
+    """Mirror-symmetrize the frontal face crop and enlarge the mouth slightly."""
+    import numpy as np
+
+    fw, fh = face_img.size
+    px = np.empty(fw * fh * 4, dtype=np.float32)
+    face_img.pixels.foreach_get(px)
+    arr = px.reshape(fh, fw, 4)
+
+    # 1) Mirror symmetry about the vertical face axis (image centre) -> straight, symmetric
+    #    eyes, brows, nose and lips.
+    arr = 0.5 * (arr + arr[:, ::-1, :])
+
+    # 2) Slightly enlarge the mouth region (lips) with a smooth radial falloff; the eyes
+    #    and nose keep their position.
+    yy, xx = np.mgrid[0:fh, 0:fw].astype(np.float32)
+    cx = (fw - 1) * 0.5
+    cy = (fh - 1) - 413.0  # lips centre row (top-down y=413) in bottom-up pixel coords
+    rx, ry = 90.0, 52.0
+    dx = xx - cx
+    dy = yy - cy
+    r = np.sqrt((dx / rx) ** 2 + (dy / ry) ** 2)
+    t = np.clip((1.0 - r) / 0.55, 0.0, 1.0)
+    w = t * t * (3.0 - 2.0 * t)
+    sx = 1.0 + 0.20 * w
+    sy = 1.0 + 0.14 * w
+    src_x = cx + dx / sx
+    src_y = cy + dy / sy
+    x0 = np.floor(src_x).astype(np.int32)
+    y0 = np.floor(src_y).astype(np.int32)
+    fx = (src_x - x0.astype(np.float32))[..., None]
+    fy = (src_y - y0.astype(np.float32))[..., None]
+    x0c = np.clip(x0, 0, fw - 1)
+    x1c = np.clip(x0 + 1, 0, fw - 1)
+    y0c = np.clip(y0, 0, fh - 1)
+    y1c = np.clip(y0 + 1, 0, fh - 1)
+    top = arr[y0c, x0c] * (1.0 - fx) + arr[y0c, x1c] * fx
+    bot = arr[y1c, x0c] * (1.0 - fx) + arr[y1c, x1c] * fx
+    arr = (top * (1.0 - fy) + bot * fy).astype(np.float32)
+
+    face_img.pixels.foreach_set(arr.ravel())
+    face_img.update()
+    out_png = work_dir / "face_crop_processed.png"
+    face_img.filepath_raw = str(out_png)
+    face_img.file_format = "PNG"
+    face_img.save()
+
+    alpha = arr[..., 3]
+    ys, xs = np.where(alpha > 0.5)
+    if len(xs) == 0:
+        mask_x0, mask_x1, mask_y0, mask_y1 = 0, fw - 1, 0, fh - 1
+    else:
+        mask_x0, mask_x1 = int(xs.min()), int(xs.max())
+        mask_y0, mask_y1 = int(ys.min()), int(ys.max())
+
+    # 3) Squeeze the outer eye tails slightly inward (horizontal, smooth vertical falloff) so the lash
+    #    tips and brow tails stay on the flat front face instead of wrapping around the temple.
+    yy, xx = np.mgrid[0:fh, 0:fw].astype(np.float32)
+    ye = float(fh - 1 - 266)
+    eye_dx, rel0, squeeze = 75.0, 10.0, 0.30
+    dxe = xx - cx
+    side = np.sign(dxe)
+    rel = np.abs(dxe) - eye_dx
+    g = np.clip(1.0 - np.abs(yy - ye) / 30.0, 0.0, 1.0)
+    g = g * g * (3.0 - 2.0 * g)
+    scale = np.maximum(0.3, 1.0 - squeeze * g)
+    src_rel = np.where(rel > rel0, rel0 + (rel - rel0) / scale, rel)
+    src_x = np.clip(cx + side * (eye_dx + src_rel), 0.0, fw - 1.0)
+    xf = np.floor(src_x).astype(np.int32)
+    x0c = np.clip(xf, 0, fw - 1)
+    x1c = np.clip(xf + 1, 0, fw - 1)
+    fxw = (src_x - xf.astype(np.float32))[..., None]
+    arr = (arr[yy.astype(np.int32), x0c] * (1.0 - fxw) + arr[yy.astype(np.int32), x1c] * fxw).astype(np.float32)
+
+    # 4) Cut the dark drawn face-outline stroke (last few px of the mask) and fade over pure,
+    #    edge-extended skin: the outer band becomes skin tone with a soft alpha feather so the
+    #    projection blends into the cleaned 3D face without a visible border.
+    orig_alpha = arr[..., 3].copy()
+    core = orig_alpha > 0.85
+    for _ in range(5):
+        core = core & np.roll(core, 1, 0) & np.roll(core, -1, 0) & np.roll(core, 1, 1) & np.roll(core, -1, 1)
+    rgb = arr[..., :3].copy()
+    filled = core.copy()
+    for _ in range(16):
+        acc = np.zeros_like(rgb)
+        cnt = np.zeros(filled.shape, dtype=np.float32)
+        for dy_, dx_ in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            sf = np.roll(filled, (dy_, dx_), (0, 1))
+            srgb = np.roll(rgb, (dy_, dx_), (0, 1))
+            acc += srgb * sf[..., None]
+            cnt += sf
+        newpx = (~filled) & (cnt > 0)
+        if not newpx.any():
+            break
+        rgb[newpx] = (acc[newpx] / cnt[newpx][:, None]).astype(np.float32)
+        filled |= newpx
+    soft = core.astype(np.float32)
+    for _ in range(3):
+        soft = (soft + np.roll(soft, 1, 0) + np.roll(soft, -1, 0) + np.roll(soft, 1, 1) + np.roll(soft, -1, 1)) / 5.0
+    arr[..., :3] = np.where(core[..., None], arr[..., :3], rgb)
+    arr[..., 3] = soft.astype(np.float32)
+
+    face_img.pixels.foreach_set(arr.ravel())
+    face_img.update()
+    face_img.filepath_raw = str(out_png)
+    face_img.file_format = "PNG"
+    face_img.save()
+
+    return {
+        "width": int(fw),
+        "height": int(fh),
+        "mask_bbox_px": [mask_x0, mask_y0, mask_x1, mask_y1],
+        "mask_center_x_frac": round((mask_x0 + mask_x1 + 1) * 0.5 / fw, 5),
+        "mask_center_y_frac": round((mask_y0 + mask_y1 + 1) * 0.5 / fh, 5),
+        "mirrored": True,
+        "mouth_scale": [1.20, 1.14],
+        "eye_tail_squeeze": squeeze,
+        "mask_erode_px": 5,
+    }
+
+
 def _match_face_skin_tone(
     base_img: bpy.types.Image,
     face_img: bpy.types.Image,
@@ -619,12 +1076,17 @@ def apply_frontal_face_projection(
     face_img.colorspace_settings.name = "sRGB"
     crop_w, crop_h = face_img.size
     crop_aspect = crop_w / float(max(1, crop_h))
+    crop_info = _process_face_crop(face_img, work_dir)
+    mask_cx_frac = crop_info["mask_center_x_frac"]
+    mask_cy_frac = crop_info["mask_center_y_frac"]
 
     if len(front_xs) < 20:
         face_cx, face_cz = 0.0, mn.z + 0.89 * h
         raw_w = 0.19
-        span_z = 0.10 * h
-        span_x = min(span_z * crop_aspect, raw_w * 1.05)
+        span_x = raw_w * 1.08
+        span_z = span_x / crop_aspect
+        face_x_min = face_cx - mask_cx_frac * span_x
+        face_z_min = face_cz - mask_cy_frac * span_z
     else:
         raw_x_min, raw_x_max = min(front_xs), max(front_xs)
         raw_z_min, raw_z_max = min(front_zs), max(front_zs)
@@ -632,12 +1094,21 @@ def apply_frontal_face_projection(
         face_cz = 0.5 * (raw_z_min + raw_z_max)
         raw_w = max(1e-4, raw_x_max - raw_x_min)
         raw_h = max(1e-4, raw_z_max - raw_z_min)
-        # Keep the source crop aspect ratio (no horizontal stretching) and extend the
-        # vertical span so the chin reaches the raw face/neck boundary.
-        span_z = raw_h * 1.12
-        span_x = min(span_z * crop_aspect, raw_w * 1.05)
-    face_x_min, face_x_max = face_cx - 0.5 * span_x, face_cx + 0.5 * span_x
-    face_z_min, face_z_max = face_cz - 0.5 * span_z, face_cz + 0.5 * span_z
+        # Baseline registration of the illustration mask centre (previous pass).
+        span_z_base = raw_h * 1.12
+        span_x_base = min(span_z_base * crop_aspect, raw_w * 1.05)
+        base_z_min = face_cz - 0.5 * span_z_base
+        base_x_min = face_cx - 0.5 * span_x_base
+        mask_center_z = base_z_min + mask_cy_frac * span_z_base
+        mask_center_x = base_x_min + mask_cx_frac * span_x_base
+        # Keep the crop aspect ratio and enlarge the whole face by 8% (bigger mouth);
+        # centre the illustration face mask on the 3D face centre.
+        span_x = span_x_base * 1.08
+        span_z = span_x / crop_aspect
+        face_x_min = mask_center_x - mask_cx_frac * span_x
+        face_z_min = mask_center_z - mask_cy_frac * span_z
+    face_x_max = face_x_min + span_x
+    face_z_max = face_z_min + span_z
 
     span_x = max(1e-4, face_x_max - face_x_min)
     span_z = max(1e-4, face_z_max - face_z_min)
@@ -652,6 +1123,11 @@ def apply_frontal_face_projection(
     if base_img is None:
         raise RuntimeError("Base Color image missing on low_obj for face projection.")
 
+    skin_prep = _prepare_baked_skin(base_img, face_img, work_dir)
+    gate_img = skin_prep.get("gate_img")
+    skin_prep_report = {k: v for k, v in skin_prep.items() if k != "gate_img"}
+    if gate_img is not None:
+        skin_prep_report["gate_png"] = str(work_dir / "cleanup_gate.png")
     skin_match = _match_face_skin_tone(base_img, face_img, low_obj, face_z_min, face_z_max, work_dir)
 
     proj_img = bpy.data.images.new(name="Char15F_BaseColor", width=tex_size, height=tex_size, alpha=False)
@@ -665,8 +1141,37 @@ def apply_frontal_face_projection(
     out_node = nt.nodes.new("ShaderNodeOutputMaterial")
     emit_node = nt.nodes.new("ShaderNodeEmission")
 
+    def math_node(op, a=None, b=None, clamp=False):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation = op
+        n.use_clamp = clamp
+        if a is not None:
+            if hasattr(a, "is_output"):
+                nt.links.new(a, n.inputs[0])
+            else:
+                n.inputs[0].default_value = a
+        if b is not None:
+            if hasattr(b, "is_output"):
+                nt.links.new(b, n.inputs[1])
+            else:
+                n.inputs[1].default_value = b
+        return n.outputs["Value"]
+
     base_tex = nt.nodes.new("ShaderNodeTexImage")
     base_tex.image = base_img
+
+    lock_ch = None
+    if gate_img is not None:
+        gate_tex = nt.nodes.new("ShaderNodeTexImage")
+        gate_tex.image = gate_img
+        gate_sep = nt.nodes.new("ShaderNodeSeparateColor")
+        nt.links.new(gate_tex.outputs["Color"], gate_sep.inputs["Color"])
+        base_gate = gate_sep.outputs["Red"]
+        lock_ch = gate_sep.outputs["Green"]
+    else:
+        gate_val_node = nt.nodes.new("ShaderNodeValue")
+        gate_val_node.outputs[0].default_value = 1.0
+        base_gate = gate_val_node.outputs[0]
 
     geom = nt.nodes.new("ShaderNodeNewGeometry")
     sep_pos = nt.nodes.new("ShaderNodeSeparateXYZ")
@@ -704,75 +1209,64 @@ def apply_frontal_face_projection(
     face_tex.extension = "CLIP"
     nt.links.new(comb_uv.outputs["Vector"], face_tex.inputs["Vector"])
 
-    # front_mask = clamp((-Normal.Y - 0.35) / 0.35, 0.0, 1.0)
+    # front_mask = clamp((-Normal.Y - 0.20) / 0.25, 0.0, 1.0) -> full projection already at ~40 deg face turn
+    # so the eye corners, lashes and cheek edges stay sharp.
     ny_neg = nt.nodes.new("ShaderNodeMath")
     ny_neg.operation = "MULTIPLY"
     ny_neg.inputs[1].default_value = -1.0
     ny_sub = nt.nodes.new("ShaderNodeMath")
     ny_sub.operation = "SUBTRACT"
-    ny_sub.inputs[1].default_value = 0.35
+    ny_sub.inputs[1].default_value = 0.20
     ny_div = nt.nodes.new("ShaderNodeMath")
     ny_div.operation = "DIVIDE"
-    ny_div.inputs[1].default_value = 0.35
+    ny_div.inputs[1].default_value = 0.25
     ny_div.use_clamp = True
     nt.links.new(sep_nrm.outputs["Y"], ny_neg.inputs[0])
     nt.links.new(ny_neg.outputs["Value"], ny_sub.inputs[0])
     nt.links.new(ny_sub.outputs["Value"], ny_div.inputs[0])
 
+    # World-space face override zone (same box as the skin cleanup): inside it the clean-skin fill
+    # and the illustration may override raw facial-feature smudges (brows, eyes, lips, raw hair
+    # strokes on the temples), except on hair-lock strand triangles (lock channel = 0).
+    face_box = math_node(
+        "MULTIPLY",
+        math_node(
+            "MULTIPLY",
+            math_node("DIVIDE", math_node("SUBTRACT", sep_pos.outputs["X"], face_cx - 0.086), 0.010, clamp=True),
+            math_node("DIVIDE", math_node("SUBTRACT", face_cx + 0.086, sep_pos.outputs["X"]), 0.010, clamp=True),
+        ),
+        math_node(
+            "MULTIPLY",
+            math_node("DIVIDE", math_node("SUBTRACT", sep_pos.outputs["Z"], face_z_min + 0.007), 0.008, clamp=True),
+            math_node("DIVIDE", math_node("SUBTRACT", face_z_min + 0.176, sep_pos.outputs["Z"]), 0.008, clamp=True),
+        ),
+    )
+    if lock_ch is not None:
+        gate_eff = math_node("MAXIMUM", base_gate, math_node("MULTIPLY", face_box, lock_ch))
+    else:
+        gate_eff = math_node("MAXIMUM", base_gate, face_box)
+
     fac_mul1 = nt.nodes.new("ShaderNodeMath")
     fac_mul1.operation = "MULTIPLY"
     nt.links.new(face_tex.outputs["Alpha"], fac_mul1.inputs[0])
     nt.links.new(ny_div.outputs["Value"], fac_mul1.inputs[1])
+    fac_gate = math_node("MULTIPLY", fac_mul1.outputs["Value"], gate_eff)
 
     clamped_strength = max(0.0, min(1.0, float(blend_strength)))
     fac_mul2 = nt.nodes.new("ShaderNodeMath")
     fac_mul2.operation = "MULTIPLY"
     fac_mul2.inputs[1].default_value = clamped_strength
-    nt.links.new(fac_mul1.outputs["Value"], fac_mul2.inputs[0])
+    nt.links.new(fac_gate, fac_mul2.inputs[0])
 
     # Clean the baked raw facial features (blurry brows/eyes/lips) to flat skin tone inside
     # the face region before layering the sharp 2D face crop on top.
     base_clean = base_tex.outputs["Color"]
     if skin_match.get("applied"):
-        def math_node(op, a=None, b=None, clamp=False):
-            n = nt.nodes.new("ShaderNodeMath")
-            n.operation = op
-            n.use_clamp = clamp
-            if a is not None:
-                if hasattr(a, "is_output"):
-                    nt.links.new(a, n.inputs[0])
-                else:
-                    n.inputs[0].default_value = a
-            if b is not None:
-                if hasattr(b, "is_output"):
-                    nt.links.new(b, n.inputs[1])
-                else:
-                    n.inputs[1].default_value = b
-            return n.outputs["Value"]
-
-        u_val = u_div.outputs["Value"]
-        v_val = v_div.outputs["Value"]
-
-        def window_box(vx, u_lo, u_hi, v_lo, v_hi, soft):
-            wu = math_node(
-                "MULTIPLY",
-                math_node("DIVIDE", math_node("SUBTRACT", vx, u_lo), soft, clamp=True),
-                math_node("DIVIDE", math_node("SUBTRACT", u_hi, vx), soft, clamp=True),
-            )
-            wv = math_node(
-                "MULTIPLY",
-                math_node("DIVIDE", math_node("SUBTRACT", v_val, v_lo), soft, clamp=True),
-                math_node("DIVIDE", math_node("SUBTRACT", v_hi, v_val), soft, clamp=True),
-            )
-            return math_node("MULTIPLY", wu, wv)
-
-        # Clean the raw blurry facial features (central face) and the wide raw brow
-        # tails (brow band) while keeping the raw hairline and side hair intact.
-        central_box = window_box(u_val, 0.14, 0.86, 0.08, 0.72, 0.05)
-        brow_box = window_box(u_val, 0.04, 0.97, 0.47, 0.60, 0.04)
-        clean_shape = math_node("MAXIMUM", central_box, brow_box)
+        # Erase all old raw facial features (brows, eyes, nose, lips, raw hair strokes) inside
+        # face_box before projecting the clean crop.
         clean_gate = math_node("DIVIDE", ny_neg.outputs["Value"], 0.25, clamp=True)
-        fill_fac = math_node("MULTIPLY", clean_shape, clean_gate)
+        clean_shape = math_node("MULTIPLY", face_box, clean_gate)
+        fill_fac = math_node("MULTIPLY", clean_shape, gate_eff)
 
         skin_color = nt.nodes.new("ShaderNodeRGB")
         lin = skin_match["target_skin_linear"]
@@ -802,9 +1296,14 @@ def apply_frontal_face_projection(
     nt.links.new(mix_res, emit_node.inputs["Color"])
     nt.links.new(emit_node.outputs["Emission"], out_node.inputs["Surface"])
 
-    # Unlinked target image node for baking
+    # Unlinked target image node for baking (2x supersampled, downsampled afterwards)
+    bake_ss = 2
+    bake_img = bpy.data.images.new(
+        name="Char15F_BakeHi", width=tex_size * bake_ss, height=tex_size * bake_ss, alpha=False
+    )
+    bake_img.colorspace_settings.name = "sRGB"
     target_tex = nt.nodes.new("ShaderNodeTexImage")
-    target_tex.image = proj_img
+    target_tex.image = bake_img
     for n in nt.nodes:
         n.select = False
     target_tex.select = True
@@ -819,13 +1318,23 @@ def apply_frontal_face_projection(
     scene.cycles.samples = 1
     scene.cycles.use_denoising = False
     scene.render.bake.use_selected_to_active = False
-    scene.render.bake.margin = 16
+    scene.render.bake.margin = 4
     scene.render.bake.margin_type = "EXTEND"
 
     bpy.ops.object.select_all(action="DESELECT")
     low_obj.select_set(True)
     bpy.context.view_layer.objects.active = low_obj
     bpy.ops.object.bake(type="EMIT")
+
+    import numpy as np
+
+    hi_w = tex_size * bake_ss
+    hi = np.empty(hi_w * hi_w * 4, dtype=np.float32)
+    bake_img.pixels.foreach_get(hi)
+    hi = hi.reshape(tex_size, bake_ss, tex_size, bake_ss, 4).mean(axis=(1, 3))
+    proj_img.pixels.foreach_set(hi.ravel())
+    proj_img.update()
+    bpy.data.images.remove(bake_img)
 
     out_png = work_dir / "char15f_basecolor.png"
     proj_img.filepath_raw = str(out_png)
@@ -848,7 +1357,11 @@ def apply_frontal_face_projection(
         "face_vertices_matched": len(front_xs),
         "face_bounds_x": [round(face_x_min, 4), round(face_x_max, 4)],
         "face_bounds_z": [round(face_z_min, 4), round(face_z_max, 4)],
+        "face_span": {"x": round(span_x, 4), "z": round(span_z, 4)},
         "blend_strength": round(clamped_strength, 3),
+        "bake_supersample": bake_ss,
+        "crop_processing": crop_info,
+        "skin_recolor": skin_prep_report,
         "skin_match": skin_match,
     }
 
