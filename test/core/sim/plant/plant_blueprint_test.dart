@@ -134,4 +134,72 @@ void main() {
       throwsArgumentError,
     );
   });
+
+  test('future interventions do not affect the current blueprint', () {
+    final baseline = PlantBlueprint.generate(
+      profile: profile,
+      seed: 23,
+      ageDays: 20,
+    );
+    final withFutureTraining = PlantBlueprint.generate(
+      profile: profile,
+      seed: 23,
+      ageDays: 20,
+      interventions: const [
+        PlantTrainingEvent(type: PlantTrainingType.topping, ageDays: 21),
+        PlantTrainingEvent(type: PlantTrainingType.lst, ageDays: 30),
+        PlantTrainingEvent(
+          type: PlantTrainingType.defoliation,
+          ageDays: 40,
+          intensity: 1,
+        ),
+      ],
+    );
+
+    expect(
+      withFutureTraining.shoots.map((shoot) => shoot.id),
+      baseline.shoots.map((shoot) => shoot.id),
+    );
+    expect(
+      withFutureTraining.leaves.map((leaf) => leaf.id),
+      baseline.leaves.map((leaf) => leaf.id),
+    );
+    expect(
+      withFutureTraining.flowers.map((flower) => flower.id),
+      baseline.flowers.map((flower) => flower.id),
+    );
+  });
+
+  test('generated geometry collections are immutable', () {
+    final blueprint = PlantBlueprint.generate(
+      profile: profile,
+      seed: 31,
+      ageDays: 70,
+    );
+
+    expect(
+      () => blueprint.shoots.add(
+        const PlantBlueprintShoot(
+          id: 'extra',
+          parentId: null,
+          order: 0,
+          x: 0,
+          y: 0,
+          z: 0,
+          length: 0,
+          angleRadians: 0,
+          isLeader: false,
+        ),
+      ),
+      throwsUnsupportedError,
+    );
+    expect(
+      () => blueprint.leaves.clear(),
+      throwsUnsupportedError,
+    );
+    expect(
+      () => blueprint.flowers.clear(),
+      throwsUnsupportedError,
+    );
+  });
 }
