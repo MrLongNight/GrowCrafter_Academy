@@ -50,9 +50,12 @@
 - **Ziel-Dateien:** `game_assets/runtime/characters/`, `lib/game/character/flutter_scene_character_view.dart`
 - Comic-Shader analog `plant_comic.fmat` (ohne Glanz, schwache warme Schattenstufe), prüfen ob `flutter_scene` Backface-Culling für Konturhülle erlaubt, FPS/Dreiecke mit 3 Figuren messen.
 
-## `D3D-PLANT-01` · `P0` · `OPEN` — 100 % CC0-Ersatz für `hero_cannabis_v1.glb` + Vorschau (`D-085`, kein CGTrader)
-- **Ziel-Dateien:** `game_assets/runtime/plants/hero_cannabis_v1.glb`, `game_assets/runtime/plants/LICENSE.txt`, `tools/plant_factory/build_hero_plant.py`
-- Baut die Hero-Pflanze **ausschließlich** aus `hemp_bs.blend` (CC0 1.0) + eigener prozeduraler Blender-Geometrie & eigener Comic-Textur neu (**KEIN** `sativa_plant_mods.blend` / CGTrader, damit das Repo `PUBLIC` bleibt!). Rendert Vorschaubilder für `seed_t1_04` (Keimling / Veg / Blüte) zur Nutzer-Abnahme (`REVIEW`) und stellt `LICENSE.txt` auf 100 % CC0 + Eigenleistung um.
+## `D3D-PLANT-01` · `P0` · `REVIEW` — 100 % CC0-Ersatz für `hero_cannabis_v1.glb` + Vorschau (`D-085`, kein CGTrader)
+- **Status:** `REVIEW` (CEO-Sichtprüfung der Vorschau steht aus)
+- **Code-SHA:** `126800d56da0526e3b205d030d415ad737c44ef4`
+- **Ziel-Dateien:** `game_assets/runtime/plants/hero_cannabis_v1.glb`, `game_assets/runtime/plants/plant_symptom_mask.webp`, `game_assets/runtime/plants/hero_plant_report.json`, `game_assets/runtime/plants/LICENSE.txt`, `tools/plant_factory/build_hero_plant.py`, `.github/workflows/assets-build-hero-plant.yml`, `docs/implementation/char/hero_cannabis_v1_preview.png`
+- **Vorschau:** `docs/implementation/char/hero_cannabis_v1_preview.png` (Keimling · späte Vegetation · reife Blüte `seed_t1_04`)
+- **Ergebnis:** Komplett prozeduraler Neuaufbau **ohne** `sativa_plant_mods.blend` / CGTrader: eigener Comic-Atlas (1024 px, numpy gemalt), eigene 512-px-Symptommaske (WebP), Hauptstamm, 4 Astetagen (5 Äste je Etage), 5-/7-Finger-Fächerblätter, 6 Blüten (Hauptcola + Seitenblüten), Keimling, 16-Bone-Rig, 3 Morph-Targets, 3 Clips. Inventar der CC0-Referenz `hemp_bs.blend` (BlendSwap #84220; 4 Büsche ~1000 Tris, 3 Blattmeshes, 83-Bone-`windAction`, 24 fps) ist nur als Haltungs-/Wind-Referenz im Report; keine Daten daraus kopiert. Lauf: **4.040 Tris**, **4.841 Verts**, Höhe **1,5231 m**, **2,26 MB** GLB, 1 eingebettetes PNG (`hero_comic_atlas`), 16 Joints, Morphs `droop`/`taco_curl`/`bud_swell`, Clips `grow_cycle`/`circadian_breath`/`wind_sway`. Nachweis: `tool/assets/test_plant_shader.py` 4 Tests grün, Workflow-YAML gültig, Shell-Blöcke `bash -n` OK, GLB-Vertrag per Parser geprüft, Vorschau visuell geprüft.
 
 ## `D3D-PLANT-02` · `P1` · `OPEN` — 3D-Pflanzen-Baukasten Bauteile (100 % CC0, `D-085`: Blätter 3/5/7/9 Finger, 5 Bud-Typen, Atlas)
 - **Ziel-Dateien:** `tools/plant_factory/`, `game_assets/runtime/plants/parts/` (neu)
