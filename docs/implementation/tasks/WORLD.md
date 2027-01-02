@@ -45,9 +45,10 @@
 ## `CHAR-15J` · `P2` · `BLOCKED` — Optionale A-Pose-Generierung via Nano Banana 3
 - Wartet auf Gemini-API-Guthaben (`GITHUB2GEMINI_API_KEY`, `HTTP 402`).
 
-## `WLD-MAP-01` · `P0` · `OPEN` — Alle 15 fertigen `city_map`-Layer live rendern
+## `WLD-MAP-01` · `P0` · `BLOCKED` — Alle 15 fertigen `city_map`-Layer live rendern
 - **Ziel-Dateien:** `lib/ui/game/city_map_screen.dart`, `test/ui/game/city_map_layers_test.dart` (neu)
 - Aktiviert Verkehr, Fußgänger, Radfahrer, Brunnen, Dachdampf, Tag/Nacht & Regen aus `game_assets/runtime/scenes/city_map/` statt nur `city_master.webp`.
+- **BLOCKED:** City-Map-Manifest weist visuelle Prüfung und Runtime-Freigabe weiterhin als pending aus; Import Summary bestätigt keinen abgeschlossenen Runtime-Import. Layer dürfen vor visueller Freigabe und Runtime-Promotion nicht in die App eingebunden werden.
 
 ## `WLD-UI-01` · `P1` · `OPEN` — `ComicSpeechBubble`-Oneliner (`S01`/`S02`/`S08`) & Tag/Nacht-Licht (`S03`/`S04`)
 - **Ziel-Dateien:** `lib/game/world_scene_stages.dart`, `test/game/scene_mood_and_oneliners_test.dart` (neu)
