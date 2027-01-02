@@ -45,7 +45,7 @@
 
 ## `D3D-RIG-02` · `P1` · `READY_FOR_QM` — Workflow-Job `rig-and-validate` mit Gehzyklus-Prüfbildern
 - **Status:** `READY_FOR_QM` (DEV-Lauf `#768` / Run-ID `53315642205`, Head `16e141a22a9d4d1732e8d89fb0a42a1b8993b77d`, grün; enthält RIG-02-Code `fc676a3d`; Workflow-YAML + `bash -n` OK; 35+22 Tests grün)
-- **Hinweis Gate (2027-01-02T15:20Z):** DEV-Lauf `#767` (Run-ID `53313993608`, Head `fc676a3d`) endete `failure` im QA-Job, Schritt „Enforce per-file and aggregate Core coverage failure“ (Dart/Flutter, nicht RIG-02); Scope-Job Asset-Tooling grün. Gate über grünen Folgelauf `#768` auf `16e141a2` (enthält `fc676a3d`) erfüllt.
+- **Hinweis Gate (2027-01-02T15:40Z):** DEV `#767` (`53313993608`), `#768` (`53315642205`, Head `16e141a2`) und `#769` (`53317130953`, Head `acd03d44`) endeten im QA-Job, Schritt „Enforce per-file and aggregate Core coverage failure“ (Dart/Flutter, nicht RIG-02); Asset-Tooling-Job jeweils grün. Ein grüner DEV-Lauf, der `fc676a3d` enthält, steht noch aus (DEV `#770` auf `e03d201e` läuft/wartet); Gate bis dahin offen.
 - **Code-SHA:** `fc676a3d35ab0d9896ffda5f37533eee8c715035`
 - **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/rig_image_to_3d_glb.py`
 - **Workflow-Job:** Neuer Job `rig-and-validate` (`CHAR · Rig 22-bone UAL & QA renders (CPU)`, `needs: [resolve-params, cleanup-and-face]`, startet nach erfolgreichem Cleanup in `full_character` und `cleanup_and_face`): lädt `char-clean-<char>` und optional `char-preprocess-<char>` (Cutout), nutzt den gecachten Blender 4.2.21, ruft `rig_image_to_3d_glb.py` mit `--yaw-deg 0 --character-id <CHAR_ID> --weights auto --cutout ... --qa-dir rig-out/qa --report rig-out/rig_report.json` auf und schreibt eine Zusammenfassung (GLB-Größe, 2D-Pose, Data-Transfer-Quote, starres Teil, Clip-Zahl, QA-Liste) in die Step-Summary. Artefakt `char-rigged-<char>` enthält GLB, Report und QA-Bilder (14 Tage).
@@ -54,18 +54,22 @@
 - **Nachweis:** Workflow-YAML mit PyYAML geparst (5 Jobs), alle `run`-Blöcke `bash -n` exit 0, `py_compile` OK, 35+22 Tests grün, Blender-Probe exit 0.
 
 ## `D3D-ANIM-01` · `P1` · `READY_FOR_QM` — Flüssige Animationen: `make_compatible`, Arm-Twist, Fuß-IK & In-Place-Walk
-- **Status:** `READY_FOR_QM` (DEV-Lauf `#768` / Run-ID `53315642205`, Head `16e141a22a9d4d1732e8d89fb0a42a1b8993b77d`, grün; 39+22 Tests grün)
+- **Status:** `READY_FOR_QM` (39+22 Tests grün; Gate-Warnung: DEV `#768` / Run-ID `53315642205` auf Head `16e141a2` endete `failure` im QA-Schritt „Core coverage“ – Dart/Flutter, nicht ANIM-01; Asset-Tooling-Job grün; grüner Folgelauf auf `main` steht aus)
 - **Code-SHA:** `16e141a22a9d4d1732e8d89fb0a42a1b8993b77d`
-- **Offen (QM/CEO):** Abnahme als **Video** auf dem Gerät steht aus.
+- **Offen (QM/CEO):** Abnahme als **Video** auf dem Gerät steht aus; grüner DEV-Lauf als Gate nachreichen.
 - **Ziel-Dateien:** `tools/character_factory/rig_image_to_3d_glb.py`, `tools/character_factory/anim_utils.py` (neu), `tools/character_factory/test_anim_utils.py` (neu)
 - **Ergebnis:** Neues Modul `anim_utils.py` (pur, testbar): `quat_compatible` (Vorzeichen an Vorgänger-Quaternion angleichen), `twist_angle` (Drehwinkel um Achse), `solve_two_bone_ik` (analytische 2-Knochen-IK, Ellbogen/Knie nach vorn). `retarget_ual_animations` macht jetzt: Quaternion-Kontinuität über alle Frames, überträgt Arm-Twist um die Armlängsachse, entfernt Root-Bewegung in `IN_PLACE_CLIPS` (Walk_Loop, Walk_Formal_Loop, Jog_Fwd_Loop, Sprint_Loop, Crouch_Fwd_Loop: `delta_pos.x/y = 0`) und hebt Füße per Fuß-IK auf Rest-Bodenniveau (`rest_foot_z`, 2 Pässe, Fuß-Weltorientierung bleibt). Fuß-IK läuft auch auf Zwischenframes (neue Keys nur wo nötig). Report-Feld `animation` (`quaternion_continuity`, `arm_twist`, `in_place_clips`, `foot_ik` mit `frames_corrected`, `extra_frames`, `max_lift_m`, `clips`).
 - **Probe c07 (UAL, 24 fps, 21 Clips):** `frames_corrected` 544, `extra_frames` 98, `max_lift_m` 0,1049 m. Vergleich alt → neu (Fuß-Minimum am Boden, Hüft-Drift): Walk_Loop 0,0089 → **0,0250 m**, Drift 0,0603 → **0,0000**; Jog_Fwd_Loop −0,0475 → **0,0253 m**, Drift 0,0306 → **0,0000**; Idle_Loop 0,0216 → 0,0253; Sitting_Idle_Loop 0,0076 → 0,0253; Dance_Loop 0,0142 → 0,0252; Quaternion-Sprünge 0. GLB 2,18 MB, 21 Clips. Hinweis: an importierten glTF-Gelenken per FK geprüft (Blender-Reimport-Tails sind durch die Restpose-Rekonstruktion verfälscht, Gelenk-Ursprünge stimmen).
 - **QA-Bilder (Cycles CPU):** 11/11 PNGs in `/tmp/d3d_work/r22_anim01/qa/`, Kontaktblatt `/tmp/d3d_work/r22_anim01/qa_sheet.png` visuell geprüft (Gehzyklus 4 Phasen seitlich, Vorn, Sitzen, Hand-Nahaufnahme, Vorn/Hinten: sauber, Füße am Boden).
 - **Nachweis:** 39 Tests in `tools/character_factory` (4 neue in `test_anim_utils.py`) und 22 Tests in `kaggle` grün, `py_compile` OK, Blender-Probelauf exit 0, Vergleichsskript `check_anim.py` (alt/neu) OK.
 
-## `D3D-STYLE-01` · `P1` · `OPEN` — Ganzkörper-Frontprojektion & Farbpaletten-Glättung (`C02`, `C07`)
-- **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py`
-- Saubere Linien der Vorlage per Flächenwinkel auf die ganze Figur projizieren, Rücken farblich angleichen, Doppelprojektion an Armen prüfen, Palette beruhigen.
+## `D3D-STYLE-01` · `P1` · `READY_FOR_QM` — Ganzkörper-Frontprojektion & Farbpaletten-Glättung (`C02`, `C07`)
+- **Status:** `READY_FOR_QM` (47+26 Tests grün; Gate: DEV-Ergebnis auf `main` ausstehend, siehe ANIM-01-Hinweis – QA-Job „Core coverage“ blockiert derzeit alle Läufe)
+- **Code-SHA:** `acd03d44f497c137fdc7854552bc51c049da0859`
+- **Ziel-Dateien:** `tools/character_factory/cleanup_and_compare.py`, `tools/character_factory/style_projection.py` (neu), `tools/character_factory/test_style_projection.py` (neu)
+- **Ergebnis:** Neues Schalter-Paar `--body-projection` (mit `--body-blend-strength` 0,85, `--palette-strength` 0,35, `--back-tone-strength` 0,25). `style_projection.py` (pur): `projection_weight` (volle Projektion bei `normal.y ≤ −0,35`, Ausblendung bis `normal.y = 0,05`), `back_tone_weight`, `side_facing_share`, `arm_double_projection_risk` (Rasterzellen-Vergleich Arm/Hüfte), `mean_opaque_color` (Rückenton), `quantize_palette`/`calm_palette` (k-means, deterministisch). `apply_body_front_projection` backt per Cycles EMIT (2× Supersampling), projiziert die Referenzlinien per Flächenwinkel auf den Körper, hält das Gesichtsfeld (`face_exclude_z`) frei für die FACE-Projektion, mischt den Rücken zum Referenzton und glättet die Textur zur Palette (24 Farben). Report-Feld `body_projection`.
+- **Probe c07 (roh → 1024er-Textur):** 15.124 Tris, 6.680 Verts, 1,68 m, GLB 1,53 MB; Arm-Überlappung 0,0 % (756 Arm-Punkte, 3.349 Rumpf-Punkte), seitwärts gerichtete Arm-Normalen 19,2 % (durch Winkelgewicht unterdrückt); Rückenton sRGB [0,57, 0,57, 0,55]; Palette 24 Farben, mittlere Verschiebung 0,0096, Varianz 0,0887 → 0,0880. Kontaktblatt `/tmp/d3d_work/r23_style01/c07_sheet.png` und Textur `work/style01_body_basecolor.png` visuell geprüft: Vorderseite folgt den Referenzlinien (Jacke, Shirt, Hose), Rücken farblich angeglichen, Gesicht unverändert. C02 hat noch kein Rohmodell (Welle 1), daher nur c07-Probe.
+- **Nachweis:** 47 Tests in `tools/character_factory` (8 neue in `test_style_projection.py`) und 26 Tests in `kaggle` grün, `py_compile` OK, Blender-Probelauf mit `--body-projection` exit 0.
 
 ## `D3D-STYLE-02` · `P1` · `OPEN` — Comic-Shader (`.fmat`), Kontur-Test (`#3B2A20`) & Kontaktschatten
 - **Ziel-Dateien:** `game_assets/runtime/characters/`, `lib/game/character/flutter_scene_character_view.dart`
@@ -103,9 +107,12 @@
 - **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/`
 - Mehrere Figuren & 3 Seeds je Kernel-Start, `rembg`-Cache, feste Paketversionen, eingebettete YAML-/`exec()`-Python-Blöcke in testbare Module auslagern; DINOv3-Lizenz prüfen.
 
-## `D3D-QUAD-01` · `P2` · `OPEN` — Queue-Feld `bodyType: "quadruped"` & Abbruch im Humanoid-Rig
-- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/rig_image_to_3d_glb.py`
-- Erlaubt saubere Trennung von Humanoids und Vierbeinern (`C10` Katze); Humanoid-Rig bricht bei `bodyType: "quadruped"` explizit ab.
+## `D3D-QUAD-01` · `P2` · `READY_FOR_QM` — Queue-Feld `bodyType: "quadruped"` & Abbruch im Humanoid-Rig
+- **Status:** `READY_FOR_QM` (47+26 Tests grün; Gate: grüner DEV-Lauf ausstehend, QA-Job „Core coverage“ blockiert derzeit)
+- **Code-SHA:** `e03d201e8b3f6ba7da7933f61ac763789545d26a`
+- **Ziel-Dateien:** `.github/workflows/char-kaggle.yml`, `tools/character_factory/rig_image_to_3d_glb.py`, `tools/character_factory/kaggle/resolve_dispatch.py`, `tools/character_factory/kaggle/test_resolve_dispatch.py`
+- **Ergebnis:** Queue-Feld `bodyType` (auch `body_type`, Workflow-Input `body_type`, `INPUT_BODY_TYPE`): Standard `humanoid`, erlaubt `humanoid`/`quadruped`, andere Werte → Fehler. `body_type: "quadruped"` sperrt jede Figur im Humanoid-Pfad mit klarer Meldung (Name `c10_katze` bleibt zusätzlich gesperrt); `body_type` wird als Output durchgereicht bis zum Rig-Job (`--body-type`). `rig_image_to_3d_glb.py --body-type quadruped` bricht vor dem Laden mit Exit 1 und Verweis auf `rig_quadruped.py` (D3D-PET-01) ab; Report-Feld `body_type`.
+- **Nachweis:** 47 Tests in `tools/character_factory` und 26 Tests in `kaggle` (4 neue in `test_resolve_dispatch.py`: Default humanoid, quadruped-Sperre für beliebige Figur, ungültiger Wert, Queue-Feld) grün; Workflow-YAML gültig (5 Jobs), alle Shell-Blöcke `bash -n` OK; Blender-Abbruchprobe `--body-type quadruped --character-id c10_katze_orange` → Exit 1 mit Meldung „Refusing humanoid 22-bone rig for quadruped character“ (kein Rig-Lauf).
 
 ## `D3D-PET-01` · `P2` · `OPEN` — Separates Quadruped-Rig für Wohnzimmer-Katze `c10_katze_orange`
 - **Ziel-Dateien:** `game_assets/runtime/characters/c10_katze/` (neu), `tools/character_factory/rig_quadruped.py` (neu)
