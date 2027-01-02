@@ -49,7 +49,8 @@
 - **Ziel-Dateien:** `lib/core/jobs/job_catalog.dart` (neu), `test/core/jobs/job_catalog_test.dart` (neu)
 - Warenlager (`S09`), Lieferfahrrad-Kurier (`4h Flex`, `+15 %` Regenbonus), Growshop-Aushilfe (`S01`, `-5 %` Rabatt) & Gewächshaus-Techniker inkl. Freischaltbedingungen & Tests.
 
-## `ENG-JOB-02` · `P2` · `OPEN` — Optionale Schicht-Pausen-Entscheidung (Überstunde `+25 %` vs. pünktlich heim)
+## `ENG-JOB-02` · `P2` · `BLOCKED` — Optionale Schicht-Pausen-Entscheidung (Überstunde `+25 %` vs. pünktlich heim)
+- **BLOCKED:** `JobPayService.settle` zahlt abgeschlossene Schichten derzeit automatisch aus; `GameState`/Savegame enthalten weder eine persistierte Pausenentscheidung noch eine eindeutige bereits genutzte Überstunden-Schicht. Die geforderten Ziel-Dateien können diese 1×/Schicht-Entscheidung daher nicht crash- und offline-sicher abbilden; dafür muss zuerst der persistierte Job-/Save-Vertrag erweitert und fachlich freigegeben werden.
 - **Ziel-Dateien:** `lib/core/economy/job_pay_service.dart`, `test/core/economy/job_overtime_test.dart` (neu)
 - Deterministische 1×/Schicht-Option für Bonus-Coins bei Überstunde ohne Verletzung der Start-/Endzeit-Invarianten.
 
