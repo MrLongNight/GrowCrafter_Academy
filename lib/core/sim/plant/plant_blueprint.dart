@@ -307,7 +307,7 @@ final class PlantBlueprint {
         }
       }
     }
-    if (leaderTopped && ageDays >= topEvent + 1) {
+    if (leaderTopped && ageDays >= topEvent! + 1) {
       for (var branch = 0; branch < 2; branch++) {
         final angle = branch * math.pi;
         final length = height * 0.18;
