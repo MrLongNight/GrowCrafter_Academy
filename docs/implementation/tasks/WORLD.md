@@ -4,7 +4,7 @@
 > **Regeln:** [`TASKS.md`](../TASKS.md). Ein Task/Lauf (`REWORK` > `IN_PROGRESS`-Check > höchster `OPEN`, P0→P2). `pre-commit.ci` ignorieren.
 
 ## `CHAR-10` · `P1` · `IN_PROGRESS` — Persistenzprüfung statt doppelter Kleiderschrank-Implementierung
-- **Code-SHA:** `4f78eacef3c1a86c16472dedf68f18e51575860b`
+- **Code-SHA:** `e3e366374821fe9269391368d6d888277e0ab6f6`
 - **Ziel-Dateien:** `test/game/character_appearance_persistence_test.dart` (neu; lesend `lib/game/character/character_wardrobe_models.dart`)
 - End-to-End-Test ergänzt: Outfit über den bestehenden Notifier wählen, GameState speichern/laden und Auswahl nach Wiederherstellung prüfen; DEV-Gate ausstehend.
 
