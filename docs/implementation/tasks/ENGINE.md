@@ -63,7 +63,9 @@
 - **Ziel-Dateien:** `test/core/automation/smart_monitor_evaluator_edge_cases_test.dart` (neu; lesend `lib/core/automation/smart_monitor_evaluator.dart`)
 - Prüft Alarmauslösung an exakten Temperatur-/Luftfeuchte-Grenzen, Deaktivierung bei `isEnabled=false` und fehlender Telemetrie.
 
-## `GAME-15` · `P1` · `OPEN` — `DryingCure` Langzeit- & Über-/Untertrocknungs-Tests
+## `GAME-15` · `P1` · `IN_PROGRESS` — `DryingCure` Langzeit- & Über-/Untertrocknungs-Tests
+- **Status:** `IN_PROGRESS`
+- **Code-SHA:** `559276b1b8553747da9ab786aa7605d664a476e8`
 - **Ziel-Dateien:** `test/core/sim/harvest/drying_cure_edge_cases_test.dart` (neu; lesend `lib/core/sim/harvest/harvest_process.dart`, `lib/core/config/harvest_config.dart`)
 - Verifiziert Schimmelrisiko bei hoher Feuchte, Qualitätsverlust bei Übertrocknung und deterministisches Curing-Ende.
 
