@@ -12,7 +12,12 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Evaluate alerts without sending ntfy notifications"
+        description: "Evaluate alerts without sending notifications"
+        required: false
+        type: boolean
+        default: false
+      test_push:
+        description: "Send a single live test push via FCM (fallback ntfy)"
         required: false
         type: boolean
         default: false
@@ -57,10 +62,14 @@ jobs:
           FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
           FCM_DEVICE_TOKEN: ${{ secrets.FCM_DEVICE_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run }}
+          TEST_PUSH: ${{ inputs.test_push }}
         run: |
           set -euo pipefail
           EXTRA=()
           if [ "${DRY_RUN:-false}" = "true" ]; then
-            EXTRA=(--dry-run)
+            EXTRA+=(--dry-run)
+          fi
+          if [ "${TEST_PUSH:-false}" = "true" ]; then
+            EXTRA+=(--test-push)
           fi
           python3 tool/ci/notify_gate.py --state-file .ntfy_gate_state.json "${EXTRA[@]}"

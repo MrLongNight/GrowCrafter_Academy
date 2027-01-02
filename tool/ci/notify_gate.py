@@ -450,12 +450,13 @@ def main() -> int:
     parser.add_argument("--backlog-min", type=int, default=6)
     parser.add_argument("--cooldown-minutes", type=int, default=240)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--test-push", action="store_true", help="Send a single live test push (bypasses dedupe).")
     args = parser.parse_args()
 
     repo = Path(args.repo).resolve()
     from pipeline_control import are_watchdog_alerts_enabled, get_pipeline_status
 
-    if not are_watchdog_alerts_enabled(repo):
+    if not args.test_push and not are_watchdog_alerts_enabled(repo):
         print(f"Watchdog: {get_pipeline_status(repo)} via ops/pipeline_control.json (0 alerts sent).")
         return 0
 
@@ -493,6 +494,19 @@ def main() -> int:
             cooldown_minutes=int(a["cooldown_minutes"]),
         )
     ]
+    if args.test_push:
+        to_send = [
+            {
+                "key": f"test-push:{now_utc.strftime('%Y%m%d%H%M%S')}",
+                "priority": "high",
+                "title": "GCA Control Test-Push",
+                "body": "FCM Push über die neue Control-PWA funktioniert (auch im Standby).",
+                "tags": ["white_check_mark"],
+                "click": "https://mrlongnight.github.io/GrowCrafter_Academy/",
+                "one_shot": True,
+                "cooldown_minutes": 0,
+            }
+        ]
 
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     fcm_sa_raw = os.environ.get("FCM_SERVICE_ACCOUNT_JSON", "").strip()
@@ -523,16 +537,18 @@ def main() -> int:
             summary_lines.append(f"- [{mode}] {alert['priority']} | {alert['key']} | {alert['title']}")
             continue
 
+        fcm_delivered = False
         delivered = False
         if fcm_sa and fcm_device_token and fcm_access_token:
             try:
                 send_fcm(fcm_sa, fcm_device_token, alert, access_token=fcm_access_token)
+                fcm_delivered = True
                 delivered = True
                 summary_lines.append(f"- [SENT_FCM] {alert['priority']} | {alert['key']} | {alert['title']}")
             except (urllib.error.URLError, TimeoutError, KeyError) as exc:
                 summary_lines.append(f"- [FCM_ERROR] {alert['key']} | {type(exc).__name__}")
 
-        if topic:
+        if topic and not fcm_delivered:
             try:
                 send_ntfy(topic, alert)
                 delivered = True
@@ -540,7 +556,7 @@ def main() -> int:
             except (urllib.error.URLError, TimeoutError) as exc:
                 summary_lines.append(f"- [NTFY_ERROR] {alert['key']} | {type(exc).__name__}")
 
-        if delivered:
+        if delivered and not args.test_push:
             state.setdefault("sent", {})[alert["key"]] = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
             sent_count += 1
 
