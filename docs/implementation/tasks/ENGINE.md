@@ -59,7 +59,7 @@
 
 ## `GAME-14` · `P1` · `IN_PROGRESS` — `SmartMonitorEvaluator` Hysterese & Schwellwert-Tests
 - **Status:** `IN_PROGRESS`
-- **Code-SHA:** `1246b0559ec9ed3e978daa15be415ef4baa1d20d`
+- **Code-SHA:** `1b150b449bbe861fad4431c5c2b3ce2a6930ce62`
 - **Ziel-Dateien:** `test/core/automation/smart_monitor_evaluator_edge_cases_test.dart` (neu; lesend `lib/core/automation/smart_monitor_evaluator.dart`)
 - Prüft Alarmauslösung an exakten Temperatur-/Luftfeuchte-Grenzen, Deaktivierung bei `isEnabled=false` und fehlender Telemetrie.
 
