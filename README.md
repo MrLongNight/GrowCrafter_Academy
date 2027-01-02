@@ -27,9 +27,9 @@ Die folgenden Sollwerte werden im Flutter-Quality-Check gegen die tatsächlichen
 | Growshop-Marken | 28 |
 | Growshop-Produkte | 148 |
 | Seedshop-Breeder | 6 |
-| Seedshop-Angebote | 34 |
+| Seedshop-Angebote | 35 |
 
-<!-- data-inventory: tracks=9 stages=27 units=157 seminars=8 growshop_brands=28 growshop_products=148 seedshop_breeders=6 seedshop_products=34 -->
+<!-- data-inventory: tracks=9 stages=27 units=157 seminars=8 growshop_brands=28 growshop_products=148 seedshop_breeders=6 seedshop_products=35 -->
 
 ## Entwicklungsworkflow
 

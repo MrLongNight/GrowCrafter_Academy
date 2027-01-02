@@ -44,7 +44,11 @@ void main() {
               ...GlobalMaterialLocalizations.delegates,
             ],
             supportedLocales: AppLocalizations.supportedLocales,
-            home: SeedshopScreen(onBack: () {}, animateScene: false),
+            home: SeedshopScreen(
+              key: ValueKey(viewport),
+              onBack: () {},
+              animateScene: false,
+            ),
           ),
         ),
       );

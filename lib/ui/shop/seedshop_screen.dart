@@ -377,6 +377,7 @@ class _SeedshopScreenState extends ConsumerState<SeedshopScreen> {
                                         container: true,
                                         button: true,
                                         label: 'Mother plant room airlock',
+                                        onTap: _toggleAirlock,
                                         excludeSemantics: true,
                                         child: Tooltip(
                                           message: 'Mother plant room airlock',
