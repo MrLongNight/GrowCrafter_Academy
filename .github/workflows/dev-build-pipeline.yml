@@ -21,6 +21,7 @@ on:
       - 'integration_test/**'
       - 'test_driver/**'
       - 'tool/**'
+      - 'tools/character_factory/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - 'analysis_options.yaml'
@@ -136,6 +137,12 @@ jobs:
 
       - name: Run scope parser unit tests
         run: python3 -m unittest discover -s tool/ci -p 'test_*.py' -v
+
+      - name: Run character factory unit tests
+        shell: bash
+        run: |
+          python3 -m unittest discover -s tools/character_factory -p 'test_*.py' -v
+          python3 -m unittest discover -s tools/character_factory/kaggle -p 'test_*.py' -v
 
       - name: Build Gemini context ZIP (no Drive upload)
         env:
