@@ -43,7 +43,8 @@
 - **Ziel-Dateien:** `lib/core/sim/plant/plant_blueprint.dart` (neu), `test/core/sim/plant/plant_blueprint_test.dart` (neu)
 - Erzeugt ohne GPU deterministisch Nodien, Triebe, Blätter und Blüten aus Profil (`docs/architecture/plant_3d_profiles_v3_1.json`), Seed, Alter und Eingriffen (Topping/LST/Entlauben).
 
-## `ENG-JOB-01` · `P1` · `OPEN` — 4-stufige Job-Karriere (`JobDef`-Katalog inkl. 4h-Kurier + Regenbonus)
+## `ENG-JOB-01` · `P1` · `BLOCKED` — 4-stufige Job-Karriere (`JobDef`-Katalog inkl. 4h-Kurier + Regenbonus)
+- **BLOCKED:** Die bestehende `JobDef`-API modelliert ausschließlich feste Wochentagsschichten und Festlohn; fachliche Verträge für 4h-Flex-Zeitfenster, Regenbonus, Rabatt und die konkreten Karriere-Freischaltbedingungen fehlen. Ein Katalog allein könnte diese geforderten Regeln nicht korrekt an `JobSchedule`/`JobPayService` anbinden.
 - **Ziel-Dateien:** `lib/core/jobs/job_catalog.dart` (neu), `test/core/jobs/job_catalog_test.dart` (neu)
 - Warenlager (`S09`), Lieferfahrrad-Kurier (`4h Flex`, `+15 %` Regenbonus), Growshop-Aushilfe (`S01`, `-5 %` Rabatt) & Gewächshaus-Techniker inkl. Freischaltbedingungen & Tests.
 
