@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:growcrafter_academy/app/game_session.dart';
@@ -64,11 +65,11 @@ void main() {
       expect(tester.getRect(counter).width, greaterThanOrEqualTo(48));
       expect(tester.getRect(counter).height, greaterThanOrEqualTo(48));
       expect(
-        tester.getSemantics(airlock).hasAction(SemanticsAction.tap),
+        tester.getSemantics(airlock).getSemanticsData().hasAction(SemanticsAction.tap),
         isTrue,
       );
       expect(
-        tester.getSemantics(counter).hasAction(SemanticsAction.tap),
+        tester.getSemantics(counter).getSemanticsData().hasAction(SemanticsAction.tap),
         isTrue,
       );
 
