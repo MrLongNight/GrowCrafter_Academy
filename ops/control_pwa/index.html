@@ -402,7 +402,7 @@
       fcmVapidKey: 'BPobYo2a50xIalIzCNMouos-O71oTjAoY6dO5IklmSxbFOWAO1GdC7w4LNdpjDKCyCN1rHqnSJJrw8Ri2IuRMLU',
       fcmDeviceToken: '',
       ntfyTopic: '',
-      autoRefreshSec: 30,
+      autoRefreshSec: 0,
       fbOpsUrl: 'https://freebuff.com/',
       fbCifixUrl: 'https://freebuff.com/',
       fb3dUrl: 'https://freebuff.com/',
@@ -687,11 +687,23 @@
         banner.style.display = 'none';
       }
 
+      // Preserve typed note drafts so auto-refresh never wipes user input.
+      const activeEl = document.activeElement;
+      const isTypingInInbox = activeEl && activeEl.classList && activeEl.classList.contains('note-input') && activeEl.closest('#tab-abnahme');
+      if (isTypingInInbox) return;
+      const noteDrafts = {};
+      document.querySelectorAll('#tab-abnahme .note-input').forEach((inp) => {
+        if (inp.id && inp.value) noteDrafts[inp.id] = inp.value;
+      });
+
       const renderDecCard = (d) => {
         const cls = (d.status || 'open').toLowerCase();
         const imgUrl = d.imagePath ? `https://raw.githubusercontent.com/${settings.repo}/main/${d.imagePath}` : '';
         const audioUrl = d.audioPath ? `https://raw.githubusercontent.com/${settings.repo}/main/${d.audioPath}` : '';
         const ghUrl = d.linkPath ? `https://github.com/${settings.repo}/blob/main/${d.linkPath}` : '';
+        const tracksHtml = Array.isArray(d.audioTracks) && d.audioTracks.length
+          ? `<ol style="margin:6px 0 0;padding-left:18px;font-size:12px;color:var(--muted);line-height:1.5">${d.audioTracks.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>`
+          : '';
         return `<div class="inbox-card">
           <div class="row" style="flex-wrap:wrap;gap:6px">
             <span class="chip ${cls}">${esc(d.status)}</span>
@@ -703,7 +715,11 @@
           <div style="font-weight:700;margin-top:5px">${esc(d.title)}</div>
           <div class="list-sub">${esc(d.summary || '')}</div>
           ${imgUrl ? `<a href="${esc(imgUrl)}" target="_blank" rel="noopener"><img class="review-img" src="${esc(imgUrl)}" alt="${esc(d.title)}" loading="lazy"></a>` : ''}
-          ${audioUrl ? `<audio controls preload="metadata" src="${esc(audioUrl)}" style="width:100%;margin-top:8px"></audio>` : ''}
+          ${audioUrl ? `<div style="margin-top:8px">
+            <audio controls preload="metadata" src="${esc(audioUrl)}" style="width:100%"></audio>
+            <div class="row" style="margin-top:4px"><a class="inline-link" href="${esc(audioUrl)}" target="_blank" rel="noopener">🔊 Audio-Datei direkt öffnen / laden ↗</a></div>
+            ${tracksHtml}
+          </div>` : ''}
           ${d.note ? `<div class="list-sub" style="margin-top:4px">Notiz: ${esc(d.note)}</div>` : ''}
           <input class="note-input" id="note-${esc(d.id)}" placeholder="Optionale kurze Notiz (z. B. Grund bei NEIN)…">
           <div class="btn-grid">
